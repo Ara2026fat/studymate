@@ -13050,7 +13050,12 @@ function catalogHasEnglishSource(catalog){
 /* Where the public introduction page lives. Put the invite page online and
    paste its address here; until then the share button hands over the app's
    own address, which still works. */
-const INVITE_URL = "https://ara2026fat.github.io/studymate/invite.html";
+/* The app's own address, read from wherever it is served, so the share links
+   stay correct on github.io and on a custom domain alike. */
+const SITE_BASE = /^https?:$/.test(location.protocol)
+  ? location.origin + location.pathname.replace(/[^\/]*$/, "")
+  : "https://ara2026fat.github.io/studymate/";
+const INVITE_URL = SITE_BASE + "studymate-intro.html";
 const CONTACT = {
   whatsapp: "966590355799",
   email: "ara1979fat@gmail.com"
@@ -13058,7 +13063,7 @@ const CONTACT = {
 function hasContact(){ return !!(CONTACT.whatsapp || CONTACT.email); }
 /* Stamped at build time. Shown in Settings so a stale cached copy can be
    identified in one glance instead of guessed at. */
-const BUILD_ID = "2026-11-18 19:00";
+const BUILD_ID = "2026-12-08 22:40";
 /* The plan browser and the force-update control are for the app's owner, not
    for students. Change this to whatever you like; it is the only place the
    passcode appears. */
@@ -16524,7 +16529,7 @@ function renderAbout(){
     const shareData = {
       title: "StudyMate — رفيق تعلّم",
       text: s.aboutShareText,
-      url: "https://ara2026fat.github.io/studymate/"
+      url: SITE_BASE
     };
     if(navigator.share){
       try{ await navigator.share(shareData); }catch(err){ /* user cancelled, no-op */ }
