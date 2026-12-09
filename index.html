@@ -2491,8 +2491,13 @@ const STR = {
     milestoneJazanME:"وصلت للمستوى السابع — من الآن يبدأ تصميم الماكينات وميكانيكا الموائع، جوهر تخصصك الحقيقي.",
     onboardTitle:"لنبدأ رحلتك",
     studentNameLabel:"اسمك",
-    studentNamePh:"اكتب اسمك الأول",
+    studentNamePh:"اكتب اسمك الكامل",
     studentNameRequired:"اكتب اسمك من فضلك",
+    phoneLabel:"رقم جوالك",
+    phonePh:"05XXXXXXXX",
+    phoneRequired:"اكتب رقم جوال صحيح",
+    consentText:"أوافق على حفظ اسمي ورقم جوالي لدى «شهب السحاب للوسائل التعليمية» للتواصل معي وتفعيل اشتراكي في منتجاتها.",
+    consentRequired:"الموافقة مطلوبة للمتابعة",
     greetingReturning:(name)=>`أهلًا ${name}`,
     companionSectionLabel:"اختر رفيقك",
     textSizeLabel:"حجم الخط",
@@ -3543,8 +3548,13 @@ const STR = {
     milestoneJazanME:"You've reached Level 7 — Machine Design and Fluid Mechanics begin now, the true core of your specialty.",
     onboardTitle:"Let's begin your journey",
     studentNameLabel:"Your name",
-    studentNamePh:"Your first name",
+    studentNamePh:"Your full name",
     studentNameRequired:"Please write your name",
+    phoneLabel:"Your mobile number",
+    phonePh:"05XXXXXXXX",
+    phoneRequired:"Please enter a valid mobile number",
+    consentText:"I agree that SHOHB ALSAHAB Educational Resources may keep my name and mobile number to contact me and activate my subscription to its products.",
+    consentRequired:"Your agreement is needed to continue",
     greetingReturning:(name)=>`Welcome back, ${name}`,
     companionSectionLabel:"Choose your study companion",
     textSizeLabel:"Text size",
@@ -9575,6 +9585,38 @@ function showFlagshipMoment(message, onDone){
   overlay.querySelector("#flagshipContinue").addEventListener("click", ()=>close(onDone));
 }
 
+/* Registration goes to our own server (/api/register). The student is never
+   blocked by it: the record waits on the device and is sent as soon as there
+   is a connection, so the app keeps working offline exactly as before. */
+const Registry = (function(){
+  const KEY = "sm_reg_queue";
+  const live = ()=>/^https?:$/.test(location.protocol);
+  const load = ()=>{ try{ return JSON.parse(localStorage.getItem(KEY) || "null"); }catch(e){ return null; } };
+  const save = (v)=>{ try{ if(v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); }catch(e){} };
+  let busy = false;
+  function flush(){
+    const rec = load();
+    if(!rec || busy || !live() || navigator.onLine === false) return;
+    busy = true;
+    fetch("/api/register", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(rec) })
+      .then(r=>{ if(r.ok || r.status === 400) save(null); })   // 400 = the server will never accept it; do not retry forever
+      .catch(()=>{})
+      .then(()=>{ busy = false; });
+  }
+  function normalizePhone(raw){
+    let p = String(raw || "").trim()
+      .replace(/[٠-٩]/g, d=>String(d.charCodeAt(0) - 0x0660))
+      .replace(/[۰-۹]/g, d=>String(d.charCodeAt(0) - 0x06F0))
+      .replace(/[\s\-().]/g, "");
+    if(p.indexOf("00") === 0) p = "+" + p.slice(2);
+    if(/^05\d{8}$/.test(p)) p = "+966" + p.slice(1);
+    else if(/^5\d{8}$/.test(p)) p = "+966" + p;
+    return /^\+?\d{9,15}$/.test(p) ? p : "";
+  }
+  window.addEventListener("online", flush);
+  return { submit:(rec)=>{ save(rec); flush(); }, flush, normalizePhone };
+})();
+
 function renderWelcome(){
   applyDir();
   const s = t();
@@ -9640,6 +9682,11 @@ function renderOnboarding(){
           <p class="field-error" id="obNameError">${s.studentNameRequired}</p>
         </div>
         <div class="field-group">
+          <label class="field-label" for="obPhone">${s.phoneLabel}</label>
+          <input type="tel" class="field" id="obPhone" placeholder="${s.phonePh}" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:start;">
+          <p class="field-error" id="obPhoneError">${s.phoneRequired}</p>
+        </div>
+        <div class="field-group">
           <span class="field-label">${s.companionSectionLabel}</span>
           <div style="display:flex; gap:8px;">
             <button type="button" class="btn btn-secondary" id="obCompanionMale" style="flex:1;">${ICON.personM}<span>${s.companionMaleLabel}</span></button>
@@ -9648,6 +9695,13 @@ function renderOnboarding(){
           <p class="field-error" id="obCompanionError">${s.companionRequired}</p>
         </div>
         ${buildProfilePickerFields("ob", s)}
+        <div class="field-group">
+          <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer;">
+            <input type="checkbox" id="obConsent" style="margin-top:4px; flex-shrink:0; width:18px; height:18px;">
+            <span class="type-caption" style="line-height:1.7; color:var(--ink-muted);">${s.consentText}</span>
+          </label>
+          <p class="field-error" id="obConsentError">${s.consentRequired}</p>
+        </div>
       </div>
       <div class="screen-action">
         <button type="button" class="btn btn-primary" id="obStart">${ICON.check}<span>${s.startBtn}</span></button>
@@ -9666,6 +9720,8 @@ function renderOnboarding(){
     femaleBtn.classList.toggle("btn-secondary", obDraft.companion!=="female");
   }
   document.getElementById("obName").addEventListener("input", ()=>{ document.getElementById("obNameError").classList.remove("show"); });
+  document.getElementById("obPhone").addEventListener("input", ()=>{ document.getElementById("obPhoneError").classList.remove("show"); });
+  document.getElementById("obConsent").addEventListener("change", ()=>{ document.getElementById("obConsentError").classList.remove("show"); });
   maleBtn.addEventListener("click", ()=>{ obDraft.companion="male"; document.getElementById("obCompanionError").classList.remove("show"); refreshCompanionUI(); });
   femaleBtn.addEventListener("click", ()=>{ obDraft.companion="female"; document.getElementById("obCompanionError").classList.remove("show"); refreshCompanionUI(); });
 
@@ -9674,7 +9730,16 @@ function renderOnboarding(){
     obDraft.name = document.getElementById("obName").value.trim();
     if(!obDraft.name){ document.getElementById("obNameError").classList.add("show"); valid = false; }
     if(!obDraft.companion){ document.getElementById("obCompanionError").classList.add("show"); valid = false; }
+    const obPhone = Registry.normalizePhone(document.getElementById("obPhone").value);
+    if(!obPhone){ document.getElementById("obPhoneError").classList.add("show"); valid = false; }
+    if(!document.getElementById("obConsent").checked){ document.getElementById("obConsentError").classList.add("show"); valid = false; }
     if(!valid) return;
+
+    Registry.submit({
+      name: obDraft.name, phone: obPhone, consent: true, consentAt: new Date().toISOString(), consentVersion: "1",
+      university: obDraft.university, college: obDraft.college, major: obDraft.major, level: obDraft.level,
+      lang: lang(), product: "studymate"
+    });
 
     const student = StudentModule.create({
       lang: lang(), name:obDraft.name, companion:obDraft.companion, university:obDraft.university, universityId:obDraft.universityId, college:obDraft.college, collegeId:obDraft.collegeId, major:obDraft.major, majorId:obDraft.majorId, level:obDraft.level
@@ -9854,7 +9919,7 @@ function renderToday(){
     <section class="screen">
       <div class="screen-header">
         <div>
-          <div class="screen-header-title">${student.name ? escapeHtml(s.greetingReturning(student.name)) : (student.companion==='female' ? s.companionFemaleLabel : s.companionMaleLabel)}</div>
+          <div class="screen-header-title">${student.name ? escapeHtml(s.greetingReturning(String(student.name).trim().split(/\s+/)[0])) : (student.companion==='female' ? s.companionFemaleLabel : s.companionMaleLabel)}</div>
         </div>
         <button type="button" class="btn-icon" id="settingsBtn" data-label="${s.settingsTitle}" aria-label="${s.settingsBtn}">${ICON.settings}</button>
       </div>
@@ -13063,7 +13128,7 @@ const CONTACT = {
 function hasContact(){ return !!(CONTACT.whatsapp || CONTACT.email); }
 /* Stamped at build time. Shown in Settings so a stale cached copy can be
    identified in one glance instead of guessed at. */
-const BUILD_ID = "2026-12-08 22:40";
+const BUILD_ID = "2026-12-09 19:40";
 /* The plan browser and the force-update control are for the app's owner, not
    for students. Change this to whatever you like; it is the only place the
    passcode appears. */
@@ -17030,6 +17095,7 @@ function startApp(){
     applyDir();
     renderToday();
     setTimeout(showWelcomeToast, 420);
+    Registry.flush();   // a registration made offline is sent now
   }
   else{ applyDir(); renderWelcome(); }
   if("serviceWorker" in navigator){

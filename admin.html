@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>المسجلون — استدي ميت</title>
+<style>
+  @font-face{ font-family:"Cairo"; src:url("./fonts/Cairo-variable.woff2") format("woff2"); font-weight:200 1000; font-display:swap; }
+  :root{ --bg:#f6f5f2; --card:#fff; --ink:#1d2433; --muted:#6b7280; --line:#e5e3dc; --accent:#1f6f5c; --danger:#b3261e; }
+  @media (prefers-color-scheme:dark){ :root{ --bg:#12161d; --card:#1a2029; --ink:#e8ebf0; --muted:#9aa3b2; --line:#2a3340; --accent:#4cb89d; --danger:#f2867f; } }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Cairo",system-ui,sans-serif; line-height:1.6; }
+  main{ max-width:960px; margin:0 auto; padding:24px 16px 64px; }
+  h1{ font-size:1.4rem; margin:0 0 4px; }
+  p.sub{ color:var(--muted); margin:0 0 20px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  input[type=password],input[type=search]{ width:100%; padding:12px 14px; font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; }
+  input:focus-visible,button:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  button{ font:inherit; cursor:pointer; padding:11px 18px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  button.primary{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.link{ border:none; background:none; padding:4px 8px; color:var(--danger); }
+  .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .row > input{ flex:1; min-width:180px; }
+  #msg{ min-height:1.6em; margin:10px 0 0; color:var(--danger); }
+  #bar{ margin:18px 0 12px; }
+  .count{ color:var(--muted); margin-inline-start:auto; }
+  .wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+  table{ border-collapse:collapse; width:100%; min-width:640px; }
+  th,td{ padding:10px 12px; text-align:start; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th{ color:var(--muted); font-weight:600; font-size:.85rem; }
+  tr:last-child td{ border-bottom:none; }
+  td.ltr{ direction:ltr; text-align:end; }
+  .empty{ padding:28px; text-align:center; color:var(--muted); }
+  [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>المسجلون في استدي ميت</h1>
+  <p class="sub">هذه الصفحة لصاحب التطبيق فقط.</p>
+
+  <section class="card" id="login">
+    <label for="key" style="display:block; margin-bottom:8px;">كلمة سر الإدارة</label>
+    <div class="row">
+      <input type="password" id="key" autocomplete="current-password">
+      <button class="primary" id="go" type="button">دخول</button>
+    </div>
+    <p id="msg" role="alert"></p>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="row" id="bar">
+      <input type="search" id="q" placeholder="ابحث بالاسم أو الرقم">
+      <button id="csv" type="button">تصدير Excel</button>
+      <button id="out" type="button">خروج</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="wrap">
+      <table>
+        <thead><tr><th>الاسم</th><th>الجوال</th><th>الجامعة</th><th>التخصص</th><th>المستوى</th><th>تاريخ التسجيل</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>لا يوجد مسجلون بعد.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var KEY_NAME = "sm_admin_key";
+  var $ = function(id){ return document.getElementById(id); };
+  var key = "", users = [];
+
+  function store(v){ try{ if(v) sessionStorage.setItem(KEY_NAME, v); else sessionStorage.removeItem(KEY_NAME); }catch(e){} }
+  function stored(){ try{ return sessionStorage.getItem(KEY_NAME) || ""; }catch(e){ return ""; } }
+  function say(t){ $("msg").textContent = t || ""; }
+
+  function api(path, opts){
+    opts = opts || {};
+    opts.headers = Object.assign({ "Authorization": "Bearer " + key }, opts.headers || {});
+    return fetch(path, opts);
+  }
+
+  function fmtDate(iso){
+    var d = new Date(iso); if(isNaN(d)) return "";
+    return d.toLocaleDateString("ar-SA-u-nu-latn", { year:"numeric", month:"2-digit", day:"2-digit" });
+  }
+
+  function cell(tr, text, cls){
+    var td = document.createElement("td"); td.textContent = text || ""; if(cls) td.className = cls; tr.appendChild(td); return td;
+  }
+
+  function draw(){
+    var q = $("q").value.trim().toLowerCase();
+    var list = users.filter(function(u){
+      return !q || (u.name || "").toLowerCase().indexOf(q) > -1 || (u.phone || "").indexOf(q) > -1;
+    });
+    var body = $("rows"); body.textContent = "";
+    list.forEach(function(u){
+      var tr = document.createElement("tr");
+      cell(tr, u.name); cell(tr, u.phone, "ltr"); cell(tr, u.university); cell(tr, u.major); cell(tr, u.level); cell(tr, fmtDate(u.created_at));
+      var td = document.createElement("td"), b = document.createElement("button");
+      b.type = "button"; b.className = "link"; b.textContent = "حذف";
+      b.addEventListener("click", function(){ remove(u); });
+      td.appendChild(b); tr.appendChild(td); body.appendChild(tr);
+    });
+    $("empty").hidden = list.length > 0;
+    $("count").textContent = users.length + " مسجّل";
+  }
+
+  function load(){
+    say("");
+    return api("/api/admin/users").then(function(r){
+      if(r.status === 401){ store(""); throw new Error("كلمة السر غير صحيحة."); }
+      if(r.status === 503) throw new Error("لم تُضبط كلمة سر الإدارة بعد في Cloudflare.");
+      if(!r.ok) throw new Error("تعذّر تحميل القائمة. حاول بعد قليل.");
+      return r.json();
+    }).then(function(d){
+      users = d.users || []; $("login").hidden = true; $("panel").hidden = false; draw();
+    });
+  }
+
+  function remove(u){
+    if(!confirm("حذف " + u.name + " نهائيًا؟")) return;
+    api("/api/admin/users/" + u.id, { method:"DELETE" }).then(function(r){
+      if(!r.ok) throw 0;
+      users = users.filter(function(x){ return x.id !== u.id; }); draw();
+    }).catch(function(){ alert("تعذّر الحذف."); });
+  }
+
+  /* Excel: a UTF-8 byte-order mark so Arabic opens correctly, phone written as ="…" so it
+     stays text, and any name starting with = + - @ is neutralised against formula injection. */
+  function csvText(v){
+    v = String(v == null ? "" : v);
+    if(/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+    return '"' + v.replace(/"/g, '""') + '"';
+  }
+  function exportCsv(){
+    var head = ["الاسم","الجوال","الجامعة","الكلية","التخصص","المستوى","اللغة","المنتج","تاريخ التسجيل","تاريخ الموافقة"];
+    var lines = [head.map(csvText).join(",")];
+    users.forEach(function(u){
+      lines.push([
+        csvText(u.name), '="' + String(u.phone || "").replace(/[^+\d]/g, "") + '"',
+        csvText(u.university), csvText(u.college), csvText(u.major), csvText(u.level),
+        csvText(u.lang), csvText(u.product), csvText(u.created_at), csvText(u.consent_at)
+      ].join(","));
+    });
+    var blob = new Blob(["﻿" + lines.join("\r\n")], { type:"text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "studymate-users.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  function enter(){
+    key = $("key").value || stored();
+    if(!key){ say("اكتب كلمة السر."); return; }
+    load().then(function(){ store(key); $("key").value = ""; }).catch(function(e){ say(e && e.message ? e.message : "تعذّر الاتصال. تحقق من الإنترنت."); });
+  }
+
+  $("go").addEventListener("click", enter);
+  $("key").addEventListener("keydown", function(e){ if(e.key === "Enter") enter(); });
+  $("q").addEventListener("input", draw);
+  $("csv").addEventListener("click", exportCsv);
+  $("out").addEventListener("click", function(){ store(""); key = ""; users = []; $("panel").hidden = true; $("login").hidden = false; });
+
+  if(stored()){ key = stored(); load().catch(function(){ $("login").hidden = false; }); }
+})();
+</script>
+</body>
+</html>
