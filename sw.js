@@ -21,9 +21,9 @@
       nothing. A new BUILD stamp still forces a fresh copy, per rule 1.
 */
 
-const BUILD = "2026-12-10-01";
+const BUILD = "2026-12-10-02";
 const CACHE = `studymate-${BUILD}`;
-const SHELL = ["./", "./index.html", "./course-data.js", "./math105.js", "./vendor/katex/katex.min.css", "./vendor/katex/katex.min.js", "./vendor/katex/auto-render.min.js", "./fonts/Cairo-variable.woff2", "./fonts/NotoKufiArabic-arabic.woff2"];
+const SHELL = ["./", "./index.html", "./course-data.js", "./math105.js", "./legal.html", "./vendor/katex/katex.min.css", "./vendor/katex/katex.min.js", "./vendor/katex/auto-render.min.js", "./fonts/Cairo-variable.woff2", "./fonts/NotoKufiArabic-arabic.woff2"];
 
 self.addEventListener("install", (event)=>{
   event.waitUntil(
