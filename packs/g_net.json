@@ -1,0 +1,2142 @@
+{
+ "id": "g_net",
+ "v": 1,
+ "title": {
+  "en": "Computer Networks",
+  "ar": "شبكات الحاسب"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Almost everything you do on a phone or laptop, from a video call to a bank app, depends on a network. Computer Networks explains how billions of machines with different hardware can still exchange data reliably, and why the Internet scales. It replaces the feeling of magic with a small set of ideas you can calculate with.",
+    "ar": "كل ما تفعله تقريبًا على الهاتف أو الحاسوب، من مكالمة فيديو إلى تطبيق مصرفي، يعتمد على الشبكات. يشرح علم شبكات الحاسب كيف تستطيع مليارات الأجهزة ذات العتاد المختلف تبادل البيانات بموثوقية، ولماذا يتسع الإنترنت للنمو. ويستبدل الإحساس بالسحر بمجموعة صغيرة من الأفكار التي يمكنك الحساب بها."
+   },
+   {
+    "en": "The central tools are layering (split a hard problem into simple layers), addressing (name every device so data can find it), and sharing (many users share the same links fairly). Once you master subnetting, delay formulas and the main protocols, you can design and troubleshoot real networks.",
+    "ar": "الأدوات المركزية هي الطبقية (تقسيم المشكلة الصعبة إلى طبقات بسيطة) والعنونة (تسمية كل جهاز ليجد البيانات طريقه) والمشاركة (يتشارك مستخدمون كثيرون الوصلات نفسها بعدالة). وعندما تتقن التقسيم الفرعي وصيغ التأخير والبروتوكولات الرئيسية تستطيع تصميم الشبكات الحقيقية وإصلاح أعطالها."
+   }
+  ],
+  "where": [
+   {
+    "en": "Network engineers design campus, factory and refinery networks, ISPs run routing and DNS, cloud companies build data centres, and software engineers rely on TCP, HTTP and TLS every day. Control systems in industrial plants also use Ethernet and IP networks.",
+    "ar": "يصمم مهندسو الشبكات شبكات الحرم الجامعي والمصانع والمصافي، ويدير مزودو الخدمة التوجيه و DNS، وتبني شركات الحوسبة السحابية مراكز البيانات، ويعتمد مهندسو البرمجيات على TCP و HTTP و TLS يوميًا. كما تستخدم أنظمة التحكم في المصانع الصناعية شبكات Ethernet و IP."
+   },
+   {
+    "en": "Typical tasks: choosing a subnet plan for a building, finding why a page loads slowly, reading a firewall rule, or sizing a link. This pack trains exactly those skills with numbers.",
+    "ar": "من المهام المعتادة: اختيار خطة شبكات فرعية لمبنى، ومعرفة سبب بطء تحميل صفحة، وقراءة قاعدة جدار حماية، وتحديد حجم وصلة. وتدرّب هذه الحزمة على هذه المهارات بالأرقام."
+   }
+  ],
+  "journey": [
+   {
+    "en": "We start with the big picture (network types, layers and delay) and the bottom layers (physical media, Ethernet and switches). Then we move up through the Internet layer (IPv4 subnetting, routing, IPv6), the transport layer (TCP and UDP) and finally the application services (DNS, HTTP, DHCP and NAT), ending with the ideas of network security.",
+    "ar": "نبدأ بالصورة الكبيرة (أنواع الشبكات والطبقات والتأخير) ثم الطبقات الدنيا (الوسائط الفيزيائية وإيثرنت والمبدّلات). ثم نصعد عبر طبقة الإنترنت (التقسيم الفرعي في IPv4 والتوجيه و IPv6) فطبقة النقل (TCP و UDP) وأخيرًا خدمات التطبيق (DNS و HTTP و DHCP و NAT) وننتهي بأفكار أمن الشبكات."
+   },
+   {
+    "en": "Study tip: do the arithmetic yourself, step by step. Subnetting and delay problems are the most common exam questions, and they reward practice far more than memorisation.",
+    "ar": "نصيحة للدراسة: أجرِ العمليات الحسابية بنفسك خطوة بخطوة. فمسائل التقسيم الفرعي والتأخير هي الأكثر شيوعًا في الاختبارات، وتكافئ التدريب أكثر بكثير من الحفظ."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Network types and layers → need physical media and signals → data link (Ethernet, switches) moves frames on one LAN",
+   "ar": "أنواع الشبكات والطبقات ← تحتاج وسائط وإشارات فيزيائية ← ربط البيانات (إيثرنت والمبدّلات) ينقل الإطارات داخل شبكة محلية"
+  },
+  {
+   "en": "Ethernet and MAC addresses → many LANs must be joined → IP addressing and subnetting (CIDR)",
+   "ar": "إيثرنت وعناوين MAC ← يجب ربط شبكات محلية كثيرة ← عنونة IP والتقسيم الفرعي (CIDR)"
+  },
+  {
+   "en": "IP addresses → routers need tables → routing (longest prefix, distance vector, link state)",
+   "ar": "عناوين IP ← تحتاج الموجّهات جداول ← التوجيه (أطول بادئة ومتجه المسافة وحالة الوصلة)"
+  },
+  {
+   "en": "IPv4 shortage → NAT as a patch and IPv6 as the real fix (128-bit addresses)",
+   "ar": "نقص IPv4 ← NAT كحل مؤقت و IPv6 كحل جذري (عناوين 128 بتًّا)"
+  },
+  {
+   "en": "IP gives best-effort packets → transport adds ports, reliability and congestion control (TCP) or speed (UDP)",
+   "ar": "IP يعطي حزمًا بأفضل جهد ← النقل يضيف المنافذ والموثوقية والتحكم بالازدحام (TCP) أو السرعة (UDP)"
+  },
+  {
+   "en": "Applications need names and pages → DNS resolves names → HTTP fetches pages over TCP → DHCP gives hosts their addresses",
+   "ar": "التطبيقات تحتاج أسماء وصفحات ← DNS يحلّ الأسماء ← HTTP يجلب الصفحات عبر TCP ← DHCP يعطي المضيفات عناوينها"
+  },
+  {
+   "en": "Every layer can be attacked → security uses encryption, authentication, firewalls and TLS → leads to secure networks and cyber security",
+   "ar": "كل طبقة يمكن مهاجمتها ← يستخدم الأمن التشفير والمصادقة وجدران الحماية و TLS ← يقود إلى شبكات آمنة وأمن سيبراني"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Network types and the layered models (OSI and TCP/IP)",
+    "ar": "أنواع الشبكات والنماذج الطبقية (OSI و TCP/IP)"
+   },
+   "idea": [
+    {
+     "en": "A computer network is a set of devices that exchange data over shared links. Networks are classified by reach: a PAN covers a person, a LAN a building or campus, a MAN a city, and a WAN countries or the whole world. The Internet is a network of networks joined by routers.",
+     "ar": "الشبكة (network) مجموعة أجهزة تتبادل البيانات عبر وصلات مشتركة. وتُصنَّف حسب المدى: PAN لشخص واحد، و LAN لمبنى أو حرم جامعي، و MAN لمدينة، و WAN لدول أو للعالم كله. والإنترنت هو شبكة من الشبكات تربط بينها أجهزة التوجيه (routers)."
+    },
+    {
+     "en": "Because the job is huge, we cut it into layers. Each layer solves one problem and offers a simple service to the layer above, hiding how it works. This is like posting a letter: you write it, the post office sorts it, a truck carries it, and none of them needs to know the others' details.",
+     "ar": "ولأن المهمة ضخمة نقسمها إلى طبقات (layers). كل طبقة تحل مشكلة واحدة وتقدم خدمة بسيطة للطبقة التي فوقها وتُخفي تفاصيل عملها. وهذا مثل إرسال خطاب بالبريد: أنت تكتبه، ومكتب البريد يفرزه، وشاحنة تنقله، ولا يحتاج أحدهم إلى تفاصيل الآخر."
+    },
+    {
+     "en": "Two models are used. The OSI model has seven layers and is mainly a teaching reference. The TCP/IP model has four or five layers and is what the Internet actually runs.",
+     "ar": "هناك نموذجان. نموذج OSI له سبع طبقات ويُستخدم أساسًا مرجعًا تعليميًا. ونموذج TCP/IP له أربع أو خمس طبقات وهو ما يعمل به الإنترنت فعلًا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "OSI from top to bottom: 7 Application, 6 Presentation, 5 Session, 4 Transport, 3 Network, 2 Data link, 1 Physical. The five-layer TCP/IP model merges the top three into one Application layer: Application, Transport, Network (Internet), Data link, Physical.",
+     "ar": "طبقات OSI من الأعلى إلى الأسفل: 7 التطبيق، 6 العرض، 5 الجلسة، 4 النقل، 3 الشبكة، 2 ربط البيانات، 1 الفيزيائية. ونموذج TCP/IP ذو الخمس طبقات يدمج الثلاث العليا في طبقة تطبيق واحدة: التطبيق، النقل، الشبكة (الإنترنت)، ربط البيانات، الفيزيائية."
+    },
+    {
+     "en": "Encapsulation: going down, each layer adds its own header (the data link layer also adds a trailer). The data unit is called a message at the application layer, a segment (TCP) or datagram (UDP) at transport, a packet at network, a frame at data link, and bits at physical. The receiver removes headers going up.",
+     "ar": "التغليف (encapsulation): عند النزول تضيف كل طبقة ترويستها (header) وتضيف طبقة ربط البيانات أيضًا ذيلًا (trailer). وتُسمّى وحدة البيانات رسالة في التطبيق، ومقطعًا (segment) في TCP أو datagram في UDP عند النقل، وحزمة (packet) في الشبكة، وإطارًا (frame) في ربط البيانات، وبتات (bits) في الفيزيائية. والمستقبل ينزع الترويسات عند الصعود."
+    },
+    {
+     "en": "Total delay on one link = processing + queuing + transmission + propagation. Transmission delay is $d_{trans}=L/R$ (packet length in bits over link rate in bit/s). Propagation delay is $d_{prop}=d/s$ (distance over signal speed, about $2\\times10^{8}\\ \\mathrm{m/s}$ in cable or fibre).",
+     "ar": "التأخير الكلي على وصلة واحدة = معالجة + انتظار في الطابور + إرسال + انتشار. تأخير الإرسال (transmission) هو $d_{trans}=L/R$ أي طول الحزمة بالبتات مقسومًا على معدل الوصلة بالبت/ث. وتأخير الانتشار (propagation) هو $d_{prop}=d/s$ أي المسافة على سرعة الإشارة، وهي نحو $2\\times10^{8}\\ \\mathrm{m/s}$ في الكابل والألياف."
+    }
+   ],
+   "why": [
+    {
+     "en": "Layering works because each layer only talks to the same layer on the other machine (a peer protocol) and uses the layer below through a fixed interface. So we can replace Wi-Fi by Ethernet, or IPv4 by IPv6, without rewriting the web browser. The cost is some header overhead and a little duplicated work.",
+     "ar": "تنجح الطبقية لأن كل طبقة تتحدث فقط مع الطبقة المناظرة لها في الجهاز الآخر (بروتوكول ندّي) وتستخدم ما تحتها عبر واجهة ثابتة. لذلك يمكن استبدال Wi-Fi بـ Ethernet أو IPv4 بـ IPv6 دون إعادة كتابة المتصفح. والثمن هو بعض الترويسات الإضافية وقليل من التكرار."
+    },
+    {
+     "en": "The delay formula is simple conservation of time: a packet must first be pushed onto the wire bit by bit (transmission), then the first bit travels along the wire (propagation). They are different: a faster link shortens transmission, but never propagation.",
+     "ar": "صيغة التأخير تعبّر عن الزمن ببساطة: يجب أولًا دفع الحزمة على السلك بتًّا بتًّا (الإرسال)، ثم تنتقل البتة الأولى على طول السلك (الانتشار). وهما مختلفان: الوصلة الأسرع تقلل الإرسال ولا تقلل الانتشار أبدًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 12 MB file (take 1 MB = $10^{6}$ bytes) is sent over one 100 Mbit/s link of length 2000 km. Signal speed is $2\\times10^{8}\\ \\mathrm{m/s}$. Ignore processing, queuing and headers, and treat the file as one block. Find the time until the last bit arrives.",
+      "ar": "يُرسل ملف حجمه 12 MB (اعتبر 1 MB = $10^{6}$ بايت) عبر وصلة واحدة 100 Mbit/s وطولها 2000 km، وسرعة الإشارة $2\\times10^{8}\\ \\mathrm{m/s}$. أهمل المعالجة والطوابير والترويسات واعتبر الملف كتلة واحدة. أوجد الزمن حتى تصل آخر بتة."
+     },
+     "steps": [
+      {
+       "en": "Convert to bits: $L=12\\times10^{6}\\ \\mathrm{B}\\times8=96\\times10^{6}\\ \\mathrm{bit}$.",
+       "ar": "حوّل إلى بتات: $L=12\\times10^{6}\\ \\mathrm{B}\\times8=96\\times10^{6}\\ \\mathrm{bit}$."
+      },
+      {
+       "en": "Transmission delay: $d_{trans}=L/R=96\\times10^{6}\\ \\mathrm{bit}\\,/\\,100\\times10^{6}\\ \\mathrm{bit/s}=0.96\\ \\mathrm{s}$.",
+       "ar": "تأخير الإرسال: $d_{trans}=L/R=96\\times10^{6}\\ \\mathrm{bit}\\,/\\,100\\times10^{6}\\ \\mathrm{bit/s}=0.96\\ \\mathrm{s}$."
+      },
+      {
+       "en": "Propagation delay: $d_{prop}=2\\times10^{6}\\ \\mathrm{m}\\,/\\,2\\times10^{8}\\ \\mathrm{m/s}=0.01\\ \\mathrm{s}$.",
+       "ar": "تأخير الانتشار: $d_{prop}=2\\times10^{6}\\ \\mathrm{m}\\,/\\,2\\times10^{8}\\ \\mathrm{m/s}=0.01\\ \\mathrm{s}$."
+      },
+      {
+       "en": "The last bit leaves the sender at $0.96\\ \\mathrm{s}$ and needs $0.01\\ \\mathrm{s}$ more to arrive, so the total is $0.96+0.01=0.97\\ \\mathrm{s}$.",
+       "ar": "تغادر آخر بتة المرسل عند $0.96\\ \\mathrm{s}$ وتحتاج $0.01\\ \\mathrm{s}$ إضافية لتصل، فالمجموع $0.96+0.01=0.97\\ \\mathrm{s}$."
+      }
+     ],
+     "ans": {
+      "en": "$0.97\\ \\mathrm{s}$ (transmission dominates here).",
+      "ar": "$0.97\\ \\mathrm{s}$ (يهيمن زمن الإرسال هنا)."
+     }
+    },
+    {
+     "q": {
+      "en": "An application sends 1000 bytes of data. TCP adds a 20-byte header, IP adds a 20-byte header, and Ethernet adds a 14-byte header and a 4-byte trailer. How large is the frame, and what fraction of it is useful data?",
+      "ar": "يرسل تطبيق 1000 بايت من البيانات. يضيف TCP ترويسة 20 بايت، ويضيف IP ترويسة 20 بايت، ويضيف Ethernet ترويسة 14 بايت وذيلًا 4 بايت. ما حجم الإطار وما نسبة البيانات المفيدة فيه؟"
+     },
+     "steps": [
+      {
+       "en": "Application data goes down to transport: the TCP segment is $20+1000=1020\\ \\mathrm{B}$.",
+       "ar": "تنزل بيانات التطبيق إلى النقل: مقطع TCP حجمه $20+1000=1020\\ \\mathrm{B}$."
+      },
+      {
+       "en": "Network layer adds 20 B: the IP packet is $1020+20=1040\\ \\mathrm{B}$.",
+       "ar": "تضيف طبقة الشبكة 20 B: حزمة IP حجمها $1020+20=1040\\ \\mathrm{B}$."
+      },
+      {
+       "en": "Data link adds 14 B header and 4 B trailer: the frame is $1040+14+4=1058\\ \\mathrm{B}$.",
+       "ar": "تضيف طبقة ربط البيانات ترويسة 14 B وذيلًا 4 B: الإطار $1040+14+4=1058\\ \\mathrm{B}$."
+      },
+      {
+       "en": "Efficiency $=1000/1058\\approx0.945$, so about $94.5\\%$ is useful data and $5.5\\%$ is overhead.",
+       "ar": "الكفاءة $=1000/1058\\approx0.945$ أي نحو $94.5\\%$ بيانات مفيدة و $5.5\\%$ ترويسات."
+      }
+     ],
+     "ans": {
+      "en": "Frame $=1058\\ \\mathrm{B}$; efficiency $\\approx94.5\\%$.",
+      "ar": "الإطار $=1058\\ \\mathrm{B}$ والكفاءة $\\approx94.5\\%$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "\"A faster link always cuts the whole delay by the same factor.\"",
+      "ar": "\"الوصلة الأسرع تقلل التأخير كله بالنسبة نفسها دائمًا.\""
+     },
+     "cause": {
+      "en": "Students mix up transmission delay (depends on rate) with propagation delay (depends on distance).",
+      "ar": "يخلط الطلاب بين تأخير الإرسال (يعتمد على المعدل) وتأخير الانتشار (يعتمد على المسافة)."
+     },
+     "right": {
+      "en": "Upgrading the rate only shrinks $L/R$. The $d/s$ term stays the same, so small packets over long links are dominated by propagation.",
+      "ar": "رفع المعدل يصغّر $L/R$ فقط، أما الحد $d/s$ فيبقى كما هو، فالحزم الصغيرة على الوصلات الطويلة يهيمن عليها الانتشار."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Mixing bytes and bits: using $L=1500$ with $R$ in bit/s.",
+      "ar": "خلط البايت بالبت: استخدام $L=1500$ مع $R$ بالبت/ث."
+     },
+     "cause": {
+      "en": "File sizes are quoted in bytes but link rates in bits per second.",
+      "ar": "أحجام الملفات تُذكر بالبايت ومعدلات الوصلات بالبت في الثانية."
+     },
+     "right": {
+      "en": "Multiply bytes by 8 first: $1500\\ \\mathrm{B}=12000\\ \\mathrm{bit}$. Also remember that rates use powers of ten ($1\\ \\mathrm{Mbit/s}=10^{6}\\ \\mathrm{bit/s}$).",
+      "ar": "اضرب البايتات في 8 أولًا: $1500\\ \\mathrm{B}=12000\\ \\mathrm{bit}$. وتذكّر أن المعدلات تستخدم قوى العشرة ($1\\ \\mathrm{Mbit/s}=10^{6}\\ \\mathrm{bit/s}$)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "\"The OSI model is what the Internet uses, so there are always seven layers in practice.\"",
+      "ar": "\"نموذج OSI هو ما يستخدمه الإنترنت، فهناك دائمًا سبع طبقات عمليًا.\""
+     },
+     "cause": {
+      "en": "OSI is taught heavily, so it is mistaken for the real protocol suite.",
+      "ar": "يُدرَّس OSI كثيرًا فيُظن أنه مجموعة البروتوكولات الفعلية."
+     },
+     "right": {
+      "en": "The Internet runs TCP/IP. OSI is a reference model; presentation and session functions are usually handled inside the application.",
+      "ar": "الإنترنت يعمل بـ TCP/IP، و OSI نموذج مرجعي، ووظائف العرض والجلسة تُنفَّذ عادةً داخل التطبيق."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Physical layer and transmission media",
+    "ar": "الطبقة الفيزيائية ووسائط النقل"
+   },
+   "idea": [
+    {
+     "en": "The physical layer turns bits into signals that travel through a medium: electrical pulses on copper, light pulses in glass fibre, or radio waves in air. It cares only about voltages, wavelengths, connectors and timing, not about the meaning of the bits.",
+     "ar": "تحوّل الطبقة الفيزيائية (physical layer) البتات إلى إشارات تنتقل عبر وسط: نبضات كهربائية على النحاس أو نبضات ضوئية في الألياف الزجاجية أو موجات راديو في الهواء. وهي تهتم بالجهود والأطوال الموجية والموصلات والتوقيت فقط، لا بمعنى البتات."
+    },
+    {
+     "en": "Media differ in speed, distance, cost and noise immunity. Twisted pair (UTP, e.g. Cat 5e/6) is cheap and used inside buildings, usually up to 100 m per segment. Coaxial cable is shielded and used in cable TV networks. Fibre has very high bandwidth, low loss and immunity to electrical noise, so it carries backbone and long-distance traffic.",
+     "ar": "تختلف الوسائط في السرعة والمسافة والتكلفة والمناعة ضد الضجيج. الزوج المجدول (UTP مثل Cat 5e/6) رخيص ويُستخدم داخل المباني عادةً حتى 100 م للمقطع الواحد. والكابل المحوري مغلف ويُستخدم في شبكات التلفزيون. أما الألياف فسعتها كبيرة جدًا وفقدها قليل ولا تتأثر بالضجيج الكهربائي، لذا تحمل الحركة الأساسية والمسافات الطويلة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Nyquist limit for a noiseless channel of bandwidth $B$ (Hz) using $M$ signal levels: $C_{max}=2B\\log_2 M$ bit/s.",
+     "ar": "حد نيكويست لقناة بلا ضجيج عرض نطاقها $B$ (Hz) وتستخدم $M$ مستوى إشارة: $C_{max}=2B\\log_2 M$ بت/ث."
+    },
+    {
+     "en": "Shannon limit for a noisy channel: $C=B\\log_2(1+\\mathrm{SNR})$ bit/s, where SNR is a plain power ratio. If SNR is given in decibels, convert first: $\\mathrm{SNR}=10^{\\mathrm{SNR_{dB}}/10}$.",
+     "ar": "حد شانون لقناة فيها ضجيج: $C=B\\log_2(1+\\mathrm{SNR})$ بت/ث حيث SNR نسبة قدرة عادية. وإذا أُعطيت بالديسيبل فحوّلها أولًا: $\\mathrm{SNR}=10^{\\mathrm{SNR_{dB}}/10}$."
+    },
+    {
+     "en": "Both limits are upper bounds for an ideal system. The real rate is the smaller of what the signalling gives (Nyquist) and what the noise allows (Shannon).",
+     "ar": "الحدّان سقفان نظريان لنظام مثالي. والمعدل الفعلي هو الأصغر بين ما تسمح به الإشارة (نيكويست) وما يسمح به الضجيج (شانون)."
+    }
+   ],
+   "why": [
+    {
+     "en": "Nyquist: a channel of bandwidth $B$ can carry at most $2B$ independent symbols per second, otherwise symbols smear into each other (inter-symbol interference). Each symbol with $M$ levels carries $\\log_2 M$ bits. Shannon adds noise: levels closer than the noise cannot be told apart, so more power relative to noise (higher SNR) allows more usable levels, but only logarithmically.",
+     "ar": "نيكويست: القناة بعرض نطاق $B$ تحمل على الأكثر $2B$ رمزًا مستقلًا في الثانية، وإلا تداخلت الرموز ببعضها (inter-symbol interference). وكل رمز بـ $M$ مستوى يحمل $\\log_2 M$ بت. ويضيف شانون الضجيج: المستويات الأقرب من الضجيج لا يمكن تمييزها، فزيادة القدرة نسبة للضجيج (SNR أعلى) تتيح مستويات أكثر لكن بصورة لوغاريتمية فقط."
+    },
+    {
+     "en": "This is why doubling the power does not double the speed: it adds only about $B$ bit/s (one extra bit per second per hertz of bandwidth) at high SNR. Widening the bandwidth is far more powerful, which is why fibre and modern Wi-Fi use wide channels.",
+     "ar": "ولهذا لا تضاعف مضاعفة القدرة السرعة: فهي تضيف نحو $B$ بت/ث فقط (بت واحد في الثانية لكل هرتز من عرض النطاق) عند SNR عالٍ. أما توسيع النطاق فأقوى بكثير، ولهذا تستخدم الألياف و Wi-Fi الحديثة قنوات عريضة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A noiseless channel has bandwidth $4\\ \\mathrm{kHz}$ and the transmitter uses 8 signal levels. What is the maximum bit rate?",
+      "ar": "قناة بلا ضجيج عرض نطاقها $4\\ \\mathrm{kHz}$ والمرسل يستخدم 8 مستويات إشارة. ما أقصى معدل بتات؟"
+     },
+     "steps": [
+      {
+       "en": "Noiseless channel, so use Nyquist: $C=2B\\log_2 M$.",
+       "ar": "القناة بلا ضجيج فنستخدم نيكويست: $C=2B\\log_2 M$."
+      },
+      {
+       "en": "Bits per symbol: $\\log_2 8=3$.",
+       "ar": "عدد البتات لكل رمز: $\\log_2 8=3$."
+      },
+      {
+       "en": "$C=2\\times4000\\ \\mathrm{Hz}\\times3=24000\\ \\mathrm{bit/s}$.",
+       "ar": "نعوّض فنحصل على $C=2\\times4000\\ \\mathrm{Hz}\\times3=24000\\ \\mathrm{bit/s}$."
+      }
+     ],
+     "ans": {
+      "en": "$24\\ \\mathrm{kbit/s}$",
+      "ar": "أقصى معدل هو $24\\ \\mathrm{kbit/s}$"
+     }
+    },
+    {
+     "q": {
+      "en": "A telephone line has bandwidth $3\\ \\mathrm{kHz}$ and SNR of $30\\ \\mathrm{dB}$. Find the Shannon capacity.",
+      "ar": "خط هاتف عرض نطاقه $3\\ \\mathrm{kHz}$ ونسبة SNR له $30\\ \\mathrm{dB}$. أوجد سعة شانون."
+     },
+     "steps": [
+      {
+       "en": "Convert decibels to a ratio: $\\mathrm{SNR}=10^{30/10}=10^{3}=1000$.",
+       "ar": "حوّل الديسيبل إلى نسبة: $\\mathrm{SNR}=10^{30/10}=10^{3}=1000$."
+      },
+      {
+       "en": "Insert in Shannon's formula: $C=3000\\log_2(1+1000)=3000\\log_2 1001$.",
+       "ar": "عوّض في صيغة شانون: $C=3000\\log_2(1+1000)=3000\\log_2 1001$."
+      },
+      {
+       "en": "Since $\\log_2 1001\\approx9.967$, we get $C\\approx3000\\times9.967\\approx29900\\ \\mathrm{bit/s}$.",
+       "ar": "وبما أن $\\log_2 1001\\approx9.967$ فإن $C\\approx3000\\times9.967\\approx29900\\ \\mathrm{bit/s}$."
+      },
+      {
+       "en": "So no coding scheme can exceed about $30\\ \\mathrm{kbit/s}$ on this line, which is the same order as the speeds telephone modems reached (tens of kbit/s).",
+       "ar": "فلا يمكن لأي ترميز تجاوز نحو $30\\ \\mathrm{kbit/s}$ على هذا الخط، وهذا من رتبة السرعات التي بلغتها مودمات الاتصال الهاتفي (عشرات الكيلوبت في الثانية)."
+      }
+     ],
+     "ans": {
+      "en": "$C\\approx29.9\\ \\mathrm{kbit/s}$",
+      "ar": "سعة القناة نحو $C\\approx29.9\\ \\mathrm{kbit/s}$"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Putting $\\mathrm{SNR}=30$ directly into $\\log_2(1+\\mathrm{SNR})$ when the problem says $30\\ \\mathrm{dB}$.",
+      "ar": "وضع $\\mathrm{SNR}=30$ مباشرة في $\\log_2(1+\\mathrm{SNR})$ عندما يقول السؤال $30\\ \\mathrm{dB}$."
+     },
+     "cause": {
+      "en": "The number 30 looks like a ratio and the unit is overlooked.",
+      "ar": "الرقم 30 يبدو نسبة فتُهمل الوحدة."
+     },
+     "right": {
+      "en": "Decibels are logarithmic: $30\\ \\mathrm{dB}$ means a ratio of $1000$, giving a capacity about twice as large ($\\log_2 1001\\approx 9.97$ against $\\log_2 31\\approx 4.95$).",
+      "ar": "الديسيبل لوغاريتمي: $30\\ \\mathrm{dB}$ تعني نسبة $1000$، فتصبح السعة أكبر بنحو الضعف ($\\log_2 1001\\approx 9.97$ مقابل $\\log_2 31\\approx 4.95$)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using Nyquist on a noisy line and claiming any number of levels is possible.",
+      "ar": "استخدام نيكويست على خط فيه ضجيج والادعاء بإمكان أي عدد مستويات."
+     },
+     "cause": {
+      "en": "The formula has $M$ in it, so it seems that increasing $M$ is free.",
+      "ar": "الصيغة فيها $M$ فيبدو أن زيادته بلا ثمن."
+     },
+     "right": {
+      "en": "Noise limits how many levels the receiver can distinguish. Check both limits and take the smaller.",
+      "ar": "الضجيج يحد من عدد المستويات التي يميزها المستقبل. افحص الحدّين وخذ الأصغر."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Ethernet and switching",
+    "ar": "إيثرنت والتبديل (Ethernet and switching)"
+   },
+   "idea": [
+    {
+     "en": "Ethernet is the dominant LAN technology. Every network card has a 48-bit MAC address (written like 00:1A:2B:3C:4D:5E) that identifies it on the local link. Ethernet moves frames between devices that are on the same LAN, using MAC addresses, not IP addresses.",
+     "ar": "إيثرنت هي تقنية الشبكات المحلية السائدة. لكل بطاقة شبكة عنوان MAC من 48 بتًا (يُكتب مثل 00:1A:2B:3C:4D:5E) يحدد هويتها على الوصلة المحلية. وتنقل إيثرنت الإطارات بين الأجهزة في الشبكة المحلية نفسها باستخدام عناوين MAC لا عناوين IP."
+    },
+    {
+     "en": "Old Ethernet used a shared cable or a hub that repeats every bit to every port, so all stations compete (one collision domain). A modern switch is smarter: it learns which MAC address sits behind which port and forwards a frame only to the right port.",
+     "ar": "كانت إيثرنت القديمة تستخدم كابلًا مشتركًا أو موزّعًا (hub) يكرر كل بتة إلى جميع المنافذ، فتتنافس كل المحطات (نطاق تصادم واحد). أما المبدّل (switch) الحديث فأذكى: يتعلم أي عنوان MAC خلف أي منفذ ويرسل الإطار إلى المنفذ الصحيح فقط."
+    }
+   ],
+   "rule": [
+    {
+     "en": "An Ethernet frame holds: destination MAC (6 B), source MAC (6 B), type (2 B), payload (46 to 1500 B), and FCS checksum (4 B). The minimum frame is 64 B and the usual maximum payload (MTU) is 1500 B.",
+     "ar": "يحتوي إطار إيثرنت على: MAC الوجهة (6 B) و MAC المصدر (6 B) والنوع (2 B) والحمولة (46 إلى 1500 B) ومجموع الفحص FCS (4 B). أصغر إطار 64 B وأكبر حمولة معتادة (MTU) هي 1500 B."
+    },
+    {
+     "en": "Switch algorithm for each arriving frame: (1) learn: record source MAC and the arrival port in the MAC table; (2) look up the destination MAC; (3) if found on another port, forward only there; if on the same port, drop; if unknown or broadcast (FF:FF:FF:FF:FF:FF), flood to all ports except the arrival port.",
+     "ar": "خوارزمية المبدّل لكل إطار يصل: (1) تعلّم: سجّل MAC المصدر ومنفذ الوصول في جدول MAC؛ (2) ابحث عن MAC الوجهة؛ (3) إذا وُجد على منفذ آخر أرسل إليه فقط، وإذا كان على المنفذ نفسه أسقطه، وإذا كان مجهولًا أو بثًّا (FF:FF:FF:FF:FF:FF) أغرق به كل المنافذ عدا منفذ الوصول."
+    },
+    {
+     "en": "CSMA/CD (shared half-duplex Ethernet only) needs the frame to last longer than the round-trip time, so minimum frame bits $\\ge R\\cdot 2d/s$. Switched full-duplex links have no collisions and do not use CSMA/CD.",
+     "ar": "يتطلب CSMA/CD (لإيثرنت المشتركة نصف المزدوجة فقط) أن يدوم الإطار أطول من زمن الذهاب والإياب، أي أن أقل عدد بتات $\\ge R\\cdot 2d/s$. أما الوصلات المبدَّلة كاملة الازدواج فلا فيها تصادمات ولا تستخدم CSMA/CD."
+    }
+   ],
+   "why": [
+    {
+     "en": "A switch can learn because a frame always carries its sender's address: if a frame from MAC A arrives on port 1, then A must be reachable through port 1. Entries expire after minutes so that moved devices are relearned. Flooding for unknown addresses guarantees delivery while the table is still empty.",
+     "ar": "يستطيع المبدّل التعلم لأن الإطار يحمل دائمًا عنوان مرسله: فإذا وصل إطار من MAC A على المنفذ 1 فالوصول إلى A يكون عبر المنفذ 1. وتنتهي صلاحية المدخلات بعد دقائق ليعاد تعلم الأجهزة المنقولة. والإغراق للعناوين المجهولة يضمن التسليم أثناء كون الجدول فارغًا."
+    },
+    {
+     "en": "For CSMA/CD, a sender must still be transmitting when a collision signal returns, otherwise it would think the frame got through. At $10\\ \\mathrm{Mbit/s}$ the 512-bit minimum gives a slot time of $51.2\\ \\mu\\mathrm{s}$; that is why the minimum frame is 64 bytes.",
+     "ar": "في CSMA/CD يجب أن يظل المرسل يرسل عند عودة إشارة التصادم، وإلا ظن أن الإطار نجح. وعند $10\\ \\mathrm{Mbit/s}$ تعطي الـ 512 بتًّا زمن فتحة $51.2\\ \\mu\\mathrm{s}$، ولهذا كان أصغر إطار 64 بايت."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 4-port switch has an empty MAC table. Host A is on port 1, B on port 2, C on port 3, D on port 4. Frames are sent in order: (1) A to B, (2) B to A, (3) C to B. On which ports is each frame sent out?",
+      "ar": "مبدّل بأربعة منافذ وجدول MAC فارغ. المضيف A على المنفذ 1 و B على 2 و C على 3 و D على 4. تُرسل الإطارات بالترتيب: (1) من A إلى B، (2) من B إلى A، (3) من C إلى B. إلى أي منافذ يُرسل كل إطار؟"
+     },
+     "steps": [
+      {
+       "en": "Frame 1 arrives on port 1: learn $A\\to$ port 1. The destination B is unknown, so flood to ports 2, 3, 4.",
+       "ar": "يصل الإطار 1 على المنفذ 1: تعلّم $A\\to$ المنفذ 1. الوجهة B مجهولة، فيُغرَق إلى المنافذ 2 و 3 و 4."
+      },
+      {
+       "en": "Frame 2 arrives on port 2: learn $B\\to$ port 2. The destination A is known (port 1), so send only out of port 1.",
+       "ar": "يصل الإطار 2 على المنفذ 2: تعلّم $B\\to$ المنفذ 2. الوجهة A معروفة (المنفذ 1) فيُرسل إلى المنفذ 1 فقط."
+      },
+      {
+       "en": "Frame 3 arrives on port 3: learn $C\\to$ port 3. The destination B is known (port 2), so send only out of port 2.",
+       "ar": "يصل الإطار 3 على المنفذ 3: تعلّم $C\\to$ المنفذ 3. الوجهة B معروفة (المنفذ 2) فيُرسل إلى المنفذ 2 فقط."
+      },
+      {
+       "en": "Host D never sees frames 2 and 3, which shows why a switch isolates traffic and improves privacy and capacity compared with a hub.",
+       "ar": "المضيف D لا يرى الإطارين 2 و 3 أبدًا، وهذا يبيّن أن المبدّل يعزل الحركة ويحسّن الخصوصية والسعة مقارنة بالموزّع."
+      }
+     ],
+     "ans": {
+      "en": "Frame 1: ports 2, 3, 4. Frame 2: port 1. Frame 3: port 2.",
+      "ar": "الإطار 1: المنافذ 2 و 3 و 4. الإطار 2: المنفذ 1. الإطار 3: المنفذ 2."
+     }
+    },
+    {
+     "q": {
+      "en": "In half-duplex CSMA/CD Ethernet at $10\\ \\mathrm{Mbit/s}$ the minimum frame is 512 bits. Assuming signal speed $2\\times10^{8}\\ \\mathrm{m/s}$ and ignoring repeater delays, what is the largest end-to-end cable length for which collisions are always detected?",
+      "ar": "في إيثرنت CSMA/CD نصف مزدوجة عند $10\\ \\mathrm{Mbit/s}$ أصغر إطار 512 بتًّا. بافتراض سرعة الإشارة $2\\times10^{8}\\ \\mathrm{m/s}$ وإهمال تأخير المكررات، ما أكبر طول كابل بين الطرفين تُكتشف عنده التصادمات دائمًا؟"
+     },
+     "steps": [
+      {
+       "en": "Time to send the minimum frame: $T=512\\ \\mathrm{bit}/10\\times10^{6}\\ \\mathrm{bit/s}=51.2\\ \\mu\\mathrm{s}$.",
+       "ar": "زمن إرسال أصغر إطار: $T=512\\ \\mathrm{bit}/10\\times10^{6}\\ \\mathrm{bit/s}=51.2\\ \\mu\\mathrm{s}$."
+      },
+      {
+       "en": "The round trip must fit inside it: $2d/s\\le T$.",
+       "ar": "يجب أن يتسع الذهاب والإياب فيه: $2d/s\\le T$."
+      },
+      {
+       "en": "So $d\\le sT/2=2\\times10^{8}\\times51.2\\times10^{-6}/2=5120\\ \\mathrm{m}$.",
+       "ar": "إذن $d\\le sT/2=2\\times10^{8}\\times51.2\\times10^{-6}/2=5120\\ \\mathrm{m}$."
+      },
+      {
+       "en": "Real standards allow a much shorter network because repeaters and electronics add delay; this idealised value is an upper bound.",
+       "ar": "تسمح المعايير الفعلية بشبكة أقصر بكثير لأن المكررات والإلكترونيات تضيف تأخيرًا؛ فهذه القيمة المثالية سقف أعلى."
+      }
+     ],
+     "ans": {
+      "en": "$d_{max}=5120\\ \\mathrm{m}$ (idealised upper bound).",
+      "ar": "$d_{max}=5120\\ \\mathrm{m}$ (سقف مثالي)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "\"The destination MAC address in a frame stays the same from my laptop to a web server on another continent.\"",
+      "ar": "\"عنوان MAC للوجهة في الإطار يبقى نفسه من حاسوبي إلى خادم ويب في قارة أخرى.\""
+     },
+     "cause": {
+      "en": "Students confuse the end-to-end IP address with the hop-by-hop MAC address.",
+      "ar": "يخلط الطلاب بين عنوان IP الشامل وعنوان MAC الخاص بكل قفزة."
+     },
+     "right": {
+      "en": "The IP addresses stay the same end to end, while MAC addresses are rewritten at every router: each link has its own frame.",
+      "ar": "عناوين IP تبقى كما هي من الطرف إلى الطرف، أما عناوين MAC فتُعاد كتابتها عند كل جهاز توجيه، فلكل وصلة إطارها الخاص."
+     }
+    },
+    {
+     "wrong": {
+      "en": "\"A switch learns the destination MAC from the frame.\"",
+      "ar": "\"المبدّل يتعلم MAC الوجهة من الإطار.\""
+     },
+     "cause": {
+      "en": "Mixing up learning (uses the source address) with forwarding (uses the destination address).",
+      "ar": "خلط بين التعلّم (يستخدم عنوان المصدر) والتمرير (يستخدم عنوان الوجهة)."
+     },
+     "right": {
+      "en": "Learn from the source, forward by the destination. An unknown destination is flooded and learned only when that host later sends something.",
+      "ar": "نتعلم من المصدر ونمرّر حسب الوجهة. والوجهة المجهولة يُغرَق بها ولا تُتعلَّم إلا عندما يرسل ذلك المضيف شيئًا لاحقًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "\"A switch and a router do the same job.\"",
+      "ar": "\"المبدّل وجهاز التوجيه يؤديان العمل نفسه.\""
+     },
+     "cause": {
+      "en": "Both have many ports and both forward traffic.",
+      "ar": "كلاهما له منافذ كثيرة ويمرر الحركة."
+     },
+     "right": {
+      "en": "A switch works at layer 2 inside one LAN using MAC addresses; a router works at layer 3 between networks using IP addresses.",
+      "ar": "المبدّل يعمل في الطبقة 2 داخل شبكة محلية واحدة بعناوين MAC، وجهاز التوجيه يعمل في الطبقة 3 بين الشبكات بعناوين IP."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "IPv4 addressing, subnetting and CIDR",
+    "ar": "عنونة IPv4 والشبكات الفرعية و CIDR"
+   },
+   "idea": [
+    {
+     "en": "An IPv4 address has 32 bits, written as four decimal bytes such as 192.168.10.77. It has two parts: a network prefix (which network) and a host part (which device in it). The prefix length, written /n after a slash, says how many leading bits form the network part: 192.168.10.77/26 means the first 26 bits.",
+     "ar": "عنوان IPv4 من 32 بتًّا ويُكتب أربعة بايتات عشرية مثل 192.168.10.77. وله جزءان: بادئة الشبكة (أي شبكة) وجزء المضيف (أي جهاز فيها). وطول البادئة المكتوب بعد الشرطة /n يبيّن عدد البتات الأولى التي تشكل جزء الشبكة: العنوان 192.168.10.77/26 يعني أول 26 بتًّا."
+    },
+    {
+     "en": "The old classful scheme (A, B, C) wasted addresses. Classless Inter-Domain Routing (CIDR) lets the prefix be any length. Subnetting means borrowing host bits to split one network into smaller ones; summarisation (supernetting) is the reverse.",
+     "ar": "كان النظام القديم ذو الأصناف (A و B و C) يهدر العناوين. أما التوجيه بين النطاقات دون أصناف (CIDR) فيسمح لطول البادئة أن يكون أي قيمة. والتقسيم الفرعي (subnetting) يعني استعارة بتات من جزء المضيف لتقسيم شبكة إلى شبكات أصغر، والتجميع (supernetting) هو العكس."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For prefix /n: host bits $h=32-n$; addresses per subnet $=2^{h}$; usable hosts $=2^{h}-2$ (the all-zeros host part is the network address, the all-ones is the broadcast address). Mask $=n$ ones then zeros.",
+     "ar": "للبادئة /n: بتات المضيف $h=32-n$؛ عدد العناوين في الشبكة الفرعية $=2^{h}$؛ المضيفات القابلة للاستخدام $=2^{h}-2$ (جزء المضيف كله أصفار هو عنوان الشبكة وكله آحاد هو عنوان البث). والقناع (mask) هو $n$ من الآحاد ثم أصفار."
+    },
+    {
+     "en": "Network address = address AND mask. Broadcast = network address with all host bits set to 1. First host = network + 1, last host = broadcast - 1. Two addresses are on the same subnet only if their network addresses are equal.",
+     "ar": "عنوان الشبكة = العنوان AND القناع. عنوان البث = عنوان الشبكة مع جعل كل بتات المضيف 1. أول مضيف = الشبكة + 1 وآخر مضيف = البث - 1. ولا يكون العنوانان في الشبكة الفرعية نفسها إلا إذا تساوى عنوانا شبكتيهما."
+    },
+    {
+     "en": "Private ranges (not routed on the Internet): 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. Loopback is 127.0.0.0/8. VLSM: allocate the largest subnets first, each starting on a boundary that is a multiple of its own size.",
+     "ar": "النطاقات الخاصة (لا تُوجَّه على الإنترنت): 10.0.0.0/8 و 172.16.0.0/12 و 192.168.0.0/16. وعنوان الاسترجاع الذاتي 127.0.0.0/8. وفي VLSM نوزّع الشبكات الأكبر أولًا، وتبدأ كل شبكة عند حدّ يساوي مضاعفًا لحجمها."
+    }
+   ],
+   "why": [
+    {
+     "en": "The AND with the mask works because the mask has ones exactly over the network bits and zeros over the host bits, so ANDing keeps the network bits and clears the host bits. The $-2$ exists because the first address names the subnet and the last is reserved for broadcast to all its hosts.",
+     "ar": "يعمل AND مع القناع لأن القناع فيه آحاد فوق بتات الشبكة تحديدًا وأصفار فوق بتات المضيف، فيبقي AND بتات الشبكة ويمحو بتات المضيف. ووجود الطرح $-2$ لأن أول عنوان يسمّي الشبكة الفرعية وآخر عنوان محجوز للبث إلى كل مضيفاتها."
+    },
+    {
+     "en": "Blocks must start at multiples of their size because a prefix fixes the leading bits: a block of $2^{h}$ addresses must have $h$ trailing zero bits in its first address. This alignment also lets routers summarise many blocks into one prefix, keeping Internet routing tables small.",
+     "ar": "يجب أن تبدأ الكتل عند مضاعفات حجمها لأن البادئة تثبّت البتات الأولى: فكتلة من $2^{h}$ عنوانًا يجب أن يحوي عنوانها الأول $h$ من الأصفار في آخره. وهذه المحاذاة تتيح للموجّهات تجميع كتل كثيرة في بادئة واحدة فتبقى جداول التوجيه صغيرة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A host has address 192.168.10.77/26. Find the mask, network address, broadcast address, usable host range and number of usable hosts.",
+      "ar": "مضيف عنوانه 192.168.10.77/26. أوجد القناع وعنوان الشبكة وعنوان البث ونطاق المضيفات القابلة للاستخدام وعددها."
+     },
+     "steps": [
+      {
+       "en": "/26 means 26 ones: the first three bytes are 255 and the last byte has 2 ones, $11000000_2=192$. Mask $=255.255.255.192$.",
+       "ar": "/26 تعني 26 واحدًا: البايتات الثلاثة الأولى 255 والبايت الأخير فيه واحدان $11000000_2=192$. القناع $=255.255.255.192$."
+      },
+      {
+       "en": "Block size in the last byte is $256-192=64$, so subnets start at 0, 64, 128, 192.",
+       "ar": "حجم الكتلة في البايت الأخير $256-192=64$ فتبدأ الشبكات عند 0 و 64 و 128 و 192."
+      },
+      {
+       "en": "Since $77$ lies between 64 and 127, the network address is 192.168.10.64.",
+       "ar": "بما أن $77$ تقع بين 64 و 127 فإن عنوان الشبكة 192.168.10.64."
+      },
+      {
+       "en": "Broadcast is $64+64-1=127$, so 192.168.10.127.",
+       "ar": "عنوان البث $64+64-1=127$ أي 192.168.10.127."
+      },
+      {
+       "en": "Usable hosts run from 192.168.10.65 to 192.168.10.126, and their number is $2^{6}-2=62$.",
+       "ar": "المضيفات القابلة للاستخدام من 192.168.10.65 إلى 192.168.10.126 وعددها $2^{6}-2=62$."
+      }
+     ],
+     "ans": {
+      "en": "Mask 255.255.255.192; network 192.168.10.64; broadcast 192.168.10.127; hosts .65 to .126 (62 hosts).",
+      "ar": "القناع 255.255.255.192؛ الشبكة 192.168.10.64؛ البث 192.168.10.127؛ المضيفات من .65 إلى .126 (62 مضيفًا)."
+     }
+    },
+    {
+     "q": {
+      "en": "Divide 192.168.1.0/24 into four subnets (VLSM) for LANs needing 100, 50, 20 and 2 hosts. Give each subnet in CIDR notation.",
+      "ar": "قسّم 192.168.1.0/24 إلى أربع شبكات فرعية (VLSM) لشبكات محلية تحتاج 100 و 50 و 20 و 2 مضيفًا. اكتب كل شبكة بصيغة CIDR."
+     },
+     "steps": [
+      {
+       "en": "For each need find the smallest $2^{h}-2\\ge$ hosts: 100 needs $h=7$ (126), 50 needs $h=6$ (62), 20 needs $h=5$ (30), 2 needs $h=2$ (2). Prefixes: /25, /26, /27, /30.",
+       "ar": "لكل حاجة نجد أصغر $2^{h}-2\\ge$ العدد: 100 تحتاج $h=7$ (126)، و 50 تحتاج $h=6$ (62)، و 20 تحتاج $h=5$ (30)، و 2 تحتاج $h=2$ (2). البادئات: /25 و /26 و /27 و /30."
+      },
+      {
+       "en": "Allocate the largest first: 100 hosts gets 192.168.1.0/25 (addresses .0 to .127).",
+       "ar": "نبدأ بالأكبر: 100 مضيف تأخذ 192.168.1.0/25 (من .0 إلى .127)."
+      },
+      {
+       "en": "Next is 192.168.1.128/26 for 50 hosts (.128 to .191), aligned on a multiple of 64.",
+       "ar": "التالية 192.168.1.128/26 لـ 50 مضيفًا (من .128 إلى .191) وهي محاذاة لمضاعف 64."
+      },
+      {
+       "en": "Next 192.168.1.192/27 for 20 hosts (.192 to .223), then 192.168.1.224/30 for 2 hosts (.224 to .227).",
+       "ar": "ثم 192.168.1.192/27 لـ 20 مضيفًا (من .192 إلى .223) ثم 192.168.1.224/30 لـ 2 مضيف (من .224 إلى .227)."
+      },
+      {
+       "en": "Check: no overlaps, and addresses .228 to .255 remain free for future use.",
+       "ar": "تحقق: لا تداخل بين الشبكات، وتبقى العناوين من .228 إلى .255 حرة للمستقبل."
+      }
+     ],
+     "ans": {
+      "en": "192.168.1.0/25, 192.168.1.128/26, 192.168.1.192/27, 192.168.1.224/30.",
+      "ar": "192.168.1.0/25 و 192.168.1.128/26 و 192.168.1.192/27 و 192.168.1.224/30."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Saying a /27 subnet has 32 usable hosts.",
+      "ar": "القول إن شبكة /27 فيها 32 مضيفًا قابلًا للاستخدام."
+     },
+     "cause": {
+      "en": "$2^{5}=32$ is the number of addresses, and the two reserved addresses are forgotten.",
+      "ar": "$2^{5}=32$ هو عدد العناوين، ويُنسى العنوانان المحجوزان."
+     },
+     "right": {
+      "en": "Usable hosts $=2^{5}-2=30$. Point-to-point links therefore use /30 (2 hosts), or /31 as a special case.",
+      "ar": "المضيفات القابلة للاستخدام $=2^{5}-2=30$. ولذلك تستخدم الوصلات من نقطة إلى نقطة /30 (مضيفان) أو /31 حالة خاصة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Allocating VLSM subnets in the order given, e.g. a /27 first and then a /25 starting at .32.",
+      "ar": "توزيع شبكات VLSM بالترتيب المعطى، مثل /27 أولًا ثم /25 تبدأ عند .32."
+     },
+     "cause": {
+      "en": "The alignment rule is ignored, so the block does not start on a multiple of its size.",
+      "ar": "تُهمل قاعدة المحاذاة فلا تبدأ الكتلة عند مضاعف لحجمها."
+     },
+     "right": {
+      "en": "A /25 must start at .0 or .128. Sort by size, largest first, and place each at the next aligned address.",
+      "ar": "الشبكة /25 يجب أن تبدأ عند .0 أو .128. رتّب حسب الحجم من الأكبر وضع كل واحدة عند أقرب عنوان محاذٍ."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Deciding that 10.1.1.130/25 and 10.1.1.100/25 are on the same subnet because the first three bytes match.",
+      "ar": "الحكم بأن 10.1.1.130/25 و 10.1.1.100/25 في الشبكة نفسها لأن البايتات الثلاثة الأولى متطابقة."
+     },
+     "cause": {
+      "en": "Prefixes that are not a multiple of 8 split a byte, but students compare whole bytes only.",
+      "ar": "البادئات غير مضاعفات 8 تشطر البايت لكن الطلاب يقارنون بايتات كاملة فقط."
+     },
+     "right": {
+      "en": "With /25 the networks are 10.1.1.128 and 10.1.1.0, which differ, so they are on different subnets and need a router.",
+      "ar": "مع /25 تكون الشبكتان 10.1.1.128 و 10.1.1.0 وهما مختلفتان، فالمضيفان في شبكتين فرعيتين مختلفتين ويحتاجان جهاز توجيه."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Routing basics",
+    "ar": "أساسيات التوجيه (Routing)"
+   },
+   "idea": [
+    {
+     "en": "A router has several interfaces. For each arriving IP packet it must decide which interface to send it out of and to which next hop. Forwarding is this per-packet table lookup. Routing is the slower process that builds the table.",
+     "ar": "لجهاز التوجيه عدة واجهات. وعند وصول كل حزمة IP عليه أن يقرر من أي واجهة يرسلها وإلى أي قفزة تالية (next hop). التمرير (forwarding) هو البحث في الجدول لكل حزمة، أما التوجيه (routing) فهو العملية الأبطأ التي تبني الجدول."
+    },
+    {
+     "en": "Table entries come from three sources: directly connected networks, static routes typed by an administrator, and dynamic routing protocols where routers exchange information and compute paths themselves. A default route 0.0.0.0/0 means \"send everything else this way\".",
+     "ar": "تأتي مدخلات الجدول من ثلاثة مصادر: الشبكات المتصلة مباشرة، والمسارات الثابتة التي يكتبها المسؤول، وبروتوكولات التوجيه الديناميكية التي تتبادل فيها الموجّهات المعلومات وتحسب المسارات بنفسها. والمسار الافتراضي 0.0.0.0/0 يعني \"أرسل كل ما عدا ذلك من هنا\"."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Longest prefix match: among all table entries whose prefix contains the destination address, choose the one with the longest prefix length. The packet's TTL is reduced by 1 at every router, and the packet is discarded when TTL reaches 0, which stops loops.",
+     "ar": "أطول بادئة مطابقة: من بين كل مدخلات الجدول التي تحتوي بادئتها عنوان الوجهة نختار المدخل ذا أطول طول بادئة. ويُنقَص حقل TTL في الحزمة بمقدار 1 عند كل موجّه وتُسقَط الحزمة عندما يصل إلى 0، وهذا يمنع الحلقات."
+    },
+    {
+     "en": "Distance vector (e.g. RIP, hop count with maximum 15) uses the Bellman-Ford update: $D_x(z)=\\min_v\\{c(x,v)+D_v(z)\\}$ over neighbours $v$. Link state (e.g. OSPF) floods the full topology so every router runs Dijkstra's shortest-path algorithm itself.",
+     "ar": "متجه المسافة (مثل RIP بعدد القفزات وحده الأقصى 15) يستخدم تحديث بيلمان-فورد: $D_x(z)=\\min_v\\{c(x,v)+D_v(z)\\}$ على الجيران $v$. أما حالة الوصلة (مثل OSPF) فتغمر الشبكة بالطوبولوجيا كاملة فينفّذ كل موجّه خوارزمية ديكسترا للمسار الأقصر بنفسه."
+    },
+    {
+     "en": "Link costs in routing are positive numbers (Dijkstra requires non-negative costs). Inside one organisation an interior protocol (RIP, OSPF) is used; between organisations the Internet uses BGP, which follows policy, not just cost.",
+     "ar": "تكاليف الوصلات في التوجيه أعداد موجبة (وتشترط ديكسترا تكاليف غير سالبة). داخل المنظمة الواحدة يُستخدم بروتوكول داخلي (RIP أو OSPF)، وبين المنظمات يستخدم الإنترنت BGP الذي يتبع السياسات لا التكلفة وحدها."
+    }
+   ],
+   "why": [
+    {
+     "en": "Longest prefix wins because a longer prefix is a more specific statement about where an address lives. This allows a general route (\"all of 10.0.0.0/8 goes to the ISP\") with exceptions (\"but 10.20.5.0/24 is local\").",
+     "ar": "تفوز أطول بادئة لأنها أكثر تحديدًا في بيان مكان العنوان. وهذا يتيح مسارًا عامًا (\"كل 10.0.0.0/8 يذهب إلى مزود الخدمة\") مع استثناءات (\"لكن 10.20.5.0/24 محلية\")."
+    },
+    {
+     "en": "The Bellman-Ford rule is the principle of optimality: the best path from $x$ to $z$ must start with some neighbour $v$ and then continue along $v$'s own best path. Dijkstra works because once the nearest unvisited node is settled, no later path through a farther node can be shorter when costs are non-negative.",
+     "ar": "قاعدة بيلمان-فورد هي مبدأ الأمثلية: أفضل مسار من $x$ إلى $z$ يبدأ بجار $v$ ما ثم يتابع على أفضل مسار لـ $v$ نفسه. وتنجح ديكسترا لأنه متى استقرت أقرب عقدة غير مزارة فلا يمكن لمسار لاحق عبر عقدة أبعد أن يكون أقصر عندما تكون التكاليف غير سالبة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A router has these entries: 10.0.0.0/8 via R1; 10.1.0.0/16 via R2; 10.1.2.0/24 via R3; 10.1.2.64/26 via R4; 0.0.0.0/0 via R5. Which next hop is used for destination 10.1.2.77, and for 10.1.9.5?",
+      "ar": "لدى موجّه المدخلات التالية: 10.0.0.0/8 عبر R1؛ 10.1.0.0/16 عبر R2؛ 10.1.2.0/24 عبر R3؛ 10.1.2.64/26 عبر R4؛ 0.0.0.0/0 عبر R5. أي قفزة تالية تُستخدم للوجهة 10.1.2.77 وللوجهة 10.1.9.5؟"
+     },
+     "steps": [
+      {
+       "en": "For 10.1.2.77, test each prefix. 10.0.0.0/8 contains it. 10.1.0.0/16 contains it. 10.1.2.0/24 contains it. 10.1.2.64/26 covers .64 to .127, so it contains .77. The default route also matches.",
+       "ar": "للوجهة 10.1.2.77 نختبر كل بادئة. 10.0.0.0/8 تحويها و 10.1.0.0/16 تحويها و 10.1.2.0/24 تحويها. و 10.1.2.64/26 تغطي من .64 إلى .127 فتحوي .77. والمسار الافتراضي يطابق أيضًا."
+      },
+      {
+       "en": "Five entries match. The longest prefix is /26, so the next hop is R4.",
+       "ar": "خمسة مدخلات تطابق. أطول بادئة /26 فالقفزة التالية R4."
+      },
+      {
+       "en": "For 10.1.9.5: /26 and /24 do not match (third byte 9, not 2). 10.1.0.0/16 matches and so do /8 and /0.",
+       "ar": "للوجهة 10.1.9.5: لا تطابق /26 ولا /24 (البايت الثالث 9 لا 2). وتطابق 10.1.0.0/16 وكذلك /8 و /0."
+      },
+      {
+       "en": "The longest match among those is /16, so the next hop is R2.",
+       "ar": "أطول مطابقة بينها /16 فالقفزة التالية R2."
+      }
+     ],
+     "ans": {
+      "en": "10.1.2.77 goes via R4; 10.1.9.5 goes via R2.",
+      "ar": "الوجهة 10.1.2.77 عبر R4 والوجهة 10.1.9.5 عبر R2."
+     }
+    },
+    {
+     "q": {
+      "en": "Network graph (undirected, costs on links): A-B 2, A-C 5, B-C 1, B-D 7, C-D 2, C-E 6, D-E 1. Use Dijkstra from A to find the least-cost path and cost to every other node.",
+      "ar": "رسم شبكة (غير موجّه وعلى الوصلات تكاليف): A-B 2 و A-C 5 و B-C 1 و B-D 7 و C-D 2 و C-E 6 و D-E 1. استخدم ديكسترا من A لإيجاد المسار الأقل تكلفة وتكلفته إلى كل عقدة."
+     },
+     "steps": [
+      {
+       "en": "Start: $d(A)=0$. Neighbours of A give tentative $d(B)=2$ and $d(C)=5$. Others are $\\infty$.",
+       "ar": "البداية: $d(A)=0$. جيران A يعطون مؤقتًا $d(B)=2$ و $d(C)=5$ والباقي $\\infty$."
+      },
+      {
+       "en": "Settle B (smallest, 2). Via B: C becomes $2+1=3$ (better than 5), D becomes $2+7=9$.",
+       "ar": "نثبّت B (الأصغر 2). عبر B: تصبح C تساوي $2+1=3$ (أفضل من 5) و D تساوي $2+7=9$."
+      },
+      {
+       "en": "Settle C (3). Via C: D becomes $3+2=5$ (better than 9), E becomes $3+6=9$.",
+       "ar": "نثبّت C (3). عبر C: تصبح D تساوي $3+2=5$ (أفضل من 9) و E تساوي $3+6=9$."
+      },
+      {
+       "en": "Settle D (5). Via D: E becomes $5+1=6$ (better than 9). Finally settle E (6).",
+       "ar": "نثبّت D (5). عبر D: تصبح E تساوي $5+1=6$ (أفضل من 9). وأخيرًا نثبّت E (6)."
+      },
+      {
+       "en": "Read the paths back: A-B (2); A-B-C (3); A-B-C-D (5); A-B-C-D-E (6). Note that the direct link A-C (5) is not the best path to C.",
+       "ar": "نقرأ المسارات: A-B (2)؛ A-B-C (3)؛ A-B-C-D (5)؛ A-B-C-D-E (6). لاحظ أن الوصلة المباشرة A-C (5) ليست أفضل مسار إلى C."
+      }
+     ],
+     "ans": {
+      "en": "B: 2 via A-B; C: 3 via A-B-C; D: 5 via A-B-C-D; E: 6 via A-B-C-D-E.",
+      "ar": "B: 2 عبر A-B؛ C: 3 عبر A-B-C؛ D: 5 عبر A-B-C-D؛ E: 6 عبر A-B-C-D-E."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Choosing the first matching entry in the table, or the one with the shortest prefix.",
+      "ar": "اختيار أول مدخل مطابق في الجدول أو المدخل ذي أقصر بادئة."
+     },
+     "cause": {
+      "en": "Students think of firewall rules, which are checked in order, or think the broader route is the safe one.",
+      "ar": "يقيسون على قواعد جدار الحماية التي تُفحص بالترتيب، أو يظنون أن المسار الأعم هو الآمن."
+     },
+     "right": {
+      "en": "A routing table is not ordered. Always pick the longest matching prefix; the default route is used only when nothing else matches.",
+      "ar": "جدول التوجيه غير مرتب. اختر دائمًا أطول بادئة مطابقة، ولا يُستخدم المسار الافتراضي إلا حين لا يطابق غيره."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Taking the path with the fewest hops as the cheapest in Dijkstra.",
+      "ar": "اعتبار المسار الأقل قفزات هو الأرخص في ديكسترا."
+     },
+     "cause": {
+      "en": "Hop count is used in RIP, so students apply it to weighted graphs too.",
+      "ar": "يُستخدم عدد القفزات في RIP فيطبّقه الطلاب على الرسوم الموزونة أيضًا."
+     },
+     "right": {
+      "en": "Add the link costs. In the example A-C has one hop but costs 5, while A-B-C has two hops and costs only 3.",
+      "ar": "اجمع تكاليف الوصلات. في المثال A-C قفزة واحدة وتكلفتها 5 أما A-B-C فقفزتان وتكلفتها 3 فقط."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "IPv6 basics",
+    "ar": "أساسيات IPv6"
+   },
+   "idea": [
+    {
+     "en": "IPv4 has only $2^{32}\\approx4.3$ billion addresses and they have run out. IPv6 uses 128-bit addresses, giving $2^{128}$ of them, enough that every device can have its own public address again, so NAT is no longer needed for address saving.",
+     "ar": "لدى IPv4 نحو $2^{32}\\approx4.3$ مليار عنوان فقط وقد نفدت. يستخدم IPv6 عناوين من 128 بتًّا فيعطي $2^{128}$ عنوانًا، وهو يكفي ليحصل كل جهاز على عنوان عام خاص به، فلا حاجة إلى NAT لتوفير العناوين."
+    },
+    {
+     "en": "An IPv6 address is written as eight groups of four hex digits separated by colons, for example 2001:0db8:0000:0000:0000:ff00:0042:8329. Normally the first 64 bits are the network prefix and the last 64 bits are the interface identifier.",
+     "ar": "يُكتب عنوان IPv6 ثماني مجموعات من أربع خانات ست عشرية تفصل بينها نقطتان رأسيتان مثل 2001:0db8:0000:0000:0000:ff00:0042:8329. وعادةً تكون أول 64 بتًّا بادئة الشبكة وآخر 64 بتًّا معرّف الواجهة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Shortening rules: (1) drop leading zeros inside each group; (2) replace one single run of consecutive all-zero groups by \"::\". The \"::\" may appear only once, otherwise the address is ambiguous. To expand, count the groups present and insert zero groups until there are 8.",
+     "ar": "قواعد الاختصار: (1) احذف الأصفار البادئة داخل كل مجموعة؛ (2) استبدل سلسلة واحدة من المجموعات الصفرية المتتالية بـ \"::\". ويجوز ظهور \"::\" مرة واحدة فقط وإلا صار العنوان ملتبسًا. وللتوسيع نعدّ المجموعات الموجودة ونضيف مجموعات صفرية حتى نبلغ 8."
+    },
+    {
+     "en": "Common types: global unicast 2000::/3, link-local fe80::/10 (automatically on every interface), multicast ff00::/8, loopback ::1. IPv6 has no broadcast. The standard subnet is a /64; a site usually gets a /48 or /56, so a /48 holds $2^{16}$ subnets.",
+     "ar": "الأنواع الشائعة: أحادي البث العام 2000::/3 والمحلي للوصلة fe80::/10 (يوجد تلقائيًا على كل واجهة) والبث المتعدد ff00::/8 والاسترجاع الذاتي ::1. ولا يوجد بث (broadcast) في IPv6. والشبكة الفرعية المعتادة /64، وعادةً يحصل الموقع على /48 أو /56، فالـ /48 تحوي $2^{16}$ شبكة فرعية."
+    },
+    {
+     "en": "Hosts can configure themselves: SLAAC builds an address from the router's advertised /64 prefix plus an interface ID. In EUI-64 form the ID is the MAC split in the middle with ff:fe inserted and the 7th bit of the first byte flipped.",
+     "ar": "يمكن للمضيفات ضبط نفسها: يبني SLAAC عنوانًا من بادئة /64 التي يعلنها الموجّه مع معرّف الواجهة. وفي صيغة EUI-64 يكون المعرّف هو MAC مشطورًا في المنتصف مع إدخال ff:fe وقلب البت السابع من البايت الأول."
+    }
+   ],
+   "why": [
+    {
+     "en": "Fixed 64-bit interface IDs make autoconfiguration possible without a server. Separately, the IPv6 header has a fixed 40-byte size with no header checksum and no fragmentation by routers, which simplifies packet processing compared with IPv4.",
+     "ar": "معرّفات الواجهة الثابتة بطول 64 بتًّا تتيح الضبط التلقائي دون خادم. ومن جهة أخرى فترويسة IPv6 ثابتة بحجم 40 بايت دون مجموع فحص للترويسة ودون تجزئة عند الموجّهات، وهذا يبسّط معالجة الحزم مقارنة بـ IPv4."
+    },
+    {
+     "en": "The \"::\" can appear once because the number of zero groups hidden is computed as $8-$(groups written). With two \"::\" there would be no way to know how to split the missing groups between them.",
+     "ar": "يظهر \"::\" مرة واحدة لأن عدد المجموعات الصفرية المخفية يُحسب بالعلاقة $8-$(عدد المجموعات المكتوبة). ومع \"::\" مرتين لا يمكن معرفة كيف تُقسَّم المجموعات الناقصة بينهما."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Shorten 2001:0db8:0000:0042:0000:0000:0000:0001, then expand fe80::1a2b:3c4d to full form.",
+      "ar": "اختصر العنوان 2001:0db8:0000:0042:0000:0000:0000:0001 ثم وسّع fe80::1a2b:3c4d إلى الصيغة الكاملة."
+     },
+     "steps": [
+      {
+       "en": "Remove leading zeros in each group: 2001:db8:0:42:0:0:0:1.",
+       "ar": "احذف الأصفار البادئة في كل مجموعة: 2001:db8:0:42:0:0:0:1."
+      },
+      {
+       "en": "There are two zero runs: the single group 0 (third) and the run of three zeros (fifth to seventh). Use \"::\" for the longest run.",
+       "ar": "هناك سلسلتان صفريتان: المجموعة المفردة (الثالثة) وسلسلة ثلاث مجموعات (من الخامسة إلى السابعة). نستخدم \"::\" للسلسلة الأطول."
+      },
+      {
+       "en": "Shortened form: 2001:db8:0:42::1.",
+       "ar": "الصيغة المختصرة: 2001:db8:0:42::1."
+      },
+      {
+       "en": "Now expand fe80::1a2b:3c4d. The groups written are fe80, 1a2b and 3c4d, which is 3, so $8-3=5$ zero groups are hidden by \"::\".",
+       "ar": "الآن نوسّع fe80::1a2b:3c4d. المجموعات المكتوبة هي fe80 و 1a2b و 3c4d أي 3، فالمخفية بـ \"::\" هي $8-3=5$ مجموعات صفرية."
+      },
+      {
+       "en": "Insert five groups of 0000 at the position of \"::\": fe80:0000:0000:0000:0000:0000:1a2b:3c4d.",
+       "ar": "ندرج خمس مجموعات 0000 مكان \"::\": fe80:0000:0000:0000:0000:0000:1a2b:3c4d."
+      }
+     ],
+     "ans": {
+      "en": "2001:db8:0:42::1 ; fe80:0000:0000:0000:0000:0000:1a2b:3c4d",
+      "ar": "2001:db8:0:42::1 ؛ fe80:0000:0000:0000:0000:0000:1a2b:3c4d"
+     }
+    },
+    {
+     "q": {
+      "en": "A company is given 2001:db8:abcd::/48. (a) How many /64 subnets can it create? (b) How many addresses are in one /64? (c) What is the first /64 subnet written out?",
+      "ar": "أُعطيت شركة البادئة 2001:db8:abcd::/48. (أ) كم شبكة فرعية /64 تستطيع إنشاءها؟ (ب) كم عنوانًا في الـ /64 الواحدة؟ (ج) اكتب أول شبكة /64."
+     },
+     "steps": [
+      {
+       "en": "Subnet bits are the difference: $64-48=16$, so the number of /64 subnets is $2^{16}=65536$.",
+       "ar": "بتات الشبكات الفرعية هي الفرق: $64-48=16$ فعدد شبكات /64 هو $2^{16}=65536$."
+      },
+      {
+       "en": "Host bits per subnet: $128-64=64$, so each /64 has $2^{64}=18446744073709551616$ addresses.",
+       "ar": "بتات المضيف في كل شبكة: $128-64=64$ فكل /64 فيها $2^{64}=18446744073709551616$ عنوانًا."
+      },
+      {
+       "en": "The first /64 has the 16 subnet bits all zero, so the fourth group is 0000. In shortest form the first subnet is 2001:db8:abcd::/64.",
+       "ar": "في أول /64 تكون بتات الشبكة الفرعية الستة عشر كلها أصفارًا فتكون المجموعة الرابعة 0000. وبأقصر صيغة تكون أول شبكة 2001:db8:abcd::/64."
+      },
+      {
+       "en": "The second one is 2001:db8:abcd:1::/64, and the last is 2001:db8:abcd:ffff::/64.",
+       "ar": "والثانية 2001:db8:abcd:1::/64 والأخيرة 2001:db8:abcd:ffff::/64."
+      }
+     ],
+     "ans": {
+      "en": "(a) 65536; (b) $2^{64}$; (c) 2001:db8:abcd::/64 (that is, 2001:db8:abcd:0000::/64).",
+      "ar": "(أ) 65536؛ (ب) $2^{64}$؛ (ج) 2001:db8:abcd::/64 (أي 2001:db8:abcd:0000::/64)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Writing 2001::db8::1 with two \"::\".",
+      "ar": "كتابة 2001::db8::1 بوجود \"::\" مرتين."
+     },
+     "cause": {
+      "en": "Students want to shorten every zero run they see.",
+      "ar": "يريدون اختصار كل سلسلة أصفار يرونها."
+     },
+     "right": {
+      "en": "Use \"::\" for one run only (the longest, leftmost if tied); write other zero groups as a single 0.",
+      "ar": "استخدم \"::\" لسلسلة واحدة فقط (الأطول، والأقرب لليسار عند التساوي) واكتب بقية المجموعات الصفرية 0 مفردة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Deleting trailing zeros, e.g. writing ff00 as ff.",
+      "ar": "حذف الأصفار اللاحقة مثل كتابة ff00 على أنها ff."
+     },
+     "cause": {
+      "en": "The rule about leading zeros is applied to the wrong end of the group.",
+      "ar": "تُطبَّق قاعدة الأصفار البادئة على الطرف الخطأ من المجموعة."
+     },
+     "right": {
+      "en": "Only leading zeros may be dropped: 0042 becomes 42, but ff00 stays ff00.",
+      "ar": "تُحذف الأصفار البادئة فقط: 0042 تصبح 42 لكن ff00 تبقى ff00."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Transport layer: TCP and UDP",
+    "ar": "طبقة النقل: TCP و UDP"
+   },
+   "idea": [
+    {
+     "en": "IP delivers packets between machines on a best-effort basis: they may be lost, duplicated or reordered. The transport layer delivers data between processes (programs) on those machines. It uses port numbers (16 bits, 0 to 65535) to tell which program should receive the data, so a connection is identified by IP addresses plus ports.",
+     "ar": "يوصّل IP الحزم بين الأجهزة بأفضل جهد: قد تضيع أو تتكرر أو تتبدل أماكنها. وتوصّل طبقة النقل البيانات بين العمليات (البرامج) على هذه الأجهزة. وهي تستخدم أرقام المنافذ (16 بتًّا من 0 إلى 65535) لتحديد البرنامج المستقبل، فالاتصال يتحدد بعناوين IP مع المنافذ."
+    },
+    {
+     "en": "UDP is minimal: beyond ports, a length field and a checksum it adds nothing, so it is fast but unreliable. TCP is reliable: it sets up a connection, numbers every byte, acknowledges data, retransmits losses, and controls how fast the sender goes so that it does not overwhelm the receiver or the network.",
+     "ar": "UDP بسيط جدًا: لا يضيف سوى المنافذ وحقل الطول ومجموع الفحص، فهو سريع لكنه غير موثوق. أما TCP فموثوق: يؤسس اتصالًا ويرقّم كل بايت ويؤكد الاستلام ويعيد إرسال المفقود ويتحكم في سرعة المرسل كي لا يُغرق المستقبل ولا الشبكة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "TCP three-way handshake: client sends SYN with initial sequence number $x$; server replies SYN-ACK with its own $y$ and ack $=x+1$; client sends ACK with ack $=y+1$. Later, the ack number is the next byte expected: after receiving $n$ bytes starting at sequence $s$, ack $=s+n$.",
+     "ar": "المصافحة الثلاثية في TCP: يرسل العميل SYN برقم تسلسل ابتدائي $x$؛ ويرد الخادم SYN-ACK برقمه $y$ وقيمة ack $=x+1$؛ ثم يرسل العميل ACK بقيمة ack $=y+1$. وبعد ذلك يكون رقم ack هو البايت التالي المتوقع: بعد استلام $n$ بايت تبدأ من التسلسل $s$ يكون ack $=s+n$."
+    },
+    {
+     "en": "Flow control: the receiver advertises a window $rwnd$ (free buffer). Congestion control: the sender keeps a window $cwnd$ and may have at most $\\min(cwnd,rwnd)$ unacknowledged bytes. Throughput is at most $\\min(cwnd,rwnd)/RTT$ and at most the link rate $R$; the pipe holds $R\\times RTT$ bits (bandwidth-delay product).",
+     "ar": "التحكم في التدفق: يعلن المستقبل نافذة $rwnd$ (المخزن الحر). والتحكم في الازدحام: يحتفظ المرسل بنافذة $cwnd$ ولا يزيد المرسَل غير المؤكَّد عن $\\min(cwnd,rwnd)$ بايت. وتكون الإنتاجية على الأكثر $\\min(cwnd,rwnd)/RTT$ وعلى الأكثر معدل الوصلة $R$؛ وتتسع الأنبوبة لـ $R\\times RTT$ بت (جداء عرض النطاق في التأخير)."
+    },
+    {
+     "en": "Congestion control: slow start doubles $cwnd$ every RTT from 1 MSS until it reaches the threshold $ssthresh$; then congestion avoidance adds 1 MSS per RTT (additive increase). On a timeout, $ssthresh=cwnd/2$ and $cwnd$ returns to 1 MSS; on three duplicate ACKs (fast retransmit and fast recovery) $cwnd$ is halved instead (multiplicative decrease).",
+     "ar": "التحكم في الازدحام: يضاعف البدء البطيء (slow start) قيمة $cwnd$ كل RTT ابتداءً من 1 MSS حتى تبلغ العتبة $ssthresh$؛ ثم يضيف تجنب الازدحام 1 MSS لكل RTT (زيادة جمعية). وعند انتهاء المهلة يصبح $ssthresh=cwnd/2$ وتعود $cwnd$ إلى 1 MSS؛ وعند ثلاثة ACK مكررة (إعادة الإرسال السريعة والاسترداد السريع) تُنصَّف $cwnd$ بدلًا من ذلك (نقصان ضربي)."
+    }
+   ],
+   "why": [
+    {
+     "en": "The handshake lets both sides agree on starting sequence numbers and confirm that the other side is really there and can reply. Sequence numbers let the receiver reorder segments and detect missing bytes; acknowledgements plus timers let the sender know what to resend.",
+     "ar": "تتيح المصافحة للطرفين الاتفاق على أرقام التسلسل الأولى والتأكد أن الطرف الآخر موجود ويستطيع الرد. وأرقام التسلسل تتيح للمستقبل إعادة ترتيب المقاطع واكتشاف البايتات الناقصة؛ وتجعل التأكيدات مع المؤقتات المرسل يعرف ما يعيد إرساله."
+    },
+    {
+     "en": "Window-based sending exists because sending one segment and waiting for its ack wastes the link: with stop-and-wait, utilisation is $T_{trans}/(T_{trans}+RTT)$, tiny on long paths. AIMD (add 1, halve on loss) is used because it converges to a fair share among competing flows while still probing for spare capacity.",
+     "ar": "الإرسال بالنافذة موجود لأن إرسال مقطع واحد وانتظار تأكيده يهدر الوصلة: ففي الإيقاف والانتظار تكون الكفاءة $T_{trans}/(T_{trans}+RTT)$ وهي صغيرة جدًا على المسارات الطويلة. ويُستخدم AIMD (زيادة 1 ونصف عند الفقد) لأنه يتقارب إلى حصة عادلة بين التدفقات المتنافسة مع استمرار اختبار السعة المتاحة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A TCP connection has a fixed window of $64\\ \\mathrm{KiB}=65536\\ \\mathrm{B}$ and an $RTT=50\\ \\mathrm{ms}$ on a $100\\ \\mathrm{Mbit/s}$ path. What is the maximum throughput, the link utilisation, and the window needed to fill the link?",
+      "ar": "اتصال TCP نافذته ثابتة $64\\ \\mathrm{KiB}=65536\\ \\mathrm{B}$ وزمن الذهاب والإياب $RTT=50\\ \\mathrm{ms}$ على مسار $100\\ \\mathrm{Mbit/s}$. ما أقصى إنتاجية ونسبة استخدام الوصلة والنافذة اللازمة لملء الوصلة؟"
+     },
+     "steps": [
+      {
+       "en": "At most one window can be sent per RTT: $65536\\times8=524288\\ \\mathrm{bit}$ per $0.05\\ \\mathrm{s}$.",
+       "ar": "يمكن إرسال نافذة واحدة على الأكثر كل RTT: $65536\\times8=524288\\ \\mathrm{bit}$ كل $0.05\\ \\mathrm{s}$."
+      },
+      {
+       "en": "Throughput $=524288/0.05=10485760\\ \\mathrm{bit/s}\\approx10.5\\ \\mathrm{Mbit/s}$.",
+       "ar": "الإنتاجية $=524288/0.05=10485760\\ \\mathrm{bit/s}\\approx10.5\\ \\mathrm{Mbit/s}$."
+      },
+      {
+       "en": "Utilisation $=10.49/100\\approx10.5\\%$.",
+       "ar": "الاستخدام $=10.49/100\\approx10.5\\%$."
+      },
+      {
+       "en": "Bandwidth-delay product: $100\\times10^{6}\\times0.05=5\\times10^{6}\\ \\mathrm{bit}=625000\\ \\mathrm{B}$ in flight are needed.",
+       "ar": "جداء عرض النطاق في التأخير: $100\\times10^{6}\\times0.05=5\\times10^{6}\\ \\mathrm{bit}=625000\\ \\mathrm{B}$ يجب أن تكون في الطريق."
+      }
+     ],
+     "ans": {
+      "en": "$\\approx10.5\\ \\mathrm{Mbit/s}$, about $10.5\\%$ utilisation; a window of about $625\\ \\mathrm{kB}$ is needed.",
+      "ar": "$\\approx10.5\\ \\mathrm{Mbit/s}$ أي نحو $10.5\\%$ استخدامًا؛ والمطلوب نافذة نحو $625\\ \\mathrm{kB}$."
+     }
+    },
+    {
+     "q": {
+      "en": "TCP slow start begins with $cwnd=1$ MSS and $ssthresh=16$ MSS. Treat each RTT as one round. List $cwnd$ for rounds 0 to 7 (no losses). Then at $cwnd=20$ MSS a timeout occurs: give the new $ssthresh$ and the next 5 values of $cwnd$.",
+      "ar": "يبدأ TCP البدء البطيء بـ $cwnd=1$ MSS و $ssthresh=16$ MSS. اعتبر كل RTT جولة. اكتب $cwnd$ للجولات من 0 إلى 7 (بلا فقد). ثم عند $cwnd=20$ MSS تنتهي مهلة: أعطِ $ssthresh$ الجديدة وقيم $cwnd$ للجولات الخمس التالية."
+     },
+     "steps": [
+      {
+       "en": "Below the threshold the window doubles each round: rounds 0 to 4 give 1, 2, 4, 8, 16.",
+       "ar": "تحت العتبة تتضاعف النافذة كل جولة: الجولات من 0 إلى 4 تعطي 1 و 2 و 4 و 8 و 16."
+      },
+      {
+       "en": "At $ssthresh=16$ the sender switches to additive increase: rounds 5, 6, 7 give 17, 18, 19.",
+       "ar": "عند $ssthresh=16$ ينتقل المرسل إلى الزيادة الجمعية: الجولات 5 و 6 و 7 تعطي 17 و 18 و 19."
+      },
+      {
+       "en": "Timeout at $cwnd=20$: new $ssthresh=20/2=10$ MSS and $cwnd$ resets to 1.",
+       "ar": "انتهاء المهلة عند $cwnd=20$: العتبة الجديدة $ssthresh=20/2=10$ MSS وتعود $cwnd$ إلى 1."
+      },
+      {
+       "en": "Slow start again: 1, 2, 4, 8, then doubling would give 16, but it is capped at the threshold, so the fifth value is 10 (congestion avoidance begins).",
+       "ar": "بدء بطيء من جديد: 1 و 2 و 4 و 8، والمضاعفة كانت ستعطي 16 لكنها تُقيَّد بالعتبة فتكون القيمة الخامسة 10 (يبدأ تجنب الازدحام)."
+      }
+     ],
+     "ans": {
+      "en": "Rounds 0 to 7: 1, 2, 4, 8, 16, 17, 18, 19. After the timeout: $ssthresh=10$; $cwnd$ = 1, 2, 4, 8, 10.",
+      "ar": "الجولات 0 إلى 7: 1 و 2 و 4 و 8 و 16 و 17 و 18 و 19. بعد المهلة: $ssthresh=10$ وقيم $cwnd$ = 1 و 2 و 4 و 8 و 10."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Writing ack $=y$ (the same number as the received sequence) in the handshake.",
+      "ar": "كتابة ack $=y$ (الرقم نفسه الذي استُلم) في المصافحة."
+     },
+     "cause": {
+      "en": "Students forget that ack names the next byte expected, not the last byte received.",
+      "ar": "ينسون أن ack يسمّي البايت التالي المتوقع لا آخر بايت استُلم."
+     },
+     "right": {
+      "en": "ack $=$ received sequence number $+$ bytes consumed. A SYN consumes one sequence number, so ack $=x+1$.",
+      "ar": "ack $=$ رقم التسلسل المستلم $+$ عدد البايتات المستهلكة. و SYN يستهلك رقم تسلسل واحدًا فيكون ack $=x+1$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "\"UDP is just a worse TCP, so nobody should use it.\"",
+      "ar": "\"UDP مجرد TCP أسوأ فلا ينبغي استخدامه.\""
+     },
+     "cause": {
+      "en": "Reliability seems always desirable.",
+      "ar": "تبدو الموثوقية مرغوبة دائمًا."
+     },
+     "right": {
+      "en": "UDP suits DNS queries, voice, video calls and games: retransmitting old data is useless there, and no handshake means lower delay. QUIC even builds its own reliability on top of UDP.",
+      "ar": "UDP مناسب لاستعلامات DNS والصوت ومكالمات الفيديو والألعاب: فإعادة إرسال بيانات قديمة لا فائدة منها وغياب المصافحة يقلل التأخير. وحتى QUIC يبني موثوقيته الخاصة فوق UDP."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using only the link rate to predict TCP speed and ignoring RTT and window.",
+      "ar": "استخدام معدل الوصلة وحده لتوقع سرعة TCP وإهمال RTT والنافذة."
+     },
+     "cause": {
+      "en": "People think of speed as a property of the cable.",
+      "ar": "يعتقد الناس أن السرعة خاصية في الكابل."
+     },
+     "right": {
+      "en": "Throughput $\\le\\min(R,\\ W/RTT)$. On long-delay paths a small window, not the link, is the bottleneck.",
+      "ar": "الإنتاجية $\\le\\min(R,\\ W/RTT)$. وعلى المسارات الطويلة التأخير تكون النافذة الصغيرة لا الوصلة هي عنق الزجاجة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "DNS: the Domain Name System",
+    "ar": "نظام أسماء النطاقات DNS"
+   },
+   "idea": [
+    {
+     "en": "People remember names like www.example.com but routers need IP addresses. DNS is a distributed database that translates names to addresses (and much more). It runs as an application-layer service, normally on UDP port 53 (TCP for large replies and zone transfers).",
+     "ar": "يتذكر الناس أسماء مثل www.example.com لكن الموجّهات تحتاج عناوين IP. و DNS قاعدة بيانات موزعة تترجم الأسماء إلى عناوين (وأكثر من ذلك). وهي خدمة في طبقة التطبيق تعمل عادةً على المنفذ 53 بـ UDP (و TCP للردود الكبيرة ونقل المناطق)."
+    },
+    {
+     "en": "Names form a tree: the root, then top-level domains (.com, .sa, .org), then second-level domains (example.com), then hosts. No single server knows everything: each zone is served by authoritative name servers that the zone above points to.",
+     "ar": "تشكل الأسماء شجرة: الجذر ثم نطاقات المستوى الأعلى (.com و .sa و .org) ثم نطاقات المستوى الثاني (example.com) ثم المضيفات. ولا يعرف خادم واحد كل شيء: فكل منطقة تخدمها خوادم أسماء موثوقة (authoritative) تشير إليها المنطقة التي فوقها."
+    }
+   ],
+   "rule": [
+    {
+     "en": "A client's stub resolver asks a recursive resolver (usually run by the ISP or a public service). On a cache miss, the recursive resolver asks iteratively: root server (answers with the TLD servers), TLD server (answers with the zone's authoritative servers), authoritative server (answers with the record).",
+     "ar": "يسأل محلّل العميل المبسّط (stub resolver) محلّلًا تكراريًا (recursive) غالبًا يديره مزود الخدمة أو خدمة عامة. وعند غياب الجواب من الذاكرة المؤقتة يسأل المحلل التكراري بالتتابع (iterative): خادم الجذر (يجيب بخوادم TLD) ثم خادم TLD (يجيب بالخوادم الموثوقة للمنطقة) ثم الخادم الموثوق (يجيب بالسجل)."
+    },
+    {
+     "en": "Main record types: A (name to IPv4), AAAA (name to IPv6), CNAME (alias to another name), NS (name servers of a zone), MX (mail server), TXT (free text, used for verification and email policy), PTR (address to name). Every record has a TTL, the number of seconds that caches may keep it.",
+     "ar": "أنواع السجلات الرئيسية: A (اسم إلى IPv4) و AAAA (اسم إلى IPv6) و CNAME (اسم مستعار لاسم آخر) و NS (خوادم أسماء المنطقة) و MX (خادم البريد) و TXT (نص حر يُستخدم للتحقق وسياسات البريد) و PTR (عنوان إلى اسم). ولكل سجل TTL وهو عدد الثواني التي يجوز للذاكرة المؤقتة الاحتفاظ به فيها."
+    }
+   ],
+   "why": [
+    {
+     "en": "A single central table would be a bottleneck, a single point of failure and impossible to administer for the whole world. The hierarchy delegates: each organisation manages its own zone, and the root only needs to know the TLD servers.",
+     "ar": "جدول مركزي واحد سيكون عنق زجاجة ونقطة فشل وحيدة ويستحيل إدارته للعالم كله. أما التسلسل الهرمي فيفوّض: كل منظمة تدير منطقتها والجذر لا يحتاج إلا إلى معرفة خوادم TLD."
+    },
+    {
+     "en": "Caching makes this fast: most lookups finish at the resolver in one hop because the TLD servers and popular names are already cached. TTL is a trade-off: a long TTL reduces load and delay, but changes to a record spread slowly.",
+     "ar": "التخزين المؤقت يجعل ذلك سريعًا: فمعظم الاستعلامات تنتهي عند المحلل في قفزة واحدة لأن خوادم TLD والأسماء الشائعة مخزنة أصلًا. و TTL مقايضة: القيمة الطويلة تقلل الحمل والتأخير لكن تغيّر السجل ينتشر ببطء."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A host looks up www.example.com with an empty cache everywhere. Round-trip times: host to local resolver $4\\ \\mathrm{ms}$; resolver to root $30\\ \\mathrm{ms}$; to the .com TLD server $40\\ \\mathrm{ms}$; to example.com's authoritative server $70\\ \\mathrm{ms}$. Ignore processing. Find the total lookup time, and the time if the resolver already caches the NS records for example.com, and if it caches the final answer.",
+      "ar": "مضيف يبحث عن www.example.com والذاكرة المؤقتة فارغة في كل مكان. أزمنة الذهاب والإياب: من المضيف إلى المحلل المحلي $4\\ \\mathrm{ms}$؛ من المحلل إلى الجذر $30\\ \\mathrm{ms}$؛ إلى خادم TLD لـ .com $40\\ \\mathrm{ms}$؛ إلى الخادم الموثوق لـ example.com $70\\ \\mathrm{ms}$. أهمل المعالجة. أوجد زمن البحث الكلي، ثم إذا كان المحلل يخزّن سجلات NS لـ example.com، ثم إذا كان يخزّن الجواب النهائي."
+     },
+     "steps": [
+      {
+       "en": "Cold cache: the host asks the resolver ($4\\ \\mathrm{ms}$), and the resolver asks root, TLD and authoritative servers in turn.",
+       "ar": "ذاكرة فارغة: يسأل المضيف المحلل ($4\\ \\mathrm{ms}$) ويسأل المحلل خادم الجذر ثم TLD ثم الموثوق بالتتابع."
+      },
+      {
+       "en": "Total $=4+30+40+70=144\\ \\mathrm{ms}$.",
+       "ar": "المجموع $=4+30+40+70=144\\ \\mathrm{ms}$."
+      },
+      {
+       "en": "With NS records for example.com cached, the root and TLD steps are skipped: $4+70=74\\ \\mathrm{ms}$.",
+       "ar": "مع تخزين سجلات NS لـ example.com يُتجاوز الجذر و TLD: $4+70=74\\ \\mathrm{ms}$."
+      },
+      {
+       "en": "With the final answer cached, only the local hop remains: $4\\ \\mathrm{ms}$.",
+       "ar": "مع تخزين الجواب النهائي لا يبقى إلا القفزة المحلية: $4\\ \\mathrm{ms}$."
+      }
+     ],
+     "ans": {
+      "en": "$144\\ \\mathrm{ms}$ cold; $74\\ \\mathrm{ms}$ with NS cached; $4\\ \\mathrm{ms}$ with the answer cached.",
+      "ar": "$144\\ \\mathrm{ms}$ بذاكرة فارغة؛ $74\\ \\mathrm{ms}$ مع NS مخزنة؛ $4\\ \\mathrm{ms}$ مع الجواب مخزنًا."
+     }
+    },
+    {
+     "q": {
+      "en": "The A record for shop.example.org has TTL $=300\\ \\mathrm{s}$. A resolver fetches it at $t=0$. Another client asks at $t=200\\ \\mathrm{s}$ and another at $t=301\\ \\mathrm{s}$. Does the resolver contact the authoritative server each time? If the owner changes the address at $t=10\\ \\mathrm{s}$, when does the resolver certainly serve the new one?",
+      "ar": "سجل A للاسم shop.example.org له TTL $=300\\ \\mathrm{s}$. يجلبه المحلل عند $t=0$. ويسأل عميل آخر عند $t=200\\ \\mathrm{s}$ وآخر عند $t=301\\ \\mathrm{s}$. هل يتصل المحلل بالخادم الموثوق في كل مرة؟ وإذا غيّر المالك العنوان عند $t=10\\ \\mathrm{s}$ فمتى يقدّم المحلل العنوان الجديد بالتأكيد؟"
+     },
+     "steps": [
+      {
+       "en": "At $t=0$ the cache is empty, so the resolver contacts the authoritative server and stores the record until $t=300\\ \\mathrm{s}$.",
+       "ar": "عند $t=0$ الذاكرة فارغة فيتصل المحلل بالخادم الموثوق ويخزن السجل حتى $t=300\\ \\mathrm{s}$."
+      },
+      {
+       "en": "At $t=200\\ \\mathrm{s}$ the entry is still valid ($100\\ \\mathrm{s}$ of TTL left), so it is answered from cache with no contact.",
+       "ar": "عند $t=200\\ \\mathrm{s}$ ما زال المدخل صالحًا (بقي $100\\ \\mathrm{s}$ من TTL) فيُجاب من الذاكرة دون اتصال."
+      },
+      {
+       "en": "At $t=301\\ \\mathrm{s}$ the entry has expired, so the resolver asks the authoritative server again and gets the current address.",
+       "ar": "عند $t=301\\ \\mathrm{s}$ انتهت صلاحية المدخل فيسأل المحلل الخادم الموثوق مجددًا ويحصل على العنوان الحالي."
+      },
+      {
+       "en": "The change at $t=10\\ \\mathrm{s}$ is invisible to this resolver until its cached copy expires at $t=300\\ \\mathrm{s}$, so it is certainly served from $t=300\\ \\mathrm{s}$ on (lookups after expiry).",
+       "ar": "التغيير عند $t=10\\ \\mathrm{s}$ لا يراه هذا المحلل حتى تنتهي صلاحية نسخته عند $t=300\\ \\mathrm{s}$، فيُقدَّم العنوان الجديد بالتأكيد ابتداءً من $t=300\\ \\mathrm{s}$ (عند الاستعلام بعد الانتهاء)."
+      }
+     ],
+     "ans": {
+      "en": "Contacts only at $t=0$ and $t=301\\ \\mathrm{s}$; the new address is served after the TTL expires at $300\\ \\mathrm{s}$.",
+      "ar": "يتصل عند $t=0$ وعند $t=301\\ \\mathrm{s}$ فقط؛ ويُقدَّم العنوان الجديد بعد انتهاء TTL عند $300\\ \\mathrm{s}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "\"The root DNS servers know the IP address of www.example.com.\"",
+      "ar": "\"خوادم DNS الجذرية تعرف عنوان IP للموقع www.example.com.\""
+     },
+     "cause": {
+      "en": "Students picture one big phone book at the top.",
+      "ar": "يتخيلون دليل هاتف كبيرًا واحدًا في القمة."
+     },
+     "right": {
+      "en": "The root only points to the TLD servers; the TLD points to the domain's authoritative servers, and only those hold the A record.",
+      "ar": "الجذر يشير إلى خوادم TLD فقط؛ و TLD يشير إلى الخوادم الموثوقة للنطاق، وهي وحدها التي تحمل سجل A."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Confusing recursive and iterative queries: saying the client talks to the root server.",
+      "ar": "الخلط بين الاستعلام التكراري (recursive) والتتابعي (iterative): القول إن العميل يتحدث إلى خادم الجذر."
+     },
+     "cause": {
+      "en": "Textbook figures show many arrows without saying who sends which.",
+      "ar": "الأشكال في الكتب تعرض أسهمًا كثيرة دون بيان من يرسل ماذا."
+     },
+     "right": {
+      "en": "The client sends one recursive query and waits. The resolver does the iterative work and returns the final answer.",
+      "ar": "يرسل العميل استعلامًا تكراريًا واحدًا وينتظر. ويقوم المحلل بالعمل التتابعي ويعيد الجواب النهائي."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "HTTP and the web",
+    "ar": "بروتوكول HTTP والويب"
+   },
+   "idea": [
+    {
+     "en": "The web is a client-server system. A browser (client) sends an HTTP request to a web server, which sends back a response. A web page is a base HTML file plus many objects (images, scripts, style sheets), each fetched by its own request and named by a URL such as https://www.example.com/index.html.",
+     "ar": "الويب نظام عميل وخادم. يرسل المتصفح (العميل) طلب HTTP إلى خادم الويب فيعيد له استجابة. وصفحة الويب ملف HTML أساسي مع كائنات كثيرة (صور وسكربتات وأوراق أنماط) يُجلب كل منها بطلب خاص ويُسمّى بعنوان URL مثل https://www.example.com/index.html."
+    },
+    {
+     "en": "HTTP is a text-based application protocol that runs over TCP (port 80, or 443 when protected by TLS as HTTPS). It is stateless: the server does not remember earlier requests, so sites use cookies to recognise a returning user.",
+     "ar": "HTTP بروتوكول تطبيق نصي يعمل فوق TCP (المنفذ 80 أو 443 عند حمايته بـ TLS ويسمى HTTPS). وهو عديم الحالة (stateless): لا يتذكر الخادم الطلبات السابقة، فتستخدم المواقع ملفات الكوكيز (cookies) للتعرف على المستخدم العائد."
+    }
+   ],
+   "rule": [
+    {
+     "en": "A request has a request line (method, path, version), header lines, a blank line, and an optional body. Methods: GET (read), POST (send data), PUT (replace), DELETE (remove), HEAD (headers only). GET should not change anything on the server.",
+     "ar": "يتكون الطلب من سطر طلب (الطريقة والمسار والإصدار) وأسطر ترويسات وسطر فارغ وجسم اختياري. الطرق: GET (قراءة) و POST (إرسال بيانات) و PUT (استبدال) و DELETE (حذف) و HEAD (الترويسات فقط). ولا ينبغي أن يغيّر GET شيئًا على الخادم."
+    },
+    {
+     "en": "Status codes: 2xx success (200 OK), 3xx redirect (301 moved permanently, 304 not modified), 4xx client error (400 bad request, 401 unauthorised, 403 forbidden, 404 not found), 5xx server error (500 internal error, 503 unavailable).",
+     "ar": "رموز الحالة: 2xx نجاح (200 OK) و 3xx إعادة توجيه (301 انتقل نهائيًا و 304 لم يتغير) و 4xx خطأ من العميل (400 طلب سيئ و 401 غير مصرح و 403 ممنوع و 404 غير موجود) و 5xx خطأ من الخادم (500 خطأ داخلي و 503 غير متاح)."
+    },
+    {
+     "en": "Response time for one object with a new TCP connection $\\approx 2RTT+L/R$: one RTT for the handshake, one RTT for request and first bytes, plus transmission time (assuming no slow-start effects). Persistent connections (default in HTTP/1.1) reuse the connection; pipelining or HTTP/2 multiplexing sends many requests without waiting.",
+     "ar": "زمن الاستجابة لكائن واحد مع اتصال TCP جديد $\\approx 2RTT+L/R$: RTT واحد للمصافحة وآخر للطلب وأول البايتات، يضاف إليه زمن الإرسال (بافتراض إهمال أثر البدء البطيء). والاتصالات الدائمة (الافتراضية في HTTP/1.1) تعيد استخدام الاتصال؛ والتتابع (pipelining) أو التعدد في HTTP/2 يرسل طلبات كثيرة دون انتظار."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why persistent connections help: each new TCP connection costs a full RTT before any data moves, and a page with many small objects would pay that RTT for each one. Reusing the connection pays it once.",
+     "ar": "سبب فائدة الاتصالات الدائمة: كل اتصال TCP جديد يكلف RTT كاملًا قبل أن تتحرك أي بيانات، والصفحة ذات الكائنات الصغيرة الكثيرة ستدفع هذا الـ RTT لكل كائن. أما إعادة استخدام الاتصال فتدفعه مرة واحدة."
+    },
+    {
+     "en": "Why caching and cookies exist: statelessness keeps servers simple and scalable, but wastes repeated downloads and forgets users. A conditional GET (If-Modified-Since) lets a browser or proxy reuse a stored copy when the answer is 304. HTTP/3 runs over QUIC (on UDP) to avoid TCP head-of-line blocking and to speed up connection setup.",
+     "ar": "سبب وجود التخزين المؤقت والكوكيز: عدم الحفظ للحالة يبقي الخوادم بسيطة وقابلة للتوسع لكنه يهدر التنزيلات المتكررة وينسى المستخدمين. ويتيح GET الشرطي (If-Modified-Since) للمتصفح أو الوسيط إعادة استخدام نسخة مخزنة عندما يكون الرد 304. ويعمل HTTP/3 فوق QUIC (على UDP) لتفادي الحجب من أول الطابور في TCP وتسريع إنشاء الاتصال."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A page consists of one base HTML file and 10 small embedded images. $RTT=100\\ \\mathrm{ms}$; transmission times are negligible. Find the time to load the page with (a) non-persistent HTTP, one object at a time; (b) persistent HTTP without pipelining; (c) persistent HTTP with pipelining.",
+      "ar": "صفحة تتكون من ملف HTML أساسي و 10 صور صغيرة مضمنة. $RTT=100\\ \\mathrm{ms}$ وأزمنة الإرسال مهملة. أوجد زمن تحميل الصفحة في الحالات: (أ) HTTP غير دائم وكائن واحد في كل مرة؛ (ب) HTTP دائم دون تتابع؛ (ج) HTTP دائم مع التتابع."
+     },
+     "steps": [
+      {
+       "en": "There are $1+10=11$ objects in total.",
+       "ar": "عدد الكائنات الكلي $1+10=11$."
+      },
+      {
+       "en": "(a) Each object needs a new connection: $2RTT$ per object, so $11\\times2\\times100=2200\\ \\mathrm{ms}$.",
+       "ar": "(أ) كل كائن يحتاج اتصالًا جديدًا: $2RTT$ لكل كائن فيكون $11\\times2\\times100=2200\\ \\mathrm{ms}$."
+      },
+      {
+       "en": "(b) One handshake ($1RTT$) and then one $RTT$ per object: $100+11\\times100=1200\\ \\mathrm{ms}$.",
+       "ar": "(ب) مصافحة واحدة ($1RTT$) ثم $RTT$ لكل كائن: $100+11\\times100=1200\\ \\mathrm{ms}$."
+      },
+      {
+       "en": "(c) One handshake, one RTT for the base file (the browser must read it to learn about the images), then one RTT for all 10 images together: $3RTT=300\\ \\mathrm{ms}$.",
+       "ar": "(ج) مصافحة واحدة و RTT واحد للملف الأساسي (يجب أن يقرأه المتصفح ليعرف الصور) ثم RTT واحد لكل الصور معًا: $3RTT=300\\ \\mathrm{ms}$."
+      }
+     ],
+     "ans": {
+      "en": "(a) $2200\\ \\mathrm{ms}$; (b) $1200\\ \\mathrm{ms}$; (c) $300\\ \\mathrm{ms}$.",
+      "ar": "(أ) $2200\\ \\mathrm{ms}$؛ (ب) $1200\\ \\mathrm{ms}$؛ (ج) $300\\ \\mathrm{ms}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A browser downloads one $2\\ \\mathrm{MB}$ ($2\\times10^{6}$ bytes) file over a new connection on a $16\\ \\mathrm{Mbit/s}$ link with $RTT=80\\ \\mathrm{ms}$. Assume no slow-start effects, and neglect headers. How long does the download take? What is the share of time spent on round trips?",
+      "ar": "يحمّل متصفح ملفًا حجمه $2\\ \\mathrm{MB}$ ($2\\times10^{6}$ بايت) عبر اتصال جديد على وصلة $16\\ \\mathrm{Mbit/s}$ و $RTT=80\\ \\mathrm{ms}$. افترض إهمال أثر البدء البطيء وأهمل الترويسات. كم يستغرق التحميل؟ وما نسبة الوقت المستغرق في الذهاب والإياب؟"
+     },
+     "steps": [
+      {
+       "en": "Transmission time: $L/R=2\\times10^{6}\\times8/16\\times10^{6}=1\\ \\mathrm{s}$.",
+       "ar": "زمن الإرسال: $L/R=2\\times10^{6}\\times8/16\\times10^{6}=1\\ \\mathrm{s}$."
+      },
+      {
+       "en": "Round trips: $2RTT=160\\ \\mathrm{ms}=0.16\\ \\mathrm{s}$ (handshake plus request).",
+       "ar": "الذهاب والإياب: $2RTT=160\\ \\mathrm{ms}=0.16\\ \\mathrm{s}$ (المصافحة مع الطلب)."
+      },
+      {
+       "en": "Total $=1+0.16=1.16\\ \\mathrm{s}$.",
+       "ar": "المجموع $=1+0.16=1.16\\ \\mathrm{s}$."
+      },
+      {
+       "en": "Round-trip share $=0.16/1.16\\approx13.8\\%$. For big files transmission dominates; for small files the RTTs dominate.",
+       "ar": "نسبة الذهاب والإياب $=0.16/1.16\\approx13.8\\%$. فالملفات الكبيرة يهيمن عليها الإرسال والصغيرة تهيمن عليها أزمنة RTT."
+      }
+     ],
+     "ans": {
+      "en": "$1.16\\ \\mathrm{s}$; about $13.8\\%$ is round-trip time.",
+      "ar": "$1.16\\ \\mathrm{s}$؛ ونحو $13.8\\%$ منها زمن ذهاب وإياب."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "\"HTTP remembers that I logged in, because the server knows who I am.\"",
+      "ar": "\"HTTP يتذكر أنني سجلت الدخول لأن الخادم يعرفني.\""
+     },
+     "cause": {
+      "en": "It feels like the connection is a session.",
+      "ar": "يبدو الاتصال كأنه جلسة."
+     },
+     "right": {
+      "en": "HTTP is stateless. The server recognises you by a cookie (or token) that your browser sends with every request.",
+      "ar": "HTTP عديم الحالة. يتعرف عليك الخادم بكوكي (أو رمز) يرسله متصفحك مع كل طلب."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Counting $1RTT$ per object for non-persistent HTTP.",
+      "ar": "احتساب $1RTT$ لكل كائن في HTTP غير الدائم."
+     },
+     "cause": {
+      "en": "The TCP handshake is forgotten.",
+      "ar": "تُنسى مصافحة TCP."
+     },
+     "right": {
+      "en": "Non-persistent HTTP pays $2RTT$ per object: one for the handshake and one for request and response.",
+      "ar": "HTTP غير الدائم يدفع $2RTT$ لكل كائن: واحد للمصافحة وواحد للطلب والاستجابة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "DHCP and NAT",
+    "ar": "بروتوكولا DHCP و NAT"
+   },
+   "idea": [
+    {
+     "en": "A new device needs an IP address, a subnet mask, a default gateway and a DNS server. Typing them by hand does not scale, so the Dynamic Host Configuration Protocol (DHCP) hands them out automatically from a pool, for a limited time called a lease.",
+     "ar": "يحتاج الجهاز الجديد إلى عنوان IP وقناع شبكة وبوابة افتراضية وخادم DNS. وإدخالها يدويًا لا يتسع للأعداد الكبيرة، فيوزعها بروتوكول DHCP تلقائيًا من مجمع عناوين لفترة محدودة تسمى الإيجار (lease)."
+    },
+    {
+     "en": "Network Address Translation (NAT) lets a whole private network share one public IP address. The NAT router rewrites the source address and port of outgoing packets and keeps a table so that replies can be mapped back to the right inside host.",
+     "ar": "تتيح ترجمة عناوين الشبكة (NAT) لشبكة خاصة كاملة أن تتشارك عنوان IP عامًا واحدًا. يعيد جهاز NAT كتابة عنوان المصدر ومنفذه في الحزم الخارجة ويحتفظ بجدول ليعيد الردود إلى المضيف الداخلي الصحيح."
+    }
+   ],
+   "rule": [
+    {
+     "en": "DHCP has four steps, remembered as DORA: Discover (client broadcasts, source 0.0.0.0, UDP port 68 to 67), Offer (server proposes an address), Request (client accepts one offer), Acknowledge (server confirms and gives the lease). At 50% of the lease the client tries to renew (T1); at 87.5% it tries any server (T2, rebinding).",
+     "ar": "لدى DHCP أربع خطوات تُحفظ باسم DORA: الاكتشاف Discover (يبث العميل بمصدر 0.0.0.0 من المنفذ UDP 68 إلى 67) والعرض Offer (يقترح الخادم عنوانًا) والطلب Request (يقبل العميل أحد العروض) والتأكيد Acknowledge (يؤكد الخادم ويعطي الإيجار). عند 50% من الإيجار يحاول العميل التجديد (T1) وعند 87.5% يحاول مع أي خادم (T2 إعادة الربط)."
+    },
+    {
+     "en": "NAT (really NAPT or PAT) uses the translation table: (inside IP, inside port) $\\leftrightarrow$ (public IP, new public port). A packet from outside matches only if its destination port is in the table, so unsolicited inbound connections are dropped by default.",
+     "ar": "يستخدم NAT (وهو فعليًا NAPT أو PAT) جدول الترجمة: (IP داخلي، منفذ داخلي) $\\leftrightarrow$ (IP عام، منفذ عام جديد). ولا تُقبل حزمة قادمة من الخارج إلا إذا كان منفذ وجهتها في الجدول، فتُسقَط الاتصالات الواردة غير المطلوبة افتراضيًا."
+    },
+    {
+     "en": "A single public address offers at most about $65536-1024=64512$ ports (1024 to 65535) for translation, which roughly limits how many connections many inside hosts can keep open to the same outside server at once. NAT breaks the end-to-end principle: servers inside need port forwarding, and some protocols embed addresses.",
+     "ar": "يوفر عنوان عام واحد على الأكثر نحو $65536-1024=64512$ منفذًا (من 1024 إلى 65535) للترجمة، وهذا يحدّ تقريبًا من عدد الاتصالات التي تستطيع مضيفات داخلية كثيرة إبقاءها مفتوحة مع الخادم الخارجي نفسه في آن واحد. ويكسر NAT مبدأ الاتصال الشامل: فالخوادم الداخلية تحتاج توجيه منافذ (port forwarding) وبعض البروتوكولات تضمّن العناوين داخلها."
+    }
+   ],
+   "why": [
+    {
+     "en": "DHCP uses broadcast because a new client has no address and does not know where the server is. The lease exists so that addresses of devices that left the network return to the pool automatically, which is why laptops and phones can come and go.",
+     "ar": "يستخدم DHCP البث لأن العميل الجديد بلا عنوان ولا يعرف مكان الخادم. ووجود الإيجار يعيد عناوين الأجهزة التي غادرت الشبكة إلى المجمع تلقائيًا، ولهذا يمكن للحواسيب والهواتف أن تأتي وتذهب."
+    },
+    {
+     "en": "NAT was invented to delay IPv4 exhaustion. The port number is the key that makes many inside hosts distinguishable behind one address. Its side effect is a basic wall against unsolicited traffic, but NAT is not a real security tool.",
+     "ar": "اخترع NAT لتأخير نفاد IPv4. ورقم المنفذ هو المفتاح الذي يميّز المضيفات الداخلية الكثيرة خلف عنوان واحد. وأثره الجانبي جدار أولي ضد الحركة غير المطلوبة، لكن NAT ليس أداة أمان حقيقية."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A home router has public address 203.0.113.5. Host 192.168.1.10 opens a connection from port 51000 to a web server 198.51.100.7:80. The router picks public port 40001. Describe the packet before and after NAT, and the reply handling. A second host 192.168.1.11 also uses source port 51000 to the same server: what must the router do?",
+      "ar": "جهاز توجيه منزلي عنوانه العام 203.0.113.5. يفتح المضيف 192.168.1.10 اتصالًا من المنفذ 51000 إلى خادم ويب 198.51.100.7:80. يختار الجهاز المنفذ العام 40001. صف الحزمة قبل NAT وبعده ومعالجة الرد. ويستخدم مضيف ثانٍ 192.168.1.11 المنفذ المصدر 51000 نفسه إلى الخادم نفسه: ماذا على الجهاز أن يفعل؟"
+     },
+     "steps": [
+      {
+       "en": "Outgoing packet before NAT: source 192.168.1.10:51000, destination 198.51.100.7:80.",
+       "ar": "الحزمة الخارجة قبل NAT: المصدر 192.168.1.10:51000 والوجهة 198.51.100.7:80."
+      },
+      {
+       "en": "After NAT: source 203.0.113.5:40001, destination 198.51.100.7:80. The router stores the mapping 192.168.1.10:51000 $\\leftrightarrow$ 203.0.113.5:40001.",
+       "ar": "بعد NAT: المصدر 203.0.113.5:40001 والوجهة 198.51.100.7:80. ويخزن الجهاز التقابل 192.168.1.10:51000 $\\leftrightarrow$ 203.0.113.5:40001."
+      },
+      {
+       "en": "The reply arrives with destination 203.0.113.5:40001. The table lookup gives 192.168.1.10:51000, so the router rewrites the destination and forwards it inside.",
+       "ar": "يصل الرد بوجهة 203.0.113.5:40001. ويعطي البحث في الجدول 192.168.1.10:51000 فيعيد الجهاز كتابة الوجهة ويرسله إلى الداخل."
+      },
+      {
+       "en": "For the second host with the same source port, the router must assign a different public port, for example 40002, and store 192.168.1.11:51000 $\\leftrightarrow$ 203.0.113.5:40002. Ports tell the two flows apart.",
+       "ar": "بالنسبة للمضيف الثاني بالمنفذ المصدر نفسه يجب أن يعيّن الجهاز منفذًا عامًا مختلفًا مثل 40002 ويخزن 192.168.1.11:51000 $\\leftrightarrow$ 203.0.113.5:40002. فالمنافذ هي التي تميز التدفقين."
+      }
+     ],
+     "ans": {
+      "en": "Source rewritten to 203.0.113.5:40001; replies map back by the table; the second host gets a different public port (e.g. 40002).",
+      "ar": "يُعاد كتابة المصدر إلى 203.0.113.5:40001؛ وتُعاد الردود بحسب الجدول؛ ويأخذ المضيف الثاني منفذًا عامًا مختلفًا (مثل 40002)."
+     }
+    },
+    {
+     "q": {
+      "en": "A DHCP server leases addresses 192.168.1.100 to 192.168.1.199 for 8 hours. How many clients can hold a lease at once? At what times after the lease starts does a client try to renew (T1) and to rebind (T2)? Is a device that stays 3 hours at a cafe likely to consume its address for the full 8 hours?",
+      "ar": "يؤجّر خادم DHCP العناوين من 192.168.1.100 إلى 192.168.1.199 لمدة 8 ساعات. كم عميلًا يستطيع حمل إيجار في آن واحد؟ ومتى بعد بدء الإيجار يحاول العميل التجديد (T1) وإعادة الربط (T2)؟ وهل جهاز يبقى 3 ساعات في مقهى سيستهلك عنوانه الإيجار كله 8 ساعات؟"
+     },
+     "steps": [
+      {
+       "en": "Pool size: from .100 to .199 inclusive is $199-100+1=100$ addresses, so up to 100 clients at once.",
+       "ar": "حجم المجمع: من .100 إلى .199 شاملة هو $199-100+1=100$ عنوان، فحتى 100 عميل في آن واحد."
+      },
+      {
+       "en": "$T1=0.5\\times8=4\\ \\mathrm{h}$.",
+       "ar": "يبدأ التجديد عند نصف مدة الإيجار: $T1=0.5\\times8=4\\ \\mathrm{h}$."
+      },
+      {
+       "en": "$T2=0.875\\times8=7\\ \\mathrm{h}$.",
+       "ar": "وتبدأ إعادة الربط عند 87.5% منها: $T2=0.875\\times8=7\\ \\mathrm{h}$."
+      },
+      {
+       "en": "A device that leaves after 3 hours (before T1) never renews, yet the address stays reserved until the lease expires at 8 hours unless it sends a release. Short leases suit places with many transient devices.",
+       "ar": "الجهاز الذي يغادر بعد 3 ساعات (قبل T1) لا يجدد، ويبقى العنوان محجوزًا حتى ينتهي الإيجار عند 8 ساعات ما لم يرسل رسالة تحرير. والإيجارات القصيرة تناسب الأماكن ذات الأجهزة العابرة الكثيرة."
+      }
+     ],
+     "ans": {
+      "en": "100 clients; $T1=4\\ \\mathrm{h}$, $T2=7\\ \\mathrm{h}$; yes, it can hold the address until expiry unless it releases it.",
+      "ar": "100 عميل؛ $T1=4\\ \\mathrm{h}$ و $T2=7\\ \\mathrm{h}$؛ نعم قد يحتفظ بالعنوان حتى الانتهاء ما لم يحرره."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "\"With NAT, outside machines can open a connection to any inside host using its private address.\"",
+      "ar": "\"مع NAT تستطيع الأجهزة الخارجية فتح اتصال بأي مضيف داخلي باستخدام عنوانه الخاص.\""
+     },
+     "cause": {
+      "en": "The private address is thought of as an ordinary address.",
+      "ar": "يُعتقد أن العنوان الخاص عنوان عادي."
+     },
+     "right": {
+      "en": "Private addresses are not routable on the Internet, and the NAT table has an entry only after an inside host starts a connection. Inbound access needs port forwarding.",
+      "ar": "العناوين الخاصة لا تُوجَّه على الإنترنت، ولا يحوي جدول NAT مدخلًا إلا بعد أن يبدأ مضيف داخلي اتصالًا. والوصول الوارد يحتاج توجيه منافذ."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Listing the DHCP steps as Request, Offer, Discover, Acknowledge.",
+      "ar": "ذكر خطوات DHCP بالترتيب Request ثم Offer ثم Discover ثم Acknowledge."
+     },
+     "cause": {
+      "en": "The names are memorised without the logic.",
+      "ar": "تُحفظ الأسماء دون منطقها."
+     },
+     "right": {
+      "en": "Logic: the client first discovers a server, the server offers, the client requests one offer, the server acknowledges: D-O-R-A.",
+      "ar": "المنطق: العميل يكتشف الخادم أولًا، ثم يعرض الخادم، ثم يطلب العميل عرضًا واحدًا، ثم يؤكد الخادم: D-O-R-A."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Basic network security ideas",
+    "ar": "أفكار أساسية في أمن الشبكات"
+   },
+   "idea": [
+    {
+     "en": "Security aims at three properties, the CIA triad: confidentiality (only authorised parties can read the data), integrity (data is not changed unnoticed) and availability (the service works when needed). Authentication, proving who you are, supports all three.",
+     "ar": "يهدف الأمن إلى ثلاث خصائص هي ثالوث CIA: السرية (confidentiality) أي ألا يقرأ البيانات إلا المصرح لهم، والسلامة (integrity) أي ألا تتغير البيانات دون أن يُلاحَظ، والإتاحة (availability) أي أن تعمل الخدمة عند الحاجة. والمصادقة (authentication) أي إثبات هويتك تدعم الثلاثة."
+    },
+    {
+     "en": "Networks are attacked in many ways: eavesdropping (sniffing), spoofing (fake source addresses or ARP/DNS answers), man-in-the-middle, malware, phishing, and denial of service (DoS/DDoS) that floods a target with traffic. Defences are layered too: encryption, authentication, firewalls and monitoring.",
+     "ar": "تُهاجَم الشبكات بطرق كثيرة: التنصت (sniffing) والانتحال (spoofing) أي عناوين مصدر أو ردود ARP/DNS مزيفة، وهجوم الوسيط (man-in-the-middle)، والبرمجيات الخبيثة، والتصيد (phishing)، وحجب الخدمة (DoS/DDoS) الذي يغمر الهدف بالحركة. والدفاعات كذلك متعددة الطبقات: التشفير والمصادقة وجدران الحماية والمراقبة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Symmetric encryption (e.g. AES) uses one shared secret key: fast, but the key must be shared safely. Asymmetric encryption (e.g. RSA, elliptic curves) uses a public/private key pair: slower, solves key distribution, and also gives digital signatures. A hash (e.g. SHA-256) is a one-way fingerprint for checking integrity.",
+     "ar": "التشفير المتناظر (مثل AES) يستخدم مفتاحًا سريًا مشتركًا واحدًا: سريع لكن يجب مشاركة المفتاح بأمان. والتشفير غير المتناظر (مثل RSA والمنحنيات الإهليلجية) يستخدم زوج مفتاح عام وخاص: أبطأ، ويحل مشكلة توزيع المفاتيح، ويعطي التواقيع الرقمية أيضًا. والتجزئة (hash مثل SHA-256) بصمة أحادية الاتجاه لفحص السلامة."
+    },
+    {
+     "en": "TLS (under HTTPS) combines them: the server proves identity with a certificate signed by a trusted authority; the two sides use asymmetric cryptography to agree on a session key; then the data is encrypted symmetrically. A VPN builds an encrypted tunnel across an untrusted network.",
+     "ar": "يجمع TLS (تحت HTTPS) بينها: يثبت الخادم هويته بشهادة موقعة من جهة موثوقة؛ ويستخدم الطرفان تشفيرًا غير متناظر للاتفاق على مفتاح جلسة؛ ثم تُشفَّر البيانات تناظريًا. وتبني الشبكة الخاصة الافتراضية (VPN) نفقًا مشفرًا عبر شبكة غير موثوقة."
+    },
+    {
+     "en": "A firewall applies an ordered rule list (ACL) to packets: the first matching rule decides, and a final \"deny all\" is the safe default. Pairwise secrecy among $n$ people needs $n(n-1)/2$ symmetric keys but only $n$ key pairs with public-key cryptography.",
+     "ar": "يطبق جدار الحماية قائمة قواعد مرتبة (ACL) على الحزم: القاعدة الأولى المطابقة هي التي تقرر، والرفض الشامل في النهاية هو الوضع الافتراضي الآمن. ويحتاج السرية الثنائية بين $n$ شخصًا إلى $n(n-1)/2$ مفتاحًا متناظرًا لكن إلى $n$ زوج مفاتيح فقط مع المفتاح العام."
+    }
+   ],
+   "why": [
+    {
+     "en": "Public-key cryptography works because some maths operations are easy forwards and hard backwards, such as multiplying large primes versus factoring the product. So the public key can be published freely while only the private key can undo what it does.",
+     "ar": "يعمل التشفير بالمفتاح العام لأن بعض العمليات الرياضية سهلة في اتجاه وصعبة في الاتجاه المعاكس، مثل ضرب أعداد أولية كبيرة مقابل تحليل الناتج. فيمكن نشر المفتاح العام بحرية بينما لا يستطيع عكس عمله إلا المفتاح الخاص."
+    },
+    {
+     "en": "Key length matters because the attacker's cost grows as $2^{k}$ for a $k$-bit key. Every extra bit doubles the work. That is why a 56-bit key can be broken in hours to days with dedicated hardware while a 128-bit key is not breakable in any practical time by brute force.",
+     "ar": "يهم طول المفتاح لأن كلفة المهاجم تنمو كـ $2^{k}$ لمفتاح من $k$ بتًّا، وكل بت إضافي يضاعف الجهد. ولذلك يمكن كسر مفتاح من 56 بتًّا في ساعات إلى أيام بعتاد مخصص بينما لا يمكن كسر مفتاح من 128 بتًّا بالقوة الغاشمة في أي زمن عملي."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "An attacker can test $10^{12}$ keys per second. Estimate the time for an exhaustive search of a 56-bit key (worst case) and a 128-bit key. Use 1 year $=3.156\\times10^{7}\\ \\mathrm{s}$.",
+      "ar": "يستطيع مهاجم اختبار $10^{12}$ مفتاحًا في الثانية. قدّر زمن البحث الشامل لمفتاح من 56 بتًّا (أسوأ حالة) ومفتاح من 128 بتًّا. استخدم السنة $=3.156\\times10^{7}\\ \\mathrm{s}$."
+     },
+     "steps": [
+      {
+       "en": "Key space of 56 bits: $2^{56}\\approx7.206\\times10^{16}$ keys.",
+       "ar": "فضاء المفاتيح لـ 56 بتًّا: $2^{56}\\approx7.206\\times10^{16}$ مفتاحًا."
+      },
+      {
+       "en": "Time $=7.206\\times10^{16}/10^{12}\\approx7.2\\times10^{4}\\ \\mathrm{s}\\approx20\\ \\mathrm{hours}$.",
+       "ar": "الزمن $=7.206\\times10^{16}/10^{12}\\approx7.2\\times10^{4}\\ \\mathrm{s}\\approx20$ ساعة."
+      },
+      {
+       "en": "Key space of 128 bits: $2^{128}\\approx3.403\\times10^{38}$ keys, so time $=3.403\\times10^{26}\\ \\mathrm{s}$.",
+       "ar": "فضاء المفاتيح لـ 128 بتًّا: $2^{128}\\approx3.403\\times10^{38}$ مفتاحًا فيكون الزمن $=3.403\\times10^{26}\\ \\mathrm{s}$."
+      },
+      {
+       "en": "In years: $3.403\\times10^{26}/3.156\\times10^{7}\\approx1.08\\times10^{19}$ years, far longer than the age of the universe.",
+       "ar": "بالسنوات: $3.403\\times10^{26}/3.156\\times10^{7}\\approx1.08\\times10^{19}$ سنة، أي أطول بكثير من عمر الكون."
+      }
+     ],
+     "ans": {
+      "en": "56-bit: about 20 hours; 128-bit: about $1.1\\times10^{19}$ years.",
+      "ar": "56 بتًّا: نحو 20 ساعة؛ 128 بتًّا: نحو $1.1\\times10^{19}$ سنة."
+     }
+    },
+    {
+     "q": {
+      "en": "A firewall in front of a web server 192.0.2.10 has this ACL, checked from top to bottom: rule 1 permit TCP any to 192.0.2.10 port 443; rule 2 permit TCP any to 192.0.2.10 port 80; rule 3 deny everything. Decide the fate of: (a) TCP to 192.0.2.10 port 443; (b) TCP to 192.0.2.10 port 22; (c) TCP to 192.0.2.11 port 80.",
+      "ar": "جدار حماية أمام خادم ويب 192.0.2.10 له قائمة ACL تُفحص من الأعلى إلى الأسفل: القاعدة 1 تسمح بـ TCP من أي مصدر إلى 192.0.2.10 المنفذ 443؛ القاعدة 2 تسمح بـ TCP من أي مصدر إلى 192.0.2.10 المنفذ 80؛ القاعدة 3 ترفض كل شيء. حدّد مصير: (أ) TCP إلى 192.0.2.10 المنفذ 443؛ (ب) TCP إلى 192.0.2.10 المنفذ 22؛ (ج) TCP إلى 192.0.2.11 المنفذ 80."
+     },
+     "steps": [
+      {
+       "en": "(a) Matches rule 1 first, so it is permitted.",
+       "ar": "(أ) يطابق القاعدة 1 أولًا فيُسمح به."
+      },
+      {
+       "en": "(b) Port 22 does not match rule 1 or 2 (ports 443, 80), so it falls to rule 3 and is denied. This blocks remote-login attacks from outside.",
+       "ar": "(ب) المنفذ 22 لا يطابق القاعدتين 1 و 2 (المنفذان 443 و 80) فيصل إلى القاعدة 3 ويُرفض. وهذا يحجب هجمات الدخول عن بعد من الخارج."
+      },
+      {
+       "en": "(c) The destination 192.0.2.11 differs from 192.0.2.10, so rules 1 and 2 do not match and rule 3 denies it.",
+       "ar": "(ج) الوجهة 192.0.2.11 تختلف عن 192.0.2.10 فلا تطابق القاعدتان 1 و 2 وترفضه القاعدة 3."
+      },
+      {
+       "en": "The principle shown is least privilege: allow only what is needed and deny the rest by default.",
+       "ar": "والمبدأ الظاهر هو أقل الامتيازات: نسمح بما يلزم فقط ونرفض الباقي افتراضيًا."
+      }
+     ],
+     "ans": {
+      "en": "(a) permit; (b) deny; (c) deny.",
+      "ar": "(أ) سماح؛ (ب) رفض؛ (ج) رفض."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "\"HTTPS means the website is trustworthy.\"",
+      "ar": "\"HTTPS يعني أن الموقع جدير بالثقة.\""
+     },
+     "cause": {
+      "en": "The padlock icon is read as a safety guarantee.",
+      "ar": "يُفهم رمز القفل على أنه ضمان للأمان."
+     },
+     "right": {
+      "en": "HTTPS only guarantees an encrypted, authenticated channel to that server. A phishing site can have a valid certificate for its own name.",
+      "ar": "يضمن HTTPS قناة مشفرة ومصادقًا عليها إلى ذلك الخادم فقط. ويمكن لموقع تصيد أن يملك شهادة صالحة لاسمه هو."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Putting a \"permit any\" rule first in an ACL and the specific deny rules after it.",
+      "ar": "وضع قاعدة \"السماح للجميع\" أولًا في ACL ثم قواعد الرفض المحددة بعدها."
+     },
+     "cause": {
+      "en": "The first-match rule is forgotten.",
+      "ar": "تُنسى قاعدة أول مطابقة."
+     },
+     "right": {
+      "en": "Order matters. Put specific rules first and the general rule last; otherwise the later deny rules are never reached.",
+      "ar": "الترتيب مهم. ضع القواعد المحددة أولًا والعامة أخيرًا، وإلا لا تُبلَغ قواعد الرفض اللاحقة أبدًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "\"Encryption alone also proves that nobody changed the message.\"",
+      "ar": "\"التشفير وحده يثبت أيضًا أن أحدًا لم يغيّر الرسالة.\""
+     },
+     "cause": {
+      "en": "Confidentiality and integrity are treated as one property.",
+      "ar": "تُعامَل السرية والسلامة كخاصية واحدة."
+     },
+     "right": {
+      "en": "Use a message authentication code or digital signature for integrity and authenticity; modern ciphers combine both (authenticated encryption).",
+      "ar": "استخدم رمز مصادقة الرسالة أو التوقيع الرقمي للسلامة والأصالة؛ والشِّفرات الحديثة تجمع الاثنين (تشفير مصادَق عليه)."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "Name the layer (TCP/IP five-layer model) responsible for each: (a) choosing a route across several networks; (b) delivering data to the right program using a port number; (c) moving a frame between two devices on the same LAN; (d) turning bits into electrical or light signals.",
+    "ar": "سمِّ الطبقة (في نموذج TCP/IP الخماسي) المسؤولة عن كل مما يلي: (أ) اختيار مسار عبر عدة شبكات؛ (ب) تسليم البيانات إلى البرنامج الصحيح باستخدام رقم منفذ؛ (ج) نقل إطار بين جهازين في الشبكة المحلية نفسها؛ (د) تحويل البتات إلى إشارات كهربائية أو ضوئية."
+   },
+   "ans": {
+    "en": "(a) Network; (b) Transport; (c) Data link; (d) Physical.",
+    "ar": "(أ) الشبكة؛ (ب) النقل؛ (ج) ربط البيانات؛ (د) الفيزيائية."
+   },
+   "sol": [
+    {
+     "en": "Routing between networks uses IP addresses, which belongs to the network layer.",
+     "ar": "التوجيه بين الشبكات يستخدم عناوين IP وهذا من طبقة الشبكة."
+    },
+    {
+     "en": "Port numbers identify processes, which is the job of the transport layer.",
+     "ar": "أرقام المنافذ تحدد العمليات وهذا عمل طبقة النقل."
+    },
+    {
+     "en": "Frames and MAC addresses belong to the data link layer, and signals on the medium to the physical layer.",
+     "ar": "الإطارات وعناوين MAC من طبقة ربط البيانات والإشارات على الوسط من الطبقة الفيزيائية."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "A noiseless channel has bandwidth $3\\ \\mathrm{kHz}$ and the signal uses 4 levels. Find the maximum bit rate.",
+    "ar": "قناة بلا ضجيج عرض نطاقها $3\\ \\mathrm{kHz}$ والإشارة تستخدم 4 مستويات. أوجد أقصى معدل بتات."
+   },
+   "ans": {
+    "en": "$12000\\ \\mathrm{bit/s}$",
+    "ar": "أقصى معدل هو $12000\\ \\mathrm{bit/s}$"
+   },
+   "sol": [
+    {
+     "en": "Noiseless, so use Nyquist: $C=2B\\log_2 M$.",
+     "ar": "القناة بلا ضجيج فنستخدم نيكويست: $C=2B\\log_2 M$."
+    },
+    {
+     "en": "$\\log_2 4=2$, so $C=2\\times3000\\times2=12000\\ \\mathrm{bit/s}$.",
+     "ar": "$\\log_2 4=2$ فيكون $C=2\\times3000\\times2=12000\\ \\mathrm{bit/s}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "For the prefix /27, give the subnet mask in dotted decimal and the number of usable hosts.",
+    "ar": "للبادئة /27 أعطِ قناع الشبكة الفرعية بالصيغة العشرية المنقطة وعدد المضيفات القابلة للاستخدام."
+   },
+   "ans": {
+    "en": "Mask 255.255.255.224; 30 usable hosts.",
+    "ar": "القناع 255.255.255.224؛ 30 مضيفًا."
+   },
+   "sol": [
+    {
+     "en": "27 ones means the last byte has 3 ones: $11100000_2=224$, so the mask is 255.255.255.224.",
+     "ar": "27 واحدًا تعني أن البايت الأخير فيه 3 آحاد: $11100000_2=224$ فالقناع 255.255.255.224."
+    },
+    {
+     "en": "Host bits $=32-27=5$, so usable hosts $=2^{5}-2=30$.",
+     "ar": "بتات المضيف $=32-27=5$ فالمضيفات $=2^{5}-2=30$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 5,
+   "q": {
+    "en": "Write 2001:0db8:0000:0042:0000:0000:0000:0001 in its shortest form.",
+    "ar": "اكتب 2001:0db8:0000:0042:0000:0000:0000:0001 بأقصر صيغة."
+   },
+   "ans": {
+    "en": "2001:db8:0:42::1",
+    "ar": "الصيغة الأقصر هي 2001:db8:0:42::1"
+   },
+   "sol": [
+    {
+     "en": "Drop leading zeros in each group: 2001:db8:0:42:0:0:0:1.",
+     "ar": "احذف الأصفار البادئة في كل مجموعة: 2001:db8:0:42:0:0:0:1."
+    },
+    {
+     "en": "Replace the longest run of zero groups (three groups) by \"::\", giving 2001:db8:0:42::1.",
+     "ar": "استبدل أطول سلسلة مجموعات صفرية (ثلاث مجموعات) بـ \"::\" فنحصل على 2001:db8:0:42::1."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 7,
+   "q": {
+    "en": "Which DNS record type is used for: (a) the IPv6 address of a host; (b) an alias name that points to another name; (c) the mail server of a domain; (d) the name servers of a zone?",
+    "ar": "ما نوع سجل DNS المستخدم في: (أ) عنوان IPv6 لمضيف؛ (ب) اسم مستعار يشير إلى اسم آخر؛ (ج) خادم البريد لنطاق؛ (د) خوادم أسماء منطقة؟"
+   },
+   "ans": {
+    "en": "(a) AAAA; (b) CNAME; (c) MX; (d) NS.",
+    "ar": "(أ) AAAA؛ (ب) CNAME؛ (ج) MX؛ (د) NS."
+   },
+   "sol": [
+    {
+     "en": "AAAA holds IPv6 addresses (A holds IPv4).",
+     "ar": "يحمل AAAA عناوين IPv6 (بينما يحمل A عناوين IPv4)."
+    },
+    {
+     "en": "CNAME is an alias, MX names the mail exchanger, and NS lists the authoritative name servers.",
+     "ar": "CNAME اسم مستعار و MX يسمي خادم البريد و NS يسرد خوادم الأسماء الموثوقة."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 0,
+   "q": {
+    "en": "A packet of 1500 bytes crosses 3 links in series (two routers in between), each at $10\\ \\mathrm{Mbit/s}$, with store-and-forward and negligible propagation, queuing and processing delay. Find (a) the end-to-end delay of one packet; (b) the time for 3 such packets sent back to back to be fully received.",
+    "ar": "حزمة حجمها 1500 بايت تعبر 3 وصلات على التوالي (بينها موجّهان) كل منها $10\\ \\mathrm{Mbit/s}$ بأسلوب التخزين والتمرير وبتأخير انتشار وطوابير ومعالجة مهمل. أوجد (أ) التأخير الشامل لحزمة واحدة؛ (ب) زمن استقبال 3 حزم كاملة مرسلة تباعًا."
+   },
+   "ans": {
+    "en": "(a) $3.6\\ \\mathrm{ms}$; (b) $6.0\\ \\mathrm{ms}$.",
+    "ar": "(أ) $3.6\\ \\mathrm{ms}$؛ (ب) $6.0\\ \\mathrm{ms}$."
+   },
+   "sol": [
+    {
+     "en": "Transmission per link: $1500\\times8/10^{7}=1.2\\ \\mathrm{ms}$.",
+     "ar": "الإرسال لكل وصلة: $1500\\times8/10^{7}=1.2\\ \\mathrm{ms}$."
+    },
+    {
+     "en": "Store-and-forward: each router must receive the whole packet before sending, so one packet takes $3\\times1.2=3.6\\ \\mathrm{ms}$.",
+     "ar": "التخزين والتمرير: يجب أن يستقبل كل موجّه الحزمة كاملة قبل إرسالها، فتستغرق حزمة واحدة $3\\times1.2=3.6\\ \\mathrm{ms}$."
+    },
+    {
+     "en": "With 3 packets the links work in a pipeline: $(N+K-1)\\times1.2$ with $N=3$ packets and $K=3$ links gives $5\\times1.2=6.0\\ \\mathrm{ms}$.",
+     "ar": "مع 3 حزم تعمل الوصلات كخط أنابيب: $(N+K-1)\\times1.2$ مع $N=3$ حزم و $K=3$ وصلات يعطي $5\\times1.2=6.0\\ \\mathrm{ms}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 2,
+   "q": {
+    "en": "A 4-port switch with an empty table connects A (port 1), B (port 2), C (port 3), D (port 4). Frames in order: (1) A to B, (2) B to A, (3) C to A, (4) A to C. For each frame, list the ports it leaves from.",
+    "ar": "مبدّل بأربعة منافذ وجدوله فارغ يصل A (المنفذ 1) و B (2) و C (3) و D (4). الإطارات بالترتيب: (1) من A إلى B، (2) من B إلى A، (3) من C إلى A، (4) من A إلى C. اذكر لكل إطار المنافذ التي يخرج منها."
+   },
+   "ans": {
+    "en": "(1) ports 2, 3, 4; (2) port 1; (3) port 1; (4) port 3.",
+    "ar": "(1) المنافذ 2 و 3 و 4؛ (2) المنفذ 1؛ (3) المنفذ 1؛ (4) المنفذ 3."
+   },
+   "sol": [
+    {
+     "en": "Frame 1: learn A on port 1; B unknown so flood to 2, 3, 4.",
+     "ar": "الإطار 1: تعلّم A على المنفذ 1؛ B مجهول فإغراق إلى 2 و 3 و 4."
+    },
+    {
+     "en": "Frame 2: learn B on port 2; A is known on port 1, so only port 1.",
+     "ar": "الإطار 2: تعلّم B على المنفذ 2؛ A معروف على المنفذ 1 فالمنفذ 1 فقط."
+    },
+    {
+     "en": "Frame 3: learn C on port 3; A is known, so only port 1. Frame 4: A to C is known (port 3), so only port 3.",
+     "ar": "الإطار 3: تعلّم C على المنفذ 3؛ A معروف فالمنفذ 1 فقط. الإطار 4: من A إلى C معروف (المنفذ 3) فالمنفذ 3 فقط."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "Host 172.16.37.200/21. Find the mask, network address, broadcast address and number of usable hosts. Is 172.16.40.1 in the same subnet?",
+    "ar": "المضيف 172.16.37.200/21. أوجد القناع وعنوان الشبكة وعنوان البث وعدد المضيفات القابلة للاستخدام. وهل 172.16.40.1 في الشبكة الفرعية نفسها؟"
+   },
+   "ans": {
+    "en": "Mask 255.255.248.0; network 172.16.32.0; broadcast 172.16.39.255; 2046 hosts; 172.16.40.1 is not in the subnet.",
+    "ar": "القناع 255.255.248.0؛ الشبكة 172.16.32.0؛ البث 172.16.39.255؛ 2046 مضيفًا؛ و 172.16.40.1 ليس في الشبكة الفرعية."
+   },
+   "sol": [
+    {
+     "en": "/21 means 21 ones: the third byte has 5 ones, $11111000_2=248$. Mask $=255.255.248.0$.",
+     "ar": "/21 تعني 21 واحدًا: البايت الثالث فيه 5 آحاد $11111000_2=248$. القناع $=255.255.248.0$."
+    },
+    {
+     "en": "Block size in the third byte is $256-248=8$, so subnets start at 0, 8, ..., 32, 40. Since $37$ is between 32 and 39, the network is 172.16.32.0 and the broadcast is 172.16.39.255.",
+     "ar": "حجم الكتلة في البايت الثالث $256-248=8$ فتبدأ الشبكات عند 0 و 8 و ... و 32 و 40. وبما أن $37$ بين 32 و 39 فالشبكة 172.16.32.0 والبث 172.16.39.255."
+    },
+    {
+     "en": "Host bits $=11$, so usable hosts $=2^{11}-2=2046$. The address 172.16.40.1 has third byte 40, which is above 39, so it is in the next subnet.",
+     "ar": "بتات المضيف $=11$ فالمضيفات $=2^{11}-2=2046$. والعنوان 172.16.40.1 بايته الثالث 40 وهو أكبر من 39 فهو في الشبكة التالية."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "Split 200.10.5.0/24 into 8 equal subnets. Give the new prefix length and, for the third subnet, the network address, usable range and broadcast.",
+    "ar": "قسّم 200.10.5.0/24 إلى 8 شبكات فرعية متساوية. أعطِ طول البادئة الجديد وللشبكة الثالثة عنوان الشبكة والنطاق القابل للاستخدام والبث."
+   },
+   "ans": {
+    "en": "/27; third subnet 200.10.5.64/27, hosts .65 to .94, broadcast .95.",
+    "ar": "/27؛ الشبكة الثالثة 200.10.5.64/27 والمضيفات من .65 إلى .94 والبث .95."
+   },
+   "sol": [
+    {
+     "en": "Eight subnets need 3 borrowed bits, so the prefix is $24+3=27$ and each block has $2^{5}=32$ addresses.",
+     "ar": "ثماني شبكات تحتاج 3 بتات مستعارة فالبادئة $24+3=27$ وكل كتلة فيها $2^{5}=32$ عنوانًا."
+    },
+    {
+     "en": "Subnets start at .0, .32, .64, ..., so the third starts at .64.",
+     "ar": "تبدأ الشبكات عند .0 و .32 و .64 ... فالثالثة تبدأ عند .64."
+    },
+    {
+     "en": "Its broadcast is $64+32-1=95$, and the usable hosts are .65 to .94.",
+     "ar": "البث فيها $64+32-1=95$ والمضيفات القابلة للاستخدام من .65 إلى .94."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 4,
+   "q": {
+    "en": "A router table: 10.0.0.0/8 via R1; 10.20.0.0/16 via R2; 10.20.5.0/25 via R3; 10.20.5.128/25 via R4; 0.0.0.0/0 via R5. Find the next hop for 10.20.5.9, 10.20.5.200, 10.21.1.1 and 8.8.8.8.",
+    "ar": "جدول موجّه: 10.0.0.0/8 عبر R1؛ 10.20.0.0/16 عبر R2؛ 10.20.5.0/25 عبر R3؛ 10.20.5.128/25 عبر R4؛ 0.0.0.0/0 عبر R5. أوجد القفزة التالية للوجهات 10.20.5.9 و 10.20.5.200 و 10.21.1.1 و 8.8.8.8."
+   },
+   "ans": {
+    "en": "R3, R4, R1, R5 respectively.",
+    "ar": "R3 و R4 و R1 و R5 على التوالي."
+   },
+   "sol": [
+    {
+     "en": "10.20.5.9: the /25 starting at .0 covers .0 to .127, so R3 (longest match).",
+     "ar": "10.20.5.9: الـ /25 التي تبدأ عند .0 تغطي من .0 إلى .127 فـ R3 (أطول مطابقة)."
+    },
+    {
+     "en": "10.20.5.200: the /25 starting at .128 covers .128 to .255, so R4.",
+     "ar": "10.20.5.200: الـ /25 التي تبدأ عند .128 تغطي من .128 إلى .255 فـ R4."
+    },
+    {
+     "en": "10.21.1.1 matches only 10.0.0.0/8 (not the /16, whose second byte is 20), so R1. 8.8.8.8 matches only the default route, so R5.",
+     "ar": "10.21.1.1 يطابق 10.0.0.0/8 فقط (لا الـ /16 لأن بايته الثاني 20) فـ R1. و 8.8.8.8 يطابق المسار الافتراضي فقط فـ R5."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "A TCP sender uses a window of $32\\ \\mathrm{KiB}=32768\\ \\mathrm{B}$ and the round-trip time is $80\\ \\mathrm{ms}$ on a $1\\ \\mathrm{Gbit/s}$ link. Find the throughput limit and the bandwidth-delay product of the path.",
+    "ar": "مرسل TCP يستخدم نافذة $32\\ \\mathrm{KiB}=32768\\ \\mathrm{B}$ وزمن الذهاب والإياب $80\\ \\mathrm{ms}$ على وصلة $1\\ \\mathrm{Gbit/s}$. أوجد حد الإنتاجية وجداء عرض النطاق في التأخير للمسار."
+   },
+   "ans": {
+    "en": "About $3.28\\ \\mathrm{Mbit/s}$; BDP $=10\\ \\mathrm{MB}$ ($10^{7}\\ \\mathrm{B}$).",
+    "ar": "نحو $3.28\\ \\mathrm{Mbit/s}$؛ و BDP $=10\\ \\mathrm{MB}$ ($10^{7}\\ \\mathrm{B}$)."
+   },
+   "sol": [
+    {
+     "en": "Throughput $\\le W/RTT=32768\\times8/0.08=3.2768\\times10^{6}\\ \\mathrm{bit/s}$.",
+     "ar": "الإنتاجية $\\le W/RTT=32768\\times8/0.08=3.2768\\times10^{6}\\ \\mathrm{bit/s}$."
+    },
+    {
+     "en": "BDP $=R\\times RTT=10^{9}\\times0.08=8\\times10^{7}\\ \\mathrm{bit}=10^{7}\\ \\mathrm{B}$.",
+     "ar": "جداء عرض النطاق في التأخير: BDP $=R\\times RTT=10^{9}\\times0.08=8\\times10^{7}\\ \\mathrm{bit}=10^{7}\\ \\mathrm{B}$."
+    },
+    {
+     "en": "The window is far smaller than the BDP, so the link is used at only about $0.33\\%$.",
+     "ar": "النافذة أصغر بكثير من BDP فتُستخدم الوصلة بنحو $0.33\\%$ فقط."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "A DHCP lease lasts 12 hours. When does the client first try to renew (T1) and when does it start rebinding (T2)?",
+    "ar": "إيجار DHCP مدته 12 ساعة. متى يحاول العميل التجديد لأول مرة (T1) ومتى يبدأ إعادة الربط (T2)؟"
+   },
+   "ans": {
+    "en": "$T1=6\\ \\mathrm{h}$, $T2=10.5\\ \\mathrm{h}$.",
+    "ar": "$T1=6\\ \\mathrm{h}$ و $T2=10.5\\ \\mathrm{h}$."
+   },
+   "sol": [
+    {
+     "en": "$T1=0.5\\times12=6\\ \\mathrm{h}$.",
+     "ar": "يبدأ التجديد عند نصف مدة الإيجار: $T1=0.5\\times12=6\\ \\mathrm{h}$."
+    },
+    {
+     "en": "$T2=0.875\\times12=10.5\\ \\mathrm{h}$.",
+     "ar": "وتبدأ إعادة الربط عند 87.5% منها: $T2=0.875\\times12=10.5\\ \\mathrm{h}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "Allocate subnets from 10.10.0.0/22 (VLSM) for four LANs needing 500, 200, 100 and 30 hosts. Give each subnet in CIDR notation.",
+    "ar": "وزّع شبكات فرعية من 10.10.0.0/22 (VLSM) لأربع شبكات محلية تحتاج 500 و 200 و 100 و 30 مضيفًا. اكتب كل شبكة بصيغة CIDR."
+   },
+   "ans": {
+    "en": "10.10.0.0/23, 10.10.2.0/24, 10.10.3.0/25, 10.10.3.128/27.",
+    "ar": "10.10.0.0/23 و 10.10.2.0/24 و 10.10.3.0/25 و 10.10.3.128/27."
+   },
+   "sol": [
+    {
+     "en": "Smallest fit: 500 needs 9 host bits (510), so /23; 200 needs 8 (254), so /24; 100 needs 7 (126), so /25; 30 needs 5 (30), so /27.",
+     "ar": "أصغر ملاءمة: 500 تحتاج 9 بتات (510) فـ /23؛ و 200 تحتاج 8 (254) فـ /24؛ و 100 تحتاج 7 (126) فـ /25؛ و 30 تحتاج 5 (30) فـ /27."
+    },
+    {
+     "en": "The /22 covers 10.10.0.0 to 10.10.3.255. Place the /23 at 10.10.0.0 (covers to 10.10.1.255), the /24 at 10.10.2.0 (to 10.10.2.255).",
+     "ar": "الـ /22 تغطي من 10.10.0.0 إلى 10.10.3.255. نضع الـ /23 عند 10.10.0.0 (حتى 10.10.1.255) والـ /24 عند 10.10.2.0 (حتى 10.10.2.255)."
+    },
+    {
+     "en": "Then the /25 at 10.10.3.0 (to .127) and the /27 at 10.10.3.128 (to .159). Everything fits inside the /22 and no ranges overlap.",
+     "ar": "ثم الـ /25 عند 10.10.3.0 (حتى .127) والـ /27 عند 10.10.3.128 (حتى .159). كل شيء يتسع داخل الـ /22 ولا تتداخل النطاقات."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "A router must advertise the eight networks 172.16.8.0/24, 172.16.9.0/24, ..., 172.16.15.0/24 as one route. Find the summary prefix and explain why it is exact.",
+    "ar": "يجب أن يعلن موجّه الشبكات الثماني 172.16.8.0/24 و 172.16.9.0/24 و ... و 172.16.15.0/24 كمسار واحد. أوجد بادئة التجميع وبيّن لماذا هي دقيقة."
+   },
+   "ans": {
+    "en": "172.16.8.0/21",
+    "ar": "بادئة التجميع هي 172.16.8.0/21"
+   },
+   "sol": [
+    {
+     "en": "The third bytes are 8 to 15, which in binary are 00001000 to 00001111: the first 5 bits (00001) are common and the last 3 bits vary.",
+     "ar": "البايتات الثالثة من 8 إلى 15 وهي بالثنائي 00001000 إلى 00001111: أول 5 بتات (00001) مشتركة وآخر 3 بتات تتغير."
+    },
+    {
+     "en": "Common bits: $16+5=21$, so the prefix is 172.16.8.0/21.",
+     "ar": "البتات المشتركة: $16+5=21$ فالبادئة 172.16.8.0/21."
+    },
+    {
+     "en": "The /21 holds $8$ blocks of /24 ($2^{3}=8$), exactly the eight networks, so no extra addresses are covered.",
+     "ar": "الـ /21 تحوي $8$ كتل /24 ($2^{3}=8$) وهي الشبكات الثماني تمامًا فلا تُغطى عناوين زائدة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "Router X has neighbours Y (link cost 2) and W (link cost 4). Y advertises a distance of 5 to Z; W advertises 1 to Z. (a) What are X's best distance and next hop to Z? (b) Later Y re-advertises distance 2 to Z. What changes?",
+    "ar": "للموجّه X جاران Y (تكلفة الوصلة 2) و W (تكلفة الوصلة 4). يعلن Y مسافة 5 إلى Z ويعلن W مسافة 1 إلى Z. (أ) ما أفضل مسافة وقفزة تالية لدى X إلى Z؟ (ب) لاحقًا يعيد Y إعلان مسافة 2 إلى Z. ما الذي يتغير؟"
+   },
+   "ans": {
+    "en": "(a) 5 via W; (b) 4 via Y.",
+    "ar": "(أ) 5 عبر W؛ (ب) 4 عبر Y."
+   },
+   "sol": [
+    {
+     "en": "Bellman-Ford: $D_X(Z)=\\min\\{2+5,\\ 4+1\\}=\\min\\{7,5\\}=5$ via W.",
+     "ar": "بيلمان-فورد: $D_X(Z)=\\min\\{2+5,\\ 4+1\\}=\\min\\{7,5\\}=5$ عبر W."
+    },
+    {
+     "en": "After Y's update: $\\min\\{2+2,\\ 4+1\\}=\\min\\{4,5\\}=4$, now via Y.",
+     "ar": "بعد تحديث Y: $\\min\\{2+2,\\ 4+1\\}=\\min\\{4,5\\}=4$ وأصبح عبر Y."
+    },
+    {
+     "en": "X changes its next hop to Y, and then tells its own neighbours about the new distance 4, so news of improvements spreads quickly.",
+     "ar": "يغيّر X قفزته التالية إلى Y ثم يخبر جيرانه بالمسافة الجديدة 4، فتنتشر أخبار التحسن بسرعة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "TCP starts with $cwnd=1$ MSS and $ssthresh=8$ MSS and sees no loss for rounds 0 to 7. At the end of round 7 a timeout occurs. List $cwnd$ for rounds 0 to 7, then give the new $ssthresh$ and the $cwnd$ values of the next 5 rounds.",
+    "ar": "يبدأ TCP بـ $cwnd=1$ MSS و $ssthresh=8$ MSS ولا يرى فقدًا في الجولات من 0 إلى 7. في نهاية الجولة 7 تنتهي مهلة. اكتب $cwnd$ للجولات 0 إلى 7 ثم $ssthresh$ الجديدة وقيم $cwnd$ للجولات الخمس التالية."
+   },
+   "ans": {
+    "en": "Rounds 0 to 7: 1, 2, 4, 8, 9, 10, 11, 12. New $ssthresh=6$; next five: 1, 2, 4, 6, 7.",
+    "ar": "الجولات 0 إلى 7: 1 و 2 و 4 و 8 و 9 و 10 و 11 و 12. العتبة الجديدة $ssthresh=6$؛ والخمس التالية: 1 و 2 و 4 و 6 و 7."
+   },
+   "sol": [
+    {
+     "en": "Slow start doubles up to the threshold: 1, 2, 4, 8 (rounds 0 to 3).",
+     "ar": "البدء البطيء يضاعف حتى العتبة: 1 و 2 و 4 و 8 (الجولات 0 إلى 3)."
+    },
+    {
+     "en": "Then +1 per round: 9, 10, 11, 12 (rounds 4 to 7).",
+     "ar": "ثم +1 كل جولة: 9 و 10 و 11 و 12 (الجولات 4 إلى 7)."
+    },
+    {
+     "en": "Timeout at $cwnd=12$: $ssthresh=12/2=6$, $cwnd=1$. Next rounds: 1, 2, 4, then doubling would give 8 but is capped at 6, then 7.",
+     "ar": "المهلة عند $cwnd=12$: $ssthresh=12/2=6$ و $cwnd=1$. الجولات التالية: 1 و 2 و 4 ثم المضاعفة تعطي 8 لكنها تُقيَّد بـ 6 ثم 7."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 8,
+   "q": {
+    "en": "A page has one base file and 20 small embedded objects; $RTT=60\\ \\mathrm{ms}$ and transmission times are negligible. Compare the load time of non-persistent HTTP (one object at a time) with persistent HTTP with pipelining.",
+    "ar": "صفحة فيها ملف أساسي و 20 كائنًا صغيرًا مضمنًا؛ $RTT=60\\ \\mathrm{ms}$ وأزمنة الإرسال مهملة. قارن زمن التحميل في HTTP غير الدائم (كائن في كل مرة) مع HTTP الدائم مع التتابع."
+   },
+   "ans": {
+    "en": "Non-persistent: $2520\\ \\mathrm{ms}$; persistent with pipelining: $180\\ \\mathrm{ms}$.",
+    "ar": "غير دائم: $2520\\ \\mathrm{ms}$؛ دائم مع التتابع: $180\\ \\mathrm{ms}$."
+   },
+   "sol": [
+    {
+     "en": "Objects: $1+20=21$. Non-persistent costs $2RTT$ each: $21\\times2\\times60=2520\\ \\mathrm{ms}$.",
+     "ar": "الكائنات: $1+20=21$. غير الدائم يكلف $2RTT$ لكل كائن: $21\\times2\\times60=2520\\ \\mathrm{ms}$."
+    },
+    {
+     "en": "Persistent with pipelining: handshake $1RTT$, base file $1RTT$, all 20 objects together $1RTT$, so $3\\times60=180\\ \\mathrm{ms}$.",
+     "ar": "الدائم مع التتابع: المصافحة $1RTT$ والملف الأساسي $1RTT$ وكل الكائنات العشرين معًا $1RTT$ فيكون $3\\times60=180\\ \\mathrm{ms}$."
+    },
+    {
+     "en": "The improvement factor is $2520/180=14$.",
+     "ar": "عامل التحسن $2520/180=14$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 10,
+   "q": {
+    "en": "Fifty people each want private communication with every other person. How many secret keys are needed with symmetric cryptography, and how many key pairs with public-key cryptography?",
+    "ar": "50 شخصًا يريد كل منهم اتصالًا خاصًا مع كل شخص آخر. كم مفتاحًا سريًا يلزم بالتشفير المتناظر، وكم زوج مفاتيح بالتشفير بالمفتاح العام؟"
+   },
+   "ans": {
+    "en": "Symmetric: $50\\times49/2=1225$ keys; public-key: 50 key pairs (100 keys).",
+    "ar": "المتناظر: $50\\times49/2=1225$ مفتاحًا؛ المفتاح العام: 50 زوج مفاتيح (100 مفتاح)."
+   },
+   "sol": [
+    {
+     "en": "Each pair of people needs its own shared key: $\\binom{50}{2}=50\\times49/2=1225$.",
+     "ar": "كل زوج من الأشخاص يحتاج مفتاحًا مشتركًا خاصًا: $\\binom{50}{2}=50\\times49/2=1225$."
+    },
+    {
+     "en": "With public keys, each person owns one pair and publishes the public half: 50 pairs.",
+     "ar": "مع المفاتيح العامة يملك كل شخص زوجًا واحدًا وينشر نصفه العام: 50 زوجًا."
+    },
+    {
+     "en": "The symmetric count grows as $n^{2}$ while the public-key count grows as $n$.",
+     "ar": "عدد المتناظر ينمو كـ $n^{2}$ وعدد المفتاح العام ينمو كـ $n$."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Basic binary and hexadecimal numbers, powers of two and logarithms (for addressing, subnetting and Shannon capacity).",
+    "ar": "الأعداد الثنائية والست عشرية الأساسية وقوى العدد 2 واللوغاريتمات (للعنونة والتقسيم الفرعي وسعة شانون)."
+   },
+   {
+    "en": "Introductory programming and basic computer organisation, plus simple units and rates (bits, bytes, seconds).",
+    "ar": "مدخل إلى البرمجة وتنظيم الحاسب الأساسي مع الوحدات والمعدلات البسيطة (بت وبايت وثانية)."
+   }
+  ],
+  "after": [
+   {
+    "en": "Advanced networking: routing protocols in depth (OSPF, BGP), VLANs, QoS, wireless and mobile networks, and data-centre networking.",
+    "ar": "الشبكات المتقدمة: بروتوكولات التوجيه بعمق (OSPF و BGP) والشبكات المحلية الافتراضية و QoS والشبكات اللاسلكية والمتنقلة وشبكات مراكز البيانات."
+   },
+   {
+    "en": "Network security and cryptography, cloud computing, distributed systems, and industrial networks and automation.",
+    "ar": "أمن الشبكات والتشفير والحوسبة السحابية والأنظمة الموزعة والشبكات الصناعية والأتمتة."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Subnetting: given an address and prefix, find mask, network, broadcast, host range and host count; or split a block into equal subnets. Always check the answer by confirming the range size is a power of two.",
+   "ar": "التقسيم الفرعي: بمعلومية عنوان وبادئة أوجد القناع والشبكة والبث ونطاق المضيفات وعددها؛ أو قسّم كتلة إلى شبكات متساوية. تحقق دائمًا بأن حجم النطاق قوة للعدد 2."
+  },
+  {
+   "en": "VLSM design: allocate subnets for departments of different sizes, largest first, aligned to block boundaries. Show the working table (need, host bits, prefix, network, range).",
+   "ar": "تصميم VLSM: وزّع شبكات فرعية لأقسام بأحجام مختلفة من الأكبر إلى الأصغر مع المحاذاة لحدود الكتل. اعرض جدول العمل (الحاجة وبتات المضيف والبادئة والشبكة والنطاق)."
+  },
+  {
+   "en": "Delay calculation: total delay over several links with store-and-forward, transmission $L/R$, propagation $d/s$. Check units (bytes versus bits).",
+   "ar": "حساب التأخير: التأخير الكلي عبر عدة وصلات بأسلوب التخزين والتمرير والإرسال $L/R$ والانتشار $d/s$. راجع الوحدات (بايت مقابل بت)."
+  },
+  {
+   "en": "Layer questions: match protocols and devices to layers (HTTP, DNS, DHCP to application; TCP, UDP to transport; IP and routers to network; Ethernet and switches to data link), and name the data unit at each layer.",
+   "ar": "أسئلة الطبقات: طابِق البروتوكولات والأجهزة بالطبقات (HTTP و DNS و DHCP للتطبيق؛ TCP و UDP للنقل؛ IP والموجّهات للشبكة؛ إيثرنت والمبدّلات لربط البيانات) وسمِّ وحدة البيانات في كل طبقة."
+  },
+  {
+   "en": "Longest prefix match: choose the next hop for given destinations from a routing table, or run Dijkstra or distance vector on a small graph and show the table at each step.",
+   "ar": "أطول بادئة مطابقة: اختر القفزة التالية لوجهات معطاة من جدول توجيه، أو نفّذ ديكسترا أو متجه المسافة على رسم صغير مع إظهار الجدول عند كل خطوة."
+  },
+  {
+   "en": "TCP: handshake sequence and ack numbers, throughput $=W/RTT$, bandwidth-delay product, slow start and AIMD traces with timeouts or triple duplicate ACKs.",
+   "ar": "TCP: أرقام التسلسل و ack في المصافحة والإنتاجية $=W/RTT$ وجداء عرض النطاق في التأخير وتتبع البدء البطيء و AIMD مع المهلات أو ثلاث ACK مكررة."
+  },
+  {
+   "en": "Switch learning table: given a sequence of frames, show the MAC table and the ports each frame is flooded or forwarded to.",
+   "ar": "جدول تعلم المبدّل: بمعلومية تسلسل إطارات اعرض جدول MAC والمنافذ التي يُغرَق أو يُمرَّر إليها كل إطار."
+  },
+  {
+   "en": "DNS and HTTP: trace a name lookup (recursive versus iterative) and compute page load time for persistent and non-persistent HTTP; explain the role of caching and cookies.",
+   "ar": "DNS و HTTP: تتبّع بحث اسم (تكراري مقابل تتابعي) واحسب زمن تحميل صفحة في HTTP الدائم وغير الدائم؛ واشرح دور التخزين المؤقت والكوكيز."
+  },
+  {
+   "en": "IPv6 and NAT short answers: compress or expand an address, count /64 subnets in a /48, and show a NAT table translation; state why IPv6 removes the need for NAT.",
+   "ar": "أسئلة قصيرة في IPv6 و NAT: اختصر عنوانًا أو وسّعه وعُدّ شبكات /64 في /48 واعرض ترجمة جدول NAT؛ واذكر لماذا يلغي IPv6 الحاجة إلى NAT."
+  },
+  {
+   "en": "Security concepts: CIA triad, symmetric versus asymmetric encryption, what TLS does, reading a firewall ACL with first-match order.",
+   "ar": "مفاهيم الأمن: ثالوث CIA والتشفير المتناظر مقابل غير المتناظر وما يفعله TLS وقراءة ACL لجدار حماية بترتيب أول مطابقة."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "OSI: Application, Presentation, Session, Transport, Network, Data link, Physical. TCP/IP: Application, Transport, Internet, Link (plus Physical).",
+   "ar": "OSI: التطبيق والعرض والجلسة والنقل والشبكة وربط البيانات والفيزيائية. TCP/IP: التطبيق والنقل والإنترنت والربط (مع الفيزيائية)."
+  },
+  {
+   "en": "Data units: message, segment/datagram, packet, frame, bits.",
+   "ar": "وحدات البيانات: رسالة، مقطع/datagram، حزمة، إطار، بتات."
+  },
+  {
+   "en": "$d_{trans}=L/R$, $d_{prop}=d/s$ (about $2\\times10^{8}\\ \\mathrm{m/s}$), store-and-forward over $K$ links: $K\\cdot L/R$.",
+   "ar": "$d_{trans}=L/R$ و $d_{prop}=d/s$ (نحو $2\\times10^{8}\\ \\mathrm{m/s}$) والتخزين والتمرير عبر $K$ وصلة: $K\\cdot L/R$."
+  },
+  {
+   "en": "Nyquist $C=2B\\log_2 M$. Shannon $C=B\\log_2(1+\\mathrm{SNR})$, with $\\mathrm{SNR}=10^{\\mathrm{dB}/10}$.",
+   "ar": "نيكويست $C=2B\\log_2 M$. شانون $C=B\\log_2(1+\\mathrm{SNR})$ مع $\\mathrm{SNR}=10^{\\mathrm{dB}/10}$."
+  },
+  {
+   "en": "Switch: learn from source, forward by destination, flood if unknown or broadcast. MAC is 48 bits; Ethernet frame 64 to 1518 bytes.",
+   "ar": "المبدّل: يتعلم من المصدر ويمرر حسب الوجهة ويُغرق إن كانت مجهولة أو بثًّا. MAC من 48 بتًّا؛ وإطار إيثرنت من 64 إلى 1518 بايت."
+  },
+  {
+   "en": "/n: hosts $=2^{32-n}-2$; block size $=256-$ mask byte; network = address AND mask; broadcast = host bits all 1.",
+   "ar": "/n: المضيفات $=2^{32-n}-2$؛ حجم الكتلة $=256-$ بايت القناع؛ الشبكة = العنوان AND القناع؛ البث = كل بتات المضيف 1."
+  },
+  {
+   "en": "Private IPv4: 10/8, 172.16/12, 192.168/16. Loopback 127/8. Default route 0.0.0.0/0.",
+   "ar": "عناوين IPv4 الخاصة: 10/8 و 172.16/12 و 192.168/16. الاسترجاع الذاتي 127/8. المسار الافتراضي 0.0.0.0/0."
+  },
+  {
+   "en": "Routing: longest prefix match wins; TTL decreases by 1 per router; RIP max 15 hops; OSPF uses Dijkstra; BGP between organisations.",
+   "ar": "التوجيه: تفوز أطول بادئة مطابقة؛ ينقص TTL بمقدار 1 عند كل موجّه؛ RIP أقصى 15 قفزة؛ OSPF يستخدم ديكسترا؛ BGP بين المنظمات."
+  },
+  {
+   "en": "IPv6: 128 bits, hex groups, \"::\" once only, /64 subnets, fe80::/10 link-local, no broadcast.",
+   "ar": "IPv6: 128 بتًّا ومجموعات ست عشرية و \"::\" مرة واحدة فقط وشبكات /64 و fe80::/10 محلي للوصلة ولا يوجد بث."
+  },
+  {
+   "en": "TCP: SYN, SYN-ACK, ACK; ack = next byte expected; throughput $\\le W/RTT$; BDP $=R\\times RTT$.",
+   "ar": "TCP: SYN ثم SYN-ACK ثم ACK؛ ack = البايت التالي المتوقع؛ الإنتاجية $\\le W/RTT$؛ BDP $=R\\times RTT$."
+  },
+  {
+   "en": "Congestion: slow start doubles per RTT up to $ssthresh$, then +1 per RTT; on timeout $ssthresh=cwnd/2$ and $cwnd=1$.",
+   "ar": "الازدحام: البدء البطيء يضاعف كل RTT حتى $ssthresh$ ثم +1 كل RTT؛ وعند المهلة $ssthresh=cwnd/2$ و $cwnd=1$."
+  },
+  {
+   "en": "UDP: ports, length and checksum only; used by DNS, voice, video, QUIC. TCP: reliable, ordered, connection oriented.",
+   "ar": "UDP: منافذ وطول ومجموع فحص فقط؛ يستخدمه DNS والصوت والفيديو و QUIC. TCP: موثوق ومرتب وموجّه للاتصال."
+  },
+  {
+   "en": "DNS: root, TLD, authoritative; records A, AAAA, CNAME, NS, MX, TXT, PTR; TTL controls caching; port 53.",
+   "ar": "DNS: الجذر و TLD والموثوق؛ السجلات A و AAAA و CNAME و NS و MX و TXT و PTR؛ TTL يتحكم في التخزين المؤقت؛ المنفذ 53."
+  },
+  {
+   "en": "HTTP: stateless, methods GET/POST/PUT/DELETE, codes 200, 301, 304, 403, 404, 500. Non-persistent: $2RTT$ per object.",
+   "ar": "HTTP: عديم الحالة والطرق GET و POST و PUT و DELETE والرموز 200 و 301 و 304 و 403 و 404 و 500. غير الدائم: $2RTT$ لكل كائن."
+  },
+  {
+   "en": "DHCP: Discover, Offer, Request, Acknowledge; renew at 50%, rebind at 87.5% of the lease. NAT: (IP, port) mapping table.",
+   "ar": "DHCP: Discover ثم Offer ثم Request ثم Acknowledge؛ التجديد عند 50% وإعادة الربط عند 87.5% من الإيجار. NAT: جدول تقابل (IP ومنفذ)."
+  },
+  {
+   "en": "Security: CIA triad; symmetric for bulk data, asymmetric for key exchange and signatures; hash for integrity; TLS combines all; firewall ACL first match.",
+   "ar": "الأمن: ثالوث CIA؛ المتناظر للبيانات الكبيرة وغير المتناظر لتبادل المفاتيح والتواقيع؛ التجزئة للسلامة؛ TLS يجمعها؛ ACL بأول مطابقة."
+  }
+ ]
+}

@@ -1487,6 +1487,7 @@ body[data-theme="daylight"] .card:before{
 .pk-h{font-size:calc(var(--fs-body) + 4px); font-weight:800; margin:var(--sp-4) 0 var(--sp-2); color:var(--accent);}
 .pk-h4{font-size:calc(var(--fs-body) + 1px); font-weight:700; margin:var(--sp-3) 0 var(--sp-1);}
 .pk-ul{margin:0 0 var(--sp-3); padding-inline-start:20px; line-height:1.8;}
+.pk-code{display:block; direction:ltr; text-align:left; white-space:pre; overflow-x:auto; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.88em; line-height:1.6; background:rgba(var(--accent-rgb),.08); border-radius:var(--r-md); padding:8px 10px; margin:6px 0;}
 .pk2{display:block; color:var(--ink-muted); font-size:.92em; margin-top:2px;}
 .pk-both{display:flex; gap:8px; align-items:center; margin:var(--sp-3) 0; color:var(--ink-muted); font-size:var(--fs-caption);}
 .pk-n{display:inline-block; min-width:26px; text-align:center; border-radius:999px; background:var(--accent); color:#fff; margin-inline-end:8px; font-weight:700;}
@@ -10997,9 +10998,14 @@ function packCardHtml(courseName){
             <span class="card-chevron">${chevronFwd()}</span>
           </button>`;
 }
+/* A string with line breaks carries code: the first line is prose, the rest is shown as code. */
+function packFmt(t){
+  const i = t.indexOf("\n");
+  return i < 0 ? escapeHtml(t) : escapeHtml(t.slice(0, i)) + `<span class="pk-code">${escapeHtml(t.slice(i + 1))}</span>`;
+}
 function packX(o){
   if(!o) return "";
-  const l = lang(), a = escapeHtml(o[l]), b = escapeHtml(o[l==="ar" ? "en" : "ar"]);
+  const l = lang(), a = packFmt(o[l]), b = packFmt(o[l==="ar" ? "en" : "ar"]);
   return packBoth ? `${a}<span class="pk2" dir="${l==="ar" ? "ltr" : "rtl"}">${b}</span>` : a;
 }
 function packP(arr){ return (arr||[]).map(x=>`<p class="type-body" style="margin:0 0 var(--sp-3);">${packX(x)}</p>`).join(""); }

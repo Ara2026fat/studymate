@@ -1,0 +1,1924 @@
+{
+ "id": "g_stat",
+ "v": 1,
+ "title": {
+  "en": "Introduction to Statistics and Probability",
+  "ar": "مقدمة في الإحصاء والاحتمالات"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Every engineering and business decision is made with incomplete, noisy information: a batch of 50 parts, a survey of 400 customers, ten test runs of a pump. Statistics is the discipline that tells you how much you can trust a conclusion drawn from such partial data, and probability is the language it is written in.",
+    "ar": "كل قرار هندسي أو تجاري يُتخذ بمعلومات ناقصة ومشوشة: دفعة من 50 قطعة، أو استبيان لـ 400 عميل، أو عشر تجارب على مضخة. علم الإحصاء هو العلم الذي يخبرك إلى أي مدى يمكنك الوثوق باستنتاج مبني على بيانات جزئية كهذه، والاحتمال هو اللغة التي يُكتب بها."
+   },
+   {
+    "en": "Without it, you either over-react to random fluctuation (the machine is broken because one reading was high) or under-react to a real problem. With it, you can say: the true mean is between 23.7 and 27.1 with 95% confidence, or: this difference is too large to be luck.",
+    "ar": "من دونه إما أن تبالغ في رد الفعل تجاه تقلب عشوائي (الآلة معطلة لأن قراءة واحدة كانت مرتفعة) أو تتجاهل مشكلة حقيقية. وبه تستطيع أن تقول: المتوسط الحقيقي بين 23.7 و 27.1 بثقة 95%، أو: هذا الفرق أكبر من أن يكون محض صدفة."
+   }
+  ],
+  "where": [
+   {
+    "en": "Quality control and reliability (defect rates, Poisson failure counts), signal processing and communications (noise is modelled as normal), finance and risk (Bayes, distributions of returns), medicine and diagnostics (false positives), A/B testing and market research (confidence intervals, hypothesis tests), and every experimental lab report (regression and error analysis).",
+    "ar": "ضبط الجودة والموثوقية (نسب العيوب وأعداد الأعطال بتوزيع بواسون)، ومعالجة الإشارات والاتصالات (يُنمذج الضجيج بالتوزيع الطبيعي)، والمالية وإدارة المخاطر (بايز وتوزيعات العوائد)، والطب والتشخيص (الإيجابيات الكاذبة)، واختبارات A/B وأبحاث السوق (فترات الثقة واختبارات الفرضيات)، وكل تقرير مختبر (الانحدار وتحليل الخطأ)."
+   },
+   {
+    "en": "Later courses that build on it: engineering statistics and design of experiments, machine learning, econometrics, reliability engineering, stochastic processes, and data science.",
+    "ar": "المقررات اللاحقة التي تعتمد عليه: الإحصاء الهندسي وتصميم التجارب، وتعلّم الآلة، والاقتصاد القياسي، وهندسة الموثوقية، والعمليات العشوائية، وعلم البيانات."
+   }
+  ],
+  "journey": [
+   {
+    "en": "The course moves in one line. First describe data you already have (mean, spread). Then build the mathematics of chance (probability, counting, conditional probability, Bayes). Then name the most useful random models (binomial, Poisson, normal).",
+    "ar": "يسير المقرر في خط واحد. أولاً نصف بيانات نملكها فعلاً (المتوسط والتشتت). ثم نبني رياضيات الصدفة (الاحتمال والعدّ والاحتمال الشرطي وبايز). ثم نتعرف على أهم النماذج العشوائية (ذات الحدين وبواسون والطبيعي)."
+   },
+   {
+    "en": "The bridge is the central limit theorem: it explains why averages behave normally. Once you have it, you can go from sample to population: confidence intervals estimate, hypothesis tests decide, and regression relates two variables. Each topic uses the previous ones, so do not skip ahead.",
+    "ar": "الجسر هو مبرهنة النهاية المركزية: فهي تفسر لماذا تتصرف المتوسطات تصرفاً طبيعياً. وبعدها ننتقل من العينة إلى المجتمع: فترات الثقة للتقدير، واختبارات الفرضيات للقرار، والانحدار لربط متغيرين. كل موضوع يعتمد على ما قبله، فلا تقفز."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Descriptive statistics (mean, SD) → needs sorted/clean data → leads to a summary of one sample",
+   "ar": "الإحصاء الوصفي (المتوسط، الانحراف المعياري) → يحتاج بيانات مرتبة ونظيفة → يقود إلى ملخص لعينة واحدة"
+  },
+  {
+   "en": "Probability and counting → needs equally likely outcomes or rules for unions → leads to conditional probability",
+   "ar": "الاحتمال والعدّ → يحتاج نواتج متساوية الفرص وقواعد الاتحاد → يقود إلى الاحتمال الشرطي"
+  },
+  {
+   "en": "Conditional probability → needs P(A and B) and P(B) → leads to Bayes and independence",
+   "ar": "الاحتمال الشرطي → يحتاج P(A∩B) و P(B) → يقود إلى مبرهنة بايز والاستقلال"
+  },
+  {
+   "en": "Binomial and Poisson → need independent trials or events → lead to counts, means and variances of random variables",
+   "ar": "ذات الحدين وبواسون → تحتاجان تجارب أو أحداثاً مستقلة → تقودان إلى حساب الأعداد والمتوسطات والتباينات"
+  },
+  {
+   "en": "Normal distribution and z-scores → needs mean and SD → leads to probabilities and percentiles of any bell-shaped quantity",
+   "ar": "التوزيع الطبيعي ودرجات z → يحتاج المتوسط والانحراف المعياري → يقود إلى احتمالات ومئينات أي كمية جرسية الشكل"
+  },
+  {
+   "en": "Sampling distribution and CLT → needs random independent samples → leads to a normal model for the sample mean with SE = σ/√n",
+   "ar": "توزيع المعاينة ومبرهنة النهاية المركزية → تحتاج عينات عشوائية مستقلة → تقود إلى نموذج طبيعي للمتوسط بخطأ معياري σ/√n"
+  },
+  {
+   "en": "Confidence intervals → need the sampling distribution (z or t) → lead to estimate ± margin and sample-size planning",
+   "ar": "فترات الثقة → تحتاج توزيع المعاينة (z أو t) → تقود إلى التقدير ± هامش الخطأ وتخطيط حجم العينة"
+  },
+  {
+   "en": "Hypothesis tests → need a null hypothesis and the sampling distribution under it → lead to a p-value and a decision",
+   "ar": "اختبارات الفرضيات → تحتاج فرضية العدم وتوزيع المعاينة في ظلها → تقود إلى قيمة p وقرار"
+  },
+  {
+   "en": "Correlation and regression → need paired data and a roughly linear pattern → lead to a prediction line and r²",
+   "ar": "الارتباط والانحدار → يحتاجان بيانات مزدوجة ونمطاً خطياً تقريباً → يقودان إلى خط تنبؤ و r²"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Descriptive statistics: centre, spread and position",
+    "ar": "الإحصاء الوصفي: المركز والتشتت والموقع"
+   },
+   "idea": [
+    {
+     "en": "Before any theory, we summarise a list of numbers with a few values. The mean is the balance point of the data, the median is the middle value, and the standard deviation (SD) is the typical distance of a value from the mean.",
+     "ar": "قبل أي نظرية نلخص قائمة من الأعداد بقيم قليلة. المتوسط (mean) هو نقطة التوازن، والوسيط (median) هو القيمة الوسطى، والانحراف المعياري (SD) هو المسافة المعتادة بين القيمة والمتوسط."
+    },
+    {
+     "en": "Quartiles cut the sorted data into four equal-sized groups and tell you where a value sits. The interquartile range (IQR) measures the spread of the middle half and is not disturbed by extreme values.",
+     "ar": "تقسم الربيعات (quartiles) البيانات المرتبة إلى أربع مجموعات متساوية الحجم وتبين موقع القيمة. والمدى الربيعي (IQR) يقيس تشتت النصف الأوسط ولا تؤثر فيه القيم المتطرفة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For n values $x_1,\\dots,x_n$: mean $\\bar{x}=\\frac{1}{n}\\sum x_i$. Median: sort, then take the middle value (or the average of the two middle values when n is even).",
+     "ar": "لعدد n من القيم $x_1,\\dots,x_n$: المتوسط $\\bar{x}=\\frac{1}{n}\\sum x_i$. الوسيط: رتّب القيم ثم خذ الوسطى (أو متوسط القيمتين الوسطيتين إذا كان n زوجياً)."
+    },
+    {
+     "en": "Sample variance $s^2=\\frac{\\sum (x_i-\\bar{x})^2}{n-1}$ and sample SD $s=\\sqrt{s^2}$. For a whole population divide by N instead of n-1.",
+     "ar": "تباين العينة $s^2=\\frac{\\sum (x_i-\\bar{x})^2}{n-1}$ والانحراف المعياري للعينة $s=\\sqrt{s^2}$. أما للمجتمع كاملاً فنقسم على N بدل n-1."
+    },
+    {
+     "en": "Quartiles (median-of-halves method used here): Q2 is the median, Q1 is the median of the lower half, Q3 is the median of the upper half (exclude the median itself when n is odd). IQR $=Q_3-Q_1$. A value is a suspected outlier if it lies below $Q_1-1.5\\,IQR$ or above $Q_3+1.5\\,IQR$. Software may interpolate and give slightly different quartiles.",
+     "ar": "الربيعات (بطريقة وسيط كل نصف المستخدمة هنا): Q2 هو الوسيط، و Q1 وسيط النصف الأدنى، و Q3 وسيط النصف الأعلى (مع استبعاد الوسيط نفسه عندما يكون n فردياً). $IQR=Q_3-Q_1$. وتُعد القيمة شاذة محتملة إذا كانت أقل من $Q_1-1.5\\,IQR$ أو أكبر من $Q_3+1.5\\,IQR$. وقد تعطي البرمجيات ربيعات مختلفة قليلاً بسبب الاستيفاء بين القيم."
+    }
+   ],
+   "why": [
+    {
+     "en": "Deviations from the mean always add to zero, so we square them to stop positive and negative ones cancelling; taking the square root at the end returns to the original units. We divide by n-1 because $\\bar{x}$ is computed from the same data, which makes the deviations a little smaller than deviations from the true mean; n-1 corrects that bias.",
+     "ar": "مجموع الانحرافات عن المتوسط يساوي صفراً دائماً، لذلك نربّعها كي لا تلغي الموجبة السالبة، ثم نأخذ الجذر لنعود إلى الوحدة الأصلية. نقسم على n-1 لأن $\\bar{x}$ محسوب من البيانات نفسها فتصبح الانحرافات أصغر قليلاً من الانحرافات عن المتوسط الحقيقي؛ والقسمة على n-1 تصحح هذا التحيز."
+    },
+    {
+     "en": "The mean reacts to every value, so one huge value drags it; the median only depends on the order, so it resists. That is why incomes and house prices are reported with the median.",
+     "ar": "المتوسط يتأثر بكل قيمة فتسحبه قيمة ضخمة واحدة، أما الوسيط فيعتمد على الترتيب فقط فيقاوم ذلك. ولهذا تُعرض الدخول وأسعار المنازل بالوسيط."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Eight measured pump flow rates (L/min): 12, 15, 11, 18, 14, 15, 20, 13. Find the mean, the median and the sample SD.",
+      "ar": "ثمانية قياسات لتدفق مضخة (لتر/دقيقة): 12، 15، 11، 18، 14، 15، 20، 13. أوجد المتوسط والوسيط والانحراف المعياري للعينة."
+     },
+     "steps": [
+      {
+       "en": "Add the values: $12+15+11+18+14+15+20+13=118$, so $\\bar{x}=118/8=14.75$.",
+       "ar": "نجمع القيم: $12+15+11+18+14+15+20+13=118$ إذن $\\bar{x}=118/8=14.75$."
+      },
+      {
+       "en": "Sort: 11, 12, 13, 14, 15, 15, 18, 20. With n = 8 the median is the average of the 4th and 5th values: $(14+15)/2=14.5$.",
+       "ar": "نرتب: 11، 12، 13، 14، 15، 15، 18، 20. وبما أن n = 8 فالوسيط هو متوسط القيمتين الرابعة والخامسة: $(14+15)/2=14.5$."
+      },
+      {
+       "en": "Squared deviations from 14.75: 14.0625, 0.0625, 14.0625, 10.5625, 0.5625, 0.0625, 10.5625, 33.0625; their sum is $63.5$.",
+       "ar": "مربعات الانحرافات عن 14.75: ‏14.0625، 0.0625، 14.0625، 10.5625، 0.5625، 0.0625، 10.5625، 33.0625؛ ومجموعها $63.5$."
+      },
+      {
+       "en": "Variance: $s^2=63.5/(8-1)=9.0714$ (L/min)$^2$.",
+       "ar": "التباين: $s^2=63.5/(8-1)=9.0714$ (لتر/دقيقة)$^2$."
+      },
+      {
+       "en": "SD: $s=\\sqrt{9.0714}=3.012$ L/min.",
+       "ar": "الانحراف المعياري: $s=\\sqrt{9.0714}=3.012$ لتر/دقيقة."
+      }
+     ],
+     "ans": {
+      "en": "$\\bar{x}=14.75$ L/min, median $=14.5$ L/min, $s\\approx 3.01$ L/min.",
+      "ar": "$\\bar{x}=14.75$ لتر/دقيقة، الوسيط $=14.5$ لتر/دقيقة، $s\\approx 3.01$ لتر/دقيقة."
+     }
+    },
+    {
+     "q": {
+      "en": "Ten response times (ms): 2, 4, 4, 5, 6, 7, 8, 9, 10, 30. Find Q1, Q3, the IQR, test for outliers, and show how the mean and median react to the value 30.",
+      "ar": "عشرة أزمنة استجابة (مللي ثانية): 2، 4، 4، 5، 6، 7، 8، 9، 10، 30. أوجد Q1 و Q3 و IQR، واختبر القيم الشاذة، وبيّن تأثير القيمة 30 في المتوسط والوسيط."
+     },
+     "steps": [
+      {
+       "en": "The data are already sorted and n = 10, so the median is $(6+7)/2=6.5$.",
+       "ar": "البيانات مرتبة و n = 10 إذن الوسيط $(6+7)/2=6.5$."
+      },
+      {
+       "en": "Lower half: 2, 4, 4, 5, 6, whose median is $Q_1=4$. Upper half: 7, 8, 9, 10, 30, whose median is $Q_3=9$.",
+       "ar": "النصف الأدنى: 2، 4، 4، 5، 6 ووسيطه $Q_1=4$. النصف الأعلى: 7، 8، 9، 10، 30 ووسيطه $Q_3=9$."
+      },
+      {
+       "en": "$IQR=9-4=5$, so the fences are $4-1.5(5)=-3.5$ and $9+1.5(5)=16.5$.",
+       "ar": "$IQR=9-4=5$ فالحدّان هما $4-1.5(5)=-3.5$ و $9+1.5(5)=16.5$."
+      },
+      {
+       "en": "The value 30 is above 16.5, so it is a suspected outlier; no value is below $-3.5$.",
+       "ar": "القيمة 30 أكبر من 16.5 فهي شاذة محتملة، ولا توجد قيمة أقل من $-3.5$."
+      },
+      {
+       "en": "Mean with 30: $85/10=8.5$. Mean without 30: $55/9=6.11$. The median moves only from 6.5 to 6.",
+       "ar": "المتوسط مع 30: ‏$85/10=8.5$. والمتوسط من دونها: ‏$55/9=6.11$. أما الوسيط فيتحرك فقط من 6.5 إلى 6."
+      }
+     ],
+     "ans": {
+      "en": "$Q_1=4$, $Q_3=9$, $IQR=5$; 30 is an outlier; the mean changes by about 2.4 ms but the median by only 0.5 ms.",
+      "ar": "$Q_1=4$ و $Q_3=9$ و $IQR=5$؛ والقيمة 30 شاذة؛ يتغير المتوسط بنحو 2.4 مللي ثانية والوسيط بنصف مللي ثانية فقط."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Sample SD = square root of (sum of squared deviations divided by n).",
+      "ar": "الانحراف المعياري للعينة = جذر (مجموع مربعات الانحرافات ÷ n)."
+     },
+     "cause": {
+      "en": "The population formula is learned first and looks natural.",
+      "ar": "لأن صيغة المجتمع تُتعلم أولاً وتبدو طبيعية."
+     },
+     "right": {
+      "en": "For a sample use $n-1$; use N only when the data are the whole population.",
+      "ar": "للعينة استخدم $n-1$؛ ولا تستخدم N إلا عندما تكون البيانات هي المجتمع كله."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Taking the middle number of the data as listed, without sorting.",
+      "ar": "أخذ الرقم الأوسط من القائمة كما هي دون ترتيب."
+     },
+     "cause": {
+      "en": "The word 'middle' is read as 'middle position in the list'.",
+      "ar": "لأن كلمة الوسط تُفهم على أنها موضع الوسط في القائمة."
+     },
+     "right": {
+      "en": "Sort first. The median is the middle of the ordered values.",
+      "ar": "رتّب أولاً. فالوسيط هو وسط القيم المرتبة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Reporting the mean of strongly skewed data with an outlier as the typical value.",
+      "ar": "الإبلاغ عن متوسط بيانات ملتوية فيها قيمة شاذة على أنه القيمة المعتادة."
+     },
+     "cause": {
+      "en": "The mean is the default 'average' everyone knows.",
+      "ar": "لأن المتوسط هو الأكثر شيوعاً."
+     },
+     "right": {
+      "en": "Check for outliers; if present, report the median and IQR, or the mean with and without the outlier.",
+      "ar": "افحص القيم الشاذة؛ وإن وُجدت فاذكر الوسيط و IQR، أو المتوسط مع الشاذة ومن دونها."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Basic probability and counting",
+    "ar": "الاحتمال الأساسي والعدّ"
+   },
+   "idea": [
+    {
+     "en": "Probability measures how likely an event is, as a number between 0 (impossible) and 1 (certain). When all outcomes are equally likely, it is simply the number of favourable outcomes divided by the number of all outcomes.",
+     "ar": "يقيس الاحتمال مدى إمكانية وقوع حدث بعدد بين 0 (مستحيل) و 1 (مؤكد). وعندما تكون كل النواتج متساوية الفرص فهو ببساطة عدد النواتج المرغوبة مقسوماً على عدد كل النواتج."
+    },
+    {
+     "en": "Counting is the tool that tells you those two numbers when listing them is impossible. The main question to ask every time: does order matter?",
+     "ar": "العدّ هو الأداة التي تعطينا هذين العددين حين يستحيل سردهما. والسؤال الأساسي في كل مرة: هل الترتيب مهم؟"
+    }
+   ],
+   "rule": [
+    {
+     "en": "Equally likely outcomes: $P(A)=\\frac{n(A)}{n(S)}$, with $0\\le P(A)\\le 1$ (n(A) = favourable outcomes, n(S) = all outcomes). Complement: $P(A^c)=1-P(A)$. Addition rule: $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$.",
+     "ar": "عند تساوي فرص النواتج: $P(A)=\\frac{n(A)}{n(S)}$ مع $0\\le P(A)\\le 1$ (حيث n(A) عدد النواتج المرغوبة و n(S) عدد كل النواتج). المتمم: $P(A^c)=1-P(A)$. قاعدة الجمع: $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$."
+    },
+    {
+     "en": "Multiplication principle: if one task can be done in m ways and another in n ways, both can be done in $m\\times n$ ways. Permutations (order matters): $P(n,r)=\\frac{n!}{(n-r)!}$. Combinations (order does not matter): $\\binom{n}{r}=\\frac{n!}{r!\\,(n-r)!}$.",
+     "ar": "مبدأ الضرب: إذا أمكن إنجاز مهمة بـ m طريقة ومهمة أخرى بـ n طريقة فيمكن إنجازهما معاً بـ $m\\times n$ طريقة. التباديل (الترتيب مهم): $P(n,r)=\\frac{n!}{(n-r)!}$. التوافيق (الترتيب غير مهم): $\\binom{n}{r}=\\frac{n!}{r!\\,(n-r)!}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "Adding $P(A)$ and $P(B)$ counts the outcomes in both events twice, so we subtract the overlap once. A combination is a permutation divided by $r!$, because each chosen group of r items can be arranged in $r!$ orders that we now treat as the same group.",
+     "ar": "جمع $P(A)$ و $P(B)$ يحسب النواتج المشتركة مرتين فنطرح التقاطع مرة واحدة. والتوفيقة هي تبديلة مقسومة على $r!$ لأن كل مجموعة من r عناصر يمكن ترتيبها بـ $r!$ طريقة نعدّها الآن مجموعة واحدة."
+    },
+    {
+     "en": "The complement is the most useful shortcut: 'at least one' is awkward to count directly, but 'none' is a single easy case.",
+     "ar": "المتمم من أنفع الاختصارات: عبارة (واحد على الأقل) صعبة العدّ مباشرة، أما (لا شيء) فحالة واحدة سهلة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A committee of 4 is chosen at random from 6 engineers and 4 managers. What is the probability that it contains exactly 2 engineers and 2 managers?",
+      "ar": "تُختار لجنة من 4 أشخاص عشوائياً من 6 مهندسين و 4 مديرين. ما احتمال أن تضم مهندسَين ومديرَين بالضبط؟"
+     },
+     "steps": [
+      {
+       "en": "Order does not matter, so the total number of committees is $\\binom{10}{4}=210$.",
+       "ar": "الترتيب غير مهم فعدد اللجان الكلي $\\binom{10}{4}=210$."
+      },
+      {
+       "en": "Choose the 2 engineers: $\\binom{6}{2}=15$ ways.",
+       "ar": "اختيار المهندسَين: $\\binom{6}{2}=15$ طريقة."
+      },
+      {
+       "en": "Choose the 2 managers: $\\binom{4}{2}=6$ ways.",
+       "ar": "اختيار المديرَين: $\\binom{4}{2}=6$ طرق."
+      },
+      {
+       "en": "By the multiplication principle the favourable committees number $15\\times 6=90$.",
+       "ar": "وبمبدأ الضرب عدد اللجان المرغوبة $15\\times 6=90$."
+      },
+      {
+       "en": "Probability $=90/210=3/7\\approx 0.4286$.",
+       "ar": "الاحتمال $=90/210=3/7\\approx 0.4286$."
+      }
+     ],
+     "ans": {
+      "en": "$3/7\\approx 0.429$.",
+      "ar": "احتمال اللجنة المطلوبة هو $3/7\\approx 0.429$."
+     }
+    },
+    {
+     "q": {
+      "en": "For two events, $P(A)=0.6$, $P(B)=0.5$ and $P(A\\cap B)=0.3$. Find the probability that at least one occurs, that neither occurs, and that exactly one occurs.",
+      "ar": "لحدثين: $P(A)=0.6$ و $P(B)=0.5$ و $P(A\\cap B)=0.3$. أوجد احتمال وقوع أحدهما على الأقل، وعدم وقوع أي منهما، ووقوع أحدهما فقط."
+     },
+     "steps": [
+      {
+       "en": "At least one: $P(A\\cup B)=0.6+0.5-0.3=0.8$.",
+       "ar": "أحدهما على الأقل: $P(A\\cup B)=0.6+0.5-0.3=0.8$."
+      },
+      {
+       "en": "Neither is the complement of the union: $1-0.8=0.2$.",
+       "ar": "عدم وقوع أي منهما هو متمم الاتحاد: $1-0.8=0.2$."
+      },
+      {
+       "en": "Exactly one means in the union but not in the intersection: $0.8-0.3=0.5$.",
+       "ar": "أحدهما فقط يعني ضمن الاتحاد وخارج التقاطع: $0.8-0.3=0.5$."
+      },
+      {
+       "en": "Check: $P(A\\cap B^c)=0.3$ and $P(B\\cap A^c)=0.2$, which add to 0.5.",
+       "ar": "تحقق: $P(A\\cap B^c)=0.3$ و $P(B\\cap A^c)=0.2$ ومجموعهما 0.5."
+      }
+     ],
+     "ans": {
+      "en": "0.8, 0.2 and 0.5 respectively.",
+      "ar": "0.8 و 0.2 و 0.5 على الترتيب."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "P(A or B) = P(A) + P(B) always.",
+      "ar": "P(A أو B) = P(A) + P(B) دائماً."
+     },
+     "cause": {
+      "en": "It is correct only for events that cannot happen together, and students remember only that case.",
+      "ar": "لأنها صحيحة فقط للحدثين المتنافيين، وهذه هي الحالة التي يتذكرها الطلاب."
+     },
+     "right": {
+      "en": "Subtract the overlap: $P(A)+P(B)-P(A\\cap B)$.",
+      "ar": "اطرح التقاطع: $P(A)+P(B)-P(A\\cap B)$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $n!/(n-r)!$ for a committee or a hand of cards.",
+      "ar": "استخدام $n!/(n-r)!$ لاختيار لجنة أو أوراق لعب."
+     },
+     "cause": {
+      "en": "Permutations are taught first and the order question is skipped.",
+      "ar": "لأن التباديل تُدرَّس أولاً ويُهمَل سؤال الترتيب."
+     },
+     "right": {
+      "en": "If the group is unordered, divide by $r!$ and use $\\binom{n}{r}$.",
+      "ar": "إذا كانت المجموعة غير مرتبة فاقسم على $r!$ واستخدم $\\binom{n}{r}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The sum of two dice can be 2 to 12, so each of the 11 sums has probability 1/11.",
+      "ar": "مجموع نردين يتراوح بين 2 و 12 إذن لكل من المجاميع الـ 11 احتمال 1/11."
+     },
+     "cause": {
+      "en": "Outcomes are assumed equally likely without checking.",
+      "ar": "لأن النواتج تُفترض متساوية الفرص دون تحقق."
+     },
+     "right": {
+      "en": "The equally likely outcomes are the 36 ordered pairs; the sum 7 has 6 pairs, the sum 2 only 1.",
+      "ar": "النواتج المتساوية الفرص هي الأزواج المرتبة الـ 36؛ المجموع 7 له 6 أزواج والمجموع 2 له زوج واحد فقط."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Conditional probability and Bayes' theorem",
+    "ar": "الاحتمال الشرطي ومبرهنة بايز"
+   },
+   "idea": [
+    {
+     "en": "Conditional probability is the probability of an event after you learn that another event happened. The new information shrinks the world of possible outcomes to the ones consistent with it.",
+     "ar": "الاحتمال الشرطي هو احتمال حدث بعد أن نعلم أن حدثاً آخر قد وقع. فالمعلومة الجديدة تقلّص عالم النواتج الممكنة إلى ما يتفق معها."
+    },
+    {
+     "en": "Bayes' theorem reverses a conditional probability: from 'how likely is the evidence if the cause is true' to 'how likely is the cause given the evidence'. It is the mathematics of updating beliefs, and it explains why a positive test for a rare disease is often a false alarm.",
+     "ar": "تعكس مبرهنة بايز الاحتمال الشرطي: من (ما احتمال الدليل إذا كان السبب صحيحاً) إلى (ما احتمال السبب إذا ظهر الدليل). إنها رياضيات تحديث الاعتقاد، وتفسر لماذا يكون الاختبار الإيجابي لمرض نادر إنذاراً كاذباً في الغالب."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Conditional probability: $P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}$, defined when $P(B)>0$. Multiplication rule: $P(A\\cap B)=P(B)\\,P(A\\mid B)$.",
+     "ar": "الاحتمال الشرطي: $P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}$ ويُعرَّف عندما $P(B)>0$. قاعدة الضرب: $P(A\\cap B)=P(B)\\,P(A\\mid B)$."
+    },
+    {
+     "en": "A and B are independent when $P(A\\mid B)=P(A)$, equivalently $P(A\\cap B)=P(A)P(B)$. Law of total probability: if $A_1,\\dots,A_k$ are mutually exclusive and cover everything, $P(B)=\\sum_i P(B\\mid A_i)P(A_i)$.",
+     "ar": "يكون A و B مستقلين عندما $P(A\\mid B)=P(A)$، أي $P(A\\cap B)=P(A)P(B)$. قانون الاحتمال الكلي: إذا كانت $A_1,\\dots,A_k$ متنافية وتغطي كل الاحتمالات فإن $P(B)=\\sum_i P(B\\mid A_i)P(A_i)$."
+    },
+    {
+     "en": "Bayes: $P(A_j\\mid B)=\\frac{P(B\\mid A_j)P(A_j)}{\\sum_i P(B\\mid A_i)P(A_i)}$.",
+     "ar": "بايز: $P(A_j\\mid B)=\\frac{P(B\\mid A_j)P(A_j)}{\\sum_i P(B\\mid A_i)P(A_i)}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "Inside the shrunken world B, the share taken by A is $P(A\\cap B)/P(B)$, which is the definition. Bayes' theorem is nothing more than writing $P(A\\cap B)$ in two ways, $P(B\\mid A)P(A)=P(A\\mid B)P(B)$, and solving for $P(A\\mid B)$; the denominator is $P(B)$ from total probability.",
+     "ar": "داخل العالم المقلّص B تكون حصة A هي $P(A\\cap B)/P(B)$ وهذا هو التعريف. ومبرهنة بايز مجرد كتابة $P(A\\cap B)$ بطريقتين، $P(B\\mid A)P(A)=P(A\\mid B)P(B)$، ثم حلّ المعادلة لإيجاد $P(A\\mid B)$؛ والمقام هو $P(B)$ من قانون الاحتمال الكلي."
+    },
+    {
+     "en": "A good habit is natural frequencies: imagine 10 000 people and count how many fall in each branch. The surprising answers become obvious.",
+     "ar": "عادة جيدة أن نستخدم التكرارات الطبيعية: تخيل 10000 شخص وعدّ كم منهم في كل فرع، فتصبح النتائج المفاجئة بديهية."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A disease affects 1% of a population. A test is positive for 95% of people who have it (sensitivity) and for 5% of people who do not (false-positive rate). A person tests positive. What is the probability that they have the disease?",
+      "ar": "يصيب مرض 1% من السكان. يعطي الاختبار نتيجة إيجابية لـ 95% ممن لديهم المرض (الحساسية) ولـ 5% ممن ليس لديهم (معدل الإيجابية الكاذبة). ظهرت نتيجة شخص إيجابية. ما احتمال أن يكون مصاباً؟"
+     },
+     "steps": [
+      {
+       "en": "Let D = has disease, + = positive test. Given: $P(D)=0.01$, $P(+\\mid D)=0.95$, $P(+\\mid D^c)=0.05$.",
+       "ar": "ليكن D = مصاب، و + = اختبار إيجابي. المعطيات: $P(D)=0.01$ و $P(+\\mid D)=0.95$ و $P(+\\mid D^c)=0.05$."
+      },
+      {
+       "en": "True positives: $P(+\\cap D)=0.95\\times 0.01=0.0095$.",
+       "ar": "الإيجابيات الصحيحة: $P(+\\cap D)=0.95\\times 0.01=0.0095$."
+      },
+      {
+       "en": "False positives: $P(+\\cap D^c)=0.05\\times 0.99=0.0495$.",
+       "ar": "الإيجابيات الكاذبة: $P(+\\cap D^c)=0.05\\times 0.99=0.0495$."
+      },
+      {
+       "en": "Total probability of a positive: $P(+)=0.0095+0.0495=0.059$.",
+       "ar": "الاحتمال الكلي للإيجابي: $P(+)=0.0095+0.0495=0.059$."
+      },
+      {
+       "en": "Bayes: $P(D\\mid +)=0.0095/0.059=0.161$.",
+       "ar": "بايز: $P(D\\mid +)=0.0095/0.059=0.161$."
+      }
+     ],
+     "ans": {
+      "en": "About 16.1%, because healthy people are so many that their 5% false alarms outnumber the true positives.",
+      "ar": "نحو 16.1% لأن الأصحاء كثيرون جداً فتفوق إنذاراتهم الكاذبة (5%) عدد الإيجابيات الصحيحة."
+     }
+    },
+    {
+     "q": {
+      "en": "A factory has three machines A, B, C producing 50%, 30% and 20% of the output. Their defect rates are 2%, 3% and 5%. A randomly chosen item is defective. What is the probability that it came from machine C?",
+      "ar": "في مصنع ثلاث آلات A و B و C تنتج 50% و 30% و 20% من الإنتاج. ونسب العيوب فيها 2% و 3% و 5%. اختير منتج عشوائياً فتبين أنه معيب. ما احتمال أنه من الآلة C؟"
+     },
+     "steps": [
+      {
+       "en": "Joint probabilities with 'defective' (Dfc): A: $0.50\\times0.02=0.010$; B: $0.30\\times0.03=0.009$; C: $0.20\\times0.05=0.010$.",
+       "ar": "الاحتمالات المشتركة مع (معيب): A: ‏$0.50\\times0.02=0.010$؛ B: ‏$0.30\\times0.03=0.009$؛ C: ‏$0.20\\times0.05=0.010$."
+      },
+      {
+       "en": "Total probability of a defect: $P(Dfc)=0.010+0.009+0.010=0.029$.",
+       "ar": "الاحتمال الكلي للعيب: $P(Dfc)=0.010+0.009+0.010=0.029$."
+      },
+      {
+       "en": "Bayes: $P(C\\mid Dfc)=0.010/0.029=0.3448$.",
+       "ar": "بايز: $P(C\\mid Dfc)=0.010/0.029=0.3448$."
+      },
+      {
+       "en": "Compare with the prior: machine C makes only 20% of items but accounts for 34.5% of defects.",
+       "ar": "للمقارنة: الآلة C تنتج 20% فقط من المنتجات لكنها مسؤولة عن 34.5% من العيوب."
+      }
+     ],
+     "ans": {
+      "en": "$P(C\\mid Dfc)\\approx 0.345$.",
+      "ar": "احتمال أن يكون المنتج من الآلة C هو $P(C\\mid Dfc)\\approx 0.345$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Treating P(disease | positive) as equal to P(positive | disease).",
+      "ar": "اعتبار P(مرض | إيجابي) مساوياً لـ P(إيجابي | مرض)."
+     },
+     "cause": {
+      "en": "The two phrases sound alike and the base rate is ignored.",
+      "ar": "لأن العبارتين متشابهتان ويُهمَل المعدل الأساسي."
+     },
+     "right": {
+      "en": "They are different; use Bayes and include the prior P(disease) in the calculation.",
+      "ar": "هما مختلفان؛ استخدم بايز وأدخل الاحتمال المسبق P(مرض) في الحساب."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Mutually exclusive events with positive probabilities are independent.",
+      "ar": "الحدثان المتنافيان ذوا الاحتمالين الموجبين مستقلان."
+     },
+     "cause": {
+      "en": "Both ideas mean 'unrelated' in everyday speech.",
+      "ar": "لأن الفكرتين تعنيان (لا علاقة) في الكلام اليومي."
+     },
+     "right": {
+      "en": "If they are exclusive, knowing A happened makes B impossible, so they are dependent: $P(A\\cap B)=0\\ne P(A)P(B)$.",
+      "ar": "إذا كانا متنافيين فمعرفة وقوع A تجعل B مستحيلاً، فهما معتمدان: $P(A\\cap B)=0\\ne P(A)P(B)$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Multiplying P(A)P(B) for P(A and B) without checking independence.",
+      "ar": "ضرب P(A)P(B) للحصول على P(A و B) دون التحقق من الاستقلال."
+     },
+     "cause": {
+      "en": "The multiplication shortcut is simple and works in many textbook cases.",
+      "ar": "لأن اختصار الضرب بسيط ويصلح في كثير من أمثلة الكتب."
+     },
+     "right": {
+      "en": "Use $P(A\\cap B)=P(A)P(B\\mid A)$ in general; use the product only after justifying independence.",
+      "ar": "استخدم $P(A\\cap B)=P(A)P(B\\mid A)$ عموماً؛ ولا تستخدم الضرب المباشر إلا بعد تبرير الاستقلال."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Discrete distributions: binomial and Poisson",
+    "ar": "التوزيعات المتقطعة: ذات الحدين وبواسون"
+   },
+   "idea": [
+    {
+     "en": "A random variable assigns a number to the outcome of a random experiment. A discrete one takes countable values, and its probability mass function (pmf) lists the probability of each value.",
+     "ar": "المتغير العشوائي (random variable) يعطي عدداً لناتج تجربة عشوائية. والمتقطع يأخذ قيماً قابلة للعدّ، ودالة الكتلة الاحتمالية (pmf) تسرد احتمال كل قيمة."
+    },
+    {
+     "en": "The binomial counts successes in a fixed number of independent yes/no trials. The Poisson counts how many events occur in a fixed interval of time or space when events arrive randomly at a steady rate.",
+     "ar": "يعدّ توزيع ذات الحدين (binomial) النجاحات في عدد ثابت من تجارب نعم/لا المستقلة. ويعدّ توزيع بواسون (Poisson) عدد الأحداث في فترة زمنية أو مكانية ثابتة حين تصل الأحداث عشوائياً بمعدل ثابت."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For any discrete X: $E[X]=\\sum x\\,p(x)$ and $Var(X)=E[X^2]-(E[X])^2$. Binomial $X\\sim Bin(n,p)$ requires a fixed n, independent trials, and the same success probability p each time: $P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}$, $E[X]=np$, $Var(X)=np(1-p)$.",
+     "ar": "لأي متغير متقطع X: ‏$E[X]=\\sum x\\,p(x)$ و $Var(X)=E[X^2]-(E[X])^2$. توزيع ذات الحدين $X\\sim Bin(n,p)$ يشترط عدداً ثابتاً n من التجارب المستقلة واحتمال نجاح p نفسه في كل مرة: $P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}$ و $E[X]=np$ و $Var(X)=np(1-p)$."
+    },
+    {
+     "en": "Poisson $X\\sim Pois(\\lambda)$, where $\\lambda$ is the mean number of events in the interval, requires independent events at a constant rate, one at a time: $P(X=k)=\\frac{e^{-\\lambda}\\lambda^k}{k!}$, with $E[X]=Var(X)=\\lambda$. If the interval is scaled by a factor c, then $\\lambda$ is scaled by c.",
+     "ar": "بواسون $X\\sim Pois(\\lambda)$ حيث $\\lambda$ هو متوسط عدد الأحداث في الفترة، ويشترط أحداثاً مستقلة بمعدل ثابت وتقع واحداً تلو الآخر: $P(X=k)=\\frac{e^{-\\lambda}\\lambda^k}{k!}$ مع $E[X]=Var(X)=\\lambda$. وإذا ضُربت الفترة في عامل c ضُرب $\\lambda$ في c أيضاً."
+    }
+   ],
+   "why": [
+    {
+     "en": "Binomial: any one specific sequence with k successes and n-k failures has probability $p^k(1-p)^{n-k}$ by independence, and there are $\\binom{n}{k}$ such sequences. The mean np follows because X is a sum of n indicator variables each with mean p.",
+     "ar": "ذات الحدين: أي تسلسل محدد فيه k نجاحاً و n-k فشلاً احتماله $p^k(1-p)^{n-k}$ بالاستقلال، وعدد هذه التسلسلات $\\binom{n}{k}$. والمتوسط np ينتج لأن X مجموع n من المتغيرات المؤشِّرة (كل منها 0 أو 1) ومتوسط كل منها p."
+    },
+    {
+     "en": "Poisson is the limit of the binomial when n is very large, p is very small and $np=\\lambda$ stays fixed: split the interval into many tiny pieces, each with a small chance of one event. So Poisson approximates $Bin(n,p)$ well when n is large and p is small.",
+     "ar": "بواسون هو نهاية ذات الحدين عندما يكبر n كثيراً ويصغر p كثيراً ويبقى $np=\\lambda$ ثابتاً: نقسّم الفترة إلى قطع صغيرة جداً لكل منها فرصة ضئيلة لحدث واحد. لذلك يقرّب بواسون $Bin(n,p)$ جيداً عندما يكون n كبيراً و p صغيراً."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A machine produces bolts and each is defective with probability 0.1, independently. In a sample of 10 bolts, find the probability of at most one defective bolt, and the mean and SD of the number of defectives.",
+      "ar": "تنتج آلة براغي وكل برغي معيب باحتمال 0.1 بشكل مستقل. في عينة من 10 براغٍ أوجد احتمال وجود برغي معيب واحد على الأكثر، ومتوسط عدد البراغي المعيبة وانحرافه المعياري."
+     },
+     "steps": [
+      {
+       "en": "X = number of defective bolts is $Bin(10,0.1)$: fixed n, independent trials, constant p.",
+       "ar": "X = عدد البراغي المعيبة يتبع $Bin(10,0.1)$: n ثابت وتجارب مستقلة و p ثابت."
+      },
+      {
+       "en": "$P(X=0)=0.9^{10}=0.3487$.",
+       "ar": "احتمال عدم وجود برغي معيب: $P(X=0)=0.9^{10}=0.3487$."
+      },
+      {
+       "en": "$P(X=1)=\\binom{10}{1}(0.1)(0.9)^9=0.3874$.",
+       "ar": "احتمال وجود برغي معيب واحد: $P(X=1)=\\binom{10}{1}(0.1)(0.9)^9=0.3874$."
+      },
+      {
+       "en": "$P(X\\le 1)=0.3487+0.3874=0.7361$.",
+       "ar": "نجمع الحالتين: $P(X\\le 1)=0.3487+0.3874=0.7361$."
+      },
+      {
+       "en": "Mean $=np=1$; variance $=10(0.1)(0.9)=0.9$; SD $=\\sqrt{0.9}=0.949$.",
+       "ar": "المتوسط $=np=1$؛ التباين $=10(0.1)(0.9)=0.9$؛ الانحراف المعياري $=\\sqrt{0.9}=0.949$."
+      }
+     ],
+     "ans": {
+      "en": "$P(X\\le1)\\approx0.736$; mean 1 bolt; SD $\\approx0.949$ bolts.",
+      "ar": "$P(X\\le1)\\approx0.736$؛ المتوسط برغي واحد؛ الانحراف المعياري $\\approx0.949$ برغي."
+     }
+    },
+    {
+     "q": {
+      "en": "A call centre receives on average 3 calls per hour, at random. Find the probability of exactly 5 calls in one hour, at most 2 calls in one hour, and no calls in two hours.",
+      "ar": "يستقبل مركز اتصال في المتوسط 3 مكالمات في الساعة بشكل عشوائي. أوجد احتمال وصول 5 مكالمات بالضبط في ساعة، وعلى الأكثر مكالمتين في ساعة، وعدم وصول أي مكالمة في ساعتين."
+     },
+     "steps": [
+      {
+       "en": "One hour: $X\\sim Pois(3)$.",
+       "ar": "ساعة واحدة: $X\\sim Pois(3)$."
+      },
+      {
+       "en": "$P(X=5)=e^{-3}3^5/5!=0.04979\\times243/120=0.1008$.",
+       "ar": "احتمال وصول 5 مكالمات: $P(X=5)=e^{-3}3^5/5!=0.04979\\times243/120=0.1008$."
+      },
+      {
+       "en": "$P(X\\le2)=e^{-3}\\left(1+3+\\frac{9}{2}\\right)=0.04979\\times 8.5=0.4232$.",
+       "ar": "نجمع احتمالات 0 و 1 و 2 مكالمة: $P(X\\le2)=e^{-3}\\left(1+3+\\frac{9}{2}\\right)=0.04979\\times 8.5=0.4232$."
+      },
+      {
+       "en": "Two hours: the mean doubles, $\\lambda=6$, so $Y\\sim Pois(6)$.",
+       "ar": "ساعتان: يتضاعف المتوسط فيصبح $\\lambda=6$ و $Y\\sim Pois(6)$."
+      },
+      {
+       "en": "$P(Y=0)=e^{-6}=0.002479$.",
+       "ar": "احتمال ألا تصل أي مكالمة في ساعتين: $P(Y=0)=e^{-6}=0.002479$."
+      }
+     ],
+     "ans": {
+      "en": "0.1008, 0.4232 and 0.00248.",
+      "ar": "0.1008 و 0.4232 و 0.00248."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using Pois(3) for a 2-hour period because 'the rate is 3'.",
+      "ar": "استخدام Pois(3) لفترة ساعتين لأن (المعدل 3)."
+     },
+     "cause": {
+      "en": "The interval attached to the rate is forgotten.",
+      "ar": "لأن الفترة المرتبطة بالمعدل تُنسى."
+     },
+     "right": {
+      "en": "Rescale $\\lambda$ to the interval being asked about: 2 hours gives $\\lambda=6$.",
+      "ar": "أعد ضبط $\\lambda$ على الفترة المسؤول عنها: ساعتان تعطيان $\\lambda=6$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using a binomial when the trials are not independent, such as drawing 5 items from a batch of 20 without replacement.",
+      "ar": "استخدام ذات الحدين عندما تكون التجارب غير مستقلة، كسحب 5 عناصر من دفعة من 20 دون إرجاع."
+     },
+     "cause": {
+      "en": "Every yes/no situation looks binomial.",
+      "ar": "لأن كل حالة نعم/لا تبدو ذات حدين."
+     },
+     "right": {
+      "en": "Check the conditions. Without replacement from a small population p changes after each draw; the hypergeometric model is needed. A population more than 10 times the sample is close enough.",
+      "ar": "افحص الشروط. السحب دون إرجاع من مجتمع صغير يغيّر p بعد كل سحبة ويلزم نموذج فوق الهندسي. أما إذا كان المجتمع أكبر من العينة بعشرة أضعاف فالتقريب مقبول."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Computing P(X < 2) as P(X = 0) + P(X = 1) + P(X = 2).",
+      "ar": "حساب P(X < 2) على أنه P(X = 0) + P(X = 1) + P(X = 2)."
+     },
+     "cause": {
+      "en": "The difference between strict and non-strict inequality is overlooked for discrete variables.",
+      "ar": "لأن الفرق بين المتباينة الصارمة وغير الصارمة يُهمل في المتغيرات المتقطعة."
+     },
+     "right": {
+      "en": "For discrete variables $P(X<2)=P(X\\le1)$. Always decide which endpoints are included.",
+      "ar": "في المتغيرات المتقطعة $P(X<2)=P(X\\le1)$. حدّد دائماً أي النهايات مشمولة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The normal distribution and z-scores",
+    "ar": "التوزيع الطبيعي ودرجات z"
+   },
+   "idea": [
+    {
+     "en": "The normal distribution is the symmetric bell-shaped curve that describes measurement errors, many physical dimensions and, through the central limit theorem, the behaviour of averages. It is fully described by its mean and SD.",
+     "ar": "التوزيع الطبيعي (normal) هو المنحنى الجرسي المتماثل الذي يصف أخطاء القياس وكثيراً من الأبعاد الفيزيائية، ومن خلال مبرهنة النهاية المركزية يصف سلوك المتوسطات. ويتحدد تماماً بمتوسطه وانحرافه المعياري."
+    },
+    {
+     "en": "A z-score converts any normal value into the number of SDs it lies from the mean, so one table of the standard normal curve serves every normal problem.",
+     "ar": "تحوّل درجة z (z-score) أي قيمة طبيعية إلى عدد الانحرافات المعيارية التي تبعدها عن المتوسط، فيخدم جدول واحد للمنحنى الطبيعي المعياري كل المسائل."
+    }
+   ],
+   "rule": [
+    {
+     "en": "$X\\sim N(\\mu,\\sigma^2)$ has mean $\\mu$ and SD $\\sigma$ (the second parameter is the variance). Standardise: $z=\\frac{x-\\mu}{\\sigma}$. Then $P(X\\le x)=\\Phi(z)$, where $\\Phi$ is the standard normal cumulative probability (the area to the left).",
+     "ar": "$X\\sim N(\\mu,\\sigma^2)$ متوسطه $\\mu$ وانحرافه المعياري $\\sigma$ (المعلمة الثانية هي التباين). التوحيد: ‏$z=\\frac{x-\\mu}{\\sigma}$. عندها $P(X\\le x)=\\Phi(z)$ حيث $\\Phi$ هي الاحتمال التراكمي للطبيعي المعياري (المساحة إلى اليسار)."
+    },
+    {
+     "en": "Symmetry: $\\Phi(-z)=1-\\Phi(z)$; upper tail $P(X>x)=1-\\Phi(z)$; between: $P(a\\le X\\le b)=\\Phi(z_b)-\\Phi(z_a)$. Empirical rule: about 68%, 95%, 99.7% lie within 1, 2, 3 SD of the mean. Inverse problem: for a percentile, find z from the table then $x=\\mu+z\\sigma$. Useful values: $\\Phi(1.645)=0.95$ and $\\Phi(1.96)=0.975$.",
+     "ar": "التماثل: $\\Phi(-z)=1-\\Phi(z)$؛ الذيل الأعلى $P(X>x)=1-\\Phi(z)$؛ بين قيمتين: $P(a\\le X\\le b)=\\Phi(z_b)-\\Phi(z_a)$. القاعدة التجريبية: نحو 68% و 95% و 99.7% ضمن 1 و 2 و 3 انحرافات معيارية عن المتوسط. المسألة العكسية: لمئين معين أوجد z من الجدول ثم $x=\\mu+z\\sigma$. قيم مفيدة: $\\Phi(1.645)=0.95$ و $\\Phi(1.96)=0.975$."
+    }
+   ],
+   "why": [
+    {
+     "en": "Subtracting $\\mu$ slides the curve so that it is centred at 0, and dividing by $\\sigma$ stretches it to unit SD, so every normal curve becomes the same standard one and areas (probabilities) are preserved. The area is computed from the formula for the curve, $\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-(x-\\mu)^2/(2\\sigma^2)}$, which has no elementary antiderivative, hence the table or calculator.",
+     "ar": "طرح $\\mu$ يزيح المنحنى ليتمركز عند 0، والقسمة على $\\sigma$ تمدّده ليصبح انحرافه 1، فيتحول كل منحنى طبيعي إلى المنحنى المعياري نفسه وتُحفظ المساحات (الاحتمالات). تُحسب المساحة من معادلة المنحنى $\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-(x-\\mu)^2/(2\\sigma^2)}$ التي ليس لها تكامل أولي، ولذلك نستخدم الجدول أو الآلة الحاسبة."
+    },
+    {
+     "en": "For a continuous variable probability is area, so the probability of any single exact value is zero; only intervals have probability.",
+     "ar": "في المتغير المستمر الاحتمال هو مساحة، فاحتمال أي قيمة منفردة بدقة يساوي صفراً؛ والفترات وحدها لها احتمال."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Adult heights in a population are normal with mean 170 cm and SD 8 cm. What proportion are taller than 182 cm?",
+      "ar": "أطوال البالغين في مجتمع تتبع التوزيع الطبيعي بمتوسط 170 سم وانحراف معياري 8 سم. ما نسبة من يزيد طولهم على 182 سم؟"
+     },
+     "steps": [
+      {
+       "en": "Standardise: $z=(182-170)/8=1.5$.",
+       "ar": "نوحّد: $z=(182-170)/8=1.5$."
+      },
+      {
+       "en": "The table gives the left area $\\Phi(1.5)=0.9332$.",
+       "ar": "يعطي الجدول المساحة اليسرى $\\Phi(1.5)=0.9332$."
+      },
+      {
+       "en": "We want the upper tail: $1-0.9332=0.0668$.",
+       "ar": "نريد الذيل الأعلى: $1-0.9332=0.0668$."
+      },
+      {
+       "en": "So about 6.7% of the population is taller than 182 cm.",
+       "ar": "إذن نحو 6.7% من المجتمع يزيد طولهم على 182 سم."
+      }
+     ],
+     "ans": {
+      "en": "$P(X>182)\\approx0.0668$.",
+      "ar": "نسبة من يزيد طولهم على 182 سم: $P(X>182)\\approx0.0668$."
+     }
+    },
+    {
+     "q": {
+      "en": "Exam scores are normal with mean 65 and SD 10. What score is needed to be in the top 10%?",
+      "ar": "درجات امتحان تتبع التوزيع الطبيعي بمتوسط 65 وانحراف معياري 10. ما الدرجة اللازمة للوقوع ضمن أعلى 10%؟"
+     },
+     "steps": [
+      {
+       "en": "Top 10% means 90% lies below, so we need the 90th percentile: find z with $\\Phi(z)=0.90$.",
+       "ar": "أعلى 10% يعني أن 90% تقع تحتها، فنحتاج المئين التسعين: أوجد z الذي يحقق $\\Phi(z)=0.90$."
+      },
+      {
+       "en": "From the table (inverse), $z=1.2816$.",
+       "ar": "من الجدول (بالعكس) $z=1.2816$."
+      },
+      {
+       "en": "Convert back: $x=\\mu+z\\sigma=65+1.2816\\times10=77.82$.",
+       "ar": "نعيد التحويل: $x=\\mu+z\\sigma=65+1.2816\\times10=77.82$."
+      },
+      {
+       "en": "Check: $z=(77.82-65)/10=1.282$, which has 10% above it.",
+       "ar": "تحقق: $z=(77.82-65)/10=1.282$ وفوقه 10%."
+      }
+     ],
+     "ans": {
+      "en": "A score of about 77.8 or higher.",
+      "ar": "درجة 77.8 تقريباً أو أكثر."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Reading P(X > x) straight from the table value.",
+      "ar": "قراءة P(X > x) مباشرة من قيمة الجدول."
+     },
+     "cause": {
+      "en": "Tables usually give the left area, which is easy to forget.",
+      "ar": "لأن الجداول تعطي عادة المساحة اليسرى وهذا يُنسى بسهولة."
+     },
+     "right": {
+      "en": "Sketch the curve, shade the area asked for, and use 1 - Φ(z) for the upper tail.",
+      "ar": "ارسم المنحنى وظلل المساحة المطلوبة واستخدم 1 - Φ(z) للذيل الأعلى."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Dividing by the variance, e.g. z = (x - 170)/64.",
+      "ar": "القسمة على التباين، مثل z = (x - 170)/64."
+     },
+     "cause": {
+      "en": "N(170, 64) is written with variance and the number is grabbed as if it were SD.",
+      "ar": "لأن N(170, 64) تُكتب بالتباين فيؤخذ الرقم على أنه الانحراف المعياري."
+     },
+     "right": {
+      "en": "Always divide by the SD, the square root of the variance; here $\\sigma=\\sqrt{64}=8$.",
+      "ar": "اقسم دائماً على الانحراف المعياري، أي الجذر التربيعي للتباين؛ وهنا $\\sigma=\\sqrt{64}=8$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Applying the normal model to data that are clearly skewed, such as incomes or waiting times.",
+      "ar": "تطبيق النموذج الطبيعي على بيانات ملتوية بوضوح مثل الدخول أو أزمنة الانتظار."
+     },
+     "cause": {
+      "en": "The normal curve is the only continuous model many students know.",
+      "ar": "لأن المنحنى الطبيعي هو النموذج المستمر الوحيد الذي يعرفه كثير من الطلاب."
+     },
+     "right": {
+      "en": "Check the shape first (histogram, symmetry). Normal is a model, valid only when the data are roughly bell-shaped.",
+      "ar": "افحص الشكل أولاً (مدرج تكراري وتماثل). الطبيعي نموذج لا يصلح إلا عندما تكون البيانات جرسية الشكل تقريباً."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Sampling distributions and the central limit theorem",
+    "ar": "توزيعات المعاينة ومبرهنة النهاية المركزية"
+   },
+   "idea": [
+    {
+     "en": "A statistic such as the sample mean changes from sample to sample. Its sampling distribution describes how it would vary if you drew many samples of the same size, and this tells you how far a single sample can be trusted.",
+     "ar": "تتغير الإحصائية مثل متوسط العينة من عينة إلى أخرى. ويصف توزيع المعاينة (sampling distribution) كيف ستتغير لو سحبنا عينات كثيرة بالحجم نفسه، وهذا يخبرنا إلى أي حد يمكن الوثوق بعينة واحدة."
+    },
+    {
+     "en": "The central limit theorem (CLT) is the surprising gift: for a large enough sample the sample mean is approximately normal, whatever the shape of the population.",
+     "ar": "مبرهنة النهاية المركزية (CLT) هدية مدهشة: ففي عينة كبيرة بما يكفي يكون متوسط العينة طبيعياً تقريباً مهما كان شكل المجتمع."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For a random sample of n independent values from a population with mean $\\mu$ and SD $\\sigma$: $E[\\bar{X}]=\\mu$ and the standard error is $SE=\\sigma_{\\bar{X}}=\\frac{\\sigma}{\\sqrt{n}}$. If the population is normal, $\\bar{X}$ is exactly normal. Otherwise, by the CLT, $\\bar{X}$ is approximately $N(\\mu,\\sigma^2/n)$ for large n (rule of thumb n $\\ge$ 30, more for very skewed data).",
+     "ar": "لعينة عشوائية من n قيمة مستقلة من مجتمع متوسطه $\\mu$ وانحرافه $\\sigma$: ‏$E[\\bar{X}]=\\mu$ والخطأ المعياري (standard error) هو $SE=\\sigma_{\\bar{X}}=\\frac{\\sigma}{\\sqrt{n}}$. إذا كان المجتمع طبيعياً فإن $\\bar{X}$ طبيعي تماماً. وإلا فبحسب CLT يكون $\\bar{X}$ تقريباً $N(\\mu,\\sigma^2/n)$ عندما يكون n كبيراً (قاعدة عملية n $\\ge$ 30 وأكثر للبيانات شديدة الالتواء)."
+    },
+    {
+     "en": "A sum $S=\\sum X_i$ has mean $n\\mu$ and SD $\\sigma\\sqrt{n}$. For a sample proportion $\\hat{p}$ with true proportion p: mean p, $SE=\\sqrt{p(1-p)/n}$, approximately normal when $np\\ge10$ and $n(1-p)\\ge10$. Samples must be random and independent (sample less than about 10% of the population).",
+     "ar": "المجموع $S=\\sum X_i$ متوسطه $n\\mu$ وانحرافه $\\sigma\\sqrt{n}$. ولنسبة العينة $\\hat{p}$ عندما النسبة الحقيقية p: المتوسط p و $SE=\\sqrt{p(1-p)/n}$ وهي طبيعية تقريباً عندما $np\\ge10$ و $n(1-p)\\ge10$. ويجب أن تكون العينة عشوائية ومستقلة (أقل من نحو 10% من المجتمع)."
+    }
+   ],
+   "why": [
+    {
+     "en": "For independent values variances add: $Var(\\sum X_i)=n\\sigma^2$, so $Var(\\bar{X})=n\\sigma^2/n^2=\\sigma^2/n$ and the SD is $\\sigma/\\sqrt{n}$. Averaging lets high and low values cancel, but only at the rate $\\sqrt{n}$: to halve the error you need four times the data.",
+     "ar": "للقيم المستقلة تتجمع التباينات: $Var(\\sum X_i)=n\\sigma^2$ إذن $Var(\\bar{X})=n\\sigma^2/n^2=\\sigma^2/n$ والانحراف $\\sigma/\\sqrt{n}$. التوسيط يجعل القيم العالية والمنخفضة تلغي بعضها لكن بمعدل $\\sqrt{n}$ فقط: لتنصيف الخطأ تحتاج أربعة أضعاف البيانات."
+    },
+    {
+     "en": "The CLT (stated here without proof) works because a sum of many small independent contributions, none dominating, always ends up with the same bell shape, just as repeated coin flips pile up into a bell of heads counts.",
+     "ar": "تعمل CLT (نذكرها دون برهان) لأن مجموع مساهمات صغيرة كثيرة مستقلة لا تهيمن إحداها ينتهي دائماً إلى الشكل الجرسي نفسه، كما تتجمع رميات العملة المتكررة في جرس من أعداد الصور."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Battery life has mean 100 h and SD 15 h (the distribution is not known to be normal). A random sample of 36 batteries is taken. What is the probability that the sample mean exceeds 104 h?",
+      "ar": "عمر البطارية متوسطه 100 ساعة وانحرافه 15 ساعة (والتوزيع غير معروف أنه طبيعي). سُحبت عينة عشوائية من 36 بطارية. ما احتمال أن يزيد متوسط العينة على 104 ساعات؟"
+     },
+     "steps": [
+      {
+       "en": "n = 36 is large enough for the CLT, so $\\bar{X}\\approx N(100,\\,SE^2)$.",
+       "ar": "n = 36 كبير بما يكفي لتطبيق CLT إذن $\\bar{X}\\approx N(100,\\,SE^2)$."
+      },
+      {
+       "en": "$SE=15/\\sqrt{36}=2.5$ h.",
+       "ar": "$SE=15/\\sqrt{36}=2.5$ ساعة."
+      },
+      {
+       "en": "$z=(104-100)/2.5=1.6$.",
+       "ar": "نوحّد القيمة: $z=(104-100)/2.5=1.6$."
+      },
+      {
+       "en": "$P(\\bar{X}>104)=1-\\Phi(1.6)=1-0.9452=0.0548$.",
+       "ar": "نأخذ الذيل الأعلى: $P(\\bar{X}>104)=1-\\Phi(1.6)=1-0.9452=0.0548$."
+      }
+     ],
+     "ans": {
+      "en": "About 0.055.",
+      "ar": "نحو 0.055."
+     }
+    },
+    {
+     "q": {
+      "en": "In a large population 40% support a proposal. A random sample of 150 people is taken. What is the probability that the sample proportion exceeds 0.45?",
+      "ar": "في مجتمع كبير يؤيد 40% اقتراحاً. سُحبت عينة عشوائية من 150 شخصاً. ما احتمال أن تزيد نسبة العينة على 0.45؟"
+     },
+     "steps": [
+      {
+       "en": "Check: $np=60\\ge10$ and $n(1-p)=90\\ge10$, so $\\hat{p}$ is approximately normal.",
+       "ar": "تحقق: $np=60\\ge10$ و $n(1-p)=90\\ge10$ إذن $\\hat{p}$ طبيعي تقريباً."
+      },
+      {
+       "en": "Mean $=0.40$ and $SE=\\sqrt{0.4\\times0.6/150}=\\sqrt{0.0016}=0.04$.",
+       "ar": "المتوسط $=0.40$ و $SE=\\sqrt{0.4\\times0.6/150}=\\sqrt{0.0016}=0.04$."
+      },
+      {
+       "en": "$z=(0.45-0.40)/0.04=1.25$.",
+       "ar": "نوحّد القيمة: $z=(0.45-0.40)/0.04=1.25$."
+      },
+      {
+       "en": "$P(\\hat{p}>0.45)=1-\\Phi(1.25)=1-0.8944=0.1056$.",
+       "ar": "نأخذ الذيل الأعلى: $P(\\hat{p}>0.45)=1-\\Phi(1.25)=1-0.8944=0.1056$."
+      }
+     ],
+     "ans": {
+      "en": "About 0.106.",
+      "ar": "نحو 0.106."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $\\sigma$ instead of $\\sigma/\\sqrt{n}$ when asked about a sample mean.",
+      "ar": "استخدام $\\sigma$ بدل $\\sigma/\\sqrt{n}$ عند السؤال عن متوسط عينة."
+     },
+     "cause": {
+      "en": "The problem looks like the individual-value problem of the previous topic.",
+      "ar": "لأن المسألة تشبه مسألة القيمة المفردة في الموضوع السابق."
+     },
+     "right": {
+      "en": "A mean of n values has SE = σ/√n. Use σ only for a single observation.",
+      "ar": "متوسط n قيمة له SE = σ/√n. استخدم σ فقط لملاحظة واحدة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The CLT says that large samples have normally distributed data.",
+      "ar": "تقول CLT إن البيانات في العينات الكبيرة تتوزع طبيعياً."
+     },
+     "cause": {
+      "en": "The name suggests that 'everything becomes normal'.",
+      "ar": "لأن الاسم يوحي بأن كل شيء يصبح طبيعياً."
+     },
+     "right": {
+      "en": "Only the distribution of the sample mean (or sum) becomes normal. A histogram of the raw data keeps the population's shape.",
+      "ar": "فقط توزيع متوسط العينة (أو مجموعها) يصبح طبيعياً. أما مدرج البيانات الخام فيحتفظ بشكل المجتمع."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Applying the CLT to n = 8 values from a very skewed population.",
+      "ar": "تطبيق CLT على n = 8 قيم من مجتمع شديد الالتواء."
+     },
+     "cause": {
+      "en": "n ≥ 30 is memorised as a law, not a guide.",
+      "ar": "لأن n ≥ 30 تُحفظ كقانون لا كإرشاد."
+     },
+     "right": {
+      "en": "The needed n depends on the skewness. For tiny samples, either the population must be normal or other methods are required.",
+      "ar": "يتوقف n اللازم على درجة الالتواء. في العينات الصغيرة يجب أن يكون المجتمع طبيعياً أو تُستخدم طرق أخرى."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Confidence intervals",
+    "ar": "فترات الثقة"
+   },
+   "idea": [
+    {
+     "en": "A single sample mean is a best guess for the population mean, but it will not be exactly right. A confidence interval (CI) gives a range around the guess, built so that the method captures the true value in a stated percentage of repeated samples.",
+     "ar": "متوسط العينة تخمين جيد لمتوسط المجتمع لكنه لن يكون دقيقاً تماماً. وتعطي فترة الثقة (confidence interval) مدى حول التخمين، مبنياً بحيث تلتقط الطريقة القيمة الحقيقية في نسبة محددة من العينات المتكررة."
+    },
+    {
+     "en": "The form is always the same: estimate plus or minus a margin of error, where the margin equals a critical value times the standard error.",
+     "ar": "الشكل واحد دائماً: التقدير زائد أو ناقص هامش الخطأ، وهامش الخطأ يساوي القيمة الحرجة مضروبة في الخطأ المعياري."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Mean, $\\sigma$ known (or n large): $\\bar{x}\\pm z^*\\frac{\\sigma}{\\sqrt{n}}$. Mean, $\\sigma$ unknown: $\\bar{x}\\pm t^*_{n-1}\\frac{s}{\\sqrt{n}}$, which needs a roughly normal population or a large n. Proportion: $\\hat{p}\\pm z^*\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}$.",
+     "ar": "المتوسط مع $\\sigma$ معلوم (أو n كبير): ‏$\\bar{x}\\pm z^*\\frac{\\sigma}{\\sqrt{n}}$. المتوسط مع $\\sigma$ مجهول: ‏$\\bar{x}\\pm t^*_{n-1}\\frac{s}{\\sqrt{n}}$ ويحتاج مجتمعاً طبيعياً تقريباً أو n كبيراً. النسبة: $\\hat{p}\\pm z^*\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}$."
+    },
+    {
+     "en": "Critical values: $z^*=1.645,\\ 1.960,\\ 2.576$ for 90%, 95%, 99%. For t, use degrees of freedom $df=n-1$. Sample size for margin E: $n\\ge\\left(\\frac{z^*\\sigma}{E}\\right)^2$, always rounded up.",
+     "ar": "القيم الحرجة: ‏$z^*=1.645,\\ 1.960,\\ 2.576$ لمستويات 90% و 95% و 99%. وفي t نستخدم درجات الحرية $df=n-1$. حجم العينة لهامش E: ‏$n\\ge\\left(\\frac{z^*\\sigma}{E}\\right)^2$ ويُقرَّب للأعلى دائماً."
+    }
+   ],
+   "why": [
+    {
+     "en": "From the sampling distribution, $P\\left(-1.96\\le\\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}}\\le1.96\\right)=0.95$. Rearranging the inequality to isolate $\\mu$ gives $\\bar{X}\\pm1.96\\,\\sigma/\\sqrt{n}$: before sampling, the random interval covers $\\mu$ with probability 0.95.",
+     "ar": "من توزيع المعاينة: $P\\left(-1.96\\le\\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}}\\le1.96\\right)=0.95$. وبإعادة ترتيب المتباينة لعزل $\\mu$ نحصل على $\\bar{X}\\pm1.96\\,\\sigma/\\sqrt{n}$: قبل السحب يغطي هذا المدى العشوائي $\\mu$ باحتمال 0.95."
+    },
+    {
+     "en": "When we replace $\\sigma$ by the sample $s$, we add extra uncertainty, and the ratio follows a t distribution, which has heavier tails than the normal one. Its critical value is larger (for example 2.131 for df = 15 against 1.960) and approaches z as n grows.",
+     "ar": "عندما نستبدل $\\sigma$ بـ $s$ المحسوبة من العينة نضيف عدم يقين إضافياً، فتتبع النسبة توزيع t ذا الذيول الأثقل من الطبيعي. وقيمته الحرجة أكبر (مثلاً 2.131 عند df = 15 مقابل 1.960) وتقترب من z كلما كبر n."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A sensor's readings have known SD σ = 12 units. A sample of 64 readings has mean 80. Construct a 95% confidence interval for the true mean reading.",
+      "ar": "لقراءات مستشعر انحراف معياري معلوم σ = 12 وحدة. عينة من 64 قراءة متوسطها 80. أنشئ فترة ثقة 95% للمتوسط الحقيقي للقراءة."
+     },
+     "steps": [
+      {
+       "en": "σ is known, so use z: $z^*=1.960$.",
+       "ar": "σ معلوم فنستخدم z: ‏$z^*=1.960$."
+      },
+      {
+       "en": "$SE=12/\\sqrt{64}=1.5$ units.",
+       "ar": "$SE=12/\\sqrt{64}=1.5$ وحدة."
+      },
+      {
+       "en": "Margin of error: $1.96\\times1.5=2.94$ units.",
+       "ar": "هامش الخطأ: $1.96\\times1.5=2.94$ وحدة."
+      },
+      {
+       "en": "Interval: $80\\pm2.94=(77.06,\\ 82.94)$.",
+       "ar": "فترة الثقة: $80\\pm2.94=(77.06,\\ 82.94)$."
+      }
+     ],
+     "ans": {
+      "en": "$(77.06,\\ 82.94)$ units.",
+      "ar": "$(77.06,\\ 82.94)$ وحدة."
+     }
+    },
+    {
+     "q": {
+      "en": "The tensile strength (MPa) of 16 specimens has mean 25.4 and sample SD 3.2. Assuming the population is roughly normal, find a 95% CI for the true mean strength.",
+      "ar": "مقاومة الشد (MPa) لـ 16 عينة متوسطها 25.4 وانحرافها المعياري للعينة 3.2. بافتراض أن المجتمع طبيعي تقريباً أوجد فترة ثقة 95% للمتوسط الحقيقي للمقاومة."
+     },
+     "steps": [
+      {
+       "en": "σ is unknown and n is small, so use t with $df=16-1=15$: $t^*=2.131$.",
+       "ar": "σ مجهول و n صغير فنستخدم t مع $df=16-1=15$: ‏$t^*=2.131$."
+      },
+      {
+       "en": "$SE=3.2/\\sqrt{16}=0.8$ MPa.",
+       "ar": "$SE=3.2/\\sqrt{16}=0.8$ ميغاباسكال."
+      },
+      {
+       "en": "Margin of error: $2.131\\times0.8=1.705$ MPa.",
+       "ar": "هامش الخطأ: $2.131\\times0.8=1.705$ ميغاباسكال."
+      },
+      {
+       "en": "Interval: $25.4\\pm1.705=(23.69,\\ 27.11)$ MPa.",
+       "ar": "فترة الثقة: $25.4\\pm1.705=(23.69,\\ 27.11)$ ميغاباسكال."
+      },
+      {
+       "en": "Using z = 1.96 would give a margin of 1.57 and an interval that is too narrow.",
+       "ar": "استخدام z = 1.96 كان سيعطي هامشاً 1.57 وفترة أضيق مما ينبغي."
+      }
+     ],
+     "ans": {
+      "en": "$(23.69,\\ 27.11)$ MPa.",
+      "ar": "$(23.69,\\ 27.11)$ ميغاباسكال."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "There is a 95% probability that the true mean lies in (23.69, 27.11).",
+      "ar": "هناك احتمال 95% أن المتوسط الحقيقي يقع في (23.69, 27.11)."
+     },
+     "cause": {
+      "en": "The true mean feels random, because we do not know it.",
+      "ar": "لأن المتوسط الحقيقي يبدو عشوائياً ما دمنا نجهله."
+     },
+     "right": {
+      "en": "The mean is fixed; the interval is random. Say: the method captures the true mean in 95% of samples, so we are 95% confident in this interval.",
+      "ar": "المتوسط ثابت والفترة هي العشوائية. قل: الطريقة تلتقط المتوسط الحقيقي في 95% من العينات، لذلك نثق 95% بهذه الفترة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using z for a small sample when σ is estimated by s.",
+      "ar": "استخدام z لعينة صغيرة عندما يُقدَّر σ بـ s."
+     },
+     "cause": {
+      "en": "z is the value memorised first.",
+      "ar": "لأن z هي القيمة التي تُحفظ أولاً."
+     },
+     "right": {
+      "en": "Use t with n - 1 degrees of freedom; it gives a wider, honest interval.",
+      "ar": "استخدم t مع n - 1 درجة حرية؛ فهو يعطي فترة أوسع وأصدق."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Doubling the sample size halves the margin of error.",
+      "ar": "مضاعفة حجم العينة تنصّف هامش الخطأ."
+     },
+     "cause": {
+      "en": "The margin looks inversely proportional to n.",
+      "ar": "لأن الهامش يبدو متناسباً عكسياً مع n."
+     },
+     "right": {
+      "en": "The margin is proportional to $1/\\sqrt{n}$. Doubling n shrinks it by a factor of $1/\\sqrt{2}$; to halve it you need 4 times the data.",
+      "ar": "الهامش متناسب مع $1/\\sqrt{n}$. مضاعفة n تقلله بعامل $1/\\sqrt{2}$؛ ولتنصيفه تحتاج أربعة أضعاف البيانات."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Hypothesis tests: z and t",
+    "ar": "اختبارات الفرضيات: z و t"
+   },
+   "idea": [
+    {
+     "en": "A hypothesis test asks whether the data are surprising if a default claim (the null hypothesis, H0) is true. If the data would be very unlikely under H0, we reject it in favour of the alternative H1.",
+     "ar": "يسأل اختبار الفرضيات هل البيانات مفاجئة لو كان الادعاء الافتراضي (فرضية العدم H0) صحيحاً. فإن كانت البيانات بعيدة الاحتمال جداً في ظل H0 رفضناها لصالح البديلة H1."
+    },
+    {
+     "en": "The logic is like a trial: H0 is 'innocent', and we need enough evidence to convict. Failing to convict does not prove innocence.",
+     "ar": "المنطق كالمحاكمة: H0 هي (البراءة) ونحتاج أدلة كافية للإدانة. وعدم الإدانة لا يثبت البراءة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Steps: (1) state $H_0:\\mu=\\mu_0$ and $H_1$ (two-sided $\\ne$, or one-sided $>$ or $<$) before seeing the data; (2) choose the significance level $\\alpha$, commonly 0.05; (3) compute the test statistic; (4) find the p-value; (5) reject $H_0$ if $p\\le\\alpha$, otherwise fail to reject.",
+     "ar": "الخطوات: (1) اكتب $H_0:\\mu=\\mu_0$ و $H_1$ (ثنائية الطرف $\\ne$ أو أحادية $>$ أو $<$) قبل رؤية البيانات؛ (2) اختر مستوى الدلالة $\\alpha$ وهو عادة 0.05؛ (3) احسب إحصائية الاختبار؛ (4) أوجد قيمة p؛ (5) ارفض $H_0$ إذا $p\\le\\alpha$ وإلا فلا ترفضها."
+    },
+    {
+     "en": "z test (σ known): $z=\\frac{\\bar{x}-\\mu_0}{\\sigma/\\sqrt{n}}$. t test (σ unknown): $t=\\frac{\\bar{x}-\\mu_0}{s/\\sqrt{n}}$ with $df=n-1$ (population roughly normal, or n large). The p-value is the probability, assuming $H_0$ is true, of a statistic at least as extreme as observed (double the tail for a two-sided test). Type I error (rejecting a true $H_0$) has probability $\\alpha$; type II error (missing a real effect) has probability $\\beta$.",
+     "ar": "اختبار z (σ معلوم): ‏$z=\\frac{\\bar{x}-\\mu_0}{\\sigma/\\sqrt{n}}$. اختبار t (σ مجهول): ‏$t=\\frac{\\bar{x}-\\mu_0}{s/\\sqrt{n}}$ مع $df=n-1$ (مجتمع طبيعي تقريباً أو n كبير). قيمة p هي احتمال الحصول، بافتراض صحة $H_0$، على إحصائية متطرفة بقدر ما لوحظ على الأقل (ويُضاعف الذيل في الاختبار ثنائي الطرف). خطأ النوع الأول (رفض $H_0$ الصحيحة) احتماله $\\alpha$؛ وخطأ النوع الثاني (إغفال أثر حقيقي) احتماله $\\beta$."
+    }
+   ],
+   "why": [
+    {
+     "en": "Under $H_0$ the sample mean has a known sampling distribution, centred at $\\mu_0$ with SE $\\sigma/\\sqrt{n}$, so the statistic z or t measures how many standard errors the observed mean is from the claim. A large value is rare if $H_0$ holds, and that rarity is the evidence.",
+     "ar": "في ظل $H_0$ يملك متوسط العينة توزيع معاينة معلوماً متمركزاً عند $\\mu_0$ بخطأ معياري $\\sigma/\\sqrt{n}$، فتقيس الإحصائية z أو t كم خطأ معيارياً يبعد المتوسط المرصود عن الادعاء. والقيمة الكبيرة نادرة إذا صحت $H_0$، وهذه الندرة هي الدليل."
+    },
+    {
+     "en": "Choosing $\\alpha=0.05$ means that if $H_0$ is true we wrongly reject it in 5% of repeated studies, so $\\alpha$ is fixed in advance. It is not the probability that $H_0$ is true, and neither is the p-value: both are calculated by assuming $H_0$ is true.",
+     "ar": "اختيار $\\alpha=0.05$ يعني أنه إذا كانت $H_0$ صحيحة فسنرفضها خطأً في 5% من الدراسات المتكررة، ولذلك يُحدَّد $\\alpha$ مسبقاً. وهو ليس احتمال صحة $H_0$، وكذلك قيمة p؛ فكلاهما يُحسب بافتراض أن $H_0$ صحيحة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A filling line is set to put 500 g in each bag, with known SD σ = 20 g. A random sample of 25 bags has mean 508 g. Test at the 5% level whether the true mean differs from 500 g.",
+      "ar": "خط تعبئة مضبوط على وضع 500 غ في كل كيس بانحراف معياري معلوم σ = 20 غ. عينة عشوائية من 25 كيساً متوسطها 508 غ. اختبر عند مستوى 5% هل يختلف المتوسط الحقيقي عن 500 غ."
+     },
+     "steps": [
+      {
+       "en": "Hypotheses: $H_0:\\mu=500$ against $H_1:\\mu\\ne500$ (two-sided), $\\alpha=0.05$.",
+       "ar": "الفرضيتان: $H_0:\\mu=500$ مقابل $H_1:\\mu\\ne500$ (ثنائية الطرف) و $\\alpha=0.05$."
+      },
+      {
+       "en": "$SE=20/\\sqrt{25}=4$ g.",
+       "ar": "$SE=20/\\sqrt{25}=4$ غ."
+      },
+      {
+       "en": "$z=(508-500)/4=2.00$.",
+       "ar": "إحصائية الاختبار: $z=(508-500)/4=2.00$."
+      },
+      {
+       "en": "Two-sided p-value: $2\\times(1-\\Phi(2.00))=2\\times0.02275=0.0455$.",
+       "ar": "قيمة p ثنائية الطرف: $2\\times(1-\\Phi(2.00))=2\\times0.02275=0.0455$."
+      },
+      {
+       "en": "Since $0.0455<0.05$, reject $H_0$: there is evidence that the mean fill differs from 500 g.",
+       "ar": "بما أن $0.0455<0.05$ نرفض $H_0$: هناك دليل على أن متوسط التعبئة يختلف عن 500 غ."
+      }
+     ],
+     "ans": {
+      "en": "$z=2.00$, $p\\approx0.0455$; reject $H_0$ at 5%.",
+      "ar": "$z=2.00$ و $p\\approx0.0455$؛ نرفض $H_0$ عند 5%."
+     }
+    },
+    {
+     "q": {
+      "en": "A supplier claims a mean cycle time of 12 s. A sample of 9 cycles has mean 12.9 s and SD 1.5 s (population roughly normal). Test $H_1:\\mu>12$ at 5% and then at 10%.",
+      "ar": "يدّعي مورّد أن متوسط زمن الدورة 12 ثانية. عينة من 9 دورات متوسطها 12.9 ثانية وانحرافها 1.5 ثانية (المجتمع طبيعي تقريباً). اختبر $H_1:\\mu>12$ عند 5% ثم عند 10%."
+     },
+     "steps": [
+      {
+       "en": "σ is unknown, n is small: t test with $df=8$. $H_0:\\mu=12$, $H_1:\\mu>12$.",
+       "ar": "σ مجهول و n صغير: اختبار t مع $df=8$. ‏$H_0:\\mu=12$ و $H_1:\\mu>12$."
+      },
+      {
+       "en": "$SE=1.5/\\sqrt{9}=0.5$ s.",
+       "ar": "$SE=1.5/\\sqrt{9}=0.5$ ثانية."
+      },
+      {
+       "en": "$t=(12.9-12)/0.5=1.80$.",
+       "ar": "إحصائية الاختبار: $t=(12.9-12)/0.5=1.80$."
+      },
+      {
+       "en": "One-sided p-value $=P(T_8>1.80)=0.0548$.",
+       "ar": "قيمة p أحادية الطرف $=P(T_8>1.80)=0.0548$."
+      },
+      {
+       "en": "At 5%: $0.0548>0.05$, so fail to reject. At 10%: $0.0548<0.10$, so reject. (Normally $\\alpha$ is fixed before seeing the data; two levels are used here only to show the effect.)",
+       "ar": "عند 5%: ‏$0.0548>0.05$ فلا نرفض. وعند 10%: ‏$0.0548<0.10$ فنرفض. (يُحدَّد $\\alpha$ عادة قبل رؤية البيانات؛ واستخدمنا مستويين هنا فقط لإظهار الأثر.)"
+      }
+     ],
+     "ans": {
+      "en": "$t=1.80$, $p\\approx0.055$: not significant at 5%, significant at 10%.",
+      "ar": "$t=1.80$ و $p\\approx0.055$: غير دال عند 5% ودال عند 10%."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "The p-value is the probability that H0 is true.",
+      "ar": "قيمة p هي احتمال أن تكون H0 صحيحة."
+     },
+     "cause": {
+      "en": "The wording 'probability of the hypothesis' sounds natural.",
+      "ar": "لأن عبارة (احتمال الفرضية) تبدو طبيعية."
+     },
+     "right": {
+      "en": "The p-value is the probability of data this extreme if H0 were true. It is computed assuming H0.",
+      "ar": "قيمة p هي احتمال بيانات بهذا التطرف لو كانت H0 صحيحة؛ وتُحسب بافتراض H0."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Since p = 0.12 we accept H0 and conclude the mean equals 500.",
+      "ar": "بما أن p = 0.12 فنقبل H0 ونستنتج أن المتوسط يساوي 500."
+     },
+     "cause": {
+      "en": "The decision is mistaken for a proof.",
+      "ar": "لأن القرار يُفهم خطأً على أنه برهان."
+     },
+     "right": {
+      "en": "Say fail to reject H0: the data did not give enough evidence against it. The sample may simply be too small.",
+      "ar": "قل: لم نرفض H0، أي أن البيانات لم تعطِ دليلاً كافياً ضدها. وقد تكون العينة ببساطة صغيرة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A tiny p-value proves that the effect is important.",
+      "ar": "قيمة p الصغيرة تثبت أن الأثر مهم."
+     },
+     "cause": {
+      "en": "Significance and size of effect are mixed up.",
+      "ar": "لأن الدلالة وحجم الأثر يختلطان."
+     },
+     "right": {
+      "en": "With a very large n even a trivial difference is significant. Always report the size of the difference, or a confidence interval, too.",
+      "ar": "مع n كبير جداً يصبح حتى الفرق التافه دالاً. اذكر دائماً حجم الفرق أو فترة الثقة أيضاً."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Correlation and simple linear regression",
+    "ar": "الارتباط والانحدار الخطي البسيط"
+   },
+   "idea": [
+    {
+     "en": "When data come in pairs (x, y), correlation measures how closely the points follow a straight line, and regression finds the line that best predicts y from x.",
+     "ar": "عندما تأتي البيانات أزواجاً (x, y) يقيس الارتباط (correlation) مدى اتباع النقاط لخط مستقيم، ويجد الانحدار (regression) الخط الأفضل للتنبؤ بـ y من x."
+    },
+    {
+     "en": "The correlation coefficient r lies between -1 and 1. The regression line gives a prediction and the residual, the gap between actual and predicted y, tells you how wrong each prediction is.",
+     "ar": "يقع معامل الارتباط r بين -1 و 1. ويعطي خط الانحدار تنبؤاً، أما البواقي (residual) أي الفرق بين y الفعلية والمتنبأ بها فتبين مقدار خطأ كل تنبؤ."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Define $S_{xx}=\\sum(x_i-\\bar{x})^2$, $S_{yy}=\\sum(y_i-\\bar{y})^2$, $S_{xy}=\\sum(x_i-\\bar{x})(y_i-\\bar{y})$. Then $r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$, with $-1\\le r\\le1$.",
+     "ar": "عرّف $S_{xx}=\\sum(x_i-\\bar{x})^2$ و $S_{yy}=\\sum(y_i-\\bar{y})^2$ و $S_{xy}=\\sum(x_i-\\bar{x})(y_i-\\bar{y})$. عندها $r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$ مع $-1\\le r\\le1$."
+    },
+    {
+     "en": "Least-squares line $\\hat{y}=b_0+b_1x$ with slope $b_1=S_{xy}/S_{xx}$ and intercept $b_0=\\bar{y}-b_1\\bar{x}$. Residual $e_i=y_i-\\hat{y}_i$. The coefficient of determination $r^2$ is the fraction of the variation in y explained by the line. Use only for roughly linear patterns, and predict only inside the range of the data.",
+     "ar": "خط المربعات الصغرى $\\hat{y}=b_0+b_1x$ بميل $b_1=S_{xy}/S_{xx}$ وجزء مقطوع $b_0=\\bar{y}-b_1\\bar{x}$. الباقي $e_i=y_i-\\hat{y}_i$. ومعامل التحديد $r^2$ هو نسبة تغير y التي يفسرها الخط. لا يُستخدم إلا للأنماط الخطية تقريباً، ولا يُتنبأ إلا ضمن مدى البيانات."
+    }
+   ],
+   "why": [
+    {
+     "en": "The least-squares line is the one that makes the sum of squared residuals $\\sum e_i^2$ as small as possible. Setting its derivatives with respect to $b_0$ and $b_1$ to zero gives the two formulas above; the first one forces the line to pass through $(\\bar{x},\\bar{y})$. Also $b_1=r\\,s_y/s_x$: the slope is the correlation rescaled by the units of the two variables.",
+     "ar": "خط المربعات الصغرى هو الذي يجعل مجموع مربعات البواقي $\\sum e_i^2$ أصغر ما يمكن. ومساواة مشتقتيه بالنسبة إلى $b_0$ و $b_1$ بالصفر تعطي الصيغتين أعلاه؛ والأولى تجبر الخط على المرور بالنقطة $(\\bar{x},\\bar{y})$. كذلك $b_1=r\\,s_y/s_x$: الميل هو الارتباط مضبوطاً بوحدات المتغيرين."
+    },
+    {
+     "en": "Correlation says that two variables move together, not that one causes the other; a hidden third variable (a confounder) can drive both.",
+     "ar": "الارتباط يقول إن المتغيرين يتحركان معاً لا أن أحدهما يسبب الآخر؛ فقد يكون متغير ثالث خفي (متغير مُربِك) هو المحرك للاثنين."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Five students' study hours x and quiz marks y (out of 10): x = 1, 2, 3, 4, 5; y = 2, 4, 5, 4, 5. Find the regression line, r, and the predicted mark for 3.5 hours.",
+      "ar": "ساعات المذاكرة x لخمسة طلاب ودرجات اختبار قصير y (من 10): ‏x = 1، 2، 3، 4، 5؛ ‏y = 2، 4، 5، 4، 5. أوجد خط الانحدار و r والدرجة المتنبأ بها لـ 3.5 ساعة."
+     },
+     "steps": [
+      {
+       "en": "Means: $\\bar{x}=3$, $\\bar{y}=4$.",
+       "ar": "المتوسطان: $\\bar{x}=3$ و $\\bar{y}=4$."
+      },
+      {
+       "en": "$S_{xx}=4+1+0+1+4=10$ and $S_{yy}=4+0+1+0+1=6$.",
+       "ar": "$S_{xx}=4+1+0+1+4=10$ و $S_{yy}=4+0+1+0+1=6$."
+      },
+      {
+       "en": "$S_{xy}=(-2)(-2)+(-1)(0)+(0)(1)+(1)(0)+(2)(1)=6$.",
+       "ar": "نحسب مجموع جداءات الانحرافات: $S_{xy}=(-2)(-2)+(-1)(0)+(0)(1)+(1)(0)+(2)(1)=6$."
+      },
+      {
+       "en": "Slope $b_1=6/10=0.6$; intercept $b_0=4-0.6\\times3=2.2$; so $\\hat{y}=2.2+0.6x$.",
+       "ar": "الميل $b_1=6/10=0.6$؛ الجزء المقطوع $b_0=4-0.6\\times3=2.2$؛ إذن $\\hat{y}=2.2+0.6x$."
+      },
+      {
+       "en": "$r=6/\\sqrt{10\\times6}=0.7746$, so $r^2=0.60$: 60% of the variation in marks is explained by hours.",
+       "ar": "‏$r=6/\\sqrt{10\\times6}=0.7746$ إذن $r^2=0.60$: أي أن 60% من تغير الدرجات تفسره ساعات المذاكرة."
+      },
+      {
+       "en": "Prediction at 3.5 h: $2.2+0.6\\times3.5=4.3$ marks.",
+       "ar": "التنبؤ عند 3.5 ساعة: $2.2+0.6\\times3.5=4.3$ درجة."
+      }
+     ],
+     "ans": {
+      "en": "$\\hat{y}=2.2+0.6x$, $r\\approx0.775$, predicted mark 4.3.",
+      "ar": "$\\hat{y}=2.2+0.6x$ و $r\\approx0.775$ والدرجة المتنبأ بها 4.3."
+     }
+    },
+    {
+     "q": {
+      "en": "A pump is run at speeds x = 10, 20, 30, 40, 50 (% of maximum), giving flow y = 15, 28, 38, 55, 64 L/min. Fit the line, find r, predict the flow at 35%, and find the residual at x = 30.",
+      "ar": "شُغّلت مضخة بسرعات x = 10، 20، 30، 40، 50 (% من الأعظمية) فكان التدفق y = 15، 28، 38، 55، 64 لتر/دقيقة. أوجد الخط و r وتنبأ بالتدفق عند 35% وأوجد الباقي عند x = 30."
+     },
+     "steps": [
+      {
+       "en": "Means: $\\bar{x}=30$ %, $\\bar{y}=40$ L/min.",
+       "ar": "المتوسطان: $\\bar{x}=30$ % و $\\bar{y}=40$ لتر/دقيقة."
+      },
+      {
+       "en": "$S_{xx}=400+100+0+100+400=1000$; $S_{yy}=625+144+4+225+576=1574$.",
+       "ar": "$S_{xx}=400+100+0+100+400=1000$ و $S_{yy}=625+144+4+225+576=1574$."
+      },
+      {
+       "en": "$S_{xy}=(-20)(-25)+(-10)(-12)+0+(10)(15)+(20)(24)=500+120+0+150+480=1250$.",
+       "ar": "نحسب مجموع جداءات الانحرافات: $S_{xy}=(-20)(-25)+(-10)(-12)+0+(10)(15)+(20)(24)=500+120+0+150+480=1250$."
+      },
+      {
+       "en": "$b_1=1250/1000=1.25$ L/min per %; $b_0=40-1.25\\times30=2.5$ L/min.",
+       "ar": "$b_1=1250/1000=1.25$ لتر/دقيقة لكل 1%؛ و $b_0=40-1.25\\times30=2.5$ لتر/دقيقة."
+      },
+      {
+       "en": "$r=1250/\\sqrt{1000\\times1574}=0.9963$ and $r^2=0.9927$.",
+       "ar": "$r=1250/\\sqrt{1000\\times1574}=0.9963$ و $r^2=0.9927$."
+      },
+      {
+       "en": "At 35%: $\\hat{y}=2.5+1.25\\times35=46.25$ L/min. At x = 30: $\\hat{y}=40$, so $e=38-40=-2$ L/min.",
+       "ar": "عند 35%: ‏$\\hat{y}=2.5+1.25\\times35=46.25$ لتر/دقيقة. وعند x = 30: ‏$\\hat{y}=40$ إذن $e=38-40=-2$ لتر/دقيقة."
+      }
+     ],
+     "ans": {
+      "en": "$\\hat{y}=2.5+1.25x$, $r\\approx0.996$, 46.25 L/min at 35%, residual $-2$ L/min.",
+      "ar": "$\\hat{y}=2.5+1.25x$ و $r\\approx0.996$ والتدفق 46.25 لتر/دقيقة عند 35% والباقي $-2$ لتر/دقيقة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A high correlation proves that x causes y.",
+      "ar": "الارتباط العالي يثبت أن x تسبب y."
+     },
+     "cause": {
+      "en": "Strong patterns feel like explanations.",
+      "ar": "لأن الأنماط القوية تبدو كأنها تفسيرات."
+     },
+     "right": {
+      "en": "Correlation shows association only. Causation requires a controlled experiment or other evidence; consider a confounding variable.",
+      "ar": "الارتباط يدل على اقتران فقط. والسببية تحتاج تجربة مضبوطة أو أدلة أخرى؛ وفكّر في متغير مُربِك."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Predicting at x = 100% from a line fitted on 10% to 50%.",
+      "ar": "التنبؤ عند x = 100% من خط مبني على 10% إلى 50%."
+     },
+     "cause": {
+      "en": "The equation accepts any x, so it feels valid.",
+      "ar": "لأن المعادلة تقبل أي قيمة x فتبدو صالحة."
+     },
+     "right": {
+      "en": "That is extrapolation. The pattern may bend or saturate outside the observed range; predict only within it.",
+      "ar": "هذا استقراء خارج المدى. قد ينحني النمط أو يشبع خارج المدى المرصود؛ فتنبأ داخله فقط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "r = 0 means that there is no relation between x and y.",
+      "ar": "r = 0 تعني أنه لا توجد علاقة بين x و y."
+     },
+     "cause": {
+      "en": "r is read as a measure of any relationship.",
+      "ar": "لأن r تُفهم على أنها مقياس لأي علاقة."
+     },
+     "right": {
+      "en": "r measures only linear association. For $y=x^2$ on symmetric x-values $r=0$ yet y depends perfectly on x. Always look at a scatter plot.",
+      "ar": "r تقيس الاقتران الخطي فقط. فعند $y=x^2$ على قيم x متماثلة تكون $r=0$ مع أن y تعتمد تماماً على x. انظر دائماً إلى مخطط الانتشار."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "Data: 3, 5, 5, 6, 7, 8, 9, 12. Find the mean, median, range and sample SD.",
+    "ar": "البيانات: 3، 5، 5، 6، 7، 8، 9، 12. أوجد المتوسط والوسيط والمدى والانحراف المعياري للعينة."
+   },
+   "ans": {
+    "en": "Mean 6.875, median 6.5, range 9, $s\\approx2.80$.",
+    "ar": "المتوسط 6.875 والوسيط 6.5 والمدى 9 و $s\\approx2.80$."
+   },
+   "sol": [
+    {
+     "en": "Sum $=55$, so mean $=55/8=6.875$.",
+     "ar": "المجموع $=55$ إذن المتوسط $=55/8=6.875$."
+    },
+    {
+     "en": "Already sorted; median $=(6+7)/2=6.5$; range $=12-3=9$.",
+     "ar": "البيانات مرتبة؛ الوسيط $=(6+7)/2=6.5$؛ المدى $=12-3=9$."
+    },
+    {
+     "en": "Sum of squared deviations $=54.875$, so $s^2=54.875/7=7.839$ and $s=2.80$.",
+     "ar": "مجموع مربعات الانحرافات $=54.875$ إذن $s^2=54.875/7=7.839$ و $s=2.80$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "Two fair dice are rolled. Find P(sum = 8) and P(at least one six).",
+    "ar": "يُرمى نردان عادلان. أوجد P(المجموع = 8) و P(ستة واحدة على الأقل)."
+   },
+   "ans": {
+    "en": "$5/36$ and $11/36$.",
+    "ar": "$5/36$ و $11/36$."
+   },
+   "sol": [
+    {
+     "en": "There are 36 equally likely ordered pairs.",
+     "ar": "هناك 36 زوجاً مرتباً متساوي الفرص."
+    },
+    {
+     "en": "Sum 8: (2,6),(3,5),(4,4),(5,3),(6,2), which is 5 pairs, so $5/36=0.139$.",
+     "ar": "المجموع 8: ‏(2,6)،(3,5)،(4,4)،(5,3)،(6,2) أي 5 أزواج فالاحتمال $5/36=0.139$."
+    },
+    {
+     "en": "No six: $5\\times5=25$ pairs, so at least one six: $1-25/36=11/36=0.306$.",
+     "ar": "بلا ستة: ‏$5\\times5=25$ زوجاً فاحتمال ستة على الأقل $1-25/36=11/36=0.306$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "Two cards are drawn without replacement from a standard 52-card deck. Find the probability that both are aces.",
+    "ar": "يُسحب ورقتان دون إرجاع من مجموعة أوراق عادية من 52 ورقة. أوجد احتمال أن تكون الورقتان آسين."
+   },
+   "ans": {
+    "en": "$1/221\\approx0.00452$.",
+    "ar": "احتمال أن تكون الورقتان آسين: $1/221\\approx0.00452$."
+   },
+   "sol": [
+    {
+     "en": "The first card is an ace: $4/52$.",
+     "ar": "الأولى آس: $4/52$."
+    },
+    {
+     "en": "Given that, 3 aces remain among 51 cards: $3/51$.",
+     "ar": "وبعدها يبقى 3 آسات بين 51 ورقة: $3/51$."
+    },
+    {
+     "en": "Multiplication rule: $\\frac{4}{52}\\times\\frac{3}{51}=\\frac{12}{2652}=\\frac{1}{221}$.",
+     "ar": "قاعدة الضرب: $\\frac{4}{52}\\times\\frac{3}{51}=\\frac{12}{2652}=\\frac{1}{221}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "A basketball player makes each free throw with probability 0.7, independently. In 5 throws, what is the probability of exactly 4 successes?",
+    "ar": "يسجل لاعب كرة سلة كل رمية حرة باحتمال 0.7 بشكل مستقل. في 5 رميات ما احتمال تسجيل 4 رميات بالضبط؟"
+   },
+   "ans": {
+    "en": "$0.36015\\approx0.360$.",
+    "ar": "احتمال تسجيل 4 رميات بالضبط: $0.36015\\approx0.360$."
+   },
+   "sol": [
+    {
+     "en": "$X\\sim Bin(5,0.7)$.",
+     "ar": "عدد الرميات الناجحة يتبع $X\\sim Bin(5,0.7)$."
+    },
+    {
+     "en": "$P(X=4)=\\binom{5}{4}(0.7)^4(0.3)^1=5\\times0.2401\\times0.3=0.36015$.",
+     "ar": "نطبق قانون ذات الحدين: $P(X=4)=\\binom{5}{4}(0.7)^4(0.3)^1=5\\times0.2401\\times0.3=0.36015$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "Exam scores are normal with mean 70 and SD 12. Find the z-score of 91 and the proportion of scores above 91.",
+    "ar": "درجات امتحان طبيعية بمتوسط 70 وانحراف معياري 12. أوجد درجة z للقيمة 91 ونسبة الدرجات الأعلى من 91."
+   },
+   "ans": {
+    "en": "$z=1.75$; proportion $\\approx0.0401$.",
+    "ar": "$z=1.75$؛ النسبة $\\approx0.0401$."
+   },
+   "sol": [
+    {
+     "en": "$z=(91-70)/12=1.75$.",
+     "ar": "نوحّد القيمة: $z=(91-70)/12=1.75$."
+    },
+    {
+     "en": "$\\Phi(1.75)=0.9599$, so the upper tail is $1-0.9599=0.0401$, about 4%.",
+     "ar": "‏$\\Phi(1.75)=0.9599$ إذن الذيل الأعلى $1-0.9599=0.0401$ أي نحو 4%."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "A cable has on average 2 flaws per 10 m, occurring at random. (a) Find the probability of at most 1 flaw in a 10 m length. (b) Find the probability of no flaws in a 25 m length.",
+    "ar": "في كبل عيبان في المتوسط لكل 10 م وتقع عشوائياً. (أ) أوجد احتمال وجود عيب واحد على الأكثر في طول 10 م. (ب) أوجد احتمال عدم وجود عيوب في طول 25 م."
+   },
+   "ans": {
+    "en": "(a) 0.4060; (b) $e^{-5}=0.00674$.",
+    "ar": "(أ) 0.4060؛ (ب) $e^{-5}=0.00674$."
+   },
+   "sol": [
+    {
+     "en": "(a) $X\\sim Pois(2)$: $P(X\\le1)=e^{-2}(1+2)=3\\times0.13534=0.4060$.",
+     "ar": "(أ) $X\\sim Pois(2)$: ‏$P(X\\le1)=e^{-2}(1+2)=3\\times0.13534=0.4060$."
+    },
+    {
+     "en": "(b) 25 m is 2.5 times 10 m, so $\\lambda=2\\times2.5=5$.",
+     "ar": "(ب) 25 م تساوي 2.5 ضعف 10 م إذن $\\lambda=2\\times2.5=5$."
+    },
+    {
+     "en": "$P(Y=0)=e^{-5}=0.006738$.",
+     "ar": "احتمال عدم وجود عيوب في 25 م: $P(Y=0)=e^{-5}=0.006738$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 4,
+   "q": {
+    "en": "The lifetime of a bulb is normal with mean 1000 h and SD 100 h. Find the probability that a bulb lasts between 900 h and 1150 h.",
+    "ar": "عمر المصباح طبيعي بمتوسط 1000 ساعة وانحراف معياري 100 ساعة. أوجد احتمال أن يعمل المصباح بين 900 و 1150 ساعة."
+   },
+   "ans": {
+    "en": "$0.7745$.",
+    "ar": "احتمال أن يعمل المصباح بين 900 و 1150 ساعة هو $0.7745$."
+   },
+   "sol": [
+    {
+     "en": "$z_1=(900-1000)/100=-1$ and $z_2=(1150-1000)/100=1.5$.",
+     "ar": "‏$z_1=(900-1000)/100=-1$ و $z_2=(1150-1000)/100=1.5$."
+    },
+    {
+     "en": "$\\Phi(1.5)=0.9332$ and $\\Phi(-1)=0.1587$.",
+     "ar": "‏$\\Phi(1.5)=0.9332$ و $\\Phi(-1)=0.1587$."
+    },
+    {
+     "en": "$P=0.9332-0.1587=0.7745$.",
+     "ar": "نطرح المساحتين: $P=0.9332-0.1587=0.7745$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 5,
+   "q": {
+    "en": "A lift is rated for a total load of 1900 kg. The mass of a person has mean 75 kg and SD 10 kg. If 25 people ride, find the probability that the total mass exceeds 1900 kg (assume independent masses; use the CLT).",
+    "ar": "مصعد مصنَّف لحمولة كلية 1900 كغ. كتلة الشخص متوسطها 75 كغ وانحرافها 10 كغ. إذا ركب 25 شخصاً فأوجد احتمال أن تتجاوز الكتلة الكلية 1900 كغ (بافتراض استقلال الكتل واستخدم CLT)."
+   },
+   "ans": {
+    "en": "$0.3085$.",
+    "ar": "احتمال أن تتجاوز الكتلة الكلية 1900 كغ هو $0.3085$."
+   },
+   "sol": [
+    {
+     "en": "Total $S$ has mean $25\\times75=1875$ kg and SD $10\\sqrt{25}=50$ kg.",
+     "ar": "المجموع $S$ متوسطه $25\\times75=1875$ كغ وانحرافه $10\\sqrt{25}=50$ كغ."
+    },
+    {
+     "en": "$z=(1900-1875)/50=0.5$.",
+     "ar": "نوحّد القيمة: $z=(1900-1875)/50=0.5$."
+    },
+    {
+     "en": "$P(S>1900)=1-\\Phi(0.5)=1-0.6915=0.3085$.",
+     "ar": "نأخذ الذيل الأعلى: $P(S>1900)=1-\\Phi(0.5)=1-0.6915=0.3085$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "In a random sample of 400 components, 88 are defective. Construct a 95% confidence interval for the true proportion of defective components.",
+    "ar": "في عينة عشوائية من 400 مكوّن وُجد 88 معيباً. أنشئ فترة ثقة 95% للنسبة الحقيقية للمكوّنات المعيبة."
+   },
+   "ans": {
+    "en": "$(0.179,\\ 0.261)$.",
+    "ar": "فترة الثقة 95% هي $(0.179,\\ 0.261)$."
+   },
+   "sol": [
+    {
+     "en": "$\\hat{p}=88/400=0.22$; check $n\\hat{p}=88\\ge10$ and $n(1-\\hat{p})=312\\ge10$.",
+     "ar": "‏$\\hat{p}=88/400=0.22$؛ تحقق: $n\\hat{p}=88\\ge10$ و $n(1-\\hat{p})=312\\ge10$."
+    },
+    {
+     "en": "$SE=\\sqrt{0.22\\times0.78/400}=0.02071$.",
+     "ar": "الخطأ المعياري: $SE=\\sqrt{0.22\\times0.78/400}=0.02071$."
+    },
+    {
+     "en": "Margin $=1.96\\times0.02071=0.0406$.",
+     "ar": "الهامش $=1.96\\times0.02071=0.0406$."
+    },
+    {
+     "en": "Interval: $0.22\\pm0.0406=(0.1794,\\ 0.2606)$.",
+     "ar": "فترة الثقة: $0.22\\pm0.0406=(0.1794,\\ 0.2606)$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "A process mean is claimed to be 250 with known σ = 10. A sample of 40 gives mean 253. Test $H_1:\\mu>250$ at the 5% level.",
+    "ar": "يُدّعى أن متوسط عملية 250 مع σ = 10 معلوم. عينة من 40 تعطي متوسطاً 253. اختبر $H_1:\\mu>250$ عند مستوى 5%."
+   },
+   "ans": {
+    "en": "$z=1.897$, $p=0.0289$; reject $H_0$.",
+    "ar": "$z=1.897$ و $p=0.0289$؛ نرفض $H_0$."
+   },
+   "sol": [
+    {
+     "en": "$H_0:\\mu=250$, $H_1:\\mu>250$ (one-sided), $\\alpha=0.05$.",
+     "ar": "‏$H_0:\\mu=250$ و $H_1:\\mu>250$ (أحادية الطرف) و $\\alpha=0.05$."
+    },
+    {
+     "en": "$SE=10/\\sqrt{40}=1.581$ and $z=(253-250)/1.581=1.897$.",
+     "ar": "‏$SE=10/\\sqrt{40}=1.581$ و $z=(253-250)/1.581=1.897$."
+    },
+    {
+     "en": "$p=1-\\Phi(1.897)=0.0289$.",
+     "ar": "قيمة p للذيل الأعلى: $p=1-\\Phi(1.897)=0.0289$."
+    },
+    {
+     "en": "$0.0289<0.05$, so reject $H_0$: evidence that the mean exceeds 250.",
+     "ar": "‏$0.0289<0.05$ فنرفض $H_0$: هناك دليل على أن المتوسط يتجاوز 250."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 2,
+   "q": {
+    "en": "30% of emails are spam. The word 'free' appears in 60% of spam emails and in 5% of non-spam emails. An email contains 'free'. What is the probability that it is spam?",
+    "ar": "30% من الرسائل مزعجة (spam). تظهر كلمة (free) في 60% من الرسائل المزعجة وفي 5% من غير المزعجة. تحتوي رسالة على الكلمة. ما احتمال أن تكون مزعجة؟"
+   },
+   "ans": {
+    "en": "$0.18/0.215=0.8372$.",
+    "ar": "احتمال أن تكون الرسالة مزعجة: $0.18/0.215=0.8372$."
+   },
+   "sol": [
+    {
+     "en": "$P(\\text{free}\\cap\\text{spam})=0.6\\times0.3=0.18$.",
+     "ar": "احتمال أن تكون مزعجة وفيها الكلمة: $P(\\text{free}\\cap\\text{spam})=0.6\\times0.3=0.18$."
+    },
+    {
+     "en": "$P(\\text{free}\\cap\\text{not spam})=0.05\\times0.7=0.035$.",
+     "ar": "احتمال أن تكون غير مزعجة وفيها الكلمة: $P(\\text{free}\\cap\\text{not spam})=0.05\\times0.7=0.035$."
+    },
+    {
+     "en": "$P(\\text{free})=0.18+0.035=0.215$.",
+     "ar": "الاحتمال الكلي لظهور الكلمة: $P(\\text{free})=0.18+0.035=0.215$."
+    },
+    {
+     "en": "Bayes: $P(\\text{spam}\\mid\\text{free})=0.18/0.215=0.837$.",
+     "ar": "بايز: ‏$P(\\text{spam}\\mid\\text{free})=0.18/0.215=0.837$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "The SD of a measurement is σ = 15 units. How many measurements are needed so that a 95% confidence interval for the mean has margin of error at most 2 units?",
+    "ar": "الانحراف المعياري لقياس ما σ = 15 وحدة. كم قياساً نحتاج حتى يكون هامش خطأ فترة ثقة 95% للمتوسط 2 وحدة على الأكثر؟"
+   },
+   "ans": {
+    "en": "$n=217$.",
+    "ar": "عدد القياسات المطلوب: $n=217$."
+   },
+   "sol": [
+    {
+     "en": "$n\\ge(z^*\\sigma/E)^2=(1.96\\times15/2)^2$.",
+     "ar": "نستخدم قانون حجم العينة: $n\\ge(z^*\\sigma/E)^2=(1.96\\times15/2)^2$."
+    },
+    {
+     "en": "$1.96\\times15/2=14.7$, and $14.7^2=216.09$.",
+     "ar": "‏$1.96\\times15/2=14.7$ و $14.7^2=216.09$."
+    },
+    {
+     "en": "Round up (never down): $n=217$.",
+     "ar": "نقرّب للأعلى (لا للأسفل أبداً): ‏$n=217$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "A sample of 12 items has mean 52.4 and SD 4.2. Test $H_0:\\mu=50$ against $H_1:\\mu\\ne50$ at the 5% level (population roughly normal).",
+    "ar": "عينة من 12 عنصراً متوسطها 52.4 وانحرافها 4.2. اختبر $H_0:\\mu=50$ مقابل $H_1:\\mu\\ne50$ عند مستوى 5% (المجتمع طبيعي تقريباً)."
+   },
+   "ans": {
+    "en": "$t=1.979$, $p\\approx0.073$; fail to reject.",
+    "ar": "$t=1.979$ و $p\\approx0.073$؛ لا نرفض."
+   },
+   "sol": [
+    {
+     "en": "σ unknown, small n: t test with $df=11$.",
+     "ar": "σ مجهول و n صغير: اختبار t مع $df=11$."
+    },
+    {
+     "en": "$SE=4.2/\\sqrt{12}=1.2124$ and $t=2.4/1.2124=1.979$.",
+     "ar": "‏$SE=4.2/\\sqrt{12}=1.2124$ و $t=2.4/1.2124=1.979$."
+    },
+    {
+     "en": "Two-sided p-value $=2P(T_{11}>1.979)\\approx0.073$; the critical value is $t^*=2.201$.",
+     "ar": "قيمة p ثنائية الطرف $=2P(T_{11}>1.979)\\approx0.073$؛ والقيمة الحرجة $t^*=2.201$."
+    },
+    {
+     "en": "$1.979<2.201$ (equivalently $p>0.05$), so we fail to reject $H_0$: the evidence is not strong enough.",
+     "ar": "‏$1.979<2.201$ (أو $p>0.05$) فلا نرفض $H_0$: الدليل غير كافٍ."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 8,
+   "q": {
+    "en": "Calibration data: x = 1, 2, 3, 4, 5, 6 and y = 2.1, 3.9, 6.2, 7.8, 10.1, 12.2. Find the regression line and r, predict y at x = 7, and comment on the reliability of that prediction.",
+    "ar": "بيانات معايرة: ‏x = 1، 2، 3، 4، 5، 6 و y = 2.1، 3.9، 6.2، 7.8، 10.1، 12.2. أوجد خط الانحدار و r وتنبأ بـ y عند x = 7 وعلّق على موثوقية هذا التنبؤ."
+   },
+   "ans": {
+    "en": "$\\hat{y}=-0.02+2.02x$, $r=0.9991$, $\\hat{y}(7)=14.12$ (extrapolation).",
+    "ar": "‏$\\hat{y}=-0.02+2.02x$ و $r=0.9991$ و $\\hat{y}(7)=14.12$ (استقراء)."
+   },
+   "sol": [
+    {
+     "en": "$\\bar{x}=3.5$, $\\bar{y}=42.3/6=7.05$, $S_{xx}=17.5$.",
+     "ar": "‏$\\bar{x}=3.5$ و $\\bar{y}=42.3/6=7.05$ و $S_{xx}=17.5$."
+    },
+    {
+     "en": "$S_{xy}=35.35$ and $S_{yy}=71.535$ (sums of products of deviations).",
+     "ar": "‏$S_{xy}=35.35$ و $S_{yy}=71.535$ (مجاميع جداءات الانحرافات)."
+    },
+    {
+     "en": "$b_1=35.35/17.5=2.02$ and $b_0=7.05-2.02\\times3.5=-0.02$.",
+     "ar": "‏$b_1=35.35/17.5=2.02$ و $b_0=7.05-2.02\\times3.5=-0.02$."
+    },
+    {
+     "en": "$r=35.35/\\sqrt{17.5\\times71.535}=0.9991$.",
+     "ar": "معامل الارتباط: $r=35.35/\\sqrt{17.5\\times71.535}=0.9991$."
+    },
+    {
+     "en": "$\\hat{y}(7)=-0.02+2.02\\times7=14.12$. The value x = 7 is outside the data range 1 to 6, so this is extrapolation; trust it only if the linear behaviour is known to continue.",
+     "ar": "‏$\\hat{y}(7)=-0.02+2.02\\times7=14.12$. القيمة x = 7 خارج مدى البيانات 1 إلى 6 فهذا استقراء؛ ولا يوثق به إلا إذا عُلم أن السلوك الخطي يستمر."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "A filling machine delivers a normal amount with mean 500 mL and SD 4 mL. Below what volume do the lowest 2% of fills lie?",
+    "ar": "تعبّئ آلة كمية طبيعية بمتوسط 500 مل وانحراف 4 مل. ما الحجم الذي تقع تحته أدنى 2% من التعبئات؟"
+   },
+   "ans": {
+    "en": "$\\approx491.8$ mL.",
+    "ar": "$\\approx491.8$ مل."
+   },
+   "sol": [
+    {
+     "en": "We need the 2nd percentile: $\\Phi(z)=0.02$ gives $z=-2.0537$.",
+     "ar": "نحتاج المئين الثاني: ‏$\\Phi(z)=0.02$ يعطي $z=-2.0537$."
+    },
+    {
+     "en": "$x=\\mu+z\\sigma=500-2.0537\\times4=491.79$ mL.",
+     "ar": "‏$x=\\mu+z\\sigma=500-2.0537\\times4=491.79$ مل."
+    },
+    {
+     "en": "So 2% of fills are below about 491.8 mL.",
+     "ar": "إذن 2% من التعبئات أقل من نحو 491.8 مل."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Algebra and functions: you must be comfortable rearranging formulas, working with fractions and square roots, and reading a function's graph.",
+    "ar": "الجبر والدوال: يجب أن تتقن إعادة ترتيب الصيغ والتعامل مع الكسور والجذور وقراءة منحنى الدالة."
+   },
+   {
+    "en": "Calculus basics: integrals give areas under a density curve, and derivatives are used to derive the least-squares line.",
+    "ar": "أساسيات التفاضل والتكامل: التكاملات تعطي المساحات تحت منحنى الكثافة، والمشتقات تُستخدم لاشتقاق خط المربعات الصغرى."
+   },
+   {
+    "en": "Sets and summation notation: unions, intersections, complements and the sigma sign appear from the first week.",
+    "ar": "المجموعات ورمز الجمع: الاتحاد والتقاطع والمتمم وإشارة سيغما تظهر منذ الأسبوع الأول."
+   }
+  ],
+  "after": [
+   {
+    "en": "Engineering statistics and design of experiments: ANOVA, multiple regression and control charts extend topics 7 and 8.",
+    "ar": "الإحصاء الهندسي وتصميم التجارب: تحليل التباين والانحدار المتعدد وخرائط الضبط توسّع الموضوعين 7 و 8."
+   },
+   {
+    "en": "Reliability, queueing and stochastic processes: the Poisson and exponential models are the starting point.",
+    "ar": "الموثوقية وطوابير الانتظار والعمليات العشوائية: يمثل نموذجا بواسون والأسي نقطة البداية."
+   },
+   {
+    "en": "Machine learning and data science: Bayes, regression and the idea of generalising from a sample form the foundation.",
+    "ar": "تعلّم الآلة وعلم البيانات: تشكل بايز والانحدار وفكرة التعميم من العينة الأساس."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Compute the mean, median and sample SD from a small data list, or find quartiles, the IQR and test for outliers with the 1.5 IQR rule. Read the question to see whether it is a sample or a population.",
+   "ar": "احسب المتوسط والوسيط والانحراف المعياري للعينة من قائمة صغيرة، أو أوجد الربيعات و IQR واختبر القيم الشاذة بقاعدة 1.5 IQR. اقرأ السؤال لتعرف هل هو عينة أم مجتمع."
+  },
+  {
+   "en": "Counting probability: choose combinations or permutations (does order matter?), then divide favourable by total. Use the complement for 'at least one'.",
+   "ar": "احتمال بالعدّ: اختر التوافيق أو التباديل (هل الترتيب مهم؟) ثم اقسم المرغوب على الكلي. واستخدم المتمم لعبارة (واحد على الأقل)."
+  },
+  {
+   "en": "Bayes with a table or tree: write joint probabilities for each branch, add them for the total, then divide the branch you want. Typical: medical tests, defective items, spam filters.",
+   "ar": "بايز بجدول أو شجرة: اكتب الاحتمالات المشتركة لكل فرع واجمعها للكلي ثم اقسم الفرع المطلوب. أمثلة شائعة: الاختبارات الطبية والمنتجات المعيبة ومرشحات الرسائل."
+  },
+  {
+   "en": "Binomial or Poisson probability: state the distribution and its parameters, check the conditions, and use P(X ≤ k) sums or the complement. Do not forget to rescale λ.",
+   "ar": "احتمال ذات الحدين أو بواسون: اذكر التوزيع ووسائطه وتحقق من الشروط واستخدم مجاميع P(X ≤ k) أو المتمم. ولا تنس إعادة ضبط λ."
+  },
+  {
+   "en": "Normal probabilities and inverse problems: standardise, use the table, draw the sketch; for 'top 10%' or 'lowest 2%', find z from the percentile and convert back with x = μ + zσ.",
+   "ar": "احتمالات طبيعية ومسائل عكسية: وحّد واستخدم الجدول وارسم الشكل؛ وفي (أعلى 10%) أو (أدنى 2%) أوجد z من المئين ثم حوّل عكسياً بـ x = μ + zσ."
+  },
+  {
+   "en": "CLT questions: for a sample mean use SE = σ/√n; for a total use mean nμ and SD σ√n; for a proportion check np and n(1-p) at least 10.",
+   "ar": "أسئلة CLT: لمتوسط العينة استخدم SE = σ/√n؛ وللمجموع المتوسط nμ والانحراف σ√n؛ وللنسبة تحقق أن np و n(1-p) لا تقل عن 10."
+  },
+  {
+   "en": "Confidence interval or sample size: choose z or t, compute estimate ± critical × SE, interpret in words, and round the required n up.",
+   "ar": "فترة ثقة أو حجم عينة: اختر z أو t واحسب التقدير ± الحرج × SE وفسّر بالكلمات وقرّب n المطلوب للأعلى."
+  },
+  {
+   "en": "Hypothesis test: always write H0, H1, α, the statistic, the p-value or critical value, the decision and a conclusion in context. Marks are given for each step.",
+   "ar": "اختبار فرضية: اكتب دائماً H0 و H1 و α والإحصائية وقيمة p أو القيمة الحرجة والقرار والاستنتاج في سياق المسألة. وتُمنح الدرجات على كل خطوة."
+  },
+  {
+   "en": "Regression: compute Sxx, Sxy, the slope and intercept, r and r², a prediction, and comment on extrapolation and correlation versus causation.",
+   "ar": "الانحدار: احسب Sxx و Sxy والميل والجزء المقطوع و r و r² وتنبؤاً، وعلّق على الاستقراء والفرق بين الارتباط والسببية."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Mean $\\bar{x}=\\sum x/n$; sample variance $s^2=\\sum(x-\\bar{x})^2/(n-1)$; outlier fences $Q_1-1.5\\,IQR$, $Q_3+1.5\\,IQR$.",
+   "ar": "المتوسط $\\bar{x}=\\sum x/n$؛ تباين العينة $s^2=\\sum(x-\\bar{x})^2/(n-1)$؛ حدود الشواذ $Q_1-1.5\\,IQR$ و $Q_3+1.5\\,IQR$."
+  },
+  {
+   "en": "$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$; $P(A^c)=1-P(A)$.",
+   "ar": "$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$؛ ‏$P(A^c)=1-P(A)$."
+  },
+  {
+   "en": "$\\binom{n}{r}=\\frac{n!}{r!(n-r)!}$ (order ignored); $P(n,r)=\\frac{n!}{(n-r)!}$ (order counts).",
+   "ar": "‏$\\binom{n}{r}=\\frac{n!}{r!(n-r)!}$ (الترتيب مهمل)؛ ‏$P(n,r)=\\frac{n!}{(n-r)!}$ (الترتيب محسوب)."
+  },
+  {
+   "en": "$P(A\\mid B)=P(A\\cap B)/P(B)$; independence means $P(A\\cap B)=P(A)P(B)$.",
+   "ar": "‏$P(A\\mid B)=P(A\\cap B)/P(B)$؛ والاستقلال يعني $P(A\\cap B)=P(A)P(B)$."
+  },
+  {
+   "en": "Bayes: $P(A\\mid B)=\\frac{P(B\\mid A)P(A)}{P(B)}$ with $P(B)$ from total probability.",
+   "ar": "بايز: ‏$P(A\\mid B)=\\frac{P(B\\mid A)P(A)}{P(B)}$ مع $P(B)$ من الاحتمال الكلي."
+  },
+  {
+   "en": "Binomial: $P(k)=\\binom{n}{k}p^k(1-p)^{n-k}$, mean $np$, variance $np(1-p)$.",
+   "ar": "ذات الحدين: ‏$P(k)=\\binom{n}{k}p^k(1-p)^{n-k}$ والمتوسط $np$ والتباين $np(1-p)$."
+  },
+  {
+   "en": "Poisson: $P(k)=e^{-\\lambda}\\lambda^k/k!$, mean = variance = $\\lambda$; rescale $\\lambda$ with the interval.",
+   "ar": "بواسون: ‏$P(k)=e^{-\\lambda}\\lambda^k/k!$ والمتوسط = التباين = $\\lambda$؛ وأعد ضبط $\\lambda$ مع الفترة."
+  },
+  {
+   "en": "$z=(x-\\mu)/\\sigma$; $x=\\mu+z\\sigma$; 68-95-99.7 rule; $z=1.645,\\ 1.96,\\ 2.576$ for 90%, 95%, 99%.",
+   "ar": "‏$z=(x-\\mu)/\\sigma$؛ ‏$x=\\mu+z\\sigma$؛ قاعدة 68-95-99.7؛ ‏$z=1.645,\\ 1.96,\\ 2.576$ لـ 90% و 95% و 99%."
+  },
+  {
+   "en": "Sample mean: $SE=\\sigma/\\sqrt{n}$; sum: mean $n\\mu$, SD $\\sigma\\sqrt{n}$; proportion: $SE=\\sqrt{p(1-p)/n}$.",
+   "ar": "متوسط العينة: ‏$SE=\\sigma/\\sqrt{n}$؛ المجموع: المتوسط $n\\mu$ والانحراف $\\sigma\\sqrt{n}$؛ النسبة: ‏$SE=\\sqrt{p(1-p)/n}$."
+  },
+  {
+   "en": "CLT: the sample mean is about normal for large n whatever the population shape; n $\\ge$ 30 is a rough guide.",
+   "ar": "CLT: متوسط العينة طبيعي تقريباً عند n كبير مهما كان شكل المجتمع؛ و n $\\ge$ 30 إرشاد تقريبي."
+  },
+  {
+   "en": "CI for a mean: $\\bar{x}\\pm z^*\\sigma/\\sqrt{n}$ (σ known) or $\\bar{x}\\pm t^*s/\\sqrt{n}$ (σ unknown, $df=n-1$).",
+   "ar": "فترة ثقة لمتوسط: ‏$\\bar{x}\\pm z^*\\sigma/\\sqrt{n}$ (σ معلوم) أو $\\bar{x}\\pm t^*s/\\sqrt{n}$ (σ مجهول و $df=n-1$)."
+  },
+  {
+   "en": "CI for a proportion: $\\hat{p}\\pm z^*\\sqrt{\\hat{p}(1-\\hat{p})/n}$; sample size for a mean with margin E: $n\\ge(z^*\\sigma/E)^2$, round up.",
+   "ar": "فترة ثقة لنسبة: $\\hat{p}\\pm z^*\\sqrt{\\hat{p}(1-\\hat{p})/n}$؛ وحجم العينة لتقدير متوسط بهامش E: $n\\ge(z^*\\sigma/E)^2$ مع التقريب للأعلى."
+  },
+  {
+   "en": "Test statistic: $z=(\\bar{x}-\\mu_0)/(\\sigma/\\sqrt{n})$ or $t=(\\bar{x}-\\mu_0)/(s/\\sqrt{n})$; reject $H_0$ if $p\\le\\alpha$.",
+   "ar": "إحصائية الاختبار: ‏$z=(\\bar{x}-\\mu_0)/(\\sigma/\\sqrt{n})$ أو $t=(\\bar{x}-\\mu_0)/(s/\\sqrt{n})$؛ نرفض $H_0$ إذا $p\\le\\alpha$."
+  },
+  {
+   "en": "The p-value is computed assuming H0 is true; it is not the probability that H0 is true. Never say 'accept H0'.",
+   "ar": "تُحسب قيمة p بافتراض صحة H0؛ وليست احتمال صحة H0. ولا تقل أبداً (نقبل H0)."
+  },
+  {
+   "en": "Regression: $b_1=S_{xy}/S_{xx}$, $b_0=\\bar{y}-b_1\\bar{x}$, $r=S_{xy}/\\sqrt{S_{xx}S_{yy}}$; $r^2$ is the share of variation explained.",
+   "ar": "الانحدار: ‏$b_1=S_{xy}/S_{xx}$ و $b_0=\\bar{y}-b_1\\bar{x}$ و $r=S_{xy}/\\sqrt{S_{xx}S_{yy}}$؛ و $r^2$ نسبة التغير المفسَّر."
+  },
+  {
+   "en": "Correlation is not causation; do not extrapolate far outside the data; r measures only linear association.",
+   "ar": "الارتباط ليس سببية؛ ولا تستقرئ بعيداً خارج البيانات؛ و r تقيس الاقتران الخطي فقط."
+  }
+ ]
+}

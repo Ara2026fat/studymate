@@ -1,0 +1,2420 @@
+{
+ "id": "g_db",
+ "v": 1,
+ "title": {
+  "en": "Database Systems",
+  "ar": "نظم قواعد البيانات"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Almost every serious system you will ever use, a bank, a university portal, a hospital, an online shop, is really a database with a screen on top of it. The screen changes every few years; the data must survive for decades, stay correct, and be shared by thousands of people at the same moment. This course teaches you how to store such data so that it stays correct, and how to ask it questions.",
+    "ar": "كل نظام جاد ستتعامل معه تقريبًا، مثل البنك أو بوابة الجامعة أو المستشفى أو المتجر الإلكتروني، هو في حقيقته قاعدة بيانات تعلوها واجهة. الواجهة تتغير كل بضع سنوات، أما البيانات فيجب أن تبقى عقودًا صحيحة ومتاحة لآلاف المستخدمين في اللحظة نفسها. يعلّمك هذا المقرر كيف تخزّن هذه البيانات بحيث تبقى صحيحة وكيف تسألها."
+   },
+   {
+    "en": "The big idea is separation. You describe what the data means and which rules it must obey (the schema), and you describe what you want to know (a query), but you never write the loops that find it. The database system chooses the method. This is why a query that worked on a hundred rows still works on a hundred million.",
+    "ar": "الفكرة الكبرى هي الفصل. أنت تصف معنى البيانات والقواعد التي يجب أن تحترمها (المخطط schema)، وتصف ما تريد معرفته (الاستعلام query)، لكنك لا تكتب الحلقات التي تبحث عنه؛ فنظام قاعدة البيانات هو الذي يختار الطريقة. لذلك يستمر استعلام نجح على مئة صف في العمل على مئة مليون صف."
+   }
+  ],
+  "where": [
+   {
+    "en": "SQL and the relational model sit under web back-ends, mobile apps, analytics dashboards, ERP systems and scientific archives. Knowing SELECT with joins and GROUP BY is a daily skill for software engineers, data analysts and even managers who read reports. Normalization and transactions are the difference between a system that quietly corrupts data and one that can be trusted with money.",
+    "ar": "يقع SQL والنموذج العلائقي تحت الأنظمة الخلفية للمواقع وتطبيقات الجوال ولوحات التحليل وأنظمة تخطيط الموارد والأرشيفات العلمية. وإتقان SELECT مع الربط والتجميع مهارة يومية لمهندسي البرمجيات ومحللي البيانات وحتى المديرين الذين يقرؤون التقارير. أما التطبيع (normalization) والمعاملات (transactions) فهما الفرق بين نظام يفسد بياناته بصمت ونظام يُؤتمن على الأموال."
+   },
+   {
+    "en": "Even if you never write SQL at work, the ideas travel: keys and constraints appear in spreadsheets and APIs, transactions appear in payments and bookings, and indexes appear in every search box. Understanding them lets you judge whether a system's data can be trusted.",
+    "ar": "وحتى إن لم تكتب SQL في عملك فالأفكار تنتقل: المفاتيح والقيود في الجداول الإلكترونية وواجهات البرمجة، والمعاملات في المدفوعات والحجوزات، والفهارس في كل مربع بحث. وفهمها يمكّنك من الحكم على موثوقية بيانات أي نظام."
+   }
+  ],
+  "journey": [
+   {
+    "en": "We start with why databases exist, then learn the relational model and keys, and how to design with ER diagrams and turn them into tables. Next comes SQL in the order you will need it: filtering, grouping, joins, subqueries and data changes with constraints. Then we step back to theory: relational algebra explains what SQL means, and functional dependencies explain what a good design is.",
+    "ar": "نبدأ بسبب وجود قواعد البيانات، ثم النموذج العلائقي والمفاتيح، وكيف نصمّم بمخططات الكيان والعلاقة (ER) ونحوّلها إلى جداول. بعد ذلك نتعلم SQL بالترتيب الذي ستحتاجه: التصفية فالتجميع فالربط فالاستعلامات الفرعية فتعديل البيانات مع القيود. ثم نتراجع خطوة إلى النظرية: الجبر العلائقي يفسّر معنى SQL، والاعتماديات الدالية تفسّر معنى التصميم الجيد."
+   },
+   {
+    "en": "We finish with the two ideas that make databases dependable under real load: transactions with ACID guarantees, and indexes that make queries fast. Every SQL query in this pack was executed on a real SQLite database with the stated sample data, so the results you read are real. SQL differs a little between systems such as PostgreSQL, MySQL and Oracle; the notes mark the SQLite-specific details.",
+    "ar": "ونختم بفكرتين تجعلان قواعد البيانات موثوقة تحت الضغط الحقيقي: المعاملات وضماناتها (ACID)، والفهارس (indexes) التي تسرّع الاستعلامات. جميع استعلامات SQL في هذه الحزمة نُفّذت فعليًا على SQLite بالبيانات المذكورة، فالنتائج التي تقرؤها حقيقية. ويختلف SQL قليلًا بين الأنظمة مثل PostgreSQL وMySQL وOracle، وتنبّه الملاحظات إلى ما يخص SQLite."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Why databases (redundancy, anomalies, DBMS services) → need a precise data model → the relational model: tables, keys",
+   "ar": "لماذا قواعد البيانات (التكرار والشذوذ وخدمات النظام) ← تحتاج نموذجًا دقيقًا للبيانات ← النموذج العلائقي: جداول ومفاتيح"
+  },
+  {
+   "en": "Real-world situation → ER diagram (entities, relationships, cardinality) → mapping rules → relational tables with primary and foreign keys",
+   "ar": "موقف من الواقع ← مخطط ER (كيانات وعلاقات وكاردينالية) ← قواعد التحويل ← جداول علائقية بمفاتيح أساسية وأجنبية"
+  },
+  {
+   "en": "Tables → SELECT, WHERE, ORDER BY → GROUP BY and HAVING → joins → subqueries (one query, many tables, many questions)",
+   "ar": "جداول ← SELECT وWHERE وORDER BY ← GROUP BY وHAVING ← الربط ← الاستعلامات الفرعية (استعلام واحد وجداول وأسئلة كثيرة)"
+  },
+  {
+   "en": "INSERT, UPDATE, DELETE → constraints (PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK) → data stays valid",
+   "ar": "INSERT وUPDATE وDELETE ← القيود (مفتاح أساسي وأجنبي وNOT NULL وUNIQUE وCHECK) ← تبقى البيانات صالحة"
+  },
+  {
+   "en": "SQL → relational algebra (select, project, join, union, difference, division) → gives SQL its exact meaning and helps optimisation",
+   "ar": "SQL ← الجبر العلائقي (اختيار وإسقاط وربط واتحاد وفرق وقسمة) ← يعطي SQL معناه الدقيق ويساعد في التحسين"
+  },
+  {
+   "en": "Redundancy → functional dependencies → closure and keys → 1NF, 2NF, 3NF, BCNF → decomposition without losing data",
+   "ar": "التكرار ← الاعتماديات الدالية ← الإغلاق والمفاتيح ← 1NF و‏2NF وـ3NF وBCNF ← التفكيك دون فقدان البيانات"
+  },
+  {
+   "en": "Many users and crashes → transactions (BEGIN, COMMIT, ROLLBACK) → ACID → serializability; large data → indexes (B-tree) → fast search",
+   "ar": "مستخدمون كثيرون وأعطال ← المعاملات (BEGIN وCOMMIT وROLLBACK) ← ACID ← قابلية التسلسل؛ بيانات كبيرة ← الفهارس (B-tree) ← بحث سريع"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Why databases",
+    "ar": "لماذا قواعد البيانات"
+   },
+   "idea": [
+    {
+     "en": "A database is an organised collection of related data that many programs and people share. A database management system (DBMS) is the software that stores it, protects it and answers questions about it. Before DBMSs, every program kept its own files, so the same fact was copied in many places and each program knew the exact byte layout of its files.",
+     "ar": "قاعدة البيانات (database) مجموعة منظمة من البيانات المترابطة تتشاركها برامج وأشخاص كثيرون. ونظام إدارة قواعد البيانات (DBMS) هو البرنامج الذي يخزّنها ويحميها ويجيب عن الأسئلة المتعلقة بها. قبل هذه الأنظمة كان لكل برنامج ملفاته الخاصة، فكانت الحقيقة الواحدة تُنسخ في أماكن كثيرة، وكان كل برنامج يعرف التركيب الدقيق لبايتات ملفاته."
+    },
+    {
+     "en": "Copies drift apart: someone updates one copy and forgets another, and now the system disagrees with itself. A DBMS fixes this by storing each fact once, enforcing rules, and letting programs ask for data by meaning instead of by file position.",
+     "ar": "النسخ تتباعد: يحدّث أحدهم نسخة وينسى أخرى فيناقض النظام نفسه. يعالج الـ DBMS ذلك بتخزين كل حقيقة مرة واحدة، وفرض القواعد، والسماح للبرامج بطلب البيانات بمعناها لا بموضعها في الملف."
+    }
+   ],
+   "rule": [
+    {
+     "en": "A DBMS provides: (1) a declarative query language, you say what, not how; (2) integrity constraints; (3) concurrency control, many users at once; (4) recovery, survive crashes; (5) security, who may see or change what; (6) data independence, change storage or structure without rewriting every program.",
+     "ar": "يوفّر الـ DBMS: (1) لغة استعلام تقريرية (declarative) تقول فيها ماذا تريد لا كيف؛ (2) قيود السلامة؛ (3) التحكم في التزامن لمستخدمين كثيرين معًا؛ (4) الاسترجاع بعد الأعطال؛ (5) الأمان: من يرى أو يعدّل ماذا؛ (6) استقلالية البيانات: تغيير التخزين أو البنية دون إعادة كتابة كل البرامج."
+    },
+    {
+     "en": "Condition: these services pay off when data is shared, long-lived and queried in varied ways. A tiny private list used by one person may not need a DBMS.",
+     "ar": "الشرط: تستحق هذه الخدمات عناءها حين تكون البيانات مشتركة وطويلة العمر وتُستعلم بطرق متنوعة. أما قائمة صغيرة خاصة بشخص واحد فقد لا تحتاج DBMS."
+    }
+   ],
+   "why": [
+    {
+     "en": "Redundancy causes three anomalies. Update anomaly: a repeated fact is changed in one row only. Deletion anomaly: deleting the last row that mentions a fact also erases the fact. Insertion anomaly: you cannot record a fact (a new customer) until a row of some other kind exists (an order).",
+     "ar": "يسبب التكرار ثلاثة أنواع من الشذوذ (anomalies). شذوذ التحديث: تُغيَّر حقيقة مكررة في صف واحد فقط. شذوذ الحذف: حذف آخر صف يذكر حقيقة يمحو الحقيقة نفسها. شذوذ الإدخال: لا تستطيع تسجيل حقيقة (عميل جديد) قبل وجود صف من نوع آخر (طلب)."
+    },
+    {
+     "en": "Data independence comes from three levels: the external level (what each user sees), the conceptual level (the whole logical design) and the internal level (files, pages, indexes). The DBMS maps between levels, so changing an index does not change any query.",
+     "ar": "تأتي استقلالية البيانات من ثلاثة مستويات: الخارجي (ما يراه كل مستخدم)، والمفاهيمي (التصميم المنطقي كله)، والداخلي (الملفات والصفحات والفهارس). يربط الـ DBMS بين المستويات، فتغيير فهرس لا يغيّر أي استعلام."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A shop keeps one flat table Flat(cust, addr, item) = (Ali,Jubail,pen), (Ali,Jubail,book), (Sara,Dammam,pen). Ali moves to Riyadh. The clerk runs: UPDATE Flat SET addr = 'Riyadh' WHERE cust = 'Ali' AND item = 'pen'. How many different addresses does Ali now have? Then DELETE FROM Flat WHERE cust = 'Sara' is run; what happens to Sara's address?",
+      "ar": "يحتفظ متجر بجدول مسطح واحد Flat(cust, addr, item) = (Ali,Jubail,pen), (Ali,Jubail,book), (Sara,Dammam,pen). انتقل Ali إلى الرياض فنفّذ الموظف: UPDATE Flat SET addr = 'Riyadh' WHERE cust = 'Ali' AND item = 'pen'. كم عنوانًا مختلفًا لـ Ali الآن؟ ثم نُفّذ DELETE FROM Flat WHERE cust = 'Sara'؛ ماذا يحدث لعنوان Sara؟"
+     },
+     "steps": [
+      {
+       "en": "Before the update, Ali's address appears in two rows, so one real-world fact is stored twice.",
+       "ar": "قبل التحديث يظهر عنوان Ali في صفين، فالحقيقة الواقعية الواحدة مخزنة مرتين."
+      },
+      {
+       "en": "The UPDATE has the condition item = 'pen', so only the first row changes; the row (Ali, Jubail, book) keeps the old address.",
+       "ar": "للتحديث الشرط item = 'pen' فيتغير الصف الأول فقط، ويحتفظ الصف (Ali, Jubail, book) بالعنوان القديم."
+      },
+      {
+       "en": "Run SELECT COUNT(DISTINCT addr) FROM Flat WHERE cust = 'Ali': the result is 2, so the table now says Ali lives in two cities. This is an update anomaly.",
+       "ar": "نفّذ SELECT COUNT(DISTINCT addr) FROM Flat WHERE cust = 'Ali': الناتج 2، أي أن الجدول يقول إن Ali يسكن في مدينتين. هذا شذوذ تحديث."
+      },
+      {
+       "en": "Sara has exactly one row. After the DELETE, a count of her rows is 0, so her address Dammam is gone from the system. This is a deletion anomaly.",
+       "ar": "لـ Sara صف واحد فقط. بعد الحذف يصبح عدد صفوفها 0 فيختفي عنوانها Dammam من النظام. هذا شذوذ حذف."
+      }
+     ],
+     "ans": {
+      "en": "Ali has 2 different addresses (inconsistent); Sara's address is lost entirely.",
+      "ar": "لـ Ali عنوانان مختلفان (تناقض)؛ ويضيع عنوان Sara تمامًا."
+     }
+    },
+    {
+     "q": {
+      "en": "A shop has 1000 customers with 50 orders each. An address takes 60 bytes and a customer id takes 4 bytes. Compare the bytes spent on addresses when every order row stores the address (flat design) with a design that stores each address once and each order stores only the 4-byte customer id.",
+      "ar": "لدى متجر 1000 عميل، لكل منهم 50 طلبًا. العنوان 60 بايت ورقم العميل 4 بايت. قارن البايتات المصروفة على العناوين حين يخزّن كل صف طلب العنوان (تصميم مسطح) بتصميم يخزّن كل عنوان مرة واحدة ويخزّن كل طلب رقم العميل فقط (4 بايت)."
+     },
+     "steps": [
+      {
+       "en": "Number of orders: $1000 \\times 50 = 50000$ rows.",
+       "ar": "عدد الطلبات: $1000 \\times 50 = 50000$ صف."
+      },
+      {
+       "en": "Flat design: $50000 \\times 60 = 3\\,000\\,000$ bytes for addresses.",
+       "ar": "التصميم المسطح: $50000 \\times 60 = 3\\,000\\,000$ بايت للعناوين."
+      },
+      {
+       "en": "Separate design: addresses $1000 \\times 60 = 60\\,000$ bytes, plus customer ids in orders $50000 \\times 4 = 200\\,000$ bytes, total $260\\,000$ bytes.",
+       "ar": "التصميم المنفصل: العناوين $1000 \\times 60 = 60\\,000$ بايت، ومعرّفات العملاء في الطلبات $50000 \\times 4 = 200\\,000$ بايت، فالمجموع $260\\,000$ بايت."
+      },
+      {
+       "en": "The saving is about $\\frac{3000000}{260000} \\approx 11.5$ times, and the address of each customer can now be fixed in one place.",
+       "ar": "التوفير نحو $\\frac{3000000}{260000} \\approx 11.5$ مرة، ويمكن الآن إصلاح عنوان كل عميل في مكان واحد."
+      }
+     ],
+     "ans": {
+      "en": "3,000,000 bytes versus 260,000 bytes (about 11.5 times smaller).",
+      "ar": "3,000,000 بايت مقابل 260,000 بايت (أصغر بنحو 11.5 مرة)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A database is just a big Excel sheet, and DBMS and database mean the same thing.",
+      "ar": "قاعدة البيانات مجرد جدول إكسل كبير، والـ DBMS وقاعدة البيانات شيء واحد."
+     },
+     "cause": {
+      "en": "Both show rows and columns, so they look alike.",
+      "ar": "كلاهما يعرض صفوفًا وأعمدة فيبدوان متشابهين."
+     },
+     "right": {
+      "en": "The database is the data; the DBMS is the software that adds constraints, concurrency, recovery and a query language. A spreadsheet gives none of these guarantees.",
+      "ar": "قاعدة البيانات هي البيانات، والـ DBMS هو البرنامج الذي يضيف القيود والتزامن والاسترجاع ولغة الاستعلام. ولا يوفر الجدول الإلكتروني هذه الضمانات."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A good design never repeats any value.",
+      "ar": "التصميم الجيد لا يكرر أي قيمة إطلاقًا."
+     },
+     "cause": {
+      "en": "Students hear that redundancy is bad and take it literally.",
+      "ar": "يسمع الطلاب أن التكرار سيئ فيأخذونه حرفيًا."
+     },
+     "right": {
+      "en": "Foreign key values are repeated on purpose, because they are the links between tables. What we avoid is storing the same fact (an address, a price) in several places.",
+      "ar": "تتكرر قيم المفتاح الأجنبي عمدًا لأنها الروابط بين الجداول. ما نتجنبه هو تخزين الحقيقة نفسها (عنوان أو سعر) في عدة أماكن."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Since the DBMS is fast, design does not matter.",
+      "ar": "ما دام الـ DBMS سريعًا فالتصميم لا يهم."
+     },
+     "cause": {
+      "en": "Speed is confused with correctness.",
+      "ar": "يُخلَط بين السرعة والصحة."
+     },
+     "right": {
+      "en": "A DBMS stores whatever shape you give it. A poor design produces anomalies and wrong answers no matter how fast it runs.",
+      "ar": "يخزّن الـ DBMS أي شكل تعطيه إياه. والتصميم الرديء يُنتج شذوذًا وإجابات خاطئة مهما كانت السرعة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The relational model and keys",
+    "ar": "النموذج العلائقي والمفاتيح"
+   },
+   "idea": [
+    {
+     "en": "In the relational model all data lives in relations, which we draw as tables. A relation has a name and a fixed set of attributes (columns), each with a domain (allowed values). Each row is a tuple. The schema is the structure, for example Student(sid, name, did, age); the instance is the rows currently stored.",
+     "ar": "في النموذج العلائقي تُخزَّن كل البيانات في علاقات (relations) نرسمها جداول. للعلاقة اسم ومجموعة ثابتة من الخصائص attributes (الأعمدة) لكل منها نطاق domain (القيم المسموحة). وكل صف هو صف tuple. المخطط schema هو البنية مثل Student(sid, name, did, age)، والنسخة instance هي الصفوف المخزنة حاليًا."
+    },
+    {
+     "en": "A relation is a set, so rows have no order and no row appears twice. To tell rows apart and to link tables we use keys.",
+     "ar": "العلاقة مجموعة، فلا ترتيب للصفوف ولا يتكرر صف مرتين. ولتمييز الصفوف وربط الجداول نستعمل المفاتيح."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Superkey: a set of attributes whose values are unique in every legal instance. Candidate key: a minimal superkey (remove any attribute and uniqueness is lost). Primary key: the candidate key chosen as the main identifier; it may not be NULL. Foreign key: attributes in one table that must match a primary (or candidate) key value in another table, or be NULL.",
+     "ar": "المفتاح الفائق (superkey): مجموعة خصائص قيمها فريدة في كل نسخة قانونية. المفتاح المرشح (candidate key): مفتاح فائق أصغري (إن حذفت أي خاصية ضاعت الفرادة). المفتاح الأساسي (primary key): المفتاح المرشح المختار معرّفًا رئيسيًا ولا يجوز أن يكون NULL. المفتاح الأجنبي (foreign key): خصائص في جدول يجب أن تطابق قيمة مفتاح أساسي (أو مرشح) في جدول آخر أو تكون NULL."
+    },
+    {
+     "en": "Conditions: keys are statements about all possible data, set by the meaning of the real world, not facts that you read off one instance. If a relation with n attributes has one candidate key of k attributes, it has $2^{n-k}$ superkeys.",
+     "ar": "الشروط: المفاتيح عبارات عن كل البيانات الممكنة ويحددها معنى الواقع، وليست حقائق تُقرأ من نسخة واحدة. إذا كان لعلاقة من n خاصية مفتاح مرشح واحد من k خاصية فلها $2^{n-k}$ مفتاحًا فائقًا."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why minimal? Any set containing a key is still unique, so superkeys are easy to produce; the interesting question is the smallest identifier. Counting superkeys: a superkey must contain the key, and the other $n-k$ attributes can each be present or absent, giving $2^{n-k}$ sets.",
+     "ar": "لماذا الأصغري؟ كل مجموعة تحوي مفتاحًا تبقى فريدة، فالمفاتيح الفائقة سهلة التوليد، والسؤال المهم هو أصغر معرّف. وعدّ المفاتيح الفائقة: يجب أن يحتوي المفتاح الفائق على المفتاح، ولكل من الخصائص الأخرى وعددها $n-k$ أن تكون موجودة أو غائبة، فينتج $2^{n-k}$ مجموعة."
+    },
+    {
+     "en": "A foreign key is how a relational database remembers relationships without pointers: Enroll(sid) holds a Student sid value, so a join can follow the link by comparing values. Referential integrity means no foreign key may point to a missing row.",
+     "ar": "المفتاح الأجنبي هو طريقة قاعدة البيانات العلائقية في تذكّر العلاقات دون مؤشرات: Enroll(sid) يحمل قيمة sid من Student فيستطيع الربط (join) اتباع الصلة بمقارنة القيم. وتعني سلامة الإحالة (referential integrity) ألّا يشير مفتاح أجنبي إلى صف غير موجود."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Person(pid, email, name, city) = (1,a@x,Ali,Jubail), (2,b@x,Sara,Jubail), (3,c@x,Ali,Dammam), (4,d@x,Huda,Dammam). Which single attributes and pairs are unique in this instance? What can and cannot be concluded about candidate keys?",
+      "ar": "Person(pid, email, name, city) = (1,a@x,Ali,Jubail), (2,b@x,Sara,Jubail), (3,c@x,Ali,Dammam), (4,d@x,Huda,Dammam). أي الخصائص المفردة والأزواج فريدة في هذه النسخة؟ وما الذي يمكن استنتاجه وما لا يمكن عن المفاتيح المرشحة؟"
+     },
+     "steps": [
+      {
+       "en": "An attribute set is unique when the row count equals the count of distinct value combinations. pid and email each have 4 distinct values for 4 rows, so each is unique.",
+       "ar": "تكون مجموعة الخصائص فريدة إذا ساوى عدد الصفوف عدد تركيبات القيم المختلفة. لـ pid وemail أربع قيم مختلفة لأربعة صفوف، فكل منهما فريد."
+      },
+      {
+       "en": "name has only 3 distinct values (Ali appears twice), so name alone is not unique. Check: SELECT COUNT(*) = COUNT(DISTINCT name) FROM Person returns 0 (false; SQLite prints 0 and 1, PostgreSQL prints false and true).",
+       "ar": "لـ name ثلاث قيم مختلفة فقط (Ali مرتين) فليس فريدًا وحده. تحقق: SELECT COUNT(*) = COUNT(DISTINCT name) FROM Person يعيد 0 (خطأ؛ يعرض SQLite القيمتين 0 و1 بينما يعرض PostgreSQL القيمتين false وtrue)."
+      },
+      {
+       "en": "The pair (name, city) is unique here: SELECT COUNT(*) = COUNT(DISTINCT name || '|' || city) FROM Person returns 1 (true), and neither name nor city alone is unique, so the pair is minimal. (|| joins text in SQLite, PostgreSQL and Oracle; MySQL uses CONCAT.)",
+       "ar": "الزوج (name, city) فريد هنا: SELECT COUNT(*) = COUNT(DISTINCT name || '|' || city) FROM Person يعيد 1 (صحيح)، وليس name ولا city فريدًا وحده فالزوج أصغري. (الرمز || يضم النصوص في SQLite وPostgreSQL وOracle، أما MySQL فتستعمل CONCAT.)"
+      },
+      {
+       "en": "So the minimal unique sets in this instance are {pid}, {email} and {name, city}.",
+       "ar": "إذن المجموعات الفريدة الأصغرية في هذه النسخة هي {pid} و{email} و{name, city}."
+      },
+      {
+       "en": "But a key is a rule about the real world: two different people can share a name and a city, so {name, city} must not be declared a key. pid or email can be keys because the business guarantees they are unique.",
+       "ar": "لكن المفتاح قاعدة عن الواقع: قد يتشارك شخصان مختلفان الاسم والمدينة، فلا يجوز إعلان {name, city} مفتاحًا. أما pid وemail فيصلحان لأن العمل يضمن فرادتهما."
+      }
+     ],
+     "ans": {
+      "en": "Unique in this instance: pid, email, and (name, city). Only pid and email are sensible candidate keys; uniqueness in one instance is not proof.",
+      "ar": "الفريد في هذه النسخة: pid وemail و(name, city). المرشحان المعقولان للمفتاح هما pid وemail فقط؛ فرادة نسخة واحدة ليست برهانًا."
+     }
+    },
+    {
+     "q": {
+      "en": "Count the superkeys of R(A,B,C) whose only candidate key is {A}, and of R(A,B,C,D) whose candidate keys are {A} and {B,C}.",
+      "ar": "احسب عدد المفاتيح الفائقة للعلاقة R(A,B,C) التي مفتاحها المرشح الوحيد {A}، وللعلاقة R(A,B,C,D) التي مفتاحاها المرشحان {A} و{B,C}."
+     },
+     "steps": [
+      {
+       "en": "For R(A,B,C) with key {A}: every superkey contains A, and B, C are free, so $2^{3-1}=4$.",
+       "ar": "لـ R(A,B,C) بمفتاح {A}: يحوي كل مفتاح فائق A، وB وC حرتان، فالعدد $2^{3-1}=4$."
+      },
+      {
+       "en": "They are A, AB, AC, ABC.",
+       "ar": "وهي A وAB وAC وABC."
+      },
+      {
+       "en": "For R(A,B,C,D) count sets that contain A: $2^{3}=8$.",
+       "ar": "لـ R(A,B,C,D) نعدّ المجموعات التي تحوي A: $2^{3}=8$."
+      },
+      {
+       "en": "Now count sets without A that contain both B and C: D is free, so $2^{1}=2$ (namely BC and BCD).",
+       "ar": "ثم نعدّ المجموعات التي لا تحوي A وتحوي B وC معًا: D حرة، فالعدد $2^{1}=2$ (هما BC وBCD)."
+      },
+      {
+       "en": "The two groups do not overlap, so the total is $8+2=10$.",
+       "ar": "المجموعتان لا تتقاطعان فالمجموع $8+2=10$."
+      }
+     ],
+     "ans": {
+      "en": "4 superkeys for the first relation and 10 for the second.",
+      "ar": "4 مفاتيح فائقة للعلاقة الأولى و10 للثانية."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "name is unique in my table, so name is a key.",
+      "ar": "الاسم فريد في جدولي فهو مفتاح."
+     },
+     "cause": {
+      "en": "Reading a key off the current rows.",
+      "ar": "قراءة المفتاح من الصفوف الحالية."
+     },
+     "right": {
+      "en": "A key must hold for every possible instance, decided by the meaning of the data. Tomorrow a second Ali may arrive.",
+      "ar": "يجب أن يصح المفتاح في كل نسخة ممكنة ويُحدَّد بمعنى البيانات. قد يصل غدًا Ali ثانٍ."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A superkey and a candidate key are the same.",
+      "ar": "المفتاح الفائق والمرشح شيء واحد."
+     },
+     "cause": {
+      "en": "Both guarantee uniqueness.",
+      "ar": "كلاهما يضمن الفرادة."
+     },
+     "right": {
+      "en": "A candidate key is a superkey with no unnecessary attribute. {sid, name} is a superkey of Student but not a candidate key, because {sid} alone is already unique.",
+      "ar": "المفتاح المرشح مفتاح فائق بلا خاصية زائدة. {sid, name} مفتاح فائق لـ Student لكنه ليس مرشحًا لأن {sid} وحده فريد."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A foreign key must be unique and not NULL.",
+      "ar": "المفتاح الأجنبي يجب أن يكون فريدًا وغير NULL."
+     },
+     "cause": {
+      "en": "Mixing the rules of the primary key with those of the foreign key.",
+      "ar": "الخلط بين قواعد المفتاح الأساسي والأجنبي."
+     },
+     "right": {
+      "en": "Many Enroll rows share the same sid. A foreign key may repeat, and may be NULL (for example a student with no department) unless NOT NULL is declared.",
+      "ar": "تشترك صفوف Enroll كثيرة في sid نفسه. يجوز أن يتكرر المفتاح الأجنبي وأن يكون NULL (مثل طالب بلا قسم) ما لم يُعلَن NOT NULL."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "ER modelling and mapping to tables",
+    "ar": "نمذجة الكيان والعلاقة والتحويل إلى جداول"
+   },
+   "idea": [
+    {
+     "en": "Before creating tables we draw the world in an entity-relationship (ER) diagram. An entity type is a kind of thing (Student, Course). Its attributes describe it. A relationship type connects entity types (Student enrolls in Course). Boxes are entities, ovals are attributes, diamonds are relationships, and lines connect them.",
+     "ar": "قبل إنشاء الجداول نرسم العالم في مخطط الكيان والعلاقة (ER). نوع الكيان (entity type) صنف من الأشياء مثل Student وCourse، وخصائصه تصفه. ونوع العلاقة (relationship) يربط أنواع الكيانات (الطالب يسجّل في مقرر). المستطيلات كيانات والأشكال البيضاوية خصائص والمعيّنات علاقات والخطوط تربط بينها."
+    },
+    {
+     "en": "Two numbers on each line matter. Cardinality says how many on one side relate to one on the other (1:1, 1:N, M:N). Participation says whether every entity must take part (total) or not (partial).",
+     "ar": "رقمان على كل خط مهمان. الكاردينالية (cardinality) تقول كم من جهة يرتبط بواحد من الجهة الأخرى (1:1 أو 1:N أو M:N). والمشاركة (participation) تقول هل يجب أن يشارك كل كيان (كلية) أم لا (جزئية)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Mapping rules. (1) Entity becomes a table; its key attribute becomes the primary key. (2) Relationship 1:N: put the primary key of the 1-side as a foreign key in the N-side table. (3) Relationship M:N: make a new table whose primary key is the combination of both keys; relationship attributes go in it. (4) Relationship 1:1: a foreign key (UNIQUE) on either side, preferably the side with total participation.",
+     "ar": "قواعد التحويل. (1) الكيان يصبح جدولًا ومفتاحه مفتاحًا أساسيًا. (2) علاقة 1:N: يوضع المفتاح الأساسي لجهة الواحد مفتاحًا أجنبيًا في جدول جهة N. (3) علاقة M:N: جدول جديد مفتاحه الأساسي مزيج المفتاحين وتدخل خصائص العلاقة فيه. (4) علاقة 1:1: مفتاح أجنبي (UNIQUE) في أي من الجهتين ويفضَّل جهة المشاركة الكلية."
+    },
+    {
+     "en": "(5) Multivalued attribute (an employee has several phones): new table with the owner's key plus the value. (6) Weak entity (has no key of its own and is identified by an owner): table whose primary key is the owner's key plus its partial key, with a foreign key to the owner. Condition: the cardinalities must be decided from the real rules, not from the sample data.",
+     "ar": "(5) الخاصية متعددة القيم (لموظف عدة هواتف): جدول جديد فيه مفتاح المالك مع القيمة. (6) الكيان الضعيف (weak entity) الذي لا مفتاح له وحده ويتحدد بمالك: جدول مفتاحه الأساسي مفتاح المالك مع مفتاح جزئي، ومفتاح أجنبي إلى المالك. الشرط: تُحدَّد الكاردينالية من قواعد الواقع لا من البيانات التجريبية."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why does 1:N put the key on the N side? Each N-side row has exactly one partner, so one cell can hold it. Putting the key on the 1-side would need a list of partners in one cell, which a relation cannot hold since cells are single values.",
+     "ar": "لماذا يوضع المفتاح في جهة N في علاقة 1:N؟ لأن لكل صف في جهة N شريكًا واحدًا فقط فتتسع له خلية واحدة. ولو وُضع في جهة الواحد لاحتجنا قائمة شركاء في خلية واحدة، وهذا غير ممكن لأن الخلايا قيم مفردة."
+    },
+    {
+     "en": "For M:N neither side can hold the link, so the link itself becomes a row. A new table with one row per pair also gives a natural home to attributes of the pair, such as the grade of a student in a course, which belongs to neither the student nor the course alone.",
+     "ar": "في M:N لا تتسع أي جهة للرابط فيصبح الرابط نفسه صفًا. والجدول الجديد بصف لكل زوج يمنح أيضًا مكانًا طبيعيًا لخصائص الزوج مثل درجة الطالب في مقرر، فهي لا تخص الطالب وحده ولا المقرر وحده."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "An ER diagram has two entity boxes: Student with key attribute sid and attribute name, and Course with key attribute cid and attribute title. A diamond Enroll joins them; the line to Student is marked M and the line to Course is marked N. The diamond has one attribute, grade. Map it to tables.",
+      "ar": "مخطط ER فيه مستطيلا كيان: Student بمفتاح sid وخاصية name، وCourse بمفتاح cid وخاصية title. يصل بينهما معيّن Enroll؛ الخط إلى Student موسوم M والخط إلى Course موسوم N. وللمعيّن خاصية واحدة هي grade. حوّله إلى جداول."
+     },
+     "steps": [
+      {
+       "en": "Each entity becomes a table: Student(sid, name) with primary key sid, and Course(cid, title) with primary key cid.",
+       "ar": "يصبح كل كيان جدولًا: Student(sid, name) بمفتاح أساسي sid، وCourse(cid, title) بمفتاح أساسي cid."
+      },
+      {
+       "en": "The relationship is M:N (a student takes many courses, a course has many students), so it needs its own table.",
+       "ar": "العلاقة M:N (الطالب يأخذ مقررات كثيرة والمقرر فيه طلاب كثيرون) فتحتاج جدولها الخاص."
+      },
+      {
+       "en": "Create Enroll(sid, cid, grade) with primary key (sid, cid), foreign key sid referencing Student and foreign key cid referencing Course.",
+       "ar": "أنشئ Enroll(sid, cid, grade) بمفتاح أساسي (sid, cid) ومفتاح أجنبي sid يشير إلى Student ومفتاح أجنبي cid يشير إلى Course."
+      },
+      {
+       "en": "The attribute grade goes into Enroll because it describes the pair. The composite primary key stops the same student being enrolled twice in the same course.",
+       "ar": "تدخل grade في Enroll لأنها تصف الزوج. ويمنع المفتاح الأساسي المركب تسجيل الطالب نفسه مرتين في المقرر نفسه."
+      }
+     ],
+     "ans": {
+      "en": "Three tables: Student(sid, name), Course(cid, title), Enroll(sid, cid, grade) with PK (sid, cid) and two foreign keys.",
+      "ar": "ثلاثة جداول: Student(sid, name) وCourse(cid, title) وEnroll(sid, cid, grade) بمفتاح أساسي (sid, cid) ومفتاحين أجنبيين."
+     }
+    },
+    {
+     "q": {
+      "en": "A company ER diagram has: entity Employee (key eid, attributes ename, and a multivalued attribute phone); entity Department (key did, attribute dname); a relationship Works_for between Employee (N side, total participation) and Department (1 side); and a weak entity Dependent (partial key dname, attribute birth) owned by Employee through an identifying relationship. How many tables result and what are their keys?",
+      "ar": "في مخطط ER لشركة: الكيان Employee (المفتاح eid والخاصية ename وخاصية متعددة القيم phone)؛ والكيان Department (المفتاح did والخاصية dname)؛ والعلاقة Works_for بين Employee (جهة N بمشاركة كلية) وDepartment (جهة 1)؛ والكيان الضعيف Dependent (مفتاح جزئي dname وخاصية birth) يملكه Employee بعلاقة محددة للهوية. كم جدولًا ينتج وما مفاتيحها؟"
+     },
+     "steps": [
+      {
+       "en": "Department(did, dname) with primary key did.",
+       "ar": "Department(did, dname) بمفتاح أساسي did."
+      },
+      {
+       "en": "Employee(eid, ename, did) with primary key eid; the 1:N relationship Works_for is absorbed as a foreign key did to Department, declared NOT NULL because participation is total.",
+       "ar": "Employee(eid, ename, did) بمفتاح أساسي eid؛ وتُدمج علاقة Works_for (1:N) في الجدول مفتاحًا أجنبيًا did يشير إلى Department بقيد NOT NULL لأن المشاركة كلية."
+      },
+      {
+       "en": "The multivalued attribute phone gets its own table EmpPhone(eid, phone) with primary key (eid, phone) and a foreign key eid to Employee.",
+       "ar": "تأخذ الخاصية المتعددة phone جدولها EmpPhone(eid, phone) بمفتاح أساسي (eid, phone) ومفتاح أجنبي eid إلى Employee."
+      },
+      {
+       "en": "The weak entity becomes Dependent(eid, dname, birth) with primary key (eid, dname) and foreign key eid to Employee: the owner's key plus the partial key.",
+       "ar": "يصبح الكيان الضعيف Dependent(eid, dname, birth) بمفتاح أساسي (eid, dname) ومفتاح أجنبي eid إلى Employee: مفتاح المالك مع المفتاح الجزئي."
+      },
+      {
+       "en": "Count: Department, Employee, EmpPhone, Dependent = 4 tables (Works_for did not need a table). We built exactly this schema in SQLite and listed its tables and keys to confirm.",
+       "ar": "العدد: Department وEmployee وEmpPhone وDependent = 4 جداول (لم تحتج Works_for جدولًا). بنينا هذا المخطط في SQLite وعرضنا جداوله ومفاتيحه للتأكد."
+      }
+     ],
+     "ans": {
+      "en": "4 tables: Department(did), Employee(eid; FK did), EmpPhone(eid, phone), Dependent(eid, dname).",
+      "ar": "4 جداول: Department(did) وEmployee(eid؛ مفتاح أجنبي did) وEmpPhone(eid, phone) وDependent(eid, dname)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Every relationship needs its own table.",
+      "ar": "كل علاقة تحتاج جدولًا خاصًا."
+     },
+     "cause": {
+      "en": "Drawing the diamond as if it were a table.",
+      "ar": "التعامل مع المعيّن كأنه جدول."
+     },
+     "right": {
+      "en": "Only M:N relationships (and relationships with several participants) need a table. A 1:N relationship is just a foreign key on the N side.",
+      "ar": "علاقات M:N وحدها (والعلاقات متعددة الأطراف) تحتاج جدولًا. أما علاقة 1:N فهي مفتاح أجنبي في جهة N فقط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Put the foreign key on the 1-side of a 1:N relationship.",
+      "ar": "وضع المفتاح الأجنبي في جهة الواحد في علاقة 1:N."
+     },
+     "cause": {
+      "en": "Thinking the 'one' owns a list of the 'many'.",
+      "ar": "ظن أن الواحد يملك قائمة بالكثيرين."
+     },
+     "right": {
+      "en": "Put it on the N side: each Employee row stores its one did. A Department row cannot store many employee ids in one cell.",
+      "ar": "ضعه في جهة N: يخزّن كل صف Employee رقم did الواحد. ولا يمكن لصف Department تخزين أرقام موظفين كثيرة في خلية واحدة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Give the weak entity Dependent a primary key of dname alone.",
+      "ar": "جعل المفتاح الأساسي للكيان الضعيف Dependent هو dname وحده."
+     },
+     "cause": {
+      "en": "Forgetting that the partial key is only unique within one owner.",
+      "ar": "نسيان أن المفتاح الجزئي فريد داخل مالك واحد فقط."
+     },
+     "right": {
+      "en": "Two employees may each have a dependent named Sara, so the key is (eid, dname).",
+      "ar": "قد يكون لموظفين اثنين تابع باسم Sara، فالمفتاح هو (eid, dname)."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "SQL SELECT with WHERE and ORDER BY",
+    "ar": "جملة SELECT مع WHERE وORDER BY"
+   },
+   "idea": [
+    {
+     "en": "SQL (Structured Query Language) asks questions in a fixed shape: SELECT the columns you want, FROM the table, WHERE rows satisfy a condition, ORDER BY a sorting rule. You describe the answer table; the DBMS finds it.",
+     "ar": "تطرح SQL (لغة الاستعلام البنيوية) الأسئلة بشكل ثابت: SELECT الأعمدة المطلوبة، FROM الجدول، WHERE الصفوف التي تحقق شرطًا، ORDER BY قاعدة الفرز. أنت تصف جدول الجواب والـ DBMS يجده."
+    },
+    {
+     "en": "The order you write the clauses is not the order they are evaluated. Think: FROM picks the table, WHERE keeps matching rows, SELECT chooses columns, ORDER BY sorts the result.",
+     "ar": "ترتيب كتابة العبارات ليس ترتيب تنفيذها. فكّر هكذا: FROM تختار الجدول، وWHERE تُبقي الصفوف المطابقة، وSELECT تختار الأعمدة، وORDER BY ترتّب النتيجة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Syntax: SELECT columns FROM table WHERE condition ORDER BY column ASC or DESC. Conditions use =, <>, <, <=, >, >=, AND, OR, NOT, BETWEEN, IN, LIKE ('%' = any text, '_' = one character) and IS NULL. DISTINCT removes duplicate result rows.",
+     "ar": "الصيغة: SELECT الأعمدة FROM الجدول WHERE الشرط ORDER BY العمود ASC أو DESC. تستعمل الشروط: = و<> و< و<= و> و>= وAND وOR وNOT وBETWEEN وIN وLIKE (الرمز % أي نص و_ حرف واحد) وIS NULL. وتحذف DISTINCT الصفوف المكررة من النتيجة."
+    },
+    {
+     "en": "Three-valued logic: any comparison with NULL (even NULL = NULL) is UNKNOWN, and WHERE keeps only rows where the condition is TRUE. Use IS NULL or IS NOT NULL. Without ORDER BY the order of rows is not guaranteed.",
+     "ar": "المنطق ثلاثي القيم: أي مقارنة مع NULL (حتى NULL = NULL) تساوي UNKNOWN، ولا تُبقي WHERE إلا الصفوف التي شرطها TRUE. استعمل IS NULL أو IS NOT NULL. وبدون ORDER BY لا يُضمَن ترتيب الصفوف."
+    }
+   ],
+   "why": [
+    {
+     "en": "NULL means 'value unknown or not applicable'. Is an unknown age equal to another unknown age? We cannot say, so the answer is UNKNOWN rather than TRUE. A row that is only UNKNOWN is not shown, which is why did = 1 OR did <> 1 does not cover every row.",
+     "ar": "تعني NULL (قيمة مجهولة أو غير منطبقة). هل يساوي عمر مجهول عمرًا مجهولًا آخر؟ لا نستطيع الجزم، فالجواب UNKNOWN لا TRUE. والصف الذي شرطه UNKNOWN لا يُعرض، ولهذا لا يغطي الشرط did = 1 OR did <> 1 كل الصفوف."
+    },
+    {
+     "en": "ORDER BY is a presentation step on the final answer. Relations are sets without order, so the DBMS is free to return rows in any order unless you request one.",
+     "ar": "ORDER BY خطوة عرض على الجواب النهائي. العلاقات مجموعات بلا ترتيب، فالـ DBMS حر في إرجاع الصفوف بأي ترتيب ما لم تطلب ترتيبًا."
+    },
+    {
+     "en": "DISTINCT removes repeated rows from the answer: SELECT DISTINCT did FROM Student WHERE did IS NOT NULL ORDER BY did lists the department ids that are in use, 1 and 2, each once, instead of one value per student.",
+     "ar": "تحذف DISTINCT الصفوف المكررة من الجواب: يعرض SELECT DISTINCT did FROM Student WHERE did IS NOT NULL ORDER BY did أرقام الأقسام المستعملة 1 و2 مرة واحدة لكل منها بدل قيمة لكل طالب."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19). Write a query listing the name and age of students aged 21 or more, oldest first.",
+      "ar": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19). اكتب استعلامًا يعرض اسم وعمر الطلاب الذين أعمارهم 21 فأكثر، الأكبر أولًا."
+     },
+     "steps": [
+      {
+       "en": "FROM Student: the table we read.",
+       "ar": "FROM Student: الجدول الذي نقرأ منه."
+      },
+      {
+       "en": "WHERE age >= 21 keeps Sara (22), Omar (21) and Huda (23); Ali (20) and Lina (19) are removed.",
+       "ar": "تُبقي WHERE age >= 21 كلًّا من Sara (22) وOmar (21) وHuda (23)، وتزيل Ali (20) وLina (19)."
+      },
+      {
+       "en": "SELECT name, age keeps only those two columns.",
+       "ar": "تُبقي SELECT name, age هذين العمودين فقط."
+      },
+      {
+       "en": "ORDER BY age DESC sorts from largest to smallest age. Full query: SELECT name, age FROM Student WHERE age >= 21 ORDER BY age DESC.",
+       "ar": "تفرز ORDER BY age DESC من الأكبر إلى الأصغر. الاستعلام كاملًا: SELECT name, age FROM Student WHERE age >= 21 ORDER BY age DESC."
+      }
+     ],
+     "ans": {
+      "en": "Result rows: (Huda,23), (Sara,22), (Omar,21).",
+      "ar": "الصفوف الناتجة: (Huda,23) و(Sara,22) و(Omar,21)."
+     }
+    },
+    {
+     "q": {
+      "en": "Same Student table. (a) What does SELECT name FROM Student WHERE did = 1 OR did <> 1 ORDER BY sid return? (b) What does SELECT name FROM Student WHERE did = NULL return? (c) Which query finds Lina?",
+      "ar": "جدول Student نفسه. (أ) ماذا يعيد SELECT name FROM Student WHERE did = 1 OR did <> 1 ORDER BY sid؟ (ب) ماذا يعيد SELECT name FROM Student WHERE did = NULL؟ (ج) أي استعلام يجد Lina؟"
+     },
+     "steps": [
+      {
+       "en": "For Lina, did is NULL, so did = 1 is UNKNOWN and did <> 1 is UNKNOWN; UNKNOWN OR UNKNOWN is UNKNOWN, which is not TRUE.",
+       "ar": "عند Lina قيمة did هي NULL فـ did = 1 تساوي UNKNOWN وdid <> 1 تساوي UNKNOWN، وUNKNOWN OR UNKNOWN تساوي UNKNOWN وهي ليست TRUE."
+      },
+      {
+       "en": "(a) Therefore the result has four rows: Ali, Sara, Omar, Huda in sid order. Lina is silently missing.",
+       "ar": "(أ) إذن الناتج أربعة صفوف: Ali وSara وOmar وHuda بترتيب sid. وتغيب Lina بصمت."
+      },
+      {
+       "en": "(b) did = NULL is UNKNOWN for every row, so the result is empty.",
+       "ar": "(ب) did = NULL تساوي UNKNOWN لكل صف، فالناتج فارغ."
+      },
+      {
+       "en": "(c) Use the dedicated test: SELECT name FROM Student WHERE did IS NULL, which returns Lina.",
+       "ar": "(ج) استعمل الاختبار المخصص: SELECT name FROM Student WHERE did IS NULL ويعيد Lina."
+      }
+     ],
+     "ans": {
+      "en": "(a) Ali, Sara, Omar, Huda; (b) no rows; (c) WHERE did IS NULL gives Lina.",
+      "ar": "(أ) Ali وSara وOmar وHuda؛ (ب) لا صفوف؛ (ج) WHERE did IS NULL يعطي Lina."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "WHERE did = NULL finds the students without a department.",
+      "ar": "WHERE did = NULL تجد الطلاب بلا قسم."
+     },
+     "cause": {
+      "en": "Treating NULL as an ordinary value.",
+      "ar": "معاملة NULL كقيمة عادية."
+     },
+     "right": {
+      "en": "Write WHERE did IS NULL. The comparison = NULL is never TRUE.",
+      "ar": "اكتب WHERE did IS NULL. فالمقارنة = NULL لا تكون TRUE أبدًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A query without ORDER BY returns rows in the same order every time, so I can rely on it.",
+      "ar": "الاستعلام بلا ORDER BY يعيد الصفوف بالترتيب نفسه كل مرة فيمكنني الاعتماد عليه."
+     },
+     "cause": {
+      "en": "It looks stable in small tests.",
+      "ar": "يبدو ثابتًا في التجارب الصغيرة."
+     },
+     "right": {
+      "en": "Order is guaranteed only with ORDER BY. Add a tie-breaker column when values can repeat.",
+      "ar": "لا يُضمن الترتيب إلا مع ORDER BY. أضف عمودًا لفك التعادل حين تتكرر القيم."
+     }
+    },
+    {
+     "wrong": {
+      "en": "WHERE age BETWEEN 20 AND 22 excludes 20 and 22.",
+      "ar": "WHERE age BETWEEN 20 AND 22 تستبعد 20 و22."
+     },
+     "cause": {
+      "en": "Confusing BETWEEN with strict inequalities.",
+      "ar": "الخلط بين BETWEEN والمتباينات الصارمة."
+     },
+     "right": {
+      "en": "BETWEEN is inclusive: it equals age >= 20 AND age <= 22. In our data SELECT name FROM Student WHERE age BETWEEN 20 AND 22 AND did IS NOT NULL ORDER BY name returns Ali, Omar, Sara.",
+      "ar": "BETWEEN شاملة للطرفين: تساوي age >= 20 AND age <= 22. في بياناتنا يعيد SELECT name FROM Student WHERE age BETWEEN 20 AND 22 AND did IS NOT NULL ORDER BY name الأسماء Ali وOmar وSara."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "GROUP BY and HAVING",
+    "ar": "GROUP BY وHAVING"
+   },
+   "idea": [
+    {
+     "en": "An aggregate function collapses many rows into one value: COUNT, SUM, AVG, MIN, MAX. Without GROUP BY the whole table is one group, so you get one row. With GROUP BY column, rows with equal values in that column form a group, and you get one output row per group.",
+     "ar": "الدالة التجميعية (aggregate) تختزل صفوفًا كثيرة في قيمة واحدة: COUNT وSUM وAVG وMIN وMAX. بدون GROUP BY يكون الجدول كله مجموعة واحدة فتحصل على صف واحد. ومع GROUP BY عمود تشكّل الصفوف ذات القيمة المتساوية في ذلك العمود مجموعة، وتحصل على صف ناتج لكل مجموعة."
+    },
+    {
+     "en": "HAVING then keeps or drops whole groups, for example only departments with at least two students.",
+     "ar": "ثم تُبقي HAVING مجموعات كاملة أو تحذفها، مثل الأقسام التي فيها طالبان على الأقل."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Logical order: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. WHERE filters rows before grouping and cannot contain aggregates. HAVING filters groups after grouping and may contain aggregates. Each selected column must be either listed in GROUP BY or inside an aggregate function.",
+     "ar": "الترتيب المنطقي: FROM ثم WHERE ثم GROUP BY ثم HAVING ثم SELECT ثم ORDER BY. تصفّي WHERE الصفوف قبل التجميع ولا يجوز أن تحوي دوال تجميعية. وتصفّي HAVING المجموعات بعد التجميع ويجوز أن تحوي دوال تجميعية. وكل عمود في SELECT يجب أن يكون في GROUP BY أو داخل دالة تجميعية."
+    },
+    {
+     "en": "Aggregates ignore NULL values, except COUNT(*), which counts rows. COUNT(column) counts non-NULL values; COUNT(DISTINCT column) counts different non-NULL values; AVG of no values is NULL.",
+     "ar": "تتجاهل الدوال التجميعية قيم NULL ما عدا COUNT(*) التي تعدّ الصفوف. وCOUNT(عمود) تعدّ القيم غير NULL، وCOUNT(DISTINCT عمود) تعدّ القيم المختلفة غير NULL، وتعيد AVG القيمة NULL إن لم توجد قيم."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why can WHERE not use COUNT(*)? When WHERE runs, groups do not exist yet; it looks at one row at a time. HAVING runs after the groups are built, so it can ask about group properties. Standard SQL rejects a bare column that is neither grouped nor aggregated because a group holds several different values of it and the result would be ambiguous; SQLite is lenient here but you should not rely on that.",
+     "ar": "لماذا لا تستعمل WHERE الدالة COUNT(*)؟ لأنها تعمل قبل تكوّن المجموعات وتنظر في صف واحد في كل مرة. أما HAVING فتعمل بعد بناء المجموعات فتستطيع السؤال عن خصائصها. ويرفض SQL القياسي عمودًا مجردًا غير مجمَّع وغير مغلَّف بدالة لأن المجموعة تحوي قيمًا مختلفة منه فيصبح الناتج غامضًا؛ وSQLite متساهل هنا لكن لا تعتمد عليه."
+    },
+    {
+     "en": "Test: SELECT cid FROM Enroll WHERE COUNT(*) > 1 GROUP BY cid is rejected with an error, because WHERE cannot contain an aggregate. We confirmed this on a real SQLite database (its message mentions a misuse of an aggregate; other systems word it differently).",
+     "ar": "اختبار: يُرفض SELECT cid FROM Enroll WHERE COUNT(*) > 1 GROUP BY cid بخطأ، لأن WHERE لا تحوي دالة تجميعية. وتأكدنا من ذلك على SQLite فعلي (تذكر رسالته استعمالًا خاطئًا لدالة تجميعية، وتصوغ الأنظمة الأخرى الرسالة بشكل مختلف)."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19). For each department id, give the number of students and their average age, ignoring students without a department.",
+      "ar": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19). لكل رقم قسم أعطِ عدد الطلاب ومتوسط أعمارهم مع تجاهل الطلاب بلا قسم."
+     },
+     "steps": [
+      {
+       "en": "WHERE did IS NOT NULL removes Lina before grouping.",
+       "ar": "تزيل WHERE did IS NOT NULL الطالبة Lina قبل التجميع."
+      },
+      {
+       "en": "GROUP BY did forms group 1 = {Ali 20, Sara 22} and group 2 = {Omar 21, Huda 23}.",
+       "ar": "تكوّن GROUP BY did المجموعة 1 = {Ali 20, Sara 22} والمجموعة 2 = {Omar 21, Huda 23}."
+      },
+      {
+       "en": "COUNT(*) gives 2 and 2; AVG(age) gives $(20+22)/2=21$ and $(21+23)/2=22$.",
+       "ar": "تعطي COUNT(*) القيمتين 2 و2؛ وتعطي AVG(age) القيمتين $(20+22)/2=21$ و$(21+23)/2=22$."
+      },
+      {
+       "en": "Query: SELECT did, COUNT(*) AS n, AVG(age) AS a FROM Student WHERE did IS NOT NULL GROUP BY did ORDER BY did.",
+       "ar": "الاستعلام: SELECT did, COUNT(*) AS n, AVG(age) AS a FROM Student WHERE did IS NOT NULL GROUP BY did ORDER BY did."
+      }
+     ],
+     "ans": {
+      "en": "Rows (did, n, a): (1, 2, 21.0) and (2, 2, 22.0).",
+      "ar": "الصفوف (did, n, a): (1, 2, 21.0) و(2, 2, 22.0)."
+     }
+    },
+    {
+     "q": {
+      "en": "Enroll(sid, cid, grade) = (1,10,90), (1,20,75), (2,10,85), (3,20,60), (4,20,80). For each course with at least 2 enrolments, give the count and the average grade rounded to one decimal.",
+      "ar": "Enroll(sid, cid, grade) = (1,10,90), (1,20,75), (2,10,85), (3,20,60), (4,20,80). لكل مقرر فيه تسجيلان على الأقل أعطِ العدد ومتوسط الدرجات مقرّبًا إلى منزلة عشرية."
+     },
+     "steps": [
+      {
+       "en": "Group by cid: course 10 has grades 90, 85; course 20 has grades 75, 60, 80.",
+       "ar": "جمّع حسب cid: المقرر 10 درجاته 90 و85؛ والمقرر 20 درجاته 75 و60 و80."
+      },
+      {
+       "en": "Counts are 2 and 3, so both pass HAVING COUNT(*) >= 2.",
+       "ar": "العددان 2 و3 فيجتاز كلاهما شرط HAVING COUNT(*) >= 2."
+      },
+      {
+       "en": "Averages: $(90+85)/2=87.5$ and $(75+60+80)/3=71.666\\ldots\\approx 71.7$.",
+       "ar": "المتوسطان: $(90+85)/2=87.5$ و$(75+60+80)/3=71.666\\ldots\\approx 71.7$."
+      },
+      {
+       "en": "Query: SELECT cid, COUNT(*) AS n, ROUND(AVG(grade),1) AS a FROM Enroll GROUP BY cid HAVING COUNT(*) >= 2 ORDER BY cid.",
+       "ar": "الاستعلام: SELECT cid, COUNT(*) AS n, ROUND(AVG(grade),1) AS a FROM Enroll GROUP BY cid HAVING COUNT(*) >= 2 ORDER BY cid."
+      }
+     ],
+     "ans": {
+      "en": "Rows (cid, n, a): (10, 2, 87.5) and (20, 3, 71.7).",
+      "ar": "الصفوف (cid, n, a): (10, 2, 87.5) و(20, 3, 71.7)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Writing WHERE COUNT(*) > 1 to keep large groups.",
+      "ar": "كتابة WHERE COUNT(*) > 1 للإبقاء على المجموعات الكبيرة."
+     },
+     "cause": {
+      "en": "Not seeing that WHERE runs before grouping.",
+      "ar": "عدم إدراك أن WHERE تعمل قبل التجميع."
+     },
+     "right": {
+      "en": "Use HAVING COUNT(*) > 1 after GROUP BY. The WHERE version is rejected with an error.",
+      "ar": "استعمل HAVING COUNT(*) > 1 بعد GROUP BY. تُرفض صيغة WHERE بخطأ."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Moving a row condition into HAVING or a group condition into WHERE makes no difference.",
+      "ar": "نقل شرط صفوف إلى HAVING أو شرط مجموعات إلى WHERE لا يغيّر شيئًا."
+     },
+     "cause": {
+      "en": "Both look like filters.",
+      "ar": "كلتاهما تبدوان مرشّحين."
+     },
+     "right": {
+      "en": "They filter at different times. SELECT cid, MAX(grade) FROM Enroll WHERE grade >= 70 GROUP BY cid HAVING MAX(grade) >= 85 ORDER BY cid first drops grades below 70, so course 20 has maximum 80 and fails the HAVING test; only (10, 90) remains.",
+      "ar": "تصفّيان في وقتين مختلفين. يحذف SELECT cid, MAX(grade) FROM Enroll WHERE grade >= 70 GROUP BY cid HAVING MAX(grade) >= 85 ORDER BY cid أولًا الدرجات دون 70 فيصبح أعلى درجة في المقرر 20 هي 80 ويفشل في HAVING؛ ولا يبقى إلا (10, 90)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "COUNT(*) and COUNT(did) are the same.",
+      "ar": "COUNT(*) وCOUNT(did) متماثلتان."
+     },
+     "cause": {
+      "en": "Forgetting that NULL is skipped by COUNT(column).",
+      "ar": "نسيان أن COUNT(عمود) تتخطى NULL."
+     },
+     "right": {
+      "en": "On our Student table SELECT COUNT(*), COUNT(did), COUNT(DISTINCT did) FROM Student returns 5, 4, 2: five rows, four non-NULL did values, two distinct ones.",
+      "ar": "على جدول Student عندنا يعيد SELECT COUNT(*), COUNT(did), COUNT(DISTINCT did) FROM Student القيم 5 و4 و2: خمسة صفوف وأربع قيم did غير NULL وقيمتان مختلفتان."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Joins",
+    "ar": "الربط (Joins)"
+   },
+   "idea": [
+    {
+     "en": "Good design splits facts across tables: students in one, departments in another. A join puts related rows back together by matching a foreign key to a key. Conceptually, the DBMS pairs every row of the first table with every row of the second (the Cartesian product) and keeps the pairs that satisfy the ON condition.",
+     "ar": "يوزّع التصميم الجيد الحقائق على جداول: الطلاب في جدول والأقسام في آخر. يعيد الربط تجميع الصفوف المترابطة بمطابقة مفتاح أجنبي مع مفتاح. نظريًا يقرن الـ DBMS كل صف من الجدول الأول بكل صف من الثاني (الجداء الديكارتي) ويُبقي الأزواج التي تحقق شرط ON."
+    },
+    {
+     "en": "In practice the DBMS usually avoids building the full product; it uses keys and indexes to find matches directly.",
+     "ar": "عمليًا يتجنب الـ DBMS غالبًا بناء الجداء كاملًا، بل يستعمل المفاتيح والفهارس ليجد المطابقات مباشرة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "A INNER JOIN B ON condition keeps pairs that satisfy the condition. A LEFT JOIN B ON condition keeps every row of A; if no row of B matches, B's columns are NULL. Chain joins for more tables. Give tables aliases (Student s) so columns can be named s.name, and to join a table with itself (self-join).",
+     "ar": "يُبقي A INNER JOIN B ON الشرط الأزواج التي تحقق الشرط. ويُبقي A LEFT JOIN B ON الشرط كل صفوف A، وإن لم يطابقها صف من B كانت أعمدة B قيمتها NULL. تُسلسَل الروابط لجداول أكثر. أعطِ الجداول أسماء مستعارة (Student s) لتسمية الأعمدة s.name ولربط الجدول بنفسه (self-join)."
+    },
+    {
+     "en": "Conditions: ON expresses how the tables are related; WHERE filters the joined result afterwards. A join without a condition returns $m \\times n$ rows. In a LEFT JOIN, a WHERE test on a right-table column (other than IS NULL) discards the NULL-extended rows.",
+     "ar": "الشروط: يعبّر ON عن كيفية ارتباط الجدولين، وتصفّي WHERE الناتج بعد الربط. والربط بلا شرط يعيد $m \\times n$ صفًا. وفي LEFT JOIN يُسقط شرط WHERE على عمود من الجدول الأيمن (غير الاختبار IS NULL) الصفوف الممتدة بـ NULL."
+    }
+   ],
+   "why": [
+    {
+     "en": "INNER JOIN equals a filtered product: pairs from $A \\times B$ where the condition holds. LEFT JOIN adds back the left rows that found no partner. That is why LEFT JOIN is the tool for questions about absence or zero: a department with no students, a student with no enrolments.",
+     "ar": "الربط الداخلي يساوي جداءً مرشّحًا: الأزواج من $A \\times B$ التي يتحقق فيها الشرط. ويضيف LEFT JOIN صفوف اليسار التي لم تجد شريكًا. ولهذا هو أداة الأسئلة عن الغياب أو الصفر: قسم بلا طلاب أو طالب بلا تسجيلات."
+    },
+    {
+     "en": "A WHERE test such as d.dname <> 'CS' is UNKNOWN when d.dname is NULL, so the unmatched left rows vanish and the outer join silently becomes an inner join.",
+     "ar": "اختبار WHERE مثل d.dname <> 'CS' يساوي UNKNOWN حين تكون d.dname مساوية NULL، فتختفي صفوف اليسار غير المطابقة ويصبح الربط الخارجي داخليًا بصمت."
+    },
+    {
+     "en": "Two small forms to recognise: SELECT s.name, d.dname FROM Student s JOIN Dept d ON s.did = d.did ORDER BY s.sid lists each student with a department name and omits Lina; changing JOIN to LEFT JOIN, SELECT s.name, d.dname FROM Student s LEFT JOIN Dept d ON s.did = d.did ORDER BY s.sid, keeps Lina with NULL in the department column.",
+     "ar": "صيغتان صغيرتان للتعرف عليهما: يعرض SELECT s.name, d.dname FROM Student s JOIN Dept d ON s.did = d.did ORDER BY s.sid كل طالب مع اسم قسمه ويحذف Lina؛ وتغيير JOIN إلى LEFT JOIN أي SELECT s.name, d.dname FROM Student s LEFT JOIN Dept d ON s.did = d.did ORDER BY s.sid يُبقي Lina مع NULL في عمود القسم."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19); Enroll(sid, cid, grade) = (1,10,90), (1,20,75), (2,10,85), (3,20,60), (4,20,80); Course(cid, title) = (10,Databases), (20,Calculus), (30,Networks). List name, course title and grade for grades of at least 80, ordered by name.",
+      "ar": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19)؛ Enroll(sid, cid, grade) = (1,10,90), (1,20,75), (2,10,85), (3,20,60), (4,20,80)؛ Course(cid, title) = (10,Databases), (20,Calculus), (30,Networks). اعرض الاسم وعنوان المقرر والدرجة للدرجات 80 فأكثر مرتبة حسب الاسم."
+     },
+     "steps": [
+      {
+       "en": "The path is Student, then Enroll through sid, then Course through cid.",
+       "ar": "المسار: Student ثم Enroll عبر sid ثم Course عبر cid."
+      },
+      {
+       "en": "Join Student s to Enroll e with ON e.sid = s.sid; this gives one row per enrolment with the student's name.",
+       "ar": "اربط Student s بـ Enroll e بالشرط ON e.sid = s.sid؛ فينتج صف لكل تسجيل مع اسم الطالب."
+      },
+      {
+       "en": "Join Course c with ON c.cid = e.cid to add the title.",
+       "ar": "اربط Course c بالشرط ON c.cid = e.cid لإضافة العنوان."
+      },
+      {
+       "en": "WHERE e.grade >= 80 keeps (Ali, 90), (Sara, 85), (Huda, 80); Ali's 75, Omar's 60 are dropped.",
+       "ar": "تُبقي WHERE e.grade >= 80 الصفوف (Ali, 90) و(Sara, 85) و(Huda, 80) وتسقط 75 لـ Ali و60 لـ Omar."
+      },
+      {
+       "en": "Query: SELECT s.name, c.title, e.grade FROM Student s JOIN Enroll e ON e.sid = s.sid JOIN Course c ON c.cid = e.cid WHERE e.grade >= 80 ORDER BY s.name.",
+       "ar": "الاستعلام: SELECT s.name, c.title, e.grade FROM Student s JOIN Enroll e ON e.sid = s.sid JOIN Course c ON c.cid = e.cid WHERE e.grade >= 80 ORDER BY s.name."
+      }
+     ],
+     "ans": {
+      "en": "Rows: (Ali, Databases, 90), (Huda, Calculus, 80), (Sara, Databases, 85). Networks has no enrolments, so it does not appear.",
+      "ar": "الصفوف: (Ali, Databases, 90) و(Huda, Calculus, 80) و(Sara, Databases, 85). لا تسجيلات في Networks فلا يظهر."
+     }
+    },
+    {
+     "q": {
+      "en": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19); Dept(did, dname) = (1,CS), (2,Math), (3,Physics). List every department with its number of students, including departments with none.",
+      "ar": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19)؛ Dept(did, dname) = (1,CS), (2,Math), (3,Physics). اعرض كل قسم مع عدد طلابه بما في ذلك الأقسام الخالية."
+     },
+     "steps": [
+      {
+       "en": "Start from Dept because every department must appear: Dept d LEFT JOIN Student s ON s.did = d.did.",
+       "ar": "نبدأ من Dept لأن كل قسم يجب أن يظهر: Dept d LEFT JOIN Student s ON s.did = d.did."
+      },
+      {
+       "en": "Physics matches no student, so it produces one row with NULL in the s columns.",
+       "ar": "لا يطابق Physics أي طالب فينتج صفًا واحدًا بقيم NULL في أعمدة s."
+      },
+      {
+       "en": "COUNT(s.sid) counts only non-NULL student ids, so Physics gets 0. COUNT(*) would count that single NULL-extended row and wrongly give 1.",
+       "ar": "تعدّ COUNT(s.sid) معرّفات الطلاب غير NULL فقط فيأخذ Physics القيمة 0. أما COUNT(*) فستعدّ ذلك الصف الممتد بـ NULL وتعطي 1 خطأً."
+      },
+      {
+       "en": "Query: SELECT d.dname, COUNT(s.sid) AS n FROM Dept d LEFT JOIN Student s ON s.did = d.did GROUP BY d.did ORDER BY d.did.",
+       "ar": "الاستعلام: SELECT d.dname, COUNT(s.sid) AS n FROM Dept d LEFT JOIN Student s ON s.did = d.did GROUP BY d.did ORDER BY d.did."
+      },
+      {
+       "en": "Lina has did NULL, so she matches no department and is not counted anywhere.",
+       "ar": "لدى Lina القيمة did = NULL فلا تطابق أي قسم ولا تُعدّ في أي مكان."
+      }
+     ],
+     "ans": {
+      "en": "Rows: (CS, 2), (Math, 2), (Physics, 0).",
+      "ar": "الصفوف: (CS, 2) و(Math, 2) و(Physics, 0)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Forgetting the ON condition: SELECT ... FROM Student, Dept.",
+      "ar": "نسيان شرط ON: SELECT ... FROM Student, Dept."
+     },
+     "cause": {
+      "en": "The query still runs, so the error is not obvious.",
+      "ar": "الاستعلام يعمل رغم ذلك فلا يظهر الخطأ."
+     },
+     "right": {
+      "en": "Without a condition every student pairs with every department: SELECT COUNT(*) FROM Student, Dept returns 15 = 5 x 3 rows. Always state how the tables are related.",
+      "ar": "بلا شرط يقترن كل طالب بكل قسم: يعيد SELECT COUNT(*) FROM Student, Dept العدد 15 = 5 × 3 صفًا. اذكر دائمًا كيف يرتبط الجدولان."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using COUNT(*) after a LEFT JOIN to count the matched rows.",
+      "ar": "استعمال COUNT(*) بعد LEFT JOIN لعدّ الصفوف المطابقة."
+     },
+     "cause": {
+      "en": "COUNT(*) counts the NULL-extended row too.",
+      "ar": "تعدّ COUNT(*) الصف الممتد بـ NULL أيضًا."
+     },
+     "right": {
+      "en": "Count a column from the right-hand table: COUNT(s.sid). With COUNT(*) the query SELECT d.dname, COUNT(*) AS n FROM Dept d LEFT JOIN Student s ON s.did = d.did GROUP BY d.did ORDER BY d.did gives Physics a count of 1.",
+      "ar": "عدّ عمودًا من الجدول الأيمن: COUNT(s.sid). ومع COUNT(*) يعطي الاستعلام SELECT d.dname, COUNT(*) AS n FROM Dept d LEFT JOIN Student s ON s.did = d.did GROUP BY d.did ORDER BY d.did القسم Physics العدد 1."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Adding a WHERE condition on the right table of a LEFT JOIN and expecting unmatched rows to stay.",
+      "ar": "إضافة شرط WHERE على الجدول الأيمن في LEFT JOIN مع توقع بقاء الصفوف غير المطابقة."
+     },
+     "cause": {
+      "en": "Not remembering that comparison with NULL is UNKNOWN.",
+      "ar": "عدم تذكّر أن المقارنة مع NULL تساوي UNKNOWN."
+     },
+     "right": {
+      "en": "SELECT s.name, d.dname FROM Student s LEFT JOIN Dept d ON s.did = d.did WHERE d.dname <> 'CS' ORDER BY s.sid returns only Omar and Huda; Lina (department NULL) is lost. Put the test in ON or add OR d.dname IS NULL if you want to keep her.",
+      "ar": "يعيد SELECT s.name, d.dname FROM Student s LEFT JOIN Dept d ON s.did = d.did WHERE d.dname <> 'CS' ORDER BY s.sid فقط Omar وHuda؛ وتضيع Lina (قسمها NULL). ضع الاختبار في ON أو أضف OR d.dname IS NULL إن أردت إبقاءها."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Subqueries",
+    "ar": "الاستعلامات الفرعية"
+   },
+   "idea": [
+    {
+     "en": "A subquery is a SELECT inside another query. Some questions need two stages: first compute something (the average age, the set of enrolled students), then use it to filter. The inner result can be one value, a list of values, a whole table or just yes/no.",
+     "ar": "الاستعلام الفرعي (subquery) هو SELECT داخل استعلام آخر. بعض الأسئلة تحتاج مرحلتين: نحسب أولًا شيئًا (متوسط العمر أو مجموعة الطلاب المسجلين) ثم نستعمله للتصفية. ويمكن أن تكون نتيجة الداخلي قيمة واحدة أو قائمة قيم أو جدولًا كاملًا أو نعم/لا فقط."
+    },
+    {
+     "en": "When the inner query mentions a column of the outer row it is called correlated: it is evaluated once for each outer row.",
+     "ar": "وحين يشير الاستعلام الداخلي إلى عمود من الصف الخارجي يسمى مترابطًا (correlated): يُقيَّم لكل صف خارجي."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Forms: (1) scalar subquery in a comparison, WHERE age > (SELECT AVG(age) ...), must return at most one row and one column; (2) x IN (subquery) and x NOT IN (subquery); (3) EXISTS (subquery) and NOT EXISTS (subquery), true when the inner result has some row or none; (4) a subquery in FROM, which acts as a temporary table and needs a name in many systems.",
+     "ar": "الصيغ: (1) استعلام فرعي قياسي في مقارنة مثل WHERE age > (SELECT AVG(age) ...) ويجب أن يعيد صفًا واحدًا وعمودًا واحدًا على الأكثر؛ (2) x IN (استعلام) وx NOT IN (استعلام)؛ (3) EXISTS (استعلام) وNOT EXISTS (استعلام) وتصدق حين تحوي النتيجة الداخلية صفًا أو لا تحوي؛ (4) استعلام فرعي في FROM يعمل جدولًا مؤقتًا ويحتاج اسمًا في أنظمة كثيرة."
+    },
+    {
+     "en": "Condition: if the inner list can contain NULL, NOT IN returns no rows at all. Prefer NOT EXISTS for 'has no matching row' questions.",
+     "ar": "الشرط: إذا احتملت القائمة الداخلية NULL فإن NOT IN لا تعيد أي صف. فضّل NOT EXISTS في أسئلة (لا يوجد صف مطابق)."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why NOT IN fails with NULL: x NOT IN (1, NULL) means x <> 1 AND x <> NULL. The second part is UNKNOWN, so the whole AND is never TRUE: it is FALSE when x = 1 and UNKNOWN otherwise. NOT EXISTS asks whether any row matches and never compares with NULL.",
+     "ar": "لماذا تفشل NOT IN مع NULL: x NOT IN (1, NULL) تعني x <> 1 AND x <> NULL. الجزء الثاني UNKNOWN فلا يكون الاقتران TRUE أبدًا: يكون FALSE حين x = 1 وUNKNOWN في غير ذلك. أما NOT EXISTS فتسأل هل يوجد صف مطابق ولا تقارن مع NULL."
+    },
+    {
+     "en": "A correlated subquery is a loop in disguise: for each outer row run the inner query. Many optimisers can rewrite it as a join internally, so you should write whichever form states the question most clearly.",
+     "ar": "الاستعلام الفرعي المترابط حلقة متنكرة: لكل صف خارجي نفّذ الداخلي. وكثير من المحسِّنات تستطيع إعادة كتابته داخليًا ربطًا، فاكتب الصيغة التي تعبّر عن السؤال بأوضح شكل."
+    },
+    {
+     "en": "A subquery in FROM is a temporary table: SELECT MAX(n) FROM (SELECT COUNT(*) AS n FROM Enroll GROUP BY cid) AS t first counts enrolments per course (2 and 3) and then takes the maximum, 3. A correlated version of the average question compares each student with the average of their own department: SELECT s.name FROM Student s WHERE s.age > (SELECT AVG(s2.age) FROM Student s2 WHERE s2.did = s.did) ORDER BY s.name returns Huda and Sara.",
+     "ar": "الاستعلام الفرعي في FROM جدول مؤقت: يعدّ SELECT MAX(n) FROM (SELECT COUNT(*) AS n FROM Enroll GROUP BY cid) AS t أولًا التسجيلات لكل مقرر (2 و3) ثم يأخذ الأكبر وهو 3. ونسخة مترابطة من سؤال المتوسط تقارن كل طالب بمتوسط قسمه: يعيد SELECT s.name FROM Student s WHERE s.age > (SELECT AVG(s2.age) FROM Student s2 WHERE s2.did = s.did) ORDER BY s.name الاسمين Huda وSara."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19). Find the students older than the average age of all students.",
+      "ar": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19). أوجد الطلاب الأكبر من متوسط أعمار جميع الطلاب."
+     },
+     "steps": [
+      {
+       "en": "The average age is $(20+22+21+23+19)/5 = 105/5 = 21$.",
+       "ar": "متوسط العمر $(20+22+21+23+19)/5 = 105/5 = 21$."
+      },
+      {
+       "en": "The inner query (SELECT AVG(age) FROM Student) returns that single value 21.",
+       "ar": "يعيد الاستعلام الداخلي (SELECT AVG(age) FROM Student) هذه القيمة الوحيدة 21."
+      },
+      {
+       "en": "The outer WHERE age > 21 keeps Sara (22) and Huda (23). Omar is exactly 21, so strictly greater excludes him.",
+       "ar": "تُبقي WHERE age > 21 الخارجية Sara (22) وHuda (23). وOmar عمره 21 تمامًا فالأكبر قطعًا يستبعده."
+      },
+      {
+       "en": "Query: SELECT name FROM Student WHERE age > (SELECT AVG(age) FROM Student) ORDER BY name.",
+       "ar": "الاستعلام: SELECT name FROM Student WHERE age > (SELECT AVG(age) FROM Student) ORDER BY name."
+      }
+     ],
+     "ans": {
+      "en": "Huda and Sara.",
+      "ar": "Huda وSara."
+     }
+    },
+    {
+     "q": {
+      "en": "Student(sid, name, ...) has five students; Enroll(sid, cid, grade) = (1,10,90), (1,20,75), (2,10,85), (3,20,60), (4,20,80). Find the students who are not enrolled in any course, in two ways.",
+      "ar": "Student(sid, name, ...) فيه خمسة طلاب؛ Enroll(sid, cid, grade) = (1,10,90), (1,20,75), (2,10,85), (3,20,60), (4,20,80). أوجد الطلاب غير المسجلين في أي مقرر بطريقتين."
+     },
+     "steps": [
+      {
+       "en": "The enrolled student ids are 1, 2, 3, 4, so only student 5 (Lina) is not enrolled.",
+       "ar": "معرّفات الطلاب المسجلين 1 و2 و3 و4 فالطالبة 5 (Lina) وحدها غير مسجلة."
+      },
+      {
+       "en": "Way 1, NOT EXISTS (correlated): SELECT name FROM Student s WHERE NOT EXISTS (SELECT 1 FROM Enroll e WHERE e.sid = s.sid). For each student the inner query looks for an Enroll row with the same sid; none exists for Lina.",
+       "ar": "الطريقة 1، NOT EXISTS (مترابط): SELECT name FROM Student s WHERE NOT EXISTS (SELECT 1 FROM Enroll e WHERE e.sid = s.sid). لكل طالب يبحث الداخلي عن صف Enroll له sid نفسه ولا يوجد ذلك لـ Lina."
+      },
+      {
+       "en": "Way 2, LEFT JOIN: SELECT s.name FROM Student s LEFT JOIN Enroll e ON e.sid = s.sid WHERE e.sid IS NULL. Unmatched students have NULL in e.sid, and IS NULL selects exactly those.",
+       "ar": "الطريقة 2، LEFT JOIN: SELECT s.name FROM Student s LEFT JOIN Enroll e ON e.sid = s.sid WHERE e.sid IS NULL. الطلاب غير المطابقين قيمة e.sid لديهم NULL وIS NULL تختارهم بالضبط."
+      },
+      {
+       "en": "Both return the same one row.",
+       "ar": "كلتاهما تعيد الصف الواحد نفسه."
+      }
+     ],
+     "ans": {
+      "en": "Lina (both queries return the single row Lina).",
+      "ar": "Lina (يعيد الاستعلامان الصف الوحيد Lina)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Dept(did, dname) = (1,CS), (2,Math), (3,Physics) and Student.did = 1, 1, 2, 2, NULL. Using SELECT dname FROM Dept WHERE did NOT IN (SELECT did FROM Student) to find empty departments.",
+      "ar": "Dept(did, dname) = (1,CS), (2,Math), (3,Physics) وStudent.did = 1 و1 و2 و2 وNULL. استعمال SELECT dname FROM Dept WHERE did NOT IN (SELECT did FROM Student) لإيجاد الأقسام الخالية."
+     },
+     "cause": {
+      "en": "The list from Student contains NULL (Lina).",
+      "ar": "تحوي قائمة Student القيمة NULL (Lina)."
+     },
+     "right": {
+      "en": "That query returns no rows, although Physics is empty. Use SELECT dname FROM Dept d WHERE NOT EXISTS (SELECT 1 FROM Student s WHERE s.did = d.did) (returns Physics), or filter the NULL out of the list: SELECT dname FROM Dept WHERE did NOT IN (SELECT did FROM Student WHERE did IS NOT NULL).",
+      "ar": "يعيد ذلك الاستعلام صفر صفوف رغم أن Physics خالٍ. استعمل SELECT dname FROM Dept d WHERE NOT EXISTS (SELECT 1 FROM Student s WHERE s.did = d.did) (يعيد Physics) أو استبعد NULL من القائمة: SELECT dname FROM Dept WHERE did NOT IN (SELECT did FROM Student WHERE did IS NOT NULL)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing = with a subquery that can return several rows.",
+      "ar": "كتابة = مع استعلام فرعي قد يعيد عدة صفوف."
+     },
+     "cause": {
+      "en": "The test data happened to produce one row.",
+      "ar": "أنتجت بيانات التجربة صفًا واحدًا بالصدفة."
+     },
+     "right": {
+      "en": "A scalar comparison needs exactly one value. If the inner query may return several rows, use IN, or ANY and ALL, or aggregate it first.",
+      "ar": "المقارنة القياسية تحتاج قيمة واحدة بالضبط. فإن احتمل الداخلي صفوفًا كثيرة فاستعمل IN أو ANY وALL أو اجمّعه أولًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing the inner query of NOT EXISTS without linking it to the outer row.",
+      "ar": "كتابة استعلام NOT EXISTS الداخلي دون ربطه بالصف الخارجي."
+     },
+     "cause": {
+      "en": "Forgetting the correlation condition e.sid = s.sid.",
+      "ar": "نسيان شرط الترابط e.sid = s.sid."
+     },
+     "right": {
+      "en": "Then the inner query is the same for every student: SELECT name FROM Student WHERE NOT EXISTS (SELECT 1 FROM Enroll) returns nothing because Enroll is not empty, so NOT EXISTS is false for everyone.",
+      "ar": "عندئذ يكون الداخلي نفسه لكل طالب: يعيد SELECT name FROM Student WHERE NOT EXISTS (SELECT 1 FROM Enroll) لا شيء لأن Enroll ليس فارغًا فتكون NOT EXISTS خاطئة للجميع."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "INSERT, UPDATE, DELETE and constraints",
+    "ar": "INSERT وUPDATE وDELETE والقيود"
+   },
+   "idea": [
+    {
+     "en": "Queries read data; three statements change it. INSERT adds rows, UPDATE changes values in existing rows, DELETE removes rows. Constraints are rules written into the table definition; the DBMS checks them on every change and refuses any change that would break one, so bad data cannot get in even from a buggy program.",
+     "ar": "الاستعلامات تقرأ البيانات وثلاث جمل تغيّرها. INSERT يضيف صفوفًا وUPDATE يغيّر قيمًا في صفوف موجودة وDELETE يحذف صفوفًا. القيود (constraints) قواعد تُكتب في تعريف الجدول، ويفحصها الـ DBMS عند كل تغيير ويرفض أي تغيير يخرق قاعدة، فلا تدخل بيانات سيئة حتى من برنامج معيب."
+    }
+   ],
+   "rule": [
+    {
+     "en": "INSERT INTO t (c1, c2) VALUES (v1, v2); UPDATE t SET c = expression WHERE condition; DELETE FROM t WHERE condition. Without WHERE, UPDATE and DELETE affect every row. Omitted columns in INSERT get their default, usually NULL.",
+     "ar": "INSERT INTO t (c1, c2) VALUES (v1, v2)؛ UPDATE t SET c = تعبير WHERE شرط؛ DELETE FROM t WHERE شرط. بدون WHERE تؤثر UPDATE وDELETE في كل الصفوف. والأعمدة غير المذكورة في INSERT تأخذ قيمتها الافتراضية وعادة NULL."
+    },
+    {
+     "en": "Constraints: PRIMARY KEY (unique, not NULL; SQLite is a historical exception that lets a non-INTEGER primary key hold NULL unless NOT NULL is declared), NOT NULL, UNIQUE, CHECK (condition), FOREIGN KEY ... REFERENCES parent(key) with an action when the parent row is deleted: restrict or no action (refuse, the default), CASCADE (delete the children too) or SET NULL. Condition: a CHECK is violated only when its condition is FALSE; UNKNOWN (from NULL) passes. SQLite enforces foreign keys only after PRAGMA foreign_keys = ON.",
+     "ar": "القيود: PRIMARY KEY (فريد وغير NULL؛ يشذ SQLite تاريخيًا فيسمح بـ NULL في مفتاح أساسي غير INTEGER ما لم يُعلَن NOT NULL) وNOT NULL وUNIQUE وCHECK (شرط) وFOREIGN KEY ... REFERENCES الأب(المفتاح) مع إجراء عند حذف صف الأب: restrict أو no action (الرفض وهو الافتراضي) أو CASCADE (حذف الأبناء أيضًا) أو SET NULL. الشرط: لا يُخرق CHECK إلا حين يكون شرطه FALSE؛ أما UNKNOWN (الناتج عن NULL) فيمرّ. ولا يفرض SQLite المفاتيح الأجنبية إلا بعد PRAGMA foreign_keys = ON."
+    }
+   ],
+   "why": [
+    {
+     "en": "Putting rules in the database rather than in each program means one place enforces them for all programs, including future ones. A foreign key gives referential integrity: a child row can never point to a missing parent, and the delete action decides what happens to children when a parent disappears.",
+     "ar": "وضع القواعد في قاعدة البيانات لا في كل برنامج يعني أن مكانًا واحدًا يفرضها على كل البرامج بما فيها المستقبلية. ويعطي المفتاح الأجنبي سلامة الإحالة: لا يشير صف ابن إلى أب غير موجود، ويقرر إجراء الحذف مصير الأبناء حين يختفي الأب."
+    },
+    {
+     "en": "CHECK lets NULL through because the standard only rejects a row when the condition is definitely false. If a value must be present, add NOT NULL as well.",
+     "ar": "يُمرّر CHECK قيمة NULL لأن المعيار لا يرفض الصف إلا حين يكون الشرط خاطئًا بالتأكيد. وإذا وجب وجود القيمة فأضف NOT NULL أيضًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Tables: Dept2(did PRIMARY KEY, dname NOT NULL UNIQUE) = (1,CS), (2,Math); Stu2(sid PRIMARY KEY, name NOT NULL, did REFERENCES Dept2, age CHECK (age >= 16)) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21); foreign keys on. Which of these statements are accepted? (a) INSERT INTO Stu2 VALUES (4,'Huda',9,23) (b) INSERT INTO Stu2 VALUES (4,'Huda',2,12) (c) INSERT INTO Stu2 VALUES (1,'Dup',2,30) (d) INSERT INTO Dept2 VALUES (3,'CS') (e) INSERT INTO Stu2 (sid, name) VALUES (4,'Huda')",
+      "ar": "الجداول: Dept2(did PRIMARY KEY, dname NOT NULL UNIQUE) = (1,CS), (2,Math)؛ Stu2(sid PRIMARY KEY, name NOT NULL, did REFERENCES Dept2, age CHECK (age >= 16)) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21)؛ المفاتيح الأجنبية مفعّلة. أي هذه الجمل تُقبل؟ (أ) INSERT INTO Stu2 VALUES (4,'Huda',9,23) (ب) INSERT INTO Stu2 VALUES (4,'Huda',2,12) (ج) INSERT INTO Stu2 VALUES (1,'Dup',2,30) (د) INSERT INTO Dept2 VALUES (3,'CS') (هـ) INSERT INTO Stu2 (sid, name) VALUES (4,'Huda')"
+     },
+     "steps": [
+      {
+       "en": "(a) did = 9 does not exist in Dept2, so the foreign key is violated: rejected.",
+       "ar": "(أ) did = 9 غير موجود في Dept2 فيُخرق المفتاح الأجنبي: مرفوض."
+      },
+      {
+       "en": "(b) age 12 makes age >= 16 FALSE: rejected by CHECK.",
+       "ar": "(ب) العمر 12 يجعل age >= 16 خاطئًا: يرفضه CHECK."
+      },
+      {
+       "en": "(c) sid 1 already exists, so the primary key would repeat: rejected.",
+       "ar": "(ج) sid = 1 موجود فيتكرر المفتاح الأساسي: مرفوض."
+      },
+      {
+       "en": "(d) dname 'CS' already exists in a UNIQUE column: rejected.",
+       "ar": "(د) dname = 'CS' موجود في عمود UNIQUE: مرفوض."
+      },
+      {
+       "en": "(e) did and age are omitted, so they become NULL. A NULL foreign key is allowed, and age >= 16 is UNKNOWN for NULL, which CHECK accepts: accepted.",
+       "ar": "(هـ) حُذف did وage فيصبحان NULL. المفتاح الأجنبي NULL مسموح، وage >= 16 تساوي UNKNOWN مع NULL ويقبلها CHECK: مقبول."
+      }
+     ],
+     "ans": {
+      "en": "Only (e) is accepted; (a) to (d) are rejected with constraint errors.",
+      "ar": "المقبول (هـ) فقط؛ أما (أ) إلى (د) فتُرفض بأخطاء القيود."
+     }
+    },
+    {
+     "q": {
+      "en": "Same Dept2 and Stu2 tables (foreign keys on, no row (4,Huda) yet). (a) What does UPDATE Stu2 SET age = age + 1 WHERE did = 1 change and how many rows? (b) What happens with DELETE FROM Dept2 WHERE did = 1? (c) Tables D3 and S3 are defined like Dept2 and Stu2 but S3.did is declared REFERENCES D3(did) ON DELETE CASCADE, with D3 = (1,CS), (2,Math) and S3 = (1,Ali,1), (2,Sara,1), (3,Omar,2). What remains in S3 after DELETE FROM D3 WHERE did = 1?",
+      "ar": "الجدولان Dept2 وStu2 نفسهما (المفاتيح الأجنبية مفعّلة ولا صف (4,Huda) بعد). (أ) ماذا تغيّر UPDATE Stu2 SET age = age + 1 WHERE did = 1 وكم صفًا؟ (ب) ماذا يحدث مع DELETE FROM Dept2 WHERE did = 1؟ (ج) الجدولان D3 وS3 معرّفان كـ Dept2 وStu2 لكن S3.did معلن REFERENCES D3(did) ON DELETE CASCADE مع D3 = (1,CS), (2,Math) وS3 = (1,Ali,1), (2,Sara,1), (3,Omar,2). ماذا يبقى في S3 بعد DELETE FROM D3 WHERE did = 1؟"
+     },
+     "steps": [
+      {
+       "en": "(a) The condition did = 1 matches Ali and Sara, so 2 rows change: ages become 21 and 23. Omar is untouched.",
+       "ar": "(أ) يطابق الشرط did = 1 كلًّا من Ali وSara فيتغير صفان: تصبح الأعمار 21 و23. ولا يتأثر Omar."
+      },
+      {
+       "en": "(b) Ali and Sara still reference department 1 and the default action refuses, so the DELETE fails and nothing is removed.",
+       "ar": "(ب) ما زال Ali وSara يشيران إلى القسم 1 والإجراء الافتراضي يرفض، فيفشل الحذف ولا يُزال شيء."
+      },
+      {
+       "en": "(c) CASCADE deletes the children of the deleted parent, so Ali and Sara disappear with department 1.",
+       "ar": "(ج) يحذف CASCADE أبناء الأب المحذوف فيختفي Ali وSara مع القسم 1."
+      },
+      {
+       "en": "Only (3, Omar, 2) remains in S3.",
+       "ar": "لا يبقى في S3 إلا (3, Omar, 2)."
+      },
+      {
+       "en": "With ON DELETE SET NULL instead, the rows would stay but Ali's and Sara's did would become NULL.",
+       "ar": "ولو كان الإجراء ON DELETE SET NULL لبقيت الصفوف وأصبحت قيمة did لدى Ali وSara مساوية NULL."
+      }
+     ],
+     "ans": {
+      "en": "(a) 2 rows, ages 21 and 23; (b) refused by the foreign key; (c) S3 keeps only Omar.",
+      "ar": "(أ) صفان بعمرين 21 و23؛ (ب) يرفضه المفتاح الأجنبي؛ (ج) يبقى Omar وحده في S3."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "UPDATE Stu2 SET age = age + 1 (forgetting WHERE) to change only department 1.",
+      "ar": "UPDATE Stu2 SET age = age + 1 (بدون WHERE) لتغيير القسم 1 فقط."
+     },
+     "cause": {
+      "en": "Typing the SET part first and running too soon.",
+      "ar": "كتابة جزء SET أولًا وتنفيذ الجملة مبكرًا."
+     },
+     "right": {
+      "en": "Without WHERE every row changes: after adding a fourth student it would change 4 rows. Write the WHERE first, test it with SELECT, and use a transaction.",
+      "ar": "بدون WHERE يتغير كل صف: بعد إضافة طالب رابع تتغير 4 صفوف. اكتب WHERE أولًا واختبره بـ SELECT واستعمل معاملة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "CHECK (age >= 16) guarantees every student has an age of at least 16.",
+      "ar": "CHECK (age >= 16) يضمن أن لكل طالب عمرًا لا يقل عن 16."
+     },
+     "cause": {
+      "en": "Assuming a CHECK on NULL fails.",
+      "ar": "افتراض أن CHECK يفشل مع NULL."
+     },
+     "right": {
+      "en": "A NULL age passes, as the accepted insert of Huda showed. Add NOT NULL when a value is mandatory.",
+      "ar": "يمرّ العمر NULL كما بيّن إدخال Huda المقبول. أضف NOT NULL حين تكون القيمة إلزامية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The foreign key rejected nothing in my SQLite test, so foreign keys do not work.",
+      "ar": "لم يرفض المفتاح الأجنبي شيئًا في تجربتي على SQLite فالمفاتيح الأجنبية لا تعمل."
+     },
+     "cause": {
+      "en": "SQLite has foreign key enforcement off by default for each connection.",
+      "ar": "إنفاذ المفاتيح الأجنبية في SQLite معطّل افتراضيًا لكل اتصال."
+     },
+     "right": {
+      "en": "Run PRAGMA foreign_keys = ON at the start of each connection. Most other systems enforce foreign keys by default.",
+      "ar": "نفّذ PRAGMA foreign_keys = ON في بداية كل اتصال. وتفرض معظم الأنظمة الأخرى المفاتيح الأجنبية افتراضيًا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Relational algebra",
+    "ar": "الجبر العلائقي"
+   },
+   "idea": [
+    {
+     "en": "Relational algebra is a small set of operators that take relations and return relations. Because the output of one operator is a valid input for the next, you can nest them like arithmetic. SQL is a friendly syntax on top of this algebra, and the optimiser rewrites your query as an algebra expression before running it.",
+     "ar": "الجبر العلائقي مجموعة صغيرة من المؤثرات تأخذ علاقات وتعيد علاقات. ولأن ناتج مؤثر يصلح مدخلًا للتالي يمكن تركيبها بعضها داخل بعض كالعمليات الحسابية. وSQL صياغة ودودة فوق هذا الجبر، ويعيد المحسِّن (optimiser) كتابة استعلامك تعبيرًا جبريًا قبل التنفيذ."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Selection $\\sigma_{c}(R)$ keeps rows satisfying condition $c$ (like WHERE). Projection $\\pi_{A,B}(R)$ keeps columns $A,B$ and removes duplicate rows (like SELECT DISTINCT). Rename $\\rho$ renames. Union $R \\cup S$, intersection $R \\cap S$ and difference $R - S$ need union-compatible relations (same attributes and domains).",
+     "ar": "الاختيار $\\sigma_{c}(R)$ يُبقي الصفوف التي تحقق الشرط $c$ (مثل WHERE). والإسقاط $\\pi_{A,B}(R)$ يُبقي العمودين $A,B$ ويحذف الصفوف المكررة (مثل SELECT DISTINCT). وإعادة التسمية $\\rho$. والاتحاد $R \\cup S$ والتقاطع $R \\cap S$ والفرق $R - S$ تتطلب علاقات متوافقة (نفس الخصائص والنطاقات)."
+    },
+    {
+     "en": "Product $R \\times S$ pairs every row with every row. Join $R \\bowtie_{c} S = \\sigma_{c}(R \\times S)$; natural join $R \\bowtie S$ matches equal values of all attributes with the same name. Division $R \\div S$ returns the values of the remaining attributes of $R$ that appear together with every row of $S$ (the attributes of $S$ must be among those of $R$). Algebra uses sets: no duplicates.",
+     "ar": "الجداء $R \\times S$ يقرن كل صف بكل صف. والربط $R \\bowtie_{c} S = \\sigma_{c}(R \\times S)$؛ والربط الطبيعي $R \\bowtie S$ يطابق قيم كل الخصائص المتحدة الاسم. والقسمة $R \\div S$ تعيد قيم بقية خصائص $R$ التي تقترن بكل صف من $S$ (يجب أن تكون خصائص $S$ ضمن خصائص $R$). والجبر يستعمل المجموعات: لا تكرار."
+    }
+   ],
+   "why": [
+    {
+     "en": "Only six operators are essential: $\\sigma, \\pi, \\cup, -, \\times, \\rho$. The rest are shortcuts: $R \\cap S = R - (R - S)$ and the join is a selection after a product. Division also derives from them, and in SQL it is written as a double NOT EXISTS: 'there is no required item for which this student has no matching row'.",
+     "ar": "ستة مؤثرات فقط أساسية: $\\sigma, \\pi, \\cup, -, \\times, \\rho$. والبقية اختصارات: $R \\cap S = R - (R - S)$ والربط اختيار بعد جداء. وتُشتق القسمة منها أيضًا، وتُكتب في SQL بـ NOT EXISTS مزدوجة: (لا يوجد عنصر مطلوب ليس لهذا الطالب صف مطابق له)."
+    },
+    {
+     "en": "Algebra also explains optimisation: $\\sigma_{c}(R \\bowtie S)$ equals $\\sigma_{c}(R) \\bowtie S$ when $c$ mentions only $R$, so the optimiser filters early and joins fewer rows. SQL differs in one way: it keeps duplicates (bags) unless you write DISTINCT.",
+     "ar": "ويفسّر الجبر التحسين: $\\sigma_{c}(R \\bowtie S)$ تساوي $\\sigma_{c}(R) \\bowtie S$ حين يذكر $c$ العلاقة $R$ فقط، فيصفّي المحسِّن مبكرًا ويربط صفوفًا أقل. ويختلف SQL في أمر واحد: يحتفظ بالتكرار (أكياس bags) ما لم تكتب DISTINCT."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19); Enroll(sid, cid, grade) = (1,10,90), (1,20,75), (2,10,85), (3,20,60), (4,20,80). Evaluate (a) $\\pi_{name}(\\sigma_{age \\ge 22}(Student))$ and (b) $\\pi_{name}(\\sigma_{cid=20}(Student \\bowtie Enroll))$, and write each in SQL.",
+      "ar": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19)؛ Enroll(sid, cid, grade) = (1,10,90), (1,20,75), (2,10,85), (3,20,60), (4,20,80). احسب (أ) $\\pi_{name}(\\sigma_{age \\ge 22}(Student))$ و(ب) $\\pi_{name}(\\sigma_{cid=20}(Student \\bowtie Enroll))$ واكتب كلًّا منهما بـ SQL."
+     },
+     "steps": [
+      {
+       "en": "(a) The selection $\\sigma_{age \\ge 22}$ keeps Sara (22) and Huda (23); the projection keeps the name column.",
+       "ar": "(أ) يُبقي الاختيار $\\sigma_{age \\ge 22}$ كلًّا من Sara (22) وHuda (23)، ويُبقي الإسقاط عمود الاسم."
+      },
+      {
+       "en": "SQL for (a): SELECT DISTINCT name FROM Student WHERE age >= 22 ORDER BY name.",
+       "ar": "SQL لـ (أ): SELECT DISTINCT name FROM Student WHERE age >= 22 ORDER BY name."
+      },
+      {
+       "en": "(b) The natural join matches on the common attribute sid, giving one row per enrolment with the student's data.",
+       "ar": "(ب) يطابق الربط الطبيعي على الخاصية المشتركة sid فينتج صف لكل تسجيل مع بيانات الطالب."
+      },
+      {
+       "en": "$\\sigma_{cid=20}$ keeps the enrolments in course 20: students 1, 3, 4 (Ali, Omar, Huda); the projection keeps their names.",
+       "ar": "يُبقي $\\sigma_{cid=20}$ التسجيلات في المقرر 20: الطلاب 1 و3 و4 (Ali وOmar وHuda)، ويُبقي الإسقاط أسماءهم."
+      },
+      {
+       "en": "SQL for (b): SELECT DISTINCT s.name FROM Student s JOIN Enroll e ON s.sid = e.sid WHERE e.cid = 20 ORDER BY s.name.",
+       "ar": "SQL لـ (ب): SELECT DISTINCT s.name FROM Student s JOIN Enroll e ON s.sid = e.sid WHERE e.cid = 20 ORDER BY s.name."
+      }
+     ],
+     "ans": {
+      "en": "(a) {Sara, Huda}; (b) {Ali, Huda, Omar}.",
+      "ar": "(أ) {Sara, Huda}؛ (ب) {Ali, Huda, Omar}."
+     }
+    },
+    {
+     "q": {
+      "en": "Let $A=\\pi_{sid}(\\sigma_{cid=10}(Enroll))$ and $B=\\pi_{sid}(\\sigma_{cid=20}(Enroll))$ for Enroll = (1,10,90), (1,20,75), (2,10,85), (3,20,60), (4,20,80). Find $A \\cap B$, $B - A$, $A \\cup B$, and the students who took every course in the set {10, 20}.",
+      "ar": "ليكن $A=\\pi_{sid}(\\sigma_{cid=10}(Enroll))$ و$B=\\pi_{sid}(\\sigma_{cid=20}(Enroll))$ مع Enroll = (1,10,90), (1,20,75), (2,10,85), (3,20,60), (4,20,80). أوجد $A \\cap B$ و$B - A$ و$A \\cup B$ والطلاب الذين أخذوا كل مقرر في المجموعة {10, 20}."
+     },
+     "steps": [
+      {
+       "en": "Course 10 has students 1 and 2, so $A=\\{1,2\\}$. Course 20 has students 1, 3, 4, so $B=\\{1,3,4\\}$.",
+       "ar": "المقرر 10 فيه الطالبان 1 و2 فـ $A=\\{1,2\\}$. والمقرر 20 فيه الطلاب 1 و3 و4 فـ $B=\\{1,3,4\\}$."
+      },
+      {
+       "en": "$A \\cap B=\\{1\\}$. SQL: SELECT sid FROM Enroll WHERE cid = 10 INTERSECT SELECT sid FROM Enroll WHERE cid = 20.",
+       "ar": "$A \\cap B=\\{1\\}$. وبـ SQL: SELECT sid FROM Enroll WHERE cid = 10 INTERSECT SELECT sid FROM Enroll WHERE cid = 20."
+      },
+      {
+       "en": "$B - A=\\{3,4\\}$. SQL: SELECT sid FROM Enroll WHERE cid = 20 EXCEPT SELECT sid FROM Enroll WHERE cid = 10 ORDER BY sid. (Oracle writes MINUS for EXCEPT.)",
+       "ar": "$B - A=\\{3,4\\}$. وبـ SQL: SELECT sid FROM Enroll WHERE cid = 20 EXCEPT SELECT sid FROM Enroll WHERE cid = 10 ORDER BY sid. (يكتب Oracle الكلمة MINUS بدل EXCEPT.)"
+      },
+      {
+       "en": "$A \\cup B=\\{1,2,3,4\\}$. SQL: SELECT sid FROM Enroll WHERE cid = 10 UNION SELECT sid FROM Enroll WHERE cid = 20 ORDER BY sid.",
+       "ar": "$A \\cup B=\\{1,2,3,4\\}$. وبـ SQL: SELECT sid FROM Enroll WHERE cid = 10 UNION SELECT sid FROM Enroll WHERE cid = 20 ORDER BY sid."
+      },
+      {
+       "en": "Taking every course in {10, 20} means a student is in both lists, which is the division, equal here to $A \\cap B=\\{1\\}$, Ali. Double NOT EXISTS: SELECT s.name FROM Student s WHERE NOT EXISTS (SELECT 1 FROM Course c WHERE c.cid IN (10,20) AND NOT EXISTS (SELECT 1 FROM Enroll e WHERE e.sid = s.sid AND e.cid = c.cid)).",
+       "ar": "أخذ كل مقرر في {10, 20} يعني أن الطالب في القائمتين، وهذه هي القسمة وتساوي هنا $A \\cap B=\\{1\\}$ أي Ali. بـ NOT EXISTS المزدوجة: SELECT s.name FROM Student s WHERE NOT EXISTS (SELECT 1 FROM Course c WHERE c.cid IN (10,20) AND NOT EXISTS (SELECT 1 FROM Enroll e WHERE e.sid = s.sid AND e.cid = c.cid))."
+      }
+     ],
+     "ans": {
+      "en": "$A \\cap B=\\{1\\}$, $B-A=\\{3,4\\}$, $A \\cup B=\\{1,2,3,4\\}$; division gives Ali (sid 1).",
+      "ar": "$A \\cap B=\\{1\\}$ و$B-A=\\{3,4\\}$ و$A \\cup B=\\{1,2,3,4\\}$؛ وتعطي القسمة Ali (sid = 1)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Mixing up $\\sigma$ and $\\pi$.",
+      "ar": "الخلط بين $\\sigma$ و$\\pi$."
+     },
+     "cause": {
+      "en": "The names sound like SELECT and WHERE in the wrong order.",
+      "ar": "تبدو الأسماء كأنها SELECT وWHERE بترتيب معكوس."
+     },
+     "right": {
+      "en": "$\\sigma$ (select) chooses rows by a condition, like WHERE. $\\pi$ (project) chooses columns, like the SELECT list.",
+      "ar": "$\\sigma$ (الاختيار) يختار الصفوف بشرط كالـ WHERE، و$\\pi$ (الإسقاط) يختار الأعمدة كقائمة SELECT."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing $\\sigma_{age \\ge 22}(\\pi_{name}(Student))$.",
+      "ar": "كتابة $\\sigma_{age \\ge 22}(\\pi_{name}(Student))$."
+     },
+     "cause": {
+      "en": "Applying the operators in the order they are spoken.",
+      "ar": "تطبيق المؤثرات بترتيب نطقها."
+     },
+     "right": {
+      "en": "The projection leaves only name, so age no longer exists for the selection. Select first, then project: $\\pi_{name}(\\sigma_{age \\ge 22}(Student))$.",
+      "ar": "لا يُبقي الإسقاط إلا name فلا توجد age للاختيار. اختر أولًا ثم أسقط: $\\pi_{name}(\\sigma_{age \\ge 22}(Student))$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A union of Student names and Course ids is fine.",
+      "ar": "اتحاد أسماء Student ومعرّفات Course سليم."
+     },
+     "cause": {
+      "en": "Ignoring union compatibility.",
+      "ar": "تجاهل شرط التوافق."
+     },
+     "right": {
+      "en": "Set operators need the same number of attributes with compatible domains and the same meaning; otherwise the result is nonsense or an error.",
+      "ar": "تحتاج مؤثرات المجموعات إلى العدد نفسه من الخصائص بنطاقات متوافقة ومعنى واحد؛ وإلا كان الناتج بلا معنى أو خطأً."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Functional dependencies and normalization (1NF to BCNF)",
+    "ar": "الاعتماديات الدالية والتطبيع (1NF إلى BCNF)"
+   },
+   "idea": [
+    {
+     "en": "A functional dependency (FD) $X \\to Y$ says: whenever two rows agree on the attributes $X$, they must agree on $Y$. For example sid $\\to$ name: one student id means one name. FDs are rules of the real world, like keys. A key is the special case where $X$ determines every attribute.",
+     "ar": "الاعتمادية الدالية (FD) $X \\to Y$ تعني: أينما اتفق صفان في الخصائص $X$ وجب أن يتفقا في $Y$. مثلًا sid $\\to$ name: رقم طالب واحد يعني اسمًا واحدًا. والاعتماديات قواعد من الواقع كالمفاتيح. والمفتاح حالة خاصة يحدد فيها $X$ كل الخصائص."
+    },
+    {
+     "en": "Normalization is the process of splitting a table, guided by its FDs, until no fact is stored twice. The normal forms 1NF, 2NF, 3NF and BCNF are increasing levels of cleanliness.",
+     "ar": "التطبيع (normalization) عملية تقسيم الجدول بهدي اعتمادياته حتى لا تُخزَّن أي حقيقة مرتين. والأشكال 1NF و2NF و3NF وBCNF مستويات متصاعدة من النظافة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Closure $X^{+}$: start with $X$; repeat: if $L \\to R$ is in $F$ and $L$ is inside the current set, add $R$; stop when nothing changes. $X$ is a superkey iff $X^{+}$ contains all attributes; a candidate key is a minimal such $X$. Attributes that never appear on a right-hand side must belong to every key.",
+     "ar": "الإغلاق $X^{+}$: ابدأ بـ $X$؛ كرّر: إذا كانت $L \\to R$ في $F$ و$L$ داخل المجموعة الحالية فأضف $R$؛ وتوقف حين لا يتغير شيء. $X$ مفتاح فائق إذا وفقط إذا احتوى $X^{+}$ كل الخصائص؛ والمفتاح المرشح هو $X$ أصغري كذلك. والخصائص التي لا تظهر في أي طرف أيمن تنتمي إلى كل مفتاح."
+    },
+    {
+     "en": "1NF: every cell holds one atomic value. 2NF: 1NF and no non-prime attribute depends on part of a candidate key. 3NF: for every nontrivial $X \\to A$, $X$ is a superkey or $A$ is prime (part of some candidate key). BCNF: for every nontrivial $X \\to A$, $X$ is a superkey. Then BCNF implies 3NF implies 2NF implies 1NF.",
+     "ar": "1NF: كل خلية قيمة ذرية واحدة. 2NF: 1NF ولا تعتمد خاصية غير أولية على جزء من مفتاح مرشح. 3NF: لكل $X \\to A$ غير تافهة إما $X$ مفتاح فائق أو $A$ أولية (جزء من مفتاح مرشح). BCNF: لكل $X \\to A$ غير تافهة يكون $X$ مفتاحًا فائقًا. فـ BCNF تستلزم 3NF التي تستلزم 2NF التي تستلزم 1NF."
+    },
+    {
+     "en": "A split of $R$ into $R_1, R_2$ is lossless if the common attributes form a superkey of $R_1$ or of $R_2$. Condition: the FDs must come from the real meaning, not from the sample rows.",
+     "ar": "يكون تفكيك $R$ إلى $R_1, R_2$ دون فقد إذا شكّلت الخصائص المشتركة مفتاحًا فائقًا لـ $R_1$ أو لـ $R_2$. الشرط: تأتي الاعتماديات من المعنى الحقيقي لا من صفوف العينة."
+    }
+   ],
+   "why": [
+    {
+     "en": "If $X \\to Y$ holds but $X$ is not a key, many rows share the same $X$ value, and each of them repeats the same $Y$ value: that is redundancy and the source of update anomalies. Moving $X$ and $Y$ to their own table stores each fact once.",
+     "ar": "إذا صحّت $X \\to Y$ ولم يكن $X$ مفتاحًا فإن صفوفًا كثيرة تتشارك قيمة $X$ وكل منها يكرر قيمة $Y$ نفسها: هذا هو التكرار ومصدر شذوذ التحديث. ونقل $X$ و$Y$ إلى جدولهما الخاص يخزّن كل حقيقة مرة واحدة."
+    },
+    {
+     "en": "The lossless condition protects against the opposite danger. If we split R(a, b, c) = (1,x,p), (2,x,q) into (a, b) and (b, c), joining back gives 4 rows instead of 2, since b does not determine c and the join invents pairs. We verified this on SQLite.",
+     "ar": "ويحمي شرط عدم الفقد من الخطر المعاكس. إذا فككنا R(a, b, c) = (1,x,p), (2,x,q) إلى (a, b) و(b, c) فإن إعادة الربط تعطي 4 صفوف بدل 2 لأن b لا يحدد c فيخترع الربط أزواجًا. وقد تحققنا من ذلك على SQLite."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "R(A,B,C,D,E) has $F=\\{A \\to B,\\ B \\to C,\\ CD \\to E\\}$. Compute $A^{+}$ and $(AD)^{+}$, find all candidate keys and the highest normal form.",
+      "ar": "للعلاقة R(A,B,C,D,E) المجموعة $F=\\{A \\to B,\\ B \\to C,\\ CD \\to E\\}$. احسب $A^{+}$ و$(AD)^{+}$ وأوجد كل المفاتيح المرشحة وأعلى شكل طبيعي."
+     },
+     "steps": [
+      {
+       "en": "$A^{+}$: start $\\{A\\}$; $A \\to B$ adds B; $B \\to C$ adds C; $CD \\to E$ needs D, which is missing. So $A^{+}=\\{A,B,C\\}$.",
+       "ar": "$A^{+}$: نبدأ بـ $\\{A\\}$؛ $A \\to B$ تضيف B؛ و$B \\to C$ تضيف C؛ و$CD \\to E$ تحتاج D غير الموجودة. إذن $A^{+}=\\{A,B,C\\}$."
+      },
+      {
+       "en": "$(AD)^{+}$: start $\\{A,D\\}$; add B, then C; now $CD \\subseteq$ the set, so add E. Result $\\{A,B,C,D,E\\}$, every attribute.",
+       "ar": "$(AD)^{+}$: نبدأ بـ $\\{A,D\\}$؛ نضيف B ثم C؛ وصار $CD$ داخل المجموعة فنضيف E. الناتج $\\{A,B,C,D,E\\}$ أي كل الخصائص."
+      },
+      {
+       "en": "A and D never appear on a right-hand side, so both are in every key; $AD$ is already a superkey, so the only candidate key is $AD$.",
+       "ar": "لا يظهر A وD في أي طرف أيمن، فكلاهما في كل مفتاح؛ و$AD$ مفتاح فائق فعلًا، فالمفتاح المرشح الوحيد هو $AD$."
+      },
+      {
+       "en": "Prime attributes are A and D. The FD $A \\to B$ has the left side A, a proper part of the key AD, and B is non-prime: a partial dependency, so R is not in 2NF.",
+       "ar": "الخصائص الأولية هي A وD. الاعتمادية $A \\to B$ طرفها الأيسر A جزء فعلي من المفتاح AD وB غير أولية: اعتمادية جزئية، فـ R ليست في 2NF."
+      },
+      {
+       "en": "R satisfies only 1NF (we also checked this by running a program that computes closures and keys).",
+       "ar": "تحقق R الشكل 1NF فقط (وتحققنا أيضًا بتشغيل برنامج يحسب الإغلاقات والمفاتيح)."
+      }
+     ],
+     "ans": {
+      "en": "$A^{+}=\\{A,B,C\\}$, $(AD)^{+}=\\{A,B,C,D,E\\}$, the only key is $AD$, and the highest normal form is 1NF.",
+      "ar": "$A^{+}=\\{A,B,C\\}$ و$(AD)^{+}=\\{A,B,C,D,E\\}$ والمفتاح الوحيد $AD$ وأعلى شكل طبيعي 1NF."
+     }
+    },
+    {
+     "q": {
+      "en": "Orders(oid, cid, cname, pid, pname, qty) has one row per product on an order. FDs: oid determines cid; cid determines cname; pid determines pname; (oid, pid) determines qty. Find the key, say which normal form fails and why, and give a lossless decomposition into BCNF tables.",
+      "ar": "العلاقة Orders(oid, cid, cname, pid, pname, qty) فيها صف لكل منتج في الطلب. الاعتماديات: oid يحدد cid؛ وcid يحدد cname؛ وpid يحدد pname؛ و(oid, pid) يحدد qty. أوجد المفتاح وبيّن أي شكل طبيعي يفشل ولماذا وأعطِ تفكيكًا دون فقد إلى جداول BCNF."
+     },
+     "steps": [
+      {
+       "en": "Attributes oid and pid never appear on a right-hand side, so they are in every key; (oid, pid) determines cid, cname, pname and qty through the chain, so the key is (oid, pid).",
+       "ar": "لا تظهر oid وpid في أي طرف أيمن فهما في كل مفتاح؛ و(oid, pid) يحدد cid وcname وpname وqty بالسلسلة، فالمفتاح هو (oid, pid)."
+      },
+      {
+       "en": "2NF fails: oid alone determines cid, and pid alone determines pname, which are partial dependencies on the key (oid, pid).",
+       "ar": "يفشل 2NF: oid وحده يحدد cid وpid وحده يحدد pname وهما اعتماديتان جزئيتان على المفتاح (oid, pid)."
+      },
+      {
+       "en": "3NF also fails: cid determines cname, and cid is not a key while cname is not prime (a transitive dependency).",
+       "ar": "ويفشل 3NF كذلك: cid يحدد cname وcid ليس مفتاحًا وcname غير أولية (اعتمادية متعدية)."
+      },
+      {
+       "en": "Decompose by each FD: Orders(oid, cid), Customer(cid, cname), Product(pid, pname), OrderItem(oid, pid, qty).",
+       "ar": "فكّك بحسب كل اعتمادية: Orders(oid, cid) وCustomer(cid, cname) وProduct(pid, pname) وOrderItem(oid, pid, qty)."
+      },
+      {
+       "en": "In each piece the left side of every FD is the key, so each is in BCNF; the splits are lossless because the shared attribute (cid, then oid, then pid) is a key of one side.",
+       "ar": "في كل جزء يكون الطرف الأيسر لكل اعتمادية هو المفتاح فكل جزء في BCNF؛ والتفكيك دون فقد لأن الخاصية المشتركة (cid ثم oid ثم pid) مفتاح لأحد الطرفين."
+      }
+     ],
+     "ans": {
+      "en": "Key (oid, pid). Fails 2NF and 3NF. Tables: Orders(oid, cid), Customer(cid, cname), Product(pid, pname), OrderItem(oid, pid, qty).",
+      "ar": "المفتاح (oid, pid). يفشل 2NF و3NF. الجداول: Orders(oid, cid) وCustomer(cid, cname) وProduct(pid, pname) وOrderItem(oid, pid, qty)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A relation in 3NF is automatically in BCNF.",
+      "ar": "العلاقة في 3NF تكون في BCNF تلقائيًا."
+     },
+     "cause": {
+      "en": "The two definitions differ only by the clause 'or A is prime', which is easy to overlook.",
+      "ar": "يختلف التعريفان بعبارة (أو A أولية) فقط وهي سهلة الإغفال."
+     },
+     "right": {
+      "en": "Take R(S, C, T) with $SC \\to T$ and $T \\to C$. Keys are SC and ST, so C is prime and 3NF holds, but T is not a superkey, so BCNF fails. Decomposing into (T, C) and (S, T) reaches BCNF but loses the FD $SC \\to T$.",
+      "ar": "خذ R(S, C, T) مع $SC \\to T$ و$T \\to C$. المفتاحان SC وST فـ C أولية ويتحقق 3NF، لكن T ليس مفتاحًا فائقًا فيفشل BCNF. والتفكيك إلى (T, C) و(S, T) يبلغ BCNF لكنه يفقد الاعتمادية $SC \\to T$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Any split of the columns is a valid normalization.",
+      "ar": "أي تقسيم للأعمدة تطبيع صحيح."
+     },
+     "cause": {
+      "en": "Focusing on removing repeated values only.",
+      "ar": "التركيز على إزالة القيم المكررة فقط."
+     },
+     "right": {
+      "en": "The pieces must join back to exactly the original rows. Splitting by an attribute that is not a key of either piece creates spurious rows, as in the 4 versus 2 example.",
+      "ar": "يجب أن تعود القطع بالربط إلى الصفوف الأصلية بالضبط. والتقسيم بخاصية ليست مفتاحًا لأي قطعة يخلق صفوفًا زائفة كما في مثال 4 مقابل 2."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The data in my table never repeats b with different c, so b determines c.",
+      "ar": "بيانات جدولي لا تكرر b مع c مختلفة فـ b يحدد c."
+     },
+     "cause": {
+      "en": "Inferring an FD from a sample, as with keys.",
+      "ar": "استنتاج اعتمادية من عينة كما يحدث مع المفاتيح."
+     },
+     "right": {
+      "en": "An instance can only disprove an FD (test: SELECT b FROM R GROUP BY b HAVING COUNT(DISTINCT c) > 1 returns rows if it fails). Whether it holds is a rule of the real world.",
+      "ar": "العينة تستطيع نقض الاعتمادية فقط (الاختبار: يعيد SELECT b FROM R GROUP BY b HAVING COUNT(DISTINCT c) > 1 صفوفًا إذا فشلت). أما صحتها فقاعدة من الواقع."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Transactions and ACID",
+    "ar": "المعاملات وخصائص ACID"
+   },
+   "idea": [
+    {
+     "en": "A transaction is a group of reads and writes that the database treats as one unit of work. Moving money takes two updates: subtract from one account and add to another. If the system stopped after the first, money would vanish. A transaction promises that either both happen or neither does.",
+     "ar": "المعاملة (transaction) مجموعة قراءات وكتابات يعاملها النظام وحدة عمل واحدة. تحويل المال يحتاج تحديثين: خصم من حساب وإضافة إلى آخر. ولو توقف النظام بعد الأول لاختفى مال. وتعد المعاملة بأن يحدث الاثنان معًا أو لا يحدث أي منهما."
+    },
+    {
+     "en": "You write BEGIN, then your statements, then COMMIT to make them permanent or ROLLBACK to undo all of them.",
+     "ar": "تكتب BEGIN ثم جملك ثم COMMIT لتثبيتها أو ROLLBACK للتراجع عنها كلها."
+    }
+   ],
+   "rule": [
+    {
+     "en": "ACID. Atomicity: all or nothing. Consistency: a committed transaction takes the database from one state satisfying all constraints to another. Isolation: concurrent transactions behave as if run one after another. Durability: once committed, changes survive crashes.",
+     "ar": "ACID. الذرية (Atomicity): الكل أو لا شيء. الاتساق (Consistency): المعاملة المثبّتة تنقل قاعدة البيانات من حالة تحقق كل القيود إلى حالة أخرى كذلك. العزل (Isolation): تتصرف المعاملات المتزامنة كأنها نُفّذت واحدة بعد أخرى. الديمومة (Durability): بعد التثبيت تنجو التغييرات من الأعطال."
+    },
+    {
+     "en": "Concurrency problems when isolation is weak: lost update, dirty read (reading uncommitted data), non-repeatable read, phantom rows. A schedule is conflict-serializable iff its precedence graph is acyclic: draw an edge $T_i \\to T_j$ when an operation of $T_i$ comes before a conflicting operation of $T_j$ (same item, at least one write). Condition: many systems use a weaker isolation level by default for speed.",
+     "ar": "مشكلات التزامن حين يضعف العزل: التحديث الضائع وقراءة البيانات غير المثبتة (dirty read) والقراءة غير المتكررة والصفوف الشبحية. الجدولة قابلة للتسلسل بالتعارض (conflict-serializable) إذا وفقط إذا كان مخطط الأسبقية لا دورة فيه: ارسم حافة $T_i \\to T_j$ حين تسبق عملية في $T_i$ عملية متعارضة في $T_j$ (العنصر نفسه وإحداهما كتابة). الشرط: كثير من الأنظمة تستعمل افتراضيًا مستوى عزل أضعف طلبًا للسرعة."
+    }
+   ],
+   "why": [
+    {
+     "en": "Atomicity and durability come from a log: before changing data the system writes what it will do to a log on disk. After a crash, committed work is redone from the log and uncommitted work is undone. Isolation comes from locks or from keeping several versions of each row (MVCC). With strict two-phase locking a transaction locks what it uses and releases the locks only after it finishes.",
+     "ar": "تأتي الذرية والديمومة من سجل (log): قبل تغيير البيانات يكتب النظام ما سيفعله في سجل على القرص. وبعد العطل يُعاد تنفيذ العمل المثبّت من السجل ويُلغى غير المثبّت. ويأتي العزل من الأقفال أو من الاحتفاظ بنسخ متعددة من الصف (MVCC). وفي القفل الصارم ثنائي الطور تقفل المعاملة ما تستعمله ولا تحرر الأقفال إلا بعد انتهائها."
+    },
+    {
+     "en": "Why the graph test? A serial schedule is always correct. If every conflicting pair is ordered like in some serial order, the interleaving is equivalent to it. A cycle such as $T_1 \\to T_2 \\to T_1$ asks for contradictory orders, so no serial order matches: for r1(x) r2(x) w1(x) w2(x) both edges appear.",
+     "ar": "لماذا اختبار المخطط؟ الجدولة المتسلسلة صحيحة دائمًا. فإذا رُتّبت كل أزواج التعارض كما في ترتيب متسلسل ما فإن التداخل يكافئه. أما الدورة مثل $T_1 \\to T_2 \\to T_1$ فتطلب ترتيبين متناقضين فلا يطابقها أي ترتيب متسلسل: في r1(x) r2(x) w1(x) w2(x) تظهر الحافتان معًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Acct(id, bal CHECK (bal >= 0)) = (1,100), (2,50). (a) Transfer 30 from account 1 to 2 inside a transaction. (b) Inside another transaction run: UPDATE Acct SET bal = bal + 130 WHERE id = 2; then UPDATE Acct SET bal = bal - 130 WHERE id = 1. What do the balances look like after each, and why?",
+      "ar": "Acct(id, bal CHECK (bal >= 0)) = (1,100), (2,50). (أ) حوّل 30 من الحساب 1 إلى 2 داخل معاملة. (ب) داخل معاملة أخرى نفّذ: UPDATE Acct SET bal = bal + 130 WHERE id = 2؛ ثم UPDATE Acct SET bal = bal - 130 WHERE id = 1. كيف تبدو الأرصدة بعد كل منهما ولماذا؟"
+     },
+     "steps": [
+      {
+       "en": "(a) BEGIN; UPDATE Acct SET bal = bal - 30 WHERE id = 1; UPDATE Acct SET bal = bal + 30 WHERE id = 2; COMMIT. Balances become 70 and 80; the total stays 150.",
+       "ar": "(أ) BEGIN؛ UPDATE Acct SET bal = bal - 30 WHERE id = 1؛ UPDATE Acct SET bal = bal + 30 WHERE id = 2؛ COMMIT. تصبح الأرصدة 70 و80 ويبقى المجموع 150."
+      },
+      {
+       "en": "(b) After the first statement account 2 shows 180 inside the transaction (50 + 130 = 180); account 1 still shows 100.",
+       "ar": "(ب) بعد الجملة الأولى يظهر الحساب 2 بقيمة 180 داخل المعاملة (50 + 130 = 180) ويبقى الحساب 1 على 100."
+      },
+      {
+       "en": "The second statement would make account 1 equal to $100-130=-30$, which violates CHECK (bal >= 0), so the DBMS raises an error (SQLite leaves the transaction open; PostgreSQL would mark it as failed, so only ROLLBACK is possible).",
+       "ar": "ستجعل الجملة الثانية رصيد الحساب 1 مساويًا $100-130=-30$ وهذا يخرق CHECK (bal >= 0) فيُنتج الـ DBMS خطأً (يترك SQLite المعاملة مفتوحة، أما PostgreSQL فتعدّها فاشلة ولا يبقى إلا ROLLBACK)."
+      },
+      {
+       "en": "We then issue ROLLBACK, which undoes the first statement too: balances are 100 and 50 again.",
+       "ar": "ثم نصدر ROLLBACK فيتراجع عن الجملة الأولى أيضًا: تعود الأرصدة 100 و50."
+      },
+      {
+       "en": "This is atomicity (half a transfer never survives) and consistency (no negative balance ever committed). We ran both scenarios on SQLite and the balances matched.",
+       "ar": "هذه هي الذرية (لا ينجو نصف تحويل) والاتساق (لا يُثبَّت رصيد سالب أبدًا). نفّذنا السيناريوين على SQLite وطابقت الأرصدة."
+      }
+     ],
+     "ans": {
+      "en": "(a) balances 70 and 80 (committed); (b) balances back to 100 and 50 after ROLLBACK.",
+      "ar": "(أ) الأرصدة 70 و80 (مثبتة)؛ (ب) تعود إلى 100 و50 بعد ROLLBACK."
+     }
+    },
+    {
+     "q": {
+      "en": "A balance x = 100. Transaction T1 adds 10 and T2 adds 20. Both first read x, then each writes its own result back: r1(x) r2(x) w1(x) w2(x). What is the final value, and what should it be?",
+      "ar": "الرصيد x = 100. المعاملة T1 تضيف 10 والمعاملة T2 تضيف 20. كلتاهما تقرأ x أولًا ثم تكتب نتيجتها: r1(x) r2(x) w1(x) w2(x). ما القيمة النهائية وما القيمة الصحيحة؟"
+     },
+     "steps": [
+      {
+       "en": "Both read 100, so T1 plans to write $100+10=110$ and T2 plans to write $100+20=120$.",
+       "ar": "تقرأ كلتاهما 100 فتنوي T1 كتابة $100+10=110$ وT2 كتابة $100+20=120$."
+      },
+      {
+       "en": "T1 writes 110, then T2 writes 120, overwriting T1's update. The final value is 120.",
+       "ar": "تكتب T1 القيمة 110 ثم تكتب T2 القيمة 120 فتطمس تحديث T1. القيمة النهائية 120."
+      },
+      {
+       "en": "Any serial order, T1 then T2 or T2 then T1, gives $100+10+20=130$.",
+       "ar": "أي ترتيب متسلسل، T1 ثم T2 أو العكس، يعطي $100+10+20=130$."
+      },
+      {
+       "en": "This is the lost update problem. The precedence graph has edges $T_1 \\to T_2$ (r1 before w2) and $T_2 \\to T_1$ (r2 before w1): a cycle, so the schedule is not serializable.",
+       "ar": "هذه مشكلة التحديث الضائع. في مخطط الأسبقية حافتان $T_1 \\to T_2$ (r1 قبل w2) و$T_2 \\to T_1$ (r2 قبل w1): دورة، فالجدولة غير قابلة للتسلسل."
+      },
+      {
+       "en": "Locking fixes it: T2 must wait until T1 commits, then reads 110 and writes 130.",
+       "ar": "يعالجها القفل: تنتظر T2 حتى تثبّت T1 ثم تقرأ 110 وتكتب 130."
+      }
+     ],
+     "ans": {
+      "en": "Final value 120 (T1's update lost); the correct value is 130.",
+      "ar": "القيمة النهائية 120 (ضاع تحديث T1)؛ والصحيحة 130."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Two UPDATE statements run one after the other are automatically one transaction.",
+      "ar": "جملتا UPDATE متتاليتان تشكلان معاملة واحدة تلقائيًا."
+     },
+     "cause": {
+      "en": "Most tools use autocommit: every statement commits by itself.",
+      "ar": "تستعمل أغلب الأدوات التثبيت التلقائي: كل جملة تثبّت نفسها."
+     },
+     "right": {
+      "en": "Group them with BEGIN ... COMMIT. Otherwise a failure after the first update leaves a half-done transfer.",
+      "ar": "جمّعهما بـ BEGIN ... COMMIT وإلا ترك الفشل بعد التحديث الأول تحويلًا ناقصًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Consistency in ACID means all users see the same data.",
+      "ar": "الاتساق في ACID يعني أن كل المستخدمين يرون البيانات نفسها."
+     },
+     "cause": {
+      "en": "The everyday meaning of the word.",
+      "ar": "المعنى اليومي للكلمة."
+     },
+     "right": {
+      "en": "It means the database moves from one valid state (all constraints and rules hold) to another valid state. What users see during concurrency is the job of isolation.",
+      "ar": "يعني انتقال القاعدة من حالة صالحة (تتحقق كل القيود والقواعد) إلى حالة صالحة أخرى. أما ما يراه المستخدمون أثناء التزامن فهو شأن العزل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Isolation means transactions run one at a time.",
+      "ar": "العزل يعني تنفيذ المعاملات واحدة تلو أخرى."
+     },
+     "cause": {
+      "en": "Confusing the guarantee with the implementation.",
+      "ar": "الخلط بين الضمان وطريقة التنفيذ."
+     },
+     "right": {
+      "en": "Isolation guarantees the result is as if they ran one at a time; the DBMS may interleave them for speed as long as the outcome is equivalent to a serial order.",
+      "ar": "يضمن العزل أن تكون النتيجة كأنها نُفّذت واحدة تلو أخرى؛ وللـ DBMS أن يداخلها طلبًا للسرعة ما دامت النتيجة تكافئ ترتيبًا متسلسلًا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Indexes (introduction)",
+    "ar": "الفهارس (مقدمة)"
+   },
+   "idea": [
+    {
+     "en": "Without help, finding the rows with name = 'n500' means reading every row of the table (a full scan). An index is an extra, sorted structure on one or more columns that lets the DBMS jump straight to matching rows, like the index at the back of a book. The most common structure is the B-tree.",
+     "ar": "بدون مساعدة يعني إيجاد الصفوف التي name = 'n500' قراءة كل صف في الجدول (مسح كامل full scan). والفهرس (index) بنية إضافية مرتبة على عمود أو أكثر تتيح للـ DBMS القفز مباشرة إلى الصفوف المطابقة كفهرس آخر الكتاب. وأشهر بنية هي الشجرة B-tree."
+    }
+   ],
+   "rule": [
+    {
+     "en": "CREATE INDEX idx_name ON table(column1, column2). Indexes speed up WHERE with equality or ranges, join conditions and ORDER BY on the indexed columns. They are invisible to queries: the result is identical, only the speed changes. PRIMARY KEY and UNIQUE create an index automatically.",
+     "ar": "CREATE INDEX اسم ON جدول(عمود1, عمود2). تسرّع الفهارس WHERE بالمساواة أو بالمجالات وشروط الربط وORDER BY على الأعمدة المفهرسة. وهي غير مرئية للاستعلامات: النتيجة متطابقة والسرعة وحدها تتغير. ويُنشئ PRIMARY KEY وUNIQUE فهرسًا تلقائيًا."
+    },
+    {
+     "en": "A composite index on (a, b) is sorted by a, then by b, so it helps filters on a, or on a and b, but not on b alone (leftmost-prefix rule). Wrapping the column in a function, such as UPPER(name) = ..., or starting a LIKE pattern with %, usually prevents the index from being used. Cost: extra disk space, and every INSERT, UPDATE, DELETE must also update the indexes.",
+     "ar": "الفهرس المركب على (a, b) مرتب بـ a ثم b فيفيد التصفية على a أو على a وb لا على b وحدها (قاعدة البادئة اليسرى). ولف العمود بدالة مثل UPPER(name) = ... أو بدء نمط LIKE بالرمز % يمنع غالبًا استعمال الفهرس. التكلفة: مساحة قرص إضافية، وكل INSERT وUPDATE وDELETE يحدّث الفهارس أيضًا."
+    }
+   ],
+   "why": [
+    {
+     "en": "A B-tree node is a disk page holding many keys, so its fan-out $f$ (children per node) is large. The number of levels is about $\\lceil \\log_f N \\rceil$. With $f=100$ and $N=1\\,000\\,000$: $100^3=10^6$, so about 3 page reads find a row (the top levels are usually cached), against up to $10^6$ rows for a scan. Even binary search over sorted data needs $\\lceil \\log_2 10^6 \\rceil = 20$ steps, each a different disk location.",
+     "ar": "عقدة B-tree صفحة قرص تحمل مفاتيح كثيرة فاتساعها $f$ (الأبناء لكل عقدة) كبير. وعدد المستويات نحو $\\lceil \\log_f N \\rceil$. مع $f=100$ و$N=1\\,000\\,000$: $100^3=10^6$ فتكفي نحو 3 قراءات صفحات لإيجاد صف (وتبقى المستويات العليا غالبًا في الذاكرة)، مقابل حتى $10^6$ صف في المسح. وحتى البحث الثنائي على بيانات مرتبة يحتاج $\\lceil \\log_2 10^6 \\rceil = 20$ خطوة لكل منها موضع قرص مختلف."
+    },
+    {
+     "en": "The leftmost-prefix rule follows from sorting: in an index sorted by (did, age), all rows with did = 3 sit together and are sorted by age, but rows with age > 30 are scattered among all values of did.",
+     "ar": "وتنتج قاعدة البادئة اليسرى عن الترتيب: في فهرس مرتب بـ (did, age) تتجاور كل الصفوف التي did = 3 وتُرتَّب بحسب age، أما الصفوف التي age > 30 فمتناثرة بين كل قيم did."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Big(id, name, did, age) has 1000 rows: row i has name 'n'||i, did = i mod 7 and age = 18 + (i mod 40), for i = 0..999. The query is SELECT * FROM Big WHERE name = 'n500'. What does SQLite's query plan say before and after CREATE INDEX idx_big_name ON Big(name)?",
+      "ar": "في Big(id, name, did, age) ألف صف: الصف i له name = 'n'||i وdid = i mod 7 وage = 18 + (i mod 40) لـ i = 0..999. الاستعلام SELECT * FROM Big WHERE name = 'n500'. ماذا تقول خطة الاستعلام في SQLite قبل CREATE INDEX idx_big_name ON Big(name) وبعده؟"
+     },
+     "steps": [
+      {
+       "en": "Only row 500 has name 'n500', so the answer is one row: (500, n500, 3, 38).",
+       "ar": "الصف 500 وحده له name = 'n500' فالجواب صف واحد: (500, n500, 3, 38)."
+      },
+      {
+       "en": "Before the index, EXPLAIN QUERY PLAN reports a full scan of Big (printed as SCAN in this SQLite version; older versions print SCAN TABLE): all 1000 rows are examined.",
+       "ar": "قبل الفهرس تذكر EXPLAIN QUERY PLAN مسحًا كاملًا لجدول Big (يطبعه SQLite هنا SCAN وتطبعه الإصدارات الأقدم SCAN TABLE): تُفحص الصفوف الألف كلها."
+      },
+      {
+       "en": "We create the index on name; it is a sorted tree of name values pointing to rows.",
+       "ar": "ننشئ الفهرس على name؛ وهو شجرة مرتبة من قيم name تشير إلى الصفوف."
+      },
+      {
+       "en": "Now the plan reports a SEARCH of Big USING INDEX idx_big_name (older versions print SEARCH TABLE): the tree is followed to the single matching entry.",
+       "ar": "الآن تذكر الخطة بحثًا SEARCH في Big USING INDEX idx_big_name (وتكتب الإصدارات الأقدم SEARCH TABLE): تُتبع الشجرة إلى المدخل المطابق الوحيد."
+      },
+      {
+       "en": "The result is the same single row; only the way of finding it changed. (Other systems word their plans differently, but show the same scan versus index lookup.)",
+       "ar": "النتيجة الصف الواحد نفسه؛ وتغيرت طريقة إيجاده فقط. (تصيغ الأنظمة الأخرى خططها بشكل مختلف لكنها تُظهر المسح مقابل البحث بالفهرس نفسه.)"
+      }
+     ],
+     "ans": {
+      "en": "Before: a full scan. After: a SEARCH using idx_big_name. Same result row (500, n500, 3, 38).",
+      "ar": "قبل: مسح كامل للجدول. بعد: بحث SEARCH باستعمال idx_big_name. الصف الناتج نفسه (500, n500, 3, 38)."
+     }
+    },
+    {
+     "q": {
+      "en": "On the same Big table create CREATE INDEX idx_big_did_age ON Big(did, age). Which of these queries can use that index? (a) SELECT * FROM Big WHERE did = 3 AND age > 30 (b) SELECT * FROM Big WHERE age > 30 (c) SELECT * FROM Big WHERE UPPER(name) = 'N500' (with the index on name from before).",
+      "ar": "على جدول Big نفسه أنشئ CREATE INDEX idx_big_did_age ON Big(did, age). أي هذه الاستعلامات يستطيع استعمال ذلك الفهرس؟ (أ) SELECT * FROM Big WHERE did = 3 AND age > 30 (ب) SELECT * FROM Big WHERE age > 30 (ج) SELECT * FROM Big WHERE UPPER(name) = 'N500' (مع الفهرس على name من قبل)."
+     },
+     "steps": [
+      {
+       "en": "The index is sorted by did, then by age within each did.",
+       "ar": "الفهرس مرتب بـ did ثم بـ age داخل كل did."
+      },
+      {
+       "en": "(a) did = 3 AND age > 30 uses the leftmost column with equality and then a range on age, so the index can be used. The plan in our SQLite shows SEARCH ... USING INDEX idx_big_did_age.",
+       "ar": "(أ) did = 3 AND age > 30 تستعمل العمود الأيسر بمساواة ثم مجالًا على age، فيمكن استعمال الفهرس. وتُظهر الخطة في SQLite لدينا SEARCH ... USING INDEX idx_big_did_age."
+      },
+      {
+       "en": "(b) age > 30 alone skips the first column, so the matching rows are spread over all did values and the index cannot be searched directly. Our SQLite plan is a scan of the table. (Some systems may still scan the whole index instead, which is no faster than scanning the table.)",
+       "ar": "(ب) age > 30 وحدها تتخطى العمود الأول فتتناثر الصفوف المطابقة على كل قيم did ولا يمكن البحث في الفهرس مباشرة. وخطة SQLite لدينا مسح للجدول. (وقد تمسح بعض الأنظمة الفهرس كله بدلًا من ذلك، وهذا ليس أسرع من مسح الجدول.)"
+      },
+      {
+       "en": "(c) UPPER(name) = 'N500' applies a function to the column, so the sorted name values cannot be searched directly. Our SQLite plan is a scan and idx_big_name is not used. (Some systems allow an index on the expression UPPER(name) itself.)",
+       "ar": "(ج) UPPER(name) = 'N500' تطبق دالة على العمود فلا يمكن البحث مباشرة في قيم name المرتبة. وخطة SQLite لدينا مسح ولا يُستعمل idx_big_name. (وتتيح بعض الأنظمة فهرسًا على التعبير UPPER(name) نفسه.)"
+      },
+      {
+       "en": "We confirmed all three plans with EXPLAIN QUERY PLAN on SQLite. Plan wording and the optimiser's choices vary between versions and systems, so rely on the rule, not on the exact text.",
+       "ar": "أكدنا الخطط الثلاث بـ EXPLAIN QUERY PLAN على SQLite. وتختلف صياغة الخطط وخيارات المحسِّن بين الإصدارات والأنظمة، فاعتمد على القاعدة لا على النص الحرفي."
+      }
+     ],
+     "ans": {
+      "en": "Only (a) uses the composite index; (b) breaks the leftmost-prefix rule and (c) hides the column inside a function; both are scans in our SQLite test.",
+      "ar": "(أ) وحده يستعمل الفهرس المركب؛ (ب) يخالف قاعدة البادئة اليسرى و(ج) يخفي العمود داخل دالة؛ وكلاهما مسح للجدول في تجربة SQLite لدينا."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Index every column to make everything fast.",
+      "ar": "فهرسة كل عمود لتسريع كل شيء."
+     },
+     "cause": {
+      "en": "Indexes feel free because they are invisible.",
+      "ar": "تبدو الفهارس مجانية لأنها غير مرئية."
+     },
+     "right": {
+      "en": "Each index costs space and slows every write. Index the columns that appear in frequent WHERE, JOIN and ORDER BY clauses of the real workload.",
+      "ar": "يكلّف كل فهرس مساحة ويبطئ كل كتابة. افهرس الأعمدة التي تظهر في WHERE وJOIN وORDER BY المتكررة في العمل الفعلي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "An index on (did, age) also speeds up a query that filters only on age.",
+      "ar": "فهرس على (did, age) يسرّع أيضًا استعلامًا يصفّي على age فقط."
+     },
+     "cause": {
+      "en": "Ignoring the column order.",
+      "ar": "تجاهل ترتيب الأعمدة."
+     },
+     "right": {
+      "en": "Column order matters. Put the column used with equality first. The leftmost prefix must be filtered for the index to help.",
+      "ar": "ترتيب الأعمدة مهم. ضع العمود المستعمل بالمساواة أولًا. ويجب التصفية على البادئة اليسرى ليفيد الفهرس."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Adding an index can change the query result.",
+      "ar": "إضافة فهرس قد تغيّر نتيجة الاستعلام."
+     },
+     "cause": {
+      "en": "Mixing physical design with logical meaning.",
+      "ar": "الخلط بين التصميم المادي والمعنى المنطقي."
+     },
+     "right": {
+      "en": "An index never changes what a query returns (data independence). It only changes how fast it is found, except that a UNIQUE index also adds a constraint.",
+      "ar": "لا يغيّر الفهرس ما يعيده الاستعلام (استقلالية البيانات). إنما يغيّر سرعة الوصول فقط، إلا أن فهرس UNIQUE يضيف قيدًا أيضًا."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "A shop has 200 customers with 30 orders each; an address takes 40 bytes. In a flat design every order row repeats the address. How many address copies and how many bytes does the flat design store, and how many does a design storing each address once store? By what factor do they differ?",
+    "ar": "لدى متجر 200 عميل لكل منهم 30 طلبًا، والعنوان 40 بايت. في التصميم المسطح يكرر كل صف طلب العنوان. كم نسخة عنوان وكم بايتًا يخزّن التصميم المسطح، وكم يخزّن تصميم يخزّن كل عنوان مرة واحدة؟ وبأي عامل يختلفان؟"
+   },
+   "ans": {
+    "en": "6000 copies (240,000 bytes) versus 200 copies (8,000 bytes): a factor of 30.",
+    "ar": "6000 نسخة (240,000 بايت) مقابل 200 نسخة (8,000 بايت): عامل 30."
+   },
+   "sol": [
+    {
+     "en": "Orders: $200 \\times 30 = 6000$, so the flat design stores 6000 address copies.",
+     "ar": "الطلبات: $200 \\times 30 = 6000$ فيخزّن التصميم المسطح 6000 نسخة عنوان."
+    },
+    {
+     "en": "Bytes: $6000 \\times 40 = 240\\,000$.",
+     "ar": "البايتات: $6000 \\times 40 = 240\\,000$."
+    },
+    {
+     "en": "Separate design: one address per customer, $200$ copies and $200 \\times 40 = 8000$ bytes.",
+     "ar": "التصميم المنفصل: عنوان لكل عميل أي $200$ نسخة و$200 \\times 40 = 8000$ بايت."
+    },
+    {
+     "en": "Factor: $6000/200 = 30$, which equals the number of orders per customer.",
+     "ar": "العامل: $6000/200 = 30$ وهو يساوي عدد الطلبات لكل عميل."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "R(A,B,C,D) has the single candidate key {A}. How many superkeys does it have? List those that contain exactly two attributes.",
+    "ar": "للعلاقة R(A,B,C,D) مفتاح مرشح وحيد {A}. كم مفتاحًا فائقًا لها؟ اذكر ما يحوي منها خاصيتين بالضبط."
+   },
+   "ans": {
+    "en": "8 superkeys; the two-attribute ones are AB, AC and AD.",
+    "ar": "8 مفاتيح فائقة؛ وذات الخاصيتين هي AB وAC وAD."
+   },
+   "sol": [
+    {
+     "en": "Every superkey must contain A; B, C, D are each present or absent.",
+     "ar": "يجب أن يحوي كل مفتاح فائق A؛ وكل من B وC وD موجودة أو غائبة."
+    },
+    {
+     "en": "Count $=2^{4-1}=8$: A, AB, AC, AD, ABC, ABD, ACD, ABCD.",
+     "ar": "العدد $=2^{4-1}=8$: A وAB وAC وAD وABC وABD وACD وABCD."
+    },
+    {
+     "en": "Exactly two attributes means A plus one other: AB, AC, AD.",
+     "ar": "خاصيتان بالضبط تعني A مع واحدة أخرى: AB وAC وAD."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "A clinic: a doctor can see many patients, a patient can see many doctors, and each visit has a date; the same doctor and patient may meet again on another date. Map this to tables and choose the primary key of the relationship table.",
+    "ar": "في عيادة: يرى الطبيب مرضى كثيرين ويرى المريض أطباء كثيرين ولكل زيارة تاريخ؛ وقد يلتقي الطبيب والمريض نفسهما مجددًا في تاريخ آخر. حوّل ذلك إلى جداول واختر المفتاح الأساسي لجدول العلاقة."
+   },
+   "ans": {
+    "en": "Three tables: Doctor(did, ...), Patient(pid, ...), Visit(did, pid, vdate) with primary key (did, pid, vdate) and two foreign keys.",
+    "ar": "ثلاثة جداول: Doctor(did, ...) وPatient(pid, ...) وVisit(did, pid, vdate) بمفتاح أساسي (did, pid, vdate) ومفتاحين أجنبيين."
+   },
+   "sol": [
+    {
+     "en": "Doctor and Patient are entities, so each becomes a table with its own key.",
+     "ar": "الطبيب والمريض كيانان فيصبح كل منهما جدولًا بمفتاحه."
+    },
+    {
+     "en": "The relationship is M:N, so it becomes a table that holds the two foreign keys did and pid.",
+     "ar": "العلاقة M:N فتصبح جدولًا يحمل المفتاحين الأجنبيين did وpid."
+    },
+    {
+     "en": "The pair (did, pid) alone would allow only one visit per pair; since they can meet again, the date must be part of the key: (did, pid, vdate).",
+     "ar": "الزوج (did, pid) وحده يسمح بزيارة واحدة لكل زوج؛ ولأنهما قد يلتقيان مجددًا يجب أن يدخل التاريخ في المفتاح: (did, pid, vdate)."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19). Write a query for the names ending with the letter a, in alphabetical order, and give its result.",
+    "ar": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19). اكتب استعلامًا لأسماء الطلاب التي تنتهي بالحرف a مرتبة أبجديًا وأعطِ نتيجته."
+   },
+   "ans": {
+    "en": "SELECT name FROM Student WHERE name LIKE '%a' ORDER BY name returns Huda, Lina, Sara.",
+    "ar": "يعيد SELECT name FROM Student WHERE name LIKE '%a' ORDER BY name الأسماء Huda وLina وSara."
+   },
+   "sol": [
+    {
+     "en": "The pattern '%a' means any text followed by a at the end. (LIKE ignores case for English letters in SQLite and MySQL but not in PostgreSQL; here it does not matter.)",
+     "ar": "النمط '%a' يعني أي نص ينتهي بـ a. (يتجاهل LIKE حالة الأحرف الإنجليزية في SQLite وMySQL ولا يتجاهلها في PostgreSQL؛ ولا أثر لذلك هنا.)"
+    },
+    {
+     "en": "Sara, Huda and Lina end with a; Ali ends with i and Omar with r.",
+     "ar": "تنتهي Sara وHuda وLina بالحرف a؛ وAli بالحرف i وOmar بالحرف r."
+    },
+    {
+     "en": "ORDER BY name sorts alphabetically: Huda, Lina, Sara.",
+     "ar": "ORDER BY name تفرز أبجديًا: Huda وLina وSara."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19). What does SELECT COUNT(*), COUNT(did), COUNT(DISTINCT did) FROM Student return, and why are the three numbers different?",
+    "ar": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19). ماذا يعيد SELECT COUNT(*), COUNT(did), COUNT(DISTINCT did) FROM Student ولماذا تختلف الأعداد الثلاثة؟"
+   },
+   "ans": {
+    "en": "One row: 5, 4, 2.",
+    "ar": "صف واحد: 5 و4 و2."
+   },
+   "sol": [
+    {
+     "en": "COUNT(*) counts rows: 5 students.",
+     "ar": "تعدّ COUNT(*) الصفوف: 5 طلاب."
+    },
+    {
+     "en": "COUNT(did) skips the NULL of Lina: 4.",
+     "ar": "تتخطى COUNT(did) قيمة NULL لدى Lina: 4."
+    },
+    {
+     "en": "COUNT(DISTINCT did) counts different non-NULL values, namely 1 and 2: 2.",
+     "ar": "تعدّ COUNT(DISTINCT did) القيم المختلفة غير NULL وهي 1 و2: العدد 2."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 5,
+   "q": {
+    "en": "Emp(eid, name, boss) = (1,Zed,NULL), (2,Amy,1), (3,Bob,1), (4,Cat,2) (boss refers to eid). List each employee with the name of the boss, for employees who have a boss, ordered by eid.",
+    "ar": "Emp(eid, name, boss) = (1,Zed,NULL), (2,Amy,1), (3,Bob,1), (4,Cat,2) (boss يشير إلى eid). اعرض كل موظف مع اسم رئيسه للموظفين الذين لهم رئيس مرتبين حسب eid."
+   },
+   "ans": {
+    "en": "SELECT e.name, b.name FROM Emp e JOIN Emp b ON e.boss = b.eid ORDER BY e.eid returns (Amy, Zed), (Bob, Zed), (Cat, Amy).",
+    "ar": "يعيد SELECT e.name, b.name FROM Emp e JOIN Emp b ON e.boss = b.eid ORDER BY e.eid الصفوف (Amy, Zed) و(Bob, Zed) و(Cat, Amy)."
+   },
+   "sol": [
+    {
+     "en": "Join the table with itself using two aliases: e for the employee and b for the boss.",
+     "ar": "اربط الجدول بنفسه باسمين مستعارين: e للموظف وb للرئيس."
+    },
+    {
+     "en": "ON e.boss = b.eid matches each employee to the row of the boss.",
+     "ar": "تطابق ON e.boss = b.eid كل موظف مع صف رئيسه."
+    },
+    {
+     "en": "Zed has boss NULL, so he matches nothing and is not listed as an employee.",
+     "ar": "رئيس Zed هو NULL فلا يطابق شيئًا ولا يُعرض موظفًا."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19); Enroll(sid, cid, grade) = (1,10,90), (1,20,75), (2,10,85), (3,20,60), (4,20,80). Find the names of students who have a grade above 80 in some course, using IN.",
+    "ar": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19)؛ Enroll(sid, cid, grade) = (1,10,90), (1,20,75), (2,10,85), (3,20,60), (4,20,80). أوجد أسماء الطلاب الذين لديهم درجة أعلى من 80 في مقرر ما باستعمال IN."
+   },
+   "ans": {
+    "en": "SELECT name FROM Student WHERE sid IN (SELECT sid FROM Enroll WHERE grade > 80) ORDER BY name returns Ali and Sara.",
+    "ar": "يعيد SELECT name FROM Student WHERE sid IN (SELECT sid FROM Enroll WHERE grade > 80) ORDER BY name الاسمين Ali وSara."
+   },
+   "sol": [
+    {
+     "en": "Inner query: grades above 80 are 90 (sid 1) and 85 (sid 2), so the list is 1, 2.",
+     "ar": "الاستعلام الداخلي: الدرجات الأعلى من 80 هي 90 (sid 1) و85 (sid 2) فالقائمة 1 و2."
+    },
+    {
+     "en": "Huda's 80 is not above 80, so she is excluded.",
+     "ar": "درجة Huda هي 80 وليست أعلى من 80 فتُستبعد."
+    },
+    {
+     "en": "Outer query returns the names of students 1 and 2 in name order: Ali, Sara.",
+     "ar": "يعيد الاستعلام الخارجي أسماء الطالبين 1 و2 بترتيب الاسم: Ali وSara."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "D4(did PRIMARY KEY, dname) = (1,CS), (2,Math); S4(sid PRIMARY KEY, name, did REFERENCES D4(did) ON DELETE SET NULL) = (1,Ali,1), (2,Sara,1), (3,Omar,2); foreign keys on. What does S4 contain after DELETE FROM D4 WHERE did = 1?",
+    "ar": "D4(did PRIMARY KEY, dname) = (1,CS), (2,Math)؛ S4(sid PRIMARY KEY, name, did REFERENCES D4(did) ON DELETE SET NULL) = (1,Ali,1), (2,Sara,1), (3,Omar,2)؛ المفاتيح الأجنبية مفعّلة. ماذا يحوي S4 بعد DELETE FROM D4 WHERE did = 1؟"
+   },
+   "ans": {
+    "en": "(1,Ali,NULL), (2,Sara,NULL), (3,Omar,2).",
+    "ar": "(1,Ali,NULL) و(2,Sara,NULL) و(3,Omar,2)."
+   },
+   "sol": [
+    {
+     "en": "The deleted department 1 is referenced by Ali and Sara.",
+     "ar": "القسم 1 المحذوف يشير إليه Ali وSara."
+    },
+    {
+     "en": "SET NULL keeps the child rows but sets their foreign key to NULL.",
+     "ar": "يُبقي SET NULL صفوف الأبناء ويجعل مفتاحها الأجنبي NULL."
+    },
+    {
+     "en": "Omar references department 2, which still exists, so he is unchanged.",
+     "ar": "يشير Omar إلى القسم 2 الموجود فلا يتغير."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19); Enroll(sid, cid, grade) = (1,10,90), (1,20,75), (2,10,85), (3,20,60), (4,20,80). Write in relational algebra the names of students who scored at least 80 in course 10, evaluate it, and write the SQL.",
+    "ar": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19)؛ Enroll(sid, cid, grade) = (1,10,90), (1,20,75), (2,10,85), (3,20,60), (4,20,80). اكتب بالجبر العلائقي أسماء الطلاب الذين نالوا 80 فأكثر في المقرر 10 واحسبها واكتب SQL المقابل."
+   },
+   "ans": {
+    "en": "$\\pi_{name}(\\sigma_{cid=10 \\wedge grade \\ge 80}(Student \\bowtie Enroll))=\\{Ali, Sara\\}$; SQL: SELECT DISTINCT s.name FROM Student s JOIN Enroll e ON s.sid = e.sid WHERE e.cid = 10 AND e.grade >= 80 ORDER BY s.name.",
+    "ar": "$\\pi_{name}(\\sigma_{cid=10 \\wedge grade \\ge 80}(Student \\bowtie Enroll))=\\{Ali, Sara\\}$؛ وSQL: SELECT DISTINCT s.name FROM Student s JOIN Enroll e ON s.sid = e.sid WHERE e.cid = 10 AND e.grade >= 80 ORDER BY s.name."
+   },
+   "sol": [
+    {
+     "en": "Join Student and Enroll on sid to attach names to enrolments.",
+     "ar": "اربط Student وEnroll على sid لإلحاق الأسماء بالتسجيلات."
+    },
+    {
+     "en": "Select the rows with cid = 10 and grade >= 80: (Ali, 90) and (Sara, 85).",
+     "ar": "اختر الصفوف cid = 10 وgrade >= 80: (Ali, 90) و(Sara, 85)."
+    },
+    {
+     "en": "Project the name column: {Ali, Sara}. The selection is applied before the projection because grade and cid must still exist.",
+     "ar": "أسقط عمود الاسم: {Ali, Sara}. يُطبَّق الاختيار قبل الإسقاط لأن grade وcid يجب أن تبقيا موجودتين."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "R(A,B,C,D) with $F=\\{A \\to B,\\ A \\to C,\\ B \\to D\\}$. Find $B^{+}$, the candidate key, the highest normal form, and a decomposition into BCNF.",
+    "ar": "R(A,B,C,D) مع $F=\\{A \\to B,\\ A \\to C,\\ B \\to D\\}$. أوجد $B^{+}$ والمفتاح المرشح وأعلى شكل طبيعي وتفكيكًا إلى BCNF."
+   },
+   "ans": {
+    "en": "$B^{+}=\\{B,D\\}$; key $A$; highest form 2NF; BCNF pieces (A,B,C) and (B,D).",
+    "ar": "$B^{+}=\\{B,D\\}$؛ المفتاح $A$؛ أعلى شكل 2NF؛ قطع BCNF هي (A,B,C) و(B,D)."
+   },
+   "sol": [
+    {
+     "en": "$B^{+}$: start $\\{B\\}$, $B \\to D$ adds D, nothing else applies: $\\{B,D\\}$.",
+     "ar": "$B^{+}$: نبدأ بـ $\\{B\\}$ و$B \\to D$ تضيف D ولا شيء آخر ينطبق: $\\{B,D\\}$."
+    },
+    {
+     "en": "$A^{+}$: add B, C, then D (through $B \\to D$): all attributes, and A never appears on a right side, so the key is $A$.",
+     "ar": "$A^{+}$: نضيف B وC ثم D (عبر $B \\to D$): كل الخصائص، ولا تظهر A في طرف أيمن فالمفتاح $A$."
+    },
+    {
+     "en": "The key has one attribute, so there are no partial dependencies: 2NF holds. But $B \\to D$ has non-key B and non-prime D, a transitive dependency, so 3NF fails.",
+     "ar": "المفتاح خاصية واحدة فلا اعتماديات جزئية: يتحقق 2NF. لكن $B \\to D$ فيها B غير مفتاح وD غير أولية أي اعتمادية متعدية فيفشل 3NF."
+    },
+    {
+     "en": "Split on the violating FD: (B, D) and (A, B, C). In (B, D) the key is B; in (A, B, C) the key is A: both BCNF, and the common attribute B is the key of (B, D), so the split is lossless.",
+     "ar": "فكّك بحسب الاعتمادية المخالفة: (B, D) و(A, B, C). في (B, D) المفتاح B وفي (A, B, C) المفتاح A: كلاهما BCNF والخاصية المشتركة B مفتاح (B, D) فالتفكيك دون فقد."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "A stock level x = 50. T1 removes 5 units and T2 removes 15 units. Both read x first, then T1 writes and then T2 writes: r1(x) r2(x) w1(x) w2(x). What is the final value, what should it be, and which problem is this?",
+    "ar": "مخزون x = 50. تسحب T1 خمس وحدات وتسحب T2 خمس عشرة وحدة. تقرأ كلتاهما x أولًا ثم تكتب T1 ثم تكتب T2: r1(x) r2(x) w1(x) w2(x). ما القيمة النهائية وما الصحيحة وما المشكلة؟"
+   },
+   "ans": {
+    "en": "Final 35, correct 30: a lost update (T1's write is overwritten).",
+    "ar": "النهائية 35 والصحيحة 30: تحديث ضائع (طُمس تحديث T1)."
+   },
+   "sol": [
+    {
+     "en": "Both read 50. T1 writes $50-5=45$; then T2 writes $50-15=35$.",
+     "ar": "تقرأ كلتاهما 50. تكتب T1 القيمة $50-5=45$ ثم تكتب T2 القيمة $50-15=35$."
+    },
+    {
+     "en": "The final value is 35 because T2 never saw T1's write.",
+     "ar": "القيمة النهائية 35 لأن T2 لم ترَ كتابة T1."
+    },
+    {
+     "en": "Any serial order gives $50-5-15=30$. The 5 units removed by T1 are lost, so this is the lost update problem.",
+     "ar": "أي ترتيب متسلسل يعطي $50-5-15=30$. وقد ضاعت الوحدات الخمس التي سحبتها T1 فهذه مشكلة التحديث الضائع."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "A table has $10^8$ rows and a B-tree index with fan-out 100 (assume every node has exactly 100 children). How many levels does the tree have, and how many steps would a binary search over $10^8$ sorted keys need? Compare.",
+    "ar": "جدول فيه $10^8$ صف وفهرس B-tree باتساع 100 (افترض أن لكل عقدة 100 ابن بالضبط). كم مستوى في الشجرة؟ وكم خطوة يحتاج بحث ثنائي على $10^8$ مفتاح مرتب؟ قارن."
+   },
+   "ans": {
+    "en": "4 levels versus 27 binary-search steps (and $10^8$ rows for a full scan).",
+    "ar": "4 مستويات مقابل 27 خطوة بحث ثنائي (و$10^8$ صف للمسح الكامل)."
+   },
+   "sol": [
+    {
+     "en": "Levels: smallest $h$ with $100^h \\ge 10^8$. Since $100^4=10^8$, $h=4$.",
+     "ar": "المستويات: أصغر $h$ يحقق $100^h \\ge 10^8$. وبما أن $100^4=10^8$ فـ $h=4$."
+    },
+    {
+     "en": "Binary search: $\\lceil \\log_2 10^8 \\rceil$; $2^{26}=67\\,108\\,864 < 10^8 \\le 2^{27}=134\\,217\\,728$, so 27 steps.",
+     "ar": "البحث الثنائي: $\\lceil \\log_2 10^8 \\rceil$؛ و$2^{26}=67\\,108\\,864 < 10^8 \\le 2^{27}=134\\,217\\,728$ فالعدد 27 خطوة."
+    },
+    {
+     "en": "The B-tree reads about 4 pages, a full scan reads every row, and the B-tree wins because each node packs 100 keys per disk read.",
+     "ar": "تقرأ B-tree نحو 4 صفحات والمسح الكامل يقرأ كل صف، وتفوز B-tree لأن كل عقدة تحزم 100 مفتاح في قراءة قرص واحدة."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 4,
+   "q": {
+    "en": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19); Dept(did, dname) = (1,CS), (2,Math), (3,Physics). Show the departments (by name) whose students have an average age above 21, with the number of their students.",
+    "ar": "Student(sid, name, did, age) = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21), (4,Huda,2,23), (5,Lina,NULL,19)؛ Dept(did, dname) = (1,CS), (2,Math), (3,Physics). اعرض الأقسام (بالاسم) التي يزيد متوسط أعمار طلابها على 21 مع عدد طلابها."
+   },
+   "ans": {
+    "en": "SELECT d.dname, COUNT(*) AS n FROM Student s JOIN Dept d ON s.did = d.did GROUP BY d.dname HAVING AVG(s.age) > 21 ORDER BY d.dname returns (Math, 2).",
+    "ar": "يعيد SELECT d.dname, COUNT(*) AS n FROM Student s JOIN Dept d ON s.did = d.did GROUP BY d.dname HAVING AVG(s.age) > 21 ORDER BY d.dname الصف (Math, 2)."
+   },
+   "sol": [
+    {
+     "en": "Join Student to Dept on did; Lina has NULL and drops out, Physics has no students.",
+     "ar": "اربط Student بـ Dept على did؛ تسقط Lina لأن قسمها NULL ولا طلاب في Physics."
+    },
+    {
+     "en": "CS has ages 20, 22 with average 21; Math has 21, 23 with average 22.",
+     "ar": "في CS الأعمار 20 و22 ومتوسطها 21؛ وفي Math الأعمار 21 و23 ومتوسطها 22."
+    },
+    {
+     "en": "HAVING AVG(s.age) > 21 keeps only Math, which has 2 students (CS has exactly 21, not above).",
+     "ar": "تُبقي HAVING AVG(s.age) > 21 قسم Math فقط وفيه طالبان (CS متوسطه 21 تمامًا لا أكثر)."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "R(A,B,C,D) with $F=\\{A \\to B,\\ B \\to C\\}$. Find the key, decompose R into BCNF step by step, and check that the result is lossless and preserves the FDs.",
+    "ar": "R(A,B,C,D) مع $F=\\{A \\to B,\\ B \\to C\\}$. أوجد المفتاح وفكّك R إلى BCNF خطوة خطوة وتحقق من أن الناتج دون فقد ويحافظ على الاعتماديات."
+   },
+   "ans": {
+    "en": "Key $AD$; BCNF result (B,C), (A,B), (A,D); lossless and both FDs preserved.",
+    "ar": "المفتاح $AD$؛ ناتج BCNF هو (B,C) و(A,B) و(A,D)؛ دون فقد وتُحفظ الاعتماديتان."
+   },
+   "sol": [
+    {
+     "en": "A and D never appear on a right side. $(AD)^{+}$: add B, then C, so all attributes: key $AD$.",
+     "ar": "لا تظهر A وD في أي طرف أيمن. $(AD)^{+}$: نضيف B ثم C فتحصل كل الخصائص: المفتاح $AD$."
+    },
+    {
+     "en": "$A \\to B$ violates BCNF because $A^{+}=\\{A,B,C\\}$ lacks D. Split into $R_1=A^{+}=(A,B,C)$ and $R_2=(A,D)$.",
+     "ar": "$A \\to B$ تخالف BCNF لأن $A^{+}=\\{A,B,C\\}$ تفتقد D. نفكك إلى $R_1=A^{+}=(A,B,C)$ و$R_2=(A,D)$."
+    },
+    {
+     "en": "In $R_1$ the key is A and $B \\to C$ violates BCNF (B is not a key of $R_1$). Split into (B, C) and (A, B).",
+     "ar": "في $R_1$ المفتاح A وتخالف $B \\to C$ الشكل BCNF (B ليس مفتاح $R_1$). نفكك إلى (B, C) و(A, B)."
+    },
+    {
+     "en": "Final tables: (B, C) with key B, (A, B) with key A, (A, D) with key (A, D): all in BCNF.",
+     "ar": "الجداول النهائية: (B, C) بمفتاح B و(A, B) بمفتاح A و(A, D) بمفتاح (A, D): كلها في BCNF."
+    },
+    {
+     "en": "Each split shares a key of one side (B, then A), so the joins are lossless. $A \\to B$ lives in (A, B) and $B \\to C$ in (B, C): both preserved.",
+     "ar": "يتشارك كل تفكيك مفتاح أحد الطرفين (B ثم A) فالربط دون فقد. وتقع $A \\to B$ في (A, B) و$B \\to C$ في (B, C): كلتاهما محفوظة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "Emp(eid, name, boss) = (1,Zed,NULL), (2,Amy,1), (3,Bob,1), (4,Cat,2) (boss refers to eid). A student writes SELECT name FROM Emp WHERE eid NOT IN (SELECT boss FROM Emp) to find employees who are nobody's boss. What does it return, what should it return, and give two correct queries.",
+    "ar": "Emp(eid, name, boss) = (1,Zed,NULL), (2,Amy,1), (3,Bob,1), (4,Cat,2) (يشير boss إلى eid). كتب طالب SELECT name FROM Emp WHERE eid NOT IN (SELECT boss FROM Emp) لإيجاد الموظفين الذين ليسوا رئيسًا لأحد. ماذا يعيد وماذا يجب أن يعيد؟ وأعطِ استعلامين صحيحين."
+   },
+   "ans": {
+    "en": "It returns no rows; it should return Bob and Cat. Correct: SELECT name FROM Emp e WHERE NOT EXISTS (SELECT 1 FROM Emp b WHERE b.boss = e.eid) ORDER BY eid or SELECT name FROM Emp WHERE eid NOT IN (SELECT boss FROM Emp WHERE boss IS NOT NULL) ORDER BY eid.",
+    "ar": "يعيد صفر صفوف؛ والصحيح أن يعيد Bob وCat. الحل: SELECT name FROM Emp e WHERE NOT EXISTS (SELECT 1 FROM Emp b WHERE b.boss = e.eid) ORDER BY eid أو SELECT name FROM Emp WHERE eid NOT IN (SELECT boss FROM Emp WHERE boss IS NOT NULL) ORDER BY eid."
+   },
+   "sol": [
+    {
+     "en": "The inner list is (NULL, 1, 1, 2). For eid = 3, the test eid NOT IN list expands to eid <> NULL AND eid <> 1 AND eid <> 1 AND eid <> 2.",
+     "ar": "القائمة الداخلية هي (NULL, 1, 1, 2). وعند eid = 3 يتوسع اختبار eid NOT IN القائمة إلى eid <> NULL AND eid <> 1 AND eid <> 1 AND eid <> 2."
+    },
+    {
+     "en": "The comparison with NULL is UNKNOWN, so the whole condition is UNKNOWN for eid = 3 and 4 (and FALSE for 1 and 2). No row is TRUE: empty result, although Bob and Cat have no subordinates.",
+     "ar": "المقارنة مع NULL تساوي UNKNOWN، فالشرط كله UNKNOWN عند eid = 3 و4 (وFALSE عند 1 و2). لا صف TRUE: النتيجة فارغة مع أن Bob وCat بلا مرؤوسين."
+    },
+    {
+     "en": "Fix 1: NOT EXISTS with a correlated inner query, which never compares with NULL: it returns Bob and Cat.",
+     "ar": "الحل 1: NOT EXISTS مع استعلام داخلي مترابط لا يقارن مع NULL أبدًا: يعيد Bob وCat."
+    },
+    {
+     "en": "Fix 2: remove the NULL from the list with WHERE boss IS NOT NULL inside the subquery: the list is (1, 1, 2) and the result is again Bob and Cat.",
+     "ar": "الحل 2: أزل NULL من القائمة بـ WHERE boss IS NOT NULL داخل الاستعلام الفرعي: تصبح القائمة (1, 1, 2) وتكون النتيجة Bob وCat أيضًا."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "R(a, b, c) = (1,x,p), (2,x,q). Someone splits R into R1(a, b) and R2(b, c). Join them back: how many rows and is the split lossless? Then give a lossless split and verify it. Why does it work?",
+    "ar": "R(a, b, c) = (1,x,p), (2,x,q). فكّك شخص R إلى R1(a, b) وR2(b, c). أعد ربطهما: كم صفًا وهل التفكيك دون فقد؟ ثم أعطِ تفكيكًا دون فقد وتحقق منه. ولماذا ينجح؟"
+   },
+   "ans": {
+    "en": "The join gives 4 rows instead of 2, so it is lossy. Splitting into (a, b) and (a, c) joins back to exactly 2 rows because a is a key.",
+    "ar": "يعطي الربط 4 صفوف بدل 2 فالتفكيك مع فقد. أما (a, b) و(a, c) فيعيدان ربطًا إلى صفين بالضبط لأن a مفتاح."
+   },
+   "sol": [
+    {
+     "en": "R1 = (1,x), (2,x); R2 = (x,p), (x,q). Joining on b pairs each R1 row with both R2 rows: 4 rows. Check: SELECT COUNT(*) FROM (SELECT DISTINCT a, b FROM R) AS r1 JOIN (SELECT DISTINCT b, c FROM R) AS r2 ON r1.b = r2.b returns 4.",
+     "ar": "R1 = (1,x), (2,x)؛ R2 = (x,p), (x,q). الربط على b يقرن كل صف من R1 بصفي R2: 4 صفوف. تحقق: يعيد SELECT COUNT(*) FROM (SELECT DISTINCT a, b FROM R) AS r1 JOIN (SELECT DISTINCT b, c FROM R) AS r2 ON r1.b = r2.b القيمة 4."
+    },
+    {
+     "en": "The two extra rows, (1,x,q) and (2,x,p), never existed. b determines neither a nor c, so b is a key of neither piece.",
+     "ar": "الصفان الزائدان (1,x,q) و(2,x,p) لم يكونا موجودين. b لا يحدد a ولا c فليس مفتاحًا لأي قطعة."
+    },
+    {
+     "en": "Split on the key instead: (a, b) and (a, c). Check: SELECT COUNT(*) FROM (SELECT DISTINCT a, b FROM R) AS r1 JOIN (SELECT DISTINCT a, c FROM R) AS r2 ON r1.a = r2.a returns 2.",
+     "ar": "فكّك بالمفتاح بدلًا من ذلك: (a, b) و(a, c). تحقق: يعيد SELECT COUNT(*) FROM (SELECT DISTINCT a, b FROM R) AS r1 JOIN (SELECT DISTINCT a, c FROM R) AS r2 ON r1.a = r2.a القيمة 2."
+    },
+    {
+     "en": "It works because the shared attribute a is a key of both pieces, so each row of one piece meets exactly one row of the other.",
+     "ar": "ينجح لأن الخاصية المشتركة a مفتاح لكلتا القطعتين فيلاقي كل صف من إحداهما صفًا واحدًا بالضبط من الأخرى."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 10,
+   "q": {
+    "en": "Decide whether each schedule is conflict-serializable. S3: r1(x) w2(x) w2(y) r3(y) w3(z) w1(z). S4: r1(x) w2(x) w2(y) r3(y) w1(z) w3(z). Draw the precedence graph edges and give a serial order if one exists.",
+    "ar": "حدد هل كل جدولة قابلة للتسلسل بالتعارض. S3: r1(x) w2(x) w2(y) r3(y) w3(z) w1(z). S4: r1(x) w2(x) w2(y) r3(y) w1(z) w3(z). ارسم حواف مخطط الأسبقية وأعطِ ترتيبًا متسلسلًا إن وُجد."
+   },
+   "ans": {
+    "en": "S3 has edges T1->T2, T2->T3, T3->T1 (a cycle): not serializable. S4 has T1->T2, T2->T3, T1->T3 (no cycle): serializable as T1, T2, T3.",
+    "ar": "في S3 الحواف T1->T2 وT2->T3 وT3->T1 (دورة): غير قابلة للتسلسل. وفي S4 الحواف T1->T2 وT2->T3 وT1->T3 (بلا دورة): قابلة للتسلسل بالترتيب T1 ثم T2 ثم T3."
+   },
+   "sol": [
+    {
+     "en": "Conflicts need the same item and at least one write. On x: r1(x) before w2(x) gives T1->T2. On y: w2(y) before r3(y) gives T2->T3.",
+     "ar": "التعارض يحتاج العنصر نفسه وكتابة واحدة على الأقل. على x: r1(x) قبل w2(x) تعطي T1->T2. وعلى y: w2(y) قبل r3(y) تعطي T2->T3."
+    },
+    {
+     "en": "S3 on z: w3(z) comes before w1(z), giving T3->T1. The graph T1->T2->T3->T1 is a cycle: not conflict-serializable.",
+     "ar": "في S3 على z: w3(z) قبل w1(z) فتعطي T3->T1. المخطط T1->T2->T3->T1 دورة: غير قابل للتسلسل بالتعارض."
+    },
+    {
+     "en": "S4 on z: w1(z) comes before w3(z), giving T1->T3. Edges T1->T2, T2->T3, T1->T3 have no cycle.",
+     "ar": "في S4 على z: w1(z) قبل w3(z) فتعطي T1->T3. الحواف T1->T2 وT2->T3 وT1->T3 بلا دورة."
+    },
+    {
+     "en": "A topological order of the graph is T1, T2, T3, so S4 is equivalent to running T1, then T2, then T3.",
+     "ar": "الترتيب الطوبولوجي للمخطط هو T1 ثم T2 ثم T3 فـ S4 تكافئ تنفيذ T1 ثم T2 ثم T3."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "Use Dept2 = (1,CS), (2,Math) and Stu2 = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21) as in the lesson (dname NOT NULL UNIQUE, age CHECK (age >= 16), did REFERENCES Dept2, foreign keys on). For each statement say accepted or rejected and why: (a) INSERT INTO Stu2 VALUES (4,'Huda',9,23) (b) INSERT INTO Stu2 (sid, name) VALUES (4,'Huda') (c) INSERT INTO Stu2 VALUES (4,'Huda',2,12) (d) INSERT INTO Dept2 VALUES (3,'CS') (e) DELETE FROM Dept2 WHERE did = 1",
+    "ar": "استعمل Dept2 = (1,CS), (2,Math) وStu2 = (1,Ali,1,20), (2,Sara,1,22), (3,Omar,2,21) كما في الدرس (dname NOT NULL UNIQUE وage CHECK (age >= 16) وdid REFERENCES Dept2 والمفاتيح الأجنبية مفعّلة). لكل جملة قل مقبولة أو مرفوضة ولماذا: (أ) INSERT INTO Stu2 VALUES (4,'Huda',9,23) (ب) INSERT INTO Stu2 (sid, name) VALUES (4,'Huda') (ج) INSERT INTO Stu2 VALUES (4,'Huda',2,12) (د) INSERT INTO Dept2 VALUES (3,'CS') (هـ) DELETE FROM Dept2 WHERE did = 1"
+   },
+   "ans": {
+    "en": "Only (b) is accepted; (a), (c), (d), (e) are rejected.",
+    "ar": "المقبولة (ب) فقط؛ أما (أ) و(ج) و(د) و(هـ) فمرفوضة."
+   },
+   "sol": [
+    {
+     "en": "(a) rejected: department 9 does not exist (foreign key).",
+     "ar": "(أ) مرفوضة: القسم 9 غير موجود (مفتاح أجنبي)."
+    },
+    {
+     "en": "(b) accepted: did is NULL (allowed) and age is NULL, so the CHECK is UNKNOWN, which passes.",
+     "ar": "(ب) مقبولة: did يساوي NULL (مسموح) وage يساوي NULL فـ CHECK يساوي UNKNOWN وهو يمرّ."
+    },
+    {
+     "en": "(c) rejected: age 12 is below 16, so CHECK is FALSE.",
+     "ar": "(ج) مرفوضة: العمر 12 أقل من 16 فـ CHECK خاطئ."
+    },
+    {
+     "en": "(d) rejected: the name CS already exists in a UNIQUE column.",
+     "ar": "(د) مرفوضة: الاسم CS موجود في عمود UNIQUE."
+    },
+    {
+     "en": "(e) rejected: Ali and Sara still reference department 1 and the default action refuses the delete.",
+     "ar": "(هـ) مرفوضة: ما زال Ali وSara يشيران إلى القسم 1 والإجراء الافتراضي يرفض الحذف."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Sets and basic logic: sets, subsets, union, intersection, difference and true/false/unknown reasoning, which underlie relations, algebra and WHERE conditions.",
+    "ar": "المجموعات والمنطق الأساسي: المجموعات والاتحاد والتقاطع والفرق والتفكير بصح/خطأ/مجهول، وهي أساس العلاقات والجبر وشروط WHERE."
+   },
+   {
+    "en": "Basic programming and data structures: arrays, trees and hash tables, which explain how indexes and storage work.",
+    "ar": "البرمجة الأساسية وهياكل البيانات: المصفوفات والأشجار وجداول التجزئة، وهي تفسر عمل الفهارس والتخزين."
+   }
+  ],
+  "after": [
+   {
+    "en": "Advanced SQL and query optimisation: window functions, views, stored procedures, query plans and cost-based optimisation.",
+    "ar": "SQL المتقدمة وتحسين الاستعلامات: دوال النوافذ والعروض والإجراءات المخزنة وخطط الاستعلام والتحسين المبني على الكلفة."
+   },
+   {
+    "en": "Transaction processing and recovery in depth, distributed databases, NoSQL systems and data warehousing.",
+    "ar": "معالجة المعاملات والاسترجاع بتعمق وقواعد البيانات الموزعة وأنظمة NoSQL ومستودعات البيانات."
+   },
+   {
+    "en": "Application development: using a database from code through drivers and ORMs, and database security.",
+    "ar": "تطوير التطبيقات: استعمال قاعدة البيانات من الشيفرة عبر المشغّلات وأدوات ORM وأمن قواعد البيانات."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Write a query from a verbal description over two or three tables: join the tables, filter with WHERE, group, filter groups with HAVING, then sort. Check: which clause filters rows and which filters groups?",
+   "ar": "كتابة استعلام من وصف لفظي على جدولين أو ثلاثة: ربط الجداول ثم التصفية بـ WHERE ثم التجميع ثم تصفية المجموعات بـ HAVING ثم الفرز. تحقق: أي عبارة تصفّي الصفوف وأيها تصفّي المجموعات؟"
+  },
+  {
+   "en": "Predict the output of a given query on a small table that contains NULL: comparisons with NULL, COUNT(*) versus COUNT(column), NOT IN with NULL, LEFT JOIN with COUNT.",
+   "ar": "توقع ناتج استعلام معطى على جدول صغير فيه NULL: المقارنات مع NULL وCOUNT(*) مقابل COUNT(عمود) وNOT IN مع NULL وLEFT JOIN مع COUNT."
+  },
+  {
+   "en": "Convert an ER description (entities, keys, cardinalities, a weak entity, a multivalued attribute) into tables with primary and foreign keys, and say how many tables result.",
+   "ar": "تحويل وصف ER (كيانات ومفاتيح وكاردينالية وكيان ضعيف وخاصية متعددة القيم) إلى جداول بمفاتيح أساسية وأجنبية وتحديد عدد الجداول الناتجة."
+  },
+  {
+   "en": "Given attributes and FDs: compute closures, find all candidate keys, name the highest normal form with the violating FD, and decompose to 3NF or BCNF losslessly.",
+   "ar": "بمعلومية الخصائص والاعتماديات: احسب الإغلاقات وأوجد كل المفاتيح المرشحة وسمِّ أعلى شكل طبيعي مع الاعتمادية المخالفة وفكّك إلى 3NF أو BCNF دون فقد."
+  },
+  {
+   "en": "Translate between relational algebra and SQL: selection and projection, joins, set operations, and division written with double NOT EXISTS.",
+   "ar": "الترجمة بين الجبر العلائقي وSQL: الاختيار والإسقاط والربط وعمليات المجموعات والقسمة المكتوبة بـ NOT EXISTS مزدوجة."
+  },
+  {
+   "en": "Given a schedule of reads and writes by several transactions: draw the precedence graph, decide conflict-serializability and give a serial order; or identify lost update and dirty read.",
+   "ar": "بمعلومية جدولة قراءات وكتابات لعدة معاملات: ارسم مخطط الأسبقية وحدد قابلية التسلسل بالتعارض وأعطِ ترتيبًا متسلسلًا؛ أو حدد التحديث الضائع والقراءة غير المثبتة."
+  },
+  {
+   "en": "Say which statements violate which constraints (PRIMARY KEY, UNIQUE, NOT NULL, CHECK, FOREIGN KEY) and what ON DELETE CASCADE or SET NULL does to the children.",
+   "ar": "حدد أي الجمل تخرق أي قيد (PRIMARY KEY وUNIQUE وNOT NULL وCHECK وFOREIGN KEY) وماذا يفعل ON DELETE CASCADE أو SET NULL بالأبناء."
+  },
+  {
+   "en": "Choose indexes for a set of queries: which columns and in which order, which queries cannot use the index (function on column, leading wildcard, wrong prefix), and the cost on writes.",
+   "ar": "اختيار فهارس لمجموعة استعلامات: أي الأعمدة وبأي ترتيب وأي الاستعلامات لا يستطيع استعمال الفهرس (دالة على العمود أو رمز بدل في البداية أو بادئة خاطئة) وكلفة ذلك على الكتابة."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Clause order written: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY. Evaluated: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.",
+   "ar": "ترتيب الكتابة: SELECT وFROM وWHERE وGROUP BY وHAVING وORDER BY. ترتيب التقييم: FROM وWHERE وGROUP BY وHAVING وSELECT وORDER BY."
+  },
+  {
+   "en": "NULL: comparisons give UNKNOWN; test with IS NULL. COUNT(*) counts rows, COUNT(col) skips NULL, aggregates ignore NULL.",
+   "ar": "NULL: المقارنات تعطي UNKNOWN؛ اختبر بـ IS NULL. COUNT(*) تعدّ الصفوف وCOUNT(col) تتخطى NULL والدوال التجميعية تتجاهل NULL."
+  },
+  {
+   "en": "WHERE filters rows before grouping; HAVING filters groups after; aggregates are not allowed in WHERE.",
+   "ar": "WHERE تصفّي الصفوف قبل التجميع وHAVING تصفّي المجموعات بعده ولا تجوز الدوال التجميعية في WHERE."
+  },
+  {
+   "en": "Joins: INNER keeps matches; LEFT keeps all left rows with NULLs; no ON means m x n rows; count right-side column after LEFT JOIN.",
+   "ar": "الربط: INNER يُبقي المطابقات وLEFT يُبقي كل صفوف اليسار مع NULL وغياب ON يعني m × n صفًا؛ وعدّ عمود الجهة اليمنى بعد LEFT JOIN."
+  },
+  {
+   "en": "NOT IN fails if the list has NULL; prefer NOT EXISTS for 'has no matching row'.",
+   "ar": "NOT IN تفشل إن احتوت القائمة NULL؛ فضّل NOT EXISTS لعبارة (لا يوجد صف مطابق)."
+  },
+  {
+   "en": "Keys: superkey unique; candidate key minimal superkey; primary key chosen, not NULL; foreign key references a key, may repeat, may be NULL.",
+   "ar": "المفاتيح: الفائق فريد؛ والمرشح فائق أصغري؛ والأساسي مختار وغير NULL؛ والأجنبي يشير إلى مفتاح ويجوز أن يتكرر وأن يكون NULL."
+  },
+  {
+   "en": "One candidate key of size $k$ in $n$ attributes gives $2^{n-k}$ superkeys.",
+   "ar": "مفتاح مرشح واحد حجمه $k$ في $n$ خاصية يعطي $2^{n-k}$ مفتاحًا فائقًا."
+  },
+  {
+   "en": "ER mapping: entity to table; 1:N key on the N side; M:N new table with composite key; multivalued attribute new table; weak entity key = owner key + partial key.",
+   "ar": "تحويل ER: كيان إلى جدول؛ 1:N المفتاح في جهة N؛ M:N جدول جديد بمفتاح مركب؛ الخاصية متعددة القيم جدول جديد؛ مفتاح الكيان الضعيف = مفتاح المالك + مفتاح جزئي."
+  },
+  {
+   "en": "Constraints: CHECK passes when the result is UNKNOWN (NULL); ON DELETE: no action refuses, CASCADE deletes children, SET NULL clears the key; UPDATE and DELETE without WHERE hit every row.",
+   "ar": "القيود: CHECK يمرّ حين تكون النتيجة UNKNOWN (NULL)؛ ON DELETE: no action يرفض وCASCADE يحذف الأبناء وSET NULL يمسح المفتاح؛ وUPDATE وDELETE بلا WHERE تصيبان كل صف."
+  },
+  {
+   "en": "Algebra: $\\sigma$ rows, $\\pi$ columns (removes duplicates), $\\bowtie$ join, $\\cup, \\cap, -$ need compatible relations; division = 'for all'.",
+   "ar": "الجبر: $\\sigma$ للصفوف و$\\pi$ للأعمدة (تحذف التكرار) و$\\bowtie$ للربط و$\\cup, \\cap, -$ تحتاج علاقات متوافقة والقسمة = (لكل)."
+  },
+  {
+   "en": "Closure $X^{+}$: add $R$ whenever $L \\to R$ and $L$ is inside the set. Superkey iff $X^{+}$ is everything. Attributes never on a right side are in every key.",
+   "ar": "الإغلاق $X^{+}$: أضف $R$ كلما كانت $L \\to R$ و$L$ داخل المجموعة. مفتاح فائق إذا وفقط إذا كان $X^{+}$ كل الخصائص. والخصائص التي لا تظهر في طرف أيمن في كل مفتاح."
+  },
+  {
+   "en": "2NF: no partial dependency on a key. 3NF: X is a superkey or A is prime. BCNF: X is a superkey. Lossless split: shared attributes are a superkey of one piece.",
+   "ar": "2NF: لا اعتمادية جزئية على مفتاح. 3NF: X مفتاح فائق أو A أولية. BCNF: X مفتاح فائق. التفكيك دون فقد: الخصائص المشتركة مفتاح لإحدى القطعتين."
+  },
+  {
+   "en": "ACID: Atomicity all-or-nothing, Consistency valid state to valid state, Isolation as if serial, Durability survives crashes. Use BEGIN ... COMMIT or ROLLBACK.",
+   "ar": "ACID: الذرية الكل أو لا شيء، الاتساق من حالة صالحة إلى صالحة، العزل كأنها متسلسلة، الديمومة تنجو من الأعطال. استعمل BEGIN ... COMMIT أو ROLLBACK."
+  },
+  {
+   "en": "Conflict-serializable iff the precedence graph (edge $T_i \\to T_j$ for an earlier conflicting operation) has no cycle.",
+   "ar": "قابلة للتسلسل بالتعارض إذا وفقط إذا لم يكن في مخطط الأسبقية (حافة $T_i \\to T_j$ لعملية متعارضة سابقة) دورة."
+  },
+  {
+   "en": "Index: B-tree height $\\approx \\lceil \\log_f N \\rceil$; helps equality, ranges, joins, ORDER BY; composite index needs the leftmost prefix; a function on the column blocks it; costs write speed and space.",
+   "ar": "الفهرس: ارتفاع B-tree $\\approx \\lceil \\log_f N \\rceil$؛ يفيد المساواة والمجالات والربط وORDER BY؛ والمركب يحتاج البادئة اليسرى؛ والدالة على العمود تعطله؛ ويكلّف سرعة الكتابة والمساحة."
+  }
+ ]
+}

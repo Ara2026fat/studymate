@@ -1,0 +1,2460 @@
+{
+ "id": "g_phys1",
+ "v": 1,
+ "title": {
+  "en": "General Physics 1 (Mechanics)",
+  "ar": "الفيزياء العامة 1 (الميكانيكا)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Mechanics is the first science where you learn to predict the future: given how things are now and the forces acting, you can compute where they will be later. Every later engineering subject (statics, dynamics, fluids, machines, control) is built on the handful of ideas in this course.",
+    "ar": "الميكانيكا هي أول علم تتعلم فيه التنبؤ بالمستقبل: إذا عرفت الحالة الحالية والقوى المؤثرة فيمكنك حساب موضع الجسم لاحقًا. وكل المواد الهندسية اللاحقة (الستاتيكا والديناميكا والموائع والآلات والتحكم) مبنية على الأفكار القليلة في هذا المقرر."
+   },
+   {
+    "en": "The course also trains a habit more valuable than any formula: draw the situation, choose axes, list what is known, pick the principle (Newton's second law, energy, or momentum), solve symbolically, then check units and plausibility.",
+    "ar": "ويدرّبك المقرر أيضًا على عادة أنفع من أي قانون: ارسم الموقف، واختر المحاور، وسجّل المعلوم، واختر المبدأ (القانون الثاني لنيوتن أو الطاقة أو الزخم)، وحلّ رمزيًا، ثم تحقق من الوحدات ومعقولية الجواب."
+   }
+  ],
+  "where": [
+   {
+    "en": "Braking distances and crash safety (kinematics, friction, momentum), roller coasters and loops (circular motion, energy), cranes and lifts (work, power, torque), car engines and wheels (rotation), satellites and GPS (gravitation), ballistics and sports (projectiles).",
+    "ar": "مسافات الفرملة وسلامة التصادم (الحركة والاحتكاك والزخم)، والأفعوانيات والحلقات الرأسية (الحركة الدائرية والطاقة)، والرافعات والمصاعد (الشغل والقدرة والعزم)، ومحركات السيارات وعجلاتها (الدوران)، والأقمار الصناعية (الجاذبية)، والمقذوفات والرياضة."
+   },
+   {
+    "en": "In industry the same ideas size pumps, motors, brakes, flywheels and supports. In this pack we use $g=9.81\\text{ m/s}^2$ near Earth's surface and neglect air resistance unless a problem says otherwise.",
+    "ar": "وفي الصناعة تُستخدم الأفكار نفسها لاختيار أحجام المضخات والمحركات والمكابح والحدّافات (flywheels) والركائز. في هذه الحزمة نستخدم $g=9.81\\text{ m/s}^2$ قرب سطح الأرض ونهمل مقاومة الهواء ما لم يُذكر غير ذلك."
+   }
+  ],
+  "journey": [
+   {
+    "en": "The order is deliberate. Units and vectors give you the language. Kinematics describes motion without asking why. Newton's laws and friction explain why, and circular motion is Newton's second law with a curved path.",
+    "ar": "الترتيب مقصود. الوحدات والمتجهات تعطيك اللغة. والكينماتيكا (kinematics) تصف الحركة دون السؤال عن سببها. وقوانين نيوتن والاحتكاك تفسّر السبب، والحركة الدائرية هي القانون الثاني لنيوتن على مسار منحنٍ."
+   },
+   {
+    "en": "Next, work and energy give a shortcut that avoids tracking forces moment by moment\\; momentum handles collisions\\; rotation extends everything to spinning bodies\\; gravitation closes the course by applying Newton's laws to planets and satellites.",
+    "ar": "بعد ذلك يعطيك الشغل والطاقة طريقًا مختصرًا لا يتتبع القوى لحظة بلحظة، ويعالج الزخم التصادمات، ويمدّ الدوران كل ما سبق إلى الأجسام الدوّارة، وتختتم الجاذبية المقرر بتطبيق قوانين نيوتن على الكواكب والأقمار."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Units and vectors → needed to describe every quantity → used in all later topics",
+   "ar": "الوحدات والمتجهات → لازمة لوصف كل كمية → تُستخدم في كل المواضيع اللاحقة"
+  },
+  {
+   "en": "Kinematics (1D, 2D) → describes position, velocity, acceleration → leads to projectiles",
+   "ar": "الكينماتيكا (بُعد واحد وبعدان) → تصف الموضع والسرعة والتسارع → تقود إلى المقذوفات"
+  },
+  {
+   "en": "Projectiles → independent x and y motion with $a_y=-g$ → leads to Newton's laws (the cause of acceleration)",
+   "ar": "المقذوفات → حركة x و y مستقلتان مع $a_y=-g$ → تقود إلى قوانين نيوتن (سبب التسارع)"
+  },
+  {
+   "en": "Newton's laws + free-body diagrams → $\\sum\\vec F=m\\vec a$ → needs friction models → leads to circular motion",
+   "ar": "قوانين نيوتن ومخططات الجسم الحر → $\\sum\\vec F=m\\vec a$ → تحتاج نماذج الاحتكاك → تقود إلى الحركة الدائرية"
+  },
+  {
+   "en": "Circular motion → centripetal force $mv^2/r$ → leads to work and energy",
+   "ar": "الحركة الدائرية → قوة مركزية $mv^2/r$ → تقود إلى الشغل والطاقة"
+  },
+  {
+   "en": "Work and kinetic energy → $W_{net}=\\Delta K$ → needs potential energy → leads to conservation of energy",
+   "ar": "الشغل والطاقة الحركية → $W_{net}=\\Delta K$ → تحتاج طاقة الوضع → تقود إلى حفظ الطاقة"
+  },
+  {
+   "en": "Conservation of energy → shortcut for speeds and heights → complemented by momentum for collisions",
+   "ar": "حفظ الطاقة → اختصار للسرعات والارتفاعات → يكمّله الزخم في التصادمات"
+  },
+  {
+   "en": "Momentum and collisions → conserved when no external net force → leads to rotation (angular analogue)",
+   "ar": "الزخم والتصادمات → محفوظ عند انعدام القوة الخارجية → يقود إلى الدوران (النظير الزاوي)"
+  },
+  {
+   "en": "Rotation and torque → $\\tau=I\\alpha$ → leads to gravitation, where orbits are circular motion under a gravitational force",
+   "ar": "الدوران والعزم → $\\tau=I\\alpha$ → يقود إلى الجاذبية حيث تكون المدارات حركة دائرية تحت قوة جذب"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Units, Dimensions and Vectors",
+    "ar": "الوحدات والأبعاد والمتجهات (Units, Dimensions and Vectors)"
+   },
+   "idea": [
+    {
+     "en": "Every physical quantity is a number times a unit. We use the SI system: metre (m), kilogram (kg), second (s). Other units are built from these, for example the newton $1\\text{ N}=1\\text{ kg m/s}^2$ and the joule $1\\text{ J}=1\\text{ N m}$.",
+     "ar": "كل كمية فيزيائية هي عدد مضروب في وحدة. نستخدم النظام الدولي SI: المتر (m) والكيلوغرام (kg) والثانية (s). وتُشتق الوحدات الأخرى منها، مثل النيوتن $1\\text{ N}=1\\text{ kg m/s}^2$ والجول $1\\text{ J}=1\\text{ N m}$."
+    },
+    {
+     "en": "A scalar has only size (mass, time, energy). A vector has size and direction (displacement, velocity, force). Vectors are added tip-to-tail, but in calculations we add them component by component.",
+     "ar": "الكمية القياسية (scalar) لها مقدار فقط (الكتلة والزمن والطاقة). أما المتجه (vector) فله مقدار واتجاه (الإزاحة والسرعة والقوة). تُجمع المتجهات رأسًا بذيل، لكن في الحسابات نجمعها مركّبة مركّبة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "A vector of magnitude $A$ at angle $\\theta$ from the +x axis has components $A_x=A\\cos\\theta$, $A_y=A\\sin\\theta$. The sum $\\vec R=\\vec A+\\vec B$ has $R_x=A_x+B_x$, $R_y=A_y+B_y$, magnitude $R=\\sqrt{R_x^2+R_y^2}$ and direction $\\theta=\\operatorname{atan2}(R_y,R_x)$.",
+     "ar": "المتجه الذي مقداره $A$ ويصنع زاوية $\\theta$ مع محور x الموجب مركّبتاه $A_x=A\\cos\\theta$ و $A_y=A\\sin\\theta$. ولمجموع $\\vec R=\\vec A+\\vec B$ المركّبتان $R_x=A_x+B_x$ و $R_y=A_y+B_y$ والمقدار $R=\\sqrt{R_x^2+R_y^2}$ والاتجاه $\\theta=\\operatorname{atan2}(R_y,R_x)$."
+    },
+    {
+     "en": "Dot product: $\\vec A\\cdot\\vec B=AB\\cos\\phi=A_xB_x+A_yB_y$ (a scalar). Cross product magnitude: $|\\vec A\\times\\vec B|=AB\\sin\\phi$ (direction by the right-hand rule). Only quantities with the same dimensions can be added or equated.",
+     "ar": "الضرب النقطي: $\\vec A\\cdot\\vec B=AB\\cos\\phi=A_xB_x+A_yB_y$ (كمية قياسية). مقدار الضرب الاتجاهي: $|\\vec A\\times\\vec B|=AB\\sin\\phi$ (والاتجاه بقاعدة اليد اليمنى). ولا يجوز جمع أو مساواة إلا الكميات ذات الأبعاد نفسها."
+    }
+   ],
+   "why": [
+    {
+     "en": "The x and y directions are perpendicular, so a vector's x-part and y-part do not affect each other. That is why we can add the x-parts separately from the y-parts. The cosine in the dot product measures how much of one vector lies along the other.",
+     "ar": "اتجاها x و y متعامدان، فلا يؤثر جزء المتجه في x على جزئه في y. لذلك يمكن جمع أجزاء x بمعزل عن أجزاء y. أما جيب التمام في الضرب النقطي فيقيس مقدار ما يقع من أحد المتجهين على امتداد الآخر."
+    },
+    {
+     "en": "Unit checking works because a physical law must hold in any unit system. If both sides of an equation do not reduce to the same units, the equation is wrong, whatever the numbers say.",
+     "ar": "ويعمل فحص الوحدات لأن القانون الفيزيائي يجب أن يصح في أي نظام وحدات. فإذا لم تختزل طرفا المعادلة إلى الوحدات نفسها فالمعادلة خاطئة مهما كانت الأرقام."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A car travels at 72 km/h. Express this speed in m/s and find the distance covered in 5.0 s at this constant speed.",
+      "ar": "تسير سيارة بسرعة 72 km/h. عبّر عن السرعة بوحدة m/s وأوجد المسافة المقطوعة في 5.0 s بسرعة ثابتة."
+     },
+     "steps": [
+      {
+       "en": "Write the conversion factors: $1\\text{ km}=1000\\text{ m}$ and $1\\text{ h}=3600\\text{ s}$.",
+       "ar": "اكتب معاملات التحويل: $1\\text{ km}=1000\\text{ m}$ و $1\\text{ h}=3600\\text{ s}$."
+      },
+      {
+       "en": "Convert: $72\\,\\dfrac{\\text{km}}{\\text{h}}\\times\\dfrac{1000\\text{ m}}{1\\text{ km}}\\times\\dfrac{1\\text{ h}}{3600\\text{ s}}=20\\text{ m/s}$.",
+       "ar": "حوّل: $72\\,\\dfrac{\\text{km}}{\\text{h}}\\times\\dfrac{1000\\text{ m}}{1\\text{ km}}\\times\\dfrac{1\\text{ h}}{3600\\text{ s}}=20\\text{ m/s}$."
+      },
+      {
+       "en": "Constant speed means $d=vt$.",
+       "ar": "السرعة ثابتة إذن $d=vt$."
+      },
+      {
+       "en": "Substitute: $d=20\\text{ m/s}\\times5.0\\text{ s}=100\\text{ m}$\\; the seconds cancel, leaving metres.",
+       "ar": "بالتعويض نحصل على: $d=20\\text{ m/s}\\times5.0\\text{ s}=100\\text{ m}$؛ تُختزل الثواني فتبقى الأمتار."
+      }
+     ],
+     "ans": {
+      "en": "$20\\text{ m/s}$ and $100\\text{ m}$.",
+      "ar": "$20\\text{ m/s}$ و $100\\text{ m}$."
+     }
+    },
+    {
+     "q": {
+      "en": "Vector $\\vec A$ has magnitude 10 m at $30^\\circ$ from +x. Vector $\\vec B$ has magnitude 6 m at $120^\\circ$ from +x. Find the magnitude and direction of $\\vec R=\\vec A+\\vec B$.",
+      "ar": "المتجه $\\vec A$ مقداره 10 m ويصنع $30^\\circ$ مع +x، والمتجه $\\vec B$ مقداره 6 m ويصنع $120^\\circ$ مع +x. أوجد مقدار واتجاه $\\vec R=\\vec A+\\vec B$."
+     },
+     "steps": [
+      {
+       "en": "Components of A: $A_x=10\\cos30^\\circ=8.660\\text{ m}$, $A_y=10\\sin30^\\circ=5.000\\text{ m}$.",
+       "ar": "مركّبتا A: $A_x=10\\cos30^\\circ=8.660\\text{ m}$ و $A_y=10\\sin30^\\circ=5.000\\text{ m}$."
+      },
+      {
+       "en": "Components of B: $B_x=6\\cos120^\\circ=-3.000\\text{ m}$, $B_y=6\\sin120^\\circ=5.196\\text{ m}$.",
+       "ar": "مركّبتا B: $B_x=6\\cos120^\\circ=-3.000\\text{ m}$ و $B_y=6\\sin120^\\circ=5.196\\text{ m}$."
+      },
+      {
+       "en": "Add by component: $R_x=8.660-3.000=5.660\\text{ m}$ and $R_y=5.000+5.196=10.196\\text{ m}$.",
+       "ar": "اجمع بالمركّبات: $R_x=8.660-3.000=5.660\\text{ m}$ و $R_y=5.000+5.196=10.196\\text{ m}$."
+      },
+      {
+       "en": "Magnitude: $R=\\sqrt{5.660^2+10.196^2}=11.66\\text{ m}$.",
+       "ar": "مقدار المحصّلة: $R=\\sqrt{5.660^2+10.196^2}=11.66\\text{ m}$."
+      },
+      {
+       "en": "Direction: $\\theta=\\tan^{-1}(10.196/5.660)=61.0^\\circ$ above +x (first quadrant, both components positive).",
+       "ar": "أما الاتجاه فهو: $\\theta=\\tan^{-1}(10.196/5.660)=61.0^\\circ$ فوق +x (الربع الأول لأن المركّبتين موجبتان)."
+      }
+     ],
+     "ans": {
+      "en": "$R=11.7\\text{ m}$ at $61.0^\\circ$ from +x.",
+      "ar": "$R=11.7\\text{ m}$ بزاوية $61.0^\\circ$ عن +x."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Adding vector magnitudes: $10+6=16$ m.",
+      "ar": "جمع مقادير المتجهات: $10+6=16$ m."
+     },
+     "cause": {
+      "en": "Treating vectors like ordinary numbers and forgetting direction.",
+      "ar": "التعامل مع المتجهات كأعداد عادية ونسيان الاتجاه."
+     },
+     "right": {
+      "en": "Add components. The magnitude of the sum is at most $A+B$, with equality only for parallel vectors.",
+      "ar": "اجمع المركّبات. مقدار المجموع لا يزيد عن $A+B$ ويساويه فقط إذا كان المتجهان متوازيين."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Converting $72$ km/h by dividing by 1000 only, giving $0.072$ m/s.",
+      "ar": "تحويل 72 km/h بالقسمة على 1000 فقط فينتج $0.072$ m/s."
+     },
+     "cause": {
+      "en": "Converting the length unit but forgetting the hour.",
+      "ar": "تحويل وحدة الطول ونسيان تحويل الساعة."
+     },
+     "right": {
+      "en": "Convert every unit: divide by 3.6 to go from km/h to m/s.",
+      "ar": "حوّل كل وحدة: اقسم على 3.6 للانتقال من km/h إلى m/s."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Calculator left in radian mode by accident, so $\\cos30^\\circ$ comes out as $0.154$.",
+      "ar": "آلة حاسبة مضبوطة على نمط الراديان بالخطأ، فيظهر $\\cos30^\\circ$ مساويًا $0.154$."
+     },
+     "cause": {
+      "en": "Not checking the angle mode before computing.",
+      "ar": "عدم التحقق من نمط الزاوية قبل الحساب."
+     },
+     "right": {
+      "en": "Check: $\\cos30^\\circ$ must be $0.866$. Use degree mode for angles given in degrees.",
+      "ar": "تحقق: يجب أن يكون $\\cos30^\\circ=0.866$. استخدم نمط الدرجات للزوايا المعطاة بالدرجات."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "One-Dimensional Kinematics",
+    "ar": "الكينماتيكا في بُعد واحد (One-Dimensional Kinematics)"
+   },
+   "idea": [
+    {
+     "en": "Kinematics describes motion without asking what causes it. Position $x$ tells where\\; velocity $v=dx/dt$ tells how fast and which way\\; acceleration $a=dv/dt$ tells how the velocity changes.",
+     "ar": "الكينماتيكا تصف الحركة دون السؤال عن سببها. الموضع $x$ يخبر أين الجسم، والسرعة المتجهة $v=dx/dt$ تخبر عن سرعته واتجاهه، والتسارع $a=dv/dt$ يخبر كيف تتغير السرعة."
+    },
+    {
+     "en": "Sign carries direction: choose a positive direction first, and a negative velocity simply means moving the other way. Free fall near Earth is motion with constant acceleration $g=9.81\\text{ m/s}^2$ downward.",
+     "ar": "الإشارة تحمل الاتجاه: اختر اتجاهًا موجبًا أولًا، والسرعة السالبة تعني الحركة في الاتجاه المعاكس. والسقوط الحر قرب الأرض حركة بتسارع ثابت $g=9.81\\text{ m/s}^2$ نحو الأسفل."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For CONSTANT acceleration only: $v=v_0+at$, $\\;x=x_0+v_0t+\\tfrac12at^2$, $\\;v^2=v_0^2+2a(x-x_0)$, $\\;x-x_0=\\tfrac12(v_0+v)t$.",
+     "ar": "للتسارع الثابت فقط: $v=v_0+at$ و $x=x_0+v_0t+\\tfrac12at^2$ و $v^2=v_0^2+2a(x-x_0)$ و $x-x_0=\\tfrac12(v_0+v)t$."
+    },
+    {
+     "en": "If acceleration varies, integrate: $v=v_0+\\int a\\,dt$ and $x=x_0+\\int v\\,dt$. Slope of the $x$-$t$ graph is $v$\\; slope of the $v$-$t$ graph is $a$\\; area under the $v$-$t$ graph is displacement. In free fall take $a=-g$ with up positive.",
+     "ar": "إذا تغيّر التسارع فاستخدم التكامل: $v=v_0+\\int a\\,dt$ و $x=x_0+\\int v\\,dt$. ميل منحنى $x$-$t$ هو $v$، وميل منحنى $v$-$t$ هو $a$، والمساحة تحت منحنى $v$-$t$ هي الإزاحة. وفي السقوط الحر خذ $a=-g$ والأعلى موجب."
+    }
+   ],
+   "why": [
+    {
+     "en": "Constant acceleration means velocity changes by the same amount each second, so velocity is a straight line in time and the average velocity is $(v_0+v)/2$. Multiplying by $t$ gives the displacement\\; eliminating $t$ between the equations gives $v^2=v_0^2+2a\\Delta x$.",
+     "ar": "التسارع الثابت يعني أن السرعة تتغير بالمقدار نفسه كل ثانية، فهي خط مستقيم مع الزمن ومتوسطها $(v_0+v)/2$. وضربه في $t$ يعطي الإزاحة، وحذف $t$ من المعادلتين يعطي $v^2=v_0^2+2a\\Delta x$."
+    },
+    {
+     "en": "Going up and down in free fall is one continuous motion with one constant acceleration, so a single set of equations covers the whole trip, including the turning point where $v=0$.",
+     "ar": "الصعود والهبوط في السقوط الحر حركة واحدة متصلة بتسارع ثابت واحد، لذا تغطي مجموعة المعادلات نفسها الرحلة كلها بما فيها نقطة الانعطاف حيث $v=0$."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A car moving at 25 m/s brakes with constant deceleration $5.0\\text{ m/s}^2$. Find the time to stop and the stopping distance.",
+      "ar": "سيارة تتحرك بسرعة 25 m/s تفرمل بتباطؤ ثابت $5.0\\text{ m/s}^2$. أوجد زمن التوقف ومسافة التوقف."
+     },
+     "steps": [
+      {
+       "en": "Choose the direction of motion as positive: $v_0=+25\\text{ m/s}$, $a=-5.0\\text{ m/s}^2$, final $v=0$.",
+       "ar": "اختر اتجاه الحركة موجبًا: $v_0=+25\\text{ m/s}$ و $a=-5.0\\text{ m/s}^2$ والسرعة النهائية $v=0$."
+      },
+      {
+       "en": "Time from $v=v_0+at$: $0=25-5.0t$, so $t=5.0\\text{ s}$.",
+       "ar": "الزمن من $v=v_0+at$: $0=25-5.0t$ إذن $t=5.0\\text{ s}$."
+      },
+      {
+       "en": "Distance from $v^2=v_0^2+2a\\Delta x$: $0=25^2+2(-5.0)\\Delta x$.",
+       "ar": "المسافة من $v^2=v_0^2+2a\\Delta x$: $0=25^2+2(-5.0)\\Delta x$."
+      },
+      {
+       "en": "Solve: $\\Delta x=625/10=62.5\\text{ m}$.",
+       "ar": "احسب: $\\Delta x=625/10=62.5\\text{ m}$."
+      },
+      {
+       "en": "Check with $\\Delta x=\\tfrac12(25+0)(5.0)=62.5\\text{ m}$. Doubling the speed would quadruple the distance.",
+       "ar": "تحقق: $\\Delta x=\\tfrac12(25+0)(5.0)=62.5\\text{ m}$. ومضاعفة السرعة تضاعف المسافة أربع مرات."
+      }
+     ],
+     "ans": {
+      "en": "$t=5.0\\text{ s}$, $\\Delta x=62.5\\text{ m}$.",
+      "ar": "$t=5.0\\text{ s}$ و $\\Delta x=62.5\\text{ m}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A ball is thrown straight up at 15 m/s from the ground ($g=9.81\\text{ m/s}^2$, no air resistance). Find the maximum height, the total time in the air, and the speed when it passes a height of 5.0 m.",
+      "ar": "تُقذف كرة رأسيًا لأعلى بسرعة 15 m/s من الأرض ($g=9.81\\text{ m/s}^2$ ودون مقاومة هواء). أوجد أقصى ارتفاع وزمن بقائها في الهواء وسرعتها عند مرورها بارتفاع 5.0 m."
+     },
+     "steps": [
+      {
+       "en": "Take up as positive: $v_0=+15\\text{ m/s}$, $a=-9.81\\text{ m/s}^2$, and $v=0$ at the top.",
+       "ar": "خذ الأعلى موجبًا: $v_0=+15\\text{ m/s}$ و $a=-9.81\\text{ m/s}^2$ و $v=0$ عند القمة."
+      },
+      {
+       "en": "Maximum height: $0=15^2-2(9.81)h$, so $h=225/19.62=11.47\\text{ m}$.",
+       "ar": "أقصى ارتفاع: $0=15^2-2(9.81)h$ إذن $h=225/19.62=11.47\\text{ m}$."
+      },
+      {
+       "en": "Total time: it returns to $y=0$, so $0=15t-\\tfrac12(9.81)t^2$, giving $t=2(15)/9.81=3.06\\text{ s}$.",
+       "ar": "الزمن الكلي: تعود إلى $y=0$ إذن $0=15t-\\tfrac12(9.81)t^2$ فينتج $t=2(15)/9.81=3.06\\text{ s}$."
+      },
+      {
+       "en": "Speed at $y=5.0\\text{ m}$: $v^2=15^2-2(9.81)(5.0)=126.9$.",
+       "ar": "السرعة عند $y=5.0\\text{ m}$: $v^2=15^2-2(9.81)(5.0)=126.9$."
+      },
+      {
+       "en": "So $|v|=11.3\\text{ m/s}$, the same going up and coming down (opposite signs).",
+       "ar": "إذن $|v|=11.3\\text{ m/s}$ صعودًا وهبوطًا (بإشارتين متعاكستين)."
+      }
+     ],
+     "ans": {
+      "en": "$h=11.5\\text{ m}$, $t=3.06\\text{ s}$, $|v|=11.3\\text{ m/s}$ at 5.0 m.",
+      "ar": "$h=11.5\\text{ m}$ و $t=3.06\\text{ s}$ و $|v|=11.3\\text{ m/s}$ عند 5.0 m."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $x=v_0t+\\tfrac12at^2$ when the acceleration changes with time.",
+      "ar": "استخدام $x=v_0t+\\tfrac12at^2$ عندما يتغير التسارع مع الزمن."
+     },
+     "cause": {
+      "en": "Memorising the formulas without their condition.",
+      "ar": "حفظ القوانين دون شرطها."
+     },
+     "right": {
+      "en": "These equations need constant $a$. For variable $a(t)$, integrate.",
+      "ar": "هذه المعادلات تتطلب $a$ ثابتًا. وإذا كان $a(t)$ متغيرًا فاستخدم التكامل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Saying the acceleration is zero at the top of a thrown ball because $v=0$ there.",
+      "ar": "القول إن التسارع صفر عند قمة مسار كرة مقذوفة لأن $v=0$ هناك."
+     },
+     "cause": {
+      "en": "Confusing zero velocity with zero acceleration.",
+      "ar": "الخلط بين سرعة صفرية وتسارع صفري."
+     },
+     "right": {
+      "en": "At the top $v=0$ for an instant but $a=-g$ still\\; velocity keeps changing.",
+      "ar": "عند القمة $v=0$ للحظة لكن $a=-g$ ما زال قائمًا؛ فالسرعة تواصل التغير."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Entering the braking deceleration as $+5.0\\text{ m/s}^2$ in the equations.",
+      "ar": "إدخال تباطؤ الفرملة كـ $+5.0\\text{ m/s}^2$ في المعادلات."
+     },
+     "cause": {
+      "en": "Not matching the sign of $a$ to the chosen positive direction.",
+      "ar": "عدم مطابقة إشارة $a$ مع الاتجاه الموجب المختار."
+     },
+     "right": {
+      "en": "If motion is positive and the car slows, $a$ is negative.",
+      "ar": "إذا كانت الحركة في الاتجاه الموجب وتباطأت السيارة فإن $a$ سالب."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Two-Dimensional Motion and Relative Velocity",
+    "ar": "الحركة في بعدين والسرعة النسبية (2D Motion and Relative Velocity)"
+   },
+   "idea": [
+    {
+     "en": "In two dimensions position, velocity and acceleration are vectors: $\\vec r=(x,y)$, $\\vec v=d\\vec r/dt$, $\\vec a=d\\vec v/dt$. The x motion and the y motion are independent of each other and are tied together only by time.",
+     "ar": "في بعدين يكون كلٌّ من الموضع والسرعة والتسارع متجهًا: $\\vec r=(x,y)$ و $\\vec v=d\\vec r/dt$ و $\\vec a=d\\vec v/dt$. حركة x وحركة y مستقلتان ولا يربطهما إلا الزمن."
+    },
+    {
+     "en": "Relative velocity asks: how does the motion look from a moving observer? A boat crossing a river, or a plane in wind, is the standard case.",
+     "ar": "السرعة النسبية تسأل: كيف تبدو الحركة لمراقب متحرك؟ والحالة المعتادة قارب يعبر نهرًا أو طائرة في مهب الريح."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Component by component: $v_x=dx/dt$, $v_y=dy/dt$, $a_x=dv_x/dt$, $a_y=dv_y/dt$. Speed is $|\\vec v|=\\sqrt{v_x^2+v_y^2}$. For constant acceleration apply the 1D equations to x and y separately.",
+     "ar": "مركّبة مركّبة: $v_x=dx/dt$ و $v_y=dy/dt$ و $a_x=dv_x/dt$ و $a_y=dv_y/dt$. السرعة العددية $|\\vec v|=\\sqrt{v_x^2+v_y^2}$. وللتسارع الثابت طبّق معادلات البعد الواحد على x و y كلٍّ على حدة."
+    },
+    {
+     "en": "Relative velocity (speeds much less than light): $\\vec v_{A/C}=\\vec v_{A/B}+\\vec v_{B/C}$, read as velocity of A relative to C equals A relative to B plus B relative to C. Example: boat relative to ground = boat relative to water + water relative to ground.",
+     "ar": "السرعة النسبية (للسرعات الأقل بكثير من سرعة الضوء): $\\vec v_{A/C}=\\vec v_{A/B}+\\vec v_{B/C}$، أي سرعة A بالنسبة إلى C تساوي سرعة A بالنسبة إلى B زائد سرعة B بالنسبة إلى C. مثال: القارب بالنسبة إلى الأرض = القارب بالنسبة إلى الماء + الماء بالنسبة إلى الأرض."
+    }
+   ],
+   "why": [
+    {
+     "en": "The independence of x and y comes from Newton's second law being a vector equation: a force along x changes only $v_x$. Relative velocity is just vector addition applied to displacements: in a short time the boat moves through the water and the water moves the boat.",
+     "ar": "استقلال x عن y ينبع من كون القانون الثاني لنيوتن معادلة متجهة: القوة على امتداد x تغيّر $v_x$ فقط. أما السرعة النسبية فهي جمع متجهات مطبّق على الإزاحات: في زمن قصير يتحرك القارب خلال الماء ويحمله الماء أيضًا."
+    },
+    {
+     "en": "Because time is shared, you solve one direction to find $t$ and use it in the other direction. This is the key move in nearly every 2D problem.",
+     "ar": "ولأن الزمن مشترك، تحلّ أحد الاتجاهين لإيجاد $t$ ثم تستخدمه في الاتجاه الآخر. وهذه هي الخطوة المفتاحية في كل مسائل البعدين تقريبًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A boat points its bow straight across a river 120 m wide and moves at 4.0 m/s relative to the water. The current is 3.0 m/s downstream. Find the crossing time, the downstream drift, and the speed relative to the bank.",
+      "ar": "يوجّه قارب مقدمته عموديًا لعبور نهر عرضه 120 m ويتحرك بسرعة 4.0 m/s بالنسبة إلى الماء، وتيار النهر 3.0 m/s مع المجرى. أوجد زمن العبور والانجراف مع التيار وسرعته بالنسبة إلى الضفة."
+     },
+     "steps": [
+      {
+       "en": "Let x be across the river and y downstream: $v_x=4.0\\text{ m/s}$ (boat), $v_y=3.0\\text{ m/s}$ (current).",
+       "ar": "لتكن x عبر النهر وy مع التيار: $v_x=4.0\\text{ m/s}$ (القارب) و $v_y=3.0\\text{ m/s}$ (التيار)."
+      },
+      {
+       "en": "The current does not help the crossing, so $t=120/4.0=30\\text{ s}$.",
+       "ar": "التيار لا يساعد في العبور، إذن $t=120/4.0=30\\text{ s}$."
+      },
+      {
+       "en": "Drift: $y=3.0\\times30=90\\text{ m}$ downstream.",
+       "ar": "الانجراف: $y=3.0\\times30=90\\text{ m}$ مع التيار."
+      },
+      {
+       "en": "Speed relative to the bank: $\\sqrt{4.0^2+3.0^2}=5.0\\text{ m/s}$.",
+       "ar": "السرعة بالنسبة إلى الضفة: $\\sqrt{4.0^2+3.0^2}=5.0\\text{ m/s}$."
+      },
+      {
+       "en": "Check: $5.0\\times30=150\\text{ m}=\\sqrt{120^2+90^2}$ travelled along the path.",
+       "ar": "تحقق: $5.0\\times30=150\\text{ m}=\\sqrt{120^2+90^2}$ هي المسافة على المسار."
+      }
+     ],
+     "ans": {
+      "en": "$t=30\\text{ s}$, drift $90\\text{ m}$, ground speed $5.0\\text{ m/s}$.",
+      "ar": "$t=30\\text{ s}$ والانجراف $90\\text{ m}$ والسرعة بالنسبة إلى الأرض $5.0\\text{ m/s}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A particle has position $\\vec r(t)=\\big(2t^2\\big)\\hat\\imath+\\big(4t-t^3\\big)\\hat\\jmath$ in metres with $t$ in seconds. Find its velocity, speed and acceleration at $t=2.0\\text{ s}$.",
+      "ar": "موضع جسيم $\\vec r(t)=\\big(2t^2\\big)\\hat\\imath+\\big(4t-t^3\\big)\\hat\\jmath$ بالمتر و $t$ بالثانية. أوجد سرعته المتجهة وسرعته العددية وتسارعه عند $t=2.0\\text{ s}$."
+     },
+     "steps": [
+      {
+       "en": "Differentiate for velocity: $v_x=4t$, $v_y=4-3t^2$.",
+       "ar": "اشتق لإيجاد السرعة: $v_x=4t$ و $v_y=4-3t^2$."
+      },
+      {
+       "en": "Differentiate again: $a_x=4$, $a_y=-6t$.",
+       "ar": "اشتق ثانية: $a_x=4$ و $a_y=-6t$."
+      },
+      {
+       "en": "At $t=2.0$: $\\vec v=(8,\\,-8)\\text{ m/s}$.",
+       "ar": "عند $t=2.0$: $\\vec v=(8,\\,-8)\\text{ m/s}$."
+      },
+      {
+       "en": "Speed: $\\sqrt{8^2+8^2}=11.3\\text{ m/s}$.",
+       "ar": "السرعة العددية: $\\sqrt{8^2+8^2}=11.3\\text{ m/s}$."
+      },
+      {
+       "en": "Acceleration: $\\vec a=(4,\\,-12)\\text{ m/s}^2$, magnitude $\\sqrt{16+144}=12.6\\text{ m/s}^2$.",
+       "ar": "التسارع: $\\vec a=(4,\\,-12)\\text{ m/s}^2$ ومقداره $\\sqrt{16+144}=12.6\\text{ m/s}^2$."
+      }
+     ],
+     "ans": {
+      "en": "$\\vec v=(8,-8)$ m/s, speed 11.3 m/s, $\\vec a=(4,-12)$ m/s$^2$ (12.6 m/s$^2$).",
+      "ar": "$\\vec v=(8,-8)$ m/s والسرعة العددية 11.3 m/s و $\\vec a=(4,-12)$ m/s$^2$ (أي 12.6 m/s$^2$)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the constant-acceleration formulas for the particle in example 2.",
+      "ar": "استخدام معادلات التسارع الثابت للجسيم في المثال الثاني."
+     },
+     "cause": {
+      "en": "Seeing $t^2$ and assuming the acceleration is constant.",
+      "ar": "رؤية $t^2$ وافتراض أن التسارع ثابت."
+     },
+     "right": {
+      "en": "Here $a_y=-6t$ changes with time, so differentiate the given $\\vec r(t)$.",
+      "ar": "هنا $a_y=-6t$ يتغير مع الزمن، لذا اشتق $\\vec r(t)$ المعطى."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Adding the boat and current speeds as plain numbers: $4+3=7$ m/s.",
+      "ar": "جمع سرعتي القارب والتيار كأعداد: $4+3=7$ m/s."
+     },
+     "cause": {
+      "en": "Forgetting that the two velocities are perpendicular.",
+      "ar": "نسيان أن السرعتين متعامدتان."
+     },
+     "right": {
+      "en": "Add as vectors: $\\sqrt{4^2+3^2}=5$ m/s.",
+      "ar": "اجمع كمتجهات: $\\sqrt{4^2+3^2}=5$ m/s."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Finding the crossing time with the resultant speed: $120/5=24$ s.",
+      "ar": "إيجاد زمن العبور بالسرعة المحصّلة: $120/5=24$ s."
+     },
+     "cause": {
+      "en": "Using a speed that includes motion along the bank for a distance across the river.",
+      "ar": "استخدام سرعة تتضمن الحركة على امتداد الضفة لمسافة عبر النهر."
+     },
+     "right": {
+      "en": "Use only the component across the river: $t=120/4.0=30$ s.",
+      "ar": "استخدم المركّبة عبر النهر فقط: $t=120/4.0=30$ s."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Projectile Motion",
+    "ar": "حركة المقذوفات (Projectile Motion)"
+   },
+   "idea": [
+    {
+     "en": "A projectile moves under gravity alone. Horizontally nothing pushes it, so $v_x$ is constant\\; vertically gravity pulls with $a_y=-g$. These two simple motions combine into a parabola.",
+     "ar": "المقذوف يتحرك تحت تأثير الجاذبية وحدها. أفقيًا لا شيء يدفعه فتبقى $v_x$ ثابتة، ورأسيًا تسحبه الجاذبية بتسارع $a_y=-g$. وتتركّب الحركتان البسيطتان في قطع مكافئ."
+    },
+    {
+     "en": "The whole method is to split the launch velocity into components, run the two motions with the same clock, and join them at the end.",
+     "ar": "الطريقة كلها أن تحلّل سرعة الإطلاق إلى مركّبتين، وتشغّل الحركتين بالساعة نفسها، ثم تربطهما في النهاية."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Launch speed $v_0$ at angle $\\theta$ above horizontal: $v_{0x}=v_0\\cos\\theta$, $v_{0y}=v_0\\sin\\theta$. Then $x=v_{0x}t$, $\\;y=y_0+v_{0y}t-\\tfrac12gt^2$, $\\;v_x=v_{0x}$, $\\;v_y=v_{0y}-gt$.",
+     "ar": "سرعة الإطلاق $v_0$ بزاوية $\\theta$ فوق الأفقي: $v_{0x}=v_0\\cos\\theta$ و $v_{0y}=v_0\\sin\\theta$. ثم $x=v_{0x}t$ و $y=y_0+v_{0y}t-\\tfrac12gt^2$ و $v_x=v_{0x}$ و $v_y=v_{0y}-gt$."
+    },
+    {
+     "en": "Conditions: air resistance neglected, $g$ constant, flat Earth. For launch and landing at the same height: time of flight $T=2v_0\\sin\\theta/g$, range $R=v_0^2\\sin2\\theta/g$, maximum height $H=(v_0\\sin\\theta)^2/(2g)$. The range formula fails when heights differ.",
+     "ar": "الشروط: إهمال مقاومة الهواء، و $g$ ثابتة، وأرض مستوية. وإذا كان الإطلاق والهبوط على الارتفاع نفسه: زمن الطيران $T=2v_0\\sin\\theta/g$ والمدى $R=v_0^2\\sin2\\theta/g$ وأقصى ارتفاع $H=(v_0\\sin\\theta)^2/(2g)$. ولا تصح صيغة المدى إذا اختلف الارتفاعان."
+    }
+   ],
+   "why": [
+    {
+     "en": "Eliminating $t$ gives $y=x\\tan\\theta-\\dfrac{g x^2}{2v_0^2\\cos^2\\theta}$, a parabola. The range is largest at $45^\\circ$ because $\\sin2\\theta$ is maximal there, and angles $\\theta$ and $90^\\circ-\\theta$ give equal ranges.",
+     "ar": "بحذف $t$ نحصل على $y=x\\tan\\theta-\\dfrac{g x^2}{2v_0^2\\cos^2\\theta}$ وهو قطع مكافئ. المدى أكبر ما يمكن عند $45^\\circ$ لأن $\\sin2\\theta$ أعظم ما يمكن هناك، والزاويتان $\\theta$ و $90^\\circ-\\theta$ تعطيان المدى نفسه."
+    },
+    {
+     "en": "Gravity cannot change $v_x$ because it has no horizontal component. This is why a ball dropped from a moving plane keeps pace horizontally with the plane (ignoring air).",
+     "ar": "الجاذبية لا تغيّر $v_x$ لأنه لا مركّبة أفقية لها. ولهذا تبقى كرة تُسقط من طائرة متحركة محاذية للطائرة أفقيًا (مع إهمال الهواء)."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A ball is kicked from level ground at 20 m/s at $35^\\circ$ above horizontal ($g=9.81\\text{ m/s}^2$). Find the time of flight, the maximum height and the range.",
+      "ar": "تُركل كرة من أرض مستوية بسرعة 20 m/s وبزاوية $35^\\circ$ فوق الأفقي ($g=9.81\\text{ m/s}^2$). أوجد زمن الطيران وأقصى ارتفاع والمدى."
+     },
+     "steps": [
+      {
+       "en": "Components: $v_{0x}=20\\cos35^\\circ=16.38\\text{ m/s}$, $v_{0y}=20\\sin35^\\circ=11.47\\text{ m/s}$.",
+       "ar": "المركّبتان: $v_{0x}=20\\cos35^\\circ=16.38\\text{ m/s}$ و $v_{0y}=20\\sin35^\\circ=11.47\\text{ m/s}$."
+      },
+      {
+       "en": "Time of flight: $T=2v_{0y}/g=2(11.47)/9.81=2.34\\text{ s}$.",
+       "ar": "زمن الطيران: $T=2v_{0y}/g=2(11.47)/9.81=2.34\\text{ s}$."
+      },
+      {
+       "en": "Maximum height: $H=v_{0y}^2/(2g)=131.6/19.62=6.71\\text{ m}$.",
+       "ar": "أقصى ارتفاع: $H=v_{0y}^2/(2g)=131.6/19.62=6.71\\text{ m}$."
+      },
+      {
+       "en": "Range: $R=v_{0x}T=16.38\\times2.339=38.3\\text{ m}$.",
+       "ar": "المدى: $R=v_{0x}T=16.38\\times2.339=38.3\\text{ m}$."
+      },
+      {
+       "en": "Check with $R=v_0^2\\sin70^\\circ/g=400(0.9397)/9.81=38.3\\text{ m}$.",
+       "ar": "تحقق بالصيغة $R=v_0^2\\sin70^\\circ/g=400(0.9397)/9.81=38.3\\text{ m}$."
+      }
+     ],
+     "ans": {
+      "en": "$T=2.34\\text{ s}$, $H=6.71\\text{ m}$, $R=38.3\\text{ m}$.",
+      "ar": "$T=2.34\\text{ s}$ و $H=6.71\\text{ m}$ و $R=38.3\\text{ m}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A stone is thrown horizontally at 12 m/s from the edge of a 45 m cliff ($g=9.81\\text{ m/s}^2$). Find the time to hit the ground, the horizontal distance, and the speed and angle of impact.",
+      "ar": "يُقذف حجر أفقيًا بسرعة 12 m/s من حافة جرف ارتفاعه 45 m ($g=9.81\\text{ m/s}^2$). أوجد زمن الوصول إلى الأرض والمسافة الأفقية وسرعة الاصطدام وزاويته."
+     },
+     "steps": [
+      {
+       "en": "Vertical motion starts with zero vertical velocity: $45=\\tfrac12(9.81)t^2$, so $t=\\sqrt{90/9.81}=3.03\\text{ s}$.",
+       "ar": "الحركة الرأسية تبدأ من السكون رأسيًا: $45=\\tfrac12(9.81)t^2$ إذن $t=\\sqrt{90/9.81}=3.03\\text{ s}$."
+      },
+      {
+       "en": "Horizontal distance: $x=12\\times3.029=36.3\\text{ m}$.",
+       "ar": "المسافة الأفقية: $x=12\\times3.029=36.3\\text{ m}$."
+      },
+      {
+       "en": "Vertical speed at impact: $v_y=gt=9.81\\times3.029=29.7\\text{ m/s}$ downward.",
+       "ar": "السرعة الرأسية عند الاصطدام: $v_y=gt=9.81\\times3.029=29.7\\text{ m/s}$ نحو الأسفل."
+      },
+      {
+       "en": "Impact speed: $\\sqrt{12^2+29.7^2}=32.0\\text{ m/s}$.",
+       "ar": "سرعة الاصطدام: $\\sqrt{12^2+29.7^2}=32.0\\text{ m/s}$."
+      },
+      {
+       "en": "Angle below horizontal: $\\tan^{-1}(29.7/12)=68.0^\\circ$.",
+       "ar": "الزاوية تحت الأفقي: $\\tan^{-1}(29.7/12)=68.0^\\circ$."
+      }
+     ],
+     "ans": {
+      "en": "$t=3.03\\text{ s}$, $x=36.3\\text{ m}$, $32.0\\text{ m/s}$ at $68.0^\\circ$ below horizontal.",
+      "ar": "$t=3.03\\text{ s}$ و $x=36.3\\text{ m}$ وسرعة الاصطدام $32.0\\text{ m/s}$ بزاوية $68.0^\\circ$ تحت الأفقي."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Putting $a_x=-g$ or giving the projectile a horizontal force 'to keep it moving'.",
+      "ar": "وضع $a_x=-g$ أو إعطاء المقذوف قوة أفقية 'لتبقيه متحركًا'."
+     },
+     "cause": {
+      "en": "The everyday idea that motion needs a force.",
+      "ar": "الفكرة الشائعة أن الحركة تحتاج إلى قوة."
+     },
+     "right": {
+      "en": "With no air resistance, $a_x=0$ and $v_x$ stays constant.",
+      "ar": "عند إهمال الهواء يكون $a_x=0$ وتبقى $v_x$ ثابتة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $R=v_0^2\\sin2\\theta/g$ for a ball thrown from a cliff.",
+      "ar": "استخدام $R=v_0^2\\sin2\\theta/g$ لكرة تُقذف من جرف."
+     },
+     "cause": {
+      "en": "Applying a formula outside its condition (launch and landing at the same height).",
+      "ar": "تطبيق صيغة خارج شرطها (الإطلاق والهبوط على الارتفاع نفسه)."
+     },
+     "right": {
+      "en": "Solve $y(t)=0$ for $t$ from the full equation, then use $x=v_{0x}t$.",
+      "ar": "حلّ $y(t)=0$ لإيجاد $t$ من المعادلة الكاملة ثم استخدم $x=v_{0x}t$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Computing impact speed as $\\sqrt{2gh}$ for a horizontal launch, ignoring $v_x$.",
+      "ar": "حساب سرعة الاصطدام بالقانون $\\sqrt{2gh}$ لإطلاق أفقي مع إهمال $v_x$."
+     },
+     "cause": {
+      "en": "Remembering only the vertical part.",
+      "ar": "تذكّر الجزء الرأسي فقط."
+     },
+     "right": {
+      "en": "Speed is the vector sum: $\\sqrt{v_x^2+v_y^2}$ (or use energy: $\\sqrt{v_0^2+2gh}$).",
+      "ar": "السرعة هي المجموع الاتجاهي: $\\sqrt{v_x^2+v_y^2}$ (أو بالطاقة: $\\sqrt{v_0^2+2gh}$)."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Newton's Laws and Free-Body Diagrams",
+    "ar": "قوانين نيوتن ومخططات الجسم الحر (Newton's Laws and Free-Body Diagrams)"
+   },
+   "idea": [
+    {
+     "en": "Newton's three laws: (1) a body keeps its velocity unless a net force acts; (2) the net force sets the acceleration, $\\sum\\vec F=m\\vec a$; (3) forces come in equal and opposite pairs acting on different bodies. A force is not needed to keep motion going, only to change it.",
+     "ar": "قوانين نيوتن الثلاثة: (1) يحتفظ الجسم بسرعته ما لم تؤثر فيه قوة محصّلة؛ (2) القوة المحصّلة تحدد التسارع $\\sum\\vec F=m\\vec a$؛ (3) القوى تأتي في أزواج متساوية ومتعاكسة تؤثر على جسمين مختلفين. والقوة لا تلزم لاستمرار الحركة بل لتغييرها."
+    },
+    {
+     "en": "A free-body diagram (FBD) is the tool that makes the second law usable: isolate one body, draw it as a dot, and draw only the forces acting ON it as arrows from the dot.",
+     "ar": "مخطط الجسم الحر (FBD) هو الأداة التي تجعل القانون الثاني قابلًا للاستخدام: اعزل جسمًا واحدًا وارسمه نقطة، وارسم فقط القوى المؤثرة عليه كأسهم تخرج من النقطة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Method: (1) sketch and pick the body; (2) draw weight $W=mg$ downward, normal force $N$ perpendicular to each contacting surface, tension $T$ along ropes (away from the body), friction along surfaces; (3) choose axes (along the acceleration or along an incline); (4) write $\\sum F_x=ma_x$ and $\\sum F_y=ma_y$; (5) solve.",
+     "ar": "الطريقة: (1) ارسم الموقف واختر الجسم؛ (2) ارسم الوزن $W=mg$ لأسفل والقوة العمودية $N$ عمودية على كل سطح تلامس والشد $T$ على امتداد الحبال (بعيدًا عن الجسم) والاحتكاك على امتداد الأسطح؛ (3) اختر المحاور (على امتداد التسارع أو على امتداد المستوى المائل)؛ (4) اكتب $\\sum F_x=ma_x$ و $\\sum F_y=ma_y$؛ (5) حلّ."
+    },
+    {
+     "en": "Conditions: valid in an inertial frame (not accelerating or rotating); for an ideal light rope over a frictionless massless pulley the tension is the same throughout the rope. Weight is mass times $g$; the normal force is not always equal to $mg$ (it is only when there is no vertical acceleration and no other vertical forces).",
+     "ar": "الشروط: صحيحة في إطار قصوري (غير متسارع وغير دوّار)؛ وللحبل المثالي الخفيف فوق بكرة عديمة الاحتكاك والكتلة يكون الشد نفسه على طول الحبل. الوزن هو الكتلة في $g$؛ والقوة العمودية لا تساوي $mg$ دائمًا (إلا عند انعدام التسارع الرأسي وغياب قوى رأسية أخرى)."
+    }
+   ],
+   "why": [
+    {
+     "en": "The second law is a statement about one body at a time, so mixing forces on different bodies gives nonsense. The third-law partner of a force always acts on the OTHER body, which is why it never appears in the same FBD and never cancels the first force.",
+     "ar": "يُطبَّق القانون الثاني على جسم واحد في كل مرة، فخلط قوى مؤثرة على أجسام مختلفة يعطي نتائج غير صحيحة. وشريك القوة في القانون الثالث يؤثر دائمًا على الجسم الآخر، لذلك لا يظهر في المخطط نفسه ولا يلغي القوة الأولى."
+    },
+    {
+     "en": "Mass measures resistance to acceleration; weight is the gravitational force and changes with location. A person standing in an accelerating elevator feels a different normal force because $N$ must supply the extra $ma$.",
+     "ar": "الكتلة تقيس مقاومة التسارع؛ أما الوزن فهو قوة الجاذبية ويتغير بتغير المكان. والشخص في مصعد متسارع يشعر بقوة عمودية مختلفة لأن $N$ يجب أن يوفّر $ma$ الإضافية."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 4.0 kg block rests on a frictionless horizontal table and is tied by a light rope over a frictionless pulley to a 2.0 kg block hanging freely ($g=9.81\\text{ m/s}^2$). Find the acceleration and the rope tension.",
+      "ar": "كتلة 4.0 kg تستقر على طاولة أفقية عديمة الاحتكاك ومربوطة بحبل خفيف يمر فوق بكرة عديمة الاحتكاك بكتلة 2.0 kg معلّقة بحرية ($g=9.81\\text{ m/s}^2$). أوجد التسارع وشد الحبل."
+     },
+     "steps": [
+      {
+       "en": "FBD of the 4.0 kg block (horizontal): only the tension $T$ pulls it toward the pulley, so $T=4.0a$.",
+       "ar": "مخطط الكتلة 4.0 kg (أفقيًا): الشد $T$ وحده يسحبها نحو البكرة، إذن $T=4.0a$."
+      },
+      {
+       "en": "FBD of the 2.0 kg block (vertical, down positive): $2.0g-T=2.0a$.",
+       "ar": "مخطط الكتلة 2.0 kg (رأسيًا والأسفل موجب): $2.0g-T=2.0a$."
+      },
+      {
+       "en": "The rope stays taut so both blocks share the same acceleration magnitude $a$.",
+       "ar": "الحبل مشدود فتشترك الكتلتان في مقدار التسارع $a$ نفسه."
+      },
+      {
+       "en": "Add the two equations: $2.0g=6.0a$, so $a=2.0(9.81)/6.0=3.27\\text{ m/s}^2$.",
+       "ar": "اجمع المعادلتين: $2.0g=6.0a$ إذن $a=2.0(9.81)/6.0=3.27\\text{ m/s}^2$."
+      },
+      {
+       "en": "Tension: $T=4.0(3.27)=13.1\\text{ N}$, less than the hanging weight $19.6\\text{ N}$ because the hanging block accelerates downward.",
+       "ar": "الشد: $T=4.0(3.27)=13.1\\text{ N}$ وهو أقل من وزن الكتلة المعلّقة $19.6\\text{ N}$ لأنها تتسارع نحو الأسفل."
+      }
+     ],
+     "ans": {
+      "en": "$a=3.27\\text{ m/s}^2$, $T=13.1\\text{ N}$.",
+      "ar": "$a=3.27\\text{ m/s}^2$ و $T=13.1\\text{ N}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A 70 kg person stands on a scale in an elevator. Find the scale reading (normal force) when the elevator accelerates upward at $1.5\\text{ m/s}^2$ and when it accelerates downward at $1.5\\text{ m/s}^2$ ($g=9.81\\text{ m/s}^2$).",
+      "ar": "يقف شخص كتلته 70 kg على ميزان في مصعد. أوجد قراءة الميزان (القوة العمودية) عندما يتسارع المصعد لأعلى بمقدار $1.5\\text{ m/s}^2$ وعندما يتسارع لأسفل بالمقدار نفسه ($g=9.81\\text{ m/s}^2$)."
+     },
+     "steps": [
+      {
+       "en": "Forces on the person: $N$ up and $mg$ down; take up as positive.",
+       "ar": "القوى على الشخص: $N$ لأعلى و $mg$ لأسفل؛ خذ الأعلى موجبًا."
+      },
+      {
+       "en": "Newton's second law: $N-mg=ma_y$, so $N=m(g+a_y)$.",
+       "ar": "القانون الثاني: $N-mg=ma_y$ إذن $N=m(g+a_y)$."
+      },
+      {
+       "en": "Accelerating up, $a_y=+1.5$: $N=70(9.81+1.5)=791.7\\text{ N}$.",
+       "ar": "التسارع لأعلى $a_y=+1.5$: $N=70(9.81+1.5)=791.7\\text{ N}$."
+      },
+      {
+       "en": "Accelerating down, $a_y=-1.5$: $N=70(9.81-1.5)=581.7\\text{ N}$.",
+       "ar": "التسارع لأسفل $a_y=-1.5$: $N=70(9.81-1.5)=581.7\\text{ N}$."
+      },
+      {
+       "en": "Compare with the true weight $mg=686.7\\text{ N}$: the scale reads more when accelerating up and less when accelerating down.",
+       "ar": "قارن بالوزن الحقيقي $mg=686.7\\text{ N}$: يقرأ الميزان أكثر عند التسارع لأعلى وأقل عند التسارع لأسفل."
+      }
+     ],
+     "ans": {
+      "en": "$791.7\\text{ N}$ (up) and $581.7\\text{ N}$ (down).",
+      "ar": "$791.7\\text{ N}$ (لأعلى) و $581.7\\text{ N}$ (لأسفل)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Drawing a 'force of motion' or 'ma' arrow on the FBD.",
+      "ar": "رسم سهم 'قوة الحركة' أو 'ma' على مخطط الجسم الحر."
+     },
+     "cause": {
+      "en": "Believing something must push forward to keep the body moving.",
+      "ar": "الاعتقاد بأن شيئًا ما يجب أن يدفع الجسم للأمام ليستمر في الحركة."
+     },
+     "right": {
+      "en": "Draw only real forces from real contacts or fields; $ma$ is the RESULT written on the other side of the equation.",
+      "ar": "ارسم القوى الحقيقية فقط الناتجة عن تلامس أو مجال؛ و $ma$ هي النتيجة وتُكتب في الطرف الآخر من المعادلة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Assuming $N=mg$ always, e.g. in the elevator or on an incline.",
+      "ar": "افتراض أن $N=mg$ دائمًا، مثلًا في المصعد أو على مستوى مائل."
+     },
+     "cause": {
+      "en": "Remembering the flat-floor, no-acceleration case only.",
+      "ar": "تذكّر حالة الأرض المستوية وانعدام التسارع فقط."
+     },
+     "right": {
+      "en": "Find $N$ from $\\sum F_\\perp=ma_\\perp$ for each situation.",
+      "ar": "أوجد $N$ من $\\sum F_\\perp=ma_\\perp$ في كل حالة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Calling the weight and the normal force on a resting book an action-reaction pair.",
+      "ar": "اعتبار الوزن والقوة العمودية على كتاب ساكن زوج فعل ورد فعل."
+     },
+     "cause": {
+      "en": "They are equal and opposite, which looks like the third law.",
+      "ar": "فهما متساويان ومتعاكسان فيبدوان كالقانون الثالث."
+     },
+     "right": {
+      "en": "Both act on the SAME body, so they are not a third-law pair. The pair of $W$ is the book pulling Earth up.",
+      "ar": "كلاهما يؤثر على الجسم نفسه فليسا زوجًا في القانون الثالث. وزوج الوزن هو سحب الكتاب للأرض لأعلى."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Friction and Inclined Planes",
+    "ar": "الاحتكاك والمستويات المائلة (Friction and Inclined Planes)"
+   },
+   "idea": [
+    {
+     "en": "Friction is a contact force along the surface that resists sliding. Static friction holds a body that is not sliding and adjusts itself to whatever is needed, up to a limit. Kinetic friction acts once sliding starts and has a roughly fixed size.",
+     "ar": "الاحتكاك قوة تلامس على امتداد السطح تقاوم الانزلاق. الاحتكاك السكوني (static) يمسك الجسم غير المنزلق ويتكيّف مع المطلوب حتى حدّ أعلى. أما الاحتكاك الحركي (kinetic) فيعمل عند بدء الانزلاق ومقداره ثابت تقريبًا."
+    },
+    {
+     "en": "On an incline, tilt your axes: x along the slope and y perpendicular to it, so only the weight needs to be split into components.",
+     "ar": "على المستوى المائل أدِر المحاور: x على امتداد المنحدر و y عموديًا عليه، فلا يحتاج إلى تحليل إلا الوزن."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Static: $f_s\\le\\mu_sN$ (equality only at the point of slipping). Kinetic: $f_k=\\mu_kN$, opposite to the sliding direction, usually $\\mu_k<\\mu_s$. The normal force $N$ comes from the perpendicular force balance, not always $mg$.",
+     "ar": "السكوني: $f_s\\le\\mu_sN$ (المساواة عند حافة الانزلاق فقط). الحركي: $f_k=\\mu_kN$ بعكس اتجاه الانزلاق وعادة $\\mu_k<\\mu_s$. والقوة العمودية $N$ تأتي من اتزان القوى العمودية وليست دائمًا $mg$."
+    },
+    {
+     "en": "Incline at angle $\\theta$: weight components $mg\\sin\\theta$ along the slope (downward) and $mg\\cos\\theta$ into the slope, so $N=mg\\cos\\theta$ if nothing else pushes perpendicular. A block starts to slide when $\\tan\\theta>\\mu_s$; sliding down gives $a=g(\\sin\\theta-\\mu_k\\cos\\theta)$. These friction laws are empirical models, good for dry surfaces.",
+     "ar": "مستوى مائل بزاوية $\\theta$: مركّبتا الوزن $mg\\sin\\theta$ على امتداد المنحدر (لأسفل) و $mg\\cos\\theta$ نحو السطح، فيكون $N=mg\\cos\\theta$ إذا لم تدفع قوة أخرى عموديًا. ينزلق الجسم عندما $\\tan\\theta>\\mu_s$؛ وللانزلاق لأسفل $a=g(\\sin\\theta-\\mu_k\\cos\\theta)$. وقوانين الاحتكاك هذه نماذج تجريبية تصلح للأسطح الجافة."
+    }
+   ],
+   "why": [
+    {
+     "en": "Friction comes from microscopic contact between rough surfaces; pressing harder increases the real contact area, so friction grows in proportion to $N$, not to the apparent area. This is why the coefficient $\\mu$ is a pure number that depends on the pair of surfaces.",
+     "ar": "ينشأ الاحتكاك من التلامس المجهري بين سطحين خشنين؛ والضغط الأشد يزيد مساحة التلامس الفعلية فيتناسب الاحتكاك مع $N$ لا مع المساحة الظاهرة. لذلك فإن المعامل $\\mu$ عدد بلا وحدة يعتمد على زوج السطحين."
+    },
+    {
+     "en": "On the incline, setting $f_s=mg\\sin\\theta$ and $N=mg\\cos\\theta$ at the point of slipping gives $\\mu_s=\\tan\\theta$. The mass cancels: the sliding angle does not depend on mass.",
+     "ar": "على المستوى المائل، بوضع $f_s=mg\\sin\\theta$ و $N=mg\\cos\\theta$ عند حافة الانزلاق نحصل على $\\mu_s=\\tan\\theta$. وتُحذف الكتلة: فزاوية الانزلاق لا تعتمد على الكتلة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 20 kg crate sits on a level floor with $\\mu_s=0.40$ and $\\mu_k=0.30$ ($g=9.81\\text{ m/s}^2$). (a) Does it move if pushed horizontally with 70 N, and what is the friction? (b) What is its acceleration under a 100 N push?",
+      "ar": "صندوق كتلته 20 kg على أرض أفقية فيها $\\mu_s=0.40$ و $\\mu_k=0.30$ ($g=9.81\\text{ m/s}^2$). (أ) هل يتحرك إذا دُفع أفقيًا بقوة 70 N وما الاحتكاك؟ (ب) ما تسارعه تحت دفع 100 N؟"
+     },
+     "steps": [
+      {
+       "en": "On a level floor $N=mg=20(9.81)=196.2\\text{ N}$.",
+       "ar": "على أرض أفقية $N=mg=20(9.81)=196.2\\text{ N}$."
+      },
+      {
+       "en": "Maximum static friction: $f_{s,max}=0.40(196.2)=78.5\\text{ N}$.",
+       "ar": "أقصى احتكاك سكوني: $f_{s,max}=0.40(196.2)=78.5\\text{ N}$."
+      },
+      {
+       "en": "Since $70\\text{ N}<78.5\\text{ N}$, the crate does not move, and static friction equals the push: $f_s=70\\text{ N}$.",
+       "ar": "بما أن $70\\text{ N}<78.5\\text{ N}$ فالصندوق لا يتحرك والاحتكاك السكوني يساوي الدفع: $f_s=70\\text{ N}$."
+      },
+      {
+       "en": "For 100 N the push exceeds 78.5 N, so it slides with $f_k=0.30(196.2)=58.9\\text{ N}$.",
+       "ar": "عند 100 N يتجاوز الدفع 78.5 N فينزلق الصندوق وقوة الاحتكاك الحركي $f_k=0.30(196.2)=58.9\\text{ N}$."
+      },
+      {
+       "en": "Second law: $a=(100-58.9)/20=2.06\\text{ m/s}^2$.",
+       "ar": "القانون الثاني: $a=(100-58.9)/20=2.06\\text{ m/s}^2$."
+      }
+     ],
+     "ans": {
+      "en": "(a) No; $f_s=70\\text{ N}$. (b) $a=2.06\\text{ m/s}^2$.",
+      "ar": "(أ) لا يتحرك؛ $f_s=70\\text{ N}$. (ب) $a=2.06\\text{ m/s}^2$."
+     }
+    },
+    {
+     "q": {
+      "en": "A block is placed on a $30^\\circ$ incline with $\\mu_s=0.50$ and $\\mu_k=0.30$ ($g=9.81\\text{ m/s}^2$). Does it slide? If so, find its acceleration down the slope.",
+      "ar": "توضع كتلة على مستوى مائل بزاوية $30^\\circ$ فيه $\\mu_s=0.50$ و $\\mu_k=0.30$ ($g=9.81\\text{ m/s}^2$). هل تنزلق؟ وإن انزلقت فأوجد تسارعها على المنحدر."
+     },
+     "steps": [
+      {
+       "en": "Test the sliding condition: $\\tan30^\\circ=0.577$ compared with $\\mu_s=0.50$.",
+       "ar": "اختبر شرط الانزلاق: $\\tan30^\\circ=0.577$ مقارنةً بـ $\\mu_s=0.50$."
+      },
+      {
+       "en": "Since $0.577>0.50$, static friction cannot hold the block and it slides.",
+       "ar": "بما أن $0.577>0.50$ فلا يستطيع الاحتكاك السكوني إمساك الكتلة فتنزلق."
+      },
+      {
+       "en": "Perpendicular to the slope: $N=mg\\cos30^\\circ$, so $f_k=\\mu_kmg\\cos30^\\circ$.",
+       "ar": "عموديًا على المنحدر: $N=mg\\cos30^\\circ$ إذن $f_k=\\mu_kmg\\cos30^\\circ$."
+      },
+      {
+       "en": "Along the slope: $mg\\sin30^\\circ-\\mu_kmg\\cos30^\\circ=ma$.",
+       "ar": "على امتداد المنحدر: $mg\\sin30^\\circ-\\mu_kmg\\cos30^\\circ=ma$."
+      },
+      {
+       "en": "Cancel $m$: $a=9.81(0.500-0.30\\times0.866)=2.36\\text{ m/s}^2$ down the slope.",
+       "ar": "احذف $m$: $a=9.81(0.500-0.30\\times0.866)=2.36\\text{ m/s}^2$ نحو أسفل المنحدر."
+      }
+     ],
+     "ans": {
+      "en": "It slides; $a=2.36\\text{ m/s}^2$ down the slope.",
+      "ar": "تنزلق؛ $a=2.36\\text{ m/s}^2$ نحو أسفل المنحدر."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $f=\\mu_sN$ whenever an object is at rest.",
+      "ar": "استخدام $f=\\mu_sN$ كلما كان الجسم ساكنًا."
+     },
+     "cause": {
+      "en": "Treating the maximum static friction as the actual friction.",
+      "ar": "اعتبار أقصى احتكاك سكوني هو الاحتكاك الفعلي."
+     },
+     "right": {
+      "en": "At rest, friction equals whatever balances the other forces ($f_s\\le\\mu_sN$).",
+      "ar": "عند السكون يساوي الاحتكاك ما يوازن القوى الأخرى ($f_s\\le\\mu_sN$)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing $N=mg$ on an incline, or when a rope pulls upward at an angle.",
+      "ar": "كتابة $N=mg$ على المستوى المائل أو عند سحب حبل لأعلى بزاوية."
+     },
+     "cause": {
+      "en": "Ignoring other perpendicular forces and the tilt.",
+      "ar": "تجاهل القوى العمودية الأخرى والميل."
+     },
+     "right": {
+      "en": "Balance perpendicular forces: $N=mg\\cos\\theta$ on a slope, $N=mg-T\\sin\\phi$ for a rope pulling up at angle $\\phi$.",
+      "ar": "وازن القوى العمودية: $N=mg\\cos\\theta$ على المنحدر و $N=mg-T\\sin\\phi$ لحبل يسحب لأعلى بزاوية $\\phi$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Drawing friction pointing in the direction of motion.",
+      "ar": "رسم الاحتكاك في اتجاه الحركة."
+     },
+     "cause": {
+      "en": "Forgetting that friction opposes sliding (or the tendency to slide).",
+      "ar": "نسيان أن الاحتكاك يعاكس الانزلاق (أو ميل الانزلاق)."
+     },
+     "right": {
+      "en": "Friction points opposite to the relative sliding of the two surfaces.",
+      "ar": "يتجه الاحتكاك عكس الانزلاق النسبي بين السطحين."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Uniform Circular Motion",
+    "ar": "الحركة الدائرية المنتظمة (Uniform Circular Motion)"
+   },
+   "idea": [
+    {
+     "en": "A body moving on a circle at constant speed still accelerates, because its velocity changes direction. That acceleration points to the centre (centripetal acceleration), so a net force toward the centre is required.",
+     "ar": "الجسم المتحرك على دائرة بسرعة عددية ثابتة يتسارع مع ذلك لأن اتجاه سرعته يتغير. ويتجه هذا التسارع نحو المركز (التسارع المركزي)، لذلك يلزم وجود قوة محصّلة نحو المركز."
+    },
+    {
+     "en": "Centripetal force is not a new force. It is the name for whichever real forces (tension, friction, gravity, normal force) add up to point toward the centre.",
+     "ar": "القوة المركزية ليست قوة جديدة، بل هي اسم لمحصّلة القوى الحقيقية (الشد أو الاحتكاك أو الجاذبية أو القوة العمودية) التي تتجه نحو المركز."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For radius $r$ and speed $v$: $a_c=v^2/r=\\omega^2r$ toward the centre, with $v=\\omega r$, period $T=2\\pi r/v=2\\pi/\\omega$, and $\\omega=2\\pi f$ (rad/s); $\\text{rpm}\\times2\\pi/60=\\text{rad/s}$. Newton's second law along the radial direction: $\\sum F_c=mv^2/r$, where $\\sum F_c$ is the sum of the force components pointing toward the centre.",
+     "ar": "لنصف قطر $r$ وسرعة $v$: $a_c=v^2/r=\\omega^2r$ نحو المركز، مع $v=\\omega r$ والزمن الدوري $T=2\\pi r/v=2\\pi/\\omega$ و $\\omega=2\\pi f$ (rad/s)؛ ولتحويل rpm إلى rad/s اضرب في $2\\pi/60$. والقانون الثاني على الاتجاه نصف القطري: $\\sum F_c=mv^2/r$ حيث $\\sum F_c$ مجموع مركّبات القوى المتجهة نحو المركز."
+    },
+    {
+     "en": "Conditions: constant speed for $a_c=v^2/r$ to be the whole acceleration (otherwise there is also a tangential part). In a vertical circle the speed changes, so apply $\\sum F_{c}=mv^2/r$ at each point with the speed at that point. At the top of a vertical circle the minimum speed for a string to stay taut is $v_{min}=\\sqrt{gr}$.",
+     "ar": "الشروط: السرعة ثابتة حتى يكون $a_c=v^2/r$ هو كل التسارع (وإلا ظهرت مركّبة مماسية). وفي الدائرة الرأسية تتغير السرعة، فطبّق $\\sum F_{c}=mv^2/r$ عند كل نقطة بسرعتها هناك. وعند قمة الدائرة الرأسية تكون أدنى سرعة لبقاء الخيط مشدودًا $v_{min}=\\sqrt{gr}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "Over a small time $\\Delta t$ the velocity vector turns through angle $\\Delta\\theta=v\\Delta t/r$ while keeping its length, so $\\Delta v\\approx v\\Delta\\theta=v^2\\Delta t/r$ and the change points inward; dividing by $\\Delta t$ gives $a_c=v^2/r$.",
+     "ar": "خلال زمن صغير $\\Delta t$ يدور متجه السرعة بزاوية $\\Delta\\theta=v\\Delta t/r$ مع بقاء طوله، فيكون $\\Delta v\\approx v\\Delta\\theta=v^2\\Delta t/r$ ويتجه التغير نحو الداخل؛ وبالقسمة على $\\Delta t$ نحصل على $a_c=v^2/r$."
+    },
+    {
+     "en": "If the inward force disappears (the string breaks), the body flies off along the straight tangent by Newton's first law, not outward along the radius.",
+     "ar": "إذا اختفت القوة نحو الداخل (انقطع الخيط) انطلق الجسم على المماس المستقيم بحسب القانون الأول لنيوتن، لا إلى الخارج على نصف القطر."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 1200 kg car rounds a flat circular curve of radius 50 m. The coefficient of static friction is $\\mu_s=0.70$ ($g=9.81\\text{ m/s}^2$). Find the maximum speed without slipping, and the friction needed at 15 m/s.",
+      "ar": "تسير سيارة كتلتها 1200 kg في منعطف دائري مستوٍ نصف قطره 50 m ومعامل الاحتكاك السكوني $\\mu_s=0.70$ ($g=9.81\\text{ m/s}^2$). أوجد أقصى سرعة دون انزلاق والاحتكاك اللازم عند 15 m/s."
+     },
+     "steps": [
+      {
+       "en": "On a flat road static friction supplies the centripetal force; vertically $N=mg$.",
+       "ar": "على طريق مستوٍ يوفّر الاحتكاك السكوني القوة المركزية؛ ورأسيًا $N=mg$."
+      },
+      {
+       "en": "At the limit: $\\mu_smg=mv^2/r$, and the mass cancels.",
+       "ar": "عند الحد: $\\mu_smg=mv^2/r$ وتُحذف الكتلة."
+      },
+      {
+       "en": "So $v_{max}=\\sqrt{\\mu_sgr}=\\sqrt{0.70(9.81)(50)}=18.5\\text{ m/s}$ ($66.7\\text{ km/h}$).",
+       "ar": "إذن $v_{max}=\\sqrt{\\mu_sgr}=\\sqrt{0.70(9.81)(50)}=18.5\\text{ m/s}$ ($66.7\\text{ km/h}$)."
+      },
+      {
+       "en": "Needed friction at 15 m/s: $f=mv^2/r=1200(225)/50=5400\\text{ N}$.",
+       "ar": "الاحتكاك اللازم عند 15 m/s: $f=mv^2/r=1200(225)/50=5400\\text{ N}$."
+      },
+      {
+       "en": "Available maximum: $\\mu_smg=0.70(1200)(9.81)=8240\\text{ N}>5400\\text{ N}$, so the car grips.",
+       "ar": "أقصى احتكاك متاح: $\\mu_smg=0.70(1200)(9.81)=8240\\text{ N}>5400\\text{ N}$ فتتماسك السيارة."
+      }
+     ],
+     "ans": {
+      "en": "$v_{max}=18.5\\text{ m/s}$; needed $f=5400\\text{ N}$ (available $8240\\text{ N}$).",
+      "ar": "$v_{max}=18.5\\text{ m/s}$؛ الاحتكاك اللازم $f=5400\\text{ N}$ (والمتاح $8240\\text{ N}$)."
+     }
+    },
+    {
+     "q": {
+      "en": "A 0.50 kg ball on a 0.80 m string moves in a vertical circle ($g=9.81\\text{ m/s}^2$). Find the minimum speed at the top for the string to stay taut, and the tension at the bottom if the speed there is 7.0 m/s.",
+      "ar": "كرة كتلتها 0.50 kg على خيط طوله 0.80 m تتحرك في دائرة رأسية ($g=9.81\\text{ m/s}^2$). أوجد أدنى سرعة عند القمة ليبقى الخيط مشدودًا والشد عند القاع إذا كانت السرعة هناك 7.0 m/s."
+     },
+     "steps": [
+      {
+       "en": "At the top both tension and weight point toward the centre (down): $T+mg=mv^2/r$.",
+       "ar": "عند القمة يتجه الشد والوزن كلاهما نحو المركز (لأسفل): $T+mg=mv^2/r$."
+      },
+      {
+       "en": "The string just stays taut when $T=0$, so $v_{min}=\\sqrt{gr}=\\sqrt{9.81(0.80)}=2.80\\text{ m/s}$.",
+       "ar": "يبقى الخيط مشدودًا بالكاد عندما $T=0$ إذن $v_{min}=\\sqrt{gr}=\\sqrt{9.81(0.80)}=2.80\\text{ m/s}$."
+      },
+      {
+       "en": "At the bottom the centre is above, so up is positive: $T-mg=mv^2/r$.",
+       "ar": "عند القاع يقع المركز فوق الكرة فنأخذ الأعلى موجبًا: $T-mg=mv^2/r$."
+      },
+      {
+       "en": "Solve: $T=mg+mv^2/r=0.50(9.81)+0.50(49)/0.80$.",
+       "ar": "احسب: $T=mg+mv^2/r=0.50(9.81)+0.50(49)/0.80$."
+      },
+      {
+       "en": "$T=4.905+30.625=35.5\\text{ N}$, much larger than the weight $4.9\\text{ N}$.",
+       "ar": "$T=4.905+30.625=35.5\\text{ N}$ وهو أكبر كثيرًا من الوزن $4.9\\text{ N}$."
+      }
+     ],
+     "ans": {
+      "en": "$v_{min}=2.80\\text{ m/s}$; $T_{bottom}=35.5\\text{ N}$.",
+      "ar": "$v_{min}=2.80\\text{ m/s}$؛ الشد عند القاع $35.5\\text{ N}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Drawing a 'centrifugal force' outward on the FBD of the car or ball.",
+      "ar": "رسم 'قوة طاردة مركزية' إلى الخارج على مخطط السيارة أو الكرة."
+     },
+     "cause": {
+      "en": "The outward push felt inside a turning car is the body's inertia, not a force from an object.",
+      "ar": "الدفع إلى الخارج الذي يشعر به الراكب هو قصور الجسم لا قوة من جسم آخر."
+     },
+     "right": {
+      "en": "In an inertial frame draw only real forces; the net inward force equals $mv^2/r$.",
+      "ar": "في الإطار القصوري ارسم القوى الحقيقية فقط؛ وتساوي المحصّلة نحو الداخل $mv^2/r$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using revolutions per minute directly in $v=\\omega r$.",
+      "ar": "استخدام عدد الدورات في الدقيقة مباشرة في $v=\\omega r$."
+     },
+     "cause": {
+      "en": "Forgetting that $\\omega$ must be in rad/s.",
+      "ar": "نسيان أن $\\omega$ يجب أن تكون بوحدة rad/s."
+     },
+     "right": {
+      "en": "Convert first: $\\omega=\\text{rpm}\\times2\\pi/60$.",
+      "ar": "حوّل أولًا: $\\omega=\\text{rpm}\\times2\\pi/60$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing $T=mv^2/r$ at the top and at the bottom of a vertical circle.",
+      "ar": "كتابة $T=mv^2/r$ عند القمة وعند القاع في الدائرة الرأسية."
+     },
+     "cause": {
+      "en": "Forgetting the weight also has a component along the radius.",
+      "ar": "نسيان أن للوزن مركّبة على نصف القطر أيضًا."
+     },
+     "right": {
+      "en": "Net force toward the centre: top $T+mg=mv^2/r$, bottom $T-mg=mv^2/r$.",
+      "ar": "المحصّلة نحو المركز: القمة $T+mg=mv^2/r$ والقاع $T-mg=mv^2/r$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Work, Kinetic Energy and Power",
+    "ar": "الشغل والطاقة الحركية والقدرة (Work, Kinetic Energy and Power)"
+   },
+   "idea": [
+    {
+     "en": "Work measures how much a force transfers energy to a body as the body moves. Only the part of the force along the displacement does work. Pushing at right angles to the motion does none.",
+     "ar": "الشغل (work) يقيس مقدار الطاقة التي تنقلها قوة إلى جسم أثناء حركته. والجزء من القوة الموازي للإزاحة هو وحده الذي يبذل شغلًا. أما الدفع بزاوية قائمة على الحركة فلا يبذل شغلًا."
+    },
+    {
+     "en": "The work-energy theorem links forces directly to speed changes with no need for time: net work equals the change in kinetic energy. Power is the rate of doing work.",
+     "ar": "تربط نظرية الشغل والطاقة القوى بتغيّر السرعة مباشرة دون الحاجة إلى الزمن: الشغل المحصّل يساوي التغير في الطاقة الحركية. والقدرة (power) هي معدل بذل الشغل."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Constant force: $W=\\vec F\\cdot\\vec d=Fd\\cos\\phi$ (joule, J). Variable force along x: $W=\\int_{x_1}^{x_2}F_x\\,dx$. Ideal spring within its elastic limit (Hooke's law, $F=-kx$, $x$ from the natural length): the work you do stretching it slowly from $x_1$ to $x_2$ is $\\tfrac12k(x_2^2-x_1^2)$.",
+     "ar": "قوة ثابتة: $W=\\vec F\\cdot\\vec d=Fd\\cos\\phi$ (جول J). قوة متغيرة على x: $W=\\int_{x_1}^{x_2}F_x\\,dx$. النابض المثالي ضمن حد مرونته (قانون هوك $F=-kx$ و $x$ من الطول الطبيعي): الشغل الذي تبذله لمطّه ببطء من $x_1$ إلى $x_2$ هو $\\tfrac12k(x_2^2-x_1^2)$."
+    },
+    {
+     "en": "Kinetic energy $K=\\tfrac12mv^2$. Work-energy theorem: $W_{net}=\\Delta K=\\tfrac12mv_2^2-\\tfrac12mv_1^2$, where $W_{net}$ is the work of ALL forces (including friction). Average power $P=W/t$; instantaneous $P=\\vec F\\cdot\\vec v$ (watt, W $=$ J/s).",
+     "ar": "الطاقة الحركية $K=\\tfrac12mv^2$. نظرية الشغل والطاقة: $W_{net}=\\Delta K=\\tfrac12mv_2^2-\\tfrac12mv_1^2$ حيث $W_{net}$ شغل كل القوى (بما فيها الاحتكاك). القدرة المتوسطة $P=W/t$ واللحظية $P=\\vec F\\cdot\\vec v$ (واط W $=$ J/s)."
+    }
+   ],
+   "why": [
+    {
+     "en": "For constant net force, $v^2=v_0^2+2ad$ gives $Fd=ma\\,d=\\tfrac12mv^2-\\tfrac12mv_0^2$. For a varying force the same result follows by writing $F\\,dx=m\\,\\frac{dv}{dt}dx=mv\\,dv$ and integrating.",
+     "ar": "لقوة محصّلة ثابتة تعطي $v^2=v_0^2+2ad$ أن $Fd=ma\\,d=\\tfrac12mv^2-\\tfrac12mv_0^2$. ولقوة متغيرة نصل إلى النتيجة نفسها بكتابة $F\\,dx=m\\,\\frac{dv}{dt}dx=mv\\,dv$ ثم التكامل."
+    },
+    {
+     "en": "Work is negative when the force opposes the displacement (friction), which removes kinetic energy. Work by a force perpendicular to the velocity (the normal force, or the centripetal force in uniform circular motion) is zero, so it changes direction but not speed.",
+     "ar": "الشغل سالب عندما تعاكس القوة الإزاحة (الاحتكاك) فينتقص من الطاقة الحركية. وشغل القوة العمودية على السرعة (القوة العمودية أو القوة المركزية في الحركة الدائرية المنتظمة) صفر، فتغيّر الاتجاه لا السرعة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 5.0 kg box starts from rest and is pulled 8.0 m along a horizontal floor by a rope with 30 N tension at $40^\\circ$ above horizontal. A constant friction force of 10 N opposes the motion. Find the work done by each force and the final speed.",
+      "ar": "صندوق كتلته 5.0 kg يبدأ من السكون ويُسحب مسافة 8.0 m على أرض أفقية بحبل شدّه 30 N بزاوية $40^\\circ$ فوق الأفقي، وتعاكس الحركة قوة احتكاك ثابتة 10 N. أوجد شغل كل قوة والسرعة النهائية."
+     },
+     "steps": [
+      {
+       "en": "Work by the rope: $W_T=Fd\\cos40^\\circ=30(8.0)(0.766)=183.9\\text{ J}$.",
+       "ar": "شغل الحبل: $W_T=Fd\\cos40^\\circ=30(8.0)(0.766)=183.9\\text{ J}$."
+      },
+      {
+       "en": "Work by friction: $W_f=-10(8.0)=-80\\text{ J}$ (opposite to displacement).",
+       "ar": "شغل الاحتكاك: $W_f=-10(8.0)=-80\\text{ J}$ (عكس الإزاحة)."
+      },
+      {
+       "en": "Weight and normal force are perpendicular to the displacement, so they do zero work.",
+       "ar": "الوزن والقوة العمودية عموديان على الإزاحة فشغلهما صفر."
+      },
+      {
+       "en": "Net work: $W_{net}=183.9-80=103.9\\text{ J}$.",
+       "ar": "الشغل المحصّل: $W_{net}=183.9-80=103.9\\text{ J}$."
+      },
+      {
+       "en": "Work-energy: $103.9=\\tfrac12(5.0)v^2$, so $v=\\sqrt{2(103.9)/5.0}=6.45\\text{ m/s}$.",
+       "ar": "الشغل والطاقة: $103.9=\\tfrac12(5.0)v^2$ إذن $v=\\sqrt{2(103.9)/5.0}=6.45\\text{ m/s}$."
+      }
+     ],
+     "ans": {
+      "en": "$W_T=183.9\\text{ J}$, $W_f=-80\\text{ J}$, $v=6.45\\text{ m/s}$.",
+      "ar": "$W_T=183.9\\text{ J}$ و $W_f=-80\\text{ J}$ و $v=6.45\\text{ m/s}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A spring of constant $k=200\\text{ N/m}$ is stretched from $x_1=0.10\\text{ m}$ to $x_2=0.30\\text{ m}$. Find the work done to stretch it. If it is then released and pulls a 0.50 kg block on a frictionless surface back to $x=0.10\\text{ m}$, how fast does the block move there?",
+      "ar": "نابض ثابته $k=200\\text{ N/m}$ يُمطّ من $x_1=0.10\\text{ m}$ إلى $x_2=0.30\\text{ m}$. أوجد الشغل اللازم لمطّه. ثم إذا أُطلق وسحب كتلة 0.50 kg على سطح عديم الاحتكاك حتى $x=0.10\\text{ m}$ فما سرعة الكتلة هناك؟"
+     },
+     "steps": [
+      {
+       "en": "The spring force varies, so integrate: $W=\\int_{0.10}^{0.30}kx\\,dx=\\tfrac12k(x_2^2-x_1^2)$.",
+       "ar": "قوة النابض متغيرة لذا نكامل: $W=\\int_{0.10}^{0.30}kx\\,dx=\\tfrac12k(x_2^2-x_1^2)$."
+      },
+      {
+       "en": "Substitute: $W=\\tfrac12(200)(0.09-0.01)=8.0\\text{ J}$.",
+       "ar": "بالتعويض: $W=\\tfrac12(200)(0.09-0.01)=8.0\\text{ J}$."
+      },
+      {
+       "en": "On release the spring does the same amount of work, $+8.0\\text{ J}$, on the block as it returns to 0.10 m.",
+       "ar": "عند الإطلاق يبذل النابض المقدار نفسه من الشغل $+8.0\\text{ J}$ على الكتلة وهي تعود إلى 0.10 m."
+      },
+      {
+       "en": "Work-energy from rest: $8.0=\\tfrac12(0.50)v^2$.",
+       "ar": "الشغل والطاقة من السكون: $8.0=\\tfrac12(0.50)v^2$."
+      },
+      {
+       "en": "So $v=\\sqrt{2(8.0)/0.50}=5.66\\text{ m/s}$.",
+       "ar": "إذن $v=\\sqrt{2(8.0)/0.50}=5.66\\text{ m/s}$."
+      }
+     ],
+     "ans": {
+      "en": "$W=8.0\\text{ J}$; $v=5.66\\text{ m/s}$.",
+      "ar": "$W=8.0\\text{ J}$ و $v=5.66\\text{ m/s}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $W=Fd$ for a force at an angle, e.g. $30\\times8=240$ J.",
+      "ar": "استخدام $W=Fd$ لقوة مائلة، مثل $30\\times8=240$ J."
+     },
+     "cause": {
+      "en": "Forgetting that only the component along the displacement counts.",
+      "ar": "نسيان أن المركّبة على امتداد الإزاحة هي المعتبرة فقط."
+     },
+     "right": {
+      "en": "$W=Fd\\cos\\phi$ with $\\phi$ the angle between force and displacement.",
+      "ar": "$W=Fd\\cos\\phi$ حيث $\\phi$ الزاوية بين القوة والإزاحة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Counting only the pulling force's work in $W_{net}=\\Delta K$.",
+      "ar": "احتساب شغل قوة السحب فقط في $W_{net}=\\Delta K$."
+     },
+     "cause": {
+      "en": "Ignoring friction and other forces.",
+      "ar": "إهمال الاحتكاك والقوى الأخرى."
+     },
+     "right": {
+      "en": "$W_{net}$ is the sum of the work of ALL forces, with negative signs for opposing ones.",
+      "ar": "$W_{net}$ مجموع شغل كل القوى بإشارة سالبة لما يعاكس الحركة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $W=kx^2/2$ for a spring that is not starting from its natural length.",
+      "ar": "استخدام $W=kx^2/2$ لنابض لا يبدأ من طوله الطبيعي."
+     },
+     "cause": {
+      "en": "Using the formula for the stretch from $x=0$ in every situation.",
+      "ar": "استخدام صيغة المطّ من $x=0$ في كل الحالات."
+     },
+     "right": {
+      "en": "Use $\\tfrac12k(x_2^2-x_1^2)$, with $x$ measured from the natural length.",
+      "ar": "استخدم $\\tfrac12k(x_2^2-x_1^2)$ مع قياس $x$ من الطول الطبيعي."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Potential Energy and Conservation of Energy",
+    "ar": "طاقة الوضع وحفظ الطاقة (Potential Energy and Conservation of Energy)"
+   },
+   "idea": [
+    {
+     "en": "Some forces (gravity, springs) store energy that can be recovered; they are called conservative. Instead of tracking the force along a complicated path, we track a stored energy that depends only on position.",
+     "ar": "بعض القوى (الجاذبية والنوابض) تخزّن طاقة يمكن استرجاعها وتسمى قوى محافظة (conservative). وبدلًا من تتبع القوة على طول مسار معقد نتتبع طاقة مخزنة تعتمد على الموضع فقط."
+    },
+    {
+     "en": "When only conservative forces do work, mechanical energy (kinetic plus potential) stays constant. This gives speeds and heights directly, without knowing the shape of the path.",
+     "ar": "عندما لا يبذل شغلًا إلا القوى المحافظة تبقى الطاقة الميكانيكية (الحركية زائد الوضع) ثابتة. وهذا يعطي السرعات والارتفاعات مباشرة دون معرفة شكل المسار."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Gravitational potential energy near Earth: $U_g=mgy$ (height $y$ from a chosen zero level). Elastic: $U_s=\\tfrac12kx^2$. If only conservative forces act: $K_1+U_1=K_2+U_2$, i.e. $\\tfrac12mv_1^2+mgy_1+\\tfrac12kx_1^2=\\tfrac12mv_2^2+mgy_2+\\tfrac12kx_2^2$.",
+     "ar": "طاقة الوضع التثاقلية قرب الأرض: $U_g=mgy$ (الارتفاع $y$ عن مستوى صفري نختاره). المرنة: $U_s=\\tfrac12kx^2$. وإذا لم تعمل إلا قوى محافظة: $K_1+U_1=K_2+U_2$ أي $\\tfrac12mv_1^2+mgy_1+\\tfrac12kx_1^2=\\tfrac12mv_2^2+mgy_2+\\tfrac12kx_2^2$."
+    },
+    {
+     "en": "With friction or other non-conservative work $W_{nc}$ (negative for friction): $K_1+U_1+W_{nc}=K_2+U_2$. The conservative force is the negative slope of its potential: $F_x=-dU/dx$. Condition: $U_g=mgy$ requires $g$ constant (small heights).",
+     "ar": "عند وجود احتكاك أو شغل غير محافظ $W_{nc}$ (سالب للاحتكاك): $K_1+U_1+W_{nc}=K_2+U_2$. والقوة المحافظة تساوي سالب ميل طاقة وضعها: $F_x=-dU/dx$. الشرط: $U_g=mgy$ تتطلب ثبات $g$ (ارتفاعات صغيرة)."
+    }
+   ],
+   "why": [
+    {
+     "en": "A force is conservative if the work it does between two points does not depend on the path, equivalently the work around any closed loop is zero. Then the work can be written as a drop in some function $U$, and the work-energy theorem turns into $\\Delta K=-\\Delta U$.",
+     "ar": "تكون القوة محافظة إذا كان شغلها بين نقطتين لا يعتمد على المسار، وبصورة مكافئة يكون شغلها حول أي مسار مغلق صفرًا. عندها يمكن كتابة الشغل كنقص في دالة $U$ فتتحول نظرية الشغل والطاقة إلى $\\Delta K=-\\Delta U$."
+    },
+    {
+     "en": "The choice of zero level for $U$ is free because only differences $\\Delta U$ matter. Friction is non-conservative: the longer the path, the more energy it removes (turned into heat).",
+     "ar": "اختيار مستوى الصفر لـ $U$ حر لأن الفروق $\\Delta U$ هي المهمة فقط. والاحتكاك غير محافظ: كلما طال المسار انتزع طاقة أكثر (تتحول إلى حرارة)."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A frictionless roller-coaster car starts from rest at a height of 40 m. Find its speed at a point 10 m above the ground ($g=9.81\\text{ m/s}^2$). Does the answer depend on the car's mass or the track shape?",
+      "ar": "عربة أفعوانية عديمة الاحتكاك تبدأ من السكون على ارتفاع 40 m. أوجد سرعتها عند نقطة ارتفاعها 10 m عن الأرض ($g=9.81\\text{ m/s}^2$). وهل يعتمد الجواب على كتلة العربة أو شكل المسار؟"
+     },
+     "steps": [
+      {
+       "en": "Only gravity (conservative) does work; the normal force is perpendicular to the motion.",
+       "ar": "الجاذبية (المحافظة) وحدها تبذل شغلًا؛ والقوة العمودية متعامدة مع الحركة."
+      },
+      {
+       "en": "Conservation: $mgy_1+0=mgy_2+\\tfrac12mv^2$.",
+       "ar": "الحفظ: $mgy_1+0=mgy_2+\\tfrac12mv^2$."
+      },
+      {
+       "en": "Cancel $m$: $v^2=2g(y_1-y_2)=2(9.81)(30)=588.6$.",
+       "ar": "احذف $m$: $v^2=2g(y_1-y_2)=2(9.81)(30)=588.6$."
+      },
+      {
+       "en": "So $v=\\sqrt{588.6}=24.3\\text{ m/s}$.",
+       "ar": "إذن $v=\\sqrt{588.6}=24.3\\text{ m/s}$."
+      },
+      {
+       "en": "The mass cancelled and the track shape never entered; only the height drop matters.",
+       "ar": "حُذفت الكتلة ولم يدخل شكل المسار؛ فالمهم فقط هو فرق الارتفاع."
+      }
+     ],
+     "ans": {
+      "en": "$v=24.3\\text{ m/s}$; independent of mass and track shape.",
+      "ar": "$v=24.3\\text{ m/s}$؛ ولا تعتمد على الكتلة ولا شكل المسار."
+     }
+    },
+    {
+     "q": {
+      "en": "A 2.0 kg block is dropped from rest onto a vertical spring of constant $k=800\\text{ N/m}$ from a height of 1.5 m above the top of the uncompressed spring ($g=9.81\\text{ m/s}^2$). Find the maximum compression of the spring.",
+      "ar": "تُسقط كتلة 2.0 kg من السكون على نابض رأسي ثابته $k=800\\text{ N/m}$ من ارتفاع 1.5 m فوق طرف النابض غير المضغوط ($g=9.81\\text{ m/s}^2$). أوجد أقصى انضغاط للنابض."
+     },
+     "steps": [
+      {
+       "en": "At the start and at maximum compression the block is momentarily at rest, so $K=0$ at both ends.",
+       "ar": "عند البداية وعند أقصى انضغاط تكون الكتلة ساكنة لحظيًا فتكون $K=0$ في الطرفين."
+      },
+      {
+       "en": "Take zero height at the lowest point. The block falls $h+x$ in total, so the gravitational energy lost is $mg(h+x)$.",
+       "ar": "خذ الصفر عند أدنى نقطة. تسقط الكتلة مسافة كلية $h+x$ فتكون طاقة الوضع التثاقلية المفقودة $mg(h+x)$."
+      },
+      {
+       "en": "It all becomes spring energy: $mg(h+x)=\\tfrac12kx^2$.",
+       "ar": "وتتحول كلها إلى طاقة النابض: $mg(h+x)=\\tfrac12kx^2$."
+      },
+      {
+       "en": "Rearrange: $400x^2-19.62x-29.43=0$.",
+       "ar": "رتّب: $400x^2-19.62x-29.43=0$."
+      },
+      {
+       "en": "Quadratic formula (positive root): $x=\\dfrac{19.62+\\sqrt{19.62^2+4(400)(29.43)}}{800}=0.297\\text{ m}$.",
+       "ar": "بقانون المعادلة التربيعية (الجذر الموجب): $x=\\dfrac{19.62+\\sqrt{19.62^2+4(400)(29.43)}}{800}=0.297\\text{ m}$."
+      }
+     ],
+     "ans": {
+      "en": "$x_{max}=0.297\\text{ m}$.",
+      "ar": "أقصى انضغاط $x_{max}=0.297\\text{ m}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Applying $K_1+U_1=K_2+U_2$ on a rough slope.",
+      "ar": "تطبيق $K_1+U_1=K_2+U_2$ على منحدر خشن."
+     },
+     "cause": {
+      "en": "Ignoring that friction is non-conservative.",
+      "ar": "تجاهل أن الاحتكاك غير محافظ."
+     },
+     "right": {
+      "en": "Include the friction work: $K_1+U_1-f\\,d=K_2+U_2$.",
+      "ar": "أدخل شغل الاحتكاك: $K_1+U_1-f\\,d=K_2+U_2$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting the extra distance $x$ the block falls while compressing the spring.",
+      "ar": "نسيان المسافة الإضافية $x$ التي تسقطها الكتلة أثناء ضغط النابض."
+     },
+     "cause": {
+      "en": "Measuring the height drop only to the spring's top.",
+      "ar": "قياس فرق الارتفاع حتى طرف النابض فقط."
+     },
+     "right": {
+      "en": "Total drop is $h+x$ when the final position is at maximum compression.",
+      "ar": "الهبوط الكلي $h+x$ عندما يكون الموضع النهائي عند أقصى انضغاط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the track length instead of the vertical height in $mgy$.",
+      "ar": "استخدام طول المسار بدل الارتفاع الرأسي في $mgy$."
+     },
+     "cause": {
+      "en": "Thinking potential energy depends on distance travelled.",
+      "ar": "الظن بأن طاقة الوضع تعتمد على المسافة المقطوعة."
+     },
+     "right": {
+      "en": "Gravitational potential energy depends only on vertical height.",
+      "ar": "طاقة الوضع التثاقلية تعتمد على الارتفاع الرأسي فقط."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Momentum and Collisions",
+    "ar": "الزخم والتصادمات (Momentum and Collisions)"
+   },
+   "idea": [
+    {
+     "en": "Momentum $\\vec p=m\\vec v$ is the quantity of motion of a body. A force changes momentum, and it does so by an amount that depends on both the size of the force and how long it acts (impulse).",
+     "ar": "الزخم (momentum) $\\vec p=m\\vec v$ هو كمية حركة الجسم. تغيّر القوة الزخم بمقدار يعتمد على حجمها وعلى مدة تأثيرها (الدفع)."
+    },
+    {
+     "en": "When no net external force acts on a system, the total momentum is conserved. This is the main tool for collisions and explosions, where the internal forces are huge and complicated but cancel in pairs.",
+     "ar": "عندما لا تؤثر قوة خارجية محصّلة على نظام يبقى الزخم الكلي محفوظًا. وهذه هي الأداة الرئيسية للتصادمات والانفجارات حيث تكون القوى الداخلية هائلة ومعقدة لكنها تلغي بعضها في أزواج."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Impulse-momentum: $\\vec J=\\int\\vec F\\,dt=\\Delta\\vec p$ (units $\\text{kg m/s}=\\text{N s}$). Conservation: if $\\sum\\vec F_{ext}=0$ then $\\sum m_i\\vec v_i$ is the same before and after, separately for x and y.",
+     "ar": "الدفع والزخم: $\\vec J=\\int\\vec F\\,dt=\\Delta\\vec p$ (الوحدة $\\text{kg m/s}=\\text{N s}$). الحفظ: إذا كان $\\sum\\vec F_{ext}=0$ فإن $\\sum m_i\\vec v_i$ هو نفسه قبل وبعد، لكل من x و y على حدة."
+    },
+    {
+     "en": "Elastic collision: kinetic energy also conserved. In 1D with target at rest: $v_1'=\\frac{m_1-m_2}{m_1+m_2}v_1$, $v_2'=\\frac{2m_1}{m_1+m_2}v_1$. Perfectly inelastic: bodies stick, $v'=\\frac{m_1v_1+m_2v_2}{m_1+m_2}$, with maximum KE loss. Momentum is conserved in ALL collisions (short duration, negligible external forces); kinetic energy only in elastic ones.",
+     "ar": "التصادم المرن: تُحفظ الطاقة الحركية أيضًا. في بُعد واحد والهدف ساكن: $v_1'=\\frac{m_1-m_2}{m_1+m_2}v_1$ و $v_2'=\\frac{2m_1}{m_1+m_2}v_1$. التصادم عديم المرونة تمامًا: يلتصق الجسمان $v'=\\frac{m_1v_1+m_2v_2}{m_1+m_2}$ مع أكبر فقد في الطاقة الحركية. الزخم محفوظ في كل التصادمات (زمنها قصير والقوى الخارجية مهملة)؛ والطاقة الحركية في المرنة فقط."
+    }
+   ],
+   "why": [
+    {
+     "en": "By the third law the two bodies exert equal and opposite forces for the same time, so their impulses are equal and opposite and the total momentum cannot change. Conservation is Newton's third law over time.",
+     "ar": "بحسب القانون الثالث يؤثر الجسمان بقوتين متساويتين ومتعاكستين للمدة نفسها، فيكون دفعاهما متساويين ومتعاكسين ولا يتغير الزخم الكلي. فالحفظ هو القانون الثالث لنيوتن عبر الزمن."
+    },
+    {
+     "en": "In a real collision some kinetic energy becomes heat, sound and deformation, so it is not conserved. That is why momentum, not energy, is the reliable tool unless the collision is stated to be elastic.",
+     "ar": "في التصادم الحقيقي يتحول جزء من الطاقة الحركية إلى حرارة وصوت وتشوّه فلا تُحفظ. ولهذا فالزخم لا الطاقة هو الأداة الموثوقة ما لم يُنص على أن التصادم مرن."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 1000 kg car moving at 20 m/s collides head-on with a stationary 1500 kg car and they lock together. Find their common speed and the kinetic energy lost.",
+      "ar": "سيارة كتلتها 1000 kg تسير بسرعة 20 m/s تصطدم وجهًا لوجه بسيارة ساكنة كتلتها 1500 kg ويلتحمان معًا. أوجد سرعتهما المشتركة والطاقة الحركية المفقودة."
+     },
+     "steps": [
+      {
+       "en": "Collision time is short, so momentum is conserved: $1000(20)+0=(1000+1500)v'$.",
+       "ar": "زمن التصادم قصير فيُحفظ الزخم: $1000(20)+0=(1000+1500)v'$."
+      },
+      {
+       "en": "Solve: $v'=20000/2500=8.0\\text{ m/s}$.",
+       "ar": "نحل المعادلة فنحصل على: $v'=20000/2500=8.0\\text{ m/s}$."
+      },
+      {
+       "en": "Kinetic energy before: $\\tfrac12(1000)(20)^2=2.0\\times10^5\\text{ J}$.",
+       "ar": "الطاقة الحركية قبل: $\\tfrac12(1000)(20)^2=2.0\\times10^5\\text{ J}$."
+      },
+      {
+       "en": "Kinetic energy after: $\\tfrac12(2500)(8.0)^2=8.0\\times10^4\\text{ J}$.",
+       "ar": "الطاقة الحركية بعد: $\\tfrac12(2500)(8.0)^2=8.0\\times10^4\\text{ J}$."
+      },
+      {
+       "en": "Energy lost: $2.0\\times10^5-8.0\\times10^4=1.2\\times10^5\\text{ J}$ (60% of the original), turned into deformation and heat.",
+       "ar": "الطاقة المفقودة: $2.0\\times10^5-8.0\\times10^4=1.2\\times10^5\\text{ J}$ (60% من الأصلية) تحولت إلى تشوّه وحرارة."
+      }
+     ],
+     "ans": {
+      "en": "$v'=8.0\\text{ m/s}$; $1.2\\times10^5\\text{ J}$ lost.",
+      "ar": "$v'=8.0\\text{ m/s}$؛ والمفقود $1.2\\times10^5\\text{ J}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A 2.0 kg block moving at 6.0 m/s makes a head-on elastic collision with a stationary 4.0 kg block on a frictionless surface. Find both velocities after the collision and check conservation.",
+      "ar": "كتلة 2.0 kg تتحرك بسرعة 6.0 m/s تصطدم تصادمًا مرنًا مباشرًا (في خط مستقيم) بكتلة ساكنة 4.0 kg على سطح عديم الاحتكاك. أوجد السرعتين بعد التصادم وتحقق من الحفظ."
+     },
+     "steps": [
+      {
+       "en": "Use the 1D elastic result with the target at rest: $v_1'=\\frac{m_1-m_2}{m_1+m_2}v_1=\\frac{2-4}{6}(6.0)=-2.0\\text{ m/s}$.",
+       "ar": "استخدم نتيجة التصادم المرن في بُعد واحد والهدف ساكن: $v_1'=\\frac{m_1-m_2}{m_1+m_2}v_1=\\frac{2-4}{6}(6.0)=-2.0\\text{ m/s}$."
+      },
+      {
+       "en": "$v_2'=\\frac{2m_1}{m_1+m_2}v_1=\\frac{4}{6}(6.0)=+4.0\\text{ m/s}$.",
+       "ar": "وللكتلة الثانية: $v_2'=\\frac{2m_1}{m_1+m_2}v_1=\\frac{4}{6}(6.0)=+4.0\\text{ m/s}$."
+      },
+      {
+       "en": "The light block bounces back (negative velocity) and the heavy block moves forward.",
+       "ar": "ترتد الكتلة الخفيفة (سرعة سالبة) وتتحرك الثقيلة إلى الأمام."
+      },
+      {
+       "en": "Momentum: before $2(6)=12$; after $2(-2)+4(4)=12\\text{ kg m/s}$.",
+       "ar": "الزخم: قبل $2(6)=12$ وبعد $2(-2)+4(4)=12\\text{ kg m/s}$."
+      },
+      {
+       "en": "Kinetic energy: before $\\tfrac12(2)(36)=36\\text{ J}$; after $\\tfrac12(2)(4)+\\tfrac12(4)(16)=4+32=36\\text{ J}$.",
+       "ar": "الطاقة الحركية: قبل $\\tfrac12(2)(36)=36\\text{ J}$ وبعد $\\tfrac12(2)(4)+\\tfrac12(4)(16)=4+32=36\\text{ J}$."
+      }
+     ],
+     "ans": {
+      "en": "$v_1'=-2.0\\text{ m/s}$, $v_2'=+4.0\\text{ m/s}$.",
+      "ar": "$v_1'=-2.0\\text{ m/s}$ و $v_2'=+4.0\\text{ m/s}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Conserving kinetic energy in a collision where the bodies stick together.",
+      "ar": "حفظ الطاقة الحركية في تصادم يلتحم فيه الجسمان."
+     },
+     "cause": {
+      "en": "Assuming energy is conserved in every collision.",
+      "ar": "افتراض أن الطاقة تُحفظ في كل تصادم."
+     },
+     "right": {
+      "en": "Conserve momentum; kinetic energy is lost in inelastic collisions.",
+      "ar": "احفظ الزخم؛ فالطاقة الحركية تُفقد في التصادمات غير المرنة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Ignoring signs: using $+$ for a body moving left.",
+      "ar": "تجاهل الإشارات: استخدام $+$ لجسم يتحرك نحو اليسار."
+     },
+     "cause": {
+      "en": "Momentum is a vector but the signs get dropped.",
+      "ar": "الزخم متجه لكن الإشارات تُهمل."
+     },
+     "right": {
+      "en": "Choose a positive direction and give opposite directions opposite signs.",
+      "ar": "اختر اتجاهًا موجبًا وأعطِ الاتجاهين المتعاكسين إشارتين متعاكستين."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using momentum conservation when a large external force (e.g. friction with the ground, an outside push) acts during the process.",
+      "ar": "استخدام حفظ الزخم عندما تؤثر قوة خارجية كبيرة (كاحتكاك الأرض أو دفع خارجي) أثناء العملية."
+     },
+     "cause": {
+      "en": "Forgetting the condition $\\sum\\vec F_{ext}=0$.",
+      "ar": "نسيان الشرط $\\sum\\vec F_{ext}=0$."
+     },
+     "right": {
+      "en": "Apply conservation over the very short collision time, or only when the external force is zero.",
+      "ar": "طبّق الحفظ خلال زمن التصادم القصير جدًا، أو عندما تنعدم القوة الخارجية فقط."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Rotation and Torque (Introduction)",
+    "ar": "الدوران والعزم (مدخل) (Rotation and Torque)"
+   },
+   "idea": [
+    {
+     "en": "Rotation about a fixed axis mirrors straight-line motion: angle $\\theta$ replaces position, angular velocity $\\omega$ replaces velocity, angular acceleration $\\alpha$ replaces acceleration. Torque replaces force, and moment of inertia $I$ replaces mass.",
+     "ar": "الدوران حول محور ثابت يوازي الحركة المستقيمة: الزاوية $\\theta$ بدل الموضع والسرعة الزاوية $\\omega$ بدل السرعة والتسارع الزاوي $\\alpha$ بدل التسارع. ويحل العزم (torque) محل القوة وعزم القصور $I$ محل الكتلة."
+    },
+    {
+     "en": "Torque measures how effectively a force turns a body: it depends on the force, on how far from the axis it acts, and on its angle. A long wrench turns a stubborn bolt more easily.",
+     "ar": "العزم يقيس فعالية القوة في إدارة الجسم: يعتمد على القوة وعلى بعد نقطة تأثيرها عن المحور وعلى زاويتها. فالمفتاح الطويل يدير البرغي العنيد بسهولة أكبر."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Torque about an axis: $\\tau=rF\\sin\\phi=r_\\perp F$, where $r$ is the distance from the axis to the point of application and $\\phi$ the angle between $\\vec r$ and $\\vec F$ (units N m). Counterclockwise is positive by convention.",
+     "ar": "العزم حول محور: $\\tau=rF\\sin\\phi=r_\\perp F$ حيث $r$ المسافة من المحور إلى نقطة التأثير و $\\phi$ الزاوية بين $\\vec r$ و $\\vec F$ (الوحدة N m). والدوران عكس عقارب الساعة موجب اصطلاحًا."
+    },
+    {
+     "en": "Rotational second law about a fixed axis: $\\sum\\tau=I\\alpha$, with $I=\\sum m_ir_i^2$. Standard values: solid disc or cylinder $\\tfrac12MR^2$, thin hoop $MR^2$, solid sphere $\\tfrac25MR^2$ (about the centre axis). Constant $\\alpha$: $\\omega=\\omega_0+\\alpha t$, $\\theta=\\omega_0t+\\tfrac12\\alpha t^2$. Kinetic energy $\\tfrac12I\\omega^2$; work of a constant torque $W=\\tau\\Delta\\theta$. Link to the rim: $v=\\omega r$, $a_t=\\alpha r$. Static equilibrium: $\\sum F=0$ and $\\sum\\tau=0$.",
+     "ar": "القانون الثاني للدوران حول محور ثابت: $\\sum\\tau=I\\alpha$ حيث $I=\\sum m_ir_i^2$. قيم معتادة: قرص أو أسطوانة مصمتة $\\tfrac12MR^2$ وطوق رقيق $MR^2$ وكرة مصمتة $\\tfrac25MR^2$ (حول محور المركز). للتسارع الزاوي الثابت: $\\omega=\\omega_0+\\alpha t$ و $\\theta=\\omega_0t+\\tfrac12\\alpha t^2$. الطاقة الحركية $\\tfrac12I\\omega^2$ وشغل العزم الثابت $W=\\tau\\Delta\\theta$. العلاقة مع الحافة: $v=\\omega r$ و $a_t=\\alpha r$. الاتزان الساكن: $\\sum F=0$ و $\\sum\\tau=0$."
+    }
+   ],
+   "why": [
+    {
+     "en": "Apply $F_t=ma_t$ to a small mass $m_i$ at radius $r_i$: $F_t=m_ir_i\\alpha$. Its torque is $r_iF_t=m_ir_i^2\\alpha$; summing over all pieces gives $\\tau=(\\sum m_ir_i^2)\\alpha=I\\alpha$. Mass far from the axis counts more because of the $r^2$.",
+     "ar": "طبّق $F_t=ma_t$ على كتلة صغيرة $m_i$ على بعد $r_i$: $F_t=m_ir_i\\alpha$. عزمها $r_iF_t=m_ir_i^2\\alpha$؛ وبالجمع على كل الأجزاء نحصل على $\\tau=(\\sum m_ir_i^2)\\alpha=I\\alpha$. فالكتلة البعيدة عن المحور تُحسب أكثر بسبب $r^2$."
+    },
+    {
+     "en": "Only the perpendicular part of the force can turn the body; the part along the line to the axis pulls or pushes the axis but cannot rotate anything, which is the $\\sin\\phi$ factor.",
+     "ar": "المركّبة العمودية من القوة هي وحدها القادرة على إدارة الجسم؛ أما المركّبة على امتداد الخط إلى المحور فتسحب المحور أو تدفعه ولا تدير شيئًا، وهذا هو العامل $\\sin\\phi$."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A mechanic pulls a 0.25 m wrench with a force of 80 N applied at $60^\\circ$ to the wrench handle. Find the torque about the bolt. What force perpendicular to the wrench would give the same torque?",
+      "ar": "يسحب ميكانيكي مفتاحًا طوله 0.25 m بقوة 80 N تصنع $60^\\circ$ مع ذراع المفتاح. أوجد العزم حول البرغي. وما القوة العمودية على المفتاح التي تعطي العزم نفسه؟"
+     },
+     "steps": [
+      {
+       "en": "Use $\\tau=rF\\sin\\phi$ with $r=0.25\\text{ m}$, $F=80\\text{ N}$, $\\phi=60^\\circ$.",
+       "ar": "استخدم $\\tau=rF\\sin\\phi$ مع $r=0.25\\text{ m}$ و $F=80\\text{ N}$ و $\\phi=60^\\circ$."
+      },
+      {
+       "en": "$\\tau=0.25(80)\\sin60^\\circ=20(0.866)=17.3\\text{ N m}$.",
+       "ar": "ومنه العزم: $\\tau=0.25(80)\\sin60^\\circ=20(0.866)=17.3\\text{ N m}$."
+      },
+      {
+       "en": "For a perpendicular force $\\phi=90^\\circ$, so $\\tau=rF_\\perp$.",
+       "ar": "لقوة عمودية $\\phi=90^\\circ$ إذن $\\tau=rF_\\perp$."
+      },
+      {
+       "en": "$F_\\perp=\\tau/r=17.3/0.25=69.3\\text{ N}$.",
+       "ar": "ومنها القوة: $F_\\perp=\\tau/r=17.3/0.25=69.3\\text{ N}$."
+      },
+      {
+       "en": "This equals $80\\sin60^\\circ$, the perpendicular component of the 80 N force.",
+       "ar": "وهذا يساوي $80\\sin60^\\circ$ أي المركّبة العمودية للقوة 80 N."
+      }
+     ],
+     "ans": {
+      "en": "$\\tau=17.3\\text{ N m}$; $F_\\perp=69.3\\text{ N}$.",
+      "ar": "$\\tau=17.3\\text{ N m}$ و $F_\\perp=69.3\\text{ N}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A solid disc of mass 4.0 kg and radius 0.50 m is free to rotate about its central axis. A constant torque of 3.0 N m acts on it from rest. Find $I$, $\\alpha$, the angular speed after 2.0 s, the angle turned, and the kinetic energy gained.",
+      "ar": "قرص مصمت كتلته 4.0 kg ونصف قطره 0.50 m حر الدوران حول محوره المركزي. يؤثر عليه عزم ثابت 3.0 N m من السكون. أوجد $I$ و $\\alpha$ والسرعة الزاوية بعد 2.0 s والزاوية المقطوعة والطاقة الحركية المكتسبة."
+     },
+     "steps": [
+      {
+       "en": "Moment of inertia: $I=\\tfrac12MR^2=\\tfrac12(4.0)(0.50)^2=0.50\\text{ kg m}^2$.",
+       "ar": "عزم القصور: $I=\\tfrac12MR^2=\\tfrac12(4.0)(0.50)^2=0.50\\text{ kg m}^2$."
+      },
+      {
+       "en": "Angular acceleration: $\\alpha=\\tau/I=3.0/0.50=6.0\\text{ rad/s}^2$.",
+       "ar": "التسارع الزاوي: $\\alpha=\\tau/I=3.0/0.50=6.0\\text{ rad/s}^2$."
+      },
+      {
+       "en": "Angular speed: $\\omega=\\alpha t=6.0(2.0)=12\\text{ rad/s}$.",
+       "ar": "السرعة الزاوية: $\\omega=\\alpha t=6.0(2.0)=12\\text{ rad/s}$."
+      },
+      {
+       "en": "Angle: $\\theta=\\tfrac12\\alpha t^2=\\tfrac12(6.0)(4.0)=12\\text{ rad}$.",
+       "ar": "الزاوية المقطوعة: $\\theta=\\tfrac12\\alpha t^2=\\tfrac12(6.0)(4.0)=12\\text{ rad}$."
+      },
+      {
+       "en": "Kinetic energy: $\\tfrac12I\\omega^2=\\tfrac12(0.50)(144)=36\\text{ J}$, which matches the work $\\tau\\theta=3.0(12)=36\\text{ J}$.",
+       "ar": "الطاقة الحركية: $\\tfrac12I\\omega^2=\\tfrac12(0.50)(144)=36\\text{ J}$ وتطابق الشغل $\\tau\\theta=3.0(12)=36\\text{ J}$."
+      }
+     ],
+     "ans": {
+      "en": "$I=0.50\\text{ kg m}^2$, $\\alpha=6.0\\text{ rad/s}^2$, $\\omega=12\\text{ rad/s}$, $\\theta=12\\text{ rad}$, $K=36\\text{ J}$.",
+      "ar": "$I=0.50\\text{ kg m}^2$ و $\\alpha=6.0\\text{ rad/s}^2$ و $\\omega=12\\text{ rad/s}$ و $\\theta=12\\text{ rad}$ و $K=36\\text{ J}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Computing torque as $\\tau=rF$ when the force is not perpendicular to the lever arm.",
+      "ar": "حساب العزم كـ $\\tau=rF$ عندما لا تكون القوة عمودية على ذراع العزم."
+     },
+     "cause": {
+      "en": "Forgetting the $\\sin\\phi$ factor.",
+      "ar": "نسيان العامل $\\sin\\phi$."
+     },
+     "right": {
+      "en": "Use $\\tau=rF\\sin\\phi$, or the perpendicular component of the force.",
+      "ar": "استخدم $\\tau=rF\\sin\\phi$ أو المركّبة العمودية للقوة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $I=MR^2$ for a solid disc.",
+      "ar": "استخدام $I=MR^2$ لقرص مصمت."
+     },
+     "cause": {
+      "en": "Using the hoop formula for every shape.",
+      "ar": "استخدام صيغة الطوق لكل الأشكال."
+     },
+     "right": {
+      "en": "Match $I$ to the shape and axis: disc $\\tfrac12MR^2$, hoop $MR^2$, sphere $\\tfrac25MR^2$.",
+      "ar": "طابِق $I$ مع الشكل والمحور: القرص $\\tfrac12MR^2$ والطوق $MR^2$ والكرة $\\tfrac25MR^2$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using degrees or rpm directly in $\\omega=\\alpha t$ or $v=\\omega r$.",
+      "ar": "استخدام الدرجات أو rpm مباشرة في $\\omega=\\alpha t$ أو $v=\\omega r$."
+     },
+     "cause": {
+      "en": "Not converting angles to radians.",
+      "ar": "عدم تحويل الزوايا إلى راديان."
+     },
+     "right": {
+      "en": "Always use radians and rad/s in these formulas.",
+      "ar": "استخدم دائمًا الراديان و rad/s في هذه الصيغ."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Gravitation (Introduction)",
+    "ar": "الجاذبية (مدخل) (Gravitation)"
+   },
+   "idea": [
+    {
+     "en": "Every mass attracts every other mass. The same law explains an apple falling and the Moon staying in orbit: an orbit is just circular motion in which gravity provides the centripetal force.",
+     "ar": "كل كتلة تجذب كل كتلة أخرى. والقانون نفسه يفسّر سقوط التفاحة وبقاء القمر في مداره: فالمدار حركة دائرية تؤدي فيها الجاذبية دور القوة المركزية."
+    },
+    {
+     "en": "Near the surface the force is nearly constant, giving $g$. Far away we must use the inverse-square law, and the potential energy takes a different form.",
+     "ar": "قرب السطح تكون القوة شبه ثابتة فتعطي $g$. أما بعيدًا فنستخدم قانون التربيع العكسي وتأخذ طاقة الوضع صيغة مختلفة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Newton's law of gravitation: $F=\\dfrac{Gm_1m_2}{r^2}$, attractive along the line joining the centres of two spheres (or point masses), with $G=6.674\\times10^{-11}\\text{ N m}^2/\\text{kg}^2$. Field strength at distance $r$ from a spherical mass $M$: $g(r)=GM/r^2$, which is about $9.81\\text{ m/s}^2$ at Earth's surface (an average value: it varies slightly with latitude and altitude).",
+     "ar": "قانون نيوتن للجذب العام: $F=\\dfrac{Gm_1m_2}{r^2}$ قوة جذب على الخط الواصل بين مركزي كرتين (أو كتلتين نقطيتين) مع $G=6.674\\times10^{-11}\\text{ N m}^2/\\text{kg}^2$. شدة المجال على بعد $r$ من كتلة كروية $M$ هي $g(r)=GM/r^2$ وهي نحو $9.81\\text{ m/s}^2$ عند سطح الأرض (قيمة متوسطة تتغير قليلًا مع خط العرض والارتفاع)."
+    },
+    {
+     "en": "Circular orbit of radius $r$ (measured from the centre of the body): $v=\\sqrt{GM/r}$, period $T=2\\pi\\sqrt{r^3/(GM)}$ (Kepler's third law $T^2\\propto r^3$). Potential energy $U=-GMm/r$ (zero at infinity), total orbital energy $-GMm/(2r)$, escape speed $v_{esc}=\\sqrt{2GM/R}$. Conditions: spherical bodies, $m\\ll M$, neglect other bodies.",
+     "ar": "مدار دائري نصف قطره $r$ (مقيسًا من مركز الجرم): $v=\\sqrt{GM/r}$ والزمن الدوري $T=2\\pi\\sqrt{r^3/(GM)}$ (قانون كبلر الثالث $T^2\\propto r^3$). طاقة الوضع $U=-GMm/r$ (صفر عند اللانهاية) والطاقة المدارية الكلية $-GMm/(2r)$ وسرعة الإفلات $v_{esc}=\\sqrt{2GM/R}$. الشروط: أجرام كروية و $m\\ll M$ وإهمال الأجرام الأخرى."
+    }
+   ],
+   "why": [
+    {
+     "en": "For a circular orbit, gravity is the centripetal force: $GMm/r^2=mv^2/r$. Cancelling $m$ gives $v^2=GM/r$, so every satellite at that radius has the same speed regardless of its mass. Substituting $v=2\\pi r/T$ gives Kepler's third law.",
+     "ar": "في المدار الدائري تكون الجاذبية هي القوة المركزية: $GMm/r^2=mv^2/r$. وبحذف $m$ نحصل على $v^2=GM/r$ فلكل قمر على هذا البعد السرعة نفسها مهما كانت كتلته. وبالتعويض $v=2\\pi r/T$ ينتج قانون كبلر الثالث."
+    },
+    {
+     "en": "Potential energy is negative because gravity binds the body: you must add energy to pull it away to infinity. Escape speed is the speed whose kinetic energy exactly cancels the binding energy, $\\tfrac12mv^2=GMm/R$.",
+     "ar": "طاقة الوضع سالبة لأن الجاذبية تقيّد الجسم: عليك إضافة طاقة لسحبه إلى اللانهاية. وسرعة الإفلات هي السرعة التي تلغي طاقتها الحركية طاقة الارتباط تمامًا $\\tfrac12mv^2=GMm/R$."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Mars has mass $6.42\\times10^{23}\\text{ kg}$ and radius $3.39\\times10^6\\text{ m}$. Find the free-fall acceleration at its surface and the weight of a 70 kg astronaut there ($G=6.674\\times10^{-11}\\text{ N m}^2/\\text{kg}^2$).",
+      "ar": "كتلة المريخ $6.42\\times10^{23}\\text{ kg}$ ونصف قطره $3.39\\times10^6\\text{ m}$. أوجد تسارع السقوط الحر عند سطحه ووزن رائد فضاء كتلته 70 kg هناك ($G=6.674\\times10^{-11}\\text{ N m}^2/\\text{kg}^2$)."
+     },
+     "steps": [
+      {
+       "en": "Surface field: $g=GM/R^2$.",
+       "ar": "مجال السطح: $g=GM/R^2$."
+      },
+      {
+       "en": "Numerator: $GM=6.674\\times10^{-11}\\times6.42\\times10^{23}=4.285\\times10^{13}\\text{ m}^3/\\text{s}^2$.",
+       "ar": "نحسب البسط أولًا: $GM=6.674\\times10^{-11}\\times6.42\\times10^{23}=4.285\\times10^{13}\\text{ m}^3/\\text{s}^2$."
+      },
+      {
+       "en": "Denominator: $R^2=(3.39\\times10^6)^2=1.149\\times10^{13}\\text{ m}^2$.",
+       "ar": "ثم المقام: $R^2=(3.39\\times10^6)^2=1.149\\times10^{13}\\text{ m}^2$."
+      },
+      {
+       "en": "So $g=4.285\\times10^{13}/1.149\\times10^{13}=3.73\\text{ m/s}^2$.",
+       "ar": "إذن $g=4.285\\times10^{13}/1.149\\times10^{13}=3.73\\text{ m/s}^2$."
+      },
+      {
+       "en": "Weight: $W=70(3.73)=261\\text{ N}$, versus $687\\text{ N}$ on Earth; the mass is still 70 kg.",
+       "ar": "الوزن: $W=70(3.73)=261\\text{ N}$ مقابل $687\\text{ N}$ على الأرض؛ والكتلة ما زالت 70 kg."
+      }
+     ],
+     "ans": {
+      "en": "$g=3.73\\text{ m/s}^2$; $W=261\\text{ N}$.",
+      "ar": "$g=3.73\\text{ m/s}^2$ والوزن $W=261\\text{ N}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A satellite orbits Earth in a circle 400 km above the surface. Earth's radius is $6.371\\times10^6\\text{ m}$ and $GM_E=3.986\\times10^{14}\\text{ m}^3/\\text{s}^2$. Find its orbital speed and period.",
+      "ar": "يدور قمر صناعي حول الأرض في مدار دائري ارتفاعه 400 km عن السطح. نصف قطر الأرض $6.371\\times10^6\\text{ m}$ و $GM_E=3.986\\times10^{14}\\text{ m}^3/\\text{s}^2$. أوجد سرعته المدارية وزمنه الدوري."
+     },
+     "steps": [
+      {
+       "en": "Orbit radius from Earth's centre: $r=6.371\\times10^6+4.0\\times10^5=6.771\\times10^6\\text{ m}$.",
+       "ar": "نصف قطر المدار من مركز الأرض: $r=6.371\\times10^6+4.0\\times10^5=6.771\\times10^6\\text{ m}$."
+      },
+      {
+       "en": "Gravity supplies the centripetal force, so $v=\\sqrt{GM/r}$.",
+       "ar": "الجاذبية توفّر القوة المركزية إذن $v=\\sqrt{GM/r}$."
+      },
+      {
+       "en": "$v=\\sqrt{3.986\\times10^{14}/6.771\\times10^6}=7.67\\times10^3\\text{ m/s}$.",
+       "ar": "السرعة المدارية: $v=\\sqrt{3.986\\times10^{14}/6.771\\times10^6}=7.67\\times10^3\\text{ m/s}$."
+      },
+      {
+       "en": "Period: $T=2\\pi r/v=2\\pi(6.771\\times10^6)/7672=5.54\\times10^3\\text{ s}$.",
+       "ar": "الزمن الدوري: $T=2\\pi r/v=2\\pi(6.771\\times10^6)/7672=5.54\\times10^3\\text{ s}$."
+      },
+      {
+       "en": "That is $92.4\\text{ min}$, about 15.6 orbits per day.",
+       "ar": "أي $92.4\\text{ min}$ أي نحو 15.6 دورة في اليوم."
+      }
+     ],
+     "ans": {
+      "en": "$v=7.67\\text{ km/s}$, $T=92.4\\text{ min}$.",
+      "ar": "$v=7.67\\text{ km/s}$ والزمن الدوري $T=92.4\\text{ min}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the altitude (400 km) as $r$ in the gravity formulas.",
+      "ar": "استخدام الارتفاع (400 km) على أنه $r$ في صيغ الجاذبية."
+     },
+     "cause": {
+      "en": "Measuring distance from the surface instead of the centre.",
+      "ar": "قياس المسافة من السطح لا من المركز."
+     },
+     "right": {
+      "en": "$r$ is always from the centre: $r=R+h$.",
+      "ar": "$r$ تُقاس دائمًا من المركز: $r=R+h$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Saying astronauts in orbit feel no gravity.",
+      "ar": "القول إن رواد الفضاء في المدار لا يشعرون بالجاذبية."
+     },
+     "cause": {
+      "en": "Confusing weightlessness with zero gravity.",
+      "ar": "الخلط بين انعدام الوزن الظاهري وانعدام الجاذبية."
+     },
+     "right": {
+      "en": "At 400 km gravity is still about 89% of surface value; they are in continuous free fall so the apparent weight is zero.",
+      "ar": "عند 400 km تبقى الجاذبية نحو 89% من قيمتها السطحية؛ لكنهم في سقوط حر مستمر فينعدم الوزن الظاهري."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $U=mgy$ for a satellite or when the distance changes by a large fraction of $R$.",
+      "ar": "استخدام $U=mgy$ لقمر صناعي أو عندما تتغير المسافة بكسر كبير من $R$."
+     },
+     "cause": {
+      "en": "Applying the near-surface formula outside its condition (constant $g$).",
+      "ar": "تطبيق صيغة قرب السطح خارج شرطها (ثبات $g$)."
+     },
+     "right": {
+      "en": "Use $U=-GMm/r$ for large distances.",
+      "ar": "استخدم $U=-GMm/r$ للمسافات الكبيرة."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "The density of aluminium is $2700\\text{ kg/m}^3$. Express it in $\\text{g/cm}^3$.",
+    "ar": "كثافة الألمنيوم $2700\\text{ kg/m}^3$. عبّر عنها بوحدة $\\text{g/cm}^3$."
+   },
+   "ans": {
+    "en": "$2.7\\text{ g/cm}^3$",
+    "ar": "الكثافة $2.7\\text{ g/cm}^3$"
+   },
+   "sol": [
+    {
+     "en": "Use $1\\text{ kg}=1000\\text{ g}$ and $1\\text{ m}^3=10^6\\text{ cm}^3$.",
+     "ar": "استخدم $1\\text{ kg}=1000\\text{ g}$ و $1\\text{ m}^3=10^6\\text{ cm}^3$."
+    },
+    {
+     "en": "$2700\\,\\dfrac{\\text{kg}}{\\text{m}^3}\\times\\dfrac{1000\\text{ g}}{1\\text{ kg}}\\times\\dfrac{1\\text{ m}^3}{10^6\\text{ cm}^3}=2.7\\text{ g/cm}^3$.",
+     "ar": "بالتحويل نحصل على: $2700\\,\\dfrac{\\text{kg}}{\\text{m}^3}\\times\\dfrac{1000\\text{ g}}{1\\text{ kg}}\\times\\dfrac{1\\text{ m}^3}{10^6\\text{ cm}^3}=2.7\\text{ g/cm}^3$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "A car starts from rest and accelerates uniformly at $2.5\\text{ m/s}^2$ for 8.0 s. Find its final speed and the distance covered.",
+    "ar": "تنطلق سيارة من السكون بتسارع منتظم $2.5\\text{ m/s}^2$ لمدة 8.0 s. أوجد سرعتها النهائية والمسافة المقطوعة."
+   },
+   "ans": {
+    "en": "$v=20\\text{ m/s}$, $x=80\\text{ m}$.",
+    "ar": "$v=20\\text{ m/s}$ و $x=80\\text{ m}$."
+   },
+   "sol": [
+    {
+     "en": "Speed: $v=v_0+at=0+2.5(8.0)=20\\text{ m/s}$.",
+     "ar": "السرعة: $v=v_0+at=0+2.5(8.0)=20\\text{ m/s}$."
+    },
+    {
+     "en": "Distance: $x=\\tfrac12at^2=\\tfrac12(2.5)(64)=80\\text{ m}$.",
+     "ar": "المسافة: $x=\\tfrac12at^2=\\tfrac12(2.5)(64)=80\\text{ m}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "A ball rolls off a table 1.2 m high with horizontal speed 8.0 m/s ($g=9.81\\text{ m/s}^2$). How long until it hits the floor and how far from the table edge does it land?",
+    "ar": "تتدحرج كرة عن طاولة ارتفاعها 1.2 m بسرعة أفقية 8.0 m/s ($g=9.81\\text{ m/s}^2$). كم يستغرق وصولها إلى الأرض وكم يبعد موضع سقوطها عن حافة الطاولة؟"
+   },
+   "ans": {
+    "en": "$t=0.495\\text{ s}$, $x=3.96\\text{ m}$.",
+    "ar": "$t=0.495\\text{ s}$ و $x=3.96\\text{ m}$."
+   },
+   "sol": [
+    {
+     "en": "Vertical: $1.2=\\tfrac12(9.81)t^2$, so $t=\\sqrt{2.4/9.81}=0.495\\text{ s}$.",
+     "ar": "رأسيًا: $1.2=\\tfrac12(9.81)t^2$ إذن $t=\\sqrt{2.4/9.81}=0.495\\text{ s}$."
+    },
+    {
+     "en": "Horizontal: $x=v_xt=8.0(0.4946)=3.96\\text{ m}$.",
+     "ar": "أفقيًا: $x=v_xt=8.0(0.4946)=3.96\\text{ m}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "Two horizontal forces act on a 12 kg block on a frictionless floor: 50 N to the right and 20 N to the left. Find its acceleration.",
+    "ar": "تؤثر قوتان أفقيتان على كتلة 12 kg على أرض عديمة الاحتكاك: 50 N نحو اليمين و 20 N نحو اليسار. أوجد تسارعها."
+   },
+   "ans": {
+    "en": "$2.5\\text{ m/s}^2$ to the right.",
+    "ar": "$2.5\\text{ m/s}^2$ نحو اليمين."
+   },
+   "sol": [
+    {
+     "en": "Net force (right positive): $\\sum F=50-20=30\\text{ N}$.",
+     "ar": "المحصّلة (اليمين موجب): $\\sum F=50-20=30\\text{ N}$."
+    },
+    {
+     "en": "$a=\\sum F/m=30/12=2.5\\text{ m/s}^2$ to the right.",
+     "ar": "$a=\\sum F/m=30/12=2.5\\text{ m/s}^2$ نحو اليمين."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 7,
+   "q": {
+    "en": "How much work is done by a person lifting a 3.0 kg book 1.5 m at constant speed ($g=9.81\\text{ m/s}^2$)?",
+    "ar": "ما الشغل الذي يبذله شخص برفع كتاب كتلته 3.0 kg مسافة 1.5 m بسرعة ثابتة ($g=9.81\\text{ m/s}^2$)؟"
+   },
+   "ans": {
+    "en": "$W=44.1\\text{ J}$",
+    "ar": "الشغل $W=44.1\\text{ J}$"
+   },
+   "sol": [
+    {
+     "en": "Constant speed means the lifting force equals the weight: $F=mg=3.0(9.81)=29.43\\text{ N}$.",
+     "ar": "السرعة ثابتة إذن قوة الرفع تساوي الوزن: $F=mg=3.0(9.81)=29.43\\text{ N}$."
+    },
+    {
+     "en": "Force and displacement are parallel: $W=Fd=29.43(1.5)=44.1\\text{ J}$.",
+     "ar": "القوة والإزاحة متوازيتان: $W=Fd=29.43(1.5)=44.1\\text{ J}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 1,
+   "q": {
+    "en": "A car moving at constant 20 m/s passes a stationary police car, which at that instant starts from rest with constant acceleration $4.0\\text{ m/s}^2$. When and where does the police car catch up, and how fast is it then moving?",
+    "ar": "تمرّ سيارة بسرعة ثابتة 20 m/s بجانب سيارة شرطة ساكنة تنطلق في تلك اللحظة من السكون بتسارع ثابت $4.0\\text{ m/s}^2$. متى وأين تلحق سيارة الشرطة بها وما سرعتها حينئذ؟"
+   },
+   "ans": {
+    "en": "$t=10\\text{ s}$, $x=200\\text{ m}$, police speed $40\\text{ m/s}$.",
+    "ar": "$t=10\\text{ s}$ و $x=200\\text{ m}$ وسرعة الشرطة $40\\text{ m/s}$."
+   },
+   "sol": [
+    {
+     "en": "Positions: $x_c=20t$ and $x_p=\\tfrac12(4.0)t^2=2t^2$.",
+     "ar": "الموضعان: $x_c=20t$ و $x_p=\\tfrac12(4.0)t^2=2t^2$."
+    },
+    {
+     "en": "Catch-up when equal: $20t=2t^2$, so $t=10\\text{ s}$ (ignoring $t=0$).",
+     "ar": "اللحاق عند التساوي: $20t=2t^2$ إذن $t=10\\text{ s}$ (مع إهمال $t=0$)."
+    },
+    {
+     "en": "Position: $x=20(10)=200\\text{ m}$.",
+     "ar": "الموضع: $x=20(10)=200\\text{ m}$."
+    },
+    {
+     "en": "Police speed: $v=at=4.0(10)=40\\text{ m/s}$, twice the car's speed.",
+     "ar": "سرعة الشرطة: $v=at=4.0(10)=40\\text{ m/s}$ أي ضعف سرعة السيارة."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 2,
+   "q": {
+    "en": "A plane has an airspeed of 200 km/h and points due north. The wind blows toward the east at 50 km/h. Find the plane's speed relative to the ground and its direction.",
+    "ar": "سرعة طائرة بالنسبة إلى الهواء 200 km/h وهي موجهة نحو الشمال تمامًا. وتهب الريح نحو الشرق بسرعة 50 km/h. أوجد سرعة الطائرة بالنسبة إلى الأرض واتجاهها."
+   },
+   "ans": {
+    "en": "$206\\text{ km/h}$, $14.0^\\circ$ east of north.",
+    "ar": "$206\\text{ km/h}$ بزاوية $14.0^\\circ$ شرق الشمال."
+   },
+   "sol": [
+    {
+     "en": "Ground velocity = air velocity + wind velocity: components $(50\\text{ E},\\,200\\text{ N})$ km/h.",
+     "ar": "السرعة بالنسبة إلى الأرض = سرعة الهواء + سرعة الريح: المركّبتان $(50,\\,200)$ حيث الأولى شرقًا والثانية شمالًا، km/h."
+    },
+    {
+     "en": "Speed: $\\sqrt{200^2+50^2}=206\\text{ km/h}$.",
+     "ar": "السرعة: $\\sqrt{200^2+50^2}=206\\text{ km/h}$."
+    },
+    {
+     "en": "Direction from north toward east: $\\tan^{-1}(50/200)=14.0^\\circ$.",
+     "ar": "الاتجاه من الشمال نحو الشرق: $\\tan^{-1}(50/200)=14.0^\\circ$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 5,
+   "q": {
+    "en": "A 10 kg crate is pulled at constant speed along a level floor by a rope at $30^\\circ$ above horizontal. The kinetic friction coefficient is $\\mu_k=0.25$ ($g=9.81\\text{ m/s}^2$). Find the rope tension.",
+    "ar": "يُسحب صندوق كتلته 10 kg بسرعة ثابتة على أرض أفقية بحبل يميل $30^\\circ$ فوق الأفقي ومعامل الاحتكاك الحركي $\\mu_k=0.25$ ($g=9.81\\text{ m/s}^2$). أوجد شد الحبل."
+   },
+   "ans": {
+    "en": "$T=24.7\\text{ N}$",
+    "ar": "الشد $T=24.7\\text{ N}$"
+   },
+   "sol": [
+    {
+     "en": "Constant speed so both directions balance. Vertical: $N+T\\sin30^\\circ=mg$, so $N=mg-T\\sin30^\\circ$.",
+     "ar": "السرعة ثابتة فيتزن الاتجاهان. رأسيًا: $N+T\\sin30^\\circ=mg$ إذن $N=mg-T\\sin30^\\circ$."
+    },
+    {
+     "en": "Horizontal: $T\\cos30^\\circ=\\mu_kN=\\mu_k(mg-T\\sin30^\\circ)$.",
+     "ar": "أفقيًا: $T\\cos30^\\circ=\\mu_kN=\\mu_k(mg-T\\sin30^\\circ)$."
+    },
+    {
+     "en": "Solve for $T$: $T=\\dfrac{\\mu_kmg}{\\cos30^\\circ+\\mu_k\\sin30^\\circ}=\\dfrac{0.25(98.1)}{0.866+0.125}$.",
+     "ar": "حلّ لـ $T$: $T=\\dfrac{\\mu_kmg}{\\cos30^\\circ+\\mu_k\\sin30^\\circ}=\\dfrac{0.25(98.1)}{0.866+0.125}$."
+    },
+    {
+     "en": "$T=24.5/0.991=24.7\\text{ N}$.",
+     "ar": "ومنه: $T=24.5/0.991=24.7\\text{ N}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "A rotor of radius 0.15 m spins at 3000 rpm. Find the angular speed, the speed of a point on its rim, and the centripetal acceleration of that point in units of $g$ ($g=9.81\\text{ m/s}^2$).",
+    "ar": "يدور دوّار نصف قطره 0.15 m بسرعة 3000 rpm. أوجد السرعة الزاوية وسرعة نقطة على حافته وتسارعها المركزي بوحدة $g$ ($g=9.81\\text{ m/s}^2$)."
+   },
+   "ans": {
+    "en": "$\\omega=314\\text{ rad/s}$, $v=47.1\\text{ m/s}$, $a_c=1.48\\times10^4\\text{ m/s}^2\\approx1510\\,g$.",
+    "ar": "$\\omega=314\\text{ rad/s}$ و $v=47.1\\text{ m/s}$ و $a_c=1.48\\times10^4\\text{ m/s}^2\\approx1510\\,g$."
+   },
+   "sol": [
+    {
+     "en": "Convert: $\\omega=3000\\times2\\pi/60=314.2\\text{ rad/s}$.",
+     "ar": "حوّل: $\\omega=3000\\times2\\pi/60=314.2\\text{ rad/s}$."
+    },
+    {
+     "en": "Rim speed: $v=\\omega r=314.2(0.15)=47.1\\text{ m/s}$.",
+     "ar": "سرعة الحافة: $v=\\omega r=314.2(0.15)=47.1\\text{ m/s}$."
+    },
+    {
+     "en": "Centripetal acceleration: $a_c=\\omega^2r=(314.2)^2(0.15)=1.48\\times10^4\\text{ m/s}^2$.",
+     "ar": "التسارع المركزي: $a_c=\\omega^2r=(314.2)^2(0.15)=1.48\\times10^4\\text{ m/s}^2$."
+    },
+    {
+     "en": "In units of $g$: $1.48\\times10^4/9.81=1509\\approx1510$.",
+     "ar": "بوحدة $g$: $1.48\\times10^4/9.81=1509\\approx1510$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "A 0.40 kg pendulum bob on a 1.5 m string is released from rest at $60^\\circ$ from the vertical ($g=9.81\\text{ m/s}^2$). Find its speed and the string tension at the lowest point.",
+    "ar": "كرة بندول كتلتها 0.40 kg على خيط طوله 1.5 m تُترك من السكون عند زاوية $60^\\circ$ عن الرأسي ($g=9.81\\text{ m/s}^2$). أوجد سرعتها وشد الخيط عند أدنى نقطة."
+   },
+   "ans": {
+    "en": "$v=3.84\\text{ m/s}$, $T=7.85\\text{ N}$.",
+    "ar": "$v=3.84\\text{ m/s}$ و $T=7.85\\text{ N}$."
+   },
+   "sol": [
+    {
+     "en": "Height drop: $h=L(1-\\cos60^\\circ)=1.5(0.5)=0.75\\text{ m}$.",
+     "ar": "الهبوط الرأسي: $h=L(1-\\cos60^\\circ)=1.5(0.5)=0.75\\text{ m}$."
+    },
+    {
+     "en": "Energy (tension does no work): $v=\\sqrt{2gh}=\\sqrt{2(9.81)(0.75)}=3.84\\text{ m/s}$.",
+     "ar": "الطاقة (الشد لا يبذل شغلًا): $v=\\sqrt{2gh}=\\sqrt{2(9.81)(0.75)}=3.84\\text{ m/s}$."
+    },
+    {
+     "en": "At the bottom: $T-mg=mv^2/L$, so $T=0.40(9.81)+0.40(14.715)/1.5$.",
+     "ar": "عند القاع: $T-mg=mv^2/L$ إذن $T=0.40(9.81)+0.40(14.715)/1.5$."
+    },
+    {
+     "en": "$T=3.924+3.924=7.85\\text{ N}$, which is $2mg$ for $60^\\circ$.",
+     "ar": "$T=3.924+3.924=7.85\\text{ N}$ وهو $2mg$ عند $60^\\circ$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "A 10 g bullet moving at 400 m/s embeds itself in a 2.0 kg block hanging at rest from long strings (ballistic pendulum). Find the speed of block plus bullet just after impact and the height it rises ($g=9.81\\text{ m/s}^2$).",
+    "ar": "رصاصة كتلتها 10 g تتحرك بسرعة 400 m/s تستقر داخل كتلة 2.0 kg معلّقة ساكنة بخيوط طويلة (بندول قذفي). أوجد سرعة الكتلة مع الرصاصة بعد الاصطدام مباشرة والارتفاع الذي ترتفعه ($g=9.81\\text{ m/s}^2$)."
+   },
+   "ans": {
+    "en": "$v'=1.99\\text{ m/s}$, $h=0.202\\text{ m}$.",
+    "ar": "$v'=1.99\\text{ m/s}$ و $h=0.202\\text{ m}$."
+   },
+   "sol": [
+    {
+     "en": "Impact is brief: momentum conserved, $0.010(400)=(2.010)v'$.",
+     "ar": "الاصطدام قصير فالزخم محفوظ: $0.010(400)=(2.010)v'$."
+    },
+    {
+     "en": "$v'=4.0/2.010=1.99\\text{ m/s}$.",
+     "ar": "ومنه: $v'=4.0/2.010=1.99\\text{ m/s}$."
+    },
+    {
+     "en": "After impact only gravity does work (tension is perpendicular), so energy is conserved: $\\tfrac12v'^2=gh$.",
+     "ar": "بعد الاصطدام لا يبذل شغلًا إلا الجاذبية (الشد عمودي) فتُحفظ الطاقة: $\\tfrac12v'^2=gh$."
+    },
+    {
+     "en": "$h=v'^2/(2g)=3.960/19.62=0.202\\text{ m}$.",
+     "ar": "الارتفاع: $h=v'^2/(2g)=3.960/19.62=0.202\\text{ m}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "A crane motor lifts a 500 kg load at a constant speed of 0.40 m/s ($g=9.81\\text{ m/s}^2$). Find the useful power it must deliver, and the work it does in 30 s.",
+    "ar": "يرفع محرك رافعة حِملًا كتلته 500 kg بسرعة ثابتة 0.40 m/s ($g=9.81\\text{ m/s}^2$). أوجد القدرة المفيدة التي يجب أن يوفّرها المحرك والشغل الذي يبذله خلال 30 s."
+   },
+   "ans": {
+    "en": "$P=1962\\text{ W}\\approx1.96\\text{ kW}$, $W=5.89\\times10^4\\text{ J}$.",
+    "ar": "$P=1962\\text{ W}\\approx1.96\\text{ kW}$ و $W=5.89\\times10^4\\text{ J}$."
+   },
+   "sol": [
+    {
+     "en": "Constant speed means no net force, so the lifting force equals the weight: $F=mg=500(9.81)=4905\\text{ N}$.",
+     "ar": "السرعة ثابتة أي لا توجد قوة محصّلة، فقوة الرفع تساوي الوزن: $F=mg=500(9.81)=4905\\text{ N}$."
+    },
+    {
+     "en": "Force and velocity are parallel: $P=Fv=4905(0.40)=1962\\text{ W}$.",
+     "ar": "القوة والسرعة في الاتجاه نفسه، لذا فالقدرة: $P=Fv=4905(0.40)=1962\\text{ W}$."
+    },
+    {
+     "en": "Work in 30 s: $W=Pt=1962(30)=5.89\\times10^4\\text{ J}$.",
+     "ar": "ونحسب الشغل في 30 s من العلاقة $W=Pt=1962(30)=5.89\\times10^4\\text{ J}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "A 6.0 kg block on a $30^\\circ$ incline is tied by a light rope over a frictionless pulley at the top to a 4.0 kg block hanging vertically. Friction coefficients on the incline are $\\mu_s=\\mu_k=0.10$ ($g=9.81\\text{ m/s}^2$). The system is released and the hanging block descends. Find the acceleration and the tension.",
+    "ar": "كتلة 6.0 kg على مستوى مائل $30^\\circ$ مربوطة بحبل خفيف يمر فوق بكرة عديمة الاحتكاك في أعلى المستوى بكتلة 4.0 kg معلّقة رأسيًا. معاملا الاحتكاك على المستوى $\\mu_s=\\mu_k=0.10$ ($g=9.81\\text{ m/s}^2$). يُترك النظام وتهبط الكتلة المعلقة. أوجد التسارع والشد."
+   },
+   "ans": {
+    "en": "$a=0.471\\text{ m/s}^2$, $T=37.4\\text{ N}$.",
+    "ar": "$a=0.471\\text{ m/s}^2$ و $T=37.4\\text{ N}$."
+   },
+   "sol": [
+    {
+     "en": "Check motion: hanging weight $39.24\\text{ N}$ exceeds $m_1g\\sin30^\\circ=29.43\\text{ N}$ plus friction $0.10(6.0)(9.81)\\cos30^\\circ=5.10\\text{ N}$ (total $34.5\\text{ N}$), so the 6.0 kg block moves up the slope.",
+     "ar": "تحقق من الحركة: وزن الكتلة المعلقة $39.24\\text{ N}$ يفوق $m_1g\\sin30^\\circ=29.43\\text{ N}$ زائد الاحتكاك $0.10(6.0)(9.81)\\cos30^\\circ=5.10\\text{ N}$ (المجموع $34.5\\text{ N}$) فتتحرك الكتلة 6.0 kg صعودًا على المنحدر."
+    },
+    {
+     "en": "Block 1 (up the slope positive): $T-m_1g\\sin30^\\circ-f_k=m_1a$ with $f_k=5.10\\text{ N}$.",
+     "ar": "الكتلة 1 (صعود المنحدر موجب): $T-m_1g\\sin30^\\circ-f_k=m_1a$ مع $f_k=5.10\\text{ N}$."
+    },
+    {
+     "en": "Block 2 (down positive, the direction it moves): $m_2g-T=m_2a$.",
+     "ar": "الكتلة 2 (الأسفل موجب وهو اتجاه حركتها): $m_2g-T=m_2a$."
+    },
+    {
+     "en": "Add: $m_2g-m_1g\\sin30^\\circ-f_k=(m_1+m_2)a$, so $a=(39.24-29.43-5.10)/10=0.471\\text{ m/s}^2$.",
+     "ar": "اجمع: $m_2g-m_1g\\sin30^\\circ-f_k=(m_1+m_2)a$ إذن $a=(39.24-29.43-5.10)/10=0.471\\text{ m/s}^2$."
+    },
+    {
+     "en": "Tension: $T=m_2(g-a)=4.0(9.81-0.471)=37.4\\text{ N}$.",
+     "ar": "الشد: $T=m_2(g-a)=4.0(9.81-0.471)=37.4\\text{ N}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "A projectile is launched from level ground at 25 m/s at $50^\\circ$ above horizontal toward a vertical wall 20 m away ($g=9.81\\text{ m/s}^2$, no air resistance). At what height does it hit the wall, and is it still rising?",
+    "ar": "يُطلق مقذوف من أرض مستوية بسرعة 25 m/s وبزاوية $50^\\circ$ فوق الأفقي نحو جدار رأسي يبعد 20 m ($g=9.81\\text{ m/s}^2$ ودون مقاومة هواء). على أي ارتفاع يصطدم بالجدار وهل ما زال صاعدًا؟"
+   },
+   "ans": {
+    "en": "$y=16.2\\text{ m}$, still rising ($v_y=+6.9\\text{ m/s}$).",
+    "ar": "$y=16.2\\text{ m}$ وما زال صاعدًا ($v_y=+6.9\\text{ m/s}$)."
+   },
+   "sol": [
+    {
+     "en": "Components: $v_{0x}=25\\cos50^\\circ=16.07\\text{ m/s}$, $v_{0y}=25\\sin50^\\circ=19.15\\text{ m/s}$.",
+     "ar": "المركّبتان: $v_{0x}=25\\cos50^\\circ=16.07\\text{ m/s}$ و $v_{0y}=25\\sin50^\\circ=19.15\\text{ m/s}$."
+    },
+    {
+     "en": "Time to reach the wall: $t=20/16.07=1.245\\text{ s}$.",
+     "ar": "زمن الوصول إلى الجدار: $t=20/16.07=1.245\\text{ s}$."
+    },
+    {
+     "en": "Height: $y=19.15(1.245)-\\tfrac12(9.81)(1.245)^2=23.84-7.60=16.2\\text{ m}$.",
+     "ar": "ارتفاع المقذوف: $y=19.15(1.245)-\\tfrac12(9.81)(1.245)^2=23.84-7.60=16.2\\text{ m}$."
+    },
+    {
+     "en": "Vertical velocity there: $v_y=19.15-9.81(1.245)=+6.9\\text{ m/s}$, positive, so still rising.",
+     "ar": "السرعة الرأسية هناك: $v_y=19.15-9.81(1.245)=+6.9\\text{ m/s}$ وهي موجبة أي صاعد."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 8,
+   "q": {
+    "en": "A frictionless roller-coaster car, starting from rest, goes around a vertical circular loop of radius 8.0 m. Find the minimum speed at the top of the loop to stay on the track, and the minimum starting height above the bottom of the loop ($g=9.81\\text{ m/s}^2$).",
+    "ar": "عربة أفعوانية عديمة الاحتكاك تبدأ من السكون وتدور في حلقة رأسية نصف قطرها 8.0 m. أوجد أدنى سرعة عند قمة الحلقة لتبقى على المسار وأدنى ارتفاع بداية فوق قاع الحلقة ($g=9.81\\text{ m/s}^2$)."
+   },
+   "ans": {
+    "en": "$v_{min}=8.86\\text{ m/s}$, $h_{min}=20\\text{ m}$ ($=2.5R$).",
+    "ar": "$v_{min}=8.86\\text{ m/s}$ و $h_{min}=20\\text{ m}$ ($=2.5R$)."
+   },
+   "sol": [
+    {
+     "en": "At the top the car just stays on when the normal force is zero: $mg=mv^2/R$, so $v_{min}=\\sqrt{gR}=\\sqrt{9.81(8.0)}=8.86\\text{ m/s}$.",
+     "ar": "عند القمة تبقى العربة على المسار بالكاد عندما تنعدم القوة العمودية: $mg=mv^2/R$ إذن $v_{min}=\\sqrt{gR}=\\sqrt{9.81(8.0)}=8.86\\text{ m/s}$."
+    },
+    {
+     "en": "The top is at height $2R=16\\text{ m}$. Energy from the start: $mgh=mg(2R)+\\tfrac12mv_{min}^2$.",
+     "ar": "القمة على ارتفاع $2R=16\\text{ m}$. بالطاقة من البداية: $mgh=mg(2R)+\\tfrac12mv_{min}^2$."
+    },
+    {
+     "en": "Cancel $m$: $h=2R+\\dfrac{gR}{2g}=2R+\\dfrac R2=2.5R$.",
+     "ar": "احذف $m$: $h=2R+\\dfrac{gR}{2g}=2R+\\dfrac R2=2.5R$."
+    },
+    {
+     "en": "$h_{min}=2.5(8.0)=20\\text{ m}$, independent of the car's mass.",
+     "ar": "$h_{min}=2.5(8.0)=20\\text{ m}$ وهو لا يعتمد على كتلة العربة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "A 1.0 kg ball moving at 4.0 m/s along +x strikes an identical stationary ball in an elastic collision. After the collision the first ball moves at $30^\\circ$ from its original direction. For equal masses in an elastic collision the two outgoing velocities are perpendicular. Find both final speeds and the direction of the second ball.",
+    "ar": "كرة كتلتها 1.0 kg تتحرك بسرعة 4.0 m/s على +x تصطدم تصادمًا مرنًا بكرة مماثلة ساكنة. بعد التصادم تتحرك الكرة الأولى بزاوية $30^\\circ$ عن اتجاهها الأصلي. وللكتل المتساوية في التصادم المرن تكون السرعتان الخارجتان متعامدتين. أوجد السرعتين النهائيتين واتجاه الكرة الثانية."
+   },
+   "ans": {
+    "en": "$v_1'=3.46\\text{ m/s}$, $v_2'=2.00\\text{ m/s}$, second ball at $60^\\circ$ on the other side of +x.",
+    "ar": "$v_1'=3.46\\text{ m/s}$ و $v_2'=2.00\\text{ m/s}$ والكرة الثانية بزاوية $60^\\circ$ على الجانب الآخر من +x."
+   },
+   "sol": [
+    {
+     "en": "Perpendicular outgoing velocities mean the second ball leaves at $90^\\circ-30^\\circ=60^\\circ$ from +x, on the opposite side.",
+     "ar": "تعامد السرعتين يعني أن الكرة الثانية تغادر بزاوية $90^\\circ-30^\\circ=60^\\circ$ عن +x وعلى الجانب المعاكس."
+    },
+    {
+     "en": "y-momentum is zero: $v_1'\\sin30^\\circ=v_2'\\sin60^\\circ$.",
+     "ar": "الزخم على y يساوي صفرًا: $v_1'\\sin30^\\circ=v_2'\\sin60^\\circ$."
+    },
+    {
+     "en": "x-momentum: $4.0=v_1'\\cos30^\\circ+v_2'\\cos60^\\circ$.",
+     "ar": "الزخم على x: $4.0=v_1'\\cos30^\\circ+v_2'\\cos60^\\circ$."
+    },
+    {
+     "en": "Solving gives $v_1'=4.0\\cos30^\\circ=3.46\\text{ m/s}$ and $v_2'=4.0\\sin30^\\circ=2.00\\text{ m/s}$.",
+     "ar": "الحل يعطي $v_1'=4.0\\cos30^\\circ=3.46\\text{ m/s}$ و $v_2'=4.0\\sin30^\\circ=2.00\\text{ m/s}$."
+    },
+    {
+     "en": "Check: x: $3.46(0.866)+2.00(0.5)=4.0$; y: $3.46(0.5)-2.00(0.866)=0$; energy: $\\tfrac12(12+4)=8=\\tfrac12(16)$ J.",
+     "ar": "تحقق: على x: $3.46(0.866)+2.00(0.5)=4.0$؛ على y: $3.46(0.5)-2.00(0.866)=0$؛ الطاقة: $\\tfrac12(12+4)=8=\\tfrac12(16)$ J."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 11,
+   "q": {
+    "en": "A geostationary satellite orbits above the equator with period equal to one sidereal day, $T=86164\\text{ s}$. Using $GM_E=3.986\\times10^{14}\\text{ m}^3/\\text{s}^2$ and Earth's radius $6.371\\times10^6\\text{ m}$, find its orbit radius from Earth's centre and its altitude.",
+    "ar": "يدور قمر ثابت بالنسبة إلى الأرض فوق خط الاستواء وزمنها الدوري يساوي يومًا نجميًا واحدًا $T=86164\\text{ s}$. باستخدام $GM_E=3.986\\times10^{14}\\text{ m}^3/\\text{s}^2$ ونصف قطر الأرض $6.371\\times10^6\\text{ m}$ أوجد نصف قطر مداره من مركز الأرض وارتفاعه."
+   },
+   "ans": {
+    "en": "$r=4.22\\times10^7\\text{ m}$, altitude $\\approx3.58\\times10^4\\text{ km}$.",
+    "ar": "$r=4.22\\times10^7\\text{ m}$ والارتفاع $\\approx3.58\\times10^4\\text{ km}$."
+   },
+   "sol": [
+    {
+     "en": "Kepler's third law from $GM/r^2=\\omega^2r$: $r^3=GMT^2/(4\\pi^2)$.",
+     "ar": "قانون كبلر الثالث من $GM/r^2=\\omega^2r$: $r^3=GMT^2/(4\\pi^2)$."
+    },
+    {
+     "en": "$r^3=3.986\\times10^{14}(86164)^2/(4\\pi^2)=7.496\\times10^{22}\\text{ m}^3$.",
+     "ar": "وبالتعويض: $r^3=3.986\\times10^{14}(86164)^2/(4\\pi^2)=7.496\\times10^{22}\\text{ m}^3$."
+    },
+    {
+     "en": "$r=4.216\\times10^7\\text{ m}\\approx4.22\\times10^7\\text{ m}$.",
+     "ar": "ومنه: $r=4.216\\times10^7\\text{ m}\\approx4.22\\times10^7\\text{ m}$."
+    },
+    {
+     "en": "Altitude: $h=r-R=4.216\\times10^7-6.371\\times10^6=3.58\\times10^7\\text{ m}=3.58\\times10^4\\text{ km}$.",
+     "ar": "الارتفاع: $h=r-R=4.216\\times10^7-6.371\\times10^6=3.58\\times10^7\\text{ m}=3.58\\times10^4\\text{ km}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 10,
+   "q": {
+    "en": "A 2.0 kg mass hangs from a light string wrapped around the rim of a solid disc of mass 4.0 kg and radius 0.20 m that turns freely about its horizontal axle ($g=9.81\\text{ m/s}^2$). The string does not slip. Find the acceleration of the mass, the string tension and the angular acceleration of the disc.",
+    "ar": "كتلة 2.0 kg معلّقة بخيط خفيف ملفوف على حافة قرص مصمت كتلته 4.0 kg ونصف قطره 0.20 m يدور بحرية حول محوره الأفقي ($g=9.81\\text{ m/s}^2$). لا ينزلق الخيط. أوجد تسارع الكتلة وشد الخيط والتسارع الزاوي للقرص."
+   },
+   "ans": {
+    "en": "$a=4.905\\text{ m/s}^2$, $T=9.81\\text{ N}$, $\\alpha=24.5\\text{ rad/s}^2$.",
+    "ar": "$a=4.905\\text{ m/s}^2$ و $T=9.81\\text{ N}$ و $\\alpha=24.5\\text{ rad/s}^2$."
+   },
+   "sol": [
+    {
+     "en": "Hanging mass (down positive): $mg-T=ma$.",
+     "ar": "الكتلة المعلّقة (الأسفل موجب): $mg-T=ma$."
+    },
+    {
+     "en": "Disc: torque $TR=I\\alpha$ with $I=\\tfrac12MR^2$ and no slipping $\\alpha=a/R$, so $T=\\tfrac12Ma$.",
+     "ar": "القرص: العزم $TR=I\\alpha$ مع $I=\\tfrac12MR^2$ وعدم الانزلاق $\\alpha=a/R$ إذن $T=\\tfrac12Ma$."
+    },
+    {
+     "en": "Substitute: $mg-\\tfrac12Ma=ma$, so $a=\\dfrac{mg}{m+M/2}=\\dfrac{19.62}{4.0}=4.905\\text{ m/s}^2$.",
+     "ar": "بالتعويض: $mg-\\tfrac12Ma=ma$ إذن $a=\\dfrac{mg}{m+M/2}=\\dfrac{19.62}{4.0}=4.905\\text{ m/s}^2$."
+    },
+    {
+     "en": "Tension: $T=\\tfrac12(4.0)(4.905)=9.81\\text{ N}$ (half the weight).",
+     "ar": "الشد: $T=\\tfrac12(4.0)(4.905)=9.81\\text{ N}$ (نصف الوزن)."
+    },
+    {
+     "en": "Angular acceleration: $\\alpha=a/R=4.905/0.20=24.5\\text{ rad/s}^2$.",
+     "ar": "التسارع الزاوي: $\\alpha=a/R=4.905/0.20=24.5\\text{ rad/s}^2$."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Algebra, trigonometry (sine, cosine, tangent) and solving quadratic equations.",
+    "ar": "الجبر وحساب المثلثات (الجيب وجيب التمام والظل) وحلّ المعادلات التربيعية."
+   },
+   {
+    "en": "Introductory calculus: derivatives and integrals of polynomials, used for variable acceleration and variable force.",
+    "ar": "مدخل إلى التفاضل والتكامل: مشتقات وتكاملات كثيرات الحدود المستخدمة للتسارع المتغير والقوة المتغيرة."
+   },
+   {
+    "en": "Basic vector ideas and unit conversion from school science.",
+    "ar": "أفكار المتجهات الأساسية وتحويل الوحدات من علوم المدرسة."
+   }
+  ],
+  "after": [
+   {
+    "en": "Engineering Statics and Dynamics: equilibrium, rigid-body motion and energy methods extend these chapters.",
+    "ar": "الستاتيكا والديناميكا الهندسية: الاتزان وحركة الجسم الصلب وطرق الطاقة تمتد من هذه الفصول."
+   },
+   {
+    "en": "General Physics 2 (electricity and magnetism): forces, energy and fields reuse the same methods, with Coulomb force replacing gravity.",
+    "ar": "الفيزياء العامة 2 (الكهرباء والمغناطيسية): تعيد القوى والطاقة والمجالات استخدام الطرق نفسها مع قوة كولوم بدل الجاذبية."
+   },
+   {
+    "en": "Thermodynamics, fluid mechanics, mechanics of materials and machine design all rely on work, energy, momentum and torque.",
+    "ar": "الديناميكا الحرارية وميكانيكا الموائع وميكانيكا المواد وتصميم الآلات تعتمد كلها على الشغل والطاقة والزخم والعزم."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Projectile problems: find time from the vertical motion, use it for the horizontal distance; ask for range, max height, impact speed and angle, or the height at a given distance.",
+   "ar": "مسائل المقذوفات: أوجد الزمن من الحركة الرأسية ثم استخدمه للمسافة الأفقية؛ وتُطلب غالبًا المدى وأقصى ارتفاع وسرعة الاصطدام وزاويته أو الارتفاع عند مسافة معينة."
+  },
+  {
+   "en": "Free-body diagram and Newton's second law: blocks connected by ropes over pulleys, elevators, and blocks on inclines; write an equation for each body.",
+   "ar": "مخطط الجسم الحر والقانون الثاني لنيوتن: كتل مربوطة بحبال فوق بكرات والمصاعد والكتل على المستويات المائلة؛ اكتب معادلة لكل جسم."
+  },
+  {
+   "en": "Friction: decide whether a body slides (compare applied force with $\\mu_sN$, or $\\tan\\theta$ with $\\mu_s$), then find acceleration with $\\mu_kN$; includes finding the maximum angle or force.",
+   "ar": "الاحتكاك: قرّر هل ينزلق الجسم (قارن القوة المطبقة بـ $\\mu_sN$ أو $\\tan\\theta$ بـ $\\mu_s$) ثم أوجد التسارع بـ $\\mu_kN$؛ ومنه إيجاد أكبر زاوية أو قوة."
+  },
+  {
+   "en": "Circular motion: flat curves (friction as the centripetal force) and vertical circles (tension or normal force at the top and bottom, minimum speed). Banked curves and the conical pendulum use the same method: resolve forces along the radius and along the vertical.",
+   "ar": "الحركة الدائرية: المنعطفات المستوية (الاحتكاك هو القوة المركزية) والدوائر الرأسية (الشد أو القوة العمودية عند القمة والقاع وأدنى سرعة). أما المنعطفات المائلة والبندول المخروطي فبالطريقة نفسها: حلّل القوى على امتداد نصف القطر وعلى الرأسي."
+  },
+  {
+   "en": "Energy methods: speed at a point on a frictionless track, spring compression, and problems with friction using $K_1+U_1+W_{nc}=K_2+U_2$.",
+   "ar": "طرق الطاقة: السرعة عند نقطة على مسار عديم الاحتكاك وانضغاط النابض ومسائل الاحتكاك بالعلاقة $K_1+U_1+W_{nc}=K_2+U_2$."
+  },
+  {
+   "en": "Collisions: perfectly inelastic and elastic collisions in 1D, ballistic pendulum (momentum first, then energy), and 2D collisions by components; sometimes the energy lost is asked.",
+   "ar": "التصادمات: عديمة المرونة تمامًا والمرنة في بُعد واحد والبندول القذفي (الزخم أولًا ثم الطاقة) والتصادمات في بعدين بالمركّبات؛ وقد يُطلب الفقد في الطاقة."
+  },
+  {
+   "en": "Rotation: torque from force and lever arm, $\\tau=I\\alpha$ with a pulley or disc, and angular kinematics with $\\omega$, $\\alpha$, $\\theta$.",
+   "ar": "الدوران: العزم من القوة وذراع العزم و $\\tau=I\\alpha$ مع بكرة أو قرص والكينماتيكا الزاوية بـ $\\omega$ و $\\alpha$ و $\\theta$."
+  },
+  {
+   "en": "Gravitation: surface gravity on another planet, orbital speed and period, Kepler's third law, and escape speed.",
+   "ar": "الجاذبية: جاذبية سطح كوكب آخر والسرعة المدارية والزمن الدوري وقانون كبلر الثالث وسرعة الإفلات."
+  },
+  {
+   "en": "Conceptual questions: Newton's third law pairs, what the scale reads in an accelerating elevator, whether work is positive, negative or zero, and what is conserved in a collision.",
+   "ar": "أسئلة مفاهيمية: أزواج القانون الثالث وقراءة الميزان في مصعد متسارع وهل الشغل موجب أم سالب أم صفر وما المحفوظ في التصادم."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Use $g=9.81\\text{ m/s}^2$; $1\\text{ N}=1\\text{ kg m/s}^2$; $1\\text{ J}=1\\text{ N m}$; $1\\text{ W}=1\\text{ J/s}$.",
+   "ar": "استخدم $g=9.81\\text{ m/s}^2$؛ $1\\text{ N}=1\\text{ kg m/s}^2$؛ $1\\text{ J}=1\\text{ N m}$؛ $1\\text{ W}=1\\text{ J/s}$."
+  },
+  {
+   "en": "Components: $A_x=A\\cos\\theta$, $A_y=A\\sin\\theta$; $R=\\sqrt{R_x^2+R_y^2}$.",
+   "ar": "المركّبات: $A_x=A\\cos\\theta$ و $A_y=A\\sin\\theta$؛ $R=\\sqrt{R_x^2+R_y^2}$."
+  },
+  {
+   "en": "Constant $a$: $v=v_0+at$; $x=x_0+v_0t+\\tfrac12at^2$; $v^2=v_0^2+2a\\Delta x$.",
+   "ar": "التسارع الثابت: $v=v_0+at$؛ $x=x_0+v_0t+\\tfrac12at^2$؛ $v^2=v_0^2+2a\\Delta x$."
+  },
+  {
+   "en": "Projectile (same height): $T=2v_0\\sin\\theta/g$, $H=(v_0\\sin\\theta)^2/2g$, $R=v_0^2\\sin2\\theta/g$.",
+   "ar": "المقذوف (الارتفاع نفسه): $T=2v_0\\sin\\theta/g$ و $H=(v_0\\sin\\theta)^2/2g$ و $R=v_0^2\\sin2\\theta/g$."
+  },
+  {
+   "en": "Newton's second law: $\\sum\\vec F=m\\vec a$; weight $W=mg$; draw one FBD per body.",
+   "ar": "القانون الثاني: $\\sum\\vec F=m\\vec a$؛ الوزن $W=mg$؛ ارسم مخطط جسم حر لكل جسم."
+  },
+  {
+   "en": "Friction: $f_s\\le\\mu_sN$; $f_k=\\mu_kN$; incline: $N=mg\\cos\\theta$, slides if $\\tan\\theta>\\mu_s$.",
+   "ar": "الاحتكاك: $f_s\\le\\mu_sN$؛ $f_k=\\mu_kN$؛ المستوى المائل: $N=mg\\cos\\theta$ وينزلق إذا $\\tan\\theta>\\mu_s$."
+  },
+  {
+   "en": "Circular motion: $a_c=v^2/r=\\omega^2r$; $\\sum F_c=mv^2/r$; $\\omega=\\text{rpm}\\times2\\pi/60$.",
+   "ar": "الحركة الدائرية: $a_c=v^2/r=\\omega^2r$؛ $\\sum F_c=mv^2/r$؛ $\\omega=\\text{rpm}\\times2\\pi/60$."
+  },
+  {
+   "en": "Work: $W=Fd\\cos\\phi$; spring $\\tfrac12k(x_2^2-x_1^2)$; $W_{net}=\\Delta K$; $K=\\tfrac12mv^2$; $P=Fv$.",
+   "ar": "الشغل: $W=Fd\\cos\\phi$؛ النابض $\\tfrac12k(x_2^2-x_1^2)$؛ $W_{net}=\\Delta K$؛ $K=\\tfrac12mv^2$؛ $P=Fv$."
+  },
+  {
+   "en": "Potential energy: $U_g=mgy$; $U_s=\\tfrac12kx^2$; $K_1+U_1+W_{nc}=K_2+U_2$.",
+   "ar": "طاقة الوضع: $U_g=mgy$؛ $U_s=\\tfrac12kx^2$؛ $K_1+U_1+W_{nc}=K_2+U_2$."
+  },
+  {
+   "en": "Momentum: $\\vec p=m\\vec v$; $\\vec J=\\Delta\\vec p$; conserved if $\\sum\\vec F_{ext}=0$ in every collision.",
+   "ar": "الزخم: $\\vec p=m\\vec v$؛ $\\vec J=\\Delta\\vec p$؛ محفوظ إذا $\\sum\\vec F_{ext}=0$ في كل التصادمات."
+  },
+  {
+   "en": "1D elastic (target at rest): $v_1'=\\frac{m_1-m_2}{m_1+m_2}v_1$, $v_2'=\\frac{2m_1}{m_1+m_2}v_1$; sticking: $v'=\\frac{m_1v_1+m_2v_2}{m_1+m_2}$.",
+   "ar": "المرن في بُعد واحد (الهدف ساكن): $v_1'=\\frac{m_1-m_2}{m_1+m_2}v_1$ و $v_2'=\\frac{2m_1}{m_1+m_2}v_1$؛ الالتحام: $v'=\\frac{m_1v_1+m_2v_2}{m_1+m_2}$."
+  },
+  {
+   "en": "Torque: $\\tau=rF\\sin\\phi$; $\\sum\\tau=I\\alpha$; $I_{disc}=\\tfrac12MR^2$, $I_{hoop}=MR^2$, $I_{sphere}=\\tfrac25MR^2$; $K_{rot}=\\tfrac12I\\omega^2$.",
+   "ar": "العزم: $\\tau=rF\\sin\\phi$؛ $\\sum\\tau=I\\alpha$؛ عزم القصور: قرص $\\tfrac12MR^2$ وطوق $MR^2$ وكرة $\\tfrac25MR^2$؛ $K_{rot}=\\tfrac12I\\omega^2$."
+  },
+  {
+   "en": "Gravitation: $F=Gm_1m_2/r^2$; $g=GM/r^2$; orbit $v=\\sqrt{GM/r}$, $T=2\\pi\\sqrt{r^3/GM}$; $v_{esc}=\\sqrt{2GM/R}$.",
+   "ar": "الجاذبية: $F=Gm_1m_2/r^2$؛ $g=GM/r^2$؛ المدار $v=\\sqrt{GM/r}$ و $T=2\\pi\\sqrt{r^3/GM}$؛ $v_{esc}=\\sqrt{2GM/R}$."
+  },
+  {
+   "en": "Always check: units at every step, sign convention, correct body in the FBD, and whether the answer is reasonable.",
+   "ar": "تحقق دائمًا: من الوحدات في كل خطوة ومن اتفاقية الإشارات ومن الجسم الصحيح في المخطط ومن معقولية الجواب."
+  }
+ ]
+}

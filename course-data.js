@@ -49441,5 +49441,181 @@ const PACK_INDEX = {
    "KFUPM CHE 402"
   ],
   "ready": true
+ },
+ "g_phys1": {
+  "title": {
+   "en": "General Physics 1 (Mechanics)",
+   "ar": "الفيزياء العامة 1 (الميكانيكا)"
+  },
+  "keys": [
+   "0814140",
+   "PHY101",
+   "PHYS 111",
+   "PHYS 1421",
+   "PHYS 204",
+   "PHYS101",
+   "SCI 101",
+   "SCI101"
+  ],
+  "ready": true
+ },
+ "g_phys2": {
+  "title": {
+   "en": "General Physics 2 (Electricity, Magnetism and Waves)",
+   "ar": "الفيزياء العامة 2 (الكهرباء والمغناطيسية والموجات)"
+  },
+  "keys": [
+   "0814141",
+   "PHY102",
+   "PHYS 121",
+   "PHYS 1422",
+   "PHYS 203",
+   "PHYS 205",
+   "PHYS102",
+   "SCI 201",
+   "SCI201",
+   "فيز203"
+  ],
+  "ready": true
+ },
+ "g_chem1": {
+  "title": {
+   "en": "General Chemistry 1",
+   "ar": "الكيمياء العامة 1"
+  },
+  "keys": [
+   "0815140",
+   "CHEM 101",
+   "CHEM 106",
+   "CHEM 1421",
+   "CHEM101",
+   "KFUPM CHEM 101",
+   "كيم 101",
+   "كيم 103"
+  ],
+  "ready": true
+ },
+ "g_stat": {
+  "title": {
+   "en": "Introduction to Statistics and Probability",
+   "ar": "مقدمة في الإحصاء والاحتمالات"
+  },
+  "keys": [
+   "0817208",
+   "2200340",
+   "2203309",
+   "CHEN 3343",
+   "CVEN 3343",
+   "KFUPM STAT 319",
+   "MATH 250",
+   "MATH 262",
+   "MATH303",
+   "STAT 101",
+   "STAT 202",
+   "STAT 311",
+   "STAT 354",
+   "STAT101",
+   "STAT200",
+   "STAT201",
+   "STAT202",
+   "إحص 101",
+   "احص 101",
+   "احص354"
+  ],
+  "ready": true
+ },
+ "g_prog": {
+  "title": {
+   "en": "Programming Fundamentals (Python)",
+   "ar": "أساسيات البرمجة (بايثون)"
+  },
+  "keys": [
+   "CE6008",
+   "COMP 112 - البرمجة 1",
+   "CS 120",
+   "CSC 111 - برمجة الحاسب",
+   "CSE101",
+   "EGR200",
+   "KFUPM ICS 104"
+  ],
+  "ready": true
+ },
+ "g_net": {
+  "title": {
+   "en": "Computer Networks",
+   "ar": "شبكات الحاسب"
+  },
+  "keys": [
+   "0914214",
+   "CS 352",
+   "CS360",
+   "DS360",
+   "IT351",
+   "ITEC 251",
+   "تام 351",
+   "شبكا 111"
+  ],
+  "ready": true
+ },
+ "g_db": {
+  "title": {
+   "en": "Database Systems",
+   "ar": "نظم قواعد البيانات"
+  },
+  "keys": [
+   "0912222",
+   "CE6005",
+   "CS 350",
+   "CS350",
+   "DS350",
+   "IT 222",
+   "IT244",
+   "IT354",
+   "IT403",
+   "ITEC 211",
+   "ITEC 212",
+   "تام 244"
+  ],
+  "ready": true
+ },
+ "g_micro": {
+  "title": {
+   "en": "Microeconomics",
+   "ar": "الاقتصاد الجزئي"
+  },
+  "keys": [
+   "BUS 151",
+   "ECON 1312",
+   "ECON101"
+  ],
+  "ready": true
+ },
+ "g_discrete": {
+  "title": {
+   "en": "Discrete Mathematics",
+   "ar": "الرياضيات المتقطعة"
+  },
+  "keys": [
+   "0817301",
+   "CS 232",
+   "CS243",
+   "MATH 107",
+   "MATH 151",
+   "MATH150"
+  ],
+  "ready": true
+ },
+ "g_acct": {
+  "title": {
+   "en": "Principles of Accounting (Financial Accounting)",
+   "ar": "مبادئ المحاسبة (المحاسبة المالية)"
+  },
+  "keys": [
+   "ACCT 121",
+   "ACCT101",
+   "ACCT201",
+   "محسب-2223"
+  ],
+  "ready": true
  }
 };
