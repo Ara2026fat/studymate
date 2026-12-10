@@ -1,0 +1,2224 @@
+{
+ "id": "g_os",
+ "v": 1,
+ "title": {
+  "en": "Operating Systems",
+  "ar": "نظم التشغيل"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Every program you run depends on an operating system, and most of the strange behaviour you meet as a programmer, such as a frozen app, a program that is fast on one run and slow on another, or a result that changes between runs, is explained by what the OS is doing underneath. This course shows the ideas that make a computer safe, fair and efficient to share.",
+    "ar": "كل برنامج تشغّله يعتمد على نظام تشغيل، ومعظم السلوك الغريب الذي يقابلك كمبرمج، كتطبيق متجمّد أو برنامج سريع في تشغيل وبطيء في آخر أو نتيجة تتغير بين التشغيلات، يفسّره ما يفعله النظام في الخلفية. يعرض هذا المقرر الأفكار التي تجعل مشاركة الحاسب آمنة وعادلة وفعّالة."
+   },
+   {
+    "en": "The same few themes repeat in every chapter: sharing a limited resource (CPU, memory, disk), protecting users from each other, and trading speed against simplicity or fairness. Once you can calculate with them, with Gantt charts, address translation, safety checks and head movement, the subject becomes a set of problems you can solve.",
+    "ar": "تتكرر الموضوعات القليلة نفسها في كل فصل: مشاركة مورد محدود (معالج وذاكرة وقرص)، وحماية المستخدمين بعضهم من بعض، والموازنة بين السرعة والبساطة والعدالة. وعندما تستطيع الحساب بها، بمخططات غانت وترجمة العناوين وفحوص الأمان وحركة الرأس، يصبح المقرر مجموعة مسائل قابلة للحل."
+   }
+  ],
+  "where": [
+   {
+    "en": "System administrators and DevOps engineers tune scheduling, memory and disks on servers. Embedded and industrial developers choose real-time and small kernels. Software engineers use processes, threads, locks and files every day, and security engineers rely on protection, privilege levels and system calls.",
+    "ar": "يضبط مديرو الأنظمة ومهندسو DevOps الجدولة والذاكرة والأقراص في الخوادم. ويختار مطورو الأنظمة المدمجة والصناعية نوى الزمن الحقيقي والصغيرة. ويستخدم مهندسو البرمجيات العمليات والخيوط والأقفال والملفات كل يوم، ويعتمد مهندسو الأمن على الحماية ومستويات الامتياز واستدعاءات النظام."
+   },
+   {
+    "en": "In a refinery or plant control room, supervisory computers must run many tasks reliably for years. Choosing how tasks are scheduled, how memory is protected and how disks are mirrored directly affects availability.",
+    "ar": "في غرفة التحكم بمصفاة أو مصنع تحتاج حواسيب الإشراف إلى تشغيل مهام كثيرة بموثوقية لسنوات. واختيار طريقة جدولة المهام وحماية الذاكرة وتكرار الأقراص يؤثر مباشرة في جاهزية النظام."
+   }
+  ],
+  "journey": [
+   {
+    "en": "Start with what an OS is and how a program becomes a process and then threads. Then learn how the CPU is shared (scheduling) and how shared data is protected (synchronization, deadlock).",
+    "ar": "ابدأ بما هو نظام التشغيل وكيف يصبح البرنامج عملية ثم خيوطًا. ثم تعلّم كيف يُتقاسم المعالج (الجدولة) وكيف تُحمى البيانات المشتركة (المزامنة والجمود)."
+   },
+   {
+    "en": "Next comes memory: allocation, paging and virtual memory. Finish with storage: file systems, disk scheduling and RAID. Practise each calculation type by hand until the steps feel automatic.",
+    "ar": "بعد ذلك الذاكرة: التخصيص والتقسيم الصفحي والذاكرة الافتراضية. وتنتهي بالتخزين: نظم الملفات وجدولة القرص وRAID. تمرّن على كل نوع حساب بيدك حتى تصبح الخطوات تلقائية."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Program → needs an OS and system calls → becomes a process (PCB, states)",
+   "ar": "برنامج → يحتاج نظام تشغيل واستدعاءات نظام → يصبح عملية (PCB وحالات)"
+  },
+  {
+   "en": "Process → splits into threads → share memory → need synchronization",
+   "ar": "عملية → تنقسم إلى خيوط → تتشارك الذاكرة → تحتاج مزامنة"
+  },
+  {
+   "en": "Ready processes → need a scheduler → FCFS, SJF, SRTF, RR, priority → compare by waiting and turnaround",
+   "ar": "عمليات جاهزة → تحتاج مجدولًا → FCFS وSJF وSRTF وRR وأولوية → تُقارَن بالانتظار والدوران"
+  },
+  {
+   "en": "Shared data → needs mutual exclusion → mutex and semaphores → risk of deadlock and starvation",
+   "ar": "بيانات مشتركة → تحتاج استبعادًا متبادلًا → mutex وسيمافورات → خطر الجمود والتجوّع"
+  },
+  {
+   "en": "Deadlock → four conditions → prevention, avoidance (Banker), detection",
+   "ar": "جمود → أربعة شروط → وقاية وتفادٍ (المصرفي) وكشف"
+  },
+  {
+   "en": "Logical addresses → paging, page table, TLB → physical addresses",
+   "ar": "عناوين منطقية → تصفيح وجدول صفحات وTLB → عناوين فيزيائية"
+  },
+  {
+   "en": "Not enough RAM → demand paging → page faults → replacement (FIFO, LRU, OPT) → thrashing if frames are too few",
+   "ar": "ذاكرة غير كافية → صفحات عند الطلب → أخطاء صفحة → استبدال (FIFO وLRU وOPT) → انهيار إذا قلّت الإطارات"
+  },
+  {
+   "en": "Data on disk → files, directories, inodes → allocation methods → free-space management",
+   "ar": "بيانات على القرص → ملفات ومجلدات وinodes → طرق التخصيص → إدارة المساحة الحرة"
+  },
+  {
+   "en": "Many disk requests → FCFS, SSTF, SCAN, C-SCAN → less head movement → RAID for speed and reliability",
+   "ar": "طلبات قرص كثيرة → FCFS وSSTF وSCAN وC-SCAN → حركة رأس أقل → RAID للسرعة والموثوقية"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "What an operating system does",
+    "ar": "ما الذي يفعله نظام التشغيل"
+   },
+   "idea": [
+    {
+     "en": "An operating system (OS) is the software that manages the hardware and gives programs a simple, safe way to use it. Without it, every program would have to drive the disk, the screen and the memory by itself, and one buggy program could bring down the whole machine.",
+     "ar": "نظام التشغيل (Operating System) برنامج يدير العتاد ويمنح البرامج طريقة بسيطة وآمنة لاستخدامه. بدونه سيضطر كل برنامج إلى التعامل وحده مع القرص والشاشة والذاكرة، وقد يُسقط برنامج واحد معيب الجهاز كله."
+    },
+    {
+     "en": "The core of the OS is the kernel. It always runs with full hardware privileges. Everything else, such as your browser or editor, runs in user mode with limited rights and asks the kernel for services.",
+     "ar": "قلب النظام هو النواة (kernel)، وهي تعمل دائمًا بكامل صلاحيات العتاد. أما بقية البرامج، كالمتصفح والمحرر، فتعمل في وضع المستخدم (user mode) بصلاحيات محدودة وتطلب الخدمات من النواة."
+    },
+    {
+     "en": "The OS plays two roles: a resource manager (it shares CPU, memory, disk and devices fairly and efficiently) and an extended machine (it hides ugly hardware details behind clean ideas such as files and processes).",
+     "ar": "للنظام دوران: مدير موارد (يوزّع المعالج والذاكرة والقرص والأجهزة بعدالة وكفاءة)، وآلة موسّعة (يخفي تفاصيل العتاد المعقدة خلف مفاهيم نظيفة مثل الملفات والعمليات)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Dual-mode operation: the CPU has a mode bit. Privileged instructions (talking to devices, changing memory protection, halting the CPU) run only in kernel mode. If a user-mode program tries one, the hardware traps to the OS.",
+     "ar": "التشغيل بوضعين: للمعالج بت وضع (mode bit). التعليمات المميّزة (التعامل مع الأجهزة وتغيير حماية الذاكرة وإيقاف المعالج) لا تُنفَّذ إلا في وضع النواة. وإذا حاول برنامج مستخدم تنفيذ إحداها يحدث فخ (trap) إلى النظام."
+    },
+    {
+     "en": "A system call is the controlled gate from user mode into the kernel. The program places a request number and arguments, executes a trap instruction, the CPU switches to kernel mode at a fixed kernel entry point, the kernel does the work, and control returns with the mode switched back. A library function such as printf may call write() inside.",
+     "ar": "استدعاء النظام (system call) هو البوابة المنظّمة من وضع المستخدم إلى النواة. يضع البرنامج رقم الطلب ومعاملاته وينفّذ تعليمة الفخ، فينتقل المعالج إلى وضع النواة عند نقطة دخول ثابتة، وتنفّذ النواة العمل، ثم يعود التحكم ويرجع الوضع إلى المستخدم. وقد تستدعي دالة مكتبة مثل printf الدالة write() في داخلها."
+    },
+    {
+     "en": "Monolithic kernel: all OS services (scheduling, file systems, drivers) live in one large program in kernel mode. Calls between parts are fast, but a bug in any part can crash everything.",
+     "ar": "النواة المتجانسة (monolithic): كل خدمات النظام (الجدولة ونظم الملفات والمشغّلات) في برنامج كبير واحد داخل وضع النواة. الاتصال بين الأجزاء سريع، لكن خللًا في أي جزء قد يُسقط النظام كله."
+    },
+    {
+     "en": "Microkernel: only the minimum (address spaces, basic scheduling, message passing) stays in the kernel. File systems and drivers run as user-mode servers. This is more robust and modular, but message passing between servers costs time.",
+     "ar": "النواة الصغرى (microkernel): يبقى في النواة الحد الأدنى فقط (فضاءات العناوين والجدولة الأساسية وتمرير الرسائل)، وتعمل نظم الملفات والمشغّلات كخوادم في وضع المستخدم. هذا أكثر متانة وتجزئة، لكن تمرير الرسائل بين الخوادم يكلّف وقتًا."
+    },
+    {
+     "en": "Boot overview: power on, firmware runs a self-test and finds a boot device, a bootloader is loaded, the bootloader loads the kernel into memory, the kernel initialises memory and devices, then starts the first user process and the system services.",
+     "ar": "نظرة على الإقلاع (boot): عند التشغيل ينفّذ البرنامج الثابت (firmware) فحصًا ذاتيًا ويبحث عن وسيط الإقلاع، ثم يُحمَّل محمّل الإقلاع (bootloader) الذي يحمّل النواة إلى الذاكرة، فتهيّئ النواة الذاكرة والأجهزة ثم تبدأ أول عملية مستخدم وخدمات النظام."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why two modes? Protection. If any program could execute any instruction, one program could overwrite another's memory or keep the CPU forever. A timer that interrupts the CPU lets the kernel take control back, and the mode bit guarantees only the kernel can reconfigure hardware.",
+     "ar": "لماذا وضعان؟ للحماية. لو استطاع أي برنامج تنفيذ أي تعليمة لأمكن لبرنامج أن يكتب فوق ذاكرة غيره أو يحتكر المعالج. مؤقّت يقطع المعالج دوريًا يتيح للنواة استعادة التحكم، وبت الوضع يضمن أن النواة وحدها تعيد ضبط العتاد."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Classify each action: (a) computing x = y + z, (b) reading a file with read(), (c) disabling interrupts, (d) calling malloc(), (e) writing to a disk controller register.",
+      "ar": "صنّف كل فعل: (أ) حساب x = y + z، (ب) قراءة ملف بالدالة read()، (ج) تعطيل المقاطعات، (د) استدعاء malloc()، (هـ) الكتابة في مسجّل متحكم القرص."
+     },
+     "steps": [
+      {
+       "en": "(a) is an ordinary instruction: it runs in user mode and needs no system call.",
+       "ar": "(أ) تعليمة عادية: تعمل في وضع المستخدم ولا تحتاج استدعاء نظام."
+      },
+      {
+       "en": "(b) read() is a system call: the program must ask the kernel, which owns the files.",
+       "ar": "(ب) read() استدعاء نظام: على البرنامج أن يطلب من النواة التي تملك الملفات."
+      },
+      {
+       "en": "(c) Disabling interrupts is a privileged instruction: only kernel mode may do it.",
+       "ar": "(ج) تعطيل المقاطعات تعليمة مميّزة: لا يسمح بها إلا وضع النواة."
+      },
+      {
+       "en": "(d) malloc() is a library function that runs in user mode; only when it needs more memory from the OS does it make a system call.",
+       "ar": "(د) malloc() دالة مكتبة تعمل في وضع المستخدم، ولا تستدعي النظام إلا حين تحتاج ذاكرة إضافية منه."
+      },
+      {
+       "en": "(e) Device registers are protected: this is privileged and belongs to the kernel's driver.",
+       "ar": "(هـ) مسجّلات الأجهزة محمية: هذا مميّز ويخص مشغّل الجهاز داخل النواة."
+      }
+     ],
+     "ans": {
+      "en": "(a) user mode; (b) system call; (c) privileged; (d) library function, sometimes a system call inside; (e) privileged.",
+      "ar": "(أ) وضع المستخدم؛ (ب) استدعاء نظام؛ (ج) مميّزة؛ (د) دالة مكتبة وأحيانًا تستدعي النظام داخليًا؛ (هـ) مميّزة."
+     }
+    },
+    {
+     "q": {
+      "en": "Trace what happens when a program calls printf(\"hi\") and the text appears on screen. How many mode switches happen on the system-call path?",
+      "ar": "تتبّع ما يحدث عندما يستدعي برنامج printf(\"hi\") فيظهر النص على الشاشة. كم انتقال وضع يحدث في مسار استدعاء النظام؟"
+     },
+     "steps": [
+      {
+       "en": "printf runs in user mode inside the C library and formats the text.",
+       "ar": "تعمل printf في وضع المستخدم داخل مكتبة C وتنسّق النص."
+      },
+      {
+       "en": "The library calls write(), which loads the call number and arguments and executes a trap instruction.",
+       "ar": "تستدعي المكتبة write() التي تضع رقم الاستدعاء ومعاملاته وتنفّذ تعليمة الفخ."
+      },
+      {
+       "en": "Mode switch 1: the CPU goes from user mode to kernel mode at the kernel entry point.",
+       "ar": "الانتقال الأول: يتحول المعالج من وضع المستخدم إلى وضع النواة عند نقطة الدخول."
+      },
+      {
+       "en": "The kernel checks the arguments and asks the terminal driver to show the text.",
+       "ar": "تتحقق النواة من المعاملات وتطلب من مشغّل الطرفية عرض النص."
+      },
+      {
+       "en": "Mode switch 2: the kernel returns and the CPU goes back to user mode; printf returns to the program.",
+       "ar": "الانتقال الثاني: تعود النواة فيرجع المعالج إلى وضع المستخدم وتعود printf إلى البرنامج."
+      }
+     ],
+     "ans": {
+      "en": "Two mode switches (user to kernel, kernel to user) per system call.",
+      "ar": "انتقالا وضع في كل استدعاء نظام: من المستخدم إلى النواة ثم من النواة إلى المستخدم."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A system call is just a normal function call.",
+      "ar": "استدعاء النظام مجرد استدعاء دالة عادي."
+     },
+     "cause": {
+      "en": "Both look like a call in source code.",
+      "ar": "كلاهما يبدو كاستدعاء في الشيفرة."
+     },
+     "right": {
+      "en": "A function call stays in user mode. A system call traps into the kernel and switches the mode, which makes it slower and protected.",
+      "ar": "استدعاء الدالة يبقى في وضع المستخدم، أما استدعاء النظام ففخ إلى النواة وتبديل للوضع، ولذلك هو أبطأ ومحمي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The operating system is the desktop and the windows I see.",
+      "ar": "نظام التشغيل هو سطح المكتب والنوافذ التي أراها."
+     },
+     "cause": {
+      "en": "The graphical shell is the only part users touch.",
+      "ar": "الواجهة الرسومية هي الجزء الوحيد الذي يلمسه المستخدم."
+     },
+     "right": {
+      "en": "The interface is only a program. The OS is mainly the kernel that manages CPU, memory, files and devices.",
+      "ar": "الواجهة مجرد برنامج. نظام التشغيل في جوهره هو النواة التي تدير المعالج والذاكرة والملفات والأجهزة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A microkernel is always faster than a monolithic kernel.",
+      "ar": "النواة الصغرى أسرع دائمًا من النواة المتجانسة."
+     },
+     "cause": {
+      "en": "\"Smaller\" sounds like \"faster\".",
+      "ar": "كلمة \"أصغر\" توحي بأنها \"أسرع\"."
+     },
+     "right": {
+      "en": "A microkernel trades speed for robustness: services talk by messages, which adds cost. Which design is better depends on the goals.",
+      "ar": "النواة الصغرى تقايض السرعة بالمتانة: الخدمات تتخاطب برسائل تضيف كلفة. وأيهما أفضل يعتمد على الهدف."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Processes",
+    "ar": "العمليات"
+   },
+   "idea": [
+    {
+     "en": "A program is a passive file on disk. A process is a program in execution: it has its own memory (code, data, heap, stack), its own registers and a state. Running the same program twice creates two separate processes.",
+     "ar": "البرنامج ملف ساكن على القرص، أما العملية (process) فهي برنامج قيد التنفيذ: لها ذاكرتها (الشيفرة والبيانات والكومة heap والمكدّس stack) ومسجّلاتها وحالتها. تشغيل البرنامج نفسه مرتين ينشئ عمليتين منفصلتين."
+    },
+    {
+     "en": "The kernel keeps a record for each process called the process control block (PCB). It stores the process ID, state, program counter, saved registers, scheduling information, memory information and open files.",
+     "ar": "تحتفظ النواة بسجل لكل عملية يسمى كتلة التحكم بالعملية (PCB)، ويضم رقم العملية وحالتها وعداد البرنامج والمسجّلات المحفوظة ومعلومات الجدولة والذاكرة والملفات المفتوحة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Process states: new, ready (waiting for the CPU), running, waiting (blocked for I/O or an event), terminated. Transitions: new to ready (admitted), ready to running (dispatched), running to ready (preempted by a timer), running to waiting (starts I/O), waiting to ready (I/O done), running to terminated (exit).",
+     "ar": "حالات العملية: جديدة، جاهزة (تنتظر المعالج)، قيد التنفيذ، منتظرة (محجوبة بسبب إدخال/إخراج أو حدث)، منتهية. الانتقالات: من جديدة إلى جاهزة (قبول)، من جاهزة إلى تنفيذ (إسناد dispatch)، من تنفيذ إلى جاهزة (مقاطعة المؤقت)، من تنفيذ إلى منتظرة (بدء إدخال/إخراج)، من منتظرة إلى جاهزة (انتهاء العملية الخارجية)، ومن تنفيذ إلى منتهية (الخروج)."
+    },
+    {
+     "en": "A context switch saves the running process's registers in its PCB and loads the saved registers of the next process. It is pure overhead: no user work is done during it.",
+     "ar": "تبديل السياق (context switch) يحفظ مسجّلات العملية الجارية في PCB الخاصة بها ويحمّل مسجّلات العملية التالية. هو كلفة خالصة: لا يُنجَز فيه عمل للمستخدم."
+    },
+    {
+     "en": "fork() creates a child that is a copy of the parent; it returns 0 in the child and the child's PID in the parent. exec() replaces the calling process's program with a new one. wait() makes the parent sleep until a child ends. A shell runs a command with fork, then exec in the child, then wait in the parent.",
+     "ar": "تنشئ fork() عملية ابنة نسخة من الأب، وتُرجع 0 في الابن ورقم الابن في الأب. تستبدل exec() برنامج العملية الحالية ببرنامج جديد. وتجعل wait() الأب ينتظر حتى ينتهي ابنه. ينفّذ الصدفة (shell) أمرًا بـ fork ثم exec في الابن ثم wait في الأب."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why a PCB? When the OS takes the CPU away, it must be able to resume the process later exactly where it stopped. All that information has to live somewhere safe, and the PCB is that place. Ready and waiting are separate states because only ready processes can use a CPU; the scheduler never looks at waiting ones.",
+     "ar": "لماذا PCB؟ حين تسحب النواة المعالج يجب أن تستطيع استئناف العملية لاحقًا من النقطة نفسها، فتلزم مساحة آمنة لتلك المعلومات وهي PCB. وتُفصل الحالتان جاهزة ومنتظرة لأن الجاهزة وحدها تستطيع استخدام المعالج، والجدولة لا تنظر إلى المنتظرة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A round-robin system uses a time slice of 10 ms and each context switch costs 0.5 ms. What fraction of CPU time does useful work? What if the slice is 1 ms?",
+      "ar": "يستخدم نظام الدوران الدائري (round robin) شريحة زمنية 10 ms وتكلّف كل عملية تبديل سياق 0.5 ms. ما نسبة وقت المعالج المفيد؟ وماذا لو كانت الشريحة 1 ms؟"
+     },
+     "steps": [
+      {
+       "en": "One cycle is a slice plus a switch: 10 + 0.5 = 10.5 ms.",
+       "ar": "الدورة الواحدة شريحة زائد تبديل: 10 + 0.5 = 10.5 ms."
+      },
+      {
+       "en": "Useful fraction = 10 / 10.5 = 95.24 percent, so overhead is 4.76 percent.",
+       "ar": "النسبة المفيدة = 10 / 10.5 = 95.24 بالمئة، فالكلفة الزائدة 4.76 بالمئة."
+      },
+      {
+       "en": "With a 1 ms slice: 1 / (1 + 0.5) = 66.67 percent useful.",
+       "ar": "مع شريحة 1 ms: 1 / (1 + 0.5) = 66.67 بالمئة مفيدة."
+      },
+      {
+       "en": "A very small slice wastes a lot of CPU on switching.",
+       "ar": "الشريحة الصغيرة جدًا تهدر معالجًا كثيرًا في التبديل."
+      }
+     ],
+     "ans": {
+      "en": "About 95.24 percent with a 10 ms slice and about 66.67 percent with a 1 ms slice.",
+      "ar": "نحو 95.24 بالمئة مع شريحة 10 ms ونحو 66.67 بالمئة مع شريحة 1 ms."
+     }
+    },
+    {
+     "q": {
+      "en": "What does this C program print on a typical Unix-like system? The parent waits for the child. (Header names are in quotes here only to keep the page text simple; the usual form uses angle brackets.)\n#include \"stdio.h\"\n#include \"unistd.h\"\n#include \"sys/wait.h\"\nint main(void) {\n  if (fork() == 0) { printf(\"child\\n\"); return 0; }\n  wait(NULL);\n  printf(\"parent\\n\");\n  return 0;\n}\nOutput:\nchild\nparent",
+      "ar": "ماذا يطبع هذا البرنامج بلغة C على نظام شبيه بيونكس؟ الأب ينتظر الابن. (كُتبت أسماء الملفات الرأسية بين علامتي اقتباس هنا لتبسيط النص فقط، والشائع استخدام الأقواس الزاوية.)\n#include \"stdio.h\"\n#include \"unistd.h\"\n#include \"sys/wait.h\"\nint main(void) {\n  if (fork() == 0) { printf(\"child\\n\"); return 0; }\n  wait(NULL);\n  printf(\"parent\\n\");\n  return 0;\n}\nالمخرجات:\nchild\nparent"
+     },
+     "steps": [
+      {
+       "en": "fork() creates a child. Both processes continue after the call.",
+       "ar": "تنشئ fork() ابنًا، وتتابع العمليتان بعد الاستدعاء."
+      },
+      {
+       "en": "In the child fork() returns 0, so the if branch runs and prints child, then the child exits.",
+       "ar": "في الابن تُرجع fork() القيمة 0 فيُنفَّذ الفرع if ويطبع child ثم ينتهي الابن."
+      },
+      {
+       "en": "In the parent fork() returns a nonzero PID, so the parent skips the if and reaches wait(), which blocks until the child ends.",
+       "ar": "في الأب تُرجع fork() رقمًا غير صفري فيتخطى الأب الفرع ويصل إلى wait() فينتظر حتى ينتهي الابن."
+      },
+      {
+       "en": "Only after the child ends does the parent print parent.",
+       "ar": "بعد انتهاء الابن فقط يطبع الأب parent."
+      }
+     ],
+     "ans": {
+      "en": "child, then parent, in this order, because of wait().",
+      "ar": "child ثم parent بهذا الترتيب بفضل wait()."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Two fork() calls create two processes.\n#include \"stdio.h\"\n#include \"unistd.h\"\nint main(void) {\n  fork(); fork();\n  printf(\"hi\\n\");\n  return 0;\n}\nOutput:\nhi (printed 4 times)",
+      "ar": "استدعاءا fork() ينشئان عمليتين.\n#include \"stdio.h\"\n#include \"unistd.h\"\nint main(void) {\n  fork(); fork();\n  printf(\"hi\\n\");\n  return 0;\n}\nالمخرجات:\nhi (printed 4 times)"
+     },
+     "cause": {
+      "en": "Students count the forks instead of the processes.",
+      "ar": "يعدّ الطلاب الاستدعاءات بدل العمليات."
+     },
+     "right": {
+      "en": "Each existing process forks again, so the count doubles: n sequential forks give 2^n processes including the original. Two forks give 4.",
+      "ar": "كل عملية موجودة تنفّذ fork مجددًا فيتضاعف العدد: n استدعاء متتاليًا يعطي 2^n عملية بالأصلية. استدعاءان يعطيان 4."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A waiting process and a ready process are the same thing.",
+      "ar": "العملية المنتظرة والعملية الجاهزة شيء واحد."
+     },
+     "cause": {
+      "en": "Both are not running at the moment.",
+      "ar": "كلتاهما ليست قيد التنفيذ حاليًا."
+     },
+     "right": {
+      "en": "Ready means it could run now if given the CPU. Waiting means it needs an event (such as I/O) first and cannot use the CPU even if offered.",
+      "ar": "الجاهزة تستطيع العمل فورًا إذا مُنحت المعالج، أما المنتظرة فتحتاج حدثًا (كالإدخال/الإخراج) أولًا ولا تستفيد من المعالج حتى لو عُرض عليها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "exec() creates a new process.",
+      "ar": "exec() تنشئ عملية جديدة."
+     },
+     "cause": {
+      "en": "The new program starts, so it feels like a new process.",
+      "ar": "يبدأ برنامج جديد فيبدو كأنه عملية جديدة."
+     },
+     "right": {
+      "en": "exec() keeps the same process and PID but replaces its program and memory. New processes come from fork().",
+      "ar": "تُبقي exec() العملية ورقمها كما هما وتستبدل برنامجها وذاكرتها. العمليات الجديدة تأتي من fork()."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Threads and concurrency basics",
+    "ar": "أساسيات الخيوط والتزامن في التنفيذ"
+   },
+   "idea": [
+    {
+     "en": "A thread is a unit of execution inside a process. Threads of one process share its code, global data, heap and open files, but each thread has its own program counter, registers and stack.",
+     "ar": "الخيط (thread) وحدة تنفيذ داخل العملية. تتشارك خيوط العملية الواحدة الشيفرة والبيانات العامة والكومة والملفات المفتوحة، لكن لكل خيط عداد برنامج ومسجّلات ومكدّسًا خاصة به."
+    },
+    {
+     "en": "Threads are cheaper to create and switch than processes, and they communicate directly through shared memory. They keep programs responsive (one thread waits for I/O while another works) and let one program use several cores.",
+     "ar": "إنشاء الخيوط والتبديل بينها أرخص من العمليات، وهي تتخاطب مباشرة عبر الذاكرة المشتركة. تُبقي البرنامج مستجيبًا (خيط ينتظر الإدخال/الإخراج وآخر يعمل) وتتيح لبرنامج واحد استخدام عدة أنوية."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Concurrency means several tasks make progress in overlapping time, possibly interleaved on one core. Parallelism means tasks really run at the same instant on different cores. A program can be concurrent without being parallel.",
+     "ar": "التزامن في التنفيذ (concurrency) يعني أن عدة مهام تتقدم في فترات متداخلة وقد تتناوب على نواة واحدة. أما التوازي (parallelism) فيعني أن المهام تعمل فعلًا في اللحظة نفسها على أنوية مختلفة. يمكن أن يكون البرنامج متزامنًا دون أن يكون متوازيًا."
+    },
+    {
+     "en": "Thread support can be at user level (a library, the kernel sees one thread) or kernel level (the kernel schedules each thread). Common mappings: many-to-one, one-to-one, many-to-many. If one thread crashes the process, all its threads die.",
+     "ar": "قد يكون دعم الخيوط على مستوى المستخدم (مكتبة، والنواة ترى خيطًا واحدًا) أو على مستوى النواة (النواة تجدول كل خيط). التقابلات الشائعة: متعدد إلى واحد، وواحد إلى واحد، ومتعدد إلى متعدد. وإذا أسقط خيط واحد العملية ماتت كل خيوطها."
+    },
+    {
+     "en": "Shared data needs care. The statement counter++ is really three steps: load, add, store. If two threads interleave these steps, one update can be lost.",
+     "ar": "البيانات المشتركة تحتاج حذرًا. العبارة counter++ هي في الحقيقة ثلاث خطوات: تحميل وجمع وتخزين. فإذا تداخلت خطوات خيطين ضاع أحد التحديثين."
+    }
+   ],
+   "why": [
+    {
+     "en": "Each thread needs its own stack because it has its own chain of function calls and local variables. Sharing the heap and globals is what makes communication cheap, and that very sharing is what makes race bugs possible.",
+     "ar": "يحتاج كل خيط إلى مكدّس خاص لأن له سلسلة استدعاءات ومتغيرات محلية خاصة. أما مشاركة الكومة والمتغيرات العامة فهي ما يجعل التخاطب رخيصًا، وهي نفسها ما يجعل أخطاء التسابق ممكنة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Two threads each run counter++ once, and counter starts at 5. Show an interleaving that loses an update, and say how many of the 20 possible interleavings of the six steps give each final value.",
+      "ar": "ينفّذ خيطان كلٌّ منهما counter++ مرة واحدة، وقيمة counter الابتدائية 5. أظهر تداخلًا يضيّع تحديثًا، واذكر عدد التداخلات الممكنة (من 20) التي تعطي كل قيمة نهائية."
+     },
+     "steps": [
+      {
+       "en": "Thread 1 loads 5 into its register.",
+       "ar": "الخيط 1 يحمّل 5 في مسجّله."
+      },
+      {
+       "en": "Thread 2 also loads 5, before thread 1 has stored anything.",
+       "ar": "الخيط 2 يحمّل 5 أيضًا قبل أن يخزّن الخيط 1 شيئًا."
+      },
+      {
+       "en": "Each adds 1 to its own register and gets 6.",
+       "ar": "كل خيط يضيف 1 إلى مسجّله فيصبح 6."
+      },
+      {
+       "en": "Thread 1 stores 6, then thread 2 stores 6. The counter is 6, not 7.",
+       "ar": "الخيط 1 يخزّن 6 ثم الخيط 2 يخزّن 6. فالعداد 6 لا 7."
+      },
+      {
+       "en": "Checking all 20 orders of the six steps: 2 give 7 (the two increments do not overlap) and 18 give 6.",
+       "ar": "بفحص كل الترتيبات العشرين للخطوات الست: 2 منها تعطي 7 (لا تتداخل الزيادتان) و18 تعطي 6."
+      }
+     ],
+     "ans": {
+      "en": "Final value 6 is possible; 18 of the 20 interleavings give 6 and 2 give 7.",
+      "ar": "القيمة النهائية 6 ممكنة؛ 18 من التداخلات العشرين تعطي 6 و2 تعطي 7."
+     }
+    },
+    {
+     "q": {
+      "en": "Two threads each add 1 to a shared counter 100000 times, protected by a mutex. What is printed?\n#include \"stdio.h\"\n#include \"pthread.h\"\nint counter = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\nvoid *work(void *a) {\n  for (int i = 0; i < 100000; i++) {\n    pthread_mutex_lock(&m); counter++; pthread_mutex_unlock(&m);\n  }\n  return NULL;\n}\nint main(void) {\n  pthread_t t1, t2;\n  pthread_create(&t1, NULL, work, NULL);\n  pthread_create(&t2, NULL, work, NULL);\n  pthread_join(t1, NULL); pthread_join(t2, NULL);\n  printf(\"%d\\n\", counter);\n  return 0;\n}\nOutput:\n200000",
+      "ar": "ينفّذ خيطان كلٌّ منهما إضافة 1 إلى عدّاد مشترك 100000 مرة، بحماية قفل mutex. ماذا يُطبع؟\n#include \"stdio.h\"\n#include \"pthread.h\"\nint counter = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\nvoid *work(void *a) {\n  for (int i = 0; i < 100000; i++) {\n    pthread_mutex_lock(&m); counter++; pthread_mutex_unlock(&m);\n  }\n  return NULL;\n}\nint main(void) {\n  pthread_t t1, t2;\n  pthread_create(&t1, NULL, work, NULL);\n  pthread_create(&t2, NULL, work, NULL);\n  pthread_join(t1, NULL); pthread_join(t2, NULL);\n  printf(\"%d\\n\", counter);\n  return 0;\n}\nالمخرجات:\n200000"
+     },
+     "steps": [
+      {
+       "en": "The lock makes counter++ a critical section: only one thread is inside at a time.",
+       "ar": "القفل يجعل counter++ منطقة حرجة: خيط واحد فقط بداخله في كل مرة."
+      },
+      {
+       "en": "So no update is lost and all 2 x 100000 increments count.",
+       "ar": "فلا يضيع أي تحديث وتُحسب كل الزيادات 2 × 100000."
+      },
+      {
+       "en": "Without the lock the same program can print less than 200000, and a different number on each run.",
+       "ar": "بدون القفل قد يطبع البرنامج نفسه أقل من 200000 وبقيمة مختلفة في كل تشغيل."
+      },
+      {
+       "en": "The join calls make main wait for both threads before printing.",
+       "ar": "استدعاءات join تجعل main تنتظر الخيطين قبل الطباعة."
+      }
+     ],
+     "ans": {
+      "en": "200000.",
+      "ar": "يطبع 200000."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Each thread has its own heap and global variables.",
+      "ar": "لكل خيط كومته ومتغيراته العامة الخاصة."
+     },
+     "cause": {
+      "en": "Students mix threads with processes.",
+      "ar": "يخلط الطلاب بين الخيوط والعمليات."
+     },
+     "right": {
+      "en": "Threads of one process share heap and globals. Only the stack, registers and program counter are private.",
+      "ar": "خيوط العملية الواحدة تتشارك الكومة والمتغيرات العامة، ولا يخصها وحدها إلا المكدّس والمسجّلات وعداد البرنامج."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Adding more threads always makes a program faster.",
+      "ar": "زيادة الخيوط تجعل البرنامج أسرع دائمًا."
+     },
+     "cause": {
+      "en": "More workers sounds like more speed.",
+      "ar": "كثرة العاملين توحي بزيادة السرعة."
+     },
+     "right": {
+      "en": "Speed-up is limited by the number of cores, by parts that must run serially, and by locking and switching costs.",
+      "ar": "التسريع محدود بعدد الأنوية وبالأجزاء التي يجب أن تعمل تسلسليًا وبكلفة الأقفال والتبديل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Concurrency and parallelism are the same word.",
+      "ar": "التزامن في التنفيذ والتوازي كلمتان لشيء واحد."
+     },
+     "cause": {
+      "en": "Both involve many tasks.",
+      "ar": "كلاهما يتضمن مهامّ كثيرة."
+     },
+     "right": {
+      "en": "Concurrency is about structure and overlapping progress; parallelism is about simultaneous execution on several cores.",
+      "ar": "التزامن يتعلق ببنية البرنامج وتداخل التقدم، والتوازي يتعلق بالتنفيذ المتزامن فعليًا على عدة أنوية."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "CPU scheduling",
+    "ar": "جدولة وحدة المعالجة المركزية (CPU Scheduling)"
+   },
+   "idea": [
+    {
+     "en": "When several processes are ready, the CPU scheduler picks which one runs next. The dispatcher then does the context switch. A policy is preemptive if the OS can take the CPU away from a running process, and non-preemptive if the process keeps it until it blocks or finishes.",
+     "ar": "حين تكون عدة عمليات جاهزة يختار مجدوِل وحدة المعالجة المركزية (CPU scheduler) أيها يعمل تاليًا، ثم يقوم المُسنِد (dispatcher) بتبديل السياق. السياسة استباقية (preemptive) إذا استطاع النظام سحب المعالج من عملية جارية، وغير استباقية إذا احتفظت بالمعالج حتى تنتظر أو تنتهي."
+    },
+    {
+     "en": "We compare policies with a few numbers. Turnaround time = completion time - arrival time. Waiting time = turnaround time - burst time (the time spent in the ready queue). Response time = first time on the CPU - arrival time. A Gantt chart is a timeline of who runs when.",
+     "ar": "نقارن السياسات بأرقام قليلة. زمن الدوران (turnaround) = زمن الانتهاء - زمن الوصول. زمن الانتظار (waiting) = زمن الدوران - زمن الاندفاع (burst)، أي الوقت الذي تقضيه في طابور الجاهزة. زمن الاستجابة = أول مرة على المعالج - زمن الوصول. مخطط غانت (Gantt chart) خط زمني يبيّن من يعمل ومتى."
+    }
+   ],
+   "rule": [
+    {
+     "en": "FCFS (first come, first served): run in arrival order, non-preemptive. Simple, but one long job in front makes all short jobs wait: the convoy effect.",
+     "ar": "FCFS (الأول وصولًا الأول خدمة): التنفيذ بترتيب الوصول دون استباق. بسيطة، لكن عملية طويلة في المقدمة تجعل القصيرات كلها تنتظر، وهذا أثر القافلة (convoy effect)."
+    },
+    {
+     "en": "SJF (shortest job first): run the ready process with the smallest next burst, without preemption. If all processes are present at time 0 it gives the minimum average waiting time. SRTF (shortest remaining time first) is the preemptive version: a newly arrived process with a shorter remaining time takes the CPU. Real systems must estimate the burst from the past, and long jobs can starve.",
+     "ar": "SJF (الأقصر أولًا): تشغّل الجاهزة ذات أصغر اندفاع تالٍ دون استباق، وتعطي أقل متوسط انتظار إذا كانت كل العمليات موجودة عند الزمن 0. أما SRTF (الأقل زمنًا متبقيًا أولًا) فهي النسخة الاستباقية: العملية الواصلة حديثًا التي زمنها المتبقي أقصر تأخذ المعالج. تحتاج الأنظمة الحقيقية إلى تقدير الاندفاع من الماضي، وقد تتجوّع (starvation) العمليات الطويلة."
+    },
+    {
+     "en": "Round robin (RR): each process gets at most one time quantum q, then goes to the back of the ready queue. If q is huge, RR becomes FCFS; if q is tiny, context-switch overhead dominates. With n processes all ready, no one waits more than (n - 1) x q for its next turn.",
+     "ar": "الدوران الدائري (Round Robin, RR): تحصل كل عملية على شريحة زمنية q كحد أقصى ثم تذهب إلى آخر الطابور. إذا كبرت q جدًا صار RR مثل FCFS، وإذا صغرت جدًا طغت كلفة التبديل. مع n عملية جاهزة كلها لا ينتظر أحد أكثر من (n - 1) × q قبل دوره التالي."
+    },
+    {
+     "en": "Priority scheduling: each process has a priority and the highest runs first (in our examples a smaller number means higher priority; always check the convention). It may be non-preemptive or preemptive (a newly arrived higher-priority process takes the CPU at once). Low-priority processes may starve; aging fixes this by slowly raising the priority of processes that have waited long.",
+     "ar": "الجدولة بالأولوية: لكل عملية أولوية وتعمل الأعلى أولًا (في أمثلتنا الرقم الأصغر يعني أولوية أعلى؛ تحقق دائمًا من الاصطلاح). وقد تكون غير استباقية أو استباقية (العملية الواصلة حديثًا الأعلى أولوية تأخذ المعالج فورًا). قد تتجوّع العمليات منخفضة الأولوية، ويعالج التقادم (aging) ذلك برفع أولوية العمليات التي انتظرت طويلًا تدريجيًا."
+    },
+    {
+     "en": "Tie rules used in this pack: if a process arrives at the instant a quantum ends, the new arrival enters the queue before the preempted process. If bursts, remaining times or priorities tie, the earlier arrival goes first, then the smaller process number.",
+     "ar": "قواعد التعادل في هذه الحزمة: إذا وصلت عملية جديدة لحظة انتهاء شريحة عملية أخرى، تدخل الجديدة الطابور قبل العملية التي انتهت شريحتها. وإذا تعادلت الاندفاعات أو الأزمنة المتبقية أو الأولويات تقدّمت الأسبق وصولًا ثم الأصغر رقمًا."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why is SJF optimal for waiting time? Take two adjacent jobs with a long job a before a short job b. The short one waits a. Swap them and the long one waits only b. Since b is smaller than a, the total waiting time goes down. Repeating swaps sorts jobs by length.",
+     "ar": "لماذا SJF مثلى لزمن الانتظار؟ خذ عمليتين متجاورتين: طويلة a قبل قصيرة b. القصيرة تنتظر a. إذا بدّلنا الترتيب انتظرت الطويلة b فقط. وبما أن b أصغر من a ينقص مجموع الانتظار. وتكرار التبديل يرتّب العمليات بالطول."
+    },
+    {
+     "en": "The price is that SJF must know future burst lengths, which the OS can only guess (for example from an average of past bursts).",
+     "ar": "الثمن أن SJF تحتاج إلى معرفة أطوال الاندفاعات المقبلة، وهذا ما لا يستطيع النظام إلا تخمينه (مثلًا من متوسط الاندفاعات السابقة)."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Three processes arrive at time 0 with bursts P1 = 20, P2 = 4, P3 = 2 ms. Compare the average waiting and turnaround time under FCFS and SJF.",
+      "ar": "وصلت ثلاث عمليات عند الزمن 0 باندفاعات P1 = 20 وP2 = 4 وP3 = 2 ms. قارن متوسط الانتظار والدوران تحت FCFS وSJF."
+     },
+     "steps": [
+      {
+       "en": "FCFS Gantt: P1 0-20 | P2 20-24 | P3 24-26.",
+       "ar": "مخطط غانت لـ FCFS: P1 0-20 | P2 20-24 | P3 24-26."
+      },
+      {
+       "en": "FCFS waiting times: P1 0, P2 20, P3 24; average 44/3 = 14.67 ms. Turnaround average 70/3 = 23.33 ms.",
+       "ar": "أزمنة الانتظار في FCFS: P1 0 وP2 20 وP3 24؛ المتوسط 44/3 = 14.67 ms. ومتوسط الدوران 70/3 = 23.33 ms."
+      },
+      {
+       "en": "SJF Gantt: P3 0-2 | P2 2-6 | P1 6-26.",
+       "ar": "مخطط غانت لـ SJF: P3 0-2 | P2 2-6 | P1 6-26."
+      },
+      {
+       "en": "SJF waiting times: P1 6, P2 2, P3 0; average 8/3 = 2.67 ms. Turnaround average 34/3 = 11.33 ms.",
+       "ar": "أزمنة الانتظار في SJF: P1 6 وP2 2 وP3 0؛ المتوسط 8/3 = 2.67 ms. ومتوسط الدوران 34/3 = 11.33 ms."
+      },
+      {
+       "en": "The long job in front under FCFS delays two short jobs: a convoy.",
+       "ar": "العملية الطويلة في المقدمة تحت FCFS تؤخر عمليتين قصيرتين: هذه قافلة."
+      }
+     ],
+     "ans": {
+      "en": "FCFS: waiting 14.67 ms, turnaround 23.33 ms. SJF: waiting 2.67 ms, turnaround 11.33 ms.",
+      "ar": "FCFS: انتظار 14.67 ms ودوران 23.33 ms. SJF: انتظار 2.67 ms ودوران 11.33 ms."
+     }
+    },
+    {
+     "q": {
+      "en": "Arrival and burst (ms): P1 (0, 8), P2 (1, 4), P3 (2, 2), P4 (3, 5). Find the average waiting time under FCFS, non-preemptive SJF and SRTF.",
+      "ar": "الوصول والاندفاع (ms): P1 (0, 8) وP2 (1, 4) وP3 (2, 2) وP4 (3, 5). أوجد متوسط الانتظار تحت FCFS وSJF غير الاستباقية وSRTF."
+     },
+     "steps": [
+      {
+       "en": "FCFS: P1 0-8 | P2 8-12 | P3 12-14 | P4 14-19. Waiting = completion - arrival - burst gives P1 0, P2 7, P3 10, P4 11; average 28/4 = 7 ms.",
+       "ar": "FCFS: P1 0-8 | P2 8-12 | P3 12-14 | P4 14-19. الانتظار = الانتهاء - الوصول - الاندفاع يعطي P1 0 وP2 7 وP3 10 وP4 11؛ المتوسط 28/4 = 7 ms."
+      },
+      {
+       "en": "SJF: P1 runs alone first (only P1 has arrived at 0). At 8 the ready ones are P2, P3, P4, so order is P3, P2, P4: P1 0-8 | P3 8-10 | P2 10-14 | P4 14-19. Waiting: P1 0, P2 9, P3 6, P4 11; average 26/4 = 6.5 ms.",
+       "ar": "SJF: تعمل P1 وحدها أولًا (هي الوحيدة التي وصلت عند 0). عند 8 تكون الجاهزة P2 وP3 وP4 فيكون الترتيب P3 ثم P2 ثم P4: P1 0-8 | P3 8-10 | P2 10-14 | P4 14-19. الانتظار: P1 0 وP2 9 وP3 6 وP4 11؛ المتوسط 26/4 = 6.5 ms."
+      },
+      {
+       "en": "SRTF: P2 preempts P1 at 1, P3 preempts P2 at 2, then P2, P4 and P1 finish: P1 0-1 | P2 1-2 | P3 2-4 | P2 4-7 | P4 7-12 | P1 12-19.",
+       "ar": "SRTF: تستبق P2 العملية P1 عند 1، وتستبق P3 العملية P2 عند 2، ثم تنتهي P2 وP4 وP1: P1 0-1 | P2 1-2 | P3 2-4 | P2 4-7 | P4 7-12 | P1 12-19."
+      },
+      {
+       "en": "SRTF waiting: P1 11, P2 2, P3 0, P4 4; average 17/4 = 4.25 ms.",
+       "ar": "انتظار SRTF: P1 11 وP2 2 وP3 0 وP4 4؛ المتوسط 17/4 = 4.25 ms."
+      }
+     ],
+     "ans": {
+      "en": "FCFS 7 ms, SJF 6.5 ms, SRTF 4.25 ms.",
+      "ar": "FCFS 7 ms وSJF 6.5 ms وSRTF 4.25 ms."
+     }
+    },
+    {
+     "q": {
+      "en": "Round robin with quantum 3 ms. Arrival and burst: P1 (0, 5), P2 (1, 3), P3 (2, 8), P4 (3, 2). Draw the Gantt chart and find the average waiting and turnaround time.",
+      "ar": "دوران دائري بشريحة 3 ms. الوصول والاندفاع: P1 (0, 5) وP2 (1, 3) وP3 (2, 8) وP4 (3, 2). ارسم مخطط غانت وأوجد متوسط الانتظار والدوران."
+     },
+     "steps": [
+      {
+       "en": "At 0 only P1 is ready; it runs 0 to 3 and has 2 ms left. P2, P3 and P4 have arrived by 3, and they enter the queue before P1, so the queue is P2, P3, P4, P1.",
+       "ar": "عند 0 تكون P1 وحدها جاهزة فتعمل من 0 إلى 3 ويتبقى لها 2 ms. تكون P2 وP3 وP4 قد وصلت عند 3 فتدخل الطابور قبل P1، فيصبح الطابور P2 ثم P3 ثم P4 ثم P1."
+      },
+      {
+       "en": "Gantt chart: P1 0-3 | P2 3-6 | P3 6-9 | P4 9-11 | P1 11-13 | P3 13-18.",
+       "ar": "مخطط غانت: P1 0-3 | P2 3-6 | P3 6-9 | P4 9-11 | P1 11-13 | P3 13-18."
+      },
+      {
+       "en": "Completion times: P1 13, P2 6, P3 18, P4 11. Turnaround: 13, 5, 16, 8; average 42/4 = 10.5 ms.",
+       "ar": "أزمنة الانتهاء: P1 13 وP2 6 وP3 18 وP4 11. الدوران: 13 و5 و16 و8؛ المتوسط 42/4 = 10.5 ms."
+      },
+      {
+       "en": "Waiting = turnaround - burst: 8, 2, 8, 6; average 24/4 = 6 ms.",
+       "ar": "الانتظار = الدوران - الاندفاع: 8 و2 و8 و6؛ المتوسط 24/4 = 6 ms."
+      }
+     ],
+     "ans": {
+      "en": "Average waiting 6 ms, average turnaround 10.5 ms.",
+      "ar": "متوسط الانتظار 6 ms ومتوسط الدوران 10.5 ms."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Turnaround time = completion time.",
+      "ar": "زمن الدوران = زمن الانتهاء."
+     },
+     "cause": {
+      "en": "When every process arrives at 0 the two are equal, so students forget the arrival time.",
+      "ar": "حين تصل كل العمليات عند 0 يتساويان فينسى الطلاب زمن الوصول."
+     },
+     "right": {
+      "en": "Turnaround = completion - arrival, and waiting = turnaround - burst. Check P1 in the SRTF example: it finishes at 19, arrives at 0, has burst 8, so it waits 11.",
+      "ar": "الدوران = الانتهاء - الوصول، والانتظار = الدوران - الاندفاع. تحقق من P1 في مثال SRTF: تنتهي عند 19 وتصل عند 0 واندفاعها 8 فتنتظر 11."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Non-preemptive SJF may choose a process that has not arrived yet because it is the shortest.",
+      "ar": "تختار SJF غير الاستباقية عملية لم تصل بعد لأنها الأقصر."
+     },
+     "cause": {
+      "en": "Students sort the whole table by burst without looking at the clock.",
+      "ar": "يرتّب الطلاب الجدول كله بالاندفاع دون النظر إلى الساعة."
+     },
+     "right": {
+      "en": "At each decision time choose only among processes with arrival time at most the current time.",
+      "ar": "عند كل قرار اختر فقط من العمليات التي زمن وصولها لا يزيد على الزمن الحالي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "SJF is the best algorithm, so every system should use it.",
+      "ar": "SJF أفضل خوارزمية فلتستخدمها كل الأنظمة."
+     },
+     "cause": {
+      "en": "It has the lowest average waiting time on paper.",
+      "ar": "لها أقل متوسط انتظار على الورق."
+     },
+     "right": {
+      "en": "It needs future burst lengths, which are unknown, and it can starve long jobs. Real systems use estimates, priorities with aging, or round robin variants.",
+      "ar": "تحتاج أطوال اندفاع مستقبلية مجهولة وقد تُجوِّع العمليات الطويلة. تستخدم الأنظمة الحقيقية التقديرات أو الأولويات مع التقادم أو صيغًا من الدوران."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Synchronization",
+    "ar": "المزامنة (Synchronization)"
+   },
+   "idea": [
+    {
+     "en": "A race condition happens when the result depends on the exact timing of threads or processes that share data. The part of the code that touches shared data is the critical section. The goal of synchronization is that only one thread is inside a critical section at a time.",
+     "ar": "حالة التسابق (race condition) تحدث حين تعتمد النتيجة على توقيت دقيق لخيوط أو عمليات تتشارك بيانات. الجزء الذي يلمس البيانات المشتركة هو المنطقة الحرجة (critical section). وهدف المزامنة أن يكون خيط واحد فقط داخل المنطقة الحرجة في كل مرة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "A correct solution needs three properties: mutual exclusion (never two inside), progress (if nobody is inside, someone who wants in can enter without waiting forever for outsiders), and bounded waiting (no one waits forever while others keep entering).",
+     "ar": "الحل الصحيح يحتاج ثلاث خصائص: الاستبعاد المتبادل (لا يدخل اثنان معًا)، والتقدم (إذا لم يكن أحد بالداخل دخل من يريد دون انتظار لا نهائي لمن هم خارجًا)، والانتظار المحدود (لا ينتظر أحد إلى الأبد بينما يدخل غيره)."
+    },
+    {
+     "en": "A mutex lock has acquire and release. A semaphore is an integer S with two atomic operations: wait(S) (also P): if S > 0 decrease it, otherwise block the caller; signal(S) (also V): wake one blocked process if any, otherwise increase S. A binary semaphore (0 or 1) works like a lock; a counting semaphore counts free units of a resource.",
+     "ar": "للقفل (mutex) عمليتا acquire وrelease. أما السيمافور (semaphore) فعدد صحيح S مع عمليتين ذريتين: wait(S) (وتسمى P): إذا كان S أكبر من 0 أنقصه وإلا حُجب المستدعي؛ وsignal(S) (وتسمى V): أيقظ عملية محجوبة إن وُجدت وإلا زِد S. السيمافور الثنائي (0 أو 1) يعمل كقفل، والعدّاد يعدّ الوحدات الحرة من مورد."
+    },
+    {
+     "en": "Bounded buffer (producer-consumer) with N slots uses three semaphores: empty = N, full = 0, mutex = 1. Producer: wait(empty), wait(mutex), add item, signal(mutex), signal(full). Consumer: wait(full), wait(mutex), remove item, signal(mutex), signal(empty).",
+     "ar": "المخزن المحدود (المنتِج والمستهلِك) بسعة N خانة يستخدم ثلاثة سيمافورات: empty = N وfull = 0 وmutex = 1. المنتِج: wait(empty) ثم wait(mutex) ثم يضيف عنصرًا ثم signal(mutex) ثم signal(full). المستهلِك: wait(full) ثم wait(mutex) ثم يسحب عنصرًا ثم signal(mutex) ثم signal(empty)."
+    },
+    {
+     "en": "The same pattern in Python with a buffer of 3 slots; the consumer adds up the 10 items 0 to 9.\nimport threading as th\nempty, full, mx = th.Semaphore(3), th.Semaphore(0), th.Lock()\nbuf, res = [], []\ndef prod():\n    for i in range(10):\n        empty.acquire()\n        with mx: buf.append(i)\n        full.release()\ndef cons():\n    s = 0\n    for _ in range(10):\n        full.acquire()\n        with mx: s += buf.pop(0)\n        empty.release()\n    res.append(s)\na, b = th.Thread(target=prod), th.Thread(target=cons)\na.start(); b.start(); a.join(); b.join()\nprint(res[0])\nOutput:\n45",
+     "ar": "النمط نفسه بلغة بايثون بمخزن من 3 خانات؛ يجمع المستهلِك العناصر العشرة من 0 إلى 9.\nimport threading as th\nempty, full, mx = th.Semaphore(3), th.Semaphore(0), th.Lock()\nbuf, res = [], []\ndef prod():\n    for i in range(10):\n        empty.acquire()\n        with mx: buf.append(i)\n        full.release()\ndef cons():\n    s = 0\n    for _ in range(10):\n        full.acquire()\n        with mx: s += buf.pop(0)\n        empty.release()\n    res.append(s)\na, b = th.Thread(target=prod), th.Thread(target=cons)\na.start(); b.start(); a.join(); b.join()\nprint(res[0])\nالمخرجات:\n45"
+    },
+    {
+     "en": "Readers-writers problem: many readers may read the shared data at the same time, but a writer needs exclusive access. In the first version readers get priority: the first reader locks out the writers, the last reader lets them in again. A steady stream of readers can then starve a writer. Writer-priority versions starve readers instead.",
+     "ar": "مسألة القرّاء والكتّاب: يجوز لقرّاء كثيرين قراءة البيانات في الوقت نفسه، لكن الكاتب يحتاج وصولًا حصريًا. في الصيغة الأولى تكون الأولوية للقرّاء: أول قارئ يمنع الكتّاب وآخر قارئ يسمح لهم من جديد. وقد يُجوِّع تدفق مستمر من القرّاء الكاتب. أما صيغ أولوية الكاتب فتجوّع القرّاء بدلًا منه."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why not just a flag, such as while (flag) wait; flag = 1;? Two threads can both see flag = 0 before either sets it, and both enter. Locks and semaphores work because wait and signal are atomic, supported by indivisible hardware instructions such as test-and-set or compare-and-swap.",
+     "ar": "لماذا لا يكفي متغيّر علَم مثل while (flag) wait; flag = 1;؟ لأن خيطين قد يريان flag = 0 قبل أن يضبطه أيٌّ منهما فيدخلان معًا. تنجح الأقفال والسيمافورات لأن wait وsignal ذريتان (atomic) بدعم تعليمات عتادية غير قابلة للتجزئة مثل test-and-set وcompare-and-swap."
+    },
+    {
+     "en": "In the bounded buffer, empty and full count slots and make a thread sleep instead of spin; mutex only protects the buffer structure itself.",
+     "ar": "في المخزن المحدود تعدّ empty وfull الخانات وتجعل الخيط ينام بدل أن يدور في انتظار، أما mutex فتحمي بنية المخزن نفسها فقط."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A counting semaphore S starts at 2 (two identical printers). Processes do: P1 wait, P2 wait, P3 wait, P4 wait, P1 signal, P2 signal, P3 signal. Trace S and the blocked queue. Rule: S never goes below 0; blocked processes wait in a queue.",
+      "ar": "سيمافور عدّاد S قيمته الابتدائية 2 (طابعتان متماثلتان). تنفّذ العمليات: P1 wait ثم P2 wait ثم P3 wait ثم P4 wait ثم P1 signal ثم P2 signal ثم P3 signal. تتبّع S وطابور المحجوبين. القاعدة: لا تنزل S تحت 0 وتنتظر العمليات المحجوبة في طابور."
+     },
+     "steps": [
+      {
+       "en": "P1 wait: S = 1, queue [], passes.",
+       "ar": "P1 wait: تصبح S = 1 ويبقى الطابور فارغًا [] فتمر العملية."
+      },
+      {
+       "en": "P2 wait: S = 0, queue [], passes.",
+       "ar": "P2 wait: تصبح S = 0 ويبقى الطابور فارغًا [] فتمر العملية."
+      },
+      {
+       "en": "P3 wait: S = 0, queue [P3], blocks.",
+       "ar": "P3 wait: تبقى S = 0 فتُحجب P3 ويصبح الطابور [P3]."
+      },
+      {
+       "en": "P4 wait: S = 0, queue [P3, P4], blocks.",
+       "ar": "P4 wait: تبقى S = 0 فتُحجب P4 ويصبح الطابور [P3, P4]."
+      },
+      {
+       "en": "P1 signal: wakes P3 (S stays 0), queue [P4]. P2 signal: wakes P4, queue empty.",
+       "ar": "P1 signal توقظ P3 (تبقى S صفرًا) والطابور [P4]. P2 signal توقظ P4 والطابور فارغ."
+      },
+      {
+       "en": "P3 signal: nobody is blocked, so S becomes 1.",
+       "ar": "P3 signal: لا أحد محجوب فتصبح S = 1."
+      }
+     ],
+     "ans": {
+      "en": "Final S = 1, no process blocked; P4 still holds one printer.",
+      "ar": "النتيجة S = 1 ولا عملية محجوبة؛ وتبقى P4 تحتفظ بطابعة واحدة."
+     }
+    },
+    {
+     "q": {
+      "en": "A bounded buffer has N = 3 slots. Trace (empty, full) when the producer tries to produce 4 items in a row and then the consumer removes one.",
+      "ar": "مخزن محدود فيه N = 3 خانات. تتبّع (empty, full) حين يحاول المنتِج إنتاج 4 عناصر متتالية ثم يسحب المستهلِك عنصرًا."
+     },
+     "steps": [
+      {
+       "en": "Start: empty = 3, full = 0.",
+       "ar": "البداية: empty = 3 وfull = 0."
+      },
+      {
+       "en": "After the first three produces: (empty, full) = (2, 1), then (1, 2), then (0, 3).",
+       "ar": "بعد الإنتاجات الثلاث الأولى: (empty, full) = (2, 1) ثم (1, 2) ثم (0, 3)."
+      },
+      {
+       "en": "The fourth produce calls wait(empty) with empty = 0, so the producer blocks while the buffer is full.",
+       "ar": "الإنتاج الرابع يستدعي wait(empty) وempty = 0 فيُحجب المنتِج لأن المخزن ممتلئ."
+      },
+      {
+       "en": "The consumer does wait(full), removes an item and calls signal(empty). That wakes the producer instead of raising empty.",
+       "ar": "يستدعي المستهلِك wait(full) ويسحب عنصرًا ويستدعي signal(empty) فتوقظ المنتِج بدل أن ترفع empty."
+      },
+      {
+       "en": "The producer finishes inserting its item: (empty, full) = (0, 3).",
+       "ar": "يكمل المنتِج إدراج عنصره: (empty, full) = (0, 3)."
+      }
+     ],
+     "ans": {
+      "en": "The producer blocks on the 4th item; after one consume the pair is back to (0, 3) with the buffer full again.",
+      "ar": "يُحجب المنتِج عند العنصر الرابع؛ وبعد سحب عنصر واحد يعود الزوج إلى (0, 3) والمخزن ممتلئ من جديد."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "In the producer, wait(mutex) can be placed before wait(empty); the order does not matter.",
+      "ar": "في المنتِج يمكن وضع wait(mutex) قبل wait(empty)؛ الترتيب لا يهم."
+     },
+     "cause": {
+      "en": "Both are just waits, so they look interchangeable.",
+      "ar": "كلاهما مجرد wait فيبدوان قابلين للتبديل."
+     },
+     "right": {
+      "en": "With a full buffer the producer would sleep on empty while holding mutex, and the consumer could never get mutex to free a slot: deadlock. Always wait on the counting semaphore first.",
+      "ar": "إذا امتلأ المخزن نام المنتِج على empty وهو ممسك بـ mutex فلا يستطيع المستهلِك أخذ mutex ليحرر خانة: جمود (deadlock). انتظر السيمافور العدّاد أولًا دائمًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "If each thread's code is correct on its own, the program is correct.",
+      "ar": "إذا كانت شيفرة كل خيط صحيحة وحدها فالبرنامج صحيح."
+     },
+     "cause": {
+      "en": "Testing one thread alone never shows interleaving problems.",
+      "ar": "اختبار خيط واحد وحده لا يُظهر مشاكل التداخل."
+     },
+     "right": {
+      "en": "Races come from the interaction of threads. Any shared variable that is written needs protection, and a race may show up only rarely.",
+      "ar": "تنشأ السباقات من تفاعل الخيوط. أي متغير مشترك يُكتب يحتاج حماية، وقد لا يظهر السباق إلا نادرًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Readers-writers reader priority is fair to everyone.",
+      "ar": "أولوية القرّاء في مسألة القرّاء والكتّاب عادلة للجميع."
+     },
+     "cause": {
+      "en": "Many readers sharing looks efficient and harmless.",
+      "ar": "تشارك القرّاء الكثيرين يبدو كفؤًا وغير ضار."
+     },
+     "right": {
+      "en": "If readers keep arriving, the writer never gets exclusive access: starvation. Fairness needs an extra rule, such as blocking new readers once a writer waits.",
+      "ar": "إذا استمر وصول القرّاء لم يحصل الكاتب على وصول حصري: تجوّع. والعدالة تحتاج قاعدة إضافية كمنع القرّاء الجدد متى انتظر كاتب."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Deadlock",
+    "ar": "الجمود (Deadlock)"
+   },
+   "idea": [
+    {
+     "en": "A set of processes is deadlocked when each one waits for a resource held by another in the set, so none can ever continue. Example: process A holds the printer and waits for the scanner, while process B holds the scanner and waits for the printer.",
+     "ar": "تقع مجموعة عمليات في جمود حين تنتظر كل عملية موردًا تحتجزه عملية أخرى في المجموعة فلا تستطيع أي منها المتابعة أبدًا. مثال: العملية A تحتجز الطابعة وتنتظر الماسح، والعملية B تحتجز الماسح وتنتظر الطابعة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Deadlock needs all four conditions together: (1) mutual exclusion (a resource is used by one process at a time), (2) hold and wait (a process holds some resources while requesting more), (3) no preemption (resources cannot be forcibly taken), (4) circular wait (a cycle of processes each waiting for the next).",
+     "ar": "يحتاج الجمود إلى الشروط الأربعة معًا: (1) الاستبعاد المتبادل (المورد يستخدمه واحد في كل مرة)، (2) الاحتجاز والانتظار (تحتجز العملية موارد وتطلب غيرها)، (3) عدم الاستباق (لا يمكن انتزاع المورد بالقوة)، (4) الانتظار الدائري (حلقة من العمليات تنتظر كلٌّ منها التالية)."
+    },
+    {
+     "en": "Resource-allocation graph: processes are circles, resource types are boxes with dots for instances. An edge P to R is a request; an edge R to P is an assignment. If every resource has one instance, a cycle means deadlock. With several instances, a cycle is necessary but not sufficient.",
+     "ar": "مخطط تخصيص الموارد: العمليات دوائر وأنواع الموارد مربعات تمثل نقاطها النسخ. الحافة من P إلى R طلب، ومن R إلى P تخصيص. إذا كان لكل مورد نسخة واحدة فالدورة تعني جمودًا. ومع نسخ متعددة تكون الدورة شرطًا لازمًا لا كافيًا."
+    },
+    {
+     "en": "Handling: prevention (design so one condition cannot hold, for example request everything at once, or number resources and always request in increasing order to stop circular wait), avoidance (grant a request only if the system stays in a safe state), detection and recovery (let it happen, find it, then abort or preempt), or ignore it.",
+     "ar": "المعالجة: الوقاية (تصميم يمنع تحقق شرط، كطلب كل الموارد دفعة واحدة أو ترقيم الموارد وطلبها دائمًا بترتيب تصاعدي لمنع الانتظار الدائري)، والتفادي (لا يُمنح الطلب إلا إذا بقي النظام في حالة آمنة)، والكشف والاسترجاع (ندعه يحدث ثم نكتشفه ثم ننهي عملية أو ننتزع مواردها)، أو التجاهل."
+    },
+    {
+     "en": "Safe state: there is an order of all processes such that each can finish using the available resources plus what earlier ones release. Unsafe does not mean deadlocked, but it allows deadlock. Banker's algorithm: Need = Max - Allocation. Start with Work = Available. Repeatedly pick an unfinished process whose Need is at most Work in every resource type, add its Allocation to Work, and mark it finished. If all finish, the state is safe.",
+     "ar": "الحالة الآمنة: يوجد ترتيب لكل العمليات تستطيع فيه كل عملية أن تنتهي بالمتاح وبما تحرره السابقات. غير الآمنة لا تعني جمودًا لكنها تسمح به. خوارزمية المصرفي (Banker): الحاجة Need = الأقصى Max - المخصص Allocation. نبدأ بـ Work = Available. نختار مرارًا عملية غير منتهية حاجتها لا تزيد على Work في كل نوع من الموارد فنضيف مخصصها إلى Work ونعلّمها منتهية. فإذا انتهت الكل فالحالة آمنة."
+    },
+    {
+     "en": "To test a request, pretend to grant it (subtract from Available, add to Allocation) and run the safety check. If the result is unsafe, the process must wait.",
+     "ar": "لاختبار طلب نفترض منحه (نطرحه من Available ونضيفه إلى Allocation) ثم نجري فحص الأمان. وإذا كانت النتيجة غير آمنة وجب أن تنتظر العملية."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why does the safety check work? If some process can finish with the current resources, it will then give everything back, which can only help the others. If no unfinished process can ever be satisfied this way, then even in the best case nobody can finish, so the state cannot be guaranteed safe.",
+     "ar": "لماذا ينجح فحص الأمان؟ إذا استطاعت عملية الانتهاء بالموارد الحالية فسترجع كل ما لديها وهذا لا يضر غيرها. وإن لم يمكن إرضاء أي عملية غير منتهية بهذه الطريقة فحتى في أفضل الأحوال لن ينتهي أحد، فلا يمكن ضمان أمان الحالة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Five processes, three resource types (A, B, C). Allocation: P0 (1,1,0), P1 (2,0,1), P2 (2,1,1), P3 (1,0,1), P4 (0,0,2). Max: P0 (3,2,2), P1 (4,0,2), P2 (5,1,2), P3 (2,1,2), P4 (3,1,3). Available (2,1,1). Is the state safe?",
+      "ar": "خمس عمليات وثلاثة أنواع موارد (A وB وC). المخصص: P0 (1,1,0) وP1 (2,0,1) وP2 (2,1,1) وP3 (1,0,1) وP4 (0,0,2). الأقصى: P0 (3,2,2) وP1 (4,0,2) وP2 (5,1,2) وP3 (2,1,2) وP4 (3,1,3). المتاح (2,1,1). هل الحالة آمنة؟"
+     },
+     "steps": [
+      {
+       "en": "Need = Max - Allocation: P0 (2,1,2); P1 (2,0,1); P2 (3,0,1); P3 (1,1,1); P4 (3,1,1).",
+       "ar": "نحسب الحاجة Need = Max - Allocation: P0 (2,1,2); P1 (2,0,1); P2 (3,0,1); P3 (1,1,1); P4 (3,1,1)."
+      },
+      {
+       "en": "Work = (2,1,1). P1 needs (2,0,1) which fits, so it can finish; Work becomes (4,1,2).",
+       "ar": "Work = (2,1,1). تحتاج P1 إلى (2,0,1) وهي متاحة فتنتهي؛ وتصبح Work = (4,1,2)."
+      },
+      {
+       "en": "P0 needs (2,1,2) which fits (4,1,2); Work becomes (5,2,2).",
+       "ar": "تحتاج P0 إلى (2,1,2) وهي تناسب (4,1,2)؛ وتصبح Work = (5,2,2)."
+      },
+      {
+       "en": "P2 needs (3,0,1); Work becomes (7,3,3). P3 needs (1,1,1); Work becomes (8,3,4).",
+       "ar": "تحتاج P2 إلى (3,0,1)؛ وتصبح Work = (7,3,3). وتحتاج P3 إلى (1,1,1)؛ وتصبح Work = (8,3,4)."
+      },
+      {
+       "en": "P4 needs (3,1,1); Work becomes (8,3,6), the total of the system. All five finished.",
+       "ar": "تحتاج P4 إلى (3,1,1)؛ وتصبح Work = (8,3,6) وهو مجموع موارد النظام. انتهت العمليات الخمس."
+      }
+     ],
+     "ans": {
+      "en": "Safe, with safe sequence P1, P0, P2, P3, P4.",
+      "ar": "الحالة آمنة وتسلسل الأمان P1, P0, P2, P3, P4."
+     }
+    },
+    {
+     "q": {
+      "en": "Same state. P0 requests (1,1,0). It is within its Need and within Available (2,1,1). Should it be granted? Compare with P3 requesting (1,0,1).",
+      "ar": "الحالة نفسها. تطلب P0 المورد (1,1,0) وهو ضمن حاجتها وضمن المتاح (2,1,1). هل يُمنح؟ قارن مع طلب P3 للمورد (1,0,1)."
+     },
+     "steps": [
+      {
+       "en": "Pretend to grant P0: Available becomes (1,0,1), P0 Allocation becomes (2,2,0), P0 Need becomes (1,0,2).",
+       "ar": "نفترض منح P0: يصبح المتاح (1,0,1) ومخصص P0 يصبح (2,2,0) وحاجتها (1,0,2)."
+      },
+      {
+       "en": "Now every process needs more than (1,0,1) in some column: P0 needs 2 of C, P1 needs 2 of A, P2 needs 3 of A, P3 needs 1 of B, P4 needs 3 of A.",
+       "ar": "الآن تحتاج كل عملية أكثر من (1,0,1) في عمود ما: P0 تحتاج 2 من C وP1 تحتاج 2 من A وP2 تحتاج 3 من A وP3 تحتاج 1 من B وP4 تحتاج 3 من A."
+      },
+      {
+       "en": "No process can finish, so the state is unsafe and the request must wait.",
+       "ar": "لا تستطيع أي عملية الانتهاء فالحالة غير آمنة ويجب أن ينتظر الطلب."
+      },
+      {
+       "en": "For P3 requesting (1,0,1): the pretend state is safe with sequence P3, P0, P1, P2, P4, so it is granted.",
+       "ar": "أما طلب P3 للمورد (1,0,1) فالحالة المفترضة آمنة بالتسلسل P3, P0, P1, P2, P4 فيُمنح."
+      }
+     ],
+     "ans": {
+      "en": "Deny P0 (unsafe), grant P3 (safe).",
+      "ar": "يُرفض طلب P0 (غير آمن) ويُمنح طلب P3 (آمن)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A cycle in a resource-allocation graph always means deadlock.",
+      "ar": "الدورة في مخطط تخصيص الموارد تعني دائمًا جمودًا."
+     },
+     "cause": {
+      "en": "This is true only for single-instance resources, and students remember only that case.",
+      "ar": "هذا صحيح فقط للموارد ذات النسخة الواحدة وهي الحالة التي يتذكرها الطلاب."
+     },
+     "right": {
+      "en": "With several instances per resource a cycle may be broken by another process releasing an instance. Use the Banker-style detection check instead.",
+      "ar": "مع نسخ متعددة قد تنكسر الدورة إذا حررت عملية أخرى نسخة. استخدم فحصًا شبيهًا بخوارزمية المصرفي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "An unsafe state is the same as a deadlock.",
+      "ar": "الحالة غير الآمنة هي نفسها الجمود."
+     },
+     "cause": {
+      "en": "Both sound like \"bad\".",
+      "ar": "كلتاهما تبدو \"سيئة\"."
+     },
+     "right": {
+      "en": "Unsafe only means deadlock is possible depending on future requests. Avoidance refuses to enter unsafe states to stay on the safe side.",
+      "ar": "غير الآمنة تعني فقط أن الجمود ممكن بحسب الطلبات المقبلة. يرفض التفادي دخولها ليبقى في الجانب الآمن."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Need = Allocation - Max.",
+      "ar": "الحاجة Need = Allocation - Max."
+     },
+     "cause": {
+      "en": "Students confuse the order of subtraction.",
+      "ar": "يخلط الطلاب ترتيب الطرح."
+     },
+     "right": {
+      "en": "Need is what a process may still ask for: Max - Allocation. It is never negative in a valid state.",
+      "ar": "الحاجة ما قد تطلبه العملية بعد: Max - Allocation، ولا تكون سالبة في حالة صحيحة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Memory management",
+    "ar": "إدارة الذاكرة"
+   },
+   "idea": [
+    {
+     "en": "Many processes must share memory safely. Each process uses logical addresses (starting from 0 in its own view). The memory management unit (MMU) translates them to physical addresses and blocks accesses outside the process's allowed range.",
+     "ar": "تتشارك عمليات كثيرة الذاكرة بأمان. تستخدم كل عملية عناوين منطقية (تبدأ من 0 في تصورها). تترجمها وحدة إدارة الذاكرة (MMU) إلى عناوين فيزيائية وتمنع الوصول خارج النطاق المسموح للعملية."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Contiguous allocation gives each process one block. Placement strategies: first fit (first hole big enough), best fit (smallest hole big enough), worst fit (largest hole). External fragmentation: enough total free memory but split into small holes. Internal fragmentation: unused space inside an allocated block. Compaction moves processes together to merge holes.",
+     "ar": "التخصيص المتجاور يعطي كل عملية كتلة واحدة. استراتيجيات الوضع: الأول الملائم (first fit: أول فجوة تكفي)، والأفضل ملاءمة (best fit: أصغر فجوة تكفي)، والأسوأ ملاءمة (worst fit: أكبر فجوة). التجزؤ الخارجي: ذاكرة حرة كافية في مجموعها لكنها مقسمة إلى فجوات صغيرة. التجزؤ الداخلي: مساحة غير مستخدمة داخل كتلة مخصصة. والرص (compaction) يجمع العمليات لدمج الفجوات."
+    },
+    {
+     "en": "Paging: physical memory is split into equal frames and logical memory into pages of the same size (a power of 2). The page table maps page number to frame number. With page size 2^n bytes, the low n bits of an address are the offset d and the remaining high bits are the page number p. Physical address = frame x page size + d.",
+     "ar": "التقسيم الصفحي (paging): تُقسَّم الذاكرة الفيزيائية إلى إطارات (frames) متساوية والمنطقية إلى صفحات (pages) بالحجم نفسه (قوة للعدد 2). يربط جدول الصفحات رقم الصفحة برقم الإطار. إذا كان حجم الصفحة 2^n بايت فإن أدنى n بت من العنوان هي الإزاحة d والبتات العليا الباقية هي رقم الصفحة p. العنوان الفيزيائي = رقم الإطار × حجم الصفحة + d."
+    },
+    {
+     "en": "Paging removes external fragmentation but leaves internal fragmentation in the last page, about half a page per process on average. Example: a 9000-byte process with 2048-byte pages needs 5 pages and wastes 1240 bytes.",
+     "ar": "يزيل التقسيم الصفحي التجزؤ الخارجي لكنه يترك تجزؤًا داخليًا في آخر صفحة، بمعدل نصف صفحة تقريبًا لكل عملية. مثال: عملية حجمها 9000 بايت وصفحاتها 2048 بايت تحتاج 5 صفحات وتهدر 1240 بايت."
+    },
+    {
+     "en": "The page table lives in memory, so each access would need two memory accesses. The TLB (translation lookaside buffer) is a small fast cache of page-table entries. Effective access time with hit ratio h, TLB time t and memory time m (single-level page table, TLB searched first, no page faults): EAT = h(t + m) + (1 - h)(t + 2m).",
+     "ar": "يوجد جدول الصفحات في الذاكرة فيحتاج كل وصول إلى وصولين. الـ TLB (مخزن الترجمة المؤقت) ذاكرة صغيرة سريعة لمدخلات جدول الصفحات. زمن الوصول الفعّال بنسبة إصابة h وزمن TLB يساوي t وزمن الذاكرة m (جدول صفحات من مستوى واحد، ويُبحث في TLB أولًا، ولا أخطاء صفحة): EAT = h(t + m) + (1 - h)(t + 2m)."
+    },
+    {
+     "en": "Segmentation: a logical address is (segment, offset), matching how programmers think (code, stack, heap). The segment table gives each segment a base and a limit. If offset is not less than the limit, the hardware traps. Example: segment 2 with base 5000 and limit 300 maps (2, 53) to 5053, while (2, 300) traps. Segments vary in size, so external fragmentation returns.",
+     "ar": "التقطيع (segmentation): العنوان المنطقي (قطعة، إزاحة) وهو يطابق تصور المبرمج (شيفرة ومكدّس وكومة). يعطي جدول القطع لكل قطعة قاعدة (base) وحدًا (limit). إذا لم تكن الإزاحة أقل من الحد حدث فخ. مثال: القطعة 2 بقاعدة 5000 وحد 300 تحوّل (2, 53) إلى 5053 بينما (2, 300) يسبب فخًا. وتتفاوت أحجام القطع فيعود التجزؤ الخارجي."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why a power-of-two page size? Then splitting the address needs no division: the high bits are the page number and the low bits are the offset, simply wired in hardware. Why does the TLB work? Programs reuse the same few pages repeatedly (locality), so most translations hit the TLB.",
+     "ar": "لماذا حجم الصفحة قوة للعدد 2؟ لأن فصل العنوان لا يحتاج قسمة: البتات العليا رقم الصفحة والدنيا الإزاحة، وهذا مباشر في العتاد. ولماذا ينجح TLB؟ لأن البرامج تعيد استخدام الصفحات القليلة نفسها مرارًا (محلية المرجع) فتصيب معظم الترجمات في TLB."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Partitions (KB) in order: [150, 400, 250, 350, 500]. Requests in order: [200, 330, 120, 450]. The unused rest of a partition stays as a smaller hole. Place them with first fit, best fit and worst fit.",
+      "ar": "الأقسام (KB) بالترتيب: [150, 400, 250, 350, 500]. الطلبات بالترتيب: [200, 330, 120, 450]. يبقى الجزء غير المستخدم من القسم فجوة أصغر. ضعها بطرق first fit وbest fit وworst fit."
+     },
+     "steps": [
+      {
+       "en": "First fit: 200 KB -> partition 2, 330 KB -> partition 4, 120 KB -> partition 1, 450 KB -> partition 5.",
+       "ar": "الأول الملائم: 200 KB ← القسم 2، 330 KB ← القسم 4، 120 KB ← القسم 1، 450 KB ← القسم 5."
+      },
+      {
+       "en": "Best fit: 200 KB -> partition 3, 330 KB -> partition 4, 120 KB -> partition 1, 450 KB -> partition 5. Each request goes to the tightest hole.",
+       "ar": "الأفضل ملاءمة: 200 KB ← القسم 3، 330 KB ← القسم 4، 120 KB ← القسم 1، 450 KB ← القسم 5. يذهب كل طلب إلى أضيق فجوة تكفيه."
+      },
+      {
+       "en": "Worst fit: 200 takes the biggest hole (partition 5, 500 KB, leaving 300); 330 takes partition 2 (leaving 70); 120 takes partition 4 (leaving 230).",
+       "ar": "الأسوأ ملاءمة: يأخذ 200 أكبر فجوة (القسم 5 وهو 500 KB ويتبقى 300)؛ ويأخذ 330 القسم 2 (ويتبقى 70)؛ ويأخذ 120 القسم 4 (ويتبقى 230)."
+      },
+      {
+       "en": "For 450 the largest remaining hole is 300 KB, so worst fit fails although 450 would have fitted if the big hole had been kept.",
+       "ar": "أما 450 فأكبر فجوة متبقية 300 KB فيفشل worst fit مع أن 450 كانت ستتسع لو حُفظت الفجوة الكبيرة."
+      }
+     ],
+     "ans": {
+      "en": "First fit and best fit place all four requests; worst fit cannot place the 450 KB request.",
+      "ar": "ينجح first fit وbest fit في وضع الطلبات الأربعة، أما worst fit فلا يستطيع وضع الطلب 450 KB."
+     }
+    },
+    {
+     "q": {
+      "en": "A system has 16-bit logical addresses and 4 KB pages. Page 3 is in frame 9. Translate logical address 0x3A7C.\n#include \"stdio.h\"\nint main(void) {\n  unsigned addr = 0x3A7C, frame = 9;\n  unsigned page = addr >> 12, off = addr & 0xFFF;\n  printf(\"%u %u %#x\\n\", page, off, (frame << 12) | off);\n  return 0;\n}\nOutput:\n3 2684 0x9a7c",
+      "ar": "نظام عناوينه المنطقية 16 بت وصفحاته 4 KB. الصفحة 3 في الإطار 9. ترجم العنوان المنطقي 0x3A7C.\n#include \"stdio.h\"\nint main(void) {\n  unsigned addr = 0x3A7C, frame = 9;\n  unsigned page = addr >> 12, off = addr & 0xFFF;\n  printf(\"%u %u %#x\\n\", page, off, (frame << 12) | off);\n  return 0;\n}\nالمخرجات:\n3 2684 0x9a7c"
+     },
+     "steps": [
+      {
+       "en": "4 KB = 2^12 bytes, so the offset has 12 bits and the page number has 16 - 12 = 4 bits.",
+       "ar": "‏4 KB = 2^12 بايت فالإزاحة 12 بتًا ورقم الصفحة 16 - 12 = 4 بتات."
+      },
+      {
+       "en": "0x3A7C = 14972 decimal. Page number = 14972 div 4096 = 3. Offset = 14972 mod 4096 = 2684 (hex A7C).",
+       "ar": "‏0x3A7C = 14972 عشريًا. رقم الصفحة = 14972 قسمة صحيحة على 4096 = 3. والإزاحة = الباقي = 2684 (سداسي عشري A7C)."
+      },
+      {
+       "en": "The page table says page 3 is in frame 9.",
+       "ar": "جدول الصفحات يقول إن الصفحة 3 في الإطار 9."
+      },
+      {
+       "en": "Physical address = 9 x 4096 + 2684 = 39548, which is 0x9A7C.",
+       "ar": "العنوان الفيزيائي = 9 × 4096 + 2684 = 39548 أي 0x9A7C."
+      }
+     ],
+     "ans": {
+      "en": "Physical address 39548 (0x9A7C); the offset is unchanged.",
+      "ar": "العنوان الفيزيائي 39548 (0x9A7C) والإزاحة لا تتغير."
+     }
+    },
+    {
+     "q": {
+      "en": "TLB lookup takes 10 ns, a memory access takes 100 ns, and the hit ratio is 90 percent. Find the effective access time.",
+      "ar": "بحث TLB يستغرق 10 ns والوصول إلى الذاكرة 100 ns ونسبة الإصابة 90 بالمئة. أوجد زمن الوصول الفعّال."
+     },
+     "steps": [
+      {
+       "en": "A hit costs t + m = 10 + 100 = 110 ns.",
+       "ar": "الإصابة تكلّف t + m = 10 + 100 = 110 ns."
+      },
+      {
+       "en": "A miss costs t + 2m = 10 + 200 = 210 ns (one access for the page table, one for the data).",
+       "ar": "الإخفاق يكلّف t + 2m = 10 + 200 = 210 ns (وصول لجدول الصفحات وآخر للبيانات)."
+      },
+      {
+       "en": "EAT = 0.9 x 110 + 0.1 x 210 = 99 + 21 = 120 ns.",
+       "ar": "زمن الوصول الفعّال EAT = 0.9 × 110 + 0.1 × 210 = 99 + 21 = 120 ns."
+      }
+     ],
+     "ans": {
+      "en": "EAT = 120 ns, which is 20 percent slower than a bare memory access.",
+      "ar": "‏EAT = 120 ns أي أبطأ بنسبة 20 بالمئة من وصول الذاكرة المجرد."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Segment check: translate if offset is at most the limit.",
+      "ar": "فحص القطعة: تُترجم إذا كانت الإزاحة أقل من أو تساوي الحد."
+     },
+     "cause": {
+      "en": "Offsets start at 0, and students count like they count items from 1.",
+      "ar": "الإزاحات تبدأ من 0 ويعدّ الطلاب كما يعدّون من 1."
+     },
+     "right": {
+      "en": "A segment of limit 300 has offsets 0 to 299. Offset 300 must trap.",
+      "ar": "القطعة ذات الحد 300 إزاحاتها من 0 إلى 299، والإزاحة 300 يجب أن تسبب فخًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Paging has no fragmentation at all.",
+      "ar": "التقسيم الصفحي لا فيه تجزؤ إطلاقًا."
+     },
+     "cause": {
+      "en": "It removes the external kind, which is the famous one.",
+      "ar": "يزيل النوع الخارجي وهو المشهور."
+     },
+     "right": {
+      "en": "The last page of each process is usually partly empty, so internal fragmentation remains.",
+      "ar": "آخر صفحة في كل عملية تكون عادةً غير ممتلئة، فيبقى التجزؤ الداخلي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "EAT = h x (t + m) + (1 - h) x (t + m).",
+      "ar": "زمن الوصول الفعّال يساوي h × (t + m) + (1 - h) × (t + m)."
+     },
+     "cause": {
+      "en": "The extra page-table access on a TLB miss is forgotten.",
+      "ar": "يُنسى وصول جدول الصفحات الإضافي عند إخفاق TLB."
+     },
+     "right": {
+      "en": "A miss reads the page table in memory and then the data: t + 2m.",
+      "ar": "الإخفاق يقرأ جدول الصفحات من الذاكرة ثم البيانات: t + 2m."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Virtual memory",
+    "ar": "الذاكرة الافتراضية"
+   },
+   "idea": [
+    {
+     "en": "Virtual memory lets a process run even though only part of it is in RAM. The rest stays on disk. A process can be larger than physical memory, and more processes can be loaded at once.",
+     "ar": "تتيح الذاكرة الافتراضية تشغيل عملية مع أن جزءًا منها فقط في الذاكرة الرئيسية RAM والباقي على القرص. يمكن أن تكون العملية أكبر من الذاكرة الفيزيائية ويمكن تحميل عمليات أكثر في وقت واحد."
+    },
+    {
+     "en": "Demand paging loads a page only when it is first used. Each page-table entry has a valid bit. Touching a page that is not in memory causes a page fault, a trap to the OS.",
+     "ar": "الصفحات عند الطلب (demand paging) لا تُحمَّل الصفحة إلا عند أول استخدام. لكل مدخل في جدول الصفحات بت صلاحية (valid bit). ولمس صفحة غير موجودة في الذاكرة يسبب خطأ صفحة (page fault) وهو فخ إلى النظام."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Page-fault handling: trap to the OS, check the reference is legal, find a free frame (or choose a victim page), read the needed page from disk, update the page table, restart the instruction. If the victim was modified (dirty bit set) it must be written back first.",
+     "ar": "معالجة خطأ الصفحة: فخ إلى النظام، والتحقق من أن المرجع مشروع، وإيجاد إطار حر (أو اختيار صفحة ضحية)، وقراءة الصفحة المطلوبة من القرص، وتحديث جدول الصفحات، ثم إعادة تنفيذ التعليمة. وإذا كانت الضحية معدّلة (بت dirty مضبوط) وجب كتابتها إلى القرص أولًا."
+    },
+    {
+     "en": "Effective access time with page-fault rate p, memory time m and fault service time s: EAT = (1 - p) x m + p x s. Because s (disk, milliseconds) is many thousands of times larger than m (RAM, nanoseconds), even a tiny p hurts a lot.",
+     "ar": "زمن الوصول الفعّال بمعدل خطأ صفحة p وزمن ذاكرة m وزمن خدمة الخطأ s: EAT = (1 - p) × m + p × s. ولأن s (القرص، بالميلي ثانية) أكبر من m (الذاكرة، بالنانو ثانية) بآلاف المرات فإن p الصغيرة جدًا تضرّ كثيرًا."
+    },
+    {
+     "en": "Replacement algorithms: FIFO evicts the page loaded earliest. LRU evicts the page unused for the longest time. Optimal (OPT) evicts the page whose next use is farthest in the future; it needs the future, so it is only a yardstick. OPT gives the fewest faults.",
+     "ar": "خوارزميات الاستبدال: FIFO تخلي الصفحة الأقدم تحميلًا. وLRU تخلي الصفحة التي لم تُستخدم أطول مدة. وOptimal (OPT) تخلي الصفحة التي يكون استخدامها التالي أبعد في المستقبل؛ وهي تحتاج معرفة المستقبل فتبقى مقياسًا فقط. وتعطي OPT أقل عدد من الأخطاء."
+    },
+    {
+     "en": "FIFO in a few lines of Python for the reference string 2 3 2 1 5 2 4 5 3 2 5 2 with 3 frames; it prints the number of page faults.\nrefs = [2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2]\nframes, faults = [], 0\nfor p in refs:\n    if p not in frames:\n        faults += 1\n        if len(frames) == 3:\n            frames.pop(0)\n        frames.append(p)\nprint(faults)\nOutput:\n9",
+     "ar": "خوارزمية FIFO في أسطر بايثون لسلسلة المراجع 2 3 2 1 5 2 4 5 3 2 5 2 مع 3 إطارات؛ وتطبع عدد أخطاء الصفحة.\nrefs = [2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2]\nframes, faults = [], 0\nfor p in refs:\n    if p not in frames:\n        faults += 1\n        if len(frames) == 3:\n            frames.pop(0)\n        frames.append(p)\nprint(faults)\nالمخرجات:\n9"
+    },
+    {
+     "en": "Belady's anomaly: with FIFO, giving a process more frames can increase the number of faults. LRU and OPT never do this because the pages they keep with n frames are always a subset of those kept with n + 1 frames.",
+     "ar": "شذوذ بيلادي (Belady's anomaly): مع FIFO قد تزيد الأخطاء حين تُعطى العملية إطارات أكثر. أما LRU وOPT فلا يحدث معهما ذلك لأن الصفحات التي تحتفظ بها مع n إطارًا هي دائمًا جزء من تلك التي تحتفظ بها مع n + 1 إطارًا."
+    },
+    {
+     "en": "Thrashing: when a process has too few frames, it faults constantly, the OS spends its time swapping pages, CPU utilization drops, and a naive scheduler may admit even more processes. The cure is to give each process the frames of its working set (the pages it uses in a recent window) or to reduce the number of running processes.",
+     "ar": "الانهيار (thrashing): حين تملك العملية إطارات أقل من اللازم تخطئ باستمرار فينشغل النظام بتبديل الصفحات وينخفض استخدام المعالج، وقد يزيد مجدول ساذج العمليات المقبولة فيسوء الحال. العلاج إعطاء كل عملية إطارات مجموعتها العاملة (working set أي الصفحات التي تستخدمها في نافذة حديثة) أو تقليل عدد العمليات الجارية."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why does demand paging work? Locality of reference: over a short time a program touches a small set of pages again and again, so the pages it needs soon are mostly the ones it used recently. That is also why LRU is a good guess for the unknowable future that OPT needs.",
+     "ar": "لماذا تنجح الصفحات عند الطلب؟ بسبب محلية المرجع: في فترة قصيرة يلمس البرنامج مجموعة صغيرة من الصفحات مرة بعد مرة، فمعظم ما سيحتاجه قريبًا هو ما استخدمه مؤخرًا. ولهذا تكون LRU تخمينًا جيدًا للمستقبل المجهول الذي تحتاجه OPT."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Reference string 2,3,2,1,5,2,4,5,3,2,5,2 with 3 initially empty frames. Count page faults for FIFO, LRU and OPT.",
+      "ar": "سلسلة المراجع 2,3,2,1,5,2,4,5,3,2,5,2 مع 3 إطارات فارغة في البداية. احسب أخطاء الصفحة في FIFO وLRU وOPT."
+     },
+     "steps": [
+      {
+       "en": "FIFO trace (page, F fault or H hit, frames oldest first): 2F[2]; 3F[2,3]; 2H[2,3]; 1F[2,3,1]; 5F[3,1,5]; 2F[1,5,2]; 4F[5,2,4]; 5H[5,2,4]; 3F[2,4,3]; 2H[2,4,3]; 5F[4,3,5]; 2F[3,5,2].",
+       "ar": "أثر FIFO (الصفحة، وF خطأ أو H إصابة، والإطارات الأقدم أولًا): 2F[2]; 3F[2,3]; 2H[2,3]; 1F[2,3,1]; 5F[3,1,5]; 2F[1,5,2]; 4F[5,2,4]; 5H[5,2,4]; 3F[2,4,3]; 2H[2,4,3]; 5F[4,3,5]; 2F[3,5,2]."
+      },
+      {
+       "en": "FIFO total: 9 faults.",
+       "ar": "مجموع FIFO: 9 خطأ."
+      },
+      {
+       "en": "LRU trace: 2F[2]; 3F[2,3]; 2H[2,3]; 1F[2,3,1]; 5F[2,5,1]; 2H[2,5,1]; 4F[2,5,4]; 5H[2,5,4]; 3F[3,5,4]; 2F[3,5,2]; 5H[3,5,2]; 2H[3,5,2]. Total 7 faults.",
+       "ar": "أثر LRU: 2F[2]; 3F[2,3]; 2H[2,3]; 1F[2,3,1]; 5F[2,5,1]; 2H[2,5,1]; 4F[2,5,4]; 5H[2,5,4]; 3F[3,5,4]; 2F[3,5,2]; 5H[3,5,2]; 2H[3,5,2]. المجموع 7 خطأ."
+      },
+      {
+       "en": "OPT looks ahead and evicts the page used farthest away: 2F[2]; 3F[2,3]; 2H[2,3]; 1F[2,3,1]; 5F[2,3,5]; 2H[2,3,5]; 4F[4,3,5]; 5H[4,3,5]; 3H[4,3,5]; 2F[2,3,5]; 5H[2,3,5]; 2H[2,3,5]. Total 6 faults.",
+       "ar": "تنظر OPT إلى الأمام وتخلي الصفحة الأبعد استخدامًا: 2F[2]; 3F[2,3]; 2H[2,3]; 1F[2,3,1]; 5F[2,3,5]; 2H[2,3,5]; 4F[4,3,5]; 5H[4,3,5]; 3H[4,3,5]; 2F[2,3,5]; 5H[2,3,5]; 2H[2,3,5]. المجموع 6 خطأ."
+      }
+     ],
+     "ans": {
+      "en": "FIFO 9, LRU 7, OPT 6 faults; OPT is the lowest.",
+      "ar": "‏FIFO 9 وLRU 7 وOPT 6 خطأ؛ وOPT الأقل."
+     }
+    },
+    {
+     "q": {
+      "en": "Show Belady's anomaly: reference string 1,2,3,4,1,2,5,1,2,3,4,5 with FIFO, using 3 frames and then 4 frames.",
+      "ar": "أظهر شذوذ بيلادي: سلسلة المراجع 1,2,3,4,1,2,5,1,2,3,4,5 مع FIFO باستخدام 3 إطارات ثم 4 إطارات."
+     },
+     "steps": [
+      {
+       "en": "With 3 frames: 1F[1]; 2F[1,2]; 3F[1,2,3]; 4F[2,3,4]; 1F[3,4,1]; 2F[4,1,2]; 5F[1,2,5]; 1H[1,2,5]; 2H[1,2,5]; 3F[2,5,3]; 4F[5,3,4]; 5H[5,3,4]. Total 9 faults.",
+       "ar": "مع 3 إطارات: 1F[1]; 2F[1,2]; 3F[1,2,3]; 4F[2,3,4]; 1F[3,4,1]; 2F[4,1,2]; 5F[1,2,5]; 1H[1,2,5]; 2H[1,2,5]; 3F[2,5,3]; 4F[5,3,4]; 5H[5,3,4]. المجموع 9 خطأ."
+      },
+      {
+       "en": "With 4 frames: 1F[1]; 2F[1,2]; 3F[1,2,3]; 4F[1,2,3,4]; 1H[1,2,3,4]; 2H[1,2,3,4]; 5F[2,3,4,5]; 1F[3,4,5,1]; 2F[4,5,1,2]; 3F[5,1,2,3]; 4F[1,2,3,4]; 5F[2,3,4,5]. Total 10 faults.",
+       "ar": "مع 4 إطارات: 1F[1]; 2F[1,2]; 3F[1,2,3]; 4F[1,2,3,4]; 1H[1,2,3,4]; 2H[1,2,3,4]; 5F[2,3,4,5]; 1F[3,4,5,1]; 2F[4,5,1,2]; 3F[5,1,2,3]; 4F[1,2,3,4]; 5F[2,3,4,5]. المجموع 10 خطأ."
+      },
+      {
+       "en": "More memory gave more faults. FIFO evicts by age, not by use, so a page that is needed again soon can be thrown out.",
+       "ar": "الذاكرة الأكبر أعطت أخطاء أكثر. فـ FIFO تخلي حسب العمر لا حسب الاستخدام فقد تُطرد صفحة تُطلب بعد قليل."
+      }
+     ],
+     "ans": {
+      "en": "9 faults with 3 frames but 10 faults with 4 frames.",
+      "ar": "9 أخطاء مع 3 إطارات و10 أخطاء مع 4 إطارات."
+     }
+    },
+    {
+     "q": {
+      "en": "Memory access takes 200 ns and servicing a page fault takes 8 ms. Find EAT when p = 1/1000, and how much slower than 200 ns it is.",
+      "ar": "الوصول إلى الذاكرة يستغرق 200 ns وخدمة خطأ الصفحة 8 ms. أوجد EAT عندما p = 1/1000 وكم مرة هو أبطأ من 200 ns."
+     },
+     "steps": [
+      {
+       "en": "Convert: 8 ms = 8,000,000 ns.",
+       "ar": "حوّل: ‏8 ms = 8,000,000 ns."
+      },
+      {
+       "en": "EAT = (1 - 0.001) x 200 + 0.001 x 8,000,000 = 199.8 + 8000 = 8199.8 ns.",
+       "ar": "يكون الزمن الفعّال EAT = (1 - 0.001) × 200 + 0.001 × 8,000,000 = 199.8 + 8000 = 8199.8 ns."
+      },
+      {
+       "en": "The ratio is 8199.8 / 200 = 41, about 41 times slower.",
+       "ar": "النسبة 8199.8 / 200 = 41 أي أبطأ بنحو 41 مرة."
+      }
+     ],
+     "ans": {
+      "en": "EAT = 8199.8 ns, about 41 times slower. One fault per 1000 accesses already ruins performance.",
+      "ar": "‏EAT = 8199.8 ns أي أبطأ بنحو 41 مرة. خطأ واحد لكل 1000 وصول يفسد الأداء."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "More frames always means fewer page faults.",
+      "ar": "إطارات أكثر تعني أخطاء أقل دائمًا."
+     },
+     "cause": {
+      "en": "It is true for LRU and OPT, so students generalise.",
+      "ar": "هذا صحيح لـ LRU وOPT فيعمّمه الطلاب."
+     },
+     "right": {
+      "en": "FIFO can break the rule (Belady's anomaly): 9 faults with 3 frames, 10 with 4 in the example above.",
+      "ar": "قد تكسر FIFO القاعدة (شذوذ بيلادي): 9 أخطاء مع 3 إطارات و10 مع 4 في المثال أعلاه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "When counting faults, count only the faults after the frames are full.",
+      "ar": "عند عدّ الأخطاء نعدّ فقط ما بعد امتلاء الإطارات."
+     },
+     "cause": {
+      "en": "Students think filling empty frames is free.",
+      "ar": "يظن الطلاب أن ملء الإطارات الفارغة مجاني."
+     },
+     "right": {
+      "en": "Every first reference to a page into an empty frame is also a page fault (a compulsory fault). Count it.",
+      "ar": "كل أول مرجع لصفحة إلى إطار فارغ هو أيضًا خطأ صفحة (خطأ إلزامي). احسبه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "In EAT, use the fault time in milliseconds and the memory time in nanoseconds directly.",
+      "ar": "في EAT نستخدم زمن الخطأ بالميلي ثانية وزمن الذاكرة بالنانو ثانية مباشرة."
+     },
+     "cause": {
+      "en": "Units are skipped when the numbers look similar.",
+      "ar": "تُهمل الوحدات حين تبدو الأرقام متقاربة."
+     },
+     "right": {
+      "en": "Convert to the same unit first: 8 ms = 8,000,000 ns.",
+      "ar": "حوّل إلى وحدة واحدة أولًا: ‏8 ms = 8,000,000 ns."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "File systems",
+    "ar": "نظم الملفات"
+   },
+   "idea": [
+    {
+     "en": "A file is a named collection of related data. The file system hides disk blocks behind files and directories. A directory maps names to files. Each file also has metadata: size, owner, times, permissions and where its blocks are.",
+     "ar": "الملف مجموعة مسمّاة من البيانات المترابطة. يخفي نظام الملفات كتل القرص خلف الملفات والمجلدات. يربط المجلد (directory) الأسماء بالملفات. ولكل ملف أيضًا بيانات وصفية (metadata): الحجم والمالك والأوقات والصلاحيات ومكان كتله."
+    },
+    {
+     "en": "Directory structures grow from single-level (one list for everyone), to two-level (one directory per user), to a tree (directories inside directories), to an acyclic graph (links let a file appear in two places). Common operations: create, open, read, write, seek, close.",
+     "ar": "تتدرج بنى المجلدات من مستوى واحد (قائمة واحدة للجميع) إلى مستويين (مجلد لكل مستخدم) إلى شجرة (مجلدات داخل مجلدات) إلى رسم لا دوري (تتيح الروابط ظهور الملف في مكانين). العمليات الشائعة: إنشاء وفتح وقراءة وكتابة وتحريك المؤشر وإغلاق."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Contiguous allocation: a file occupies consecutive blocks, stored as (start, length). Fast sequential and direct access, but external fragmentation and growth problems.",
+     "ar": "التخصيص المتجاور: يشغل الملف كتلًا متتالية ويُخزَّن كـ (البداية، الطول). وصول تتابعي ومباشر سريع، لكن فيه تجزؤ خارجي ومشاكل في تكبير الملف."
+    },
+    {
+     "en": "Linked allocation: each block holds a pointer to the next one. No external fragmentation and easy growth, but reaching block k needs k reads, and one damaged pointer loses the rest. A FAT keeps all the links in one table to improve this.",
+     "ar": "التخصيص المترابط (linked): تحمل كل كتلة مؤشرًا إلى التالية. لا تجزؤ خارجي والتكبير سهل، لكن الوصول إلى الكتلة k يحتاج k قراءة، وتلف مؤشر واحد يضيّع الباقي. ويجمع جدول FAT كل الروابط في جدول واحد لتحسين ذلك."
+    },
+    {
+     "en": "Indexed allocation: one index block lists the addresses of all the file's blocks. Direct access is easy (read the index, then the block) at the cost of the index block itself (and a very large file needs several index levels). For a 100-block file, reading the last block costs 1 read with contiguous, 100 with linked, and 2 with indexed.",
+     "ar": "التخصيص المفهرس (indexed): كتلة فهرس واحدة تسرد عناوين كل كتل الملف. الوصول المباشر سهل (قراءة الفهرس ثم الكتلة) مقابل كلفة كتلة الفهرس (والملف الكبير جدًا يحتاج عدة مستويات فهرسة). في ملف من 100 كتلة تكلّف قراءة الأخيرة قراءة واحدة في المتجاور و100 في المترابط وقراءتين في المفهرس."
+    },
+    {
+     "en": "An inode is a per-file record holding the metadata and the block pointers: some direct pointers, then a single-indirect pointer (to a block of pointers), a double-indirect and possibly a triple-indirect pointer. The file's name is not in the inode; it is in the directory entry.",
+     "ar": "الـ inode سجل لكل ملف يحمل البيانات الوصفية ومؤشرات الكتل: عدد من المؤشرات المباشرة ثم مؤشر غير مباشر مفرد (إلى كتلة مؤشرات) ومؤشر غير مباشر مزدوج وربما ثلاثي. اسم الملف ليس في الـ inode بل في مدخل المجلد."
+    },
+    {
+     "en": "Free-space management: a bitmap keeps one bit per block (free or used); a free list links free blocks; grouping and counting store runs of free blocks compactly.",
+     "ar": "إدارة المساحة الحرة: الخريطة البتية (bitmap) تحتفظ ببت لكل كتلة (حرة أو مشغولة)؛ والقائمة الحرة تربط الكتل الحرة؛ وطريقتا التجميع والعدّ تخزّنان مقاطع الكتل الحرة بإيجاز."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why so many methods? Each trades something. Contiguous is best for speed but wastes space on fragmentation. Linked is flexible but poor for random access. Indexed balances both. The inode idea gives small files cheap direct pointers and still allows huge files through indirect blocks.",
+     "ar": "لماذا هذه الطرق الكثيرة؟ لأن كل طريقة تقايض شيئًا بآخر. المتجاور الأسرع لكنه يهدر بالتجزؤ. المترابط مرن لكنه ضعيف في الوصول العشوائي. والمفهرس يوازن بينهما. وفكرة الـ inode تعطي الملفات الصغيرة مؤشرات مباشرة رخيصة وتتيح مع ذلك ملفات ضخمة عبر الكتل غير المباشرة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "In a hypothetical design, an inode has 12 direct pointers, one single-indirect and one double-indirect pointer. Blocks are 4 KB and a pointer is 4 bytes. What is the maximum file size?",
+      "ar": "في تصميم افتراضي يحوي الـ inode 12 مؤشرًا مباشرًا ومؤشرًا غير مباشر مفردًا وآخر مزدوجًا. الكتلة 4 KB والمؤشر 4 بايت. ما أقصى حجم للملف؟"
+     },
+     "steps": [
+      {
+       "en": "A block of 4096 bytes holds 4096 / 4 = 1024 pointers.",
+       "ar": "الكتلة 4096 بايت تتسع لـ 4096 / 4 = 1024 مؤشرًا."
+      },
+      {
+       "en": "Direct: 12 blocks.",
+       "ar": "المباشر: 12 كتلة."
+      },
+      {
+       "en": "Single indirect: 1024 blocks. Double indirect: 1024 x 1024 = 1048576 blocks.",
+       "ar": "غير المباشر المفرد: 1024 كتلة. والمزدوج: 1024 × 1024 = 1048576 كتلة."
+      },
+      {
+       "en": "Total blocks = 12 + 1024 + 1048576 = 1049612.",
+       "ar": "مجموع الكتل = 12 + 1024 + 1048576 = 1049612."
+      },
+      {
+       "en": "Size = 1049612 x 4096 = 4299210752 bytes, about 4 GiB.",
+       "ar": "الحجم = 1049612 × 4096 = 4299210752 بايت أي نحو 4 GiB."
+      }
+     ],
+     "ans": {
+      "en": "4299210752 bytes, about 4 GiB.",
+      "ar": "4299210752 بايت أي نحو 4 GiB."
+     }
+    },
+    {
+     "q": {
+      "en": "A disk of 2^39 bytes (512 GiB) uses 4 KB blocks and a bitmap. How big is the bitmap? Also, how much space does a 10000-byte file waste?",
+      "ar": "قرص حجمه 2^39 بايت (512 GiB) يستخدم كتلًا 4 KB وخريطة بتية. ما حجم الخريطة؟ وكم يهدر ملف حجمه 10000 بايت؟"
+     },
+     "steps": [
+      {
+       "en": "Number of blocks = 2^39 / 2^12 = 2^27 = 134217728.",
+       "ar": "عدد الكتل = 2^39 / 2^12 = 2^27 = 134217728."
+      },
+      {
+       "en": "One bit per block: 2^27 bits = 2^27 / 8 = 2^24 = 16777216 bytes.",
+       "ar": "بت واحد لكل كتلة: 2^27 بت = 2^27 / 8 = 2^24 = 16777216 بايت."
+      },
+      {
+       "en": "That is 16 MiB.",
+       "ar": "أي 16 MiB."
+      },
+      {
+       "en": "The 10000-byte file needs ceil(10000 / 4096) = 3 blocks = 12288 bytes.",
+       "ar": "الملف 10000 بايت يحتاج ceil(10000 / 4096) = 3 كتل = 12288 بايت."
+      },
+      {
+       "en": "Internal waste in the last block = 12288 - 10000 = 2288 bytes.",
+       "ar": "الهدر الداخلي في آخر كتلة = 12288 - 10000 = 2288 بايت."
+      }
+     ],
+     "ans": {
+      "en": "Bitmap 16 MiB; the file wastes 2288 bytes.",
+      "ar": "الخريطة 16 MiB؛ ويهدر الملف 2288 بايت."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "The inode stores the file name.",
+      "ar": "الـ inode يخزّن اسم الملف."
+     },
+     "cause": {
+      "en": "The name feels like part of the file.",
+      "ar": "يبدو الاسم جزءًا من الملف."
+     },
+     "right": {
+      "en": "Names live in directory entries that point to inodes. That is why one file can have several names (links).",
+      "ar": "الأسماء في مدخلات المجلد التي تشير إلى الـ inodes، ولذلك يمكن أن يكون للملف الواحد عدة أسماء (روابط)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Linked allocation is great for random access.",
+      "ar": "التخصيص المترابط ممتاز للوصول العشوائي."
+     },
+     "cause": {
+      "en": "Students remember that it has no fragmentation and stop there.",
+      "ar": "يتذكر الطلاب أنه بلا تجزؤ ويكتفون بذلك."
+     },
+     "right": {
+      "en": "To reach block k you follow k pointers, one disk read each. Use indexed or contiguous for random access.",
+      "ar": "للوصول إلى الكتلة k تتبع k مؤشرًا بقراءة قرص لكل منها. استخدم المفهرس أو المتجاور للوصول العشوائي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Bitmap size: 2^27 bits is 2^27 bytes.",
+      "ar": "حجم الخريطة: ‏2^27 بت تساوي 2^27 بايت."
+     },
+     "cause": {
+      "en": "Bits and bytes are mixed.",
+      "ar": "يُخلط بين البت والبايت."
+     },
+     "right": {
+      "en": "Divide by 8: 2^27 bits = 2^24 bytes = 16 MiB.",
+      "ar": "اقسم على 8: ‏2^27 بت = 2^24 بايت = 16 MiB."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Disk and I/O scheduling, RAID",
+    "ar": "جدولة القرص والإدخال/الإخراج وRAID"
+   },
+   "idea": [
+    {
+     "en": "A hard disk has spinning platters divided into tracks (grouped as cylinders) and sectors. Access time = seek time (move the head to the cylinder) + rotational latency (wait for the sector to come around) + transfer time. Seek time is usually the biggest part, so the OS orders pending requests to cut head movement.",
+     "ar": "يتكون القرص الصلب من أقراص دوارة مقسمة إلى مسارات (tracks تُجمع في أسطوانات cylinders) وقطاعات (sectors). زمن الوصول = زمن البحث (تحريك الرأس إلى الأسطوانة) + زمن التأخير الدوراني (انتظار وصول القطاع) + زمن النقل. زمن البحث عادة الأكبر، لذا يرتّب النظام الطلبات المعلقة لتقليل حركة الرأس."
+    },
+    {
+     "en": "For I/O in general: polling checks a device in a loop, interrupts let the device signal the CPU when ready, and DMA lets a controller move a whole block between device and memory without the CPU copying each byte.",
+     "ar": "في الإدخال/الإخراج عمومًا: الاستقصاء (polling) يفحص الجهاز في حلقة، والمقاطعات تتيح للجهاز أن يشير إلى المعالج حين يجهز، وDMA يتيح لمتحكم نقل كتلة كاملة بين الجهاز والذاكرة دون أن ينسخ المعالج كل بايت."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Head movement is counted in cylinders. Convention here: disk cylinders 0 to 199, head moving toward higher numbers first. FCFS serves requests in arrival order. SSTF serves the nearest request next (can starve far requests). SCAN (elevator) sweeps to the end of the disk, then reverses. C-SCAN sweeps one way to the end, jumps back to cylinder 0, and sweeps again.",
+     "ar": "تُعدّ حركة الرأس بالأسطوانات. الاصطلاح هنا: الأسطوانات من 0 إلى 199 والرأس يتجه أولًا نحو الأرقام الأكبر. FCFS تخدم الطلبات بترتيب الوصول. وSSTF تخدم الأقرب تاليًا (وقد تجوّع الطلبات البعيدة). وSCAN (المصعد) تمسح حتى نهاية القرص ثم تعكس الاتجاه. وC-SCAN تمسح في اتجاه واحد حتى النهاية ثم تقفز إلى الأسطوانة 0 وتمسح من جديد."
+    },
+    {
+     "en": "In C-SCAN the return jump is counted as head movement in our examples; some courses do not count it, so follow your instructor. LOOK and C-LOOK are the same as SCAN and C-SCAN but turn around at the last request instead of the disk end.",
+     "ar": "في C-SCAN نحسب قفزة العودة ضمن حركة الرأس في أمثلتنا، وبعض المقررات لا تحسبها فاتبع تعليمات مدرّسك. وLOOK وC-LOOK مثل SCAN وC-SCAN لكن الرأس يعود عند آخر طلب لا عند نهاية القرص."
+    },
+    {
+     "en": "Average rotational latency is half a rotation. At 7200 RPM one rotation takes 60 / 7200 s = 8.33 ms, so the average latency is about 4.17 ms. SSDs have no moving head, so seek-based scheduling matters much less for them.",
+     "ar": "متوسط التأخير الدوراني نصف دورة. عند 7200 دورة في الدقيقة تستغرق الدورة 60 / 7200 ث = 8.33 ms فيكون المتوسط نحو 4.17 ms. وأقراص SSD بلا رأس متحرك فجدولة البحث أقل أهمية فيها."
+    },
+    {
+     "en": "RAID combines several disks. RAID 0 stripes data across disks for speed with no redundancy. RAID 1 mirrors data on two disks. RAID 5 stripes data with parity (the XOR of the data blocks in a stripe), spread over all disks, and survives one disk failure. RAID 6 keeps two parities and survives two failures. RAID is not a backup.",
+     "ar": "يجمع RAID عدة أقراص. يوزّع RAID 0 البيانات على الأقراص للسرعة دون تكرار. وRAID 1 ينسخ البيانات على قرصين. وRAID 5 يوزّع البيانات مع تكافؤ (parity هو XOR لكتل البيانات في الشريحة) موزع على كل الأقراص ويتحمل عطل قرص واحد. وRAID 6 يحتفظ بتكافؤين ويتحمل عطل قرصين. وRAID ليس نسخة احتياطية."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why is parity enough? XOR has the property that a XOR a = 0. The parity is d1 XOR d2 XOR d3, so XOR of the parity with the surviving blocks gives exactly the missing block.",
+     "ar": "لماذا يكفي التكافؤ؟ لأن XOR تحقق a XOR a = 0. والتكافؤ هو d1 XOR d2 XOR d3 فإذا أجرينا XOR للتكافؤ مع الكتل الباقية حصلنا بالضبط على الكتلة المفقودة."
+    },
+    {
+     "en": "SSTF is greedy and can starve far requests; SCAN gives bounded waiting; C-SCAN gives more uniform waiting because every request sees the head at about the same interval.",
+     "ar": "تعتمد SSTF الجشع وقد تجوّع الطلبات البعيدة؛ وتعطي SCAN انتظارًا محدودًا؛ وتعطي C-SCAN انتظارًا أكثر انتظامًا لأن كل طلب يرى الرأس بفاصل متقارب."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "The head is at cylinder 50 moving up. Pending requests: 95,180,34,119,11,123,62,64. Disk has cylinders 0 to 199. Find total head movement for FCFS, SSTF, SCAN and C-SCAN.",
+      "ar": "الرأس عند الأسطوانة 50 متجهًا للأعلى. الطلبات المعلقة: 95,180,34,119,11,123,62,64. القرص من 0 إلى 199. أوجد مجموع حركة الرأس في FCFS وSSTF وSCAN وC-SCAN."
+     },
+     "steps": [
+      {
+       "en": "FCFS order 50, 95,180,34,119,11,123,62,64: |95-50| + |180-95| + ... = 644 cylinders.",
+       "ar": "ترتيب FCFS ‏50 ثم 95,180,34,119,11,123,62,64: ‏|95-50| + |180-95| + ... = 644 أسطوانة."
+      },
+      {
+       "en": "SSTF always picks the nearest: order 62,64,34,11,95,119,123,180, total 236.",
+       "ar": "تختار SSTF الأقرب دائمًا: الترتيب 62,64,34,11,95,119,123,180 والمجموع 236."
+      },
+      {
+       "en": "SCAN goes up serving 62,64,95,119,123,180, reaches 199 (that is 149), then returns down to 11: 199 - 11 = 188. Total 149 + 188 = 337.",
+       "ar": "تصعد SCAN وتخدم 62,64,95,119,123 وتبلغ 199 (أي 149) ثم تنزل إلى 11: ‏199 - 11 = 188. المجموع 149 + 188 = 337."
+      },
+      {
+       "en": "C-SCAN goes up to 199 (149), jumps to 0 (199), then goes up to 34 (the highest request below the start): total 149 + 199 + 34 = 382 (183 if the jump is not counted).",
+       "ar": "تصعد C-SCAN إلى 199 (149) وتقفز إلى 0 (199) ثم تصعد إلى 34 (أعلى طلب تحت نقطة البداية): المجموع 149 + 199 + 34 = 382 (و183 إذا لم تُحسب القفزة)."
+      }
+     ],
+     "ans": {
+      "en": "FCFS 644, SSTF 236, SCAN 337, C-SCAN 382 cylinders, counting the return jump (183 without it). LOOK would give 299.",
+      "ar": "‏FCFS 644 وSSTF 236 وSCAN 337 وC-SCAN 382 أسطوانة بحساب قفزة العودة (و183 بدونها). وLOOK تعطي 299."
+     }
+    },
+    {
+     "q": {
+      "en": "Four disks of 2 TB each. Find usable capacity for RAID 0, RAID 1 (mirrored pairs) and RAID 5. For RAID 5 a stripe has data blocks 1010, 0110, 1001 (binary); find the parity and recover the second block if its disk fails.",
+      "ar": "أربعة أقراص سعة كل منها 2 TB. أوجد السعة المفيدة في RAID 0 وRAID 1 (أزواج متطابقة) وRAID 5. وفي RAID 5 شريحة فيها كتل البيانات 1010 و0110 و1001 (ثنائيًا)؛ أوجد التكافؤ واستعد الكتلة الثانية إن تعطل قرصها."
+     },
+     "steps": [
+      {
+       "en": "RAID 0 uses all disks: 4 x 2 = 8 TB.",
+       "ar": "‏RAID 0 يستخدم كل الأقراص: 4 × 2 = 8 TB."
+      },
+      {
+       "en": "RAID 1 stores every block twice: 8 / 2 = 4 TB.",
+       "ar": "‏RAID 1 يخزّن كل كتلة مرتين: 8 / 2 = 4 TB."
+      },
+      {
+       "en": "RAID 5 loses one disk's worth to parity: (4 - 1) x 2 = 6 TB.",
+       "ar": "‏RAID 5 يخسر سعة قرص واحد للتكافؤ: (4 - 1) × 2 = 6 TB."
+      },
+      {
+       "en": "Parity = 1010 XOR 0110 XOR 1001 = 0101.",
+       "ar": "التكافؤ = 1010 XOR 0110 XOR 1001 = 0101."
+      },
+      {
+       "en": "Recover block 2 = parity XOR block 1 XOR block 3 = 0110, which equals 0110.",
+       "ar": "استعادة الكتلة 2 = التكافؤ XOR الكتلة 1 XOR الكتلة 3 = 0110 وهي تساوي 0110."
+      }
+     ],
+     "ans": {
+      "en": "RAID 0: 8 TB, RAID 1: 4 TB, RAID 5: 6 TB; parity 0101; recovered block 0110.",
+      "ar": "‏RAID 0: ‏8 TB وRAID 1: ‏4 TB وRAID 5: ‏6 TB؛ والتكافؤ 0101 والكتلة المستعادة 0110."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "SCAN always goes only as far as the last request.",
+      "ar": "تذهب SCAN دائمًا إلى آخر طلب فقط."
+     },
+     "cause": {
+      "en": "This is how LOOK behaves and the two are mixed.",
+      "ar": "هذا سلوك LOOK ويختلط الأمران."
+     },
+     "right": {
+      "en": "Textbook SCAN travels to the disk end before reversing. Stopping at the last request is LOOK.",
+      "ar": "SCAN النموذجية تصل إلى نهاية القرص قبل أن تعكس. أما التوقف عند آخر طلب فهو LOOK."
+     }
+    },
+    {
+     "wrong": {
+      "en": "SSTF is optimal, so no request ever waits long.",
+      "ar": "SSTF مثلى فلا ينتظر أي طلب طويلًا."
+     },
+     "cause": {
+      "en": "It gives a small total in many examples.",
+      "ar": "تعطي مجموعًا صغيرًا في أمثلة كثيرة."
+     },
+     "right": {
+      "en": "It is greedy, not always optimal, and a request far from a busy region can starve.",
+      "ar": "هي جشعة وليست مثلى دائمًا، وقد يتجوّع طلب بعيد عن منطقة مزدحمة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "RAID 0 protects my data and RAID makes backups unnecessary.",
+      "ar": "RAID 0 يحمي بياناتي وRAID يغني عن النسخ الاحتياطي."
+     },
+     "cause": {
+      "en": "The name says redundant, and the word is remembered for all levels.",
+      "ar": "الاسم يقول redundant فتُعمَّم الكلمة على كل المستويات."
+     },
+     "right": {
+      "en": "RAID 0 has no redundancy: one failed disk loses everything. Other levels survive disk failure only, not deletion, corruption or fire.",
+      "ar": "RAID 0 بلا تكرار: عطل قرص واحد يضيّع كل شيء. والمستويات الأخرى تنجو من عطل القرص فقط لا من الحذف أو التلف أو الحريق."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "Which of these need kernel mode: (a) adding two registers, (b) switching to another process's page table, (c) reading a local variable, (d) halting the CPU?",
+    "ar": "أي مما يلي يحتاج وضع النواة: (أ) جمع مسجّلين، (ب) التحويل إلى جدول صفحات عملية أخرى، (ج) قراءة متغير محلي، (د) إيقاف المعالج؟"
+   },
+   "ans": {
+    "en": "(b) and (d).",
+    "ar": "(ب) و(د)."
+   },
+   "sol": [
+    {
+     "en": "Ordinary arithmetic and reading a variable are normal user-mode instructions.",
+     "ar": "الحساب العادي وقراءة متغير تعليمات عادية في وضع المستخدم."
+    },
+    {
+     "en": "Changing the memory mapping and halting the CPU affect the whole machine, so they are privileged.",
+     "ar": "تغيير خريطة الذاكرة وإيقاف المعالج يؤثران في الجهاز كله فهما مميّزتان."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "A time slice is 20 ms and each context switch costs 1 ms. What percentage of CPU time is useful, and what is the overhead?",
+    "ar": "الشريحة الزمنية 20 ms وكل تبديل سياق يكلّف 1 ms. ما النسبة المئوية لوقت المعالج المفيد وما الكلفة الزائدة؟"
+   },
+   "ans": {
+    "en": "95.24 percent useful, 4.76 percent overhead.",
+    "ar": "‏95.24 بالمئة مفيدة و4.76 بالمئة كلفة زائدة."
+   },
+   "sol": [
+    {
+     "en": "Cycle = 20 + 1 = 21 ms.",
+     "ar": "الدورة = 20 + 1 = 21 ms."
+    },
+    {
+     "en": "Useful = 20/21 = 95.24 percent; overhead = 4.76 percent.",
+     "ar": "المفيد = 20/21 = 95.24 بالمئة؛ والكلفة = 4.76 بالمئة."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 1,
+   "q": {
+    "en": "Each process runs the loop, so every process forks again. How many lines are printed in total?\n#include \"stdio.h\"\n#include \"unistd.h\"\nint main(void) {\n  for (int i = 0; i < 3; i++) fork();\n  printf(\"x\\n\");\n  return 0;\n}\nOutput:\nx (printed 8 times)",
+    "ar": "كل عملية تنفّذ الحلقة فتنشئ ابنًا من جديد. كم سطرًا يُطبع في المجموع؟\n#include \"stdio.h\"\n#include \"unistd.h\"\nint main(void) {\n  for (int i = 0; i < 3; i++) fork();\n  printf(\"x\\n\");\n  return 0;\n}\nالمخرجات:\nx (printed 8 times)"
+   },
+   "ans": {
+    "en": "8 lines.",
+    "ar": "8 أسطر."
+   },
+   "sol": [
+    {
+     "en": "Every fork doubles the number of processes.",
+     "ar": "كل fork يضاعف عدد العمليات."
+    },
+    {
+     "en": "After 3 iterations there are 2^3 = 8 processes, and each prints one line.",
+     "ar": "بعد 3 تكرارات توجد 2^3 = 8 عمليات وكل منها تطبع سطرًا واحدًا."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 2,
+   "q": {
+    "en": "Three threads each run counter++ once (load, add, store). counter starts at 0. List every final value that some interleaving can produce.",
+    "ar": "ينفّذ ثلاثة خيوط كلٌّ منها counter++ مرة واحدة (تحميل وجمع وتخزين). قيمة counter الابتدائية 0. اذكر كل قيمة نهائية يمكن أن ينتجها تداخل ما."
+   },
+   "ans": {
+    "en": "1, 2, 3.",
+    "ar": "القيم الممكنة: 1, 2, 3."
+   },
+   "sol": [
+    {
+     "en": "Best case: the threads do not overlap, and the result is 3.",
+     "ar": "أفضل حالة: لا تتداخل الخيوط فالنتيجة 3."
+    },
+    {
+     "en": "If all three load 0 before anyone stores, all store 1: result 1. Mixed overlaps give 2.",
+     "ar": "إذا حمّل الثلاثة 0 قبل أن يخزّن أحد فكلهم يخزّن 1: النتيجة 1. والتداخلات الجزئية تعطي 2."
+    },
+    {
+     "en": "A final value above 3 or below 1 is impossible: each store writes the value one more than some earlier value.",
+     "ar": "لا يمكن أن تزيد النتيجة على 3 أو تقل عن 1 لأن كل تخزين يكتب قيمة تزيد 1 على قيمة سابقة."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "Bursts (all arrive at 0): P1 = 6, P2 = 3, P3 = 1 ms. Find the average waiting time under FCFS and under SJF.",
+    "ar": "الاندفاعات (تصل كلها عند 0): ‏P1 = 6 وP2 = 3 وP3 = 1 ms. أوجد متوسط الانتظار تحت FCFS وSJF."
+   },
+   "ans": {
+    "en": "FCFS 15/3 = 5 ms; SJF 5/3 = 1.67 ms.",
+    "ar": "‏FCFS 15/3 = 5 ms؛ وSJF 5/3 = 1.67 ms."
+   },
+   "sol": [
+    {
+     "en": "FCFS order P1, P2, P3: waits 0, 6, 9; average 15/3 = 5.",
+     "ar": "ترتيب FCFS ‏P1 ثم P2 ثم P3: الانتظار 0 و6 و9؛ المتوسط 15/3 = 5."
+    },
+    {
+     "en": "SJF order P3, P2, P1: waits 0, 1, 4; average 5/3 = 1.67.",
+     "ar": "ترتيب SJF ‏P3 ثم P2 ثم P1: الانتظار 0 و1 و4؛ المتوسط 5/3 = 1.67."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "Non-preemptive priority scheduling (smaller number = higher priority). Arrival, burst, priority: P1 (0, 6, 3), P2 (1, 2, 1), P3 (2, 4, 2), P4 (3, 1, 4). Give the Gantt chart and the average waiting time.",
+    "ar": "جدولة بالأولوية غير استباقية (الرقم الأصغر أولوية أعلى). الوصول والاندفاع والأولوية: P1 (0, 6, 3) وP2 (1, 2, 1) وP3 (2, 4, 2) وP4 (3, 1, 4). أعطِ مخطط غانت ومتوسط الانتظار."
+   },
+   "ans": {
+    "en": "P1 0-6 | P2 6-8 | P3 8-12 | P4 12-13; average waiting 20/4 = 5 ms.",
+    "ar": "P1 0-6 | P2 6-8 | P3 8-12 | P4 12-13؛ متوسط الانتظار 20/4 = 5 ms."
+   },
+   "sol": [
+    {
+     "en": "At time 0 only P1 has arrived, so it starts and cannot be preempted; it ends at 6.",
+     "ar": "عند 0 لم تصل غير P1 فتبدأ ولا يمكن استباقها وتنتهي عند 6."
+    },
+    {
+     "en": "At 6, P2, P3 and P4 are ready: P2 (priority 1), then P3 (2), then P4 (4).",
+     "ar": "عند 6 تكون P2 وP3 وP4 جاهزة: تعمل P2 (أولوية 1) ثم P3 (2) ثم P4 (4)."
+    },
+    {
+     "en": "Waiting times: P1 0, P2 5, P3 6, P4 9; average 20/4 = 5.",
+     "ar": "أزمنة الانتظار: P1 0 وP2 5 وP3 6 وP4 9؛ المتوسط 20/4 = 5."
+    },
+    {
+     "en": "For comparison, with preemption P2 would take over at time 1: P1 0-1 | P2 1-3 | P3 3-7 | P1 7-12 | P4 12-13, and the average waiting time would be 16/4 = 4.",
+     "ar": "للمقارنة، لو سُمح بالاستباق لأخذت P2 المعالج عند 1: P1 0-1 | P2 1-3 | P3 3-7 | P1 7-12 | P4 12-13، ويصبح متوسط الانتظار 16/4 = 4."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "Round robin, quantum 4 ms. Arrival and burst: P1 (0, 10), P2 (2, 4), P3 (4, 6). Give the Gantt chart and the average turnaround time. If P3 arrives at the instant P1's quantum ends, P3 enters the queue before P1.",
+    "ar": "دوران دائري بشريحة 4 ms. الوصول والاندفاع: P1 (0, 10) وP2 (2, 4) وP3 (4, 6). أعطِ مخطط غانت ومتوسط زمن الدوران. إذا وصلت P3 لحظة انتهاء شريحة P1 فإنها تدخل الطابور قبل P1."
+   },
+   "ans": {
+    "en": "P1 0-4 | P2 4-8 | P3 8-12 | P1 12-16 | P3 16-18 | P1 18-20; average turnaround 40/3 = 13.33 ms.",
+    "ar": "P1 0-4 | P2 4-8 | P3 8-12 | P1 12-16 | P3 16-18 | P1 18-20؛ متوسط الدوران 40/3 = 13.33 ms."
+   },
+   "sol": [
+    {
+     "en": "P1 runs 0 to 4. P2 (arrived 2) and P3 (arrived 4) enter the queue before P1: queue P2, P3, P1.",
+     "ar": "تعمل P1 من 0 إلى 4. تدخل P2 (وصلت عند 2) وP3 (وصلت عند 4) الطابور قبل P1: الطابور P2 ثم P3 ثم P1."
+    },
+    {
+     "en": "Gantt chart: P1 0-4 | P2 4-8 | P3 8-12 | P1 12-16 | P3 16-18 | P1 18-20.",
+     "ar": "مخطط غانت: P1 0-4 | P2 4-8 | P3 8-12 | P1 12-16 | P3 16-18 | P1 18-20."
+    },
+    {
+     "en": "Turnaround = completion - arrival: P1 20, P2 6, P3 14; average 40/3 = 13.33.",
+     "ar": "الدوران = الانتهاء - الوصول: P1 20 وP2 6 وP3 14؛ المتوسط 40/3 = 13.33."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "SRTF (preemptive SJF). Arrival and burst: P1 (0, 7), P2 (2, 4), P3 (4, 1), P4 (5, 4). Give the Gantt chart and the average waiting time.",
+    "ar": "SRTF (SJF استباقية). الوصول والاندفاع: P1 (0, 7) وP2 (2, 4) وP3 (4, 1) وP4 (5, 4). أعطِ مخطط غانت ومتوسط الانتظار."
+   },
+   "ans": {
+    "en": "P1 0-2 | P2 2-4 | P3 4-5 | P2 5-7 | P4 7-11 | P1 11-16; average waiting 12/4 = 3 ms.",
+    "ar": "P1 0-2 | P2 2-4 | P3 4-5 | P2 5-7 | P4 7-11 | P1 11-16؛ متوسط الانتظار 12/4 = 3 ms."
+   },
+   "sol": [
+    {
+     "en": "At 2, P2 (4) is shorter than P1's remaining 5, so P2 preempts. At 4, P3 (1) preempts P2 (remaining 2). At 5, P3 ends and P2 (2) beats P4 (4) and P1 (5).",
+     "ar": "عند 2 تكون P2 (4) أقصر من المتبقي لدى P1 وهو 5 فتستبقها. عند 4 تستبق P3 (1) العملية P2 (المتبقي 2). عند 5 تنتهي P3 وتتفوق P2 (2) على P4 (4) وP1 (5)."
+    },
+    {
+     "en": "Gantt chart: P1 0-2 | P2 2-4 | P3 4-5 | P2 5-7 | P4 7-11 | P1 11-16.",
+     "ar": "مخطط غانت: P1 0-2 | P2 2-4 | P3 4-5 | P2 5-7 | P4 7-11 | P1 11-16."
+    },
+    {
+     "en": "Waiting = completion - arrival - burst: P1 9, P2 1, P3 0, P4 2; average 12/4 = 3.",
+     "ar": "الانتظار = الانتهاء - الوصول - الاندفاع: P1 9 وP2 1 وP3 0 وP4 2؛ المتوسط 12/4 = 3."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 4,
+   "q": {
+    "en": "A counting semaphore S starts at 3. Operations in order: A wait, B wait, C wait, D wait, A signal, E wait, B signal. S never goes below 0, blocked processes queue in order. Give the final S, the blocked queue and which processes hold a unit.",
+    "ar": "سيمافور عدّاد S قيمته الابتدائية 3. العمليات بالترتيب: A wait وB wait وC wait وD wait وA signal وE wait وB signal. لا تنزل S تحت 0 وتصطف العمليات المحجوبة بالترتيب. أعطِ قيمة S النهائية وطابور المحجوبين والعمليات التي تحتفظ بوحدة."
+   },
+   "ans": {
+    "en": "S = 0, queue empty, holders C, D, E.",
+    "ar": "‏S = 0 والطابور فارغ والعمليات الحاملة C, D, E."
+   },
+   "sol": [
+    {
+     "en": "A, B, C pass: S goes 3 to 0. D blocks.",
+     "ar": "تمر A وB وC فتنزل S من 3 إلى 0. وتُحجب D."
+    },
+    {
+     "en": "A signal wakes D (S stays 0). E wait blocks.",
+     "ar": "‏A signal توقظ D (تبقى S صفرًا). وE wait تُحجب."
+    },
+    {
+     "en": "B signal wakes E. Nobody is left in the queue.",
+     "ar": "‏B signal توقظ E. ولا يبقى أحد في الطابور."
+    },
+    {
+     "en": "Holders: C, D, E; S = 0.",
+     "ar": "الحاملة: C وD وE؛ وS = 0."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 5,
+   "q": {
+    "en": "Banker's algorithm. Four processes, three resource types. Allocation: P0 (1,0,1), P1 (2,1,0), P2 (1,2,2), P3 (0,1,1). Max: P0 (4,3,3), P1 (3,2,2), P2 (2,2,3), P3 (1,3,2). Available (3,1,2). Is it safe? Give a safe sequence (scan P0 to P3 in order each round; other safe sequences may exist).",
+    "ar": "خوارزمية المصرفي. أربع عمليات وثلاثة أنواع موارد. المخصص: P0 (1,0,1) وP1 (2,1,0) وP2 (1,2,2) وP3 (0,1,1). الأقصى: P0 (4,3,3) وP1 (3,2,2) وP2 (2,2,3) وP3 (1,3,2). المتاح (3,1,2). هل هي آمنة؟ أعطِ تسلسل أمان (افحص من P0 إلى P3 بالترتيب في كل جولة؛ وقد توجد تسلسلات أمان أخرى)."
+   },
+   "ans": {
+    "en": "Safe; sequence P1, P2, P0, P3.",
+    "ar": "آمنة؛ التسلسل P1, P2, P0, P3."
+   },
+   "sol": [
+    {
+     "en": "Need = Max - Allocation: P0 (3,3,2), P1 (1,1,2), P2 (1,0,1), P3 (1,2,1).",
+     "ar": "الحاجة Need = Max - Allocation: ‏P0 (3,3,2) وP1 (1,1,2) وP2 (1,0,1) وP3 (1,2,1)."
+    },
+    {
+     "en": "Work (3,1,2): P0 does not fit (needs 3 of B). P1 fits, Work becomes (5,2,2). P0 still does not fit; P2 fits, Work (6,4,4). P0 fits, Work (7,4,5). P3 fits, Work (7,5,6).",
+     "ar": "Work (3,1,2): لا تناسب P0 (تحتاج 3 من B). تناسب P1 فتصبح Work (5,2,2). ما زالت P0 لا تناسب؛ وتناسب P2 فتصبح (6,4,4). ثم تناسب P0 فتصبح (7,4,5). ثم تناسب P3 فتصبح (7,5,6)."
+    },
+    {
+     "en": "All finish, so the state is safe: P1, P2, P0, P3.",
+     "ar": "تنتهي كلها فالحالة آمنة: P1, P2, P0, P3."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "Four processes share identical units of one resource. Each may need up to 3 units at once. What is the smallest total number of units that guarantees no deadlock?",
+    "ar": "تتشارك أربع عمليات وحدات متماثلة من مورد واحد. قد تحتاج كل عملية حتى 3 وحدات معًا. ما أصغر عدد كلي للوحدات يضمن عدم حدوث جمود؟"
+   },
+   "ans": {
+    "en": "9 units.",
+    "ar": "9 وحدات."
+   },
+   "sol": [
+    {
+     "en": "The worst case is each process holding 3 - 1 = 2 units and waiting for one more: 4 x 2 = 8 units used.",
+     "ar": "أسوأ حالة أن تحمل كل عملية 3 - 1 = 2 وحدة وتنتظر واحدة أخرى: 4 × 2 = 8 وحدات مستخدمة."
+    },
+    {
+     "en": "With 8 units all are stuck: deadlock. With 9 units one unit is free, so some process gets its third unit, finishes and releases 3.",
+     "ar": "مع 8 وحدات تعلق كلها: جمود. ومع 9 وحدات تبقى وحدة حرة فتحصل عملية على ثالثتها وتنتهي وتحرر 3."
+    },
+    {
+     "en": "General rule: n x (k - 1) + 1 = 4 x 2 + 1 = 9.",
+     "ar": "القاعدة العامة: ‏n × (k - 1) + 1 = 4 × 2 + 1 = 9."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 6,
+   "q": {
+    "en": "A 16-bit logical address space uses 1 KB pages. Page 4 is in frame 7. Translate logical address 5000 to a physical address.",
+    "ar": "فضاء عناوين منطقي 16 بت وصفحاته 1 KB. الصفحة 4 في الإطار 7. ترجم العنوان المنطقي 5000 إلى عنوان فيزيائي."
+   },
+   "ans": {
+    "en": "Page 4, offset 904, physical address 8072.",
+    "ar": "الصفحة 4 والإزاحة 904 والعنوان الفيزيائي 8072."
+   },
+   "sol": [
+    {
+     "en": "1 KB = 1024 bytes. Page = 5000 div 1024 = 4; offset = 5000 mod 1024 = 904.",
+     "ar": "‏1 KB = 1024 بايت. الصفحة = 5000 قسمة صحيحة على 1024 = 4؛ والإزاحة = 5000 باقي 1024 = 904."
+    },
+    {
+     "en": "Physical = 7 x 1024 + 904 = 8072.",
+     "ar": "الفيزيائي = 7 × 1024 + 904 = 8072."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "TLB lookup 20 ns, memory access 120 ns, hit ratio 80 percent. Find the effective access time.",
+    "ar": "بحث TLB يستغرق 20 ns والوصول إلى الذاكرة 120 ns ونسبة الإصابة 80 بالمئة. أوجد زمن الوصول الفعّال."
+   },
+   "ans": {
+    "en": "164 ns.",
+    "ar": "الزمن الفعّال 164 ns."
+   },
+   "sol": [
+    {
+     "en": "Hit: 20 + 120 = 140 ns. Miss: 20 + 240 = 260 ns.",
+     "ar": "الإصابة: 20 + 120 = 140 ns. والإخفاق: 20 + 240 = 260 ns."
+    },
+    {
+     "en": "EAT = 0.8 x 140 + 0.2 x 260 = 112 + 52 = 164 ns.",
+     "ar": "زمن الوصول الفعّال EAT = 0.8 × 140 + 0.2 × 260 = 112 + 52 = 164 ns."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "Partitions (KB): [120, 450, 220, 310, 580]. Requests in order: [205, 420, 110, 440]. The unused rest of a partition stays as a smaller hole. Which of first fit and best fit places all four requests?",
+    "ar": "الأقسام (KB): [120, 450, 220, 310, 580]. الطلبات بالترتيب: [205, 420, 110, 440]. يبقى الجزء غير المستخدم من القسم فجوة أصغر. أيّ من first fit وbest fit يضع الطلبات الأربعة كلها؟"
+   },
+   "ans": {
+    "en": "Best fit places all four; first fit cannot place 440 KB.",
+    "ar": "best fit يضع الأربعة؛ أما first fit فلا يستطيع وضع 440 KB."
+   },
+   "sol": [
+    {
+     "en": "First fit: 205 to partition 2 (450, leaves 245); 420 to partition 5 (580, leaves 160); 110 to partition 1 (120, leaves 10).",
+     "ar": "first fit: يذهب 205 إلى القسم 2 (450 ويتبقى 245)؛ و420 إلى القسم 5 (580 ويتبقى 160)؛ و110 إلى القسم 1 (120 ويتبقى 10)."
+    },
+    {
+     "en": "Now the holes are [10, 245, 220, 310, 160]: no hole is 440 or more, so 440 fails.",
+     "ar": "الفجوات الآن [10, 245, 220, 310, 160]: لا توجد فجوة 440 أو أكثر فيفشل 440."
+    },
+    {
+     "en": "Best fit: 205 to partition 3 (220), 420 to partition 2 (450), 110 to partition 1 (120), 440 to partition 5 (580). All placed; holes [10, 30, 15, 310, 140].",
+     "ar": "best fit: ‏205 إلى القسم 3 (220) و420 إلى القسم 2 (450) و110 إلى القسم 1 (120) و440 إلى القسم 5 (580). كلها وُضعت؛ والفجوات [10, 30, 15, 310, 140]."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "Reference string 1,2,3,2,4,1,5,2,1,2,3,4 with 3 empty frames. How many page faults under LRU and under OPT?",
+    "ar": "سلسلة المراجع 1,2,3,2,4,1,5,2,1,2,3,4 مع 3 إطارات فارغة. كم خطأ صفحة تحت LRU وتحت OPT؟"
+   },
+   "ans": {
+    "en": "LRU 9 faults, OPT 7 faults.",
+    "ar": "‏LRU 9 خطأ وOPT 7 خطأ."
+   },
+   "sol": [
+    {
+     "en": "LRU trace: 1F[1]; 2F[1,2]; 3F[1,2,3]; 2H[1,2,3]; 4F[4,2,3]; 1F[4,2,1]; 5F[4,5,1]; 2F[2,5,1]; 1H[2,5,1]; 2H[2,5,1]; 3F[2,3,1]; 4F[2,3,4]. Total 9.",
+     "ar": "أثر LRU: 1F[1]; 2F[1,2]; 3F[1,2,3]; 2H[1,2,3]; 4F[4,2,3]; 1F[4,2,1]; 5F[4,5,1]; 2F[2,5,1]; 1H[2,5,1]; 2H[2,5,1]; 3F[2,3,1]; 4F[2,3,4]. المجموع 9."
+    },
+    {
+     "en": "OPT trace: 1F[1]; 2F[1,2]; 3F[1,2,3]; 2H[1,2,3]; 4F[1,2,4]; 1H[1,2,4]; 5F[1,2,5]; 2H[1,2,5]; 1H[1,2,5]; 2H[1,2,5]; 3F[3,2,5]; 4F[4,2,5]. Total 7.",
+     "ar": "أثر OPT: 1F[1]; 2F[1,2]; 3F[1,2,3]; 2H[1,2,3]; 4F[1,2,4]; 1H[1,2,4]; 5F[1,2,5]; 2H[1,2,5]; 1H[1,2,5]; 2H[1,2,5]; 3F[3,2,5]; 4F[4,2,5]. المجموع 7."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "Memory access takes 100 ns and a page fault takes 5 ms to service. What is the largest page-fault rate p that keeps EAT within 20 percent above 100 ns? Express it as one fault per how many accesses (roughly).",
+    "ar": "الوصول إلى الذاكرة 100 ns وخدمة خطأ الصفحة 5 ms. ما أكبر معدل خطأ صفحة p يُبقي EAT ضمن 20 بالمئة فوق 100 ns؟ عبّر عنه بخطأ واحد لكل كم وصول تقريبًا."
+   },
+   "ans": {
+    "en": "p is about 0.000004 (4 x 10^-6), roughly one fault per 250000 accesses.",
+    "ar": "p نحو 0.000004 (4 × 10^-6) أي خطأ واحد لكل نحو 250000 وصول."
+   },
+   "sol": [
+    {
+     "en": "Limit: EAT <= 120 ns. 5 ms = 5,000,000 ns.",
+     "ar": "الحد: ‏EAT ≤ 120 ns. و5 ms = 5,000,000 ns."
+    },
+    {
+     "en": "EAT = (1 - p) x 100 + p x 5,000,000 = 100 + p x 4,999,900.",
+     "ar": "الزمن الفعّال EAT = (1 - p) × 100 + p × 5,000,000 = 100 + p × 4,999,900."
+    },
+    {
+     "en": "Require 100 + p x 4,999,900 <= 120, so p <= 20 / 4,999,900, about 0.000004.",
+     "ar": "نشترط 100 + p × 4,999,900 ≤ 120 فيكون p ≤ 20 / 4,999,900 أي نحو 0.000004."
+    },
+    {
+     "en": "1 / p is about 250000: faults must be extremely rare.",
+     "ar": "‏1 / p نحو 250000: يجب أن تكون الأخطاء نادرة جدًا."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "An inode has 8 direct pointers and one single-indirect pointer. Blocks are 1 KB and pointers are 4 bytes. What is the maximum file size in bytes?",
+    "ar": "يحوي inode 8 مؤشرات مباشرة ومؤشرًا غير مباشر مفردًا. الكتلة 1 KB والمؤشر 4 بايت. ما أقصى حجم للملف بالبايت؟"
+   },
+   "ans": {
+    "en": "270336 bytes.",
+    "ar": "270336 بايت."
+   },
+   "sol": [
+    {
+     "en": "A 1024-byte block holds 1024 / 4 = 256 pointers.",
+     "ar": "الكتلة 1024 بايت تتسع لـ 1024 / 4 = 256 مؤشرًا."
+    },
+    {
+     "en": "Blocks = 8 + 256 = 264.",
+     "ar": "الكتل = 8 + 256 = 264."
+    },
+    {
+     "en": "Size = 264 x 1024 = 270336 bytes.",
+     "ar": "الحجم = 264 × 1024 = 270336 بايت."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "Head at cylinder 50 moving up, disk cylinders 0 to 199, requests 82,170,43,140,24,16,190. Find the total head movement for SCAN and C-SCAN (count the C-SCAN return jump).",
+    "ar": "الرأس عند الأسطوانة 50 متجهًا للأعلى، والقرص من 0 إلى 199، والطلبات 82,170,43,140,24,16,190. أوجد مجموع حركة الرأس في SCAN وC-SCAN (احسب قفزة العودة في C-SCAN)."
+   },
+   "ans": {
+    "en": "SCAN 332; C-SCAN 391 cylinders (192 if the return jump is not counted).",
+    "ar": "SCAN 332 وC-SCAN 391 أسطوانة (و192 إذا لم تُحسب قفزة العودة)."
+   },
+   "sol": [
+    {
+     "en": "SCAN: up to 199 = 149; then down to 16 = 183; total 332.",
+     "ar": "‏SCAN: الصعود إلى 199 = 149؛ ثم النزول إلى 16 = 183؛ المجموع 332."
+    },
+    {
+     "en": "C-SCAN: up to 199 = 149; jump to 0 = 199; up to 43 = 43; total 391.",
+     "ar": "‏C-SCAN: الصعود إلى 199 = 149؛ والقفز إلى 0 = 199؛ والصعود إلى 43 = 43؛ المجموع 391."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Programming basics in C or Python: variables, loops, functions, pointers and arrays.",
+    "ar": "أساسيات البرمجة بلغة C أو بايثون: المتغيرات والحلقات والدوال والمؤشرات والمصفوفات."
+   },
+   {
+    "en": "Computer organisation: CPU registers, memory, binary and hexadecimal numbers, interrupts.",
+    "ar": "تنظيم الحاسب: مسجّلات المعالج والذاكرة والأعداد الثنائية والسداسية عشرية والمقاطعات."
+   }
+  ],
+  "after": [
+   {
+    "en": "Computer networks and distributed systems, which build on processes, sockets and file systems.",
+    "ar": "شبكات الحاسب والنظم الموزعة التي تبني على العمليات والمقابس ونظم الملفات."
+   },
+   {
+    "en": "Database systems, security, virtualization and cloud computing, which all rely on OS memory, storage and scheduling ideas.",
+    "ar": "نظم قواعد البيانات والأمن والمحاكاة الافتراضية والحوسبة السحابية، وكلها تعتمد على أفكار الذاكرة والتخزين والجدولة في النظام."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Scheduling table: given arrivals and bursts, draw the Gantt chart and find average waiting and turnaround time for FCFS, SJF, SRTF, RR or priority. Show completion times, then turnaround = completion - arrival, waiting = turnaround - burst.",
+   "ar": "جدول الجدولة: بمعلومية الوصول والاندفاع ارسم مخطط غانت وأوجد متوسط الانتظار والدوران في FCFS أو SJF أو SRTF أو RR أو الأولوية. أظهر أزمنة الانتهاء ثم الدوران = الانتهاء - الوصول والانتظار = الدوران - الاندفاع."
+  },
+  {
+   "en": "Process creation: count processes or output lines for programs with several fork() calls; the count doubles with each fork.",
+   "ar": "إنشاء العمليات: عدّ العمليات أو أسطر الإخراج في برامج فيها عدة استدعاءات fork()؛ ويتضاعف العدد مع كل fork."
+  },
+  {
+   "en": "Semaphore tracing and classic problems: trace wait and signal, or write the semaphore initial values and order of waits for the bounded buffer and readers-writers.",
+   "ar": "تتبع السيمافور والمسائل الكلاسيكية: تتبّع wait وsignal أو اكتب القيم الابتدائية وترتيب الانتظارات في المخزن المحدود والقرّاء والكتّاب."
+  },
+  {
+   "en": "Deadlock: name the four conditions, decide if a resource-allocation graph shows deadlock, and run the Banker's safety check or a request check step by step with the Work vector.",
+   "ar": "الجمود: اذكر الشروط الأربعة وقرّر هل يُظهر مخطط تخصيص الموارد جمودًا، ونفّذ فحص الأمان أو فحص الطلب في خوارزمية المصرفي خطوة بخطوة مع متجه Work."
+  },
+  {
+   "en": "Address translation: split a logical address into page number and offset, look up the frame, form the physical address; compute EAT with a TLB.",
+   "ar": "ترجمة العناوين: فصل العنوان المنطقي إلى رقم صفحة وإزاحة ثم البحث عن الإطار وتكوين العنوان الفيزيائي؛ وحساب EAT مع TLB."
+  },
+  {
+   "en": "Page replacement: count faults for FIFO, LRU and OPT on a reference string, and spot Belady's anomaly. Count the first-time faults too.",
+   "ar": "استبدال الصفحات: عدّ الأخطاء في FIFO وLRU وOPT لسلسلة مراجع واكتشف شذوذ بيلادي. احسب أخطاء أول استخدام أيضًا."
+  },
+  {
+   "en": "Allocation and fragmentation: place requests with first, best and worst fit and identify external and internal fragmentation.",
+   "ar": "التخصيص والتجزؤ: وضع الطلبات بطرق first وbest وworst fit وتحديد التجزؤ الخارجي والداخلي."
+  },
+  {
+   "en": "Disk scheduling: total head movement for FCFS, SSTF, SCAN, C-SCAN (state your convention), and short theory about RAID levels.",
+   "ar": "جدولة القرص: مجموع حركة الرأس في FCFS وSSTF وSCAN وC-SCAN (اذكر اصطلاحك) وأسئلة نظرية قصيرة عن مستويات RAID."
+  },
+  {
+   "en": "Short theory: kernel versus user mode, system call steps, monolithic versus microkernel, process states, why thrashing happens.",
+   "ar": "نظري قصير: وضع النواة مقابل وضع المستخدم وخطوات استدعاء النظام والنواة المتجانسة مقابل الصغرى وحالات العملية وسبب الانهيار."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Kernel mode runs privileged instructions; a system call = trap into the kernel and back (2 mode switches).",
+   "ar": "وضع النواة ينفّذ التعليمات المميّزة؛ استدعاء النظام = فخ إلى النواة وعودة (انتقالا وضع)."
+  },
+  {
+   "en": "Process states: new, ready, running, waiting, terminated. Context switch = save PCB, load PCB, pure overhead.",
+   "ar": "حالات العملية: جديدة وجاهزة وتنفيذ ومنتظرة ومنتهية. تبديل السياق = حفظ PCB وتحميل PCB وهو كلفة خالصة."
+  },
+  {
+   "en": "fork returns 0 in the child; n sequential forks give 2^n processes; exec replaces the program; wait blocks the parent.",
+   "ar": "تُرجع fork القيمة 0 في الابن؛ وn استدعاء متتاليًا يعطي 2^n عملية؛ وexec تستبدل البرنامج؛ وwait تحجب الأب."
+  },
+  {
+   "en": "Threads share code, data, heap, files; each has its own stack, registers, program counter.",
+   "ar": "الخيوط تتشارك الشيفرة والبيانات والكومة والملفات؛ ولكل خيط مكدّسه ومسجّلاته وعداد برنامجه."
+  },
+  {
+   "en": "Turnaround = completion - arrival. Waiting = turnaround - burst. Response = first run - arrival.",
+   "ar": "الدوران = الانتهاء - الوصول. الانتظار = الدوران - الاندفاع. الاستجابة = أول تشغيل - الوصول."
+  },
+  {
+   "en": "SJF minimizes average waiting when all jobs are present together (needs future knowledge); FCFS has the convoy effect; priority can starve (fix: aging); RR with quantum q: wait at most (n-1)q per turn.",
+   "ar": "‏SJF تقلل متوسط الانتظار إذا كانت كل العمليات حاضرة معًا (وتحتاج معرفة المستقبل)؛ وFCFS فيها أثر القافلة؛ والأولوية قد تجوّع (العلاج: التقادم)؛ وRR بشريحة q: انتظار أقصى (n-1)q في الدورة."
+  },
+  {
+   "en": "Critical section needs mutual exclusion, progress, bounded waiting. Semaphore: wait decrements or blocks, signal wakes or increments.",
+   "ar": "المنطقة الحرجة يحتاج استبعادًا متبادلًا وتقدمًا وانتظارًا محدودًا. السيمافور: wait تنقص أو تحجب وsignal توقظ أو تزيد."
+  },
+  {
+   "en": "Bounded buffer: empty = N, full = 0, mutex = 1; always wait on empty or full before mutex.",
+   "ar": "المخزن المحدود: ‏empty = N وfull = 0 وmutex = 1؛ وانتظر empty أو full قبل mutex دائمًا."
+  },
+  {
+   "en": "Deadlock conditions: mutual exclusion, hold and wait, no preemption, circular wait. Need = Max - Allocation.",
+   "ar": "شروط الجمود: استبعاد متبادل واحتجاز وانتظار وعدم استباق وانتظار دائري. ‏Need = Max - Allocation."
+  },
+  {
+   "en": "Banker safety: Work = Available; find a process with Need <= Work; Work += Allocation; repeat.",
+   "ar": "أمان المصرفي: ‏Work = Available؛ جد عملية Need ≤ Work؛ ‏Work += Allocation؛ كرّر."
+  },
+  {
+   "en": "Paging: page size 2^n, offset = low n bits, physical = frame x page size + offset. Paging has internal fragmentation only.",
+   "ar": "التقسيم الصفحي: حجم الصفحة 2^n والإزاحة أدنى n بت والفيزيائي = الإطار × حجم الصفحة + الإزاحة. وفي التقسيم الصفحي تجزؤ داخلي فقط."
+  },
+  {
+   "en": "EAT with TLB = h(t + m) + (1 - h)(t + 2m). Segment check: offset < limit.",
+   "ar": "‏EAT مع TLB = h(t + m) + (1 - h)(t + 2m). فحص القطعة: الإزاحة < الحد."
+  },
+  {
+   "en": "EAT with faults = (1 - p) m + p s; convert units. Belady's anomaly can happen with FIFO, never with LRU or OPT.",
+   "ar": "‏EAT مع الأخطاء = (1 - p) m + p s؛ وحوّل الوحدات. وشذوذ بيلادي قد يحدث مع FIFO ولا يحدث مع LRU ولا OPT."
+  },
+  {
+   "en": "Allocation: contiguous (fast, fragments), linked (slow random access), indexed (index block); inode = metadata + direct and indirect pointers, no name.",
+   "ar": "التخصيص: متجاور (سريع ويتجزأ) ومترابط (وصول عشوائي بطيء) ومفهرس (كتلة فهرس)؛ والـ inode = بيانات وصفية + مؤشرات مباشرة وغير مباشرة بلا اسم."
+  },
+  {
+   "en": "Bitmap size = number of blocks bits; internal waste = blocks x block size - file size.",
+   "ar": "حجم الخريطة البتية = عدد الكتل بالبت؛ والهدر الداخلي = الكتل × حجم الكتلة - حجم الملف."
+  },
+  {
+   "en": "Disk: SCAN goes to the end, LOOK to the last request; C-SCAN jumps back (state whether the jump is counted); SSTF can starve. Average rotational latency = half a rotation.",
+   "ar": "القرص: ‏SCAN تذهب إلى النهاية وLOOK إلى آخر طلب؛ وC-SCAN تقفز عائدة (اذكر هل تُحسب القفزة)؛ وSSTF قد تجوّع. متوسط التأخير الدوراني نصف دورة."
+  },
+  {
+   "en": "RAID 0 stripes (no redundancy), RAID 1 mirrors (half capacity), RAID 5 parity (n - 1 capacity, survives one disk), parity = XOR.",
+   "ar": "‏RAID 0 توزيع بلا تكرار، وRAID 1 مرآة (نصف السعة)، وRAID 5 تكافؤ (سعة n - 1 ويتحمل عطل قرص)، والتكافؤ = XOR."
+  }
+ ]
+}

@@ -49294,14 +49294,17 @@ const PACK_INDEX = {
    "ar": "علم وهندسة المواد (Materials Science and Engineering)"
   },
   "keys": [
+   "2200205",
    "CHE 215",
    "CHEN 2312",
    "KFUPM ME 207",
    "KFUPM MSE 201",
    "ME 268",
+   "ME303",
    "MEEN 2311",
    "MEEN 4344",
-   "همك 254"
+   "همك 254",
+   "همك261"
   ],
   "ready": true
  },
@@ -49615,6 +49618,146 @@ const PACK_INDEX = {
    "ACCT101",
    "ACCT201",
    "محسب-2223"
+  ],
+  "ready": true
+ },
+ "g_egdraw": {
+  "title": {
+   "en": "Engineering Drawing (Graphics)",
+   "ar": "الرسم الهندسي"
+  },
+  "keys": [
+   "2200106",
+   "EGR101",
+   "ME 131",
+   "هعم 104",
+   "همك131"
+  ],
+  "ready": true
+ },
+ "g_chem2": {
+  "title": {
+   "en": "General Chemistry 2",
+   "ar": "الكيمياء العامة 2"
+  },
+  "keys": [
+   "0815142",
+   "CHEM 107 - الكيمياء 2",
+   "CHEM 206",
+   "CHEM102",
+   "كيم206"
+  ],
+  "ready": true
+ },
+ "g_mgmt": {
+  "title": {
+   "en": "Principles of Management",
+   "ar": "مبادئ الإدارة"
+  },
+  "keys": [
+   "BUS 101",
+   "MGT101"
+  ],
+  "ready": true
+ },
+ "g_macro": {
+  "title": {
+   "en": "Principles of Macroeconomics",
+   "ar": "الاقتصاد الكلي"
+  },
+  "keys": [
+   "BUS 152",
+   "ECON 1311",
+   "ECON201"
+  ],
+  "ready": true
+ },
+ "g_orgbeh": {
+  "title": {
+   "en": "Organizational Behavior",
+   "ar": "السلوك التنظيمي"
+  },
+  "keys": [
+   "BU7202T",
+   "BUS 226",
+   "HCM 102",
+   "MGT301",
+   "درع 102",
+   "مورد-2422"
+  ],
+  "ready": true
+ },
+ "g_cost": {
+  "title": {
+   "en": "Cost Accounting",
+   "ar": "محاسبة التكاليف"
+  },
+  "keys": [
+   "ACCT301",
+   "BU7403T"
+  ],
+  "ready": true
+ },
+ "g_os": {
+  "title": {
+   "en": "Operating Systems",
+   "ar": "نظم التشغيل"
+  },
+  "keys": [
+   "0911221",
+   "CE6014",
+   "COMP 333",
+   "CS 360",
+   "CS351",
+   "CSC 227",
+   "DS351",
+   "IT241",
+   "داعم 151"
+  ],
+  "ready": true
+ },
+ "g_finance": {
+  "title": {
+   "en": "Principles of Finance",
+   "ar": "مبادئ المالية"
+  },
+  "keys": [
+   "BU8403T",
+   "BUS 223",
+   "FIN101",
+   "محسب-3213"
+  ],
+  "ready": true
+ },
+ "g_marketing": {
+  "title": {
+   "en": "Principles of Marketing",
+   "ar": "مبادئ التسويق"
+  },
+  "keys": [
+   "BUS 231",
+   "MGT201",
+   "تسوق-2312"
+  ],
+  "ready": true
+ },
+ "g_ai": {
+  "title": {
+   "en": "Introduction to Artificial Intelligence",
+   "ar": "مقدمة في الذكاء الاصطناعي"
+  },
+  "keys": [
+   "0911411",
+   "COMP 441",
+   "CS 470",
+   "CS001",
+   "CS003",
+   "CS362",
+   "DS363",
+   "IT7009",
+   "KFUPM COE 292",
+   "ذكاء-101",
+   "ذكاء101"
   ],
   "ready": true
  }

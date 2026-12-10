@@ -1,0 +1,2660 @@
+{
+ "id": "g_ai",
+ "v": 1,
+ "title": {
+  "en": "Introduction to Artificial Intelligence",
+  "ar": "مقدمة في الذكاء الاصطناعي"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Artificial intelligence is the toolbox behind search engines, translation, recommendations, navigation, fraud detection and medical imaging. Even if you never build such a system, you will use one, depend on one, or have to judge one, so you need to know what is inside and where it can go wrong.",
+    "ar": "الذكاء الاصطناعي هو صندوق الأدوات خلف محركات البحث والترجمة والتوصيات والملاحة وكشف الاحتيال والتصوير الطبي. وحتى لو لم تبنِ نظامًا كهذا فستستعمله أو تعتمد عليه أو يُطلب منك تقييمه، فعليك أن تعرف ما بداخله وأين قد يخطئ."
+   },
+   {
+    "en": "This course gives the core ideas in a small, checkable form. Search shows how a program can plan. Logic and probability show how it can reason with certainty and with doubt. Learning shows how it can improve from data. Each idea can be computed by hand on a toy example, and that is how you will learn them.",
+    "ar": "يقدم هذا المقرر الأفكار الأساسية بصورة صغيرة يمكن التحقق منها. يبيّن البحث كيف يخطط البرنامج. ويبيّن المنطق والاحتمال كيف يستدل باليقين وبالشك. ويبيّن التعلّم كيف يتحسن من البيانات. ويمكن حساب كل فكرة يدويًا على مثال صغير، وبهذه الطريقة ستتعلمها."
+   }
+  ],
+  "where": [
+   {
+    "en": "Search and planning appear in route finding, scheduling and game playing. Constraint solving appears in timetables and resource allocation. Probability and Bayesian reasoning appear in diagnosis, spam filtering and sensor fusion. Machine learning and neural networks appear in image, speech and text systems.",
+    "ar": "يظهر البحث والتخطيط في إيجاد المسارات والجدولة ولعب الألعاب. ويظهر حل القيود في الجداول الدراسية وتوزيع الموارد. ويظهر الاحتمال والاستدلال البايزي في التشخيص وترشيح البريد المزعج ودمج المستشعرات. ويظهر تعلّم الآلة والشبكات العصبية في أنظمة الصور والكلام والنصوص."
+   },
+   {
+    "en": "The same ideas are used in engineering, business, health care and education. Knowing the basics also helps you ask the right questions about any AI product: what data it learned from, how it was tested, and who checks its mistakes.",
+    "ar": "وتُستعمل الأفكار نفسها في الهندسة والأعمال والرعاية الصحية والتعليم. ومعرفة الأساسيات تساعدك أيضًا على طرح الأسئلة الصحيحة عن أي منتج ذكاء اصطناعي: من أي بيانات تعلّم وكيف اختُبر ومن يراجع أخطاءه."
+   }
+  ],
+  "journey": [
+   {
+    "en": "The course follows one thread: an agent must decide what to do. First we define the agent and its world. Then we give it methods to find a plan by search, to play against an opponent and to satisfy constraints. Next we give it a language for knowledge and a way to reason with uncertainty.",
+    "ar": "يتبع المقرر خيطًا واحدًا: على الوكيل أن يقرر ما يفعل. نعرّف أولًا الوكيل وعالمه. ثم نعطيه طرقًا لإيجاد خطة بالبحث وللعب ضد خصم ولإشباع القيود. ثم نعطيه لغة للمعرفة وطريقة للاستدلال مع عدم اليقين."
+   },
+   {
+    "en": "Finally the agent learns instead of being told: we see how to evaluate a learner, work through four algorithms by hand, open up a neural network, and close with the responsibilities that come with building systems that affect people.",
+    "ar": "وأخيرًا يتعلم الوكيل بدل أن يُلقَّن: نرى كيف يُقيَّم المتعلم، ونحل أربع خوارزميات يدويًا، ونفتح الشبكة العصبية، ونختم بالمسؤوليات المرتبطة ببناء أنظمة تؤثر في الناس."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "AI as rational agent → needs a task description (PEAS) and environment properties → decides which technique to use",
+   "ar": "الذكاء الاصطناعي كوكيل عاقل → يحتاج وصف المهمة (PEAS) وخصائص البيئة → وهذه تحدد التقنية المناسبة"
+  },
+  {
+   "en": "Search (BFS, DFS, UCS, IDS) → needs a heuristic to be faster → leads to A* with admissible and consistent heuristics",
+   "ar": "البحث (BFS وDFS وUCS وIDS) → يحتاج دالة استدلالية ليصبح أسرع → ويقود إلى A* بدوال مقبولة ومتسقة"
+  },
+  {
+   "en": "Search with an opponent → needs minimax → leads to alpha-beta pruning and good move ordering",
+   "ar": "البحث مع خصم → يحتاج Minimax → ويقود إلى تقليم ألفا-بيتا وترتيب جيد للحركات"
+  },
+  {
+   "en": "Constraints → backtracking and forward checking → local search (hill climbing, annealing) when the space is huge",
+   "ar": "القيود → التراجع والفحص الأمامي → البحث المحلي (تسلق التل والتبريد) عندما يكون الفضاء ضخمًا"
+  },
+  {
+   "en": "Logic (truth tables, resolution, chaining) → handles certain knowledge → probability and Bayes handle uncertain knowledge",
+   "ar": "المنطق (جداول الحقيقة والتحليل والتسلسل) → يعالج المعرفة المؤكدة → والاحتمال وبايز يعالجان المعرفة غير المؤكدة"
+  },
+  {
+   "en": "Probability → supports naive Bayes and Bayesian networks → leads to learning from data",
+   "ar": "الاحتمال → يدعم بايز الساذج والشبكات البايزية → ويقود إلى التعلّم من البيانات"
+  },
+  {
+   "en": "Machine learning basics (split, overfitting, metrics) → needed to judge any learner → applied to regression, kNN, trees, k-means",
+   "ar": "أساسيات تعلّم الآلة (التقسيم وفرط التخصيص والمقاييس) → لازمة للحكم على أي متعلم → وتُطبَّق على الانحدار وkNN والأشجار وk-means"
+  },
+  {
+   "en": "Gradient descent → generalises to neurons and backpropagation → deep networks, all under responsible use",
+   "ar": "الانحدار التدريجي → يتعمم إلى العصبونات والانتشار الخلفي → الشبكات العميقة، كلها ضمن استعمال مسؤول"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "What AI is and is not",
+    "ar": "ما هو الذكاء الاصطناعي وما ليس هو"
+   },
+   "idea": [
+    {
+     "en": "Artificial intelligence (AI) is the effort to build systems that perceive their surroundings and choose actions that serve a goal. The word intelligence here means useful behaviour, not a human mind inside a machine.",
+     "ar": "الذكاء الاصطناعي (Artificial Intelligence) هو محاولة بناء أنظمة تدرك ما حولها وتختار أفعالًا تخدم هدفًا. والمقصود بالذكاء هنا السلوك المفيد، وليس عقلًا بشريًا داخل آلة."
+    },
+    {
+     "en": "A clean way to say this is the rational agent view. An agent is anything that senses and acts. It is rational when it picks the action expected to give the best score on a performance measure, given what it knows.",
+     "ar": "أوضح طريقة لقول ذلك هي نظرة الوكيل العاقل (rational agent). الوكيل (agent) هو أي شيء يستشعر ويتصرف. وهو عقلاني إذا اختار الفعل المتوقع أن يعطي أفضل نتيجة على مقياس الأداء (performance measure) بحسب ما يعرفه."
+    },
+    {
+     "en": "AI is a broad field. Machine learning (ML) is one way to build AI: learn behaviour from data. Search, logic and planning are other ways and do not need to learn anything. Most AI systems today are narrow: each does one kind of task well.",
+     "ar": "الذكاء الاصطناعي مجال واسع. وتعلّم الآلة (Machine Learning) إحدى طرق بنائه: تتعلم السلوك من البيانات. أما البحث والمنطق والتخطيط فطرق أخرى لا تحتاج إلى تعلّم. ومعظم الأنظمة اليوم ضيقة المجال (narrow): كل نظام يتقن نوعًا واحدًا من المهام."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Rational action maximises expected utility: $EU(a)=\\sum_s P(s\\mid a)\\,U(s)$, where $P(s\\mid a)$ is the probability of outcome $s$ after action $a$ and $U(s)$ is how good $s$ is. The rational choice is the action with the largest $EU$.",
+     "ar": "الفعل العقلاني يعظّم المنفعة المتوقعة: $EU(a)=\\sum_s P(s\\mid a)\\,U(s)$، حيث $P(s\\mid a)$ احتمال النتيجة $s$ بعد الفعل $a$ و$U(s)$ مدى جودتها. والاختيار العقلاني هو الفعل ذو أكبر $EU$."
+    },
+    {
+     "en": "Rational does not mean all-knowing, perfect or human-like. The agent is judged by the expected result of its choice with the information it had, not by luck afterwards.",
+     "ar": "العقلانية لا تعني العلم بكل شيء ولا الكمال ولا محاكاة الإنسان. يُحكم على الوكيل بالنتيجة المتوقعة لاختياره وبالمعلومات التي توافرت له، لا بالحظ بعد وقوع الحدث."
+    }
+   ],
+   "why": [
+    {
+     "en": "Defining intelligence by behaviour and an explicit score makes it an engineering question: we can write the measure down, test agents against it and compare them. Copying human thinking is not required; a calculator beats people at arithmetic without thinking like them.",
+     "ar": "تعريف الذكاء بالسلوك ومقياس صريح يحوّله إلى سؤال هندسي: نكتب المقياس ونختبر الوكلاء عليه ونقارن بينها. ولا يلزم تقليد تفكير البشر؛ فالآلة الحاسبة تتفوق على الناس في الحساب دون أن تفكر مثلهم."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "An agent must choose one of three actions. Action A gives utility 10 with probability 0.3 and 0 otherwise. Action B gives 4 with probability 0.9 and 0 otherwise. Action C gives 3.5 for sure. Which is rational?",
+      "ar": "على وكيل أن يختار أحد ثلاثة أفعال. الفعل A يعطي منفعة 10 باحتمال 0.3 وإلا 0. والفعل B يعطي 4 باحتمال 0.9 وإلا 0. والفعل C يعطي 3.5 بيقين. أيها عقلاني؟"
+     },
+     "steps": [
+      {
+       "en": "For A: $EU(A)=0.3\\times10+0.7\\times0=3.0$.",
+       "ar": "للفعل A: $EU(A)=0.3\\times10+0.7\\times0=3.0$."
+      },
+      {
+       "en": "For B: $EU(B)=0.9\\times4+0.1\\times0=3.6$.",
+       "ar": "للفعل B: $EU(B)=0.9\\times4+0.1\\times0=3.6$."
+      },
+      {
+       "en": "For C: no uncertainty, so $EU(C)=3.5$.",
+       "ar": "للفعل C: لا عدم يقين، إذن $EU(C)=3.5$."
+      },
+      {
+       "en": "Compare: 3.6 is larger than 3.5 and 3.0, so B is the rational action even though A has the biggest possible prize.",
+       "ar": "المقارنة: 3.6 أكبر من 3.5 ومن 3.0، فالفعل B هو العقلاني مع أن A يملك أكبر جائزة ممكنة."
+      }
+     ],
+     "ans": {
+      "en": "Action B, with $EU=3.6$.",
+      "ar": "الفعل B، بمنفعة متوقعة $EU=3.6$."
+     }
+    },
+    {
+     "q": {
+      "en": "A cleaning agent has two squares, A and B, both dirty. It starts in A. Rule: if the current square is dirty then Suck, otherwise move to the other square. The score is the number of clean squares counted after each of 4 time steps. What actions does it take and what is the score?",
+      "ar": "لدى وكيل تنظيف مربعان A وB وكلاهما متسخ، ويبدأ في A. القاعدة: إذا كان المربع الحالي متسخًا فينظّف (Suck)، وإلا ينتقل إلى المربع الآخر. الدرجة هي عدد المربعات النظيفة بعد كل خطوة من 4 خطوات. ما الأفعال وما الدرجة؟"
+     },
+     "steps": [
+      {
+       "en": "Step 1: in A, dirty, so Suck. Clean squares after the step: 1.",
+       "ar": "الخطوة 1: في A والمربع متسخ، إذن Suck. المربعات النظيفة بعد الخطوة: 1."
+      },
+      {
+       "en": "Step 2: A is now clean, so move Right to B. Clean squares: 1.",
+       "ar": "الخطوة 2: A صار نظيفًا، فينتقل Right إلى B. المربعات النظيفة: 1."
+      },
+      {
+       "en": "Step 3: in B, dirty, so Suck. Clean squares: 2.",
+       "ar": "الخطوة 3: في B والمربع متسخ، إذن Suck. المربعات النظيفة: 2."
+      },
+      {
+       "en": "Step 4: B is clean, so move Left to A. Clean squares: 2.",
+       "ar": "الخطوة 4: B نظيف، فينتقل Left إلى A. المربعات النظيفة: 2."
+      },
+      {
+       "en": "Score: $1+1+2+2=6$. Note the agent keeps moving after the job is done; a measure that charged for movement would change what is rational.",
+       "ar": "الدرجة: $1+1+2+2=6$. لاحظ أن الوكيل يواصل الحركة بعد انتهاء العمل؛ ولو احتسب المقياس تكلفة للحركة لتغيّر ما هو عقلاني."
+      }
+     ],
+     "ans": {
+      "en": "Suck, Right, Suck, Left; score 6.",
+      "ar": "Suck وRight وSuck وLeft؛ والدرجة 6."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "AI means robots that think like humans.",
+      "ar": "الذكاء الاصطناعي يعني روبوتات تفكر مثل البشر."
+     },
+     "cause": {
+      "en": "Films and news use the word loosely, so the human-like picture sticks.",
+      "ar": "الأفلام والأخبار تستعمل الكلمة بإطلاق فيبقى التصور البشري في الذهن."
+     },
+     "right": {
+      "en": "AI is any system that senses and acts to reach goals well. Most are software with no body and no human-like thinking.",
+      "ar": "الذكاء الاصطناعي نظام يستشعر ويتصرف ليحقق أهدافًا بشكل جيد. ومعظمه برمجيات بلا جسد ولا تفكير يشبه البشر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "AI and machine learning are the same thing.",
+      "ar": "الذكاء الاصطناعي وتعلّم الآلة شيء واحد."
+     },
+     "cause": {
+      "en": "Most recent news is about learning systems, so the two words get mixed.",
+      "ar": "أغلب الأخبار الحديثة عن أنظمة تتعلم فيختلط المصطلحان."
+     },
+     "right": {
+      "en": "ML is one part of AI. Search, logic and planning are also AI and need no training data.",
+      "ar": "تعلّم الآلة جزء من الذكاء الاصطناعي. والبحث والمنطق والتخطيط أيضًا ذكاء اصطناعي ولا تحتاج بيانات تدريب."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A rational agent never makes a bad outcome happen.",
+      "ar": "الوكيل العاقل لا تحدث معه نتيجة سيئة."
+     },
+     "cause": {
+      "en": "We confuse rational with omniscient, judging the choice by the result.",
+      "ar": "نخلط بين العقلاني وعالم الغيب فنحكم على الاختيار بنتيجته."
+     },
+     "right": {
+      "en": "Rational means best expected result with the available knowledge. A good choice can still end badly by chance.",
+      "ar": "العقلاني يعني أفضل نتيجة متوقعة بالمعرفة المتاحة. وقد ينتهي اختيار جيد بنتيجة سيئة بالمصادفة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Intelligent agents and environments",
+    "ar": "الوكلاء الأذكياء والبيئات"
+   },
+   "idea": [
+    {
+     "en": "An agent lives in an environment. Sensors bring percepts in, actuators send actions out. The agent function maps everything perceived so far to an action; the agent program is the code that computes it.",
+     "ar": "يعيش الوكيل في بيئة (environment). تُدخل المستشعرات (sensors) المدركات (percepts)، وتُخرج المحرِّكات (actuators) الأفعال. دالة الوكيل تربط كل ما أُدرك حتى الآن بفعل، وبرنامج الوكيل هو الشيفرة التي تحسبها."
+    },
+    {
+     "en": "Before designing anything we specify the task with PEAS: Performance measure, Environment, Actuators, Sensors. The environment's properties then tell us which techniques can work.",
+     "ar": "قبل التصميم نصف المهمة بإطار PEAS: مقياس الأداء (Performance) والبيئة (Environment) والمحرِّكات (Actuators) والمستشعرات (Sensors). ثم تحدد خصائص البيئة التقنيات الممكنة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Environment properties: fully or partially observable (can sensors see the whole state?); deterministic or stochastic (is the next state fixed by state and action?); episodic or sequential (do today's actions affect later ones?); static or dynamic (does the world change while we think?); discrete or continuous; single-agent or multi-agent.",
+     "ar": "خصائص البيئة، ولكل خاصية سؤال. كاملة أم جزئية الرصد (observable): هل ترى المستشعرات الحالة كلها؟ حتمية أم احتمالية (deterministic / stochastic): هل تحدد الحالة والفعل الحالة التالية؟ مرحلية أم متسلسلة (episodic / sequential): هل تؤثر أفعال اليوم فيما بعدها؟ ساكنة أم ديناميكية (static / dynamic): هل يتغير العالم أثناء التفكير؟ منفصلة أم متصلة (discrete / continuous)؟ وكيل واحد أم عدة وكلاء (single / multi-agent)؟"
+    },
+    {
+     "en": "Agent types, from simplest: simple reflex (condition-action rules on the current percept), model-based reflex (keeps internal state), goal-based (plans toward a goal), utility-based (trades off goals by expected utility), learning agent (improves from experience).",
+     "ar": "أنواع الوكلاء من الأبسط: انعكاسي بسيط (simple reflex) بقواعد شرط-فعل على المدرَك الحالي، وانعكاسي قائم على نموذج (model-based) يحتفظ بحالة داخلية، وقائم على الهدف (goal-based) يخطط للوصول لهدف، وقائم على المنفعة (utility-based) يوازن بين الأهداف بالمنفعة المتوقعة، ووكيل متعلم (learning agent) يتحسن بالخبرة."
+    }
+   ],
+   "why": [
+    {
+     "en": "The properties decide the method. A fully observable, deterministic puzzle can be solved by searching for a whole plan in advance. Dice or noise need probabilities. An opponent needs game search. Hidden information forces the agent to remember and to estimate what it cannot see.",
+     "ar": "الخصائص تحدد الأسلوب. لغز كامل الرصد وحتمي يُحل بالبحث عن خطة كاملة مسبقًا. والنرد أو الضجيج يحتاج احتمالات. والخصم يحتاج بحث الألعاب. والمعلومة المخفية تجبر الوكيل على التذكر وتقدير ما لا يراه."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Give a PEAS description and the environment properties for a home robot vacuum cleaner.",
+      "ar": "اكتب وصف PEAS وخصائص البيئة لمكنسة روبوتية منزلية."
+     },
+     "steps": [
+      {
+       "en": "Performance: cleanliness of floors, time and battery used, safety of furniture and people.",
+       "ar": "مقياس الأداء: نظافة الأرضيات، والوقت والبطارية المستهلكة، وسلامة الأثاث والناس."
+      },
+      {
+       "en": "Environment: rooms, furniture, carpets, stairs, people and pets.",
+       "ar": "البيئة: الغرف والأثاث والسجاد والدرج والأشخاص والحيوانات الأليفة."
+      },
+      {
+       "en": "Actuators: wheels, brush, suction motor, dock connection. Sensors: bumper, dirt sensor, cliff sensor, camera or distance sensor.",
+       "ar": "المحرِّكات: العجلات والفرشاة ومحرك الشفط ووصلة الشحن. المستشعرات: المصدّ وحساس الأوساخ وحساس الحافة وكاميرا أو حساس مسافة."
+      },
+      {
+       "en": "Properties: partially observable (it cannot see every room at once), stochastic (wheels slip, people move things), sequential, dynamic, continuous, and weakly multi-agent.",
+       "ar": "الخصائص: جزئية الرصد (لا يرى كل الغرف معًا)، واحتمالية (انزلاق العجلات وتحريك الناس للأشياء)، ومتسلسلة، وديناميكية، ومتصلة، ومتعددة الوكلاء بدرجة ضعيفة."
+      }
+     ],
+     "ans": {
+      "en": "PEAS as above; partially observable, stochastic, sequential, dynamic, continuous.",
+      "ar": "PEAS كما أعلاه؛ جزئية الرصد، احتمالية، متسلسلة، ديناميكية، متصلة."
+     }
+    },
+    {
+     "q": {
+      "en": "Classify tic-tac-toe, poker and a crossword puzzle by observability, determinism and number of agents.",
+      "ar": "صنّف لعبة XO والبوكر والكلمات المتقاطعة بحسب الرصد والحتمية وعدد الوكلاء."
+     },
+     "steps": [
+      {
+       "en": "Tic-tac-toe: the whole board is visible, no chance is involved, two opponents. Fully observable, deterministic, multi-agent.",
+       "ar": "لعبة XO: اللوحة كلها مرئية ولا عنصر حظ ولاعبان متنافسان. كاملة الرصد، حتمية، متعددة الوكلاء."
+      },
+      {
+       "en": "Poker: other players' cards are hidden and cards are dealt by chance. Partially observable, stochastic, multi-agent.",
+       "ar": "البوكر: أوراق الآخرين مخفية والتوزيع بالحظ. جزئية الرصد، احتمالية، متعددة الوكلاء."
+      },
+      {
+       "en": "Crossword: the grid and clues are visible, filling a square has a certain effect, one solver. Fully observable, deterministic, single-agent.",
+       "ar": "الكلمات المتقاطعة: الشبكة والأدلة مرئية وأثر ملء المربع مؤكد وهناك حلّال واحد. كاملة الرصد، حتمية، وكيل واحد."
+      },
+      {
+       "en": "All three are sequential, static and discrete, so each can be treated as a search or game problem, with probabilities added for poker.",
+       "ar": "الثلاث متسلسلة وساكنة ومنفصلة، فيمكن معاملتها كمسائل بحث أو ألعاب مع إضافة الاحتمالات للبوكر."
+      }
+     ],
+     "ans": {
+      "en": "Tic-tac-toe: full/deterministic/multi; poker: partial/stochastic/multi; crossword: full/deterministic/single.",
+      "ar": "XO: كاملة/حتمية/متعددة؛ البوكر: جزئية/احتمالية/متعددة؛ الكلمات المتقاطعة: كاملة/حتمية/وكيل واحد."
+     }
+    },
+    {
+     "q": {
+      "en": "A utility-based agent rates a route by $U=-(\\text{time in min}+0.5\\times\\text{toll})$. Route 1: 40 min, toll 10. Route 2: 50 min, toll 0. Route 3: 35 min, toll 30. Which does it pick?",
+      "ar": "وكيل قائم على المنفعة يقيّم المسار بالعلاقة $U=-(\\text{time in min}+0.5\\times\\text{toll})$. المسار 1: 40 دقيقة ورسوم 10. المسار 2: 50 دقيقة ورسوم 0. المسار 3: 35 دقيقة ورسوم 30. أيها يختار؟"
+     },
+     "steps": [
+      {
+       "en": "Route 1: $U=-(40+0.5\\times10)=-45$.",
+       "ar": "المسار 1: $U=-(40+0.5\\times10)=-45$."
+      },
+      {
+       "en": "Route 2: $U=-(50+0)=-50$.",
+       "ar": "المسار 2: $U=-(50+0)=-50$."
+      },
+      {
+       "en": "Route 3: $U=-(35+0.5\\times30)=-50$.",
+       "ar": "المسار 3: $U=-(35+0.5\\times30)=-50$."
+      },
+      {
+       "en": "The largest utility is $-45$, so it picks route 1. A goal-based agent that only wanted to arrive could not rank these routes.",
+       "ar": "أكبر منفعة هي $-45$ فيختار المسار 1. أما الوكيل القائم على الهدف وحده فلا يستطيع ترتيب هذه المسارات."
+      }
+     ],
+     "ans": {
+      "en": "Route 1 ($U=-45$).",
+      "ar": "المسار 1 ($U=-45$)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Partially observable means stochastic.",
+      "ar": "جزئية الرصد تعني احتمالية."
+     },
+     "cause": {
+      "en": "Both mean the agent is unsure, so they feel alike.",
+      "ar": "كلاهما يعني أن الوكيل غير متأكد فيبدوان متشابهين."
+     },
+     "right": {
+      "en": "Observability is about what sensors see; determinism is about the effect of actions. A card game has both; a maze seen only locally is partial but deterministic.",
+      "ar": "الرصد عمّا تراه المستشعرات، والحتمية عن أثر الأفعال. لعبة الورق فيها الأمران، والمتاهة التي يُرى منها الجوار فقط جزئية الرصد لكنها حتمية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Performance measure for a cleaning agent: the amount of dirt it sucks up.",
+      "ar": "مقياس أداء وكيل التنظيف: كمية الأوساخ التي يشفطها."
+     },
+     "cause": {
+      "en": "We measure what the agent does instead of what we want in the world.",
+      "ar": "نقيس ما يفعله الوكيل بدل ما نريده في العالم."
+     },
+     "right": {
+      "en": "Measure the state of the environment, such as clean floor over time. Otherwise the agent can dump dirt and suck it again to score higher.",
+      "ar": "نقيس حالة البيئة مثل نظافة الأرضية عبر الزمن. وإلا استطاع الوكيل إلقاء الأوساخ وشفطها ثانية ليرفع درجته."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A more advanced agent type is always better.",
+      "ar": "نوع الوكيل الأكثر تعقيدًا أفضل دائمًا."
+     },
+     "cause": {
+      "en": "Complex designs look impressive.",
+      "ar": "التصاميم المعقدة تبدو مبهرة."
+     },
+     "right": {
+      "en": "Choose the simplest type that handles the environment. A thermostat needs reflex rules, not a planner.",
+      "ar": "اختر أبسط نوع يتعامل مع البيئة. المنظّم الحراري يكفيه قواعد انعكاسية ولا يحتاج مخططًا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Uninformed search",
+    "ar": "البحث غير المستنير"
+   },
+   "idea": [
+    {
+     "en": "A search problem has states, an initial state, actions, a transition model, a goal test and a path cost. The algorithm grows a tree of paths from the start. The frontier holds paths waiting to be expanded; an explored set stops us from revisiting states.",
+     "ar": "مسألة البحث لها حالات وحالة ابتدائية وأفعال ونموذج انتقال واختبار هدف وتكلفة مسار. تُنمّي الخوارزمية شجرة مسارات من البداية. تحتوي الحافة (frontier) على المسارات المنتظرة للتوسيع، وتمنعنا مجموعة المستكشَف (explored set) من تكرار الحالات."
+    },
+    {
+     "en": "Uninformed (blind) algorithms know nothing about the problem beyond this definition. They differ only in which frontier node they expand next.",
+     "ar": "الخوارزميات غير المستنيرة (العمياء) لا تعرف شيئًا عن المسألة سوى هذا التعريف. وتختلف فقط في أي عقدة من الحافة توسّعها تاليًا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Let $b$ be the branching factor, $d$ the depth of the shallowest goal and $m$ the maximum depth. BFS uses a FIFO queue: complete, optimal when all steps cost the same, time and space $O(b^d)$. DFS uses a stack: not optimal, space only $O(bm)$, may loop without an explored set.",
+     "ar": "ليكن $b$ معامل التفرع (branching factor) و$d$ عمق أقرب هدف و$m$ أقصى عمق. البحث بالعرض أولًا (BFS) يستعمل طابورًا FIFO: كامل، ومثالي إذا تساوت تكاليف الخطوات، وزمنه وذاكرته $O(b^d)$. والبحث بالعمق أولًا (DFS) يستعمل مكدّسًا: غير مثالي، وذاكرته $O(bm)$ فقط، وقد يدور في حلقة دون مجموعة مستكشَف."
+    },
+    {
+     "en": "Uniform-cost search (UCS) expands the frontier node with the smallest path cost $g$: complete and optimal when every step cost is positive. Iterative deepening (IDS) runs depth-limited DFS with limits $0,1,2,\\dots$: complete, optimal for equal costs, space $O(bd)$.",
+     "ar": "البحث بالتكلفة الموحدة (UCS) يوسّع عقدة الحافة ذات أقل تكلفة مسار $g$: كامل ومثالي عندما تكون كل تكلفة خطوة موجبة. والتعميق التكراري (IDS) ينفّذ DFS محدود العمق بحدود $0,1,2,\\dots$: كامل ومثالي عند تساوي التكاليف، وذاكرته $O(bd)$."
+    },
+    {
+     "en": "Convention here: test for the goal when a node is removed from the frontier, not when it is first generated.",
+     "ar": "اصطلاح هنا: نختبر الهدف عند إخراج العقدة من الحافة لا عند توليدها أول مرة."
+    }
+   ],
+   "why": [
+    {
+     "en": "BFS expands all depth-$k$ nodes before depth $k+1$, so the first goal it removes has the fewest steps. UCS does the same with cost: with positive costs, when a node is removed no cheaper path to it can still be waiting. IDS repeats shallow levels, but nearly all nodes are in the last level, so the waste is small.",
+     "ar": "يوسّع BFS كل عقد العمق $k$ قبل العمق $k+1$، فأول هدف يخرج هو الأقل خطوات. ويفعل UCS الأمر نفسه بالتكلفة: فمع التكاليف الموجبة لا يبقى مسار أرخص إلى العقدة عند إخراجها. ويكرر IDS المستويات السطحية لكن معظم العقد في المستوى الأخير فالهدر قليل."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Graph (undirected, each step costs 1): S-A, S-B, A-C, A-D, B-D, B-E, C-F, D-G, E-G. Neighbours are tried in alphabetical order. Run BFS from S to G.\nfrom collections import deque\nG = {'S':'AB','A':'SCD','B':'SDE','C':'AF','D':'ABG','E':'BG','F':'C','G':'DE'}\nq, seen, order = deque([['S']]), {'S'}, []\nwhile q:\n    p = q.popleft(); n = p[-1]; order.append(n)\n    if n == 'G': break\n    for m in G[n]:\n        if m not in seen: seen.add(m); q.append(p + [m])\nprint(order); print(p)\nOutput:\n['S', 'A', 'B', 'C', 'D', 'E', 'F', 'G']\n['S', 'A', 'D', 'G']",
+      "ar": "رسم (غير موجَّه وتكلفة كل خطوة 1): S-A وS-B وA-C وA-D وB-D وB-E وC-F وD-G وE-G. تُجرَّب الجارات أبجديًا. نفّذ BFS من S إلى G.\nfrom collections import deque\nG = {'S':'AB','A':'SCD','B':'SDE','C':'AF','D':'ABG','E':'BG','F':'C','G':'DE'}\nq, seen, order = deque([['S']]), {'S'}, []\nwhile q:\n    p = q.popleft(); n = p[-1]; order.append(n)\n    if n == 'G': break\n    for m in G[n]:\n        if m not in seen: seen.add(m); q.append(p + [m])\nprint(order); print(p)\nالمخرجات:\n['S', 'A', 'B', 'C', 'D', 'E', 'F', 'G']\n['S', 'A', 'D', 'G']"
+     },
+     "steps": [
+      {
+       "en": "The queue starts with S. Removing S adds A and B; removing A adds C and D; removing B adds only E because D is already seen.",
+       "ar": "تبدأ الحافة بـ S. إخراج S يضيف A وB؛ وإخراج A يضيف C وD؛ وإخراج B يضيف E فقط لأن D مرئية سابقًا."
+      },
+      {
+       "en": "Expansion order is S, A, B, C, D, E, F, G: level by level.",
+       "ar": "ترتيب التوسيع S وA وB وC وD وE وF وG: مستوى بعد مستوى."
+      },
+      {
+       "en": "G was first reached through D, whose parent is A, so the path is S-A-D-G with 3 steps, the fewest possible.",
+       "ar": "وصلنا إلى G أول مرة عبر D وأبوها A، فالمسار S-A-D-G بثلاث خطوات وهو الأقل ممكنًا."
+      }
+     ],
+     "ans": {
+      "en": "Path S-A-D-G (3 steps), after expanding all 8 nodes in level order.",
+      "ar": "المسار S-A-D-G (3 خطوات) بعد توسيع العقد الثماني بترتيب المستويات."
+     }
+    },
+    {
+     "q": {
+      "en": "Run DFS (stack, alphabetical order, explored set) on the same graph from S to G. Is the path it returns the shortest?",
+      "ar": "نفّذ DFS (مكدّس، ترتيب أبجدي، مجموعة مستكشَف) على الرسم نفسه من S إلى G. هل المسار الراجع هو الأقصر؟"
+     },
+     "steps": [
+      {
+       "en": "Go deep first: S, then A, then C, then F. F has no unseen neighbour, so back up.",
+       "ar": "نتعمق أولًا: S ثم A ثم C ثم F. لا جار جديد لـ F فنرجع."
+      },
+      {
+       "en": "Back at A the next unseen neighbour is D, then from D we try B, then from B the neighbour E, then from E the goal G.",
+       "ar": "عند العودة إلى A الجار الجديد التالي D، ومن D نجرّب B، ومن B الجار E، ومن E الهدف G."
+      },
+      {
+       "en": "Expansion order: S, A, C, F, D, B, E, G. The path is S-A-D-B-E-G, 5 steps.",
+       "ar": "ترتيب التوسيع: S, A, C, F, D, B, E, G. والمسار S-A-D-B-E-G بخمس خطوات."
+      },
+      {
+       "en": "BFS found 3 steps, so DFS is not optimal. Its advantage is memory: it stores only the current path and its siblings.",
+       "ar": "وجد BFS ثلاث خطوات، فDFS غير مثالي. ميزته الذاكرة: يخزّن المسار الحالي وإخوته فقط."
+      }
+     ],
+     "ans": {
+      "en": "No. DFS returns S-A-D-B-E-G (5 steps) while S-A-D-G has 3.",
+      "ar": "لا. يرجع DFS المسار S-A-D-B-E-G (5 خطوات) بينما S-A-D-G ثلاث."
+     }
+    },
+    {
+     "q": {
+      "en": "Weighted directed graph: S-A 1, S-B 4, A-B 2, A-C 5, B-C 1, B-G 7, C-G 3. Run uniform-cost search from S to G.\nimport heapq\nE = {'S':[('A',1),('B',4)],'A':[('B',2),('C',5)],'B':[('C',1),('G',7)],'C':[('G',3)],'G':[]}\npq, done = [(0, 'S', ['S'])], set()\nwhile pq:\n    c, n, p = heapq.heappop(pq)\n    if n in done: continue\n    done.add(n); print(n, c)\n    if n == 'G': print(p); break\n    for m, w in E[n]: heapq.heappush(pq, (c + w, m, p + [m]))\nOutput:\nS 0\nA 1\nB 3\nC 4\nG 7\n['S', 'A', 'B', 'C', 'G']",
+      "ar": "رسم موجَّه موزون: S-A 1 وS-B 4 وA-B 2 وA-C 5 وB-C 1 وB-G 7 وC-G 3. نفّذ بحث التكلفة الموحدة من S إلى G.\nimport heapq\nE = {'S':[('A',1),('B',4)],'A':[('B',2),('C',5)],'B':[('C',1),('G',7)],'C':[('G',3)],'G':[]}\npq, done = [(0, 'S', ['S'])], set()\nwhile pq:\n    c, n, p = heapq.heappop(pq)\n    if n in done: continue\n    done.add(n); print(n, c)\n    if n == 'G': print(p); break\n    for m, w in E[n]: heapq.heappush(pq, (c + w, m, p + [m]))\nالمخرجات:\nS 0\nA 1\nB 3\nC 4\nG 7\n['S', 'A', 'B', 'C', 'G']"
+     },
+     "steps": [
+      {
+       "en": "Remove S (cost 0); add A at 1 and B at 4.",
+       "ar": "إخراج S (تكلفة 0) وإضافة A بـ 1 وB بـ 4."
+      },
+      {
+       "en": "Remove A (1); B is now reachable at $1+2=3$, better than 4; C at $1+5=6$.",
+       "ar": "إخراج A (1)؛ تصبح B بتكلفة $1+2=3$ وهي أفضل من 4؛ وC بتكلفة $1+5=6$."
+      },
+      {
+       "en": "Remove B (3); C improves to $3+1=4$; G appears at $3+7=10$ but is not removed yet.",
+       "ar": "إخراج B (3)؛ تتحسن C إلى $3+1=4$؛ وتظهر G بتكلفة $3+7=10$ دون إخراجها بعد."
+      },
+      {
+       "en": "Remove C (4); G improves to $4+3=7$. Remove G (7): goal reached.",
+       "ar": "إخراج C (4)؛ تتحسن G إلى $4+3=7$. إخراج G (7): تحقق الهدف."
+      }
+     ],
+     "ans": {
+      "en": "Path S-A-B-C-G with cost 7.",
+      "ar": "المسار S-A-B-C-G بتكلفة 7."
+     }
+    },
+    {
+     "q": {
+      "en": "A tree has branching factor $b=10$ and the goal is at depth $d=3$. How many nodes does BFS generate up to depth 3, and how many does iterative deepening generate in total?",
+      "ar": "في شجرة معامل تفرعها $b=10$ والهدف على عمق $d=3$: كم عقدة يولّد BFS حتى العمق 3، وكم عقدة يولّد التعميق التكراري إجمالًا؟"
+     },
+     "steps": [
+      {
+       "en": "BFS: $1+10+100+1000=1111$.",
+       "ar": "البحث بالعرض أولًا (BFS): $1+10+100+1000=1111$."
+      },
+      {
+       "en": "IDS generates the root 4 times (limits 0 to 3), the depth-1 nodes 3 times, depth-2 nodes 2 times, depth-3 nodes once.",
+       "ar": "يولّد IDS الجذر 4 مرات (الحدود من 0 إلى 3)، وعقد العمق 1 ثلاث مرات، وعقد العمق 2 مرتين، وعقد العمق 3 مرة."
+      },
+      {
+       "en": "Total: $4\\times1+3\\times10+2\\times100+1\\times1000=1234$.",
+       "ar": "المجموع: $4\\times1+3\\times10+2\\times100+1\\times1000=1234$."
+      },
+      {
+       "en": "Only about 11% more work than BFS, but memory drops from $O(b^d)$ to $O(bd)$.",
+       "ar": "أي أكثر من BFS بنحو 11% فقط، بينما تنخفض الذاكرة من $O(b^d)$ إلى $O(bd)$."
+      }
+     ],
+     "ans": {
+      "en": "BFS 1111 nodes; IDS 1234 nodes.",
+      "ar": "BFS: 1111 عقدة؛ IDS: 1234 عقدة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "DFS finds the shortest path because it goes deepest.",
+      "ar": "DFS يجد أقصر مسار لأنه يتعمق أكثر."
+     },
+     "cause": {
+      "en": "Depth sounds like thoroughness.",
+      "ar": "العمق يوحي بالشمول."
+     },
+     "right": {
+      "en": "DFS returns the first goal it meets, which can be a long path. Use BFS for fewest steps or UCS for least cost.",
+      "ar": "يرجع DFS أول هدف يلقاه وقد يكون مسارًا طويلًا. استعمل BFS لأقل خطوات أو UCS لأقل تكلفة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "BFS is optimal on any graph.",
+      "ar": "BFS مثالي على أي رسم."
+     },
+     "cause": {
+      "en": "BFS counts steps, and students forget that costs can differ.",
+      "ar": "BFS يعدّ الخطوات وننسى أن التكاليف قد تختلف."
+     },
+     "right": {
+      "en": "BFS is optimal only for equal step costs. In the weighted example BFS returns S-B-G with cost 11, while UCS finds cost 7.",
+      "ar": "BFS مثالي فقط عند تساوي التكاليف. في المثال الموزون يرجع BFS المسار S-B-G بتكلفة 11 بينما يجد UCS تكلفة 7."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Stop UCS as soon as the goal is generated.",
+      "ar": "نوقف UCS بمجرد توليد الهدف."
+     },
+     "cause": {
+      "en": "It feels done once the goal appears in the frontier.",
+      "ar": "نشعر بالانتهاء حين يظهر الهدف في الحافة."
+     },
+     "right": {
+      "en": "G first appeared with cost 10 but the best cost is 7. Test the goal when the node is removed from the priority queue.",
+      "ar": "ظهرت G أول مرة بتكلفة 10 بينما الأفضل 7. اختبر الهدف عند إخراج العقدة من طابور الأولوية."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Informed search: greedy and A*",
+    "ar": "البحث المستنير: الجشع وA*"
+   },
+   "idea": [
+    {
+     "en": "Informed search uses a heuristic $h(n)$, an estimate of the remaining cost from node $n$ to the nearest goal. It is extra knowledge about the problem that lets us explore promising nodes first.",
+     "ar": "يستعمل البحث المستنير دالة استدلالية (heuristic) $h(n)$ هي تقدير للتكلفة المتبقية من العقدة $n$ إلى أقرب هدف. إنها معرفة إضافية بالمسألة تسمح باستكشاف العقد الواعدة أولًا."
+    },
+    {
+     "en": "Greedy best-first search expands the node with the smallest $h$. A* expands the node with the smallest $f(n)=g(n)+h(n)$, where $g$ is the cost paid so far. Greedy looks only ahead; A* adds what has been spent.",
+     "ar": "البحث الجشع بأفضل أولًا (greedy best-first) يوسّع العقدة ذات أصغر $h$. أما A* فيوسّع العقدة ذات أصغر $f(n)=g(n)+h(n)$ حيث $g$ التكلفة المدفوعة حتى الآن. الجشع ينظر للأمام فقط وA* يضيف ما أُنفق."
+    }
+   ],
+   "rule": [
+    {
+     "en": "A heuristic is admissible if $h(n)\\le h^*(n)$ for every node, where $h^*$ is the true cheapest cost to the goal, and $h(\\text{goal})=0$. A* with an admissible heuristic returns an optimal solution in tree search.",
+     "ar": "الدالة الاستدلالية مقبولة (admissible) إذا كان $h(n)\\le h^*(n)$ لكل عقدة، حيث $h^*$ أقل تكلفة حقيقية إلى الهدف، وكان $h(\\text{goal})=0$. وA* مع دالة مقبولة يعيد حلًا مثاليًا في البحث الشجري."
+    },
+    {
+     "en": "It is consistent if $h(n)\\le c(n,n')+h(n')$ for every edge $n\\to n'$ with cost $c$. Consistent implies admissible, but not the other way. With a consistent $h$, $f$ never decreases along a path and A* with a closed list stays optimal.",
+     "ar": "وهي متسقة (consistent) إذا كان $h(n)\\le c(n,n')+h(n')$ لكل ضلع $n\\to n'$ تكلفتها $c$. الاتساق يستلزم القبول وليس العكس. ومع دالة متسقة لا تتناقص $f$ على أي مسار ويبقى A* مع القائمة المغلقة مثاليًا."
+    },
+    {
+     "en": "Bookkeeping: the open list is the frontier ordered by $f$; the closed list holds expanded nodes. Stop when the goal is removed from the open list.",
+     "ar": "إدارة القوائم: القائمة المفتوحة (open) هي الحافة مرتبة بحسب $f$، والمغلقة (closed) فيها العقد الموسَّعة. نتوقف عندما يخرج الهدف من القائمة المفتوحة."
+    }
+   ],
+   "why": [
+    {
+     "en": "Suppose $h$ is admissible and a suboptimal goal sits in the open list. Some node on the optimal path is also in the open list, and its $f$ is at most the true optimal cost, which is less than the suboptimal goal's $f$. So the optimal path's node is expanded first and the bad goal is never chosen.",
+     "ar": "لنفترض أن $h$ مقبولة وأن هدفًا غير مثالي في القائمة المفتوحة. توجد عقدة من المسار المثالي في القائمة نفسها و$f$ لها لا تزيد على التكلفة المثلى الحقيقية، وهي أقل من $f$ الهدف السيئ. فتُوسَّع عقدة المسار المثالي أولًا ولا يُختار الهدف السيئ."
+    },
+    {
+     "en": "Greedy ignores $g$, so a cheap-looking first step can lead to an expensive path.",
+     "ar": "الجشع يتجاهل $g$ فقد تقود خطوة أولى تبدو رخيصة إلى مسار مكلف."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Trace A* from S to G on graph E with heuristic h. Each line prints node, g, f.\nimport heapq\nE = {'S':[('A',3),('B',1)],'A':[('C',4),('D',3)],'B':[('D',2),('C',4)],'C':[('G',5)],'D':[('G',2)],'G':[]}\nh = {'S':3,'A':1,'B':2,'C':2,'D':0,'G':0}\nop, closed = [(h['S'], 0, 'S', ['S'])], set()\nwhile op:\n    f, g, n, p = heapq.heappop(op)\n    if n in closed: continue\n    closed.add(n); print(n, g, f)\n    if n == 'G': print(p); break\n    for m, w in E[n]: heapq.heappush(op, (g + w + h[m], g + w, m, p + [m]))\nOutput:\nS 0 3\nB 1 3\nD 3 3\nA 3 4\nG 5 5\n['S', 'B', 'D', 'G']",
+      "ar": "تتبّع A* من S إلى G على الرسم E مع الدالة h. كل سطر يطبع العقدة وg وf.\nimport heapq\nE = {'S':[('A',3),('B',1)],'A':[('C',4),('D',3)],'B':[('D',2),('C',4)],'C':[('G',5)],'D':[('G',2)],'G':[]}\nh = {'S':3,'A':1,'B':2,'C':2,'D':0,'G':0}\nop, closed = [(h['S'], 0, 'S', ['S'])], set()\nwhile op:\n    f, g, n, p = heapq.heappop(op)\n    if n in closed: continue\n    closed.add(n); print(n, g, f)\n    if n == 'G': print(p); break\n    for m, w in E[n]: heapq.heappush(op, (g + w + h[m], g + w, m, p + [m]))\nالمخرجات:\nS 0 3\nB 1 3\nD 3 3\nA 3 4\nG 5 5\n['S', 'B', 'D', 'G']"
+     },
+     "steps": [
+      {
+       "en": "Open: S (f=3). Expand S: A gets $g=3,f=4$; B gets $g=1,f=3$. Closed: S.",
+       "ar": "المفتوحة: S (f=3). نوسّع S: A فيها $g=3,f=4$؛ وB فيها $g=1,f=3$. المغلقة: S."
+      },
+      {
+       "en": "Expand B (f=3): D gets $g=3,f=3$; C gets $g=5,f=7$. Closed: S, B.",
+       "ar": "نوسّع B (f=3): D فيها $g=3,f=3$؛ وC فيها $g=5,f=7$. المغلقة: S وB."
+      },
+      {
+       "en": "Expand D (f=3): G gets $g=5,f=5$. Open now: A 4, G 5, C 7.",
+       "ar": "نوسّع D (f=3): G فيها $g=5,f=5$. المفتوحة الآن: A بـ 4 وG بـ 5 وC بـ 7."
+      },
+      {
+       "en": "Expand A (f=4): its child C would cost $3+4=7$, worse than the 5 already in the open list; D is closed. Open: G 5, C 7.",
+       "ar": "نوسّع A (f=4): ابنها C بتكلفة $3+4=7$ أسوأ من 5 الموجودة؛ وD مغلقة. المفتوحة: G بـ 5 وC بـ 7."
+      },
+      {
+       "en": "Remove G (f=5): goal. Path S-B-D-G, cost 5. Greedy by $h$ alone goes S-A-D-G with cost 8.",
+       "ar": "إخراج G (f=5): هدف. المسار S-B-D-G بتكلفة 5. أما الجشع بـ $h$ وحدها فيسلك S-A-D-G بتكلفة 8."
+      }
+     ],
+     "ans": {
+      "en": "Expansion order S, B, D, A, G; optimal path S-B-D-G with cost 5 (greedy: 8).",
+      "ar": "ترتيب التوسيع S وB وD وA وG؛ والمسار المثالي S-B-D-G بتكلفة 5 (الجشع: 8)."
+     }
+    },
+    {
+     "q": {
+      "en": "In the 8-puzzle the blank is 0. State (row by row): 1 2 3 / 4 0 6 / 7 5 8. Goal: 1 2 3 / 4 5 6 / 7 8 0. Compute the Manhattan-distance heuristic and compare with the true number of moves.",
+      "ar": "في لغز الثمانية الفراغ هو 0. الحالة (صفًا صفًا): 1 2 3 / 4 0 6 / 7 5 8. الهدف: 1 2 3 / 4 5 6 / 7 8 0. احسب الدالة الاستدلالية بمسافة مانهاتن وقارنها بعدد الحركات الحقيقي."
+     },
+     "steps": [
+      {
+       "en": "Manhattan distance of a tile is rows apart plus columns apart. Tiles 1, 2, 3, 4, 6, 7 are already home: 0 each.",
+       "ar": "مسافة مانهاتن للبلاطة هي فرق الصفوف زائد فرق الأعمدة. البلاطات 1 و2 و3 و4 و6 و7 في مكانها: صفر لكل منها."
+      },
+      {
+       "en": "Tile 5 is at row 3, column 2 but belongs at row 2, column 2: distance 1.",
+       "ar": "البلاطة 5 في الصف 3 والعمود 2 وموضعها الصف 2 والعمود 2: المسافة 1."
+      },
+      {
+       "en": "Tile 8 is at row 3, column 3 but belongs at row 3, column 2: distance 1. The blank is not counted.",
+       "ar": "البلاطة 8 في الصف 3 والعمود 3 وموضعها الصف 3 والعمود 2: المسافة 1. ولا يُحسب الفراغ."
+      },
+      {
+       "en": "So $h=2$. The real solution: slide 5 up, then slide 8 left, which is 2 moves.",
+       "ar": "إذن $h=2$. والحل الحقيقي: نزلق 5 للأعلى ثم 8 لليسار، أي حركتان."
+      },
+      {
+       "en": "Each move shifts one tile by one square, so the total distance can fall by at most 1 per move. Hence $h\\le$ true moves: admissible.",
+       "ar": "كل حركة تزيح بلاطة واحدة مربعًا واحدًا، فلا ينقص المجموع أكثر من 1 في الحركة. إذن $h\\le$ عدد الحركات الحقيقي: دالة مقبولة."
+      }
+     ],
+     "ans": {
+      "en": "$h=2$, equal to the true 2 moves; the heuristic is admissible.",
+      "ar": "$h=2$ وتساوي الحركتين الحقيقيتين؛ الدالة مقبولة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Greedy best-first search is optimal because it always follows the best-looking node.",
+      "ar": "البحث الجشع مثالي لأنه يتبع دائمًا العقدة الأفضل ظاهريًا."
+     },
+     "cause": {
+      "en": "The name best-first sounds like a guarantee.",
+      "ar": "اسم أفضل-أولًا يوحي بالضمان."
+     },
+     "right": {
+      "en": "Greedy ignores the cost already paid. In the example it returns cost 8 while A* finds 5.",
+      "ar": "الجشع يتجاهل التكلفة المدفوعة. في المثال يعيد 8 بينما يجد A* التكلفة 5."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Stop A* when the goal is first added to the open list.",
+      "ar": "نوقف A* عندما يُضاف الهدف أول مرة إلى المفتوحة."
+     },
+     "cause": {
+      "en": "Same shortcut as in uniform-cost search.",
+      "ar": "الاختصار نفسه الموجود في بحث التكلفة الموحدة."
+     },
+     "right": {
+      "en": "Stop only when the goal is removed. In the example G enters the open list with $f=5$ while A (f=4) is still unexpanded, which could in principle lead to something cheaper.",
+      "ar": "نتوقف فقط عند إخراج الهدف. في المثال تدخل G بـ $f=5$ بينما A (f=4) لم تُوسَّع بعد وقد تقود نظريًا إلى ما هو أرخص."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Any heuristic that is a good guess keeps A* optimal.",
+      "ar": "أي دالة تقدير جيدة تُبقي A* مثاليًا."
+     },
+     "cause": {
+      "en": "Students value accuracy and forget the safety condition.",
+      "ar": "ينظر الطلاب إلى الدقة وينسون شرط الأمان."
+     },
+     "right": {
+      "en": "If $h$ overestimates even once, A* can skip the optimal path. Admissibility (never overestimate) is the condition that matters.",
+      "ar": "إذا بالغت $h$ في التقدير ولو مرة، قد يتجاوز A* المسار الأمثل. والمهم هو القبول (عدم المبالغة)."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Adversarial search: minimax and alpha-beta",
+    "ar": "البحث التنافسي: Minimax وألفا-بيتا"
+   },
+   "idea": [
+    {
+     "en": "In a two-player, turn-taking game with perfect information and opposite goals (zero-sum), one player, MAX, wants a high score and the other, MIN, wants a low score. The game tree shows every move; leaves carry the final utility for MAX.",
+     "ar": "في لعبة بين لاعبين بالتناوب ومعلومات كاملة وأهداف متعاكسة (مجموعها صفر) يريد اللاعب MAX نتيجة عالية ويريد MIN نتيجة منخفضة. تعرض شجرة اللعبة كل الحركات، وتحمل الأوراق المنفعة النهائية للاعب MAX."
+    },
+    {
+     "en": "Minimax assumes the opponent plays perfectly. Alpha-beta pruning gives the same answer while skipping branches that cannot matter.",
+     "ar": "تفترض خوارزمية Minimax (ميني ماكس) أن الخصم يلعب بإتقان. وتعطي طريقة ألفا-بيتا (alpha-beta pruning) الجواب نفسه مع تجاهل الفروع التي لا يمكن أن تؤثر."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Minimax value: a leaf has its utility; a MAX node takes the maximum of its children; a MIN node takes the minimum. The root value is the best result MAX can force against best play. Time $O(b^m)$, space $O(bm)$.",
+     "ar": "قيمة Minimax: للورقة منفعتها؛ وعقدة MAX تأخذ أكبر قيم أبنائها؛ وعقدة MIN تأخذ أصغرها. قيمة الجذر هي أفضل نتيجة يضمنها MAX ضد أفضل لعب. الزمن $O(b^m)$ والذاكرة $O(bm)$."
+    },
+    {
+     "en": "Alpha-beta keeps $\\alpha$, the best value MAX can already guarantee on the path, and $\\beta$, the best for MIN. Search the children left to right and stop exploring a node's remaining children as soon as $\\alpha\\ge\\beta$. With perfect ordering it visits about $b^{m/2}$ leaves.",
+     "ar": "تحتفظ ألفا-بيتا بقيمتين: $\\alpha$ أفضل قيمة يضمنها MAX حتى الآن على المسار، و$\\beta$ أفضل قيمة يضمنها MIN. نبحث الأبناء من اليسار إلى اليمين، ونتوقف عن بقية أبناء العقدة حالما $\\alpha\\ge\\beta$. ومع الترتيب المثالي تزور نحو $b^{m/2}$ ورقة."
+    }
+   ],
+   "why": [
+    {
+     "en": "Say MAX already has a move worth 5. Now it explores another move and MIN finds a reply worth 2 there. MIN would choose that reply or something even lower, so this move is worth at most 2 to MAX and MAX will never pick it. The remaining replies cannot change the root, so we skip them.",
+     "ar": "لنفترض أن MAX لديه حركة قيمتها 5. ثم يستكشف حركة أخرى فيجد MIN ردًا قيمته 2. سيختار MIN هذا الرد أو أقل، فقيمة الحركة لا تزيد على 2 وMAX لن يختارها. بقية الردود لا تغيّر الجذر فنتجاوزها."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Game tree: MAX at the root, MIN at depth 1, MAX at depth 2, leaves left to right: 3, 5, 6, 9, 1, 2, 0, -1 (two leaves under each depth-2 node, two depth-2 nodes under each MIN node). Find the minimax value.",
+      "ar": "شجرة لعبة: MAX في الجذر وMIN في العمق 1 وMAX في العمق 2، والأوراق من اليسار: 3 و5 و6 و9 و1 و2 و0 و-1 (ورقتان تحت كل عقدة عمق 2، وعقدتا عمق 2 تحت كل MIN). أوجد قيمة Minimax."
+     },
+     "steps": [
+      {
+       "en": "The four MAX nodes at depth 2 take the maximum of their leaf pairs: $\\max(3,5)=5$, $\\max(6,9)=9$, $\\max(1,2)=2$, $\\max(0,-1)=0$.",
+       "ar": "عقد MAX الأربع في العمق 2 تأخذ أكبر ورقتين: $\\max(3,5)=5$ و$\\max(6,9)=9$ و$\\max(1,2)=2$ و$\\max(0,-1)=0$."
+      },
+      {
+       "en": "The two MIN nodes take the minimum: $\\min(5,9)=5$ and $\\min(2,0)=0$.",
+       "ar": "عقدتا MIN تأخذان الأصغر: $\\min(5,9)=5$ و$\\min(2,0)=0$."
+      },
+      {
+       "en": "The root MAX takes $\\max(5,0)=5$: MAX should play the left move.",
+       "ar": "الجذر MAX يأخذ $\\max(5,0)=5$: على MAX أن يلعب الحركة اليسرى."
+      }
+     ],
+     "ans": {
+      "en": "Minimax value 5, via the left subtree.",
+      "ar": "قيمة Minimax هي 5 عبر الفرع الأيسر."
+     }
+    },
+    {
+     "q": {
+      "en": "Run alpha-beta on the same tree, left to right. Which leaves are evaluated and how many?\nimport math\ncnt = 0\ndef ab(t, mx, a=-math.inf, b=math.inf):\n    global cnt\n    if not isinstance(t, list): cnt += 1; return t\n    v = -math.inf if mx else math.inf\n    for c in t:\n        r = ab(c, not mx, a, b)\n        v, a, b = (max(v, r), max(a, r), b) if mx else (min(v, r), a, min(b, r))\n        if a >= b: break\n    return v\nprint(ab([[[3,5],[6,9]],[[1,2],[0,-1]]], True), cnt)\nOutput:\n5 5",
+      "ar": "نفّذ ألفا-بيتا على الشجرة نفسها من اليسار إلى اليمين. أي الأوراق تُقيَّم وكم عددها؟\nimport math\ncnt = 0\ndef ab(t, mx, a=-math.inf, b=math.inf):\n    global cnt\n    if not isinstance(t, list): cnt += 1; return t\n    v = -math.inf if mx else math.inf\n    for c in t:\n        r = ab(c, not mx, a, b)\n        v, a, b = (max(v, r), max(a, r), b) if mx else (min(v, r), a, min(b, r))\n        if a >= b: break\n    return v\nprint(ab([[[3,5],[6,9]],[[1,2],[0,-1]]], True), cnt)\nالمخرجات:\n5 5"
+     },
+     "steps": [
+      {
+       "en": "Left MIN node, first MAX child: leaves 3 and 5 are both evaluated, value 5. Now $\\beta=5$ for the MIN node.",
+       "ar": "عقدة MIN اليسرى، ابنها MAX الأول: تُقيَّم الورقتان 3 و5، القيمة 5. فيصبح $\\beta=5$ لعقدة MIN."
+      },
+      {
+       "en": "Second MAX child: leaf 6 is evaluated; $6\\ge\\beta=5$, so MIN would never allow it. Leaf 9 is pruned. MIN value is 5, so the root gets $\\alpha=5$.",
+       "ar": "ابن MAX الثاني: تُقيَّم الورقة 6؛ و$6\\ge\\beta=5$ فلن يسمح MIN بذلك. تُقلَّم الورقة 9. قيمة MIN هي 5 فيأخذ الجذر $\\alpha=5$."
+      },
+      {
+       "en": "Right MIN node: first MAX child evaluates leaves 1 and 2, value 2. Since $2\\le\\alpha=5$, the whole second MAX child (leaves 0 and -1) is pruned.",
+       "ar": "عقدة MIN اليمنى: يقيّم ابن MAX الأول الورقتين 1 و2 بقيمة 2. وبما أن $2\\le\\alpha=5$ يُقلَّم ابن MAX الثاني كله (الورقتان 0 و-1)."
+      },
+      {
+       "en": "Evaluated leaves: 3, 5, 6, 1, 2, which is 5 of 8. The root value is still 5.",
+       "ar": "الأوراق المقيَّمة: 3, 5, 6, 1, 2 أي 5 من 8. وقيمة الجذر ما زالت 5."
+      }
+     ],
+     "ans": {
+      "en": "5 leaves evaluated (3, 5, 6, 1, 2); 3 pruned; value 5.",
+      "ar": "تُقيَّم 5 أوراق (3 و5 و6 و1 و2)؛ وتُقلَّم 3؛ والقيمة 5."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Alpha-beta can give a different root value from minimax when it prunes.",
+      "ar": "ألفا-بيتا قد تعطي قيمة جذر مختلفة عن Minimax حين تقلّم فروعًا."
+     },
+     "cause": {
+      "en": "Pruning sounds like losing information.",
+      "ar": "التقليم يبدو كخسارة معلومات."
+     },
+     "right": {
+      "en": "Pruning only removes branches that provably cannot change the root. The value is always identical; only the work shrinks.",
+      "ar": "التقليم يزيل فقط فروعًا ثبت أنها لا تغيّر الجذر. القيمة متطابقة دائمًا وينقص العمل فقط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Alpha-beta prunes the same amount whatever the move order.",
+      "ar": "ألفا-بيتا تقلّم المقدار نفسه أيًّا كان ترتيب الحركات."
+     },
+     "cause": {
+      "en": "We think of the tree as fixed.",
+      "ar": "نتصور الشجرة ثابتة."
+     },
+     "right": {
+      "en": "Order matters. For leaves 3,12,8 | 2,4,6 | 14,5,2 under three MIN nodes, 7 of 9 leaves are evaluated; with the groups reordered as 2,4,6 | 3,12,8 | 14,5,2 all 9 are, because no branch is cut: the first leaf of the second group (3) is above the bound 2, and the third group is cut only at its last leaf.",
+      "ar": "الترتيب مهم. للأوراق 3,12,8 | 2,4,6 | 14,5,2 تحت ثلاث عقد MIN تُقيَّم 7 من 9؛ وإذا أُعيد ترتيب المجموعات إلى 2,4,6 | 3,12,8 | 14,5,2 تُقيَّم الـ 9 كلها لأنه لا يُقلَّم أي فرع: أول ورقة في المجموعة الثانية (3) أعلى من الحد 2، ولا يحدث القطع في الثالثة إلا عند ورقتها الأخيرة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "At a MAX node prune when a child value is at most $\\alpha$.",
+      "ar": "في عقدة MAX نقلّم عندما تكون قيمة الابن أقل من أو تساوي $\\alpha$."
+     },
+     "cause": {
+      "en": "Mixing which bound each player uses.",
+      "ar": "الخلط بين الحد الذي يستعمله كل لاعب."
+     },
+     "right": {
+      "en": "A MAX node raises $\\alpha$ and cuts when $\\alpha\\ge\\beta$ (a child is too good, MIN above will avoid this node). A MIN node lowers $\\beta$ and cuts when $\\beta\\le\\alpha$.",
+      "ar": "عقدة MAX ترفع $\\alpha$ وتقطع عندما $\\alpha\\ge\\beta$ (ابن جيد أكثر من اللازم فسيتجنب MIN الأعلى هذه العقدة). وعقدة MIN تخفض $\\beta$ وتقطع عندما $\\beta\\le\\alpha$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Constraint satisfaction and local search",
+    "ar": "مسائل القيود والبحث المحلي"
+   },
+   "idea": [
+    {
+     "en": "A constraint satisfaction problem (CSP) has variables, a domain of values for each, and constraints between variables. A solution assigns every variable a value so that no constraint is broken. Map colouring, timetables and Sudoku are CSPs.",
+     "ar": "مسألة إشباع القيود (CSP) لها متغيرات ومجال قيم لكل متغير وقيود بين المتغيرات. الحل يعطي كل متغير قيمة دون كسر أي قيد. تلوين الخرائط والجداول الدراسية وسودوكو أمثلة عليها."
+    },
+    {
+     "en": "Backtracking is depth-first search that assigns one variable at a time and undoes a choice when it leads to a dead end. Forward checking improves it. Local search takes a different view: start from a complete (maybe bad) state and improve it step by step.",
+     "ar": "التراجع (backtracking) بحث بالعمق يسند متغيرًا واحدًا في كل مرة ويلغي الاختيار عند الوصول إلى طريق مسدود. ويحسّنه الفحص الأمامي (forward checking). أما البحث المحلي (local search) فله رؤية مختلفة: نبدأ من حالة كاملة (قد تكون سيئة) ونحسّنها خطوة بخطوة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Backtracking: pick an unassigned variable, try each value that breaks no constraint with the assigned variables, recurse, and undo when no value works. Forward checking: after assigning a variable, delete conflicting values from the domains of its neighbours; if any domain becomes empty, backtrack at once. Helpful orderings: smallest domain first (MRV).",
+     "ar": "التراجع: اختر متغيرًا غير مُسند، وجرّب كل قيمة لا تخالف قيود المتغيرات المُسندة، ثم تابع؛ وإذا لم تصلح أي قيمة فتراجع. الفحص الأمامي: بعد إسناد متغير احذف القيم المتعارضة من مجالات جيرانه، وإذا فرغ مجال فتراجع فورًا. ومن الترتيبات المفيدة اختيار المتغير الأصغر مجالًا أولًا (MRV)."
+    },
+    {
+     "en": "Hill climbing: move to the best neighbour; stop when none is better. It can stop at a local maximum or a plateau; random restarts help. Simulated annealing: a worse move with change $\\Delta E<0$ is accepted with probability $e^{\\Delta E/T}$, and the temperature $T$ is lowered over time.",
+     "ar": "تسلق التل (hill climbing): انتقل إلى أفضل جار وتوقف إذا لم يوجد أفضل. قد يتوقف عند قمة محلية أو سهل مستو، وتفيد إعادة البدء العشوائي. التبريد المحاكى (simulated annealing): تُقبل حركة أسوأ تغيّرها $\\Delta E<0$ باحتمال $e^{\\Delta E/T}$ ويُخفَّض $T$ مع الزمن."
+    }
+   ],
+   "why": [
+    {
+     "en": "Backtracking discards a whole subtree the moment a constraint fails, instead of testing complete assignments. Forward checking sees dead ends earlier. Local search keeps only the current state, so it fits huge problems; annealing escapes local maxima because early on, with high $T$, bad moves are often accepted, and later it behaves like hill climbing.",
+     "ar": "يتخلص التراجع من شجرة فرعية كاملة بمجرد فشل قيد بدل اختبار إسنادات كاملة. ويكشف الفحص الأمامي الطرق المسدودة مبكرًا. ويحفظ البحث المحلي الحالة الحالية فقط فيناسب المسائل الضخمة؛ ويتجاوز التبريد القمم المحلية لأن الحركات السيئة تُقبل كثيرًا في البداية عند $T$ العالية، ثم يشبه لاحقًا تسلق التل."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Colour V1..V5 (1..5 in the code) with r, g, b. Edges E are neighbours; V4 may only be r or g, V5 only r. Solve by backtracking in order V1..V5, values r, g, b.\nE = [(1,2),(1,3),(2,3),(2,4),(3,4),(4,5)]\nD = {1:'rgb', 2:'rgb', 3:'rgb', 4:'rg', 5:'r'}\ndef ok(v, c, a):\n    return all(a.get(u if w == v else w) != c for u, w in E if v in (u, w))\ndef bt(a):\n    if len(a) == 5: return a\n    v = len(a) + 1\n    for c in D[v]:\n        if ok(v, c, a):\n            r = bt(a | {v: c})\n            if r: return r\nprint(bt({}))\nOutput:\n{1: 'g', 2: 'r', 3: 'b', 4: 'g', 5: 'r'}",
+      "ar": "لوّن V1..V5 (1..5 في الشيفرة) بالألوان r وg وb. الأضلاع E هي الجيران؛ وV4 إما r أو g فقط، وV5 هي r حصرًا. حلّ بالتراجع بالترتيب V1..V5 والقيم r ثم g ثم b.\nE = [(1,2),(1,3),(2,3),(2,4),(3,4),(4,5)]\nD = {1:'rgb', 2:'rgb', 3:'rgb', 4:'rg', 5:'r'}\ndef ok(v, c, a):\n    return all(a.get(u if w == v else w) != c for u, w in E if v in (u, w))\ndef bt(a):\n    if len(a) == 5: return a\n    v = len(a) + 1\n    for c in D[v]:\n        if ok(v, c, a):\n            r = bt(a | {v: c})\n            if r: return r\nprint(bt({}))\nالمخرجات:\n{1: 'g', 2: 'r', 3: 'b', 4: 'g', 5: 'r'}"
+     },
+     "steps": [
+      {
+       "en": "V1=r. V2: r clashes with V1, so V2=g. V3: r and g clash, so V3=b. V4: r is allowed (V2=g, V3=b). V5 must be r but V4=r: dead end.",
+       "ar": "V1=r. V2: القيمة r تتعارض مع V1 فنختار V2=g. V3: القيمتان r وg متعارضتان فنختار V3=b. V4: القيمة r مسموحة (V2=g وV3=b). V5 يجب أن تكون r لكن V4=r: طريق مسدود."
+      },
+      {
+       "en": "Back to V4: g clashes with V2=g, no value left. Back to V3: b was its last value. Back to V2: try b.",
+       "ar": "نرجع إلى V4: القيمة g تتعارض مع V2=g ولا قيمة أخرى. نرجع إلى V3: كانت b آخر قيمة. نرجع إلى V2: نجرّب b."
+      },
+      {
+       "en": "V2=b gives V3=g, V4=r, and again V5 clashes; V4=g clashes with V3=g; V3=b clashes with V2=b. V2 has no values left.",
+       "ar": "V2=b يعطي V3=g وV4=r ومرة أخرى تتعارض V5؛ والقيمة V4=g تتعارض مع V3=g؛ وV3=b تتعارض مع V2=b. لا قيمة أخرى لـ V2."
+      },
+      {
+       "en": "Back to V1: try g. Then V2=r, V3=b (r and g are taken by neighbours), V4=g (r clashes with V2), V5=r fits.",
+       "ar": "نرجع إلى V1 ونجرّب g. ثم V2=r وV3=b (القيمتان r وg محجوزتان للجيران) وV4=g (القيمة r تتعارض مع V2) وV5=r مناسبة."
+      },
+      {
+       "en": "In total we examined 24 candidate values, and 12 of them were accepted. The root cause was V1=r: it forced V4=r, which V5 cannot tolerate.",
+       "ar": "فحصنا 24 قيمة مرشحة إجمالًا وقُبلت منها 12. وكان السبب الجذري V1=r لأنه أجبر V4=r الذي لا تتحمله V5."
+      }
+     ],
+     "ans": {
+      "en": "V1=g, V2=r, V3=b, V4=g, V5=r.",
+      "ar": "V1=g وV2=r وV3=b وV4=g وV5=r."
+     }
+    },
+    {
+     "q": {
+      "en": "On the same CSP, show forward checking after V1=r, then V2=g, V3=b, V4=r. Initial domains: V1,V2,V3 {r,g,b}; V4 {r,g}; V5 {r}.",
+      "ar": "على المسألة نفسها بيّن الفحص الأمامي بعد V1=r ثم V2=g ثم V3=b ثم V4=r. المجالات الأولية: V1 وV2 وV3 {r,g,b}؛ V4 {r,g}؛ V5 {r}."
+     },
+     "steps": [
+      {
+       "en": "After V1=r: remove r from neighbours V2 and V3. Domains: V2 {g,b}, V3 {g,b}, V4 {r,g}, V5 {r}.",
+       "ar": "بعد V1=r: نحذف r من الجارتين V2 وV3. المجالات: V2 {g,b} وV3 {g,b} وV4 {r,g} وV5 {r}."
+      },
+      {
+       "en": "After V2=g: remove g from V3 and V4. Now V3 {b} and V4 {r}, each with a single value left.",
+       "ar": "بعد V2=g: نحذف g من V3 وV4. فيصبح V3 {b} وV4 {r} ولكل منهما قيمة واحدة."
+      },
+      {
+       "en": "After V3=b: V4 has no b, so nothing changes.",
+       "ar": "بعد V3=b: لا تحتوي V4 على b فلا يتغير شيء."
+      },
+      {
+       "en": "After V4=r: remove r from V5. Its domain becomes empty, so forward checking fails immediately, without trying V5.",
+       "ar": "بعد V4=r: نحذف r من V5 فيصبح مجالها فارغًا، فيفشل الفحص الأمامي فورًا دون تجربة V5."
+      },
+      {
+       "en": "Plain backtracking only found this when it reached V5. On big problems the early detection prunes much more.",
+       "ar": "أما التراجع البسيط فلم يكتشف ذلك إلا عند الوصول إلى V5. وفي المسائل الكبيرة يقلّم الكشف المبكر أكثر بكثير."
+      }
+     ],
+     "ans": {
+      "en": "Domain of V5 becomes empty right after V4=r, so we backtrack at once.",
+      "ar": "يفرغ مجال V5 مباشرة بعد V4=r فنتراجع فورًا."
+     }
+    },
+    {
+     "q": {
+      "en": "Objective values on positions 0..9: [1, 3, 2, 1, 4, 6, 9, 5, 2, 0]. Moves go to position $i-1$ or $i+1$. Run hill climbing (maximise) from position 0, and from position 8. Then give the probability that annealing accepts the move 3 to 2 (position 1 to 2) at $T=2$.",
+      "ar": "قيم الدالة على المواضع 0..9: [1, 3, 2, 1, 4, 6, 9, 5, 2, 0]. الحركات إلى الموضع $i-1$ أو $i+1$. نفّذ تسلق التل (تعظيم) من الموضع 0 ومن الموضع 8. ثم أوجد احتمال أن يقبل التبريد الحركة من 3 إلى 2 (من الموضع 1 إلى 2) عند $T=2$."
+     },
+     "steps": [
+      {
+       "en": "From 0 (value 1): neighbour 1 has value 3, move. From 1: the neighbour values are 1 and 2, both lower than 3. Stop at position 1 with value 3: path [0, 1].",
+       "ar": "من 0 (القيمة 1): الجار 1 قيمته 3 فننتقل. من 1: الجاران قيمتاهما 1 و2 وكلتاهما أقل من 3. نتوقف عند الموضع 1 بقيمة 3: المسار [0, 1]."
+      },
+      {
+       "en": "From 8 (value 2): neighbours have values 5 and 0, go to 7; then to 6 (value 9). Both neighbours of 6 are lower, stop: path [8, 7, 6].",
+       "ar": "من 8 (القيمة 2): للجارين القيمتان 5 و0 فننتقل إلى 7؛ ثم إلى 6 (القيمة 9). جارا 6 أقل منها فنتوقف: المسار [8, 7, 6]."
+      },
+      {
+       "en": "The global maximum is 9 at position 6. The run from 0 got stuck on a local maximum.",
+       "ar": "القيمة العظمى العامة هي 9 عند الموضع 6. أما التشغيل من 0 فعلق في قمة محلية."
+      },
+      {
+       "en": "Annealing: $\\Delta E=2-3=-1$, so $p=e^{-1/2}=0.6065$ at $T=2$. At $T=0.5$ it would be $e^{-2}=0.1353$.",
+       "ar": "التبريد: $\\Delta E=2-3=-1$ إذن $p=e^{-1/2}=0.6065$ عند $T=2$. وعند $T=0.5$ تكون $e^{-2}=0.1353$."
+      }
+     ],
+     "ans": {
+      "en": "From 0: stuck at value 3 (local max). From 8: reaches 9 (global). $p=0.6065$.",
+      "ar": "من 0: يعلق عند القيمة 3 (قمة محلية). من 8: يصل إلى 9 (عامة). $p=0.6065$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Hill climbing always finds the best solution.",
+      "ar": "تسلق التل يجد دائمًا أفضل حل."
+     },
+     "cause": {
+      "en": "It improves every step, so it seems it must reach the top.",
+      "ar": "يتحسن في كل خطوة فيبدو أنه سيبلغ القمة."
+     },
+     "right": {
+      "en": "It stops at the first peak it reaches, which may be local. Use random restarts or annealing.",
+      "ar": "يتوقف عند أول قمة يبلغها وقد تكون محلية. استعمل إعادة البدء العشوائي أو التبريد."
+     }
+    },
+    {
+     "wrong": {
+      "en": "In annealing the chance of accepting a worse move grows as $T$ falls.",
+      "ar": "في التبريد يزيد احتمال قبول حركة أسوأ كلما انخفضت $T$."
+     },
+     "cause": {
+      "en": "The sign in $e^{\\Delta E/T}$ is misread.",
+      "ar": "يُساء فهم الإشارة في $e^{\\Delta E/T}$."
+     },
+     "right": {
+      "en": "With $\\Delta E<0$, a smaller $T$ makes the exponent more negative, so the probability falls: 0.6065 at $T=2$ for $\\Delta E=-1$ and 0.1353 at $T=0.5$.",
+      "ar": "مع $\\Delta E<0$ يجعل انخفاض $T$ الأس أكثر سالبية فيقل الاحتمال: 0.6065 عند $T=2$ لـ $\\Delta E=-1$ و0.1353 عند $T=0.5$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forward checking tests all constraints in the whole problem after every assignment.",
+      "ar": "الفحص الأمامي يختبر كل قيود المسألة بعد كل إسناد."
+     },
+     "cause": {
+      "en": "The name suggests a global check.",
+      "ar": "الاسم يوحي بفحص شامل."
+     },
+     "right": {
+      "en": "It only prunes the domains of the neighbours of the variable just assigned. Stronger checks (arc consistency) cost more.",
+      "ar": "يقلّم فقط مجالات جيران المتغير الذي أُسند للتو. أما الفحوص الأقوى (اتساق الأقواس) فتكلف أكثر."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Knowledge representation and logic",
+    "ar": "تمثيل المعرفة والمنطق"
+   },
+   "idea": [
+    {
+     "en": "A knowledge-based agent stores facts and rules in a knowledge base (KB) written in a formal language, and uses inference to derive new facts. Logic gives the language an exact meaning, so conclusions can be checked.",
+     "ar": "يخزّن الوكيل القائم على المعرفة حقائق وقواعد في قاعدة معرفة (KB) مكتوبة بلغة صورية، ويستعمل الاستدلال (inference) لاشتقاق حقائق جديدة. والمنطق يعطي اللغة معنى دقيقًا فيمكن التحقق من النتائج."
+    },
+    {
+     "en": "Propositional logic uses symbols such as $P,Q$ that are true or false, joined by $\\neg$ (not), $\\wedge$ (and), $\\vee$ (or), $\\to$ (implies), $\\leftrightarrow$ (iff). A model is one assignment of true/false to all symbols. KB entails $\\alpha$, written $KB\\models\\alpha$, if $\\alpha$ is true in every model where KB is true.",
+     "ar": "يستعمل المنطق القضوي (propositional logic) رموزًا مثل $P,Q$ قيمتها صواب أو خطأ وتُربط بـ $\\neg$ (نفي) و$\\wedge$ (و) و$\\vee$ (أو) و$\\to$ (يستلزم) و$\\leftrightarrow$ (إذا وفقط إذا). النموذج (model) هو إسناد صواب/خطأ لكل الرموز. وتستلزم KB العبارة $\\alpha$ ويُكتب $KB\\models\\alpha$ إذا كانت $\\alpha$ صحيحة في كل نموذج تصح فيه KB."
+    }
+   ],
+   "rule": [
+    {
+     "en": "$P\\to Q$ is false only when $P$ is true and $Q$ is false; it equals $\\neg P\\vee Q$. Truth-table inference lists all $2^n$ models and checks entailment directly.",
+     "ar": "العبارة $P\\to Q$ خاطئة فقط عندما تكون $P$ صحيحة و$Q$ خاطئة، وتساوي $\\neg P\\vee Q$. والاستدلال بجدول الحقيقة يسرد كل النماذج $2^n$ ويفحص الاستلزام مباشرة."
+    },
+    {
+     "en": "Resolution works on clauses (ORs of literals). Two clauses with a literal and its complement combine: from $(\\neg P\\vee Q)$ and $(P)$ get $(Q)$. To prove $KB\\models\\alpha$, add $\\neg\\alpha$ to the clauses and derive the empty clause; this is sound and complete for propositional logic.",
+     "ar": "يعمل التحليل (resolution) على العبارات (clauses)، وكل عبارة هي «أو» بين حرفيات (literals). عبارتان فيهما حرفية ونفيها تندمجان: من $(\\neg P\\vee Q)$ و$(P)$ نحصل على $(Q)$. ولإثبات $KB\\models\\alpha$ نضيف $\\neg\\alpha$ ونشتق العبارة الفارغة؛ وهذه الطريقة سليمة وكاملة في المنطق القضوي."
+    },
+    {
+     "en": "A Horn clause has at most one positive literal; a definite clause reads $A_1\\wedge\\dots\\wedge A_k\\to B$. Forward chaining starts from known facts and fires any rule whose premises are all known, until nothing new appears. For Horn KBs it is complete and fast.",
+     "ar": "عبارة هورن (Horn clause) فيها حرفية موجبة واحدة على الأكثر؛ والعبارة المحددة تُكتب $A_1\\wedge\\dots\\wedge A_k\\to B$. التسلسل الأمامي (forward chaining) يبدأ من الحقائق المعروفة ويُطلق كل قاعدة مقدماتها معروفة حتى لا يظهر جديد. وهو كامل وسريع لقواعد هورن."
+    }
+   ],
+   "why": [
+    {
+     "en": "Entailment is defined by models, but checking them all costs $2^n$. Resolution and chaining are syntactic steps that never leave the truth: each step is valid in every model of the KB. Refutation works because $KB\\wedge\\neg\\alpha$ has no model exactly when $KB\\models\\alpha$.",
+     "ar": "الاستلزام معرَّف بالنماذج لكن فحصها كلها يكلف $2^n$. والتحليل والتسلسل خطوات شكلية لا تخرج عن الصواب: كل خطوة صحيحة في كل نموذج للـ KB. ويعمل الدحض لأن $KB\\wedge\\neg\\alpha$ لا نموذج لها تمامًا عندما $KB\\models\\alpha$."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Does the knowledge base $(P\\to Q)\\wedge P$ entail $Q$? Use a truth table. The code prints P, Q, KB, Q.\nfrom itertools import product\nfor P, Q in product([True, False], repeat=2):\n    kb = ((not P) or Q) and P\n    print(P, Q, kb, Q)\nOutput:\nTrue True True True\nTrue False False False\nFalse True False True\nFalse False False False",
+      "ar": "هل تستلزم قاعدة المعرفة $(P\\to Q)\\wedge P$ العبارة $Q$؟ استعمل جدول الحقيقة. تطبع الشيفرة P وQ وKB وQ.\nfrom itertools import product\nfor P, Q in product([True, False], repeat=2):\n    kb = ((not P) or Q) and P\n    print(P, Q, kb, Q)\nالمخرجات:\nTrue True True True\nTrue False False False\nFalse True False True\nFalse False False False"
+     },
+     "steps": [
+      {
+       "en": "Four models. In P true, Q true: $P\\to Q$ is true and $P$ is true, so KB is true and $Q$ is true.",
+       "ar": "أربعة نماذج. عند P صواب وQ صواب: $P\\to Q$ صحيحة وP صحيحة فالـ KB صحيحة وQ صحيحة."
+      },
+      {
+       "en": "P true, Q false: $P\\to Q$ is false, so KB is false. The two models with P false make KB false because the conjunct $P$ fails.",
+       "ar": "عند P صواب وQ خطأ: $P\\to Q$ خاطئة فـ KB خاطئة. ونموذجا P خطأ يجعلان KB خاطئة لأن الطرف $P$ يفشل."
+      },
+      {
+       "en": "KB is true in exactly one model, and $Q$ is true there. So $KB\\models Q$. This is modus ponens.",
+       "ar": "الـ KB صحيحة في نموذج واحد فقط وQ صحيحة فيه. إذن $KB\\models Q$. وهذه قاعدة إثبات المقدَّم (modus ponens)."
+      }
+     ],
+     "ans": {
+      "en": "Yes, $KB\\models Q$: the only model of KB makes $Q$ true.",
+      "ar": "نعم، $KB\\models Q$: النموذج الوحيد للـ KB يجعل $Q$ صحيحة."
+     }
+    },
+    {
+     "q": {
+      "en": "KB: $P\\to Q$, $Q\\to R$, $P$. Prove $R$ by resolution.",
+      "ar": "KB: $P\\to Q$ و$Q\\to R$ و$P$. أثبت $R$ بالتحليل."
+     },
+     "steps": [
+      {
+       "en": "Convert to clauses: $(\\neg P\\vee Q)$, $(\\neg Q\\vee R)$, $(P)$.",
+       "ar": "نحوّل إلى عبارات: $(\\neg P\\vee Q)$ و$(\\neg Q\\vee R)$ و$(P)$."
+      },
+      {
+       "en": "Add the negated goal: $(\\neg R)$.",
+       "ar": "نضيف نفي الهدف: $(\\neg R)$."
+      },
+      {
+       "en": "Resolve $(P)$ with $(\\neg P\\vee Q)$: get $(Q)$.",
+       "ar": "نحلّل $(P)$ مع $(\\neg P\\vee Q)$: نحصل على $(Q)$."
+      },
+      {
+       "en": "Resolve $(Q)$ with $(\\neg Q\\vee R)$: get $(R)$.",
+       "ar": "نحلّل $(Q)$ مع $(\\neg Q\\vee R)$: نحصل على $(R)$."
+      },
+      {
+       "en": "Resolve $(R)$ with $(\\neg R)$: the empty clause, a contradiction. So $KB\\wedge\\neg R$ is unsatisfiable and $KB\\models R$.",
+       "ar": "نحلّل $(R)$ مع $(\\neg R)$: العبارة الفارغة وهي تناقض. إذن $KB\\wedge\\neg R$ غير قابلة للتحقق و$KB\\models R$."
+      }
+     ],
+     "ans": {
+      "en": "Proved: the empty clause is derived.",
+      "ar": "تم الإثبات: اشتُقت العبارة الفارغة."
+     }
+    },
+    {
+     "q": {
+      "en": "Rules: $A\\wedge B\\to C$; $C\\wedge E\\to D$; $D\\to F$; $G\\wedge A\\to H$. Facts: A, B, E. Use forward chaining. Is F derived? Is H?",
+      "ar": "القواعد: $A\\wedge B\\to C$؛ $C\\wedge E\\to D$؛ $D\\to F$؛ $G\\wedge A\\to H$. الحقائق: A وB وE. استعمل التسلسل الأمامي. هل تُشتق F؟ وهل تُشتق H؟"
+     },
+     "steps": [
+      {
+       "en": "Known: A, B, E. Rule 1 has A and B, so add C.",
+       "ar": "المعروف: A وB وE. القاعدة 1 مقدماتها A وB فنضيف C."
+      },
+      {
+       "en": "Rule 2 has C and E, so add D.",
+       "ar": "القاعدة 2 مقدماتها C وE فنضيف D."
+      },
+      {
+       "en": "Rule 3 has D, so add F.",
+       "ar": "القاعدة 3 مقدمتها D فنضيف F."
+      },
+      {
+       "en": "Rule 4 needs G, which is neither a fact nor derived, so it never fires. Nothing new: stop.",
+       "ar": "القاعدة 4 تحتاج G وهي ليست حقيقة ولا مشتقة فلا تُطلق أبدًا. لا جديد: نتوقف."
+      },
+      {
+       "en": "Derived set: A, B, E, C, D, F.",
+       "ar": "المجموعة المشتقة: A, B, E, C, D, F."
+      }
+     ],
+     "ans": {
+      "en": "F is derived; H is not.",
+      "ar": "تُشتق F ولا تُشتق H."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "If $P$ is false then $P\\to Q$ is false.",
+      "ar": "إذا كانت $P$ خاطئة فـ $P\\to Q$ خاطئة."
+     },
+     "cause": {
+      "en": "In everyday speech an if-then with a false if feels meaningless or wrong.",
+      "ar": "في الكلام اليومي تبدو عبارة إذا-فإن ذات الشرط الخاطئ بلا معنى أو خاطئة."
+     },
+     "right": {
+      "en": "It is true (vacuously). Only $P$ true with $Q$ false breaks the implication.",
+      "ar": "هي صحيحة (بالفراغ). وحدها حالة $P$ صحيحة مع $Q$ خاطئة تكسر الاستلزام."
+     }
+    },
+    {
+     "wrong": {
+      "en": "From $P\\to Q$ and $Q$ conclude $P$.",
+      "ar": "من $P\\to Q$ و$Q$ نستنتج $P$."
+     },
+     "cause": {
+      "en": "Reading the arrow as if it ran both ways.",
+      "ar": "قراءة السهم كأنه يعمل في الاتجاهين."
+     },
+     "right": {
+      "en": "This is affirming the consequent and is invalid: $P$ false and $Q$ true makes both premises true. Only $P$ and $P\\to Q$ give $Q$.",
+      "ar": "هذا هو إثبات التالي وهو غير صحيح: $P$ خاطئة و$Q$ صحيحة تجعلان المقدمتين صحيحتين. وحدها $P$ مع $P\\to Q$ تعطي $Q$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "In resolution, prove $R$ by adding $R$ to the clauses.",
+      "ar": "في التحليل نثبت $R$ بإضافة $R$ إلى العبارات."
+     },
+     "cause": {
+      "en": "Forgetting that resolution is a proof by contradiction.",
+      "ar": "نسيان أن التحليل برهان بالتناقض."
+     },
+     "right": {
+      "en": "Add $\\neg R$. Without it the three clauses are consistent and no empty clause appears.",
+      "ar": "نضيف $\\neg R$. وبدونها تكون العبارات الثلاث متسقة ولا تظهر عبارة فارغة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Probability, Bayes and simple Bayesian networks",
+    "ar": "الاحتمالات وقاعدة بايز والشبكات البايزية البسيطة"
+   },
+   "idea": [
+    {
+     "en": "Real agents have noisy sensors and incomplete knowledge, so they reason with degrees of belief. Probability $P(A)$ is a number from 0 to 1. The conditional probability $P(A\\mid B)$ is the belief in $A$ once $B$ is known.",
+     "ar": "للوكلاء الحقيقيين مستشعرات مشوشة ومعرفة ناقصة، فهم يستدلون بدرجات الاعتقاد. الاحتمال $P(A)$ عدد بين 0 و1. والاحتمال الشرطي $P(A\\mid B)$ هو الاعتقاد في $A$ بعد معرفة $B$."
+    },
+    {
+     "en": "Bayes rule turns a known direction into the one we need, for example from how likely a symptom is given a disease to how likely the disease is given the symptom.",
+     "ar": "تحوّل قاعدة بايز الاتجاه المعروف إلى الاتجاه المطلوب، مثلًا من احتمال ظهور عَرَض عند وجود مرض إلى احتمال المرض عند ظهور العَرَض."
+    }
+   ],
+   "rule": [
+    {
+     "en": "$P(A\\mid B)=\\dfrac{P(A\\wedge B)}{P(B)}$. Total probability: $P(B)=\\sum_i P(B\\mid A_i)P(A_i)$. Bayes: $P(A\\mid B)=\\dfrac{P(B\\mid A)\\,P(A)}{P(B)}$, with prior $P(A)$, likelihood $P(B\\mid A)$, evidence $P(B)$, posterior $P(A\\mid B)$.",
+     "ar": "$P(A\\mid B)=\\dfrac{P(A\\wedge B)}{P(B)}$. الاحتمال الكلي: $P(B)=\\sum_i P(B\\mid A_i)P(A_i)$. بايز: $P(A\\mid B)=\\dfrac{P(B\\mid A)\\,P(A)}{P(B)}$ حيث $P(A)$ الاحتمال القبلي (prior) و$P(B\\mid A)$ الإمكان (likelihood) و$P(B)$ الدليل (evidence) و$P(A\\mid B)$ الاحتمال البعدي (posterior)."
+    },
+    {
+     "en": "Naive Bayes assumes features are independent given the class: $P(C\\mid x_1,\\dots,x_n)\\propto P(C)\\prod_i P(x_i\\mid C)$. Pick the class with the larger score. For a yes/no feature with Laplace smoothing, $P(x\\mid C)=(k+1)/(n+2)$, with $k$ class examples having the feature out of $n$.",
+     "ar": "يفترض بايز الساذج (naive Bayes) أن الخصائص مستقلة عند معرفة الصنف: $P(C\\mid x_1,\\dots,x_n)\\propto P(C)\\prod_i P(x_i\\mid C)$. نختار الصنف الأكبر درجة. وللخاصية ثنائية القيمة مع تمهيد لابلاس (Laplace smoothing) يكون $P(x\\mid C)=(k+1)/(n+2)$ حيث $k$ عدد أمثلة الصنف التي فيها الخاصية من أصل $n$."
+    },
+    {
+     "en": "A Bayesian network is a directed acyclic graph with a table $P(X\\mid\\text{parents})$ for each node. The joint probability is the product of these tables. Inference by enumeration sums the joint over the hidden variables and normalises.",
+     "ar": "الشبكة البايزية (Bayesian network) رسم موجَّه لا دوري مع جدول $P(X\\mid\\text{parents})$ لكل عقدة. الاحتمال المشترك هو حاصل ضرب هذه الجداول. والاستدلال بالتعداد يجمع المشترك على المتغيرات المخفية ثم يطبّع."
+    }
+   ],
+   "why": [
+    {
+     "en": "$P(A\\wedge B)$ can be split two ways, $P(A\\mid B)P(B)=P(B\\mid A)P(A)$; dividing by $P(B)$ gives Bayes. The prior matters because a rare event stays rare even after a fairly reliable sign. Naive Bayes is rarely exactly true, but ranking classes needs only the relative scores, and smoothing stops one unseen feature from zeroing a whole product.",
+     "ar": "يمكن تجزئة $P(A\\wedge B)$ بطريقتين $P(A\\mid B)P(B)=P(B\\mid A)P(A)$ والقسمة على $P(B)$ تعطي بايز. وللاحتمال القبلي أهمية لأن الحدث النادر يبقى نادرًا حتى بعد علامة موثوقة نسبيًا. وبايز الساذج نادرًا ما يصح تمامًا، لكن ترتيب الأصناف يحتاج الدرجات النسبية فقط، ويمنع التمهيد خاصية لم تُرَ من تصفير الحاصل كله."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A condition affects 1% of people. A test is positive for 95% of people who have it and for 5% of people who do not. A random person tests positive. What is the probability they have the condition?",
+      "ar": "حالة صحية تصيب 1% من الناس. يكون الفحص إيجابيًا عند 95% ممن لديهم الحالة وعند 5% ممن ليست لديهم. فحص شخص عشوائي فكان إيجابيًا. ما احتمال أن لديه الحالة؟"
+     },
+     "steps": [
+      {
+       "en": "Prior: $P(D)=0.01$, so $P(\\neg D)=0.99$. Likelihoods: $P(+\\mid D)=0.95$, $P(+\\mid\\neg D)=0.05$.",
+       "ar": "القبلي: $P(D)=0.01$ إذن $P(\\neg D)=0.99$. الإمكانات: $P(+\\mid D)=0.95$ و$P(+\\mid\\neg D)=0.05$."
+      },
+      {
+       "en": "Evidence by total probability: $P(+)=0.95\\times0.01+0.05\\times0.99=0.0095+0.0495=0.059$.",
+       "ar": "الدليل بالاحتمال الكلي: $P(+)=0.95\\times0.01+0.05\\times0.99=0.0095+0.0495=0.059$."
+      },
+      {
+       "en": "Bayes: $P(D\\mid +)=0.0095/0.059=0.1610$.",
+       "ar": "نطبّق قاعدة بايز: $P(D\\mid +)=0.0095/0.059=0.1610$."
+      },
+      {
+       "en": "Check with 10000 people: 100 have it and 95 test positive; 9900 do not and 495 test positive. Positives that are real: $95/(95+495)$, about 16%.",
+       "ar": "تحقق بـ 10000 شخص: لدى 100 الحالة ويصبح 95 إيجابيًا؛ وليست لدى 9900 ويصبح 495 إيجابيًا. الإيجابي الحقيقي $95/(95+495)$ أي نحو 16%."
+      }
+     ],
+     "ans": {
+      "en": "About 0.1610 (16%): most positives are false because the condition is rare.",
+      "ar": "نحو 0.1610 (16%): معظم النتائج الإيجابية كاذبة لأن الحالة نادرة."
+     }
+    },
+    {
+     "q": {
+      "en": "Network: Rain R (P=0.2) and Sprinkler S (P=0.1) are independent parents of WetGrass W. P(W|R,S): (R,S)=0.99, (R,not S)=0.9, (not R,S)=0.8, (not R,not S)=0. Find P(R | W) by enumeration.\npR, pS = 0.2, 0.1\nW = {(1,1): .99, (1,0): .9, (0,1): .8, (0,0): 0}\ndef joint(r, s):\n    return (pR if r else 1-pR) * (pS if s else 1-pS) * W[(r, s)]\nnum = sum(joint(1, s) for s in (0, 1))\nden = num + sum(joint(0, s) for s in (0, 1))\nprint(round(num, 4), round(den, 4), round(num/den, 4))\nOutput:\n0.1818 0.2458 0.7396",
+      "ar": "شبكة: المطر R (احتمال 0.2) والرشّاش S (احتمال 0.1) أبوان مستقلان لـ W وهو بلل العشب. P(W|R,S): (R,S)=0.99 و(R,بلا S)=0.9 و(بلا R,S)=0.8 و(بلا R,بلا S)=0. أوجد P(R | W) بالتعداد.\npR, pS = 0.2, 0.1\nW = {(1,1): .99, (1,0): .9, (0,1): .8, (0,0): 0}\ndef joint(r, s):\n    return (pR if r else 1-pR) * (pS if s else 1-pS) * W[(r, s)]\nnum = sum(joint(1, s) for s in (0, 1))\nden = num + sum(joint(0, s) for s in (0, 1))\nprint(round(num, 4), round(den, 4), round(num/den, 4))\nالمخرجات:\n0.1818 0.2458 0.7396"
+     },
+     "steps": [
+      {
+       "en": "Sum out S for rain: $P(R,W)=0.2\\times(0.1\\times0.99+0.9\\times0.9)=0.2\\times0.909=0.1818$.",
+       "ar": "نجمع على S في حالة المطر: $P(R,W)=0.2\\times(0.1\\times0.99+0.9\\times0.9)=0.2\\times0.909=0.1818$."
+      },
+      {
+       "en": "No rain: $P(\\neg R,W)=0.8\\times(0.1\\times0.8+0.9\\times0)=0.8\\times0.08=0.0640$.",
+       "ar": "بلا مطر: $P(\\neg R,W)=0.8\\times(0.1\\times0.8+0.9\\times0)=0.8\\times0.08=0.0640$."
+      },
+      {
+       "en": "Normalise: $P(R\\mid W)=0.1818/0.2458=0.7396$.",
+       "ar": "نطبّع: $P(R\\mid W)=0.1818/0.2458=0.7396$."
+      },
+      {
+       "en": "Now also learn S is true. $P(R,S,W)=0.2\\times0.1\\times0.99=0.0198$ and $P(\\neg R,S,W)=0.8\\times0.1\\times0.8=0.0640$, so $P(R\\mid W,S)=0.2363$.",
+       "ar": "لنعلم الآن أن S صحيحة. $P(R,S,W)=0.2\\times0.1\\times0.99=0.0198$ و$P(\\neg R,S,W)=0.8\\times0.1\\times0.8=0.0640$ إذن $P(R\\mid W,S)=0.2363$."
+      },
+      {
+       "en": "The sprinkler explains the wet grass, so belief in rain falls from 0.74 to 0.24. This is called explaining away.",
+       "ar": "الرشّاش يفسّر بلل العشب فينخفض الاعتقاد بالمطر من 0.74 إلى 0.24. ويسمى هذا التفسير البديل (explaining away)."
+      }
+     ],
+     "ans": {
+      "en": "$P(R\\mid W)=0.7396$; after learning S, $P(R\\mid W,S)=0.2363$.",
+      "ar": "$P(R\\mid W)=0.7396$؛ وبعد معرفة S تصبح $P(R\\mid W,S)=0.2363$."
+     }
+    },
+    {
+     "q": {
+      "en": "Spam filter data: 10 emails, 4 spam and 6 ham. The word win appears in 3 spam and 1 ham email; the word free in 2 spam and 1 ham. A new email contains win but not free. Classify with naive Bayes and Laplace smoothing.",
+      "ar": "بيانات مرشّح بريد مزعج: 10 رسائل، 4 مزعجة و6 سليمة. الكلمة win في 3 مزعجة وواحدة سليمة؛ والكلمة free في اثنتين مزعجتين وواحدة سليمة. رسالة جديدة فيها win وليس فيها free. صنّفها بايز الساذج مع تمهيد لابلاس."
+     },
+     "steps": [
+      {
+       "en": "Priors: $P(\\text{spam})=0.4$, $P(\\text{ham})=0.6$.",
+       "ar": "القبليات: $P(\\text{spam})=0.4$ و$P(\\text{ham})=0.6$."
+      },
+      {
+       "en": "Spam: $P(win\\mid s)=(3+1)/(4+2)=0.6667$; $P(\\neg free\\mid s)=1-(2+1)/6=0.5$.",
+       "ar": "المزعجة: $P(win\\mid s)=(3+1)/(4+2)=0.6667$؛ و$P(\\neg free\\mid s)=1-(2+1)/6=0.5$."
+      },
+      {
+       "en": "Ham: $P(win\\mid h)=(1+1)/(6+2)=0.25$; $P(\\neg free\\mid h)=1-(1+1)/8=0.75$.",
+       "ar": "السليمة: $P(win\\mid h)=(1+1)/(6+2)=0.25$؛ و$P(\\neg free\\mid h)=1-(1+1)/8=0.75$."
+      },
+      {
+       "en": "Scores: spam $0.4\\times0.6667\\times0.5=0.1333$; ham $0.6\\times0.25\\times0.75=0.1125$.",
+       "ar": "الدرجات: المزعجة $0.4\\times0.6667\\times0.5=0.1333$؛ والسليمة $0.6\\times0.25\\times0.75=0.1125$."
+      },
+      {
+       "en": "Normalise: $P(\\text{spam})=0.1333/(0.1333+0.1125)=0.5424$, so spam is slightly more likely.",
+       "ar": "نطبّع: $P(\\text{spam})=0.1333/(0.1333+0.1125)=0.5424$ فالمزعجة أرجح قليلًا."
+      }
+     ],
+     "ans": {
+      "en": "Spam, with posterior about 0.54.",
+      "ar": "مزعجة، باحتمال بعدي نحو 0.54."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "$P(D\\mid +)$ is the same as $P(+\\mid D)$, so a 95% sensitive test means 95% chance of the condition.",
+      "ar": "$P(D\\mid +)$ هو نفسه $P(+\\mid D)$ فاختبار حساسيته 95% يعني 95% احتمال الإصابة."
+     },
+     "cause": {
+      "en": "The two phrases sound alike and the order of the condition is easy to ignore.",
+      "ar": "العبارتان متشابهتان ويسهل إهمال ترتيب الشرط."
+     },
+     "right": {
+      "en": "They differ. Bayes converts between them using the prior: here 0.95 becomes 0.161.",
+      "ar": "هما مختلفتان. وتحوّل قاعدة بايز بينهما باستعمال القبلي: هنا تصبح 0.95 مساوية 0.161."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Ignore the prior and compare only the likelihoods.",
+      "ar": "نتجاهل القبلي ونقارن الإمكانات فقط."
+     },
+     "cause": {
+      "en": "The test result feels like the whole story.",
+      "ar": "نتيجة الفحص تبدو كل القصة."
+     },
+     "right": {
+      "en": "The base rate carries weight. A rare class needs strong evidence before it becomes likely.",
+      "ar": "للمعدل الأساسي وزنه. الصنف النادر يحتاج دليلًا قويًا قبل أن يصبح مرجَّحًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Use raw counts in naive Bayes, even when a count is 0.",
+      "ar": "نستعمل العدّ الخام في بايز الساذج حتى لو كان صفرًا."
+     },
+     "cause": {
+      "en": "The formula looks complete without smoothing.",
+      "ar": "تبدو الصيغة كاملة بلا تمهيد."
+     },
+     "right": {
+      "en": "A zero count makes the whole product zero whatever the other features say. Add smoothing such as $(k+1)/(n+2)$.",
+      "ar": "العدّ الصفري يجعل الحاصل كله صفرًا مهما قالت بقية الخصائص. أضف تمهيدًا مثل $(k+1)/(n+2)$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Machine learning basics and evaluation",
+    "ar": "أساسيات تعلّم الآلة والتقييم"
+   },
+   "idea": [
+    {
+     "en": "Machine learning builds a function from examples instead of hand-written rules. In supervised learning each example has a label (the right answer), and the model learns to predict it: classification predicts a category, regression predicts a number. In unsupervised learning there are no labels and the goal is structure, such as clusters.",
+     "ar": "يبني تعلّم الآلة دالة من الأمثلة بدل قواعد تُكتب يدويًا. في التعلّم الخاضع للإشراف (supervised) لكل مثال وسم (label) هو الجواب الصحيح ويتعلم النموذج توقعه: التصنيف يتوقع فئة والانحدار يتوقع عددًا. وفي التعلّم غير الخاضع للإشراف (unsupervised) لا وسوم والهدف اكتشاف بنية مثل العناقيد."
+    },
+    {
+     "en": "We split the data into a training set to fit the model and a test set, kept unseen until the end, to estimate how it will do on new data. A model that memorises the training set instead of the pattern is overfitting.",
+     "ar": "نقسم البيانات إلى مجموعة تدريب لملاءمة النموذج ومجموعة اختبار تبقى غير مرئية حتى النهاية لتقدير أدائه على بيانات جديدة. والنموذج الذي يحفظ مجموعة التدريب بدل النمط يعاني فرط التخصيص (overfitting)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "A confusion matrix counts true positives TP, false positives FP, false negatives FN, true negatives TN. Accuracy $=\\frac{TP+TN}{TP+FP+FN+TN}$. Precision $=\\frac{TP}{TP+FP}$. Recall $=\\frac{TP}{TP+FN}$. $F_1=\\frac{2PR}{P+R}$, the harmonic mean of precision $P$ and recall $R$.",
+     "ar": "تعدّ مصفوفة الارتباك (confusion matrix) الموجبات الصحيحة TP والموجبات الكاذبة FP والسالبات الكاذبة FN والسالبات الصحيحة TN. الدقة (accuracy) $=\\frac{TP+TN}{TP+FP+FN+TN}$. والضبط (precision) $=\\frac{TP}{TP+FP}$. والاستدعاء (recall) $=\\frac{TP}{TP+FN}$. و$F_1=\\frac{2PR}{P+R}$ وهي المتوسط التوافقي للضبط $P$ والاستدعاء $R$."
+    },
+    {
+     "en": "Overfitting shows as low training error but high test error. Underfitting shows as high error on both. Bias is the error from assumptions that are too simple (underfit); variance is how much the model changes with a different training sample (overfit). Remedies for overfitting: more data, a simpler model, regularisation, cross-validation.",
+     "ar": "يظهر فرط التخصيص بخطأ تدريب منخفض وخطأ اختبار مرتفع، ويظهر نقص التخصيص (underfitting) بخطأ مرتفع في الاثنين. الانحياز (bias) هو خطأ ناتج عن افتراضات مبسطة جدًا (نقص تخصيص)، والتباين (variance) هو مقدار تغيّر النموذج مع عينة تدريب أخرى (فرط تخصيص). وعلاج فرط التخصيص: بيانات أكثر ونموذج أبسط وتنظيم (regularisation) وتحقق متقاطع (cross-validation)."
+    }
+   ],
+   "why": [
+    {
+     "en": "We care about unseen data, and training error is optimistic because the model has already seen those answers. A test set simulates the future. Accuracy can hide failure when one class is rare, so precision and recall look at the positive class directly. $F_1$ uses the harmonic mean so one very low value cannot be hidden by a high one.",
+     "ar": "ما يهمنا هو البيانات غير المرئية، وخطأ التدريب متفائل لأن النموذج رأى إجاباتها. ومجموعة الاختبار تحاكي المستقبل. وقد تخفي الدقة الفشل عندما يكون أحد الأصناف نادرًا، فينظر الضبط والاستدعاء إلى الصنف الموجب مباشرة. ويستعمل $F_1$ المتوسط التوافقي كي لا تخفي قيمة عالية قيمة منخفضة جدًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A classifier on 200 test examples gives TP=40, FP=10, FN=20, TN=130. Compute accuracy, precision, recall and F1.\ntp, fp, fn, tn = 40, 10, 20, 130\nacc = (tp + tn) / (tp + fp + fn + tn)\np, r = tp / (tp + fp), tp / (tp + fn)\nprint(acc, p, round(r, 4), round(2*p*r/(p+r), 4))\nOutput:\n0.85 0.8 0.6667 0.7273",
+      "ar": "مصنِّف على 200 مثال اختبار أعطى TP=40 وFP=10 وFN=20 وTN=130. احسب الدقة والضبط والاستدعاء وF1.\ntp, fp, fn, tn = 40, 10, 20, 130\nacc = (tp + tn) / (tp + fp + fn + tn)\np, r = tp / (tp + fp), tp / (tp + fn)\nprint(acc, p, round(r, 4), round(2*p*r/(p+r), 4))\nالمخرجات:\n0.85 0.8 0.6667 0.7273"
+     },
+     "steps": [
+      {
+       "en": "Accuracy $=(40+130)/200=0.85$.",
+       "ar": "الدقة $=(40+130)/200=0.85$."
+      },
+      {
+       "en": "Precision $=40/(40+10)=0.80$: when it says positive it is right 80% of the time.",
+       "ar": "الضبط $=40/(40+10)=0.80$: حين يقول موجب يصيب 80% من المرات."
+      },
+      {
+       "en": "Recall $=40/(40+20)=0.6667$: it finds two thirds of the real positives.",
+       "ar": "الاستدعاء $=40/(40+20)=0.6667$: يجد ثلثي الموجبات الحقيقية."
+      },
+      {
+       "en": "$F_1=2\\times0.8\\times0.6667/(0.8+0.6667)=0.7273$.",
+       "ar": "ثم نحسب المتوسط التوافقي $F_1=2\\times0.8\\times0.6667/(0.8+0.6667)=0.7273$."
+      }
+     ],
+     "ans": {
+      "en": "Accuracy 0.85, precision 0.80, recall 0.6667, $F_1$ 0.7273.",
+      "ar": "الدقة 0.85 والضبط 0.80 والاستدعاء 0.6667 و$F_1$ 0.7273."
+     }
+    },
+    {
+     "q": {
+      "en": "1000 patients, 10 are ill. A lazy model says healthy for everyone. Compute its accuracy and recall. Is it useful?",
+      "ar": "1000 مريض منهم 10 مصابون. نموذج كسول يقول سليم للجميع. احسب دقته واستدعاءه. هل هو مفيد؟"
+     },
+     "steps": [
+      {
+       "en": "It is correct for the 990 healthy people and wrong for the 10 ill: TP=0, FN=10, TN=990, FP=0.",
+       "ar": "هو صائب للـ 990 سليمًا وخاطئ للـ 10 مصابين: TP=0 وFN=10 وTN=990 وFP=0."
+      },
+      {
+       "en": "Accuracy $=990/1000=0.99$.",
+       "ar": "الدقة $=990/1000=0.99$."
+      },
+      {
+       "en": "Recall $=0/(0+10)=0$: it finds no ill patient. Precision is $0/0$, undefined, and $F_1$ is taken as 0.",
+       "ar": "الاستدعاء $=0/(0+10)=0$: لا يجد أي مصاب. والضبط $0/0$ غير معرَّف، ويُعتبر $F_1$ صفرًا."
+      },
+      {
+       "en": "So 99% accuracy hides a model that is useless for its purpose.",
+       "ar": "إذن دقة 99% تخفي نموذجًا عديم الفائدة لغرضه."
+      }
+     ],
+     "ans": {
+      "en": "Accuracy 0.99 but recall 0: useless.",
+      "ar": "الدقة 0.99 لكن الاستدعاء 0: عديم الفائدة."
+     }
+    },
+    {
+     "q": {
+      "en": "500 examples are split 80/20. Model A scores 99% on training and 70% on test; Model B scores 86% on training and 84% on test. Which model should we trust, and what is wrong with A?",
+      "ar": "قُسمت 500 مثال بنسبة 80/20. النموذج A يحقق 99% على التدريب و70% على الاختبار؛ والنموذج B يحقق 86% على التدريب و84% على الاختبار. أي النموذجين نثق به وما علة A؟"
+     },
+     "steps": [
+      {
+       "en": "The split gives $0.8\\times500=400$ training and $0.2\\times500=100$ test examples.",
+       "ar": "التقسيم يعطي $0.8\\times500=400$ مثال تدريب و$0.2\\times500=100$ مثال اختبار."
+      },
+      {
+       "en": "A has a gap of $99-70=29$ points between training and test: a large gap means it memorised the training data (overfitting, high variance).",
+       "ar": "لدى A فجوة $99-70=29$ نقطة بين التدريب والاختبار: الفجوة الكبيرة تعني أنه حفظ بيانات التدريب (فرط تخصيص وتباين عالٍ)."
+      },
+      {
+       "en": "B has a gap of only $86-84=2$ points, so its training score predicts its test score.",
+       "ar": "لدى B فجوة $86-84=2$ نقطتين فقط، فدرجة تدريبه تنبئ بدرجة اختباره."
+      },
+      {
+       "en": "Trust B: its test score is higher and its behaviour on new data is predictable.",
+       "ar": "نثق بـ B: درجة اختباره أعلى وسلوكه على بيانات جديدة متوقع."
+      }
+     ],
+     "ans": {
+      "en": "Trust B; A overfits (gap of 29 points).",
+      "ar": "نثق بـ B؛ وA يعاني فرط تخصيص (فجوة 29 نقطة)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Tune the model by repeatedly checking the test set.",
+      "ar": "نضبط النموذج بفحص مجموعة الاختبار مرارًا."
+     },
+     "cause": {
+      "en": "Wanting the best test number.",
+      "ar": "الرغبة في أفضل رقم اختبار."
+     },
+     "right": {
+      "en": "Then the test set is no longer unseen. Tune on a separate validation set (or cross-validation) and use the test set once at the end.",
+      "ar": "عندها لا تعود مجموعة الاختبار غير مرئية. اضبط على مجموعة تحقق منفصلة (أو بالتحقق المتقاطع) واستعمل الاختبار مرة واحدة في النهاية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "High accuracy means a good model.",
+      "ar": "الدقة العالية تعني نموذجًا جيدًا."
+     },
+     "cause": {
+      "en": "Accuracy is a single easy number.",
+      "ar": "الدقة رقم واحد سهل."
+     },
+     "right": {
+      "en": "With rare positives, check precision, recall and $F_1$ too. The lazy model had accuracy 0.99 and recall 0.",
+      "ar": "مع ندرة الموجبات افحص الضبط والاستدعاء و$F_1$ أيضًا. النموذج الكسول دقته 0.99 واستدعاؤه 0."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A more complex model is always better because its training error is lower.",
+      "ar": "النموذج الأعقد أفضل دائمًا لأن خطأ تدريبه أقل."
+     },
+     "cause": {
+      "en": "Training error is easy to measure and always improves with complexity.",
+      "ar": "خطأ التدريب سهل القياس ويتحسن دائمًا مع التعقيد."
+     },
+     "right": {
+      "en": "Judge by held-out error. Past some complexity, test error rises again because of overfitting.",
+      "ar": "احكم بالخطأ على بيانات محجوزة. بعد درجة من التعقيد يرتفع خطأ الاختبار من جديد بسبب فرط التخصيص."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Learning algorithms by hand",
+    "ar": "خوارزميات التعلّم يدويًا"
+   },
+   "idea": [
+    {
+     "en": "Four classic algorithms show how learning works. Linear regression fits a line by gradient descent. k-nearest neighbours (kNN) classifies by voting among the closest training points. A decision tree asks the most informative question first. k-means groups unlabeled points into clusters.",
+     "ar": "أربع خوارزميات كلاسيكية توضح كيف يعمل التعلّم. الانحدار الخطي (linear regression) يلائم خطًا بالانحدار التدريجي. وأقرب k جيران (kNN) يصنّف بتصويت أقرب نقاط التدريب. وشجرة القرار (decision tree) تسأل أكثر الأسئلة إفادة أولًا. وk-means يجمّع نقاطًا بلا وسوم في عناقيد."
+    },
+    {
+     "en": "All four can be run by hand on a few points, which is the best way to see exactly what the computer does.",
+     "ar": "ويمكن تنفيذ الأربع يدويًا على نقاط قليلة، وهذا أفضل طريق لفهم ما يفعله الحاسوب بالضبط."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Linear regression: $\\hat y=wx+b$, loss $\\text{MSE}=\\frac1n\\sum(\\hat y_i-y_i)^2$. Gradients: $\\partial_w=\\frac2n\\sum(\\hat y_i-y_i)x_i$ and $\\partial_b=\\frac2n\\sum(\\hat y_i-y_i)$. Update with learning rate $\\alpha$: $w\\leftarrow w-\\alpha\\,\\partial_w$, $b\\leftarrow b-\\alpha\\,\\partial_b$.",
+     "ar": "الانحدار الخطي: $\\hat y=wx+b$ والخسارة $\\text{MSE}=\\frac1n\\sum(\\hat y_i-y_i)^2$. المشتقات: $\\partial_w=\\frac2n\\sum(\\hat y_i-y_i)x_i$ و$\\partial_b=\\frac2n\\sum(\\hat y_i-y_i)$. التحديث بمعدل تعلّم $\\alpha$: $w\\leftarrow w-\\alpha\\,\\partial_w$ و$b\\leftarrow b-\\alpha\\,\\partial_b$."
+    },
+    {
+     "en": "kNN: compute the distance from the query to every training point, take the $k$ nearest, and return the majority label. Small $k$ is noisy; large $k$ blurs classes. Scale features first so no feature dominates the distance.",
+     "ar": "kNN: احسب المسافة من نقطة السؤال إلى كل نقطة تدريب، وخذ أقرب $k$ منها، وأعد الوسم الأكثر تكرارًا. $k$ الصغيرة مشوشة والكبيرة تطمس الفروق بين الأصناف. وحّد مقاييس الخصائص أولًا كي لا تهيمن إحداها على المسافة."
+    },
+    {
+     "en": "Decision tree: entropy $H=-\\sum_c p_c\\log_2 p_c$ measures impurity. Information gain of a split is $IG=H(\\text{parent})-\\sum_v\\frac{n_v}{n}H(\\text{child}_v)$. Split on the attribute with the largest $IG$; stop at pure nodes.",
+     "ar": "شجرة القرار: الإنتروبيا $H=-\\sum_c p_c\\log_2 p_c$ تقيس عدم النقاء. وكسب المعلومات للتقسيم $IG=H(\\text{parent})-\\sum_v\\frac{n_v}{n}H(\\text{child}_v)$. نقسم على الخاصية ذات أكبر $IG$ ونتوقف عند العقد النقية."
+    },
+    {
+     "en": "k-means: choose $k$ centroids; assign each point to the nearest centroid; move each centroid to the mean of its points; repeat until assignments stop changing.",
+     "ar": "k-means: اختر $k$ مراكز؛ أسند كل نقطة إلى أقرب مركز؛ انقل كل مركز إلى متوسط نقاطه؛ كرر حتى تتوقف الإسنادات عن التغير."
+    }
+   ],
+   "why": [
+    {
+     "en": "The gradient points uphill, so stepping against it lowers the loss; too large a step overshoots. Entropy is 0 for a pure node and largest when classes are evenly mixed, so a drop in entropy means the split made the groups purer. In k-means both steps can only lower or keep the total squared distance, so it always settles, but possibly in a local optimum that depends on the start.",
+     "ar": "يشير المشتق إلى الأعلى فالسير عكسه يخفض الخسارة، والخطوة الكبيرة جدًا تتجاوز الهدف. والإنتروبيا صفر للعقدة النقية وأكبر ما تكون عند تساوي الأصناف، فانخفاضها يعني أن التقسيم جعل المجموعات أنقى. وفي k-means تخفض الخطوتان مجموع المسافات المربعة أو تبقيه، فيستقر دائمًا لكن ربما عند حل محلي يتوقف على البداية."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Fit $y=wx+b$ to the points (1,3), (2,5), (3,7) by gradient descent from $w=b=0$ with $\\alpha=0.05$. Show two steps; each line prints loss, new w, new b.\nimport numpy as np\nx, y = np.array([1., 2., 3.]), np.array([3., 5., 7.])\nw = b = 0.0\nfor step in range(2):\n    e = w*x + b - y\n    print(round((e*e).mean(), 4), end=' ')\n    w, b = w - 0.05*2*(e*x).mean(), b - 0.05*2*e.mean()\n    print(round(w, 4), round(b, 4))\nOutput:\n27.6667 1.1333 0.5\n5.4885 1.6378 0.7233",
+      "ar": "لائم $y=wx+b$ على النقاط (1,3) و(2,5) و(3,7) بالانحدار التدريجي من $w=b=0$ بمعدل $\\alpha=0.05$. أظهر خطوتين؛ كل سطر يطبع الخسارة وw وb الجديدين.\nimport numpy as np\nx, y = np.array([1., 2., 3.]), np.array([3., 5., 7.])\nw = b = 0.0\nfor step in range(2):\n    e = w*x + b - y\n    print(round((e*e).mean(), 4), end=' ')\n    w, b = w - 0.05*2*(e*x).mean(), b - 0.05*2*e.mean()\n    print(round(w, 4), round(b, 4))\nالمخرجات:\n27.6667 1.1333 0.5\n5.4885 1.6378 0.7233"
+     },
+     "steps": [
+      {
+       "en": "Step 1: predictions are all 0, errors $\\hat y-y$ are $-3,-5,-7$. Loss $=(9+25+49)/3=27.6667$.",
+       "ar": "الخطوة 1: التوقعات كلها 0 والأخطاء $\\hat y-y$ هي $-3,-5,-7$. الخسارة $=(9+25+49)/3=27.6667$."
+      },
+      {
+       "en": "$\\partial_w=\\frac23(-3\\cdot1-5\\cdot2-7\\cdot3)=-22.6667$ and $\\partial_b=\\frac23(-15)=-10.0$.",
+       "ar": "المشتقان: $\\partial_w=\\frac23(-3\\cdot1-5\\cdot2-7\\cdot3)=-22.6667$ و$\\partial_b=\\frac23(-15)=-10.0$."
+      },
+      {
+       "en": "Update: $w=0-0.05\\times(-22.6667)=1.1333$, $b=0-0.05\\times(-10)=0.5$.",
+       "ar": "التحديث: $w=0-0.05\\times(-22.6667)=1.1333$ و$b=0-0.05\\times(-10)=0.5$."
+      },
+      {
+       "en": "Step 2 uses $w=1.1333,b=0.5$: errors are $-1.3667,-2.2333,-3.1$, loss 5.4885; gradients -10.0889 and -4.4667; new $w=1.6378$, $b=0.7233$.",
+       "ar": "الخطوة 2 تستعمل $w=1.1333,b=0.5$: الأخطاء $-1.3667,-2.2333,-3.1$ والخسارة 5.4885؛ والمشتقان -10.0889 و-4.4667؛ و$w=1.6378$ و$b=0.7233$ الجديدان."
+      },
+      {
+       "en": "The loss fell from 27.67 to 5.49. The points lie on $y=2x+1$, which gradient descent is approaching.",
+       "ar": "انخفضت الخسارة من 27.67 إلى 5.49. والنقاط تقع على $y=2x+1$ وهو ما يقترب منه الانحدار التدريجي."
+      }
+     ],
+     "ans": {
+      "en": "After two steps $w=1.6378$, $b=0.7233$, loss before step 2 = 5.4885.",
+      "ar": "بعد خطوتين $w=1.6378$ و$b=0.7233$، والخسارة قبل الخطوة 2 = 5.4885."
+     }
+    },
+    {
+     "q": {
+      "en": "Training points: red (1,1), (2,2), (2,3); blue (6,5), (7,7), (5,6). Classify the query (4,3) with $k=3$ using Euclidean distance.",
+      "ar": "نقاط التدريب: حمراء (1,1) و(2,2) و(2,3)؛ زرقاء (6,5) و(7,7) و(5,6). صنّف نقطة السؤال (4,3) بـ $k=3$ بالمسافة الإقليدية."
+     },
+     "steps": [
+      {
+       "en": "Distances to red: (2,3): $\\sqrt{4+0}=2.0000$; (2,2): $\\sqrt{4+1}=2.2361$; (1,1): $\\sqrt{9+4}=3.6056$.",
+       "ar": "المسافات إلى الحمراء: (2,3): $\\sqrt{4+0}=2.0000$؛ (2,2): $\\sqrt{4+1}=2.2361$؛ (1,1): $\\sqrt{9+4}=3.6056$."
+      },
+      {
+       "en": "Distances to blue: (6,5): $\\sqrt{4+4}=2.8284$; (5,6): $\\sqrt{1+9}=3.1623$; (7,7): $\\sqrt{9+16}=5$.",
+       "ar": "المسافات إلى الزرقاء: (6,5): $\\sqrt{4+4}=2.8284$؛ (5,6): $\\sqrt{1+9}=3.1623$؛ (7,7): $\\sqrt{9+16}=5$."
+      },
+      {
+       "en": "Sorted: red 2.0000, red 2.2361, blue 2.8284, blue 3.1623, red 3.6056, blue 5.",
+       "ar": "الترتيب: أحمر 2.0000 ثم أحمر 2.2361 ثم أزرق 2.8284 ثم أزرق 3.1623 ثم أحمر 3.6056 ثم أزرق 5."
+      },
+      {
+       "en": "The 3 nearest are red, red, blue: 2 votes against 1. The answer is red; with $k=1$ also red, with $k=5$ red 3 to blue 2.",
+       "ar": "أقرب 3 هي أحمر وأحمر وأزرق: صوتان مقابل صوت. الجواب أحمر؛ ومع $k=1$ أحمر أيضًا، ومع $k=5$ أحمر 3 مقابل أزرق 2."
+      }
+     ],
+     "ans": {
+      "en": "Red.",
+      "ar": "أحمر."
+     }
+    },
+    {
+     "q": {
+      "en": "Eight days: Outlook (Sunny/Rainy), Windy (Yes/No), Play (Yes/No). Windy=No on 4 days, all Play=Yes. Windy=Yes on 4 days with 1 Yes and 3 No. Outlook=Sunny on 4 days with 2 Yes, 2 No; Rainy on 4 days with 3 Yes, 1 No. Which attribute is the better root? The code prints H(parent) and IG(Windy).\nfrom math import log2\ndef H(*c):\n    n = sum(c); return -sum(k/n*log2(k/n) for k in c if k)\nprint(round(H(5,3), 4), round(H(5,3) - (4/8*H(4,0) + 4/8*H(1,3)), 4))\nOutput:\n0.9544 0.5488",
+      "ar": "ثمانية أيام: الطقس (مشمس/ممطر) والرياح (نعم/لا) واللعب (نعم/لا). الرياح=لا في 4 أيام كلها لعب=نعم. والرياح=نعم في 4 أيام منها يوم نعم و3 أيام لا. والمشمس في 4 أيام منها يومان نعم ويومان لا؛ والممطر في 4 أيام منها 3 نعم ويوم لا. أي الخاصيتين أفضل جذرًا؟ تطبع الشيفرة H للأب وIG للرياح.\nfrom math import log2\ndef H(*c):\n    n = sum(c); return -sum(k/n*log2(k/n) for k in c if k)\nprint(round(H(5,3), 4), round(H(5,3) - (4/8*H(4,0) + 4/8*H(1,3)), 4))\nالمخرجات:\n0.9544 0.5488"
+     },
+     "steps": [
+      {
+       "en": "Total: 5 Yes and 3 No, so $H=-\\frac58\\log_2\\frac58-\\frac38\\log_2\\frac38=0.9544$.",
+       "ar": "المجموع: 5 نعم و3 لا إذن $H=-\\frac58\\log_2\\frac58-\\frac38\\log_2\\frac38=0.9544$."
+      },
+      {
+       "en": "Windy: No-group (4 Yes, 0 No) has $H=0$; Yes-group (1 Yes, 3 No) has $H=0.8113$. Weighted: $0.5\\times0+0.5\\times0.8113=0.4056$.",
+       "ar": "الرياح: مجموعة لا (4 نعم و0 لا) لها $H=0$؛ ومجموعة نعم (1 نعم و3 لا) لها $H=0.8113$. الموزون: $0.5\\times0+0.5\\times0.8113=0.4056$."
+      },
+      {
+       "en": "$IG(\\text{Windy})=0.9544-0.4056=0.5488$.",
+       "ar": "كسب المعلومات: $IG(\\text{Windy})=0.9544-0.4056=0.5488$."
+      },
+      {
+       "en": "Outlook: Sunny $H=1$, Rainy $H=0.8113$; weighted $0.9056$; $IG(\\text{Outlook})=0.0488$.",
+       "ar": "الطقس: المشمس $H=1$ والممطر $H=0.8113$؛ الموزون $0.9056$؛ و$IG(\\text{Outlook})=0.0488$."
+      },
+      {
+       "en": "Windy gives much more gain, so it is the root. Its No branch is pure and becomes a leaf: Play=Yes.",
+       "ar": "الرياح تعطي كسبًا أكبر بكثير فهي الجذر. وفرعها لا نقي فيصبح ورقة: لعب=نعم."
+      }
+     ],
+     "ans": {
+      "en": "Root = Windy ($IG=0.5488$ against 0.0488).",
+      "ar": "الجذر = الرياح ($IG=0.5488$ مقابل 0.0488)."
+     }
+    },
+    {
+     "q": {
+      "en": "Cluster the points P1 (1,2), P2 (2,1), P3 (2,3), P4 (8,8), P5 (9,7), P6 (8,9) with $k=2$. Start with centroids $c_1=(1,2)$ and $c_2=(2,3)$.",
+      "ar": "جمّع النقاط P1 (1,2) وP2 (2,1) وP3 (2,3) وP4 (8,8) وP5 (9,7) وP6 (8,9) بـ $k=2$. ابدأ بالمركزين $c_1=(1,2)$ و$c_2=(2,3)$."
+     },
+     "steps": [
+      {
+       "en": "Iteration 1, assign: P1 and P2 are nearer to $c_1$ (P2: 1.41 against 2.00). P3 is at $c_2$. P4, P5, P6 are far from both but nearer to $c_2$. Clusters {P1,P2} and {P3,P4,P5,P6}.",
+       "ar": "التكرار 1، الإسناد: P1 وP2 أقرب إلى $c_1$ (P2: 1.41 مقابل 2.00). وP3 عند $c_2$. وP4 وP5 وP6 بعيدة عن المركزين لكنها أقرب إلى $c_2$. العنقودان {P1,P2} و{P3,P4,P5,P6}."
+      },
+      {
+       "en": "Update: $c_1=(1.5, 1.5)$; $c_2=((2+8+9+8)/4,(3+8+7+9)/4)=(6.75, 6.75)$.",
+       "ar": "التحديث: $c_1=(1.5, 1.5)$؛ و$c_2=((2+8+9+8)/4,(3+8+7+9)/4)=(6.75, 6.75)$."
+      },
+      {
+       "en": "Iteration 2, assign: P3 (2,3) is 1.58 from $c_1$ but about 6.05 from $c_2$, so it moves to cluster 1. The others stay.",
+       "ar": "التكرار 2، الإسناد: P3 (2,3) تبعد 1.58 عن $c_1$ ونحو 6.05 عن $c_2$ فتنتقل إلى العنقود 1. والبقية تبقى."
+      },
+      {
+       "en": "Update: $c_1=(1.6667, 2.0)$; $c_2=(8.3333, 8.0)$.",
+       "ar": "التحديث: $c_1=(1.6667, 2.0)$؛ و$c_2=(8.3333, 8.0)$."
+      },
+      {
+       "en": "Iteration 3: no point changes cluster, so the algorithm has converged: {P1,P2,P3} and {P4,P5,P6}.",
+       "ar": "التكرار 3: لا تغيّر نقطة عنقودها فتكون الخوارزمية قد تقاربت: {P1,P2,P3} و{P4,P5,P6}."
+      }
+     ],
+     "ans": {
+      "en": "Clusters {P1,P2,P3} and {P4,P5,P6}, centroids (1.667, 2) and (8.333, 8).",
+      "ar": "العنقودان {P1,P2,P3} و{P4,P5,P6} ومركزاهما (1.667, 2) و(8.333, 8)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Gradient descent: add the gradient, $w\\leftarrow w+\\alpha\\,\\partial_w$, or use a large $\\alpha$ to go faster.",
+      "ar": "الانحدار التدريجي: نضيف المشتق $w\\leftarrow w+\\alpha\\,\\partial_w$ أو نستعمل $\\alpha$ كبيرة لنتقدم أسرع."
+     },
+     "cause": {
+      "en": "The sign is easy to flip and bigger steps feel quicker.",
+      "ar": "يسهل قلب الإشارة وتبدو الخطوات الأكبر أسرع."
+     },
+     "right": {
+      "en": "Subtract the gradient, and keep $\\alpha$ small enough: if it is too large the loss can grow instead of shrinking; if it is too small, progress is very slow.",
+      "ar": "اطرح المشتق وأبقِ $\\alpha$ صغيرة بما يكفي: إن كانت كبيرة جدًا فقد تزيد الخسارة بدل أن تنقص، وإن كانت صغيرة جدًا فالتقدم بطيء جدًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Use kNN on features with different scales, such as age and salary, without rescaling.",
+      "ar": "نستعمل kNN على خصائص بمقاييس مختلفة كالعمر والراتب دون إعادة تدريج."
+     },
+     "cause": {
+      "en": "The distance formula runs on any numbers.",
+      "ar": "تعمل صيغة المسافة على أي أعداد."
+     },
+     "right": {
+      "en": "The feature with the large range dominates the distance. Rescale each feature to a similar range first.",
+      "ar": "الخاصية ذات المدى الكبير تهيمن على المسافة. أعد تدريج كل خاصية إلى مدى متقارب أولًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "k-means always gives the same clusters, wherever the centroids start.",
+      "ar": "k-means يعطي العناقيد نفسها أيًّا كانت بداية المراكز."
+     },
+     "cause": {
+      "en": "Algorithms seem deterministic and unique in outcome.",
+      "ar": "تبدو الخوارزميات حتمية ووحيدة النتيجة."
+     },
+     "right": {
+      "en": "It settles in a local optimum that depends on the initial centroids. Run it several times with different starts and keep the best total squared distance.",
+      "ar": "يستقر عند حل محلي يتوقف على المراكز الأولية. شغّله عدة مرات ببدايات مختلفة واحتفظ بأقل مجموع مسافات مربعة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Neural networks and backpropagation",
+    "ar": "الشبكات العصبية والانتشار الخلفي"
+   },
+   "idea": [
+    {
+     "en": "An artificial neuron computes a weighted sum of its inputs plus a bias, $z=\\sum w_ix_i+b$, and passes it through an activation function: $a=f(z)$. A network arranges neurons in layers. Learning means adjusting the weights so the output gets closer to the target.",
+     "ar": "يحسب العصبون الاصطناعي مجموعًا موزونًا لمدخلاته مع انحياز، $z=\\sum w_ix_i+b$، ويمرره عبر دالة تنشيط (activation function): $a=f(z)$. وتنظّم الشبكة العصبونات في طبقات. والتعلّم هو تعديل الأوزان ليقترب الخرج من الهدف."
+    },
+    {
+     "en": "The perceptron is the simplest neuron: it outputs 1 if $z>0$ and 0 otherwise.",
+     "ar": "المُدرك (perceptron) أبسط عصبون: يخرج 1 إذا كان $z>0$ وإلا 0."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Activations: step; sigmoid $\\sigma(z)=1/(1+e^{-z})$ with output in $(0,1)$ and derivative $\\sigma(1-\\sigma)$; tanh with output in $(-1,1)$; ReLU $=\\max(0,z)$. Perceptron learning rule with learning rate $\\eta$: $w_i\\leftarrow w_i+\\eta(t-y)x_i$, $b\\leftarrow b+\\eta(t-y)$. It converges when the classes are linearly separable; a single perceptron cannot learn XOR.",
+     "ar": "دوال التنشيط: الخطوة؛ والسيجمويد $\\sigma(z)=1/(1+e^{-z})$ بخرج في $(0,1)$ ومشتقته $\\sigma(1-\\sigma)$؛ وtanh بخرج في $(-1,1)$؛ وReLU $=\\max(0,z)$. قاعدة تعلّم المُدرك بمعدل $\\eta$: $w_i\\leftarrow w_i+\\eta(t-y)x_i$ و$b\\leftarrow b+\\eta(t-y)$. وهي تتقارب عندما يكون الصنفان قابلين للفصل خطيًا؛ ولا يتعلم مُدرك واحد دالة XOR."
+    },
+    {
+     "en": "Backpropagation: (1) forward pass to get the output, (2) compute the loss, for example $L=\\frac12(o-t)^2$, (3) apply the chain rule from the output backwards to get $\\partial L/\\partial w$ for every weight, (4) update $w\\leftarrow w-\\eta\\,\\partial L/\\partial w$.",
+     "ar": "الانتشار الخلفي (backpropagation): (1) تمرير أمامي للحصول على الخرج، (2) حساب الخسارة مثل $L=\\frac12(o-t)^2$، (3) تطبيق قاعدة السلسلة من الخرج إلى الخلف لحساب $\\partial L/\\partial w$ لكل وزن، (4) التحديث $w\\leftarrow w-\\eta\\,\\partial L/\\partial w$."
+    }
+   ],
+   "why": [
+    {
+     "en": "Without a non-linear activation, stacked layers collapse into one linear map, so depth would add nothing. A non-linear hidden layer lets a network represent shapes like XOR. Backpropagation is just the chain rule, reusing the numbers from the forward pass so every gradient is cheap to compute.",
+     "ar": "بلا تنشيط غير خطي تنهار الطبقات المتراكمة إلى تحويل خطي واحد فلا يضيف العمق شيئًا. وتتيح الطبقة المخفية غير الخطية تمثيل أشكال مثل XOR. والانتشار الخلفي هو قاعدة السلسلة نفسها مع إعادة استعمال أعداد التمرير الأمامي فيسهل حساب كل مشتق."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Train a perceptron on AND with $\\eta=1$, starting from $w_1=w_2=b=0$, inputs in the order (0,0), (0,1), (1,0), (1,1). Output is 1 when $z>0$. Describe epoch 1 and the final weights.",
+      "ar": "درّب مُدركًا على AND بـ $\\eta=1$ من $w_1=w_2=b=0$ والمدخلات بالترتيب (0,0) و(0,1) و(1,0) و(1,1). الخرج 1 عندما $z>0$. صف الدورة الأولى والأوزان النهائية."
+     },
+     "steps": [
+      {
+       "en": "Epoch 1: (0,0), (0,1), (1,0) give $z=0$, output 0, targets 0: no change.",
+       "ar": "الدورة 1: المدخلات (0,0) و(0,1) و(1,0) تعطي $z=0$ والخرج 0 والهدف 0: لا تغيير."
+      },
+      {
+       "en": "(1,1) gives $z=0$, output 0 but target 1, error $t-y=1$: $w_1=1$, $w_2=1$, $b=1$.",
+       "ar": "المدخل (1,1) يعطي $z=0$ والخرج 0 والهدف 1 والخطأ $t-y=1$: $w_1=1$ و$w_2=1$ و$b=1$."
+      },
+      {
+       "en": "Epoch 2 with $(1,1,1)$: (0,0) gives $z=1$, output 1, error $-1$: $b=0$. (0,1): $z=1$, error $-1$: $w_2=0,b=-1$. (1,0): $z=0$ ok. (1,1): $z=0$, error $+1$: weights $(2,1,0)$.",
+       "ar": "الدورة 2 بـ $(1,1,1)$: (0,0) يعطي $z=1$ والخرج 1 والخطأ $-1$: $b=0$. و(0,1): $z=1$ والخطأ $-1$: $w_2=0,b=-1$. و(1,0): $z=0$ سليم. و(1,1): $z=0$ والخطأ $+1$: الأوزان $(2,1,0)$."
+      },
+      {
+       "en": "The updates continue and epoch 6 makes no error. Final weights $w_1=2$, $w_2=1$, $b=-2$.",
+       "ar": "تستمر التحديثات وفي الدورة 6 لا يوجد خطأ. الأوزان النهائية $w_1=2$ و$w_2=1$ و$b=-2$."
+      },
+      {
+       "en": "Check: (1,1): $2+1-2=1>0$ gives 1; (1,0): $0$ gives 0; (0,1): $-1$ gives 0; (0,0): $-2$ gives 0. All four are right.",
+       "ar": "تحقق: (1,1): $2+1-2=1>0$ يعطي 1؛ (1,0): $0$ يعطي 0؛ (0,1): $-1$ يعطي 0؛ (0,0): $-2$ يعطي 0. الأربعة صحيحة."
+      }
+     ],
+     "ans": {
+      "en": "$w_1=2,w_2=1,b=-2$ (the line $2x_1+x_2=2$).",
+      "ar": "$w_1=2$ و$w_2=1$ و$b=-2$ (الخط $2x_1+x_2=2$)."
+     }
+    },
+    {
+     "q": {
+      "en": "Tiny network: input $x=1$, hidden $h=\\sigma(w_1x)$, output $o=\\sigma(w_2h)$, loss $L=\\frac12(o-t)^2$. Take $t=1$, $w_1=0.5$, $w_2=-0.4$, $\\eta=0.5$. Do one backpropagation step.\nimport numpy as np\ns = lambda z: 1/(1+np.exp(-z))\nx, t, w1, w2, lr = 1.0, 1.0, 0.5, -0.4, 0.5\nh = s(w1*x); o = s(w2*h)\ndo = (o-t)*o*(1-o); dh = do*w2*h*(1-h)\nw2n, w1n = w2 - lr*do*h, w1 - lr*dh*x\nprint(round(float(h),4), round(float(o),4), round(float(do),4), round(float(dh),4))\nprint(round(float(w1n),4), round(float(w2n),4))\nOutput:\n0.6225 0.4381 -0.1383 0.013\n0.4935 -0.3569",
+      "ar": "شبكة صغيرة: مدخل $x=1$ ومخفي $h=\\sigma(w_1x)$ وخرج $o=\\sigma(w_2h)$ والخسارة $L=\\frac12(o-t)^2$. خذ $t=1$ و$w_1=0.5$ و$w_2=-0.4$ و$\\eta=0.5$. نفّذ خطوة انتشار خلفي واحدة.\nimport numpy as np\ns = lambda z: 1/(1+np.exp(-z))\nx, t, w1, w2, lr = 1.0, 1.0, 0.5, -0.4, 0.5\nh = s(w1*x); o = s(w2*h)\ndo = (o-t)*o*(1-o); dh = do*w2*h*(1-h)\nw2n, w1n = w2 - lr*do*h, w1 - lr*dh*x\nprint(round(float(h),4), round(float(o),4), round(float(do),4), round(float(dh),4))\nprint(round(float(w1n),4), round(float(w2n),4))\nالمخرجات:\n0.6225 0.4381 -0.1383 0.013\n0.4935 -0.3569"
+     },
+     "steps": [
+      {
+       "en": "Forward: $h=\\sigma(0.5)=0.6225$, $o=\\sigma(-0.4\\times0.6225)=0.4381$, $L=\\frac12(0.4381-1)^2=0.1579$.",
+       "ar": "التمرير الأمامي: $h=\\sigma(0.5)=0.6225$ و$o=\\sigma(-0.4\\times0.6225)=0.4381$ و$L=\\frac12(0.4381-1)^2=0.1579$."
+      },
+      {
+       "en": "Output error signal: $\\delta_o=(o-t)\\,o(1-o)=-0.1383$.",
+       "ar": "إشارة خطأ الخرج: $\\delta_o=(o-t)\\,o(1-o)=-0.1383$."
+      },
+      {
+       "en": "Gradient of $w_2$: $\\delta_o\\,h=-0.0861$. Error passed back to the hidden unit: $\\delta_h=\\delta_o\\,w_2\\,h(1-h)=0.0130$, so the gradient of $w_1$ is $\\delta_h\\,x=0.0130$.",
+       "ar": "مشتق $w_2$: $\\delta_o\\,h=-0.0861$. والخطأ المرسل إلى الوحدة المخفية: $\\delta_h=\\delta_o\\,w_2\\,h(1-h)=0.0130$ فمشتق $w_1$ هو $\\delta_h\\,x=0.0130$."
+      },
+      {
+       "en": "Update: $w_2=-0.4-0.5\\times(-0.0861)=-0.3569$ and $w_1=0.5-0.5\\times0.0130=0.4935$.",
+       "ar": "التحديث: $w_2=-0.4-0.5\\times(-0.0861)=-0.3569$ و$w_1=0.5-0.5\\times0.0130=0.4935$."
+      },
+      {
+       "en": "The loss after the update is 0.1541, lower than 0.1579: the step helped.",
+       "ar": "الخسارة بعد التحديث 0.1541 وهي أقل من 0.1579: الخطوة نفعت."
+      }
+     ],
+     "ans": {
+      "en": "New weights $w_1=0.4935$, $w_2=-0.3569$; loss 0.1579 to 0.1541.",
+      "ar": "الوزنان الجديدان $w_1=0.4935$ و$w_2=-0.3569$؛ والخسارة من 0.1579 إلى 0.1541."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A single perceptron can learn any two-class problem given enough epochs.",
+      "ar": "المُدرك الواحد يتعلم أي مسألة بصنفين إذا أُعطي دورات كافية."
+     },
+     "cause": {
+      "en": "Convergence is remembered without its condition.",
+      "ar": "نتذكر التقارب دون شرطه."
+     },
+     "right": {
+      "en": "It converges only if the classes are linearly separable. XOR is not, so it needs a hidden layer.",
+      "ar": "يتقارب فقط إذا كان الصنفان قابلين للفصل خطيًا. وXOR ليست كذلك فتحتاج طبقة مخفية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forget the activation derivative: $\\partial L/\\partial w_2=(o-t)\\,h$.",
+      "ar": "نسيان مشتق التنشيط: $\\partial L/\\partial w_2=(o-t)\\,h$."
+     },
+     "cause": {
+      "en": "The chain rule has several factors and one is dropped.",
+      "ar": "قاعدة السلسلة فيها عدة عوامل ويسقط أحدها."
+     },
+     "right": {
+      "en": "There is a factor for every link in the chain: $(o-t)\\cdot o(1-o)\\cdot h$.",
+      "ar": "لكل حلقة في السلسلة عامل: $(o-t)\\cdot o(1-o)\\cdot h$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Update $w_2$ first and then use the new $w_2$ to compute the gradient of $w_1$.",
+      "ar": "نحدّث $w_2$ أولًا ثم نستعمل $w_2$ الجديد لحساب مشتق $w_1$."
+     },
+     "cause": {
+      "en": "Updating feels natural as soon as a gradient is known.",
+      "ar": "يبدو التحديث طبيعيًا بمجرد معرفة المشتق."
+     },
+     "right": {
+      "en": "Compute all gradients with the old weights, then update everything together.",
+      "ar": "احسب كل المشتقات بالأوزان القديمة ثم حدّث الجميع معًا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Responsible AI and the limits of AI",
+    "ar": "الذكاء الاصطناعي المسؤول وحدوده"
+   },
+   "idea": [
+    {
+     "en": "AI systems now help decide who gets a loan, a job interview or medical attention, so their mistakes affect people. Three recurring concerns are bias (systematically worse results for some groups), privacy (misuse or leakage of personal data) and explainability (not being able to say why a decision was made).",
+     "ar": "تساعد أنظمة الذكاء الاصطناعي اليوم في قرارات مثل منح قرض أو مقابلة وظيفية أو رعاية طبية، فتؤثر أخطاؤها في الناس. وثلاث مخاوف متكررة هي: التحيّز (bias) أي نتائج أسوأ بانتظام لبعض الفئات، والخصوصية (privacy) أي إساءة استعمال البيانات الشخصية أو تسريبها، وقابلية التفسير (explainability) أي العجز عن بيان سبب القرار."
+    },
+    {
+     "en": "A system learns patterns from data and has no understanding of its purpose. It can fail on inputs unlike its training data and can be wrong while sounding certain.",
+     "ar": "يتعلم النظام أنماطًا من البيانات ولا يفهم غرضه. وقد يفشل في مدخلات تختلف عن بيانات تدريبه، وقد يخطئ وهو يبدو واثقًا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Bias often enters through the data: unrepresentative samples, labels that record past human decisions, or proxies for sensitive traits. Evaluate results per group, not only overall. Two simple checks: selection rate per group and its difference or ratio; error rates per group.",
+     "ar": "يدخل التحيّز غالبًا عبر البيانات: عينات غير ممثِّلة أو وسوم تسجّل قرارات بشرية سابقة أو متغيرات بديلة لصفات حساسة. قيّم النتائج لكل فئة لا بالمجمل فقط. وفحصان بسيطان: معدل الاختيار لكل فئة وفرقه أو نسبته، ومعدلات الخطأ لكل فئة."
+    },
+    {
+     "en": "Good practice in general: collect only the data needed and protect it; keep a human responsible for high-stakes decisions; prefer models that can be explained when the stakes are high; document the data, the limits and the intended use; test again after deployment. Different fairness measures can conflict, so the choice must be justified for the setting.",
+     "ar": "ممارسات عامة جيدة: اجمع البيانات اللازمة فقط واحمها؛ وأبقِ مسؤولًا بشريًا عن القرارات عالية الأثر؛ وفضّل النماذج القابلة للتفسير حين تكون المخاطر عالية؛ ووثّق البيانات والحدود والاستعمال المقصود؛ وأعد الاختبار بعد التشغيل. وقد تتعارض مقاييس العدالة المختلفة فيجب تبرير الاختيار بحسب السياق."
+    }
+   ],
+   "why": [
+    {
+     "en": "A model minimises its average error. A group with little data contributes little to that average, so the model can be much worse on it while the overall score looks fine. The model has no notion of fairness unless people measure it. Explanations let users contest a decision and let engineers find bugs.",
+     "ar": "ينقص النموذج متوسط خطئه. والفئة قليلة البيانات تساهم قليلًا في هذا المتوسط، فقد يكون النموذج أسوأ بكثير عليها بينما تبدو النتيجة الكلية جيدة. وليس للنموذج مفهوم للعدالة ما لم يقسها البشر. وتتيح التفسيرات للمستخدم الاعتراض على القرار وللمهندسين كشف الأخطاء."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A screening model approves 50 of 100 applicants from group A and 30 of 100 from group B. Compute the selection rates, their difference and their ratio. What does the result tell us?",
+      "ar": "نموذج فرز يقبل 50 من 100 متقدم من الفئة A و30 من 100 من الفئة B. احسب معدلي الاختيار وفرقهما ونسبتهما. ماذا تقول النتيجة؟"
+     },
+     "steps": [
+      {
+       "en": "Selection rate A: $50/100=0.50$. Selection rate B: $30/100=0.30$.",
+       "ar": "معدل اختيار A: $50/100=0.50$. ومعدل اختيار B: $30/100=0.30$."
+      },
+      {
+       "en": "Difference: $0.50-0.30=0.20$. Ratio B to A: $0.30/0.50=0.60$.",
+       "ar": "الفرق: $0.50-0.30=0.20$. ونسبة B إلى A: $0.30/0.50=0.60$."
+      },
+      {
+       "en": "A large gap is a warning sign, not proof of unfairness: the groups may differ in qualifications that matter for the job.",
+       "ar": "الفجوة الكبيرة إشارة تحذير وليست دليلًا على الظلم: قد تختلف الفئتان في مؤهلات ذات صلة بالوظيفة."
+      },
+      {
+       "en": "The next step is to investigate the data, the features and the error rates of each group, and to decide whether the gap is justified.",
+       "ar": "والخطوة التالية فحص البيانات والخصائص ومعدلات الخطأ لكل فئة، ثم تقرير ما إذا كانت الفجوة مبررة."
+      }
+     ],
+     "ans": {
+      "en": "Rates 0.50 and 0.30; difference 0.20; ratio 0.60; investigate.",
+      "ar": "المعدلان 0.50 و0.30؛ الفرق 0.20؛ والنسبة 0.60؛ يلزم التحقق."
+     }
+    },
+    {
+     "q": {
+      "en": "A classifier is tested on 800 examples from group A with 90% accuracy and 200 examples from group B with 60% accuracy. What is the overall accuracy, and why is it misleading?",
+      "ar": "اختُبر مصنِّف على 800 مثال من الفئة A بدقة 90% و200 مثال من الفئة B بدقة 60%. ما الدقة الإجمالية ولماذا هي مضلِّلة؟"
+     },
+     "steps": [
+      {
+       "en": "Correct in A: $0.9\\times800=720$. Correct in B: $0.6\\times200=120$.",
+       "ar": "الصحيح في A: $0.9\\times800=720$. والصحيح في B: $0.6\\times200=120$."
+      },
+      {
+       "en": "Overall: $(720+120)/1000=0.84$.",
+       "ar": "الإجمالي: $(720+120)/1000=0.84$."
+      },
+      {
+       "en": "The 84% looks good, but group B gets 60%, a 30-point gap. B is only 20% of the data, so it barely moves the average.",
+       "ar": "تبدو 84% جيدة لكن الفئة B تحصل على 60% أي فجوة 30 نقطة. وB تمثل 20% من البيانات فقط فلا تحرك المتوسط كثيرًا."
+      },
+      {
+       "en": "Always report metrics per group.",
+       "ar": "اعرض المقاييس دائمًا لكل فئة."
+      }
+     ],
+     "ans": {
+      "en": "Overall 0.84; it hides a 30-point gap for group B.",
+      "ar": "الإجمالي 0.84؛ وهو يخفي فجوة 30 نقطة للفئة B."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "An algorithm is objective because it is just mathematics.",
+      "ar": "الخوارزمية موضوعية لأنها رياضيات فقط."
+     },
+     "cause": {
+      "en": "Maths is exact, so we trust what is built on it.",
+      "ar": "الرياضيات دقيقة فنثق بما يُبنى عليها."
+     },
+     "right": {
+      "en": "The maths is exact but the data and the target come from people and the past. A model can learn and repeat their biases.",
+      "ar": "الرياضيات دقيقة لكن البيانات والهدف يأتيان من البشر والماضي. وقد يتعلم النموذج تحيزاتهم ويكررها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Removing the sensitive column makes the model fair.",
+      "ar": "حذف العمود الحساس يجعل النموذج عادلًا."
+     },
+     "cause": {
+      "en": "If the model cannot see it, it cannot use it.",
+      "ar": "إذا لم يرَه النموذج فلن يستعمله."
+     },
+     "right": {
+      "en": "Other features, such as location, can act as proxies. Measure outcomes per group even when the attribute is hidden from the model.",
+      "ar": "قد تعمل خصائص أخرى كالموقع كبدائل. قِس النتائج لكل فئة حتى لو أُخفيت الصفة عن النموذج."
+     }
+    },
+    {
+     "wrong": {
+      "en": "High overall accuracy means the system is safe to deploy.",
+      "ar": "الدقة الكلية العالية تعني أن النظام آمن للنشر."
+     },
+     "cause": {
+      "en": "One number summarises everything.",
+      "ar": "رقم واحد يلخص كل شيء."
+     },
+     "right": {
+      "en": "Check each group, rare but costly failures, and behaviour on unusual inputs. Keep human oversight for high-stakes use.",
+      "ar": "افحص كل فئة والإخفاقات النادرة مرتفعة الكلفة والسلوك على مدخلات غير معتادة. وأبقِ إشرافًا بشريًا في الاستعمال عالي الأثر."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "Action X gives utility 8 with probability 0.5 and 2 otherwise. Action Y gives 5.2 for sure. Which is rational?",
+    "ar": "الفعل X يعطي منفعة 8 باحتمال 0.5 وإلا 2. والفعل Y يعطي 5.2 بيقين. أيهما عقلاني؟"
+   },
+   "ans": {
+    "en": "Y, since $EU(Y)=5.2>EU(X)=5.0$.",
+    "ar": "الفعل Y لأن $EU(Y)=5.2>EU(X)=5.0$."
+   },
+   "sol": [
+    {
+     "en": "$EU(X)=0.5\\times8+0.5\\times2=4+1=5.0$.",
+     "ar": "للفعل X: $EU(X)=0.5\\times8+0.5\\times2=4+1=5.0$."
+    },
+    {
+     "en": "$EU(Y)=5.2$ because there is no uncertainty.",
+     "ar": "$EU(Y)=5.2$ لأنه لا عدم يقين."
+    },
+    {
+     "en": "The larger expected utility wins: Y.",
+     "ar": "تفوز المنفعة المتوقعة الأكبر: Y."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "Classify backgammon (dice, both players see the whole board) by observability, determinism, episodic or sequential, static or dynamic, discrete or continuous, and number of agents.",
+    "ar": "صنّف لعبة الطاولة (النرد، واللاعبان يريان اللوحة كلها) بحسب الرصد والحتمية ومرحلية/تسلسل وسكون/ديناميكية وانفصال/اتصال وعدد الوكلاء."
+   },
+   "ans": {
+    "en": "Fully observable, stochastic, sequential, static, discrete, multi-agent.",
+    "ar": "كاملة الرصد، احتمالية، متسلسلة، ساكنة، منفصلة، متعددة الوكلاء."
+   },
+   "sol": [
+    {
+     "en": "The whole board is visible, so fully observable.",
+     "ar": "اللوحة كلها مرئية فهي كاملة الرصد."
+    },
+    {
+     "en": "Dice make outcomes random, so stochastic, not deterministic.",
+     "ar": "النرد يجعل النتائج عشوائية فهي احتمالية لا حتمية."
+    },
+    {
+     "en": "Moves affect later positions (sequential); the board waits for the player (static); positions are countable (discrete); two opponents (multi-agent).",
+     "ar": "الحركات تؤثر في المواقع اللاحقة (متسلسلة)؛ واللوحة تنتظر اللاعب (ساكنة)؛ والمواقع معدودة (منفصلة)؛ وخصمان (متعددة الوكلاء)."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "A tree has branching factor 3 and the shallowest goal is at depth 3. How many nodes does BFS generate up to depth 3?",
+    "ar": "شجرة معامل تفرعها 3 وأقرب هدف على عمق 3. كم عقدة يولّد BFS حتى العمق 3؟"
+   },
+   "ans": {
+    "en": "40 nodes.",
+    "ar": "40 عقدة."
+   },
+   "sol": [
+    {
+     "en": "Level sizes are $3^0,3^1,3^2,3^3=1,3,9,27$.",
+     "ar": "أحجام المستويات $3^0,3^1,3^2,3^3=1,3,9,27$."
+    },
+    {
+     "en": "Sum: $1+3+9+27=40$.",
+     "ar": "المجموع: $1+3+9+27=40$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 8,
+   "q": {
+    "en": "A classifier has TP=30, FP=10, FN=5, TN=55. Find accuracy, precision, recall and F1.",
+    "ar": "مصنِّف فيه TP=30 وFP=10 وFN=5 وTN=55. أوجد الدقة والضبط والاستدعاء وF1."
+   },
+   "ans": {
+    "en": "Accuracy 0.85, precision 0.75, recall 0.8571, $F_1$ 0.80.",
+    "ar": "الدقة 0.85 والضبط 0.75 والاستدعاء 0.8571 و$F_1$ 0.80."
+   },
+   "sol": [
+    {
+     "en": "Total $=100$. Accuracy $=(30+55)/100=0.85$.",
+     "ar": "عدد الأمثلة كلها 100، فالدقة $=(30+55)/100=0.85$."
+    },
+    {
+     "en": "Precision $=30/40=0.75$; recall $=30/35=0.8571$.",
+     "ar": "الضبط $=30/40=0.75$؛ والاستدعاء $=30/35=0.8571$."
+    },
+    {
+     "en": "$F_1=2\\times0.75\\times0.8571/(0.75+0.8571)=0.80$.",
+     "ar": "ثم نحسب المتوسط التوافقي $F_1=2\\times0.75\\times0.8571/(0.75+0.8571)=0.80$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 10,
+   "q": {
+    "en": "A neuron has inputs $x=(1,2)$, weights $w=(0.5,-0.25)$ and bias $b=0.1$. Find $z$, the sigmoid output and the ReLU output.",
+    "ar": "عصبون مدخلاته $x=(1,2)$ وأوزانه $w=(0.5,-0.25)$ وانحيازه $b=0.1$. أوجد $z$ وخرج السيجمويد وخرج ReLU."
+   },
+   "ans": {
+    "en": "$z=0.1$, sigmoid $0.5250$, ReLU $0.1$.",
+    "ar": "$z=0.1$ والسيجمويد $0.5250$ وReLU $0.1$."
+   },
+   "sol": [
+    {
+     "en": "$z=0.5\\times1+(-0.25)\\times2+0.1=0.5-0.5+0.1=0.1$.",
+     "ar": "نحسب المجموع الموزون مع الانحياز: $z=0.5\\times1+(-0.25)\\times2+0.1=0.5-0.5+0.1=0.1$."
+    },
+    {
+     "en": "$\\sigma(0.1)=1/(1+e^{-0.1})=0.5250$.",
+     "ar": "ثم نمرره عبر السيجمويد: $\\sigma(0.1)=1/(1+e^{-0.1})=0.5250$."
+    },
+    {
+     "en": "$\\text{ReLU}(0.1)=\\max(0,0.1)=0.1$.",
+     "ar": "وعبر ReLU نأخذ الأكبر بين الصفر والمدخل: $\\text{ReLU}(0.1)=\\max(0,0.1)=0.1$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 2,
+   "q": {
+    "en": "Weighted directed graph: S-A 3, S-B 1, B-A 1, B-G 7, A-G 4. Run uniform-cost search from S to G. Give the order of expansion with costs, the path and its cost.",
+    "ar": "رسم موجَّه موزون: S-A 3 وS-B 1 وB-A 1 وB-G 7 وA-G 4. نفّذ بحث التكلفة الموحدة من S إلى G. أعطِ ترتيب التوسيع مع التكاليف والمسار وتكلفته."
+   },
+   "ans": {
+    "en": "Order S(0), B(1), A(2), G(6); path S-B-A-G, cost 6.",
+    "ar": "الترتيب S(0) وB(1) وA(2) وG(6)؛ المسار S-B-A-G وتكلفته 6."
+   },
+   "sol": [
+    {
+     "en": "Remove S (0): add A at 3 and B at 1.",
+     "ar": "إخراج S (0): إضافة A بـ 3 وB بـ 1."
+    },
+    {
+     "en": "Remove B (1): A improves to $1+1=2$; G appears at $1+7=8$.",
+     "ar": "إخراج B (1): تتحسن A إلى $1+1=2$؛ وتظهر G بـ $1+7=8$."
+    },
+    {
+     "en": "Remove A (2): G improves to $2+4=6$.",
+     "ar": "إخراج A (2): تتحسن G إلى $2+4=6$."
+    },
+    {
+     "en": "Remove G (6): goal. Path S-B-A-G, cost 6.",
+     "ar": "إخراج G (6): الهدف. المسار S-B-A-G بتكلفة 6."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "Directed graph: S-A 2, S-B 4, A-C 2, B-G 2, C-G 5. Heuristic: h(S)=4, h(A)=3, h(B)=2, h(C)=3, h(G)=0. Trace A*: give the expansion order with f values, the final path and cost.",
+    "ar": "رسم موجَّه: S-A 2 وS-B 4 وA-C 2 وB-G 2 وC-G 5. الدالة: h(S)=4 وh(A)=3 وh(B)=2 وh(C)=3 وh(G)=0. تتبّع A*: أعطِ ترتيب التوسيع مع قيم f والمسار النهائي وتكلفته."
+   },
+   "ans": {
+    "en": "Expansion S(4), A(5), B(6), G(6); path S-B-G, cost 6.",
+    "ar": "ترتيب التوسيع S(4) وA(5) وB(6) وG(6)؛ المسار S-B-G وتكلفته 6."
+   },
+   "sol": [
+    {
+     "en": "Expand S (f=4): A has $g=2,f=5$; B has $g=4,f=6$.",
+     "ar": "توسيع S (f=4): A فيها $g=2,f=5$؛ وB فيها $g=4,f=6$."
+    },
+    {
+     "en": "Expand A (f=5): C has $g=4,f=7$.",
+     "ar": "توسيع A (f=5): C فيها $g=4,f=7$."
+    },
+    {
+     "en": "Expand B (f=6): G has $g=6,f=6$. Open: G 6, C 7.",
+     "ar": "توسيع B (f=6): G فيها $g=6,f=6$. المفتوحة: G بـ 6 وC بـ 7."
+    },
+    {
+     "en": "Remove G (6): goal. Path S-B-G, cost 6. A was expanded although it is not on the solution; that is normal.",
+     "ar": "إخراج G (6): الهدف. المسار S-B-G بتكلفة 6. وُسِّعت A مع أنها ليست في الحل؛ وهذا طبيعي."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 4,
+   "q": {
+    "en": "Two-level game: MAX at the root, three MIN nodes, leaves left to right 3,12,8 | 2,4,6 | 14,5,2. Find the minimax value and the leaves alpha-beta evaluates (left to right).",
+    "ar": "لعبة بمستويين: MAX في الجذر وثلاث عقد MIN والأوراق من اليسار 3,12,8 | 2,4,6 | 14,5,2. أوجد قيمة Minimax والأوراق التي تقيّمها ألفا-بيتا (من اليسار)."
+   },
+   "ans": {
+    "en": "Value 3; evaluated leaves 3, 12, 8, 2, 14, 5, 2 (7 of 9); 4 and 6 are pruned.",
+    "ar": "القيمة 3؛ والأوراق المقيَّمة 3, 12, 8, 2, 14, 5, 2 (7 من 9)؛ وتُقلَّم 4 و6."
+   },
+   "sol": [
+    {
+     "en": "MIN values: $\\min(3,12,8)=3$, $\\min(2,4,6)=2$, $\\min(14,5,2)=2$; root $=\\max=3$.",
+     "ar": "قيم MIN: $\\min(3,12,8)=3$ و$\\min(2,4,6)=2$ و$\\min(14,5,2)=2$؛ والجذر $=\\max=3$."
+    },
+    {
+     "en": "First MIN node: all three leaves are needed; $\\alpha=3$ at the root.",
+     "ar": "عقدة MIN الأولى: تلزم الأوراق الثلاث؛ ويصبح $\\alpha=3$ في الجذر."
+    },
+    {
+     "en": "Second MIN node: first leaf 2 gives $\\beta=2\\le\\alpha=3$, so 4 and 6 are pruned.",
+     "ar": "عقدة MIN الثانية: الورقة الأولى 2 تعطي $\\beta=2\\le\\alpha=3$ فتُقلَّم 4 و6."
+    },
+    {
+     "en": "Third MIN node: 14 and 5 keep $\\beta$ above $\\alpha=3$; the leaf 2 gives $\\beta=2\\le3$ but it is the last leaf, so nothing is saved. Total 7 leaves.",
+     "ar": "عقدة MIN الثالثة: 14 و5 تُبقيان $\\beta$ فوق $\\alpha=3$؛ والورقة 2 تعطي $\\beta=2\\le3$ لكنها الأخيرة فلا توفير. المجموع 7 أوراق."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 5,
+   "q": {
+    "en": "Objective values on positions 0..9: [2, 5, 3, 4, 8, 6, 1, 7, 9, 2]. A move goes to position $i\\pm1$. Run hill climbing (maximise) from position 3 and from position 6. Which run reaches the global maximum? Then give the annealing acceptance probability for a move with $\\Delta E=-2$ at $T=1$ and at $T=4$.",
+    "ar": "قيم الدالة على المواضع 0..9: [2, 5, 3, 4, 8, 6, 1, 7, 9, 2]. الحركة إلى الموضع $i\\pm1$. نفّذ تسلق التل (تعظيم) من الموضع 3 ومن الموضع 6. أي التشغيلين يبلغ القيمة العظمى العامة؟ ثم أعطِ احتمال قبول التبريد لحركة $\\Delta E=-2$ عند $T=1$ وعند $T=4$."
+   },
+   "ans": {
+    "en": "From 3: [3, 4], stops at value 8 (local). From 6: [6, 7, 8], reaches 9 (global). $p=0.1353$ at $T=1$; $p=0.6065$ at $T=4$.",
+    "ar": "من 3: [3, 4] ويتوقف عند القيمة 8 (محلية). من 6: [6, 7, 8] ويبلغ 9 (عامة). $p=0.1353$ عند $T=1$؛ و$p=0.6065$ عند $T=4$."
+   },
+   "sol": [
+    {
+     "en": "From 3 (value 4): neighbour values 3 and 8; go to position 4 (8). Its neighbours have 4 and 6, both lower: stop at 8.",
+     "ar": "من 3 (القيمة 4): قيمتا الجارين 3 و8 فننتقل إلى الموضع 4 (القيمة 8). وجارا هذا الموضع 4 و6 أقل منه: نتوقف عند 8."
+    },
+    {
+     "en": "From 6 (value 1): neighbour values 6 and 7; go to position 7 (7), then position 8 (9). Position 8 has neighbours 7 and 2: stop at 9, the global maximum.",
+     "ar": "من 6 (القيمة 1): قيمتا الجارين 6 و7 فننتقل إلى الموضع 7 (7) ثم الموضع 8 (9). جارا الموضع 8 قيمتاهما 7 و2: نتوقف عند 9 وهي القيمة العظمى العامة."
+    },
+    {
+     "en": "$p=e^{\\Delta E/T}$: at $T=1$, $e^{-2}=0.1353$; at $T=4$, $e^{-0.5}=0.6065$. A hotter system accepts bad moves more often.",
+     "ar": "$p=e^{\\Delta E/T}$: عند $T=1$ تكون $e^{-2}=0.1353$؛ وعند $T=4$ تكون $e^{-0.5}=0.6065$. فالنظام الأسخن يقبل الحركات السيئة أكثر."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "For how many of the 8 truth assignments to $P,Q,R$ is $(P\\vee Q)\\to R$ true?",
+    "ar": "في كم إسنادًا من الإسنادات الثمانية لـ $P,Q,R$ تكون $(P\\vee Q)\\to R$ صحيحة؟"
+   },
+   "ans": {
+    "en": "5 of 8.",
+    "ar": "5 من 8."
+   },
+   "sol": [
+    {
+     "en": "An implication is false only when the premise is true and the conclusion false.",
+     "ar": "الاستلزام خاطئ فقط عندما تصح المقدمة وتخطئ النتيجة."
+    },
+    {
+     "en": "Premise $P\\vee Q$ is true in 3 of the 4 choices of $(P,Q)$, and $R$ must be false: 3 false rows.",
+     "ar": "المقدمة $P\\vee Q$ صحيحة في 3 من 4 اختيارات لـ $(P,Q)$ ويجب أن تكون $R$ خاطئة: 3 صفوف خاطئة."
+    },
+    {
+     "en": "True rows: $8-3=5$.",
+     "ar": "الصفوف الصحيحة: $8-3=5$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "A condition affects 2% of people. The test is positive for 90% of those with it and 10% of those without. A person tests positive. Find the probability they have the condition.",
+    "ar": "حالة تصيب 2% من الناس. الفحص إيجابي عند 90% ممن لديهم الحالة وعند 10% ممن ليست لديهم. فحص شخص فكان إيجابيًا. أوجد احتمال أن لديه الحالة."
+   },
+   "ans": {
+    "en": "About 0.1552.",
+    "ar": "نحو 0.1552."
+   },
+   "sol": [
+    {
+     "en": "$P(+)=0.9\\times0.02+0.1\\times0.98=0.018+0.098=0.116$.",
+     "ar": "الاحتمال الكلي لنتيجة إيجابية: $P(+)=0.9\\times0.02+0.1\\times0.98=0.018+0.098=0.116$."
+    },
+    {
+     "en": "$P(D\\mid+)=0.018/0.116=0.1552$.",
+     "ar": "بتطبيق قاعدة بايز: $P(D\\mid+)=0.018/0.116=0.1552$."
+    },
+    {
+     "en": "Only about 15.5% in spite of a 90% sensitive test, because the condition is rare and false positives are common.",
+     "ar": "نحو 15.5% فقط رغم حساسية 90% لأن الحالة نادرة والإيجابيات الكاذبة شائعة."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "Training points: red (1,2), (4,1), (2,1); blue (2,4), (3,3), (5,5). Classify the query (3,2) with $k=1$ and with $k=3$ (Euclidean distance).",
+    "ar": "نقاط التدريب: حمراء (1,2) و(4,1) و(2,1)؛ زرقاء (2,4) و(3,3) و(5,5). صنّف النقطة (3,2) بـ $k=1$ وبـ $k=3$ (مسافة إقليدية)."
+   },
+   "ans": {
+    "en": "$k=1$: blue; $k=3$: red.",
+    "ar": "$k=1$: أزرق؛ $k=3$: أحمر."
+   },
+   "sol": [
+    {
+     "en": "Distances: blue (3,3): 1.000; red (2,1): 1.414; red (4,1): 1.414; red (1,2): 2.000; blue (2,4): 2.236; blue (5,5): 3.606.",
+     "ar": "المسافات: أزرق (3,3): 1.000؛ أحمر (2,1): 1.414؛ أحمر (4,1): 1.414؛ أحمر (1,2): 2.000؛ أزرق (2,4): 2.236؛ أزرق (5,5): 3.606."
+    },
+    {
+     "en": "$k=1$: the nearest point is blue, so blue.",
+     "ar": "$k=1$: أقرب نقطة زرقاء فالجواب أزرق."
+    },
+    {
+     "en": "$k=3$: blue, red, red: two red votes against one blue, so red.",
+     "ar": "$k=3$: أزرق وأحمر وأحمر: صوتان أحمران مقابل أزرق فالجواب أحمر."
+    },
+    {
+     "en": "A different $k$ changed the answer, which shows how $k$ controls noise sensitivity.",
+     "ar": "تغيّر الجواب مع تغيّر $k$ وهذا يوضح كيف يتحكم $k$ في الحساسية للتشوش."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "A model approves 45 of 60 applicants in group X and 24 of 48 in group Y. Find the two selection rates, their difference and the ratio Y to X.",
+    "ar": "نموذج يقبل 45 من 60 متقدمًا في الفئة X و24 من 48 في الفئة Y. أوجد معدلي الاختيار وفرقهما ونسبة Y إلى X."
+   },
+   "ans": {
+    "en": "0.75 and 0.50; difference 0.25; ratio 0.6667.",
+    "ar": "0.75 و0.50؛ الفرق 0.25؛ والنسبة 0.6667."
+   },
+   "sol": [
+    {
+     "en": "Rate X $=45/60=0.75$; rate Y $=24/48=0.50$.",
+     "ar": "معدل X $=45/60=0.75$؛ ومعدل Y $=24/48=0.50$."
+    },
+    {
+     "en": "Difference $=0.75-0.50=0.25$; ratio $=0.50/0.75=0.6667$.",
+     "ar": "الفرق $=0.75-0.50=0.25$؛ والنسبة $=0.50/0.75=0.6667$."
+    },
+    {
+     "en": "A gap this large calls for checking the data and the error rates of both groups.",
+     "ar": "فجوة بهذا الحجم تستدعي فحص البيانات ومعدلات الخطأ للفئتين."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "Directed graph: S-A 2, S-B 5, A-B 1, A-G 6, B-G 3. Heuristic: h(S)=6, h(A)=4, h(B)=2, h(G)=0. (a) Is $h$ admissible? (b) Is it consistent? (c) What happens to $f$ along S-A-B?",
+    "ar": "رسم موجَّه: S-A 2 وS-B 5 وA-B 1 وA-G 6 وB-G 3. الدالة: h(S)=6 وh(A)=4 وh(B)=2 وh(G)=0. (أ) هل $h$ مقبولة؟ (ب) هل هي متسقة؟ (ج) ماذا يحدث لـ $f$ على المسار S-A-B؟"
+   },
+   "ans": {
+    "en": "Admissible yes; consistent no (edge A-B: $4>1+2$); $f$ falls from 6 at A to 5 at B.",
+    "ar": "مقبولة نعم؛ متسقة لا (الضلع A-B: $4>1+2$)؛ وتنخفض $f$ من 6 عند A إلى 5 عند B."
+   },
+   "sol": [
+    {
+     "en": "True costs to G: from B it is 3; from A it is $\\min(1+3,6)=4$; from S it is $2+4=6$.",
+     "ar": "التكاليف الحقيقية إلى G: من B هي 3؛ ومن A هي $\\min(1+3,6)=4$؛ ومن S هي $2+4=6$."
+    },
+    {
+     "en": "Compare: $h(S)=6\\le6$, $h(A)=4\\le4$, $h(B)=2\\le3$, so $h$ never overestimates: admissible.",
+     "ar": "المقارنة: $h(S)=6\\le6$ و$h(A)=4\\le4$ و$h(B)=2\\le3$ فلا مبالغة: مقبولة."
+    },
+    {
+     "en": "Consistency on A-B: $h(A)=4$ but $c+h(B)=1+2=3$. Since $4>3$, it is not consistent. The other edges pass.",
+     "ar": "الاتساق على A-B: $h(A)=4$ لكن $c+h(B)=1+2=3$. وبما أن $4>3$ فهي غير متسقة. وبقية الأضلاع تحقق الشرط."
+    },
+    {
+     "en": "$f(A)=2+4=6$ and $f(B)=3+2=5$: $f$ decreases along the path, which a consistent heuristic never allows. With a closed list, A* may then need to re-open nodes.",
+     "ar": "$f(A)=2+4=6$ و$f(B)=3+2=5$: تنخفض $f$ على المسار وهو ما لا تسمح به دالة متسقة. ومع القائمة المغلقة قد يحتاج A* إلى إعادة فتح عقد."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "Facts: X, Y. Rules: $X\\wedge Y\\to Z$; $Z\\to W$; $W\\wedge U\\to V$. Use forward chaining. Does the knowledge base entail W? Does it entail V?",
+    "ar": "الحقائق: X وY. القواعد: $X\\wedge Y\\to Z$؛ $Z\\to W$؛ $W\\wedge U\\to V$. استعمل التسلسل الأمامي. هل تستلزم قاعدة المعرفة W؟ وهل تستلزم V؟"
+   },
+   "ans": {
+    "en": "Derived: X, Y, Z, W. W yes; V no.",
+    "ar": "المشتق: X, Y, Z, W. W نعم؛ V لا."
+   },
+   "sol": [
+    {
+     "en": "X and Y are known, so rule 1 fires and Z is added.",
+     "ar": "X وY معروفتان فتُطلق القاعدة 1 وتُضاف Z."
+    },
+    {
+     "en": "Z is known, so rule 2 fires and W is added.",
+     "ar": "Z معروفة فتُطلق القاعدة 2 وتُضاف W."
+    },
+    {
+     "en": "Rule 3 needs U, which is neither given nor derived: it never fires.",
+     "ar": "القاعدة 3 تحتاج U وهي ليست معطاة ولا مشتقة: لا تُطلق أبدًا."
+    },
+    {
+     "en": "For Horn rules forward chaining is complete, so what it does not derive is not entailed: V is not entailed.",
+     "ar": "التسلسل الأمامي كامل لقواعد هورن فما لا يشتقه لا تستلزمه القاعدة: V غير مستلزمة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "Spam data: 10 emails, 5 spam and 5 ham. The word win is in 4 spam and 1 ham email; the word free is in 3 spam and 2 ham. A new email contains both words. Use naive Bayes with Laplace smoothing $(k+1)/(n+2)$. Find the posterior probability of spam.",
+    "ar": "بيانات بريد مزعج: 10 رسائل، 5 مزعجة و5 سليمة. الكلمة win في 4 مزعجة وواحدة سليمة؛ والكلمة free في 3 مزعجة واثنتين سليمتين. رسالة جديدة فيها الكلمتان. استعمل بايز الساذج بتمهيد لابلاس $(k+1)/(n+2)$. أوجد الاحتمال البعدي للبريد المزعج."
+   },
+   "ans": {
+    "en": "About 0.7692.",
+    "ar": "نحو 0.7692."
+   },
+   "sol": [
+    {
+     "en": "Priors are 0.5 and 0.5.",
+     "ar": "القبليان 0.5 و0.5."
+    },
+    {
+     "en": "Spam: $P(win)=5/7=0.7143$, $P(free)=4/7=0.5714$; score $0.5\\times0.7143\\times0.5714=0.2041$.",
+     "ar": "المزعجة: $P(win)=5/7=0.7143$ و$P(free)=4/7=0.5714$؛ والدرجة $0.5\\times0.7143\\times0.5714=0.2041$."
+    },
+    {
+     "en": "Ham: $P(win)=2/7=0.2857$, $P(free)=3/7=0.4286$; score $0.5\\times0.2857\\times0.4286=0.0612$.",
+     "ar": "السليمة: $P(win)=2/7=0.2857$ و$P(free)=3/7=0.4286$؛ والدرجة $0.5\\times0.2857\\times0.4286=0.0612$."
+    },
+    {
+     "en": "Posterior: $0.2041/(0.2041+0.0612)=0.7692$.",
+     "ar": "نطبّع فيكون الاحتمال البعدي: $0.2041/(0.2041+0.0612)=0.7692$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "Run k-means with $k=2$ on the 1-D points 1, 3, 4, 10, 12, 20, starting with centroids 1 and 3. Give the clusters and centroids after each iteration and say when it stops.",
+    "ar": "نفّذ k-means بـ $k=2$ على النقاط أحادية البعد 1 و3 و4 و10 و12 و20 بمركزين ابتدائيين 1 و3. أعطِ العناقيد والمراكز بعد كل تكرار وبيّن متى يتوقف."
+   },
+   "ans": {
+    "en": "Final clusters {1,3,4} and {10,12,20}, centroids 2.667 and 14; no change in iteration 3.",
+    "ar": "العنقودان النهائيان {1,3,4} و{10,12,20} ومركزاهما 2.667 و14؛ ولا تغيّر في التكرار 3."
+   },
+   "sol": [
+    {
+     "en": "Iteration 1: 1 goes to $c_1$; 3, 4, 10, 12, 20 are nearer to $c_2=3$. New centroids: 1 and $(3+4+10+12+20)/5=9.8$.",
+     "ar": "التكرار 1: النقطة 1 إلى $c_1$؛ وأقرب مركز لـ 3 و4 و10 و12 و20 هو $c_2=3$. المركزان الجديدان: 1 و$(3+4+10+12+20)/5=9.8$."
+    },
+    {
+     "en": "Iteration 2: with centroids 1 and 9.8: 1 to $c_1$; 3 (distance 2 against 6.8) to $c_1$; 4 (3 against 5.8) to $c_1$; 10, 12, 20 to $c_2$.",
+     "ar": "التكرار 2: بالمركزين 1 و9.8: النقطة 1 إلى $c_1$؛ و3 (بعد 2 مقابل 6.8) إلى $c_1$؛ و4 (3 مقابل 5.8) إلى $c_1$؛ و10 و12 و20 إلى $c_2$."
+    },
+    {
+     "en": "New centroids: $(1+3+4)/3=2.667$ and $(10+12+20)/3=14$.",
+     "ar": "المركزان الجديدان: $(1+3+4)/3=2.667$ و$(10+12+20)/3=14$."
+    },
+    {
+     "en": "Iteration 3: the assignments are the same, so it stops.",
+     "ar": "التكرار 3: الإسنادات نفسها فيتوقف."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 10,
+   "q": {
+    "en": "Use the network $h=\\sigma(w_1x)$, $o=\\sigma(w_2h)$, $L=\\frac12(o-t)^2$ with $x=1$, $t=0$, $w_1=0.3$, $w_2=0.8$ and $\\eta=1$. Do one backpropagation step. Give the new weights and the loss before and after.",
+    "ar": "استعمل الشبكة $h=\\sigma(w_1x)$ و$o=\\sigma(w_2h)$ و$L=\\frac12(o-t)^2$ مع $x=1$ و$t=0$ و$w_1=0.3$ و$w_2=0.8$ و$\\eta=1$. نفّذ خطوة انتشار خلفي واحدة. أعطِ الوزنين الجديدين والخسارة قبل الخطوة وبعدها."
+   },
+   "ans": {
+    "en": "$w_1=0.2716$, $w_2=0.7165$; loss 0.1878 to 0.1802.",
+    "ar": "$w_1=0.2716$ و$w_2=0.7165$؛ والخسارة من 0.1878 إلى 0.1802."
+   },
+   "sol": [
+    {
+     "en": "Forward: $h=\\sigma(0.3)=0.5744$; $o=\\sigma(0.8\\times0.5744)=0.6129$; $L=0.1878$.",
+     "ar": "التمرير الأمامي: $h=\\sigma(0.3)=0.5744$؛ و$o=\\sigma(0.8\\times0.5744)=0.6129$؛ و$L=0.1878$."
+    },
+    {
+     "en": "$\\delta_o=(o-t)\\,o(1-o)=0.1454$, so $\\partial L/\\partial w_2=\\delta_o\\,h=0.0835$.",
+     "ar": "$\\delta_o=(o-t)\\,o(1-o)=0.1454$ إذن $\\partial L/\\partial w_2=\\delta_o\\,h=0.0835$."
+    },
+    {
+     "en": "$\\delta_h=\\delta_o\\,w_2\\,h(1-h)=0.0284$ using the old $w_2=0.8$, so $\\partial L/\\partial w_1=0.0284$.",
+     "ar": "$\\delta_h=\\delta_o\\,w_2\\,h(1-h)=0.0284$ باستعمال $w_2=0.8$ القديم، إذن $\\partial L/\\partial w_1=0.0284$."
+    },
+    {
+     "en": "Update with $\\eta=1$: $w_2=0.8-0.0835=0.7165$ and $w_1=0.3-0.0284=0.2716$.",
+     "ar": "التحديث بـ $\\eta=1$: $w_2=0.8-0.0835=0.7165$ و$w_1=0.3-0.0284=0.2716$."
+    },
+    {
+     "en": "New loss 0.1802, lower than 0.1878.",
+     "ar": "الخسارة الجديدة 0.1802 وهي أقل من 0.1878."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Programming basics: variables, loops, functions and lists, enough to read the short code examples.",
+    "ar": "أساسيات البرمجة: المتغيرات والحلقات والدوال والقوائم بما يكفي لقراءة أمثلة الشيفرة القصيرة."
+   },
+   {
+    "en": "Discrete mathematics and basic probability: sets, logic connectives, counting, and conditional probability.",
+    "ar": "الرياضيات المتقطعة والاحتمال الأساسي: المجموعات وروابط المنطق والعدّ والاحتمال الشرطي."
+   },
+   {
+    "en": "Basic calculus and linear algebra: derivatives, the chain rule, vectors, for the learning and neural network topics.",
+    "ar": "التفاضل والجبر الخطي الأساسيان: المشتقات وقاعدة السلسلة والمتجهات لموضوعات التعلّم والشبكات العصبية."
+   }
+  ],
+  "after": [
+   {
+    "en": "Machine learning and data mining: more models, feature engineering, validation and optimisation.",
+    "ar": "تعلّم الآلة وتنقيب البيانات: نماذج أكثر وهندسة الخصائص والتحقق والتحسين."
+   },
+   {
+    "en": "Deep learning, natural language processing and computer vision: neural networks specialised for text and images.",
+    "ar": "التعلّم العميق ومعالجة اللغات الطبيعية والرؤية الحاسوبية: شبكات عصبية متخصصة بالنصوص والصور."
+   },
+   {
+    "en": "Robotics, planning and reinforcement learning; also AI ethics and data governance.",
+    "ar": "الروبوتات والتخطيط والتعلّم بالتعزيز؛ وكذلك أخلاقيات الذكاء الاصطناعي وحوكمة البيانات."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Trace BFS, DFS or UCS on a small graph: write the frontier after each step, the expansion order, the path and its cost.",
+   "ar": "تتبّع BFS أو DFS أو UCS على رسم صغير: اكتب الحافة بعد كل خطوة وترتيب التوسيع والمسار وتكلفته."
+  },
+  {
+   "en": "Trace A* with open and closed lists and f = g + h; then compare with greedy search and say whether the heuristic is admissible or consistent.",
+   "ar": "تتبّع A* بقائمتي المفتوحة والمغلقة وبـ f = g + h؛ ثم قارن بالبحث الجشع وبيّن هل الدالة مقبولة أو متسقة."
+  },
+  {
+   "en": "Minimax and alpha-beta on a game tree: give the root value and the number of leaves evaluated or pruned, left to right.",
+   "ar": "Minimax وألفا-بيتا على شجرة لعبة: أعطِ قيمة الجذر وعدد الأوراق المقيَّمة أو المقلَّمة من اليسار إلى اليمين."
+  },
+  {
+   "en": "Classify an environment by the six properties and name a suitable agent type; write a PEAS description.",
+   "ar": "صنّف بيئة بالخصائص الست وسمِّ نوع الوكيل المناسب؛ واكتب وصف PEAS."
+  },
+  {
+   "en": "Prove an entailment with a truth table, resolution refutation or forward chaining on a small knowledge base.",
+   "ar": "أثبت استلزامًا بجدول الحقيقة أو بدحض التحليل أو بالتسلسل الأمامي على قاعدة معرفة صغيرة."
+  },
+  {
+   "en": "Use Bayes rule on a test or a spam example; compute P(A|B) from a prior, a likelihood and a false-positive rate.",
+   "ar": "استعمل قاعدة بايز في مثال فحص أو بريد مزعج؛ واحسب P(A|B) من قبلي وإمكان ومعدل إيجابية كاذبة."
+  },
+  {
+   "en": "From a confusion matrix compute accuracy, precision, recall and F1, and explain why accuracy can mislead.",
+   "ar": "من مصفوفة ارتباك احسب الدقة والضبط والاستدعاء وF1 وفسّر لماذا قد تضلل الدقة."
+  },
+  {
+   "en": "Do one or two steps by hand: gradient descent, kNN voting, information gain for a root split, or k-means iterations.",
+   "ar": "نفّذ خطوة أو اثنتين يدويًا: انحدار تدريجي أو تصويت kNN أو كسب المعلومات لتقسيم الجذر أو تكرارات k-means."
+  },
+  {
+   "en": "One forward and backward pass in a tiny neural network, or a perceptron training pass; state the update formula first.",
+   "ar": "تمريرة أمامية وخلفية في شبكة عصبية صغيرة أو تمريرة تدريب مُدرك؛ واذكر صيغة التحديث أولًا."
+  },
+  {
+   "en": "Short answers: overfitting and how to detect it, bias in data, privacy, explainability, and the limits of AI.",
+   "ar": "إجابات قصيرة: فرط التخصيص وكيفية كشفه، والتحيّز في البيانات، والخصوصية، وقابلية التفسير، وحدود الذكاء الاصطناعي."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Rational agent: picks the action with the highest expected utility $EU(a)=\\sum P(s|a)U(s)$.",
+   "ar": "الوكيل العاقل: يختار الفعل ذا أعلى منفعة متوقعة $EU(a)=\\sum P(s|a)U(s)$."
+  },
+  {
+   "en": "PEAS = Performance, Environment, Actuators, Sensors. Properties: observable, deterministic, episodic, static, discrete, single/multi-agent.",
+   "ar": "PEAS = الأداء والبيئة والمحرِّكات والمستشعرات. الخصائص: الرصد، الحتمية، المرحلية، السكون، الانفصال، عدد الوكلاء."
+  },
+  {
+   "en": "BFS: FIFO queue, optimal for equal costs. DFS: stack, not optimal. UCS: priority by g, optimal. IDS: repeated depth limits, complete, $O(bd)$ space.",
+   "ar": "BFS: طابور FIFO ومثالي عند تساوي التكاليف. DFS: مكدّس وغير مثالي. UCS: أولوية بـ g ومثالي. IDS: حدود عمق متكررة وكامل وذاكرته $O(bd)$."
+  },
+  {
+   "en": "Test the goal when a node is removed from the frontier (UCS and A*), not when it is generated.",
+   "ar": "نختبر الهدف عند إخراج العقدة من الحافة (UCS وA*) لا عند توليدها."
+  },
+  {
+   "en": "A*: $f=g+h$. Admissible: $h\\le h^*$. Consistent: $h(n)\\le c+h(n')$. Consistent implies admissible.",
+   "ar": "A*: $f=g+h$. مقبولة: $h\\le h^*$. متسقة: $h(n)\\le c+h(n')$. والاتساق يستلزم القبول."
+  },
+  {
+   "en": "Minimax: MAX takes max, MIN takes min. Alpha-beta: prune when $\\alpha\\ge\\beta$; same value, fewer nodes; order matters.",
+   "ar": "Minimax: MAX يأخذ الأكبر وMIN الأصغر. ألفا-بيتا: نقلّم عندما $\\alpha\\ge\\beta$؛ القيمة نفسها وعقد أقل؛ والترتيب مهم."
+  },
+  {
+   "en": "CSP: backtracking + forward checking (prune neighbours' domains, stop on an empty domain). Local search: hill climbing can get stuck; annealing accepts worse moves with $e^{\\Delta E/T}$.",
+   "ar": "CSP: التراجع + الفحص الأمامي (تقليم مجالات الجيران والتوقف عند مجال فارغ). البحث المحلي: تسلق التل قد يعلق؛ والتبريد يقبل الأسوأ باحتمال $e^{\\Delta E/T}$."
+  },
+  {
+   "en": "Logic: $P\\to Q\\equiv\\neg P\\vee Q$; false only for P true, Q false. Resolution: add the negated goal and derive the empty clause. Horn + forward chaining.",
+   "ar": "المنطق: $P\\to Q\\equiv\\neg P\\vee Q$؛ خاطئة فقط عند P صواب وQ خطأ. التحليل: أضف نفي الهدف واشتق العبارة الفارغة. هورن + التسلسل الأمامي."
+  },
+  {
+   "en": "Bayes: $P(A|B)=P(B|A)P(A)/P(B)$; $P(B)=\\sum P(B|A_i)P(A_i)$. Naive Bayes: $P(C)\\prod P(x_i|C)$ with smoothing.",
+   "ar": "بايز: $P(A|B)=P(B|A)P(A)/P(B)$؛ و$P(B)=\\sum P(B|A_i)P(A_i)$. بايز الساذج: $P(C)\\prod P(x_i|C)$ مع تمهيد."
+  },
+  {
+   "en": "Bayesian network: joint $=\\prod P(X_i|\\text{parents})$; enumerate the hidden variables, then normalise.",
+   "ar": "الشبكة البايزية: المشترك $=\\prod P(X_i|\\text{parents})$؛ نعدّ المتغيرات المخفية ثم نطبّع."
+  },
+  {
+   "en": "Accuracy $=(TP+TN)/N$; precision $=TP/(TP+FP)$; recall $=TP/(TP+FN)$; $F_1=2PR/(P+R)$.",
+   "ar": "الدقة $=(TP+TN)/N$؛ والضبط $=TP/(TP+FP)$؛ والاستدعاء $=TP/(TP+FN)$؛ و$F_1=2PR/(P+R)$."
+  },
+  {
+   "en": "Overfitting: low training error, high test error. Never tune on the test set. Bias = too simple, variance = too sensitive to the sample.",
+   "ar": "فرط التخصيص: خطأ تدريب منخفض وخطأ اختبار مرتفع. لا تضبط على مجموعة الاختبار. الانحياز = بساطة زائدة، والتباين = حساسية زائدة للعينة."
+  },
+  {
+   "en": "Gradient descent: $w\\leftarrow w-\\alpha\\,\\partial L/\\partial w$. Linear regression: $\\partial_w=\\frac2n\\sum(\\hat y-y)x$.",
+   "ar": "الانحدار التدريجي: $w\\leftarrow w-\\alpha\\,\\partial L/\\partial w$. الانحدار الخطي: $\\partial_w=\\frac2n\\sum(\\hat y-y)x$."
+  },
+  {
+   "en": "Entropy $H=-\\sum p\\log_2p$; $IG=H(\\text{parent})-\\sum\\frac{n_v}{n}H(\\text{child})$. kNN: majority of the $k$ nearest. k-means: assign, average, repeat.",
+   "ar": "الإنتروبيا $H=-\\sum p\\log_2p$؛ و$IG=H(\\text{parent})-\\sum\\frac{n_v}{n}H(\\text{child})$. kNN: أغلبية أقرب $k$. k-means: أسند ثم احسب المتوسط ثم كرر."
+  },
+  {
+   "en": "Neuron: $a=f(w\\cdot x+b)$. Sigmoid derivative $\\sigma(1-\\sigma)$. Perceptron: $w\\leftarrow w+\\eta(t-y)x$; cannot learn XOR.",
+   "ar": "العصبون: $a=f(w\\cdot x+b)$. مشتق السيجمويد $\\sigma(1-\\sigma)$. المُدرك: $w\\leftarrow w+\\eta(t-y)x$؛ ولا يتعلم XOR."
+  },
+  {
+   "en": "Backprop: forward pass, loss, chain rule backwards with all gradients from the old weights, then update.",
+   "ar": "الانتشار الخلفي: تمرير أمامي ثم الخسارة ثم قاعدة السلسلة إلى الخلف بكل المشتقات من الأوزان القديمة ثم التحديث."
+  },
+  {
+   "en": "Responsible AI: check data representativeness, report metrics per group, protect privacy, keep human oversight, explain high-stakes decisions.",
+   "ar": "الذكاء الاصطناعي المسؤول: افحص تمثيل البيانات، واعرض المقاييس لكل فئة، واحمِ الخصوصية، وأبقِ إشرافًا بشريًا، وفسّر القرارات عالية الأثر."
+  }
+ ]
+}
