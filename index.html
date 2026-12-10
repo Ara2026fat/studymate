@@ -10486,6 +10486,7 @@ function renderToday(){
           <div class="type-caption">${s.coursesCount(courses.length)}</div>
         </div>
         <div id="acctSlot"></div>
+        ${studyCardHtml(courses)}
         <div class="tday">
           ${[["now",s.todayTabNow],["day",s.todayTabDay],...(startTabHasContent?[["start",s.todayTabStart]]:[])].map(([id,label])=>`
             <button type="button" class="tday-b ${todayTab===id?'tday-on':''}" data-today-tab="${id}">${label}</button>`).join("")}
@@ -10545,6 +10546,8 @@ function renderToday(){
   wireTabBar();
   afterRender();
   Account.mountToday(document.getElementById("acctSlot"));
+  const studyCard = document.getElementById("studyCard");
+  if(studyCard) studyCard.addEventListener("click", ()=>packOpen(studyCard.dataset.courseId, studyCard.dataset.packId, renderToday));
   const mentorGo = document.getElementById("mentorGo");
   if(mentorGo){
     const mm = mentorSays();
@@ -10930,6 +10933,34 @@ function packDownload(id, done){
   PackModule.download(id).then(()=>{ showToast(ar ? "تم التحميل. يعمل الآن بدون إنترنت." : "Downloaded. It now works offline."); done(); })
     .catch(()=>{ showToast(ar ? "تعذّر التحميل. تأكد من الإنترنت وحاول مرة أخرى." : "Could not download. Check your internet and try again."); done(); });
 }
+/* One tap: open the explanation, fetching it first if this device has not got it yet. */
+function packOpen(courseId, pid, from){
+  if(PackModule.has(pid)){ if(from) navPush(from); return renderPack(courseId, pid); }
+  const ar = lang()==="ar";
+  showToast(ar ? "جارٍ تحميل الشرح…" : "Loading the explanation…");
+  PackModule.download(pid).then(()=>{ if(from) navPush(from); renderPack(courseId, pid); })
+    .catch(()=>showToast(ar ? "تعذّر التحميل. تأكد من الإنترنت وحاول مرة أخرى." : "Could not download. Check your internet and try again."));
+}
+/* The study card on Today: resume the last explanation, else start the first course that has one. */
+function studyCardInfo(courses){
+  let last = null; try{ last = JSON.parse(localStorage.getItem("sm_lastpack") || "null"); }catch(e){}
+  let c = last && courses.find(x=>x.id === last.c), pid = c ? PackModule.idFor(c.name) : null;
+  const resumed = !!pid;
+  if(!pid){ c = courses.find(x=>PackModule.idFor(x.name)); pid = c ? PackModule.idFor(c.name) : null; }
+  return pid ? { course:c, pid, resumed } : null;
+}
+function studyCardHtml(courses){
+  const k = studyCardInfo(courses); if(!k) return "";
+  const ar = lang()==="ar";
+  return `<button type="button" class="card" id="studyCard" data-course-id="${k.course.id}" data-pack-id="${k.pid}" style="margin-bottom:var(--sp-4); border-color:rgba(var(--accent-rgb),.45);">
+          <span class="card-icon" style="color:var(--accent);">${ICON.book}</span>
+          <span class="card-body">
+            <span class="card-title">${k.resumed ? (ar ? "تابع الدراسة" : "Continue studying") : (ar ? "ابدأ بشرح مقررك" : "Start with your course explanation")}</span>
+            <span class="card-meta">${escapeHtml(k.course.name)}</span>
+          </span>
+          <span class="card-chevron">${chevronFwd()}</span>
+        </button>`;
+}
 function packSettingsHtml(){
   const ar = lang()==="ar", ids = PackModule.list();
   if(!ids.length) return "";
@@ -10976,6 +11007,7 @@ function renderPack(courseId, id){
   applyDir();
   const l = lang(), ar = l==="ar";
   const course = dbGet("courses", courseId);
+  try{ localStorage.setItem("sm_lastpack", JSON.stringify({ c:courseId, p:id })); }catch(e){}
   app.innerHTML = `
     <section class="screen no-tabbar">
       <div class="screen-header">
@@ -11964,8 +11996,7 @@ function renderCourseView(courseId, keepTab){
       const what = btn.dataset.cv;
       if(what === "m105"){ navPush(()=>renderCourseView(courseId, true)); return renderMath105(courseId); }
       if(what === "pack"){ const pid = btn.dataset.packId;
-        if(PackModule.has(pid)){ navPush(()=>renderCourseView(courseId, true)); return renderPack(courseId, pid); }
-        btn.disabled = true; return packDownload(pid, ()=>renderCourseView(courseId, true)); }
+        return packOpen(courseId, pid, ()=>renderCourseView(courseId, true)); }
       if(what === "trap"){ navPush(()=>renderCourseView(courseId, true)); return renderTrapDrill(courseId, true); }
       if(what === "sheet"){ navPush(()=>renderCourseView(courseId, true)); return renderCourseSheet(courseId); }
       if(what === "add") return openAddSheet(courseId, ()=>renderCourseView(courseId, true));
