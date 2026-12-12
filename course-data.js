@@ -49911,5 +49911,122 @@ const PACK_INDEX = {
    "IT245"
   ],
   "ready": true
+ },
+ "g_hrm": {
+  "title": {
+   "en": "Human Resource Management",
+   "ar": "إدارة الموارد البشرية"
+  },
+  "keys": [
+   "MGT211",
+   "HRM 112",
+   "مورد-2412",
+   "BU7002T"
+  ],
+  "ready": true
+ },
+ "g_softeng": {
+  "title": {
+   "en": "Software Engineering and Systems Analysis",
+   "ar": "هندسة البرمجيات وتحليل النظم"
+  },
+  "keys": [
+   "COMP 371",
+   "CS 363",
+   "IT 327",
+   "0911310",
+   "تام 353",
+   "CS352",
+   "DS361",
+   "IT353",
+   "MIS 202",
+   "MIS 304",
+   "0912311",
+   "0912321"
+  ],
+  "ready": true
+ },
+ "g_digital": {
+  "title": {
+   "en": "Digital Logic Design",
+   "ar": "تصميم المنطق الرقمي"
+  },
+  "keys": [
+   "0913213",
+   "CS 230",
+   "EEEN 3331",
+   "KFUPM COE 202",
+   "CS231"
+  ],
+  "ready": true
+ },
+ "g_electronics": {
+  "title": {
+   "en": "Electronics I",
+   "ar": "الإلكترونيات 1"
+  },
+  "keys": [
+   "EEEN 3421",
+   "KFUPM EE 203"
+  ],
+  "ready": true
+ },
+ "g_psych": {
+  "title": {
+   "en": "Introduction to Psychology",
+   "ar": "مدخل إلى علم النفس"
+  },
+  "keys": [
+   "PSYC 1311",
+   "3101102",
+   "PSYC101"
+  ],
+  "ready": true
+ },
+ "g_introcs": {
+  "title": {
+   "en": "Introduction to Computers",
+   "ar": "مقدمة في الحاسب"
+  },
+  "keys": [
+   "CSC 101",
+   "CS 001",
+   "علا 001",
+   "CIT 001",
+   "CITS 1209",
+   "CT 101",
+   "COMP 107"
+  ],
+  "ready": true
+ },
+ "g_ecom": {
+  "title": {
+   "en": "E-Commerce",
+   "ar": "التجارة الإلكترونية"
+  },
+  "keys": [
+   "ECOM101",
+   "MIS 221",
+   "قصد 101"
+  ],
+  "ready": true
+ },
+ "g_manuf": {
+  "title": {
+   "en": "Manufacturing Processes",
+   "ar": "عمليات التصنيع"
+  },
+  "keys": [
+   "ME402",
+   "MEEN 3311",
+   "KFUPM ME 322",
+   "IE 251",
+   "IE 352",
+   "همك 312",
+   "همك 313",
+   "EN8908",
+   "2201460"
+  ],
+  "ready": true
  }
 };

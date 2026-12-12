@@ -1,0 +1,2948 @@
+{
+ "id": "g_introcs",
+ "v": 1,
+ "title": {
+  "en": "Introduction to Computers",
+  "ar": "مقدمة في الحاسب"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Introduction to Computers is the course every other computing course stands on. Students arrive with very different backgrounds: some have never used a spreadsheet, others have built websites. This pack assumes no knowledge and explains each idea in plain words first, then in precise terms, then with numbers you can check.",
+    "ar": "مقدمة في الحاسب هو المقرر الذي تقوم عليه كل مقررات الحاسب الأخرى. يصل الطلاب بخلفيات مختلفة جدًا: بعضهم لم يستعمل جدولًا إلكترونيًا قط وبعضهم بنى مواقع. وهذه الحقيبة لا تفترض أي معرفة سابقة، وتشرح كل فكرة بكلمات بسيطة أولًا ثم بدقة ثم بأرقام يمكنك التحقق منها."
+   },
+   {
+    "en": "The course gives you three things: a clear picture of how a computer and a network work inside, practical skills (files, documents, spreadsheets, safe use), and the habits of a responsible digital citizen. Every number in the pack was recomputed by a program, so you can trust the worked answers.",
+    "ar": "يمنحك المقرر ثلاثة أشياء: صورة واضحة عن عمل الحاسب والشبكة من الداخل، ومهارات عملية (الملفات والمستندات والجداول والاستخدام الآمن)، وعادات المواطن الرقمي المسؤول. وكل رقم في الحقيبة أُعيد حسابه ببرنامج فيمكنك الوثوق بالحلول."
+   }
+  ],
+  "where": [
+   {
+    "en": "These ideas are used in every university course and in almost every job: writing reports and slides, analysing data in spreadsheets, storing and sharing files safely, using the Internet and cloud services, and spotting scams. They are also the first step toward programming, networks, databases and operating systems.",
+    "ar": "تُستعمل هذه الأفكار في كل مقرر جامعي وفي كل وظيفة تقريبًا: كتابة التقارير والعروض وتحليل البيانات بالجداول وحفظ الملفات ومشاركتها بأمان واستعمال الإنترنت والخدمات السحابية وكشف الاحتيال. وهي أيضًا الخطوة الأولى نحو البرمجة والشبكات وقواعد البيانات ونظم التشغيل."
+   },
+   {
+    "en": "Use the pack actively: try each worked example by hand before reading the steps, run the small Python programs if you can, and always write the unit next to every number in your answers.",
+    "ar": "استعمل الحقيبة بنشاط: جرّب كل مثال محلول بنفسك قبل قراءة الخطوات، وشغّل برامج بايثون الصغيرة إن استطعت، واكتب الوحدة بجانب كل رقم في إجاباتك."
+   }
+  ],
+  "journey": [
+   {
+    "en": "The order is: how a computer works (topic 1) and how it stores data (2); the physical devices (3) and the software on them (4); how you organise files (5), write documents (6) and calculate (7); how computers connect (8) and how to stay safe (9); how to think like a programmer (10) and organise data (11); and finally the wider world of new technology and responsible behaviour (12). Each topic uses only what came before.",
+    "ar": "الترتيب: كيف يعمل الحاسب (الموضوع 1) وكيف يخزن البيانات (2)؛ ثم الأجهزة المادية (3) والبرمجيات عليها (4)؛ ثم تنظيم الملفات (5) وكتابة المستندات (6) والحساب (7)؛ ثم اتصال الحواسيب (8) والبقاء آمنًا (9)؛ ثم التفكير مثل المبرمج (10) وتنظيم البيانات (11)؛ وأخيرًا عالم التقنيات الجديدة والسلوك المسؤول (12). وكل موضوع يستعمل ما قبله فقط."
+   },
+   {
+    "en": "In one line: machine, data, devices, software, files, documents, spreadsheets, networks, security, programs, databases, citizenship.",
+    "ar": "في سطر واحد: الآلة فالبيانات فالأجهزة فالبرمجيات فالملفات فالمستندات فالجداول فالشبكات فالأمن فالبرامج فقواعد البيانات فالمواطنة."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Input, processing, output, storage → run by the CPU with memory → programs stored in memory, fetched and executed",
+   "ar": "إدخال ومعالجة وإخراج وتخزين ← يديرها المعالج مع الذاكرة ← برامج مخزّنة في الذاكرة تُجلب وتُنفَّذ"
+  },
+  {
+   "en": "Bits → binary, hex → text, images, sound → file sizes and compression",
+   "ar": "البتات ← الثنائي والست عشري ← النص والصور والصوت ← أحجام الملفات والضغط"
+  },
+  {
+   "en": "Hardware devices → need system software and drivers → run application software",
+   "ar": "أجهزة العتاد ← تحتاج برمجيات النظام والمشغّلات ← لتشغّل برمجيات التطبيقات"
+  },
+  {
+   "en": "Operating system → files, folders and paths → naming habits and the 3-2-1 backup rule",
+   "ar": "نظام التشغيل ← الملفات والمجلدات والمسارات ← عادات التسمية وقاعدة النسخ 3-2-1"
+  },
+  {
+   "en": "Files → documents and slides (styles, structure) → spreadsheets (formulas, charts) → databases (tables, SQL)",
+   "ar": "الملفات ← المستندات والعروض (أنماط وبنية) ← الجداول (صيغ ورسوم) ← قواعد البيانات (جداول وSQL)"
+  },
+  {
+   "en": "Devices → networks (IP, DNS, bandwidth, latency) → the Internet and cloud services → security and privacy",
+   "ar": "الأجهزة ← الشبكات (IP وDNS وعرض النطاق والتأخير) ← الإنترنت والخدمات السحابية ← الأمن والخصوصية"
+  },
+  {
+   "en": "Problems → algorithms (sequence, selection, iteration) → programs → translated to machine code",
+   "ar": "المشكلات ← الخوارزميات (تتابع واختيار وتكرار) ← البرامج ← تُترجم إلى لغة الآلة"
+  },
+  {
+   "en": "Technology (AI, cloud, IoT, e-learning) → benefits and risks → copyright, plagiarism, honesty, digital footprint",
+   "ar": "التقنية (ذكاء اصطناعي وسحابة وإنترنت الأشياء وتعلم إلكتروني) ← الفوائد والمخاطر ← حقوق النشر والانتحال والأمانة والبصمة الرقمية"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "How a computer works",
+    "ar": "كيف يعمل الحاسب"
+   },
+   "idea": [
+    {
+     "en": "A computer takes data in (input), works on it by following instructions (processing), shows a result (output), and keeps what must be remembered (storage). Picture a kitchen: ingredients arrive, the cook follows a recipe, a dish leaves, and the fridge keeps things for later.",
+     "ar": "يستقبل الحاسب البيانات (المدخلات)، ويعالجها بتنفيذ تعليمات (المعالجة)، ويعرض النتيجة (المخرجات)، ويحتفظ بما يجب تذكره (التخزين). تخيّل مطبخًا: تصل المكوّنات، ويتبع الطباخ الوصفة، يخرج الطبق، وتحفظ الثلاجة ما نحتاجه لاحقًا."
+    },
+    {
+     "en": "The cook is the CPU (the processor). The worktable is memory (RAM): fast, but cleared when the power goes off. The fridge is storage (disk or flash): slower, but it keeps data with the power off. The picture stops being true in one place: a CPU does billions of tiny steps per second and never tires.",
+     "ar": "الطباخ هو المعالج (CPU). وطاولة العمل هي الذاكرة العشوائية (RAM): سريعة لكنها تُفرَّغ عند انقطاع الكهرباء. والثلاجة هي وحدة التخزين (قرص أو ذاكرة فلاش): أبطأ لكنها تحفظ البيانات والجهاز مطفأ. والتشبيه يتوقف عند نقطة واحدة: المعالج ينفّذ مليارات الخطوات الصغيرة في الثانية ولا يتعب."
+    },
+    {
+     "en": "A program is also stored in memory as a list of instructions, just like data. This is the stored-program idea. The CPU repeats three steps forever: fetch the next instruction from memory, decode it (work out what it asks), execute it (do it).",
+     "ar": "البرنامج أيضًا يُخزَّن في الذاكرة كقائمة تعليمات مثل البيانات تمامًا، وهذه فكرة البرنامج المخزَّن (stored program). والمعالج يكرر ثلاث خطوات بلا توقف: يجلب (fetch) التعليمة التالية من الذاكرة، ثم يفكّ معناها (decode)، ثم ينفّذها (execute)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Units: 1 byte = 8 bits. In this pack 1 KB = 1024 bytes, 1 MB = 1024 KB, 1 GB = 1024 MB, 1 TB = 1024 GB. Some books use 1000 instead; the exam question will say which. Capital B means byte, small b means bit.",
+     "ar": "الوحدات: 1 بايت (byte) = 8 بتات (bits). في هذه الحقيبة 1 KB = 1024 بايت، و1 MB = 1024 KB، و1 GB = 1024 MB، و1 TB = 1024 GB. وبعض الكتب تستعمل 1000، وسؤال الاختبار يحدد ذلك. الحرف B الكبير يعني بايت، والحرف b الصغير يعني بت."
+    },
+    {
+     "en": "Speeds: a processor clock of 1 GHz means one billion cycles per second. Network speed is counted in bits per second (1 Mbps = 1,000,000 bits/s). Transfer time = size in bits ÷ speed in bits per second.",
+     "ar": "السرعات: ساعة المعالج 1 GHz تعني مليار دورة في الثانية. وسرعة الشبكة تُحسب بالبت في الثانية (1 Mbps = 1,000,000 بت/ث). زمن النقل = الحجم بالبت ÷ السرعة بالبت في الثانية."
+    },
+    {
+     "en": "Ports are sockets where devices connect: USB for many devices, HDMI or similar for screens, an audio jack, a network socket. A port does not store anything; it only carries data.",
+     "ar": "المنافذ (ports) مقابس توصَّل بها الأجهزة: USB لأجهزة كثيرة، وHDMI أو ما يشبهه للشاشات، ومنفذ الصوت، ومنفذ الشبكة. المنفذ لا يخزّن شيئًا، بل ينقل البيانات فقط."
+    }
+   ],
+   "why": [
+    {
+     "en": "Every later topic uses these ideas and units: file sizes, download times, and the difference between memory and storage appear in almost every exam.",
+     "ar": "كل موضوع لاحق يستعمل هذه الأفكار والوحدات: أحجام الملفات وأزمنة التحميل والفرق بين الذاكرة والتخزين تظهر في كل اختبار تقريبًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A file is 3 KB. How many bytes and how many bits is that? (1 KB = 1024 bytes.)",
+      "ar": "حجم ملف 3 KB. كم بايتًا وكم بتًا هو؟ (1 KB = 1024 بايت.)"
+     },
+     "steps": [
+      {
+       "en": "Bytes: 3 × 1024 = 3072 bytes.",
+       "ar": "البايتات: 3 × 1024 = 3072 بايت."
+      },
+      {
+       "en": "Each byte is 8 bits, so bits = 3072 × 8.",
+       "ar": "كل بايت 8 بتات، إذن البتات = 3072 × 8."
+      },
+      {
+       "en": "3072 × 8 = 24576 bits.",
+       "ar": "3072 × 8 = 24576 بت."
+      }
+     ],
+     "ans": {
+      "en": "3072 bytes = 24576 bits.",
+      "ar": "3072 بايت = 24576 بت."
+     }
+    },
+    {
+     "q": {
+      "en": "A toy CPU has memory cells 10, 11, 12. Cell 10 holds 7 and cell 11 holds 5. The program is LOAD 10, ADD 11, STORE 12. Run the fetch-decode-execute cycle by hand and then check with Python:\nmem = {10: 7, 11: 5, 12: 0}\nprogram = [(\"LOAD\", 10), (\"ADD\", 11), (\"STORE\", 12)]\nacc = 0\nfor op, addr in program:\n    if op == \"LOAD\":\n        acc = mem[addr]\n    elif op == \"ADD\":\n        acc = acc + mem[addr]\n    elif op == \"STORE\":\n        mem[addr] = acc\nprint(mem[12])\nOutput:\n12",
+      "ar": "معالج تعليمي له خلايا ذاكرة 10 و11 و12. الخلية 10 فيها 7 والخلية 11 فيها 5. البرنامج: LOAD 10 ثم ADD 11 ثم STORE 12. نفّذ دورة الجلب والفك والتنفيذ يدويًا ثم تحقق ببايثون:\nmem = {10: 7, 11: 5, 12: 0}\nprogram = [(\"LOAD\", 10), (\"ADD\", 11), (\"STORE\", 12)]\nacc = 0\nfor op, addr in program:\n    if op == \"LOAD\":\n        acc = mem[addr]\n    elif op == \"ADD\":\n        acc = acc + mem[addr]\n    elif op == \"STORE\":\n        mem[addr] = acc\nprint(mem[12])\nالمخرجات:\n12"
+     },
+     "steps": [
+      {
+       "en": "Cycle 1: fetch LOAD 10, decode it as copy cell 10 into the accumulator (the CPU's scratch register), execute: accumulator = 7.",
+       "ar": "الدورة 1: جلب LOAD 10، وفك معناها: انسخ الخلية 10 إلى المجمّع (accumulator وهو سجل مؤقت في المعالج)، ثم التنفيذ: المجمّع = 7."
+      },
+      {
+       "en": "Cycle 2: fetch ADD 11, decode: add cell 11 to the accumulator, execute: 7 + 5 = 12.",
+       "ar": "الدورة 2: جلب ADD 11، وفك المعنى: أضف الخلية 11 إلى المجمّع، ثم التنفيذ: 7 + 5 = 12."
+      },
+      {
+       "en": "Cycle 3: fetch STORE 12, decode: write the accumulator into cell 12, execute: cell 12 = 12.",
+       "ar": "الدورة 3: جلب STORE 12، وفك المعنى: اكتب المجمّع في الخلية 12، ثم التنفيذ: الخلية 12 = 12."
+      },
+      {
+       "en": "There are no more instructions, so the program ends. Python printed the same value, 12.",
+       "ar": "لا توجد تعليمات أخرى فينتهي البرنامج. وبايثون طبعت القيمة نفسها 12."
+      }
+     ],
+     "ans": {
+      "en": "Cell 12 ends with the value 12 after three cycles.",
+      "ar": "تنتهي الخلية 12 بالقيمة 12 بعد ثلاث دورات."
+     }
+    },
+    {
+     "q": {
+      "en": "A 4 MB photo is downloaded over an 8 Mbps link. How long does it take? (1 MB = 1024 × 1024 bytes; 1 Mbps = 1,000,000 bits/s.)\nsize_bytes = 4 * 1024 * 1024\nbits = size_bytes * 8\nseconds = bits / 8_000_000\nprint(bits, round(seconds, 2))\nOutput:\n33554432 4.19",
+      "ar": "تُحمَّل صورة حجمها 4 MB عبر وصلة سرعتها 8 Mbps. كم يستغرق التحميل؟ (1 MB = 1024 × 1024 بايت؛ 1 Mbps = 1,000,000 بت/ث.)\nsize_bytes = 4 * 1024 * 1024\nbits = size_bytes * 8\nseconds = bits / 8_000_000\nprint(bits, round(seconds, 2))\nالمخرجات:\n33554432 4.19"
+     },
+     "steps": [
+      {
+       "en": "Convert the size to bytes: 4 × 1024 × 1024 = 4,194,304 bytes.",
+       "ar": "حوّل الحجم إلى بايتات: 4 × 1024 × 1024 = 4,194,304 بايت."
+      },
+      {
+       "en": "Convert to bits: 4,194,304 × 8 = 33,554,432 bits.",
+       "ar": "حوّل إلى بتات: 4,194,304 × 8 = 33,554,432 بت."
+      },
+      {
+       "en": "Speed in bits per second: 8 Mbps = 8,000,000 bits/s.",
+       "ar": "السرعة بالبت في الثانية: 8 Mbps = 8,000,000 بت/ث."
+      },
+      {
+       "en": "Time = 33,554,432 ÷ 8,000,000 = 4.194304 s, about 4.19 s.",
+       "ar": "الزمن = 33,554,432 ÷ 8,000,000 = 4.194304 ث، أي نحو 4.19 ث."
+      }
+     ],
+     "ans": {
+      "en": "About 4.19 seconds (ignoring delays and overheads).",
+      "ar": "نحو 4.19 ثانية (مع إهمال التأخير والحمل الإضافي)."
+     }
+    },
+    {
+     "q": {
+      "en": "A processor runs at 2 GHz and an instruction takes 4 cycles on average. How many instructions per second? Then how long would 10^9 instructions take?",
+      "ar": "معالج يعمل بسرعة 2 GHz وتستغرق التعليمة 4 دورات في المتوسط. كم تعليمة في الثانية؟ وكم يلزم لتنفيذ 10^9 تعليمة؟"
+     },
+     "steps": [
+      {
+       "en": "2 GHz = 2 × 10^9 cycles per second.",
+       "ar": "2 GHz = 2 × 10^9 دورة في الثانية."
+      },
+      {
+       "en": "Instructions per second = 2 × 10^9 ÷ 4 = 5 × 10^8.",
+       "ar": "التعليمات في الثانية = 2 × 10^9 ÷ 4 = 5 × 10^8."
+      },
+      {
+       "en": "Time for 10^9 instructions = 10^9 ÷ (5 × 10^8) = 2 seconds.",
+       "ar": "زمن 10^9 تعليمة = 10^9 ÷ (5 × 10^8) = 2 ثانية."
+      }
+     ],
+     "ans": {
+      "en": "5 × 10^8 instructions per second; 2 seconds.",
+      "ar": "5 × 10^8 تعليمة في الثانية؛ وزمن التنفيذ 2 ثانية."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A link of 8 Mbps downloads 8 MB every second.",
+      "ar": "وصلة 8 Mbps تحمّل 8 MB كل ثانية."
+     },
+     "cause": {
+      "en": "The letters look alike, but Mbps counts bits and MB counts bytes.",
+      "ar": "الحرفان متشابهان، لكن Mbps تعدّ البتات وMB تعدّ البايتات."
+     },
+     "right": {
+      "en": "Divide by 8: 8 Mbps is about 1 MB per second at best.",
+      "ar": "اقسم على 8: وصلة 8 Mbps تنقل نحو 1 MB في الثانية في أحسن الأحوال."
+     }
+    },
+    {
+     "wrong": {
+      "en": "My laptop has 512 GB of memory, so it can run many programs at once.",
+      "ar": "حاسبي فيه ذاكرة 512 GB فيمكنه تشغيل برامج كثيرة معًا."
+     },
+     "cause": {
+      "en": "In daily speech people say memory for both RAM and storage.",
+      "ar": "في الكلام اليومي يقول الناس ذاكرة للرام وللتخزين معًا."
+     },
+     "right": {
+      "en": "512 GB is probably storage. Running programs live in RAM, which is usually much smaller.",
+      "ar": "الأرجح أن 512 GB هي التخزين. أما البرامج الجارية فتعيش في الرام وهي عادة أصغر بكثير."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A higher GHz number always means a faster computer.",
+      "ar": "رقم GHz الأعلى يعني دائمًا حاسبًا أسرع."
+     },
+     "cause": {
+      "en": "Clock speed is the easiest number to see.",
+      "ar": "سرعة الساعة أسهل رقم يمكن رؤيته."
+     },
+     "right": {
+      "en": "Speed also depends on cycles per instruction, number of cores, memory and storage. Compare machines on the whole specification.",
+      "ar": "السرعة تعتمد أيضًا على الدورات لكل تعليمة وعدد الأنوية والذاكرة والتخزين. قارن الأجهزة بالمواصفات كاملة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Data representation: binary, text, images, sound",
+    "ar": "تمثيل البيانات: الثنائي والنص والصور والصوت"
+   },
+   "idea": [
+    {
+     "en": "A computer circuit can be in two states, like a lamp that is off or on. We write the two states as 0 and 1. One such value is a bit. Everything a computer stores, numbers, letters, photos and songs, is a long row of bits.",
+     "ar": "الدارة في الحاسب لها حالتان مثل مصباح مطفأ أو مضاء، ونكتبهما 0 و1. والقيمة الواحدة بت (bit). وكل ما يخزنه الحاسب من أرقام وحروف وصور وأغانٍ هو صف طويل من البتات."
+    },
+    {
+     "en": "Binary counting works like decimal counting, but each place is worth double the one before: 1, 2, 4, 8, 16, 32. In decimal each place is worth ten times more. With n bits you can make 2^n different patterns, so 8 bits give 256 patterns.",
+     "ar": "العدّ الثنائي مثل العدّ العشري، لكن قيمة كل خانة ضعف التي قبلها: 1 و2 و4 و8 و16 و32. أما في العشري فكل خانة عشرة أمثال. وبـ n بتًا نصنع 2^n نمطًا مختلفًا، فـ 8 بتات تعطي 256 نمطًا."
+    },
+    {
+     "en": "Text, pictures and sound are stored by agreeing on a code: each letter has a number in a table, each picture is a grid of coloured dots (pixels), each sound is a list of measurements (samples). Compression makes the row of bits shorter.",
+     "ar": "يُخزَّن النص والصورة والصوت باتفاق على ترميز: لكل حرف رقم في جدول، والصورة شبكة من النقاط الملونة (pixels)، والصوت قائمة قياسات (samples). أما الضغط (compression) فيقصّر صف البتات."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Binary to decimal: add the place values of the 1s. Decimal to binary: divide by 2 again and again, write the remainders, read them from last to first. Hexadecimal (base 16) uses digits 0-9 and A-F (A = 10 ... F = 15); one hex digit equals exactly 4 bits, so group bits in fours.",
+     "ar": "من الثنائي إلى العشري: اجمع قيم الخانات التي فيها 1. ومن العشري إلى الثنائي: اقسم على 2 مرارًا واكتب البواقي واقرأها من الأخير إلى الأول. النظام الست عشري (hexadecimal) أساسه 16 ورموزه 0-9 وA-F (A = 10 ... F = 15)، والرمز الواحد يساوي 4 بتات تمامًا، فجمّع البتات في مجموعات من أربعة."
+    },
+    {
+     "en": "Text: each character has a code number in a table; the stored value is that number in binary. Image: size in bytes = width × height × bits per pixel ÷ 8. Sound: size in bytes = samples per second × bits per sample × seconds × channels ÷ 8.",
+     "ar": "النص: لكل حرف رقم في جدول ويُخزَّن هذا الرقم بالثنائي. الصورة: الحجم بالبايت = العرض × الارتفاع × البتات لكل نقطة ÷ 8. الصوت: الحجم بالبايت = عدد العينات في الثانية × البتات لكل عينة × الثواني × عدد القنوات ÷ 8."
+    },
+    {
+     "en": "Lossless compression lets you rebuild the original exactly. Lossy compression throws away detail people hardly notice, so the original cannot be rebuilt. Run-length encoding (RLE) is a simple lossless method: replace a run of equal symbols by the symbol and its count.",
+     "ar": "الضغط بلا فقد (lossless) يتيح استعادة الأصل تمامًا. والضغط مع فقد (lossy) يحذف تفاصيل لا ينتبه لها الناس فلا يمكن استعادة الأصل. وترميز الأطوال المتكررة (RLE) طريقة بسيطة بلا فقد: نستبدل تتابع الرموز المتساوية بالرمز وعدده."
+    }
+   ],
+   "why": [
+    {
+     "en": "This is why a photo file can be very large or quite small, why a song downloads in seconds, and why colour codes in web pages look like #FF8000.",
+     "ar": "بهذا نفهم لماذا قد يكون ملف الصورة كبيرًا جدًا أو صغيرًا، ولماذا تُحمَّل الأغنية في ثوانٍ، ولماذا تبدو رموز الألوان في صفحات الويب مثل #FF8000."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Convert the binary number 101101 to decimal.",
+      "ar": "حوّل العدد الثنائي 101101 إلى عشري."
+     },
+     "steps": [
+      {
+       "en": "Write the place values under the bits, from the right: 1, 2, 4, 8, 16, 32.",
+       "ar": "اكتب قيم الخانات تحت البتات من اليمين: 1 و2 و4 و8 و16 و32."
+      },
+      {
+       "en": "The bits from the left are 1 0 1 1 0 1, so the places holding a 1 are 32, 8, 4 and 1.",
+       "ar": "البتات من اليسار 1 0 1 1 0 1، فالخانات التي فيها 1 هي 32 و8 و4 و1."
+      },
+      {
+       "en": "Add them: 32 + 8 + 4 + 1 = 45.",
+       "ar": "اجمعها: 32 + 8 + 4 + 1 = 45."
+      }
+     ],
+     "ans": {
+      "en": "101101 in binary is 45 in decimal.",
+      "ar": "العدد 101101 ثنائيًا هو 45 عشريًا."
+     }
+    },
+    {
+     "q": {
+      "en": "Convert decimal 45 to binary by repeated division:\nn = 45\nbits = \"\"\nwhile n > 0:\n    bits = str(n % 2) + bits\n    n = n // 2\nprint(bits, int(bits, 2))\nOutput:\n101101 45",
+      "ar": "حوّل العدد العشري 45 إلى ثنائي بالقسمة المتكررة:\nn = 45\nbits = \"\"\nwhile n > 0:\n    bits = str(n % 2) + bits\n    n = n // 2\nprint(bits, int(bits, 2))\nالمخرجات:\n101101 45"
+     },
+     "steps": [
+      {
+       "en": "45 ÷ 2 = 22 remainder 1.",
+       "ar": "45 ÷ 2 = 22 والباقي 1."
+      },
+      {
+       "en": "22 ÷ 2 = 11 remainder 0; 11 ÷ 2 = 5 remainder 1.",
+       "ar": "22 ÷ 2 = 11 والباقي 0؛ و11 ÷ 2 = 5 والباقي 1."
+      },
+      {
+       "en": "5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.",
+       "ar": "5 ÷ 2 = 2 والباقي 1؛ و2 ÷ 2 = 1 والباقي 0؛ و1 ÷ 2 = 0 والباقي 1."
+      },
+      {
+       "en": "Read the remainders from the last to the first: 1 0 1 1 0 1.",
+       "ar": "اقرأ البواقي من الأخير إلى الأول: 1 0 1 1 0 1."
+      },
+      {
+       "en": "Check: this is the number from the previous example, which was 45.",
+       "ar": "تحقق: هذا هو العدد في المثال السابق وقيمته 45."
+      }
+     ],
+     "ans": {
+      "en": "45 = 101101 in binary.",
+      "ar": "45 = 101101 ثنائيًا."
+     }
+    },
+    {
+     "q": {
+      "en": "Convert hex F5 to decimal and to binary. Then read the web colour #FF8000 as red, green, blue amounts (each two hex digits).\nprint(int(\"F5\", 16), format(245, \"08b\"))\nOutput:\n245 11110101",
+      "ar": "حوّل F5 الست عشري إلى عشري وإلى ثنائي. ثم اقرأ لون الويب #FF8000 كمقادير أحمر وأخضر وأزرق (كل مقدار رمزان ست عشريان).\nprint(int(\"F5\", 16), format(245, \"08b\"))\nالمخرجات:\n245 11110101"
+     },
+     "steps": [
+      {
+       "en": "F = 15 and 5 = 5, so F5 = 15 × 16 + 5 = 245.",
+       "ar": "F = 15 و5 = 5، إذن F5 = 15 × 16 + 5 = 245."
+      },
+      {
+       "en": "Write each hex digit as 4 bits: F = 1111 and 5 = 0101, so F5 = 11110101.",
+       "ar": "اكتب كل رمز ست عشري بأربعة بتات: F = 1111 و5 = 0101، إذن F5 = 11110101."
+      },
+      {
+       "en": "Split the colour: FF, 80, 00. FF = 255; 80 = 8 × 16 + 0 = 128; 00 = 0.",
+       "ar": "قسّم اللون: FF و80 و00. و FF = 255؛ و80 = 8 × 16 + 0 = 128؛ و00 = 0."
+      },
+      {
+       "en": "So #FF8000 means red 255 (full), green 128 (half), blue 0 (none): an orange.",
+       "ar": "إذن #FF8000 تعني أحمر 255 (كامل) وأخضر 128 (نصف) وأزرق 0 (لا شيء): لون برتقالي."
+      }
+     ],
+     "ans": {
+      "en": "F5 = 245 = 11110101; #FF8000 = (255, 128, 0).",
+      "ar": "F5 = 245 = 11110101؛ و#FF8000 = (255, 128, 0)."
+     }
+    },
+    {
+     "q": {
+      "en": "Use this code table: H = 72, I = 73. Store the word HI, one byte per character, and show the bits.\nfor ch in \"HI\":\n    print(ch, ord(ch), format(ord(ch), \"08b\"))\nOutput:\nH 72 01001000\nI 73 01001001",
+      "ar": "استعمل جدول الترميز: H = 72 وI = 73. خزّن الكلمة HI بايتًا لكل حرف، واعرض البتات.\nfor ch in \"HI\":\n    print(ch, ord(ch), format(ord(ch), \"08b\"))\nالمخرجات:\nH 72 01001000\nI 73 01001001"
+     },
+     "steps": [
+      {
+       "en": "H has code 72. In binary 72 = 64 + 8 = 01001000 (8 bits, padded with a zero on the left).",
+       "ar": "الحرف H رمزه 72. وبالثنائي 72 = 64 + 8 = 01001000 (8 بتات مع صفر مضاف يسارًا)."
+      },
+      {
+       "en": "I has code 73 = 64 + 8 + 1 = 01001001.",
+       "ar": "الحرف I رمزه 73 = 64 + 8 + 1 = 01001001."
+      },
+      {
+       "en": "The word is stored as 01001000 01001001, which is 2 bytes.",
+       "ar": "تُخزَّن الكلمة 01001000 01001001 أي 2 بايت."
+      }
+     ],
+     "ans": {
+      "en": "HI = 01001000 01001001 (2 bytes).",
+      "ar": "HI = 01001000 01001001 (2 بايت)."
+     }
+    },
+    {
+     "q": {
+      "en": "An image is 800 × 600 pixels. Find its size with 24 bits (3 bytes) per pixel, and with 1 bit per pixel (black and white). Then find the size of 10 seconds of mono sound at 8000 samples per second and 16 bits per sample.\nw, h = 800, 600\nprint(w * h * 3, w * h // 8)\nrate, bits, secs = 8000, 16, 10\nprint(rate * bits * secs // 8)\nOutput:\n1440000 60000\n160000",
+      "ar": "صورة أبعادها 800 × 600 نقطة. أوجد حجمها بـ 24 بتًا (3 بايتات) لكل نقطة، وبـ 1 بت لكل نقطة (أبيض وأسود). ثم أوجد حجم 10 ثوانٍ من صوت أحادي بمعدل 8000 عينة في الثانية و16 بتًا للعينة.\nw, h = 800, 600\nprint(w * h * 3, w * h // 8)\nrate, bits, secs = 8000, 16, 10\nprint(rate * bits * secs // 8)\nالمخرجات:\n1440000 60000\n160000"
+     },
+     "steps": [
+      {
+       "en": "Pixels = 800 × 600 = 480,000.",
+       "ar": "عدد النقاط = 800 × 600 = 480,000."
+      },
+      {
+       "en": "Colour: 480,000 × 3 bytes = 1,440,000 bytes, about 1.37 MB (1,440,000 ÷ 1,048,576).",
+       "ar": "الملونة: 480,000 × 3 بايت = 1,440,000 بايت أي نحو 1.37 MB (1,440,000 ÷ 1,048,576)."
+      },
+      {
+       "en": "Black and white: 480,000 bits ÷ 8 = 60,000 bytes.",
+       "ar": "الأبيض والأسود: 480,000 بت ÷ 8 = 60,000 بايت."
+      },
+      {
+       "en": "Sound: 8000 × 16 × 10 = 1,280,000 bits; ÷ 8 = 160,000 bytes. Stereo (two channels) would double it.",
+       "ar": "الصوت: 8000 × 16 × 10 = 1,280,000 بت؛ ÷ 8 = 160,000 بايت. والستريو (قناتان) يضاعفه."
+      }
+     ],
+     "ans": {
+      "en": "1,440,000 bytes; 60,000 bytes; 160,000 bytes.",
+      "ar": "1,440,000 بايت؛ 60,000 بايت؛ 160,000 بايت."
+     }
+    },
+    {
+     "q": {
+      "en": "Compress AAAABBBCCD with run-length encoding, and then try ABCD. What do you notice?\ndef rle(s):\n    out, i = \"\", 0\n    while i < len(s):\n        j = i\n        while j < len(s) and s[j] == s[i]:\n            j += 1\n        out += s[i] + str(j - i)\n        i = j\n    return out\nprint(rle(\"AAAABBBCCD\"), rle(\"ABCD\"))\nOutput:\nA4B3C2D1 A1B1C1D1",
+      "ar": "اضغط AAAABBBCCD بترميز الأطوال المتكررة، ثم جرّب ABCD. ماذا تلاحظ؟\ndef rle(s):\n    out, i = \"\", 0\n    while i < len(s):\n        j = i\n        while j < len(s) and s[j] == s[i]:\n            j += 1\n        out += s[i] + str(j - i)\n        i = j\n    return out\nprint(rle(\"AAAABBBCCD\"), rle(\"ABCD\"))\nالمخرجات:\nA4B3C2D1 A1B1C1D1"
+     },
+     "steps": [
+      {
+       "en": "AAAABBBCCD has runs: A four times, B three times, C two times, D once.",
+       "ar": "في AAAABBBCCD تتابعات: A أربع مرات وB ثلاث وC اثنتان وD واحدة."
+      },
+      {
+       "en": "Write symbol then count: A4 B3 C2 D1, so A4B3C2D1 (8 characters instead of 10).",
+       "ar": "اكتب الرمز ثم عدده: A4 B3 C2 D1 فتكون A4B3C2D1 (8 رموز بدل 10)."
+      },
+      {
+       "en": "ABCD has no repeats, so every run has length 1: A1B1C1D1 has 8 characters instead of 4.",
+       "ar": "في ABCD لا تكرار، فكل تتابع طوله 1: تصبح A1B1C1D1 وفيها 8 رموز بدل 4."
+      },
+      {
+       "en": "RLE helps only when there are long runs. Decoding reverses it exactly, so it is lossless.",
+       "ar": "ينفع RLE فقط عند وجود تتابعات طويلة. وفكّه يعيد الأصل تمامًا فهو بلا فقد."
+      }
+     ],
+     "ans": {
+      "en": "A4B3C2D1 (shorter); A1B1C1D1 (longer than the original).",
+      "ar": "A4B3C2D1 (أقصر)؛ وA1B1C1D1 (أطول من الأصل)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Reading the remainders from top to bottom, so 12 becomes 0011 instead of 1100.",
+      "ar": "قراءة البواقي من الأعلى إلى الأسفل، فيصبح العدد 12 هكذا 0011 بدل 1100."
+     },
+     "cause": {
+      "en": "We read from top to bottom in everyday life.",
+      "ar": "اعتدنا القراءة من الأعلى إلى الأسفل."
+     },
+     "right": {
+      "en": "The first remainder is the smallest place (rightmost bit). Read from the last remainder to the first.",
+      "ar": "أول باقٍ هو الخانة الصغرى (البت الأيمن). فاقرأ من آخر باقٍ إلى أول باقٍ."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Binary 10 equals ten.",
+      "ar": "العدد الثنائي 10 يساوي عشرة."
+     },
+     "cause": {
+      "en": "The digits look like decimal digits.",
+      "ar": "الرمزان يشبهان رموز العشري."
+     },
+     "right": {
+      "en": "Binary 10 means 1 two and 0 ones, so it equals 2. Always note the base when it is not obvious.",
+      "ar": "الثنائي 10 يعني اثنين وصفر آحاد، أي 2. اذكر الأساس دائمًا إذا لم يكن واضحًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Image size = width × height × 3, giving 1,440,000 bits for the 800 × 600 colour image.",
+      "ar": "حجم الصورة = العرض × الارتفاع × 3 فيكون 1,440,000 بت للصورة الملونة 800 × 600."
+     },
+     "cause": {
+      "en": "The unit is forgotten: 3 is bytes per pixel, not bits.",
+      "ar": "نُسيت الوحدة: الرقم 3 بايتات لكل نقطة وليس بتات."
+     },
+     "right": {
+      "en": "Write the unit at each step. 3 bytes per pixel gives 1,440,000 bytes (equal to 11,520,000 bits).",
+      "ar": "اكتب الوحدة في كل خطوة. فـ 3 بايتات للنقطة تعطي 1,440,000 بايت (تساوي 11,520,000 بت)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Run-length encoding always makes data smaller.",
+      "ar": "ترميز RLE يصغّر البيانات دائمًا."
+     },
+     "cause": {
+      "en": "The first example happened to shrink.",
+      "ar": "المثال الأول صادف أنه تصغّر."
+     },
+     "right": {
+      "en": "It shrinks only data with long runs. Data with no repeats can grow, as ABCD does.",
+      "ar": "يصغّر فقط البيانات ذات التتابعات الطويلة، أما البيانات بلا تكرار فقد تكبر كما حدث مع ABCD."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Hardware and devices",
+    "ar": "العتاد والأجهزة"
+   },
+   "idea": [
+    {
+     "en": "Hardware is every part of a computer you can touch. Computers come in many shapes: desktops, laptops, tablets and phones for one person; servers that serve many people; embedded computers hidden inside cars and machines; supercomputers for huge calculations. They all follow the same plan: input, processing, output, storage.",
+     "ar": "العتاد أو المكونات المادية (hardware) هو كل جزء من الحاسب يمكنك لمسه. وتأتي الحواسيب بأشكال كثيرة: مكتبية ومحمولة ولوحية وهواتف لشخص واحد؛ وخوادم (servers) تخدم ناسًا كثيرين؛ وحواسيب مضمَّنة داخل السيارات والآلات؛ وحواسيب عملاقة للحسابات الضخمة. وكلها تتبع الخطة نفسها: إدخال ومعالجة وإخراج وتخزين."
+    },
+    {
+     "en": "Input devices send data in (keyboard, mouse, touch screen, microphone, camera, scanner). Output devices present results (screen, printer, speakers). A touch screen is both. Storage devices keep data: they differ in how they work, so compare them by their characteristics.",
+     "ar": "أجهزة الإدخال ترسل البيانات إلى الحاسب (لوحة المفاتيح والفأرة وشاشة اللمس والميكروفون والكاميرا والماسح الضوئي). وأجهزة الإخراج تعرض النتائج (الشاشة والطابعة ومكبرات الصوت). وشاشة اللمس تقوم بالأمرين. وأجهزة التخزين تحفظ البيانات وتختلف في طريقة عملها، لذلك نقارنها بخصائصها."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Storage by characteristic. Magnetic hard disk: spinning plates, large capacity, slower, can be damaged by knocks. Solid-state drive: flash chips, no moving parts, faster, quiet, tolerates knocks. Optical disc: read by laser, removable, small capacity, slow, scratches easily. USB flash drive: portable and small, easy to lose. Cloud: kept on remote servers, reachable anywhere with a connection, depends on the provider.",
+     "ar": "التخزين حسب الخصائص. القرص الصلب المغناطيسي: أقراص تدور وسعة كبيرة وأبطأ ويتأثر بالصدمات. القرص ذو الحالة الصلبة (SSD): رقائق فلاش بلا أجزاء متحركة وأسرع وهادئ ويتحمل الصدمات. القرص الضوئي: يُقرأ بالليزر ويمكن نقله وسعته صغيرة وبطيء ويخدشه الخدش بسهولة. ذاكرة USB: محمولة وصغيرة وسهلة الضياع. السحابة: محفوظة على خوادم بعيدة ويمكن الوصول إليها من أي مكان بوجود اتصال وتعتمد على المزوِّد."
+    },
+    {
+     "en": "Reading a specification sheet: CPU (cores and GHz) is processing; RAM (GB) is working memory; storage (GB or TB) is long-term space; screen size is the diagonal in inches and resolution is width × height in pixels; battery capacity divided by average power gives running time; ports list what you can connect.",
+     "ar": "قراءة ورقة المواصفات: المعالج (الأنوية وGHz) للمعالجة؛ والرام (GB) ذاكرة العمل؛ والتخزين (GB أو TB) مساحة طويلة الأمد؛ وحجم الشاشة قطرها بالبوصة ودقتها العرض × الارتفاع بالنقاط؛ وسعة البطارية مقسومة على القدرة المتوسطة تعطي زمن التشغيل؛ والمنافذ تبين ما يمكن توصيله."
+    }
+   ],
+   "why": [
+    {
+     "en": "Choosing or recommending a device means matching its specification to the task, not picking the biggest numbers.",
+     "ar": "اختيار جهاز أو التوصية به يعني مطابقة مواصفاته للمهمة، لا اختيار أكبر الأرقام."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A made-up laptop sheet says: 4 cores, 2.5 GHz; RAM 8 GB; 256 GB solid-state storage; 15.6-inch screen, 1920 × 1080; battery 50 Wh; ports: 2 USB, 1 HDMI, 1 audio. Label each item as processing, working memory, long-term storage, display, power or connection.",
+      "ar": "ورقة مواصفات لحاسب محمول مفترض: 4 أنوية و2.5 GHz؛ رام 8 GB؛ تخزين 256 GB حالة صلبة؛ شاشة 15.6 بوصة بدقة 1920 × 1080؛ بطارية 50 Wh؛ منافذ: 2 USB وواحد HDMI وواحد للصوت. صنّف كل بند: معالجة أو ذاكرة عمل أو تخزين طويل أو شاشة أو طاقة أو توصيل."
+     },
+     "steps": [
+      {
+       "en": "4 cores, 2.5 GHz is the CPU: processing.",
+       "ar": "4 أنوية و2.5 GHz هي المعالج: معالجة."
+      },
+      {
+       "en": "RAM 8 GB is working memory; 256 GB solid-state is long-term storage.",
+       "ar": "رام 8 GB ذاكرة عمل؛ و256 GB حالة صلبة تخزين طويل."
+      },
+      {
+       "en": "15.6-inch, 1920 × 1080 describes the display; 50 Wh is power; the ports are connections.",
+       "ar": "15.6 بوصة و1920 × 1080 وصف للشاشة؛ و50 Wh للطاقة؛ والمنافذ للتوصيل."
+      }
+     ],
+     "ans": {
+      "en": "CPU = processing; RAM = working memory; SSD = storage; screen = display; battery = power; ports = connections.",
+      "ar": "المعالج = معالجة؛ الرام = ذاكرة عمل؛ SSD = تخزين؛ الشاشة = عرض؛ البطارية = طاقة؛ المنافذ = توصيل."
+     }
+    },
+    {
+     "q": {
+      "en": "Using the same sheet: (a) how many pixels does the screen have? (b) If the laptop uses 10 W on average, how long can the 50 Wh battery run? (c) The system uses 40 GB of the storage. How many 4 MB photos fit in the rest? (1 GB = 1024 MB.)",
+      "ar": "من الورقة نفسها: (أ) كم نقطة في الشاشة؟ (ب) إذا استهلك الحاسب 10 W في المتوسط فكم تدوم بطارية 50 Wh؟ (ج) يستعمل النظام 40 GB من التخزين، فكم صورة حجمها 4 MB تتسع في الباقي؟ (1 GB = 1024 MB.)"
+     },
+     "steps": [
+      {
+       "en": "(a) Pixels = 1920 × 1080 = 2,073,600.",
+       "ar": "(أ) النقاط = 1920 × 1080 = 2,073,600."
+      },
+      {
+       "en": "(b) Time = energy ÷ power = 50 Wh ÷ 10 W = 5 hours.",
+       "ar": "(ب) الزمن = الطاقة ÷ القدرة = 50 Wh ÷ 10 W = 5 ساعات."
+      },
+      {
+       "en": "(c) Free space = 256 - 40 = 216 GB = 216 × 1024 = 221,184 MB.",
+       "ar": "(ج) المساحة الحرة = 256 - 40 = 216 GB = 216 × 1024 = 221,184 MB."
+      },
+      {
+       "en": "Photos = 221,184 ÷ 4 = 55,296.",
+       "ar": "الصور = 221,184 ÷ 4 = 55,296."
+      }
+     ],
+     "ans": {
+      "en": "(a) 2,073,600 pixels; (b) 5 hours; (c) 55,296 photos.",
+      "ar": "(أ) 2,073,600 نقطة؛ (ب) 5 ساعات؛ (ج) 55,296 صورة."
+     }
+    },
+    {
+     "q": {
+      "en": "Drive P: 1000 GB, spinning plates. Drive Q: 500 GB, flash chips with no moving parts. A student carries a laptop in a bag every day and stores mostly documents. Which drive suits better, and what is the trade-off?",
+      "ar": "القرص P: سعته 1000 GB وفيه أقراص تدور. والقرص Q: سعته 500 GB ورقائق فلاش بلا أجزاء متحركة. طالب يحمل حاسبه في حقيبته يوميًا ويخزّن مستندات في الغالب. أيهما أنسب وما المقايضة؟"
+     },
+     "steps": [
+      {
+       "en": "The need: the laptop moves and gets knocked, and documents need little space.",
+       "ar": "الحاجة: الحاسب يتحرك ويتعرض للصدمات والمستندات تحتاج مساحة قليلة."
+      },
+      {
+       "en": "Drive Q has no moving parts, so it tolerates knocks better and is usually faster and quieter.",
+       "ar": "القرص Q بلا أجزاء متحركة فيتحمل الصدمات أكثر وهو عادة أسرع وأهدأ."
+      },
+      {
+       "en": "500 GB is plenty for documents, so the smaller capacity costs little here.",
+       "ar": "سعة 500 GB تكفي المستندات، فصغر السعة قليل الضرر هنا."
+      },
+      {
+       "en": "Trade-off: Q gives up half the capacity. If the student needed to store large video files, capacity could matter more.",
+       "ar": "المقايضة: يتنازل Q عن نصف السعة. ولو كان الطالب يخزّن ملفات فيديو كبيرة لربما كانت السعة أهم."
+      }
+     ],
+     "ans": {
+      "en": "Drive Q, because it tolerates movement; the price paid is less capacity.",
+      "ar": "القرص Q لأنه يتحمل الحركة؛ والثمن سعة أقل."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "This phone has 8 GB, so it has plenty of room for my photos.",
+      "ar": "هذا الهاتف فيه 8 GB فهو واسع لصوري."
+     },
+     "cause": {
+      "en": "The sheet may list RAM and storage on different lines and people read the wrong one.",
+      "ar": "قد تذكر الورقة الرام والتخزين في سطرين مختلفين فيقرأ الناس الخطأ."
+     },
+     "right": {
+      "en": "Find the line named storage. RAM is working memory and does not hold your photos permanently.",
+      "ar": "ابحث عن سطر التخزين. الرام ذاكرة عمل ولا تحفظ صورك بشكل دائم."
+     }
+    },
+    {
+     "wrong": {
+      "en": "More megapixels always means a better photo.",
+      "ar": "زيادة الميغابكسل تعني دائمًا صورة أفضل."
+     },
+     "cause": {
+      "en": "It is the biggest number on the camera sheet.",
+      "ar": "هو أكبر رقم في ورقة الكاميرا."
+     },
+     "right": {
+      "en": "Megapixels only count the dots. Lens quality, light and sensor size also matter.",
+      "ar": "الميغابكسل يعدّ النقاط فقط، وجودة العدسة والإضاءة وحجم المستشعر تؤثر أيضًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A 15.6-inch screen is 15.6 inches wide.",
+      "ar": "شاشة 15.6 بوصة عرضها 15.6 بوصة."
+     },
+     "cause": {
+      "en": "We think of size as width.",
+      "ar": "نتصور الحجم عرضًا."
+     },
+     "right": {
+      "en": "The screen size is the diagonal, corner to opposite corner, so the width is smaller.",
+      "ar": "حجم الشاشة هو القطر من زاوية إلى الزاوية المقابلة، فالعرض أقل منه."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Software, licences and file types",
+    "ar": "البرمجيات والتراخيص وأنواع الملفات"
+   },
+   "idea": [
+    {
+     "en": "Hardware is the body; software is the set of instructions that tells the body what to do. Software comes in two big groups. System software looks after the computer itself. Application software helps the user do a job, such as writing, calculating, browsing or playing.",
+     "ar": "العتاد هو الجسد والبرمجيات هي التعليمات التي تقول للجسد ماذا يفعل. وللبرمجيات مجموعتان كبيرتان: برمجيات النظام (system software) تعتني بالحاسب نفسه، وبرمجيات التطبيقات (application software) تساعد المستخدم في عمل ما كالكتابة والحساب والتصفح واللعب."
+    },
+    {
+     "en": "The operating system (OS) is the most important system software. Think of the manager of a building: it decides which program gets the CPU and memory, keeps track of files, talks to devices, shows you the screen you work in, and checks who is allowed to do what.",
+     "ar": "نظام التشغيل (operating system) أهم برمجيات النظام. تخيّله مدير مبنى: يقرر أي برنامج يأخذ المعالج والذاكرة، ويتتبع الملفات، ويتحدث مع الأجهزة، ويعرض لك الشاشة التي تعمل عليها، ويتحقق مما يُسمح لكل شخص بفعله."
+    },
+    {
+     "en": "Every file name ends with an extension, the letters after the last dot. The extension tells the computer which kind of file it is and which program should open it.",
+     "ar": "ينتهي اسم كل ملف بامتداد (extension) وهو الحروف بعد آخر نقطة. ويخبر الامتداد الحاسب بنوع الملف والبرنامج الذي يفتحه."
+    }
+   ],
+   "rule": [
+    {
+     "en": "System software: operating system, device drivers (small programs that let the OS use a device), utilities (maintenance tools). Application software: word processor, spreadsheet, browser, media player, games. An OS has six jobs: run programs, manage memory, manage files, manage devices, provide the user interface, provide security.",
+     "ar": "برمجيات النظام: نظام التشغيل ومشغِّلات الأجهزة (drivers وهي برامج صغيرة تتيح للنظام استعمال جهاز) والأدوات المساعدة (utilities). برمجيات التطبيقات: معالج النصوص والجداول والمتصفح ومشغل الوسائط والألعاب. وللنظام ست مهام: تشغيل البرامج وإدارة الذاكرة وإدارة الملفات وإدارة الأجهزة وتوفير واجهة المستخدم وتوفير الأمان."
+    },
+    {
+     "en": "A licence is the permission the owner gives you. Proprietary software: the owner sets the terms and you usually may not copy or share it. Open-source software: the source code is available and the licence says what you may do with it. Free to use does not mean free to copy or to sell. Trial, single-user and site (organisation-wide) licences are common kinds.",
+     "ar": "الترخيص (licence) هو الإذن الذي يمنحه المالك لك. البرمجيات المملوكة (proprietary): يضع المالك الشروط ولا يحق لك عادة نسخها أو مشاركتها. والمفتوحة المصدر (open source): شيفرتها المصدرية متاحة والترخيص يبين ما يحق لك فعله بها. ومجاني الاستخدام لا يعني حرية النسخ أو البيع. ومن الأنواع الشائعة الترخيص التجريبي ولمستخدم واحد وللمؤسسة كلها."
+    },
+    {
+     "en": "Safe installing and updating: download from the official source; check the publisher name; read the permissions asked; refuse extra bundled programs; keep the system and apps updated, because updates fix errors and security holes; remove what you no longer use.",
+     "ar": "التثبيت والتحديث الآمن: نزّل من المصدر الرسمي؛ وتحقق من اسم الناشر؛ واقرأ الصلاحيات المطلوبة؛ وارفض البرامج الإضافية المرفقة؛ وحدّث النظام والتطبيقات لأن التحديثات تصلح الأخطاء والثغرات الأمنية؛ وأزل ما لم تعد تستعمله."
+    },
+    {
+     "en": "Common extensions: txt plain text; docx word-processor document; xlsx spreadsheet; pptx presentation; pdf fixed-layout document; jpg and png images; mp3 audio; mp4 video; zip compressed archive; csv values separated by commas; html web page; py Python source; exe a program for Windows.",
+     "ar": "امتدادات شائعة: txt نص بسيط؛ docx مستند معالج نصوص؛ xlsx جدول بيانات؛ pptx عرض تقديمي؛ pdf مستند ثابت التنسيق؛ jpg وpng صور؛ mp3 صوت؛ mp4 فيديو؛ zip أرشيف مضغوط؛ csv قيم مفصولة بفواصل؛ html صفحة ويب؛ py شيفرة بايثون؛ exe برنامج لنظام Windows."
+    }
+   ],
+   "why": [
+    {
+     "en": "Knowing what a file is before opening it, and where software came from before installing it, prevents many everyday problems and legal troubles.",
+     "ar": "معرفة نوع الملف قبل فتحه ومصدر البرنامج قبل تثبيته تمنع مشكلات يومية وقانونية كثيرة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Classify each as system or application software: (a) a driver for a printer, (b) a presentation program, (c) the operating system, (d) a web browser, (e) a disk clean-up tool.",
+      "ar": "صنّف كل مما يلي نظامًا أو تطبيقًا: (أ) مشغّل طابعة، (ب) برنامج عروض تقديمية، (ج) نظام التشغيل، (د) متصفح ويب، (هـ) أداة تنظيف القرص."
+     },
+     "steps": [
+      {
+       "en": "Ask: does it serve the computer itself, or help the user do a job?",
+       "ar": "اسأل: هل يخدم الحاسب نفسه أم يساعد المستخدم في عمل؟"
+      },
+      {
+       "en": "(a) driver, (c) OS and (e) clean-up tool serve the computer: system software (the clean-up tool is a utility).",
+       "ar": "(أ) المشغّل و(ج) النظام و(هـ) أداة التنظيف تخدم الحاسب: برمجيات نظام (والأداة من الأدوات المساعدة)."
+      },
+      {
+       "en": "(b) presentations and (d) browsing are user jobs: application software.",
+       "ar": "(ب) العروض و(د) التصفح أعمال للمستخدم: برمجيات تطبيقات."
+      }
+     ],
+     "ans": {
+      "en": "System: a, c, e. Application: b, d.",
+      "ar": "نظام: أ وج وهـ. تطبيقات: ب ود."
+     }
+    },
+    {
+     "q": {
+      "en": "Find the extension of photo.final.jpg and say what kind of file it is.\nkinds = {\"docx\": \"document\", \"xlsx\": \"spreadsheet\", \"jpg\": \"image\", \"mp3\": \"audio\", \"exe\": \"program\"}\nname = \"photo.final.jpg\"\next = name.rsplit(\".\", 1)[1]\nprint(ext, kinds[ext])\nOutput:\njpg image",
+      "ar": "جد امتداد photo.final.jpg وبيّن نوع الملف.\nkinds = {\"docx\": \"document\", \"xlsx\": \"spreadsheet\", \"jpg\": \"image\", \"mp3\": \"audio\", \"exe\": \"program\"}\nname = \"photo.final.jpg\"\next = name.rsplit(\".\", 1)[1]\nprint(ext, kinds[ext])\nالمخرجات:\njpg image"
+     },
+     "steps": [
+      {
+       "en": "A name may contain several dots; the extension is what follows the last one.",
+       "ar": "قد يحتوي الاسم على نقاط كثيرة والامتداد ما بعد الأخيرة."
+      },
+      {
+       "en": "Split at the last dot: photo.final and jpg.",
+       "ar": "قسّم عند آخر نقطة: photo.final وjpg."
+      },
+      {
+       "en": "jpg is an image format, so an image viewer opens it.",
+       "ar": "jpg صيغة صور فيفتحها عارض الصور."
+      }
+     ],
+     "ans": {
+      "en": "The extension is jpg: an image file.",
+      "ar": "الامتداد jpg: ملف صورة."
+     }
+    },
+    {
+     "q": {
+      "en": "You receive an email attachment named invoice.pdf.exe. A friend says it is a PDF. Explain what it really is and what to do.",
+      "ar": "وصلك مرفق بريد اسمه invoice.pdf.exe، ويقول صديقك إنه ملف PDF. بيّن حقيقته وماذا تفعل."
+     },
+     "steps": [
+      {
+       "en": "The extension is the part after the last dot: exe.",
+       "ar": "الامتداد هو ما بعد آخر نقطة: exe."
+      },
+      {
+       "en": "exe is a program, not a document. The pdf in the middle is only part of the name, written to fool you.",
+       "ar": "الامتداد exe يعني برنامجًا لا مستندًا، وكلمة pdf في الوسط جزء من الاسم كُتب لخداعك."
+      },
+      {
+       "en": "Some systems hide extensions by default, so make your file manager show them (the setting differs between systems).",
+       "ar": "بعض الأنظمة تخفي الامتدادات افتراضيًا، فاجعل مدير الملفات يعرضها (والإعداد يختلف بين الأنظمة)."
+      },
+      {
+       "en": "Do not open it. Delete it, or report it to the sender through another channel.",
+       "ar": "لا تفتحه. احذفه أو أبلغ المرسل عبر قناة أخرى."
+      }
+     ],
+     "ans": {
+      "en": "It is a program disguised as a PDF. Do not open it.",
+      "ar": "هو برنامج متنكر في هيئة PDF. لا تفتحه."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Renaming report.docx to report.pdf turns it into a PDF.",
+      "ar": "إعادة تسمية report.docx إلى report.pdf تحوله إلى PDF."
+     },
+     "cause": {
+      "en": "The extension looks like the format itself.",
+      "ar": "الامتداد يبدو كأنه الصيغة نفسها."
+     },
+     "right": {
+      "en": "Renaming changes only the label; the content stays the same, so the file may not open. Use the save or export function to convert.",
+      "ar": "إعادة التسمية تغيّر الاسم فقط والمحتوى كما هو، فقد لا يُفتح الملف. استعمل وظيفة الحفظ أو التصدير للتحويل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "This program is free, so I can copy it and give it to the whole class.",
+      "ar": "هذا البرنامج مجاني فيمكنني نسخه وإعطاؤه لكل الصف."
+     },
+     "cause": {
+      "en": "Free is mixed up with free of restrictions.",
+      "ar": "يُخلط بين مجاني وبلا قيود."
+     },
+     "right": {
+      "en": "Read the licence. Each class member should get it from the official source unless the licence clearly allows sharing.",
+      "ar": "اقرأ الترخيص. يحصل كل طالب عليه من المصدر الرسمي ما لم يسمح الترخيص بالمشاركة صراحة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Updates are a nuisance, so I postpone them for months.",
+      "ar": "التحديثات مزعجة فأؤجلها شهورًا."
+     },
+     "cause": {
+      "en": "They interrupt work and the benefit is invisible.",
+      "ar": "تقاطع العمل وفائدتها غير مرئية."
+     },
+     "right": {
+      "en": "Updates often close security holes that attackers know about. Install them at a convenient time, soon.",
+      "ar": "كثيرًا ما تسدّ التحديثات ثغرات أمنية يعرفها المهاجمون. ثبّتها في وقت مناسب وبسرعة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Files, folders and good habits",
+    "ar": "الملفات والمجلدات وعادات جيدة"
+   },
+   "idea": [
+    {
+     "en": "A file is a named container of data. A folder (also called a directory) is a container for files and for other folders. Folders inside folders make a tree, like a filing cabinet with drawers, hanging files and papers.",
+     "ar": "الملف (file) وعاء مسمّى للبيانات. والمجلد (folder أو directory) وعاء للملفات ولمجلدات أخرى. والمجلدات داخل المجلدات تصنع شجرة، مثل خزانة ملفات فيها أدراج وحافظات وأوراق."
+    },
+    {
+     "en": "The path of a file is the route from the top of the tree down to the file. A path is like an address: country, city, street, house.",
+     "ar": "مسار (path) الملف هو الطريق من أعلى الشجرة نزولًا إلى الملف. والمسار مثل العنوان: دولة فمدينة فشارع فبيت."
+    }
+   ],
+   "rule": [
+    {
+     "en": "An absolute path starts at the top: a drive letter such as C: on Windows, or a single slash on Unix-like systems. Windows classically separates folders with a backslash, Unix-like systems with a forward slash. A relative path starts from the current folder; two dots mean the parent folder and one dot means the current folder.",
+     "ar": "المسار المطلق (absolute) يبدأ من القمة: حرف قرص مثل C: في Windows، أو شرطة مائلة واحدة في الأنظمة الشبيهة بيونكس. ويفصل Windows بين المجلدات تقليديًا بشرطة مائلة عكسية، والأنظمة الشبيهة بيونكس بشرطة مائلة عادية. أما المسار النسبي (relative) فيبدأ من المجلد الحالي؛ ونقطتان تعنيان المجلد الأب ونقطة واحدة تعني المجلد الحالي."
+    },
+    {
+     "en": "A file name has a stem and an extension: in report.docx the stem is report and the extension is .docx. Good habits: meaningful names, dates written year-month-day so they sort correctly, one folder per project, a version number instead of final_final, and removing clutter.",
+     "ar": "اسم الملف اسم أساسي وامتداد: في report.docx الاسم الأساسي report والامتداد .docx. عادات جيدة: أسماء ذات معنى، وتواريخ بالترتيب سنة-شهر-يوم لتُرتَّب صحيحًا، ومجلد لكل مشروع، ورقم إصدار بدل final_final، وإزالة الفوضى."
+    },
+    {
+     "en": "Backup rule 3-2-1: keep 3 copies of important data, on 2 different kinds of storage, with 1 copy in a different place. Cloud storage keeps your files on a provider's servers so you can reach them from many devices. Sync is not a backup: a deleted or damaged file can be synced too.",
+     "ar": "قاعدة النسخ الاحتياطي 3-2-1: احتفظ بـ 3 نسخ من البيانات المهمة على نوعين مختلفين من وسائط التخزين، ونسخة واحدة في مكان مختلف. والتخزين السحابي يحفظ ملفاتك على خوادم مزوِّد لتصل إليها من أجهزة كثيرة. والمزامنة ليست نسخًا احتياطيًا: فالملف المحذوف أو التالف قد يُزامَن أيضًا."
+    }
+   ],
+   "why": [
+    {
+     "en": "Losing work is a very common student problem, and names, folders and copies prevent much of it.",
+     "ar": "ضياع العمل مشكلة شائعة جدًا عند الطلاب، والأسماء والمجلدات والنسخ تمنع جزءًا كبيرًا منها."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Split the path C:/Users/Sara/Documents/report.docx into its parts.\nfrom pathlib import PureWindowsPath\np = PureWindowsPath(\"C:/Users/Sara/Documents/report.docx\")\nprint(p.name, p.stem, p.suffix)\nprint(p.parent)\nOutput:\nreport.docx report .docx\nC:\\Users\\Sara\\Documents",
+      "ar": "قسّم المسار C:/Users/Sara/Documents/report.docx إلى أجزائه.\nfrom pathlib import PureWindowsPath\np = PureWindowsPath(\"C:/Users/Sara/Documents/report.docx\")\nprint(p.name, p.stem, p.suffix)\nprint(p.parent)\nالمخرجات:\nreport.docx report .docx\nC:\\Users\\Sara\\Documents"
+     },
+     "steps": [
+      {
+       "en": "The last part is the file name: report.docx.",
+       "ar": "الجزء الأخير هو اسم الملف: report.docx."
+      },
+      {
+       "en": "Split the name at the dot: stem report, extension .docx.",
+       "ar": "قسّم الاسم عند النقطة: الاسم الأساسي report والامتداد .docx."
+      },
+      {
+       "en": "Everything before the file name is the parent folder: C:\\Users\\Sara\\Documents (Python shows backslashes for a Windows path).",
+       "ar": "كل ما قبل اسم الملف هو المجلد الأب: C:\\Users\\Sara\\Documents (وبايثون تعرض الشرطة العكسية لمسار Windows)."
+      },
+      {
+       "en": "The route is: drive C, folder Users, folder Sara, folder Documents, then the file.",
+       "ar": "الطريق: القرص C ثم المجلد Users ثم Sara ثم Documents ثم الملف."
+      }
+     ],
+     "ans": {
+      "en": "Name report.docx; stem report; extension .docx; parent C:\\Users\\Sara\\Documents.",
+      "ar": "الاسم report.docx؛ الاسم الأساسي report؛ الامتداد .docx؛ المجلد الأب C:\\Users\\Sara\\Documents."
+     }
+    },
+    {
+     "q": {
+      "en": "You are in /home/sara/docs. The relative path ../photos/a.jpg points to which absolute path?\nimport posixpath\nprint(posixpath.normpath(\"/home/sara/docs/../photos/a.jpg\"))\nOutput:\n/home/sara/photos/a.jpg",
+      "ar": "أنت في /home/sara/docs. المسار النسبي ../photos/a.jpg يشير إلى أي مسار مطلق؟\nimport posixpath\nprint(posixpath.normpath(\"/home/sara/docs/../photos/a.jpg\"))\nالمخرجات:\n/home/sara/photos/a.jpg"
+     },
+     "steps": [
+      {
+       "en": "Start from the current folder /home/sara/docs.",
+       "ar": "ابدأ من المجلد الحالي /home/sara/docs."
+      },
+      {
+       "en": "The two dots go up one level to the parent: /home/sara.",
+       "ar": "النقطتان تصعدان مستوى واحدًا إلى الأب: /home/sara."
+      },
+      {
+       "en": "Then go down into photos and then to a.jpg.",
+       "ar": "ثم انزل إلى photos ثم إلى a.jpg."
+      }
+     ],
+     "ans": {
+      "en": "/home/sara/photos/a.jpg",
+      "ar": "المسار المطلق: /home/sara/photos/a.jpg"
+     }
+    },
+    {
+     "q": {
+      "en": "A student has 30 GB of project files on a laptop and wants to follow the 3-2-1 rule. Describe a plan and compute the total space used if every copy is complete.",
+      "ar": "طالب لديه 30 GB من ملفات مشروعه على حاسب محمول ويريد تطبيق قاعدة 3-2-1. صف خطة واحسب المساحة الكلية المستعملة إذا كانت كل نسخة كاملة."
+     },
+     "steps": [
+      {
+       "en": "Copy 1 is the working copy on the laptop's own storage.",
+       "ar": "النسخة 1 هي نسخة العمل على تخزين الحاسب."
+      },
+      {
+       "en": "Copy 2 goes on a different kind of medium, for example an external drive kept at home.",
+       "ar": "النسخة 2 على وسيط من نوع مختلف مثل قرص خارجي في البيت."
+      },
+      {
+       "en": "Copy 3 goes to a different place, for example cloud storage, so a fire or theft at home does not destroy all copies.",
+       "ar": "النسخة 3 في مكان مختلف مثل التخزين السحابي، فلا يدمّر حريق أو سرقة في البيت كل النسخ."
+      },
+      {
+       "en": "Total space = 3 × 30 GB = 90 GB. Check that the external drive and the cloud space each have at least 30 GB free.",
+       "ar": "المساحة الكلية = 3 × 30 GB = 90 GB. وتأكد أن القرص الخارجي والمساحة السحابية فيهما 30 GB حرة على الأقل."
+      }
+     ],
+     "ans": {
+      "en": "Laptop + external drive + cloud; 90 GB in total.",
+      "ar": "الحاسب + قرص خارجي + السحابة؛ وإجمالي 90 GB."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "My backup is a second folder on the same disk.",
+      "ar": "نسختي الاحتياطية مجلد ثانٍ على القرص نفسه."
+     },
+     "cause": {
+      "en": "It is quick and feels like a second copy.",
+      "ar": "سريع ويبدو كأنه نسخة ثانية."
+     },
+     "right": {
+      "en": "If that disk fails or is stolen, both copies are lost. A backup must be on a different device, and one copy in a different place.",
+      "ar": "إذا تعطل القرص أو سُرق ضاعت النسختان. يجب أن تكون النسخة على جهاز مختلف، وواحدة في مكان آخر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "My files are in the cloud, so I do not need a backup.",
+      "ar": "ملفاتي في السحابة فلا حاجة لنسخ احتياطي."
+     },
+     "cause": {
+      "en": "The cloud sounds safe and automatic.",
+      "ar": "السحابة تبدو آمنة وتلقائية."
+     },
+     "right": {
+      "en": "Sync copies mistakes too, and an account problem can lock you out. Keep another copy elsewhere.",
+      "ar": "المزامنة تنسخ الأخطاء أيضًا، ومشكلة في الحساب قد تقفل الدخول عليك. احتفظ بنسخة أخرى في مكان آخر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Naming files scan1, scan2, new, new2, final, final_final.",
+      "ar": "تسمية الملفات scan1 وscan2 وnew وnew2 وfinal وfinal_final."
+     },
+     "cause": {
+      "en": "The name seems obvious at the moment of saving.",
+      "ar": "الاسم يبدو واضحًا لحظة الحفظ."
+     },
+     "right": {
+      "en": "Use names that say what and when, such as 2026-03-14_networks_report_v2.docx.",
+      "ar": "استعمل أسماء تبين ماذا ومتى مثل 2026-03-14_networks_report_v2.docx."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Documents and presentations: structure and design",
+    "ar": "المستندات والعروض التقديمية: البنية والتصميم"
+   },
+   "idea": [
+    {
+     "en": "A word processor is not a typewriter. Its main power is structure. You mark what each piece of text is (a title, a main heading, a sub-heading, a list, a table) and the program handles the appearance and the table of contents.",
+     "ar": "معالج النصوص ليس آلة كاتبة، فقوته الرئيسية في البنية. أنت تحدد ما هو كل جزء من النص (عنوان أو عنوان رئيسي أو فرعي أو قائمة أو جدول) ويتولى البرنامج الشكل وفهرس المحتويات."
+    },
+    {
+     "en": "A style is a saved set of formatting choices with a name, such as Heading 1. If you change the style once, every paragraph using it changes together. Making text big and bold by hand looks the same on paper, but the program does not know it is a heading.",
+     "ar": "النمط (style) مجموعة تنسيقات محفوظة باسم مثل عنوان 1. وإذا غيّرت النمط مرة واحدة تغيرت كل الفقرات التي تستعمله. وتكبير النص وتغليظه يدويًا يبدو متشابهًا على الورق، لكن البرنامج لا يعرف أنه عنوان."
+    },
+    {
+     "en": "A presentation supports a speaker. The slides carry the main point and a picture, and the speaker carries the explanation.",
+     "ar": "العرض التقديمي يدعم المتحدث. تحمل الشرائح الفكرة الرئيسية وصورة، ويحمل المتحدث الشرح."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Document rules: use heading styles in order (level 1, then 2, never jumping from 1 to 3); let the program build the table of contents and page numbers from the headings; use real list and table features; put data in tables with a header row and never use tables only to arrange the page; cite every source and build the reference list in the format your instructor requires.",
+     "ar": "قواعد المستند: استعمل أنماط العناوين بالترتيب (المستوى 1 ثم 2 ولا تقفز من 1 إلى 3)؛ واترك البرنامج يبني فهرس المحتويات وأرقام الصفحات من العناوين؛ واستعمل ميزتي القوائم والجداول الحقيقيتين؛ وضع البيانات في جداول لها صف عناوين ولا تستعمل الجداول لترتيب الصفحة فقط؛ واذكر كل مصدر وابنِ قائمة المراجع بالصيغة التي يطلبها مدرسك."
+    },
+    {
+     "en": "Slide rules: one main idea per slide; short phrases instead of paragraphs; large text readable from the back of the room; strong contrast between text and background; one consistent design; pictures that explain, not decorate; little animation; a rough budget of about one to two minutes per slide.",
+     "ar": "قواعد الشرائح: فكرة رئيسية واحدة في كل شريحة؛ وعبارات قصيرة بدل الفقرات؛ ونص كبير يُقرأ من آخر القاعة؛ وتباين قوي بين النص والخلفية؛ وتصميم موحد؛ وصور تشرح لا تزيّن؛ وحركات قليلة؛ وميزانية تقريبية من دقيقة إلى دقيقتين للشريحة."
+    },
+    {
+     "en": "Accessibility basics: add alternative text to meaningful images; use real headings so a screen reader can navigate; do not use colour alone to carry meaning; keep strong contrast and readable fonts; write link text that says where it goes; give video a caption or transcript.",
+     "ar": "أساسيات إتاحة الوصول: أضف نصًا بديلًا للصور ذات المعنى؛ واستعمل عناوين حقيقية ليتنقل قارئ الشاشة؛ ولا تعتمد على اللون وحده لنقل المعنى؛ وحافظ على تباين قوي وخطوط مقروءة؛ واكتب نص الرابط بحيث يبين وجهته؛ وأضف ترجمة نصية أو نص تفريغ للفيديو."
+    }
+   ],
+   "why": [
+    {
+     "en": "Documents with real structure are quicker to write, easy to fix, and readable by everyone, including people who use screen readers.",
+     "ar": "المستند ذو البنية الحقيقية أسرع في الكتابة وأسهل في التعديل ويقرؤه الجميع بمن فيهم مستعملو قارئات الشاشة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A report has these headings as (level, title): (1, Intro), (2, Aims), (2, Scope), (1, Method). Show the numbering the program would produce for the table of contents.\nheads = [(1, \"Intro\"), (2, \"Aims\"), (2, \"Scope\"), (1, \"Method\")]\nn1 = n2 = 0\nfor level, title in heads:\n    if level == 1:\n        n1 += 1\n        n2 = 0\n        print(n1, title)\n    else:\n        n2 += 1\n        print(str(n1) + \".\" + str(n2), title)\nOutput:\n1 Intro\n1.1 Aims\n1.2 Scope\n2 Method",
+      "ar": "في تقرير العناوين التالية بصيغة (المستوى، العنوان): (1، Intro) و(2، Aims) و(2، Scope) و(1، Method). اعرض الترقيم الذي ينتجه البرنامج لفهرس المحتويات.\nheads = [(1, \"Intro\"), (2, \"Aims\"), (2, \"Scope\"), (1, \"Method\")]\nn1 = n2 = 0\nfor level, title in heads:\n    if level == 1:\n        n1 += 1\n        n2 = 0\n        print(n1, title)\n    else:\n        n2 += 1\n        print(str(n1) + \".\" + str(n2), title)\nالمخرجات:\n1 Intro\n1.1 Aims\n1.2 Scope\n2 Method"
+     },
+     "steps": [
+      {
+       "en": "Each level-1 heading increases the main number and resets the sub-number.",
+       "ar": "كل عنوان من المستوى 1 يزيد الرقم الرئيسي ويصفّر الرقم الفرعي."
+      },
+      {
+       "en": "Intro is the first level-1 heading: 1. Aims and Scope are its sub-headings: 1.1 and 1.2.",
+       "ar": "العنوان Intro هو أول عنوان من المستوى 1: رقمه 1. وAims وScope فرعان له: 1.1 و1.2."
+      },
+      {
+       "en": "Method starts a new section, so it is 2.",
+       "ar": "العنوان Method يبدأ قسمًا جديدًا فرقمه 2."
+      }
+     ],
+     "ans": {
+      "en": "1 Intro; 1.1 Aims; 1.2 Scope; 2 Method.",
+      "ar": "1 Intro؛ 1.1 Aims؛ 1.2 Scope؛ 2 Method."
+     }
+    },
+    {
+     "q": {
+      "en": "Four slides use these colours for text on background: (a) black on white, (b) dark blue on light yellow, (c) light grey on white, (d) red on green. Which are easy to read and which are not? Give one reason each.",
+      "ar": "أربع شرائح تستعمل هذه الألوان للنص على الخلفية: (أ) أسود على أبيض، (ب) أزرق داكن على أصفر فاتح، (ج) رمادي فاتح على أبيض، (د) أحمر على أخضر. أيها سهل القراءة وأيها صعب؟ اذكر سببًا لكل واحدة."
+     },
+     "steps": [
+      {
+       "en": "The test: is one colour clearly darker than the other? The bigger the difference in lightness, the easier the reading.",
+       "ar": "الاختبار: هل أحد اللونين أغمق بوضوح من الآخر؟ كلما كبر الفرق في الإضاءة سهلت القراءة."
+      },
+      {
+       "en": "(a) Black is the darkest and white the lightest: the biggest difference, easy.",
+       "ar": "(أ) الأسود أغمق لون والأبيض أفتح لون: أكبر فرق فالقراءة سهلة."
+      },
+      {
+       "en": "(b) Dark blue on light yellow: one dark and one light colour, easy.",
+       "ar": "(ب) أزرق داكن على أصفر فاتح: لون داكن وآخر فاتح فالقراءة سهلة."
+      },
+      {
+       "en": "(c) Light grey on white: both are light, so the text almost disappears: hard.",
+       "ar": "(ج) رمادي فاتح على أبيض: كلاهما فاتح فيكاد النص يختفي: صعبة."
+      },
+      {
+       "en": "(d) Red on green: the two have similar lightness, and many colour-blind readers cannot tell them apart: hard.",
+       "ar": "(د) أحمر على أخضر: لهما إضاءة متقاربة، وكثير من مصابي عمى الألوان لا يفرقون بينهما: صعبة."
+      }
+     ],
+     "ans": {
+      "en": "(a) and (b) are easy; (c) and (d) are hard to read.",
+      "ar": "(أ) و(ب) سهلتان؛ و(ج) و(د) صعبتان."
+     }
+    },
+    {
+     "q": {
+      "en": "A slide has 80 words in a small font, red text on a green background, an unnamed decorative picture, and a link that says click here. Give five fixes. Then: a talk is 15 minutes and you plan 2 minutes per slide; how many slides?",
+      "ar": "شريحة فيها 80 كلمة بخط صغير، ونص أحمر على خلفية خضراء، وصورة زخرفية بلا وصف، ورابط نصه click here. اذكر خمسة إصلاحات. ثم: مدة الحديث 15 دقيقة وتخطط دقيقتين للشريحة، فكم شريحة؟"
+     },
+     "steps": [
+      {
+       "en": "Cut the text to a few short phrases and make the font large.",
+       "ar": "اختصر النص إلى عبارات قصيرة قليلة وكبّر الخط."
+      },
+      {
+       "en": "Use high contrast, for example dark text on a light background; red and green also fail for people with colour blindness.",
+       "ar": "استعمل تباينًا عاليًا مثل نص داكن على خلفية فاتحة؛ والأحمر والأخضر يفشلان أيضًا مع عمى الألوان."
+      },
+      {
+       "en": "Delete a purely decorative picture, or replace it with one that explains the idea and give it alternative text.",
+       "ar": "احذف الصورة الزخرفية البحتة أو بدّلها بصورة تشرح الفكرة وأعطها نصًا بديلًا."
+      },
+      {
+       "en": "Make the link text describe the target, such as the course syllabus.",
+       "ar": "اجعل نص الرابط يصف الهدف مثل منهج المقرر."
+      },
+      {
+       "en": "Slides = 15 ÷ 2 = 7.5, so plan 7 slides (plus a title slide if you wish) rather than overrunning.",
+       "ar": "الشرائح = 15 ÷ 2 = 7.5 فخطط لـ 7 شرائح (مع شريحة عنوان إن شئت) بدل تجاوز الوقت."
+      }
+     ],
+     "ans": {
+      "en": "Shorter text, larger font, strong contrast, meaningful picture with alt text, descriptive link; about 7 slides.",
+      "ar": "نص أقصر وخط أكبر وتباين قوي وصورة ذات معنى مع نص بديل ورابط واصف؛ ونحو 7 شرائح."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Making a heading by selecting the line and choosing bigger bold text.",
+      "ar": "صنع عنوان بتحديد السطر واختيار خط أكبر وأغلظ."
+     },
+     "cause": {
+      "en": "It looks right immediately.",
+      "ar": "يبدو صحيحًا فورًا."
+     },
+     "right": {
+      "en": "Apply a heading style. Then the table of contents, navigation and screen readers all know it is a heading.",
+      "ar": "طبّق نمط عنوان. عندها يعرف الفهرس والتنقل وقارئ الشاشة أنه عنوان."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Lining up text by pressing the space bar many times or Enter to start a new page.",
+      "ar": "محاذاة النص بضغط مفتاح المسافة مرات كثيرة أو Enter لبدء صفحة جديدة."
+     },
+     "cause": {
+      "en": "It works on the screen right now.",
+      "ar": "ينجح على الشاشة الآن."
+     },
+     "right": {
+      "en": "Use tabs, indents, alignment and page break features. Spaces break when the text or font changes.",
+      "ar": "استعمل ميزات التبويب والإزاحة والمحاذاة وفاصل الصفحة. فالمسافات تنكسر عند تغيّر النص أو الخط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Putting the whole speech on the slides and reading them aloud.",
+      "ar": "وضع الخطاب كله على الشرائح وقراءته بصوت عالٍ."
+     },
+     "cause": {
+      "en": "It feels safe.",
+      "ar": "يبدو آمنًا."
+     },
+     "right": {
+      "en": "Put key phrases on the slide and the explanation in your voice or in speaker notes.",
+      "ar": "ضع العبارات الأساسية على الشريحة والشرح في كلامك أو في ملاحظات المتحدث."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Spreadsheets: formulas, functions and charts",
+    "ar": "الجداول الإلكترونية: الصيغ والدوال والرسوم"
+   },
+   "idea": [
+    {
+     "en": "A spreadsheet is a grid. Columns have letters, rows have numbers, and each box is a cell with an address such as B3. A cell holds a number, a piece of text, or a formula. A formula starts with an equals sign and calculates from other cells.",
+     "ar": "الجدول الإلكتروني شبكة: للأعمدة حروف وللصفوف أرقام، وكل مربع خلية (cell) لها عنوان مثل B3. وتحمل الخلية رقمًا أو نصًا أو صيغة (formula). وتبدأ الصيغة بعلامة يساوي وتحسب من خلايا أخرى."
+    },
+    {
+     "en": "The big idea: when you change a number, every formula that uses it recalculates by itself. A range such as B2:B7 means all cells from B2 down to B7. A function is a ready-made formula with a name, such as SUM.",
+     "ar": "الفكرة الكبرى: عندما تغيّر رقمًا تُعاد حسابات كل صيغة تستعمله تلقائيًا. والنطاق (range) مثل B2:B7 يعني كل الخلايا من B2 إلى B7. والدالة (function) صيغة جاهزة لها اسم مثل SUM."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Functions: SUM adds a range; AVERAGE gives the mean; MAX and MIN give the largest and smallest; IF(test, value if true, value if false) chooses; COUNTIF(range, condition) counts cells that meet the condition. SUM ignores text cells. In some regional settings the separator between arguments is a semicolon instead of a comma.",
+     "ar": "الدوال: SUM تجمع نطاقًا؛ وAVERAGE تعطي المتوسط؛ وMAX وMIN تعطيان الأكبر والأصغر؛ وIF(الاختبار، القيمة إن صح، القيمة إن لم يصح) تختار؛ وCOUNTIF(النطاق، الشرط) تعدّ الخلايا المحققة للشرط. وSUM تتجاهل خلايا النص. وفي بعض الإعدادات الإقليمية يكون الفاصل بين الوسائط فاصلة منقوطة بدل الفاصلة."
+    },
+    {
+     "en": "Lookup (as in VLOOKUP): find a key in the first column of a table and return the value from another column of the same row. With exact matching, a missing key gives an error such as #N/A.",
+     "ar": "البحث (كما في VLOOKUP): ابحث عن مفتاح في العمود الأول من جدول وأرجع القيمة من عمود آخر في الصف نفسه. وفي المطابقة التامة يعطي المفتاح غير الموجود خطأ مثل #N/A."
+    },
+    {
+     "en": "Relative reference (B2): when a formula is copied down one row it becomes B3. Absolute reference: put a dollar sign before the column letter and another before the row number, and the reference is locked, so it never moves. Use it for a fixed value such as a rate. In the line below F1 is locked this way:\n=B2*F1   [F1 locked]",
+     "ar": "المرجع النسبي (B2): عند نسخ الصيغة صفًّا للأسفل تصبح B3. والمرجع المطلق: ضع علامة الدولار قبل حرف العمود وأخرى قبل رقم الصف فيصبح المرجع مثبّتًا ولا يتحرك أبدًا. استعمله للقيمة الثابتة مثل النسبة. وفي السطر التالي الخلية F1 مثبّتة بهذه الطريقة:\n=B2*F1   [F1 مثبّتة]"
+    },
+    {
+     "en": "Choosing a chart: compare categories with a column or bar chart; show change over time with a line chart; show parts of one whole with a pie chart (few slices); show the relationship between two numbers with a scatter chart. Always give a title and label the axes with units.",
+     "ar": "اختيار الرسم: قارن بين الفئات بالأعمدة أو الأشرطة؛ وأظهر التغير عبر الزمن بالخط؛ وأظهر أجزاء كل واحد بالدائرة (شرائح قليلة)؛ وأظهر العلاقة بين رقمين بالانتشار. واكتب دائمًا عنوانًا وسمِّ المحاور بوحداتها."
+    }
+   ],
+   "why": [
+    {
+     "en": "Spreadsheets turn repeated arithmetic into a model that updates itself, which is useful from a home budget to a laboratory table.",
+     "ar": "تحوّل الجداول الحسابات المتكررة إلى نموذج يحدّث نفسه، وهذا مفيد من ميزانية البيت إلى جدول المختبر."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Six marks are in cells B2:B7: 45, 78, 62, 90, 55, 71. Evaluate =SUM(B2:B7), =AVERAGE(B2:B7), =IF(AVERAGE(B2:B7)>=60,\"Pass\",\"Fail\") and =COUNTIF(B2:B7,\">=60\"). The Python functions below mimic them:\ndef SUM(r): return sum(r)\ndef AVERAGE(r): return sum(r) / len(r)\ndef IF(c, a, b): return a if c else b\ndef COUNTIF(r, test): return sum(1 for x in r if test(x))\nmarks = [45, 78, 62, 90, 55, 71]\nprint(SUM(marks), round(AVERAGE(marks), 2))\nprint(IF(AVERAGE(marks) >= 60, \"Pass\", \"Fail\"))\nprint(COUNTIF(marks, lambda x: x >= 60))\nOutput:\n401 66.83\nPass\n4",
+      "ar": "في الخلايا B2:B7 ست درجات: 45 و78 و62 و90 و55 و71. احسب =SUM(B2:B7) و=AVERAGE(B2:B7) و=IF(AVERAGE(B2:B7)>=60,\"Pass\",\"Fail\") و=COUNTIF(B2:B7,\">=60\"). دوال بايثون التالية تحاكيها:\ndef SUM(r): return sum(r)\ndef AVERAGE(r): return sum(r) / len(r)\ndef IF(c, a, b): return a if c else b\ndef COUNTIF(r, test): return sum(1 for x in r if test(x))\nmarks = [45, 78, 62, 90, 55, 71]\nprint(SUM(marks), round(AVERAGE(marks), 2))\nprint(IF(AVERAGE(marks) >= 60, \"Pass\", \"Fail\"))\nprint(COUNTIF(marks, lambda x: x >= 60))\nالمخرجات:\n401 66.83\nPass\n4"
+     },
+     "steps": [
+      {
+       "en": "SUM: 45 + 78 + 62 + 90 + 55 + 71 = 401.",
+       "ar": "الدالة SUM: 45 + 78 + 62 + 90 + 55 + 71 = 401."
+      },
+      {
+       "en": "AVERAGE: 401 ÷ 6 = 66.83 (66.8333...).",
+       "ar": "الدالة AVERAGE: 401 ÷ 6 = 66.83 (66.8333...)."
+      },
+      {
+       "en": "IF: is 66.83 at least 60? Yes, so the result is Pass.",
+       "ar": "IF: هل 66.83 أكبر من أو يساوي 60؟ نعم، فالنتيجة Pass."
+      },
+      {
+       "en": "COUNTIF: marks of at least 60 are 78, 62, 90, 71, so the count is 4 (45 and 55 fail).",
+       "ar": "COUNTIF: الدرجات التي لا تقل عن 60 هي 78 و62 و90 و71، فالعدد 4 (و45 و55 لا تحققان الشرط)."
+      }
+     ],
+     "ans": {
+      "en": "401; 66.83; Pass; 4.",
+      "ar": "401؛ 66.83؛ Pass؛ 4."
+     }
+    },
+    {
+     "q": {
+      "en": "A table has rows (S1, Huda, 88), (S2, Omar, 74), (S3, Lina, 91), with the ID in the first column. What do the lookups for S3 (column 2), S2 (column 3) and S9 (column 2) return?\ntable = [(\"S1\", \"Huda\", 88), (\"S2\", \"Omar\", 74), (\"S3\", \"Lina\", 91)]\ndef VLOOKUP(key, table, col):\n    for row in table:\n        if row[0] == key:\n            return row[col - 1]\n    return \"#N/A\"\nprint(VLOOKUP(\"S3\", table, 2), VLOOKUP(\"S2\", table, 3), VLOOKUP(\"S9\", table, 2))\nOutput:\nLina 74 #N/A",
+      "ar": "في جدول الصفوف (S1، Huda، 88) و(S2، Omar، 74) و(S3، Lina، 91) والرقم في العمود الأول. ماذا ترجع عمليات البحث عن S3 (العمود 2) وS2 (العمود 3) وS9 (العمود 2)؟\ntable = [(\"S1\", \"Huda\", 88), (\"S2\", \"Omar\", 74), (\"S3\", \"Lina\", 91)]\ndef VLOOKUP(key, table, col):\n    for row in table:\n        if row[0] == key:\n            return row[col - 1]\n    return \"#N/A\"\nprint(VLOOKUP(\"S3\", table, 2), VLOOKUP(\"S2\", table, 3), VLOOKUP(\"S9\", table, 2))\nالمخرجات:\nLina 74 #N/A"
+     },
+     "steps": [
+      {
+       "en": "S3 is found in row 3. Column 2 of that row is Lina.",
+       "ar": "S3 موجود في الصف 3 والعمود 2 فيه Lina."
+      },
+      {
+       "en": "S2 is found in row 2. Column 3 of that row is 74.",
+       "ar": "S2 موجود في الصف 2 والعمود 3 فيه 74."
+      },
+      {
+       "en": "S9 is not in the first column, so an exact lookup gives the error #N/A.",
+       "ar": "S9 ليس في العمود الأول فيعطي البحث التام الخطأ #N/A."
+      }
+     ],
+     "ans": {
+      "en": "Lina; 74; #N/A.",
+      "ar": "Lina؛ 74؛ #N/A."
+     }
+    },
+    {
+     "q": {
+      "en": "Prices are in A2:A4 = 40, 25, 10 and quantities in B2:B4 = 2, 4, 5. Cell F1 holds a discount rate of 0.10, locked with dollar signs. Cell C2 holds the formula below and is copied down to C4. Write the formulas in C3 and C4 and their values. Python mimics the arithmetic:\nC2: =A2*B2*(1-F1)   [F1 locked]\nprice = [40, 25, 10]\nqty = [2, 4, 5]\nrate = 0.10\nfor i in range(3):\n    print(price[i] * qty[i] * (1 - rate))\nOutput:\n72.0\n90.0\n45.0",
+      "ar": "الأسعار في A2:A4 = 40 و25 و10 والكميات في B2:B4 = 2 و4 و5. والخلية F1 فيها نسبة خصم 0.10 مثبّتة بعلامات الدولار. الخلية C2 فيها الصيغة التالية ونُسخت إلى C4. اكتب صيغتي C3 وC4 وقيمتيهما. وبايثون تحاكي الحساب:\nC2: =A2*B2*(1-F1)   [F1 مثبّتة]\nprice = [40, 25, 10]\nqty = [2, 4, 5]\nrate = 0.10\nfor i in range(3):\n    print(price[i] * qty[i] * (1 - rate))\nالمخرجات:\n72.0\n90.0\n45.0"
+     },
+     "steps": [
+      {
+       "en": "Copying down moves the relative parts one row each time: A2 becomes A3 then A4; B2 becomes B3 then B4.",
+       "ar": "النسخ للأسفل يحرك الأجزاء النسبية صفًّا في كل مرة: A2 تصبح A3 ثم A4؛ وB2 تصبح B3 ثم B4."
+      },
+      {
+       "en": "The locked discount cell does not move, so F1 stays F1 in both formulas:\nC3: =A3*B3*(1-F1)   [F1 locked]\nC4: =A4*B4*(1-F1)   [F1 locked]",
+       "ar": "خلية الخصم المثبّتة لا تتحرك، فتبقى F1 كما هي في الصيغتين:\nC3: =A3*B3*(1-F1)   [F1 مثبّتة]\nC4: =A4*B4*(1-F1)   [F1 مثبّتة]"
+      },
+      {
+       "en": "C2 = 40 × 2 × 0.9 = 72; C3 = 25 × 4 × 0.9 = 90; C4 = 10 × 5 × 0.9 = 45.",
+       "ar": "C2 = 40 × 2 × 0.9 = 72؛ وC3 = 25 × 4 × 0.9 = 90؛ وC4 = 10 × 5 × 0.9 = 45."
+      }
+     ],
+     "ans": {
+      "en": "C3 = 90 and C4 = 45, with the formulas (F1 locked in both):\n=A3*B3*(1-F1)\n=A4*B4*(1-F1)",
+      "ar": "C3 = 90 وC4 = 45 بالصيغتين (F1 مثبّتة فيهما):\n=A3*B3*(1-F1)\n=A4*B4*(1-F1)"
+     }
+    },
+    {
+     "q": {
+      "en": "Choose the best chart: (a) monthly attendance over a year; (b) marks of five students in one test; (c) how a 100-riyal budget is split among four items; (d) hours studied against marks for 30 students.",
+      "ar": "اختر أفضل رسم: (أ) الحضور الشهري على مدى سنة؛ (ب) درجات خمسة طلاب في اختبار واحد؛ (ج) توزيع ميزانية 100 ريال على أربعة بنود؛ (د) ساعات المذاكرة مقابل الدرجات لـ 30 طالبًا."
+     },
+     "steps": [
+      {
+       "en": "(a) A value changing over time: line chart.",
+       "ar": "(أ) قيمة تتغير مع الزمن: رسم خطي."
+      },
+      {
+       "en": "(b) Comparing separate categories: column chart.",
+       "ar": "(ب) مقارنة فئات منفصلة: رسم أعمدة."
+      },
+      {
+       "en": "(c) Parts that add up to one whole, with few parts: pie chart.",
+       "ar": "(ج) أجزاء تجتمع في كل واحد وعددها قليل: رسم دائري."
+      },
+      {
+       "en": "(d) Two numbers per student, looking for a relationship: scatter chart.",
+       "ar": "(د) رقمان لكل طالب والبحث عن علاقة: رسم انتشار."
+      }
+     ],
+     "ans": {
+      "en": "(a) line; (b) column; (c) pie; (d) scatter.",
+      "ar": "(أ) خطي؛ (ب) أعمدة؛ (ج) دائري؛ (د) انتشار."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Typing B2+B3 in a cell and wondering why the cell shows the text.",
+      "ar": "كتابة B2+B3 في خلية والاستغراب من ظهور النص."
+     },
+     "cause": {
+      "en": "The equals sign is forgotten.",
+      "ar": "نُسيت علامة يساوي."
+     },
+     "right": {
+      "en": "Start every formula with =, as in =B2+B3.",
+      "ar": "ابدأ كل صيغة بـ = مثل =B2+B3."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing the discount cell as a plain F1 with no dollar signs and copying down: the rate cell moves to F2, F3 and the results go wrong.",
+      "ar": "كتابة خلية الخصم F1 عادية بلا علامات دولار ثم النسخ للأسفل: تتحرك خلية النسبة إلى F2 وF3 فتخطئ النتائج."
+     },
+     "cause": {
+      "en": "Relative references are the default and they behave well for the other columns.",
+      "ar": "المراجع النسبية هي الافتراضية وتنجح مع الأعمدة الأخرى."
+     },
+     "right": {
+      "en": "Lock anything that must not move by putting a dollar sign before the column letter and before the row number.",
+      "ar": "ثبّت كل ما يجب ألا يتحرك بوضع علامة دولار قبل حرف العمود وقبل رقم الصف."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Typing 5 kg inside a cell and then summing the column.",
+      "ar": "كتابة 5 kg داخل الخلية ثم جمع العمود."
+     },
+     "cause": {
+      "en": "It is natural to put the unit next to the number.",
+      "ar": "من الطبيعي وضع الوحدة بجانب الرقم."
+     },
+     "right": {
+      "en": "Cells with text are ignored by SUM. Put numbers only in cells, and the unit in the column heading.",
+      "ar": "تتجاهل SUM خلايا النص. ضع الأرقام وحدها في الخلايا والوحدة في عنوان العمود."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using a pie chart to show attendance over twelve months.",
+      "ar": "استعمال رسم دائري لإظهار الحضور على اثني عشر شهرًا."
+     },
+     "cause": {
+      "en": "Pie charts look attractive.",
+      "ar": "الرسوم الدائرية تبدو جذابة."
+     },
+     "right": {
+      "en": "Time needs a line chart. A pie shows parts of one whole and is hard to read with many slices.",
+      "ar": "الزمن يحتاج رسمًا خطيًا. والدائري يبين أجزاء كل واحد ويصعب قراءته مع شرائح كثيرة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Networks and the Internet",
+    "ar": "الشبكات والإنترنت"
+   },
+   "idea": [
+    {
+     "en": "A network is a group of devices joined so they can share data. A LAN (local area network) covers a small area such as a home, a lab or a building. A WAN (wide area network) joins places far apart, such as cities. The Internet is a network of networks.",
+     "ar": "الشبكة مجموعة أجهزة موصولة لتتشارك البيانات. الشبكة المحلية (LAN) تغطي منطقة صغيرة كبيت أو مختبر أو مبنى. والشبكة الواسعة (WAN) تصل أماكن متباعدة مثل المدن. والإنترنت شبكة من الشبكات."
+    },
+    {
+     "en": "Every device on a network needs an address, called an IP address, like a postal address. People remember names, not numbers, so DNS (the domain name system) works like a phone book: you give it the name of a website and it answers with the address.",
+     "ar": "يحتاج كل جهاز في الشبكة إلى عنوان يسمى عنوان IP مثل العنوان البريدي. والناس يتذكرون الأسماء لا الأرقام، فيعمل نظام أسماء النطاقات (DNS) مثل دليل الهاتف: تعطيه اسم موقع فيجيبك بعنوانه."
+    },
+    {
+     "en": "Two numbers describe a connection. Bandwidth is how much data it can carry per second, like the width of a pipe. Latency is the delay before the first data arrives, like the length of the pipe. A wide pipe does not make it shorter.",
+     "ar": "رقمان يصفان الاتصال. عرض النطاق (bandwidth) هو كمية البيانات التي يحملها في الثانية، مثل عرض الأنبوب. والتأخير (latency) هو المهلة قبل وصول أول البيانات، مثل طول الأنبوب. والأنبوب العريض لا يصير أقصر."
+    }
+   ],
+   "rule": [
+    {
+     "en": "An IPv4 address is four numbers from 0 to 255 separated by dots: 4 bytes = 32 bits, so there are 2^32 possible addresses. A URL has a scheme, a host name and a path; https means the connection is encrypted.",
+     "ar": "عنوان IPv4 أربعة أعداد من 0 إلى 255 تفصل بينها نقاط: 4 بايتات = 32 بتًا، فعدد العناوين الممكنة 2^32. والرابط (URL) فيه بروتوكول واسم مضيف ومسار؛ وhttps تعني أن الاتصال مشفَّر."
+    },
+    {
+     "en": "Fetching a web page: (1) you type or click a URL; (2) the browser asks DNS for the server's IP address; (3) it connects to that server; (4) it sends a request for the page; (5) the server sends back the page; (6) the browser asks for the images and other parts the page names; (7) it draws the page.",
+     "ar": "جلب صفحة ويب: (1) تكتب الرابط أو تنقر عليه؛ (2) يسأل المتصفح DNS عن عنوان IP للخادم؛ (3) يتصل بذلك الخادم؛ (4) يرسل طلبًا للصفحة؛ (5) يرسل الخادم الصفحة؛ (6) يطلب المتصفح الصور والأجزاء الأخرى التي تذكرها الصفحة؛ (7) يرسم الصفحة."
+    },
+    {
+     "en": "Transfer time ≈ latency + size in bits ÷ bandwidth in bits per second. For a big file the second term dominates; for a tiny message the latency dominates.",
+     "ar": "زمن النقل ≈ التأخير + الحجم بالبت ÷ عرض النطاق بالبت في الثانية. وللملف الكبير يغلب الحد الثاني، وللرسالة الصغيرة يغلب التأخير."
+    },
+    {
+     "en": "Cable (Ethernet) is usually steadier and not shared by radio; Wi-Fi is convenient and mobile but the radio channel is shared and can suffer interference and walls. Email: your mail program hands the message to your mail server, which passes it to the recipient's server, where it waits in a mailbox. Cloud services run on a provider's computers and are used through the Internet.",
+     "ar": "الكابل (إيثرنت) عادة أثبت ولا يشاركه راديو؛ والواي فاي (Wi-Fi) مريح ومتنقل لكن قناة الراديو مشتركة وقد تتأثر بالتداخل والجدران. البريد الإلكتروني: يسلّم برنامج البريد الرسالة إلى خادمك الذي يمررها إلى خادم المستلم فتنتظر في صندوق البريد. والخدمات السحابية تعمل على حواسيب المزوِّد وتُستعمل عبر الإنترنت."
+    }
+   ],
+   "why": [
+    {
+     "en": "Almost every modern service depends on these ideas, and the transfer-time formula lets you check whether a slow page is a size problem or a delay problem.",
+     "ar": "تعتمد كل الخدمات الحديثة تقريبًا على هذه الأفكار، وتتيح صيغة زمن النقل معرفة هل بطء الصفحة مشكلة حجم أم مشكلة تأخير."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Convert the binary address 11000000.10101000.00000001.00000101 to dotted decimal, and find how many IPv4 addresses exist.\nbits = \"11000000.10101000.00000001.00000101\"\nprint(\".\".join(str(int(b, 2)) for b in bits.split(\".\")))\nprint(pow(2, 32))\nOutput:\n192.168.1.5\n4294967296",
+      "ar": "حوّل العنوان الثنائي 11000000.10101000.00000001.00000101 إلى الصيغة العشرية، وأوجد عدد عناوين IPv4 الموجودة.\nbits = \"11000000.10101000.00000001.00000101\"\nprint(\".\".join(str(int(b, 2)) for b in bits.split(\".\")))\nprint(pow(2, 32))\nالمخرجات:\n192.168.1.5\n4294967296"
+     },
+     "steps": [
+      {
+       "en": "11000000 = 128 + 64 = 192.",
+       "ar": "الجزء الأول: 11000000 = 128 + 64 = 192."
+      },
+      {
+       "en": "10101000 = 128 + 32 + 8 = 168.",
+       "ar": "الجزء الثاني: 10101000 = 128 + 32 + 8 = 168."
+      },
+      {
+       "en": "00000001 = 1 and 00000101 = 4 + 1 = 5.",
+       "ar": "00000001 = 1 و00000101 = 4 + 1 = 5."
+      },
+      {
+       "en": "Total addresses: 32 bits give 2^32 = 4,294,967,296.",
+       "ar": "إجمالي العناوين: 32 بتًا تعطي 2^32 = 4,294,967,296."
+      }
+     ],
+     "ans": {
+      "en": "192.168.1.5; 4,294,967,296 addresses.",
+      "ar": "192.168.1.5؛ و4,294,967,296 عنوانًا."
+     }
+    },
+    {
+     "q": {
+      "en": "A web address is written in this order: protocol, then the host name, then the path. In an address that starts with https and ends with /courses/intro.html, which part is the protocol and which is the path? Then find the time to download a 50 MB file over a 100 Mbps link with 40 ms latency (1 MB = 1024 × 1024 bytes).\nsize_bits = 50 * 1024 * 1024 * 8\nprint(round(0.040 + size_bits / 100_000_000, 3))\nOutput:\n4.234",
+      "ar": "يُكتب عنوان الويب بهذا الترتيب: البروتوكول ثم اسم المضيف (host) ثم المسار. في عنوان يبدأ بـ https وينتهي بـ /courses/intro.html، أي جزء هو البروتوكول وأيها المسار؟ ثم أوجد زمن تحميل ملف 50 MB عبر وصلة 100 Mbps وتأخيرها 40 ms (1 MB = 1024 × 1024 بايت).\nsize_bits = 50 * 1024 * 1024 * 8\nprint(round(0.040 + size_bits / 100_000_000, 3))\nالمخرجات:\n4.234"
+     },
+     "steps": [
+      {
+       "en": "The protocol is https (it also tells us the connection is encrypted). The path is /courses/intro.html. The host name is the part in between.",
+       "ar": "البروتوكول هو https (وهو يدل أيضًا على أن الاتصال مشفَّر). والمسار هو /courses/intro.html. واسم المضيف هو الجزء الذي بينهما."
+      },
+      {
+       "en": "Size in bits: 50 × 1,048,576 × 8 = 419,430,400 bits.",
+       "ar": "الحجم بالبت: 50 × 1,048,576 × 8 = 419,430,400 بت."
+      },
+      {
+       "en": "Transmission: 419,430,400 ÷ 100,000,000 = 4.194304 s.",
+       "ar": "زمن الإرسال: 419,430,400 ÷ 100,000,000 = 4.194304 ث."
+      },
+      {
+       "en": "Add latency 0.040 s: total = 4.234 s.",
+       "ar": "أضف التأخير 0.040 ث: الإجمالي = 4.234 ث."
+      }
+     ],
+     "ans": {
+      "en": "About 4.23 seconds.",
+      "ar": "نحو 4.23 ثانية."
+     }
+    },
+    {
+     "q": {
+      "en": "The same 100 Mbps, 40 ms link loads a tiny 2 KB page. How long does it take, and what dominates?",
+      "ar": "الوصلة نفسها 100 Mbps وتأخيرها 40 ms تحمّل صفحة صغيرة 2 KB. كم تستغرق وما الغالب؟"
+     },
+     "steps": [
+      {
+       "en": "Size = 2 × 1024 = 2048 bytes = 16,384 bits.",
+       "ar": "الحجم = 2 × 1024 = 2048 بايت = 16,384 بت."
+      },
+      {
+       "en": "Transmission = 16,384 ÷ 100,000,000 = 0.00016384 s, about 0.16 ms.",
+       "ar": "زمن الإرسال = 16,384 ÷ 100,000,000 = 0.00016384 ث أي نحو 0.16 ms."
+      },
+      {
+       "en": "Total = 0.040 + 0.00016384 = 0.04016384 s, about 40.2 ms.",
+       "ar": "الإجمالي = 0.040 + 0.00016384 = 0.04016384 ث أي نحو 40.2 ms."
+      },
+      {
+       "en": "Almost all the time is latency. More bandwidth would barely help here.",
+       "ar": "الزمن كله تقريبًا تأخير، وزيادة عرض النطاق لن تفيد هنا إلا قليلًا."
+      }
+     ],
+     "ans": {
+      "en": "About 40.2 ms; latency dominates.",
+      "ar": "نحو 40.2 ms؛ والغالب هو التأخير."
+     }
+    },
+    {
+     "q": {
+      "en": "Put the steps of loading a web page in order: A) server sends the page; B) browser asks DNS for the IP address; C) browser sends a request; D) browser draws the page; E) you type the URL; F) browser connects to the server.",
+      "ar": "رتّب خطوات تحميل صفحة ويب: أ) الخادم يرسل الصفحة؛ ب) المتصفح يسأل DNS عن عنوان IP؛ ج) المتصفح يرسل طلبًا؛ د) المتصفح يرسم الصفحة؛ هـ) تكتب الرابط؛ و) المتصفح يتصل بالخادم."
+     },
+     "steps": [
+      {
+       "en": "It starts with the person: E.",
+       "ar": "تبدأ بالشخص: هـ."
+      },
+      {
+       "en": "The browser needs an address before it can connect: B, then F.",
+       "ar": "يحتاج المتصفح إلى عنوان قبل الاتصال: ب ثم و."
+      },
+      {
+       "en": "Request, then reply: C, then A.",
+       "ar": "طلب ثم رد: ج ثم أ."
+      },
+      {
+       "en": "Finally the browser draws the page: D.",
+       "ar": "وأخيرًا يرسم المتصفح الصفحة: د."
+      }
+     ],
+     "ans": {
+      "en": "E, B, F, C, A, D.",
+      "ar": "هـ، ب، و، ج، أ، د."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "My plan is 100 Mbps, so I download 100 MB every second.",
+      "ar": "باقتي 100 Mbps فأنزّل 100 MB كل ثانية."
+     },
+     "cause": {
+      "en": "Bits and bytes are mixed.",
+      "ar": "اختلاط البتات بالبايتات."
+     },
+     "right": {
+      "en": "Divide by 8: at best about 12.5 MB per second (using 1 MB = 1,000,000 bytes for a rough guess).",
+      "ar": "اقسم على 8: في الأفضل نحو 12.5 MB في الثانية (بافتراض 1 MB = 1,000,000 بايت للتقدير)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "If I buy more bandwidth, my video call delay will vanish.",
+      "ar": "إذا اشتريت عرض نطاق أكبر فسيختفي تأخير مكالمة الفيديو."
+     },
+     "cause": {
+      "en": "Bandwidth and latency are treated as the same thing.",
+      "ar": "يُعامل عرض النطاق والتأخير شيئًا واحدًا."
+     },
+     "right": {
+      "en": "They are different. Delay comes from distance, equipment and congestion; bandwidth is capacity.",
+      "ar": "هما مختلفان. التأخير من المسافة والمعدات والازدحام، وعرض النطاق هو السعة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A website with https is safe and trustworthy.",
+      "ar": "الموقع الذي يبدأ بـ https آمن وموثوق."
+     },
+     "cause": {
+      "en": "The padlock feels like a quality stamp.",
+      "ar": "القفل يبدو كختم جودة."
+     },
+     "right": {
+      "en": "https only means the connection is encrypted. A fake site can use it too. Check the address itself.",
+      "ar": "https تعني أن الاتصال مشفّر فقط، والموقع المزيف يستعملها أيضًا. تحقق من العنوان نفسه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Wi-Fi is the Internet.",
+      "ar": "الواي فاي هو الإنترنت."
+     },
+     "cause": {
+      "en": "We see the Wi-Fi sign when we are online.",
+      "ar": "نرى علامة الواي فاي حين نكون متصلين."
+     },
+     "right": {
+      "en": "Wi-Fi is only a wireless way to join a local network. That network still needs a link to the Internet.",
+      "ar": "الواي فاي وسيلة لاسلكية لوصل شبكة محلية فقط، ولا تزال الشبكة تحتاج وصلة إلى الإنترنت."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Information security and safe use",
+    "ar": "أمن المعلومات والاستخدام الآمن"
+   },
+   "idea": [
+    {
+     "en": "Security means keeping information secret from the wrong people, correct, and available when needed. Most attacks do not break clever locks; they trick people or use old, unrepaired software.",
+     "ar": "الأمن يعني إبقاء المعلومات سرية عن غير أصحابها وصحيحة ومتاحة عند الحاجة. ومعظم الهجمات لا تكسر أقفالًا ذكية، بل تخدع الناس أو تستغل برمجيات قديمة لم تُصلَح."
+    },
+    {
+     "en": "A password is a lock that an attacker can try to guess. Each extra character multiplies the number of guesses, so a long password is much stronger than a short one with strange symbols.",
+     "ar": "كلمة المرور قفل يحاول المهاجم تخمينه. وكل حرف إضافي يضاعف عدد التخمينات، لذلك الكلمة الطويلة أقوى بكثير من القصيرة ذات الرموز الغريبة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Number of possible passwords = A^L, where A is the number of different characters allowed and L is the length, if the characters are chosen at random. Time to try them all = A^L ÷ guesses per second. Real attackers try common passwords first, so a predictable password is weak even when A^L is large.",
+     "ar": "عدد كلمات المرور الممكنة = A^L حيث A عدد الرموز المختلفة المسموحة وL الطول، إذا اختيرت الرموز عشوائيًا. وزمن تجربتها كلها = A^L ÷ عدد التخمينات في الثانية. والمهاجمون الحقيقيون يجربون الكلمات الشائعة أولًا، فالكلمة المتوقعة ضعيفة حتى لو كان A^L كبيرًا."
+    },
+    {
+     "en": "Habits: a different password for each account; a password manager to remember them; two-factor authentication (2FA), which asks for two different kinds of proof among something you know, something you have, something you are; install updates; keep backups.",
+     "ar": "عادات: كلمة مرور مختلفة لكل حساب؛ ومدير كلمات مرور ليتذكرها؛ والتحقق بخطوتين (2FA) الذي يطلب نوعين مختلفين من الإثبات من بين شيء تعرفه وشيء تملكه وشيء أنت عليه؛ وتثبيت التحديثات؛ والاحتفاظ بنسخ احتياطية."
+    },
+    {
+     "en": "Phishing checklist: urgency or threat; an unexpected request for a password, code or payment; a sender address that does not match the organisation; a link whose real destination differs from its text; a generic greeting; odd spelling; an unexpected attachment. If in doubt, do not click: open the site yourself or call the organisation.",
+     "ar": "قائمة تحقق التصيّد (phishing): استعجال أو تهديد؛ وطلب غير متوقع لكلمة مرور أو رمز أو دفعة؛ وعنوان مرسل لا يطابق الجهة؛ ورابط وجهته الحقيقية تختلف عن نصه؛ وتحية عامة؛ وأخطاء إملائية غريبة؛ ومرفق غير متوقع. وعند الشك لا تنقر: افتح الموقع بنفسك أو اتصل بالجهة."
+    },
+    {
+     "en": "Malware types: a virus attaches to files and spreads when they are run; a worm spreads by itself across a network; a trojan looks useful but hides harm; ransomware locks your files and demands payment; spyware secretly watches. Privacy: share less, check who can see a post, avoid posting identity documents, tickets and exact location.",
+     "ar": "أنواع البرمجيات الخبيثة (malware): الفيروس يلتصق بالملفات وينتشر عند تشغيلها؛ والدودة تنتشر وحدها عبر الشبكة؛ وحصان طروادة يبدو نافعًا ويخفي ضررًا؛ وبرمجيات الفدية تقفل ملفاتك وتطلب مالًا؛ وبرمجيات التجسس تراقب سرًا. الخصوصية: شارك أقل، وتحقق ممن يرى منشورك، وتجنب نشر وثائق الهوية والتذاكر والموقع الدقيق."
+    }
+   ],
+   "why": [
+    {
+     "en": "A few cheap habits prevent many everyday problems, and each one can be explained by a simple calculation or a simple rule.",
+     "ar": "عادات قليلة رخيصة تمنع كثيرًا من المشكلات اليومية، ويمكن تفسير كل واحدة بحساب بسيط أو قاعدة بسيطة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Count the passwords for a 4-digit PIN, for 8 random lowercase letters, and for 8 random characters from a 62-character set (letters and digits). Assume an attacker makes one billion guesses per second.\nfor alphabet, length in [(10, 4), (26, 8), (62, 8)]:\n    total = pow(alphabet, length)\n    print(alphabet, length, total, round(total / 1e9, 5), \"s\")\nOutput:\n10 4 10000 1e-05 s\n26 8 208827064576 208.82706 s\n62 8 218340105584896 218340.10558 s",
+      "ar": "احسب عدد كلمات المرور لرمز PIN من 4 أرقام ولـ 8 أحرف صغيرة عشوائية ولـ 8 رموز عشوائية من مجموعة 62 رمزًا (أحرف وأرقام). افترض أن المهاجم يخمّن مليار مرة في الثانية.\nfor alphabet, length in [(10, 4), (26, 8), (62, 8)]:\n    total = pow(alphabet, length)\n    print(alphabet, length, total, round(total / 1e9, 5), \"s\")\nالمخرجات:\n10 4 10000 1e-05 s\n26 8 208827064576 208.82706 s\n62 8 218340105584896 218340.10558 s"
+     },
+     "steps": [
+      {
+       "en": "PIN: A = 10 digits, L = 4: 10^4 = 10,000 possibilities, tried in 0.00001 s.",
+       "ar": "الـ PIN: A = 10 أرقام وL = 4: عدد الاحتمالات 10^4 = 10,000 وتُجرَّب في 0.00001 ث."
+      },
+      {
+       "en": "Lowercase: A = 26, L = 8: 26^8 = 208,827,064,576, tried in about 209 s.",
+       "ar": "الأحرف الصغيرة: A = 26 وL = 8: 26^8 = 208,827,064,576 وتُجرَّب في نحو 209 ث."
+      },
+      {
+       "en": "62 characters: 62^8 = 218,340,105,584,896, tried in about 218,340 s, around 2.5 days.",
+       "ar": "62 رمزًا: 62^8 = 218,340,105,584,896 وتُجرَّب في نحو 218,340 ث أي نحو يومين ونصف."
+      },
+      {
+       "en": "These are worst-case times for trying everything; the made-up guess rate is only for the exercise.",
+       "ar": "هذه أزمنة أسوأ حالة لتجربة كل شيء، ومعدل التخمين المفترض للتمرين فقط."
+      }
+     ],
+     "ans": {
+      "en": "10,000; 208,827,064,576; 218,340,105,584,896.",
+      "ar": "10,000؛ و208,827,064,576؛ و218,340,105,584,896."
+     }
+    },
+    {
+     "q": {
+      "en": "Compare 8 random lowercase letters with a passphrase of 4 words chosen at random by a tool from a list of 2000 words. Which has more possibilities? How many times more does adding a 9th lowercase letter multiply the count?",
+      "ar": "قارن بين 8 أحرف صغيرة عشوائية وعبارة مرور من 4 كلمات اختارتها أداة عشوائيًا من قائمة 2000 كلمة. أيهما أكثر احتمالات؟ وكم مرة يضاعف إضافة حرف تاسع صغير العدد؟"
+     },
+     "steps": [
+      {
+       "en": "8 letters: 26^8 = 208,827,064,576.",
+       "ar": "8 أحرف: 26^8 = 208,827,064,576."
+      },
+      {
+       "en": "4 words: 2000^4 = 16,000,000,000,000.",
+       "ar": "4 كلمات: 2000^4 = 16,000,000,000,000."
+      },
+      {
+       "en": "16,000,000,000,000 is larger, so the passphrase has more possibilities (and is easier to remember).",
+       "ar": "16,000,000,000,000 أكبر، فعبارة المرور أكثر احتمالات (وأسهل تذكرًا)."
+      },
+      {
+       "en": "A 9th letter: 26^9 ÷ 26^8 = 26, so the count is multiplied by 26.",
+       "ar": "حرف تاسع: 26^9 ÷ 26^8 = 26 فيتضاعف العدد 26 مرة."
+      }
+     ],
+     "ans": {
+      "en": "The passphrase; a 9th letter multiplies the count by 26. The words must be random, not chosen by you.",
+      "ar": "عبارة المرور؛ والحرف التاسع يضرب العدد في 26. ويجب أن تكون الكلمات عشوائية لا من اختيارك."
+     }
+    },
+    {
+     "q": {
+      "en": "You receive: 'URGENT: your account will be closed in 2 hours. Click here and confirm your password. Dear customer.' The sender address is a long string of unrelated letters. List the warning signs and the correct action.",
+      "ar": "وصلتك رسالة: عاجل: سيُغلق حسابك خلال ساعتين. انقر هنا وأكّد كلمة مرورك. عزيزي العميل. وعنوان المرسل سلسلة طويلة من حروف لا علاقة لها. اذكر علامات الخطر والتصرف الصحيح."
+     },
+     "steps": [
+      {
+       "en": "Urgency and threat: two hours to act.",
+       "ar": "استعجال وتهديد: ساعتان للتصرف."
+      },
+      {
+       "en": "It asks for a password, which a real organisation never needs by email.",
+       "ar": "تطلب كلمة مرور، والجهة الحقيقية لا تحتاجها بالبريد."
+      },
+      {
+       "en": "Generic greeting and a sender address that does not match any organisation.",
+       "ar": "تحية عامة وعنوان مرسل لا يطابق أي جهة."
+      },
+      {
+       "en": "Action: do not click; open the organisation's site yourself or call them; report or delete the message. If you already entered the password, change it at once and turn on 2FA.",
+       "ar": "التصرف: لا تنقر؛ افتح موقع الجهة بنفسك أو اتصل بها؛ وأبلغ عن الرسالة أو احذفها. وإن أدخلت كلمة المرور فغيّرها فورًا وفعّل 2FA."
+      }
+     ],
+     "ans": {
+      "en": "Phishing: do not click, verify through a trusted route, report it.",
+      "ar": "تصيّد: لا تنقر، وتحقق بطريق موثوق، وأبلغ."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "P@ssw0rd is strong because it has symbols and digits.",
+      "ar": "P@ssw0rd قوية لأن فيها رموزًا وأرقامًا."
+     },
+     "cause": {
+      "en": "Rules like one capital, one digit and one symbol feel like strength.",
+      "ar": "قواعد مثل حرف كبير ورقم ورمز تبدو كأنها قوة."
+     },
+     "right": {
+      "en": "Common words with predictable substitutions are tried early. Prefer a long random password or passphrase.",
+      "ar": "الكلمات الشائعة بتبديلات متوقعة تُجرَّب مبكرًا. فضّل كلمة أو عبارة طويلة عشوائية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I use one good password everywhere so I do not forget it.",
+      "ar": "أستعمل كلمة جيدة واحدة في كل مكان كي لا أنساها."
+     },
+     "cause": {
+      "en": "Remembering many passwords is hard.",
+      "ar": "تذكر كلمات كثيرة صعب."
+     },
+     "right": {
+      "en": "If one site leaks it, attackers try it on your other accounts. Use a password manager and unique passwords.",
+      "ar": "إذا سرّبها موقع جرّبها المهاجمون على حساباتك الأخرى. استعمل مدير كلمات مرور وكلمات فريدة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I have security software, so I can open any attachment.",
+      "ar": "عندي برنامج حماية فيمكنني فتح أي مرفق."
+     },
+     "cause": {
+      "en": "The software feels like a complete shield.",
+      "ar": "البرنامج يبدو كدرع كامل."
+     },
+     "right": {
+      "en": "No tool catches everything. Your judgement is the first defence: check the sender and expect the attachment before opening it.",
+      "ar": "لا أداة تلتقط كل شيء. وحكمك أول دفاع: تحقق من المرسل وتوقّع المرفق قبل فتحه."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Algorithms and programming concepts",
+    "ar": "الخوارزميات ومفاهيم البرمجة"
+   },
+   "idea": [
+    {
+     "en": "An algorithm is a clear list of steps that solves a problem and finishes. A cooking recipe is a good picture: exact steps, in order, with ingredients in and a dish out. The picture stops where a computer is concerned: a computer cannot guess, so every step must be exact.",
+     "ar": "الخوارزمية (algorithm) قائمة خطوات واضحة تحل مشكلة وتنتهي. وصفة الطبخ صورة جيدة: خطوات دقيقة مرتبة، مكوّنات تدخل وطبق يخرج. لكن التشبيه يتوقف عند الحاسب: فهو لا يخمّن، فلا بد أن تكون كل خطوة دقيقة."
+    },
+    {
+     "en": "We can show an algorithm in words, as a flowchart or as pseudocode. A flowchart is a diagram, but we can describe it as a list: start; read input; a decision with a yes branch and a no branch; output; end. Pseudocode is plain English written like a program.",
+     "ar": "نعرض الخوارزمية بالكلمات أو بمخطط انسيابي أو بشبه شيفرة. المخطط الانسيابي رسم، لكن يمكن وصفه بقائمة: بداية؛ قراءة مدخل؛ قرار له فرع نعم وفرع لا؛ إخراج؛ نهاية. وشبه الشيفرة (pseudocode) إنجليزية بسيطة مكتوبة كأنها برنامج."
+    },
+    {
+     "en": "A program is an algorithm written in a programming language. It uses variables (named boxes that hold values), conditions (decisions) and loops (repeat steps).",
+     "ar": "البرنامج خوارزمية مكتوبة بلغة برمجة. ويستعمل متغيرات (variables وهي صناديق مسماة تحمل قيمًا) وشروطًا (decisions) وحلقات (loops) لتكرار الخطوات."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Every algorithm is built from three blocks: sequence (steps one after another), selection (if a condition holds do this, otherwise that), iteration (repeat while or for each). A flowchart uses an oval for start and end, a rectangle for a step, a diamond for a decision and a parallelogram for input or output.",
+     "ar": "كل خوارزمية مبنية من ثلاث لبنات: التتابع (خطوات الواحدة بعد الأخرى) والاختيار (إذا تحقق شرط فافعل كذا وإلا فكذا) والتكرار (كرر ما دام أو لكل عنصر). ويستعمل المخطط الانسيابي بيضاويًا للبداية والنهاية ومستطيلًا للخطوة ومعينًا للقرار ومتوازي أضلاع للإدخال والإخراج."
+    },
+    {
+     "en": "In a program, = stores a value in a variable (it is not a statement of equality). A computer runs only machine code. A compiler translates the whole program to machine code before it runs; an interpreter translates and runs it line by line. Python is usually run with an interpreter.",
+     "ar": "في البرنامج تخزّن = قيمة في متغير (وليست تقريرًا للتساوي). والحاسب لا ينفذ إلا لغة الآلة. المترجم (compiler) يترجم البرنامج كله إلى لغة الآلة قبل التشغيل؛ والمفسِّر (interpreter) يترجم وينفذ سطرًا سطرًا. وتُشغَّل بايثون عادة بمفسِّر."
+    }
+   ],
+   "why": [
+    {
+     "en": "Thinking in steps, decisions and repeats is the core skill behind every program, from a calculator app to a web service.",
+     "ar": "التفكير بالخطوات والقرارات والتكرار هو المهارة الأساسية خلف كل برنامج من تطبيق الآلة الحاسبة إلى خدمة الويب."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Write an algorithm for average and result: add four marks, divide by 4, and print Pass if the average is at least 60, otherwise Fail. The marks are 45, 78, 62, 90.\nmarks = [45, 78, 62, 90]\ntotal = 0\nfor m in marks:\n    total = total + m\naverage = total / len(marks)\nif average >= 60:\n    print(\"Pass\", average)\nelse:\n    print(\"Fail\", average)\nOutput:\nPass 68.75",
+      "ar": "اكتب خوارزمية للمتوسط والنتيجة: اجمع أربع درجات واقسم على 4 واطبع Pass إذا كان المتوسط 60 على الأقل وإلا Fail. الدرجات 45 و78 و62 و90.\nmarks = [45, 78, 62, 90]\ntotal = 0\nfor m in marks:\n    total = total + m\naverage = total / len(marks)\nif average >= 60:\n    print(\"Pass\", average)\nelse:\n    print(\"Fail\", average)\nالمخرجات:\nPass 68.75"
+     },
+     "steps": [
+      {
+       "en": "Pseudocode: set total to 0; for each mark, add it to total; average = total ÷ number of marks; if average ≥ 60 print Pass, otherwise print Fail.",
+       "ar": "شبه الشيفرة: اجعل total صفرًا؛ ولكل درجة أضفها إلى total؛ المتوسط = total ÷ عدد الدرجات؛ إذا كان المتوسط ≥ 60 اطبع Pass وإلا اطبع Fail."
+      },
+      {
+       "en": "Total: 45 + 78 + 62 + 90 = 275.",
+       "ar": "المجموع: 45 + 78 + 62 + 90 = 275."
+      },
+      {
+       "en": "Average: 275 ÷ 4 = 68.75.",
+       "ar": "المتوسط: 275 ÷ 4 = 68.75."
+      },
+      {
+       "en": "68.75 ≥ 60, so the program prints Pass 68.75, as the run shows.",
+       "ar": "68.75 ≥ 60 فيطبع البرنامج Pass 68.75 كما يظهر التشغيل."
+      }
+     ],
+     "ans": {
+      "en": "Pass 68.75",
+      "ar": "يطبع: Pass 68.75"
+     }
+    },
+    {
+     "q": {
+      "en": "Find the largest number in the list 4, 9, 2, 7. Fill a trace table and then check with the program.\nnums = [4, 9, 2, 7]\nlargest = nums[0]\nfor x in nums:\n    if x > largest:\n        largest = x\nprint(largest)\nOutput:\n9",
+      "ar": "أوجد أكبر عدد في القائمة 4 و9 و2 و7. املأ جدول التتبع ثم تحقق بالبرنامج.\nnums = [4, 9, 2, 7]\nlargest = nums[0]\nfor x in nums:\n    if x > largest:\n        largest = x\nprint(largest)\nالمخرجات:\n9"
+     },
+     "steps": [
+      {
+       "en": "Start by assuming the first number is the largest: largest = 4.",
+       "ar": "ابدأ بافتراض أن العدد الأول هو الأكبر: largest = 4."
+      },
+      {
+       "en": "x = 4: not larger than 4. x = 9: larger, so largest = 9.",
+       "ar": "x = 4: ليس أكبر من 4. x = 9: أكبر، فتصبح largest = 9."
+      },
+      {
+       "en": "x = 2: no change. x = 7: no change, since 7 is not larger than 9.",
+       "ar": "x = 2: لا تغيير. x = 7: لا تغيير لأن 7 ليس أكبر من 9."
+      },
+      {
+       "en": "The loop ends; print largest, which is 9.",
+       "ar": "تنتهي الحلقة ونطبع largest وهي 9."
+      }
+     ],
+     "ans": {
+      "en": "9",
+      "ar": "يطبع: 9"
+     }
+    },
+    {
+     "q": {
+      "en": "Predict the output of this loop, and write the trace table:\ntotal = 0\nfor i in range(1, 5):\n    total = total + i * 2\n    print(i, total)\nOutput:\n1 2\n2 6\n3 12\n4 20",
+      "ar": "توقع مخرجات هذه الحلقة واكتب جدول التتبع:\ntotal = 0\nfor i in range(1, 5):\n    total = total + i * 2\n    print(i, total)\nالمخرجات:\n1 2\n2 6\n3 12\n4 20"
+     },
+     "steps": [
+      {
+       "en": "range(1, 5) gives i = 1, 2, 3, 4 (it stops before 5).",
+       "ar": "تعطي range(1, 5) القيم i = 1 و2 و3 و4 (وتتوقف قبل 5)."
+      },
+      {
+       "en": "i = 1: total = 0 + 2 = 2. i = 2: total = 2 + 4 = 6.",
+       "ar": "عندما i = 1: total = 0 + 2 = 2. وعندما i = 2: total = 2 + 4 = 6."
+      },
+      {
+       "en": "i = 3: total = 6 + 6 = 12. i = 4: total = 12 + 8 = 20.",
+       "ar": "عندما i = 3: total = 6 + 6 = 12. وعندما i = 4: total = 12 + 8 = 20."
+      },
+      {
+       "en": "Each pass prints i and the new total, giving four lines.",
+       "ar": "كل دورة تطبع i والمجموع الجديد فتنتج أربعة أسطر."
+      }
+     ],
+     "ans": {
+      "en": "1 2, then 2 6, then 3 12, then 4 20.",
+      "ar": "1 2 ثم 2 6 ثم 3 12 ثم 4 20."
+     }
+    },
+    {
+     "q": {
+      "en": "Predict the output when temp is 38:\ntemp = 38\nif temp >= 40:\n    print(\"hot\")\nelif temp >= 30:\n    print(\"warm\")\nelse:\n    print(\"cool\")\nOutput:\nwarm",
+      "ar": "توقع المخرجات عندما تكون temp تساوي 38:\ntemp = 38\nif temp >= 40:\n    print(\"hot\")\nelif temp >= 30:\n    print(\"warm\")\nelse:\n    print(\"cool\")\nالمخرجات:\nwarm"
+     },
+     "steps": [
+      {
+       "en": "The program checks the conditions from the top and takes the first one that is true.",
+       "ar": "يفحص البرنامج الشروط من الأعلى ويأخذ أول شرط صحيح."
+      },
+      {
+       "en": "38 >= 40 is false, so skip the first branch.",
+       "ar": "الشرط 38 >= 40 خاطئ فيتخطى الفرع الأول."
+      },
+      {
+       "en": "38 >= 30 is true, so print warm and skip the rest.",
+       "ar": "الشرط 38 >= 30 صحيح فيطبع warm ويتخطى الباقي."
+      }
+     ],
+     "ans": {
+      "en": "warm",
+      "ar": "يطبع: warm"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Reading total = total + 5 as an impossible equation.",
+      "ar": "قراءة total = total + 5 كمعادلة مستحيلة."
+     },
+     "cause": {
+      "en": "In mathematics = means is equal to.",
+      "ar": "في الرياضيات = تعني يساوي."
+     },
+     "right": {
+      "en": "In a program it means: calculate the right side, then store the result in the variable on the left.",
+      "ar": "في البرنامج تعني: احسب الطرف الأيمن ثم خزّن الناتج في المتغير على اليسار."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting to set total = 0 before the loop.",
+      "ar": "نسيان total = 0 قبل الحلقة."
+     },
+     "cause": {
+      "en": "The loop code looks complete without it.",
+      "ar": "شيفرة الحلقة تبدو كاملة بدونه."
+     },
+     "right": {
+      "en": "A variable must have a starting value before it is used in total = total + m.",
+      "ar": "يجب أن يكون للمتغير قيمة ابتدائية قبل استعماله في total = total + m."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Expecting range(1, 5) to include 5.",
+      "ar": "توقع أن تشمل range(1, 5) العدد 5."
+     },
+     "cause": {
+      "en": "In speech, from 1 to 5 includes 5.",
+      "ar": "في الكلام العادي من 1 إلى 5 تشمل 5."
+     },
+     "right": {
+      "en": "The end value is not included, so use range(1, 6) to reach 5.",
+      "ar": "القيمة النهائية غير مشمولة، فاستعمل range(1, 6) للوصول إلى 5."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Databases and information systems in outline",
+    "ar": "قواعد البيانات ونظم المعلومات في صورة موجزة"
+   },
+   "idea": [
+    {
+     "en": "A database is an organised collection of related data kept so that it can be searched, updated and shared. Its main building block is the table, which looks like a spreadsheet grid. Each row is a record (one student). Each column is a field (one fact about every student, such as name).",
+     "ar": "قاعدة البيانات (database) مجموعة منظمة من بيانات مترابطة تُحفظ لتُبحث وتُحدَّث وتُشارَك. ولبنتها الأساسية الجدول وهو يشبه شبكة الجدول الإلكتروني. كل صف سجل (record) أي طالب واحد، وكل عمود حقل (field) أي معلومة واحدة عن كل طالب مثل الاسم."
+    },
+    {
+     "en": "A primary key is a field whose value is different in every record, such as a student ID, so each record can be found exactly. Two tables can be linked by storing the key of one inside the other, which avoids repeating the same data again and again.",
+     "ar": "المفتاح الأساسي (primary key) حقل تختلف قيمته في كل سجل مثل رقم الطالب فيمكن الوصول إلى كل سجل بدقة. ويمكن ربط جدولين بتخزين مفتاح أحدهما في الآخر، فلا نكرر البيانات نفسها مرارًا."
+    },
+    {
+     "en": "An information system is more than a database. It is people, procedures, data, hardware and software working together to collect, store and deliver information for decisions, such as a university registration system.",
+     "ar": "نظام المعلومات (information system) أوسع من قاعدة البيانات. هو الناس والإجراءات والبيانات والعتاد والبرمجيات تعمل معًا لجمع المعلومات وتخزينها وتقديمها لاتخاذ القرارات، مثل نظام التسجيل في الجامعة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "SQL is the language for asking a database questions. SELECT chooses the columns, FROM names the table, WHERE keeps only rows that meet a condition, ORDER BY sorts (DESC = largest first). Text values go in single quotes. COUNT and AVG calculate over rows; GROUP BY does it once per group.",
+     "ar": "SQL لغة طرح الأسئلة على قاعدة البيانات. تختار SELECT الأعمدة، وتسمّي FROM الجدول، وتُبقي WHERE الصفوف المحققة للشرط فقط، وتفرز ORDER BY (و DESC تعني الأكبر أولًا). وتوضع القيم النصية بين علامتي اقتباس مفردتين. وتحسب COUNT وAVG على الصفوف؛ وتفعل GROUP BY ذلك لكل مجموعة."
+    },
+    {
+     "en": "The deeper design and query topics belong to a databases course. Here you need the vocabulary and to read a simple SELECT.",
+     "ar": "أما التصميم والاستعلامات الأعمق فمكانها مقرر قواعد البيانات. وهنا تحتاج المصطلحات وقراءة استعلام SELECT بسيط."
+    }
+   ],
+   "why": [
+    {
+     "en": "Almost every system you use, from a library catalogue to a shopping site, keeps its facts in tables like these.",
+     "ar": "كل نظام تستعمله تقريبًا من فهرس المكتبة إلى موقع التسوق يحفظ حقائقه في جداول كهذه."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A table student has the fields id, name, major, gpa and four rows: (1, Huda, IT, 3.6), (2, Omar, Math, 3.1), (3, Lina, IT, 3.9), (4, Sami, Math, 2.8). Name the records, the fields and a good primary key.",
+      "ar": "جدول student حقوله id وname وmajor وgpa وفيه أربعة صفوف: (1، Huda، IT، 3.6) و(2، Omar، Math، 3.1) و(3، Lina، IT، 3.9) و(4، Sami، Math، 2.8). سمِّ السجلات والحقول والمفتاح الأساسي المناسب."
+     },
+     "steps": [
+      {
+       "en": "Each row is one student: 4 records.",
+       "ar": "كل صف طالب واحد: 4 سجلات."
+      },
+      {
+       "en": "Each column is a fact: 4 fields (id, name, major, gpa).",
+       "ar": "كل عمود معلومة: 4 حقول (id وname وmajor وgpa)."
+      },
+      {
+       "en": "The key must differ in every row. major repeats (IT twice) and so could name in a bigger table, but id never repeats.",
+       "ar": "يجب أن يختلف المفتاح في كل صف. فـ major يتكرر (IT مرتين) وقد يتكرر name في جدول أكبر، أما id فلا يتكرر."
+      }
+     ],
+     "ans": {
+      "en": "4 records, 4 fields, primary key id.",
+      "ar": "4 سجلات و4 حقول والمفتاح الأساسي id."
+     }
+    },
+    {
+     "q": {
+      "en": "Write and run a query that lists the name and gpa of the IT students, highest gpa first.\nimport sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE student (id INTEGER PRIMARY KEY, name TEXT, major TEXT, gpa REAL)\")\nrows = [(1, \"Huda\", \"IT\", 3.6), (2, \"Omar\", \"Math\", 3.1), (3, \"Lina\", \"IT\", 3.9), (4, \"Sami\", \"Math\", 2.8)]\ndb.executemany(\"INSERT INTO student VALUES (?,?,?,?)\", rows)\nq = \"SELECT name, gpa FROM student WHERE major = 'IT' ORDER BY gpa DESC\"\nfor row in db.execute(q):\n    print(row)\nOutput:\n('Lina', 3.9)\n('Huda', 3.6)",
+      "ar": "اكتب وشغّل استعلامًا يعرض اسم وgpa طلاب IT، من الأعلى معدلًا.\nimport sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE student (id INTEGER PRIMARY KEY, name TEXT, major TEXT, gpa REAL)\")\nrows = [(1, \"Huda\", \"IT\", 3.6), (2, \"Omar\", \"Math\", 3.1), (3, \"Lina\", \"IT\", 3.9), (4, \"Sami\", \"Math\", 2.8)]\ndb.executemany(\"INSERT INTO student VALUES (?,?,?,?)\", rows)\nq = \"SELECT name, gpa FROM student WHERE major = 'IT' ORDER BY gpa DESC\"\nfor row in db.execute(q):\n    print(row)\nالمخرجات:\n('Lina', 3.9)\n('Huda', 3.6)"
+     },
+     "steps": [
+      {
+       "en": "Choose the columns: SELECT name, gpa.",
+       "ar": "اختر الأعمدة: SELECT name, gpa."
+      },
+      {
+       "en": "Name the table: FROM student.",
+       "ar": "سمِّ الجدول: FROM student."
+      },
+      {
+       "en": "Keep only IT rows: WHERE major = 'IT' (Huda and Lina).",
+       "ar": "أبقِ صفوف IT فقط: WHERE major = 'IT' (Huda وLina)."
+      },
+      {
+       "en": "Sort with the highest first: ORDER BY gpa DESC puts Lina (3.9) before Huda (3.6).",
+       "ar": "رتّب الأعلى أولًا: ORDER BY gpa DESC تضع Lina (3.9) قبل Huda (3.6)."
+      }
+     ],
+     "ans": {
+      "en": "(Lina, 3.9) then (Huda, 3.6).",
+      "ar": "‏(Lina، 3.9) ثم (Huda، 3.6)."
+     }
+    },
+    {
+     "q": {
+      "en": "What does this query return for the same table?\nimport sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE student (id INTEGER PRIMARY KEY, name TEXT, major TEXT, gpa REAL)\")\nrows = [(1, \"Huda\", \"IT\", 3.6), (2, \"Omar\", \"Math\", 3.1), (3, \"Lina\", \"IT\", 3.9), (4, \"Sami\", \"Math\", 2.8)]\ndb.executemany(\"INSERT INTO student VALUES (?,?,?,?)\", rows)\nq = \"SELECT major, COUNT(*), AVG(gpa) FROM student GROUP BY major\"\nfor row in db.execute(q):\n    print(row)\nOutput:\n('IT', 2, 3.75)\n('Math', 2, 2.95)",
+      "ar": "ماذا يرجع هذا الاستعلام للجدول نفسه؟\nimport sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE student (id INTEGER PRIMARY KEY, name TEXT, major TEXT, gpa REAL)\")\nrows = [(1, \"Huda\", \"IT\", 3.6), (2, \"Omar\", \"Math\", 3.1), (3, \"Lina\", \"IT\", 3.9), (4, \"Sami\", \"Math\", 2.8)]\ndb.executemany(\"INSERT INTO student VALUES (?,?,?,?)\", rows)\nq = \"SELECT major, COUNT(*), AVG(gpa) FROM student GROUP BY major\"\nfor row in db.execute(q):\n    print(row)\nالمخرجات:\n('IT', 2, 3.75)\n('Math', 2, 2.95)"
+     },
+     "steps": [
+      {
+       "en": "GROUP BY major makes one group per major: IT and Math.",
+       "ar": "تصنع GROUP BY مجموعة لكل تخصص: IT وMath."
+      },
+      {
+       "en": "IT has 2 students with gpa 3.6 and 3.9: average (3.6 + 3.9) ÷ 2 = 3.75.",
+       "ar": "في IT طالبان معدلاهما 3.6 و3.9 فالمتوسط (3.6 + 3.9) ÷ 2 = 3.75."
+      },
+      {
+       "en": "Math has 2 students with 3.1 and 2.8: average (3.1 + 2.8) ÷ 2 = 2.95.",
+       "ar": "في Math طالبان معدلاهما 3.1 و2.8 فالمتوسط (3.1 + 2.8) ÷ 2 = 2.95."
+      },
+      {
+       "en": "Each result row shows major, the count and the average.",
+       "ar": "كل صف نتيجة يعرض التخصص والعدد والمتوسط."
+      }
+     ],
+     "ans": {
+      "en": "(IT, 2, 3.75) and (Math, 2, 2.95).",
+      "ar": "‏(IT، 2، 3.75) و(Math، 2، 2.95)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Writing WHERE major = IT without quotes.",
+      "ar": "كتابة WHERE major = IT بلا علامتي اقتباس."
+     },
+     "cause": {
+      "en": "In the spreadsheet we just type the word.",
+      "ar": "في الجدول الإلكتروني نكتب الكلمة فقط."
+     },
+     "right": {
+      "en": "Text values need quotes: WHERE major = 'IT'. Without them SQL thinks IT is a column name.",
+      "ar": "القيم النصية تحتاج اقتباسًا: WHERE major = 'IT'. وبدونه يظن SQL أن IT اسم عمود."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Mixing up record and field: a record is a column.",
+      "ar": "الخلط بين السجل والحقل: السجل عمود."
+     },
+     "cause": {
+      "en": "Both words sound alike.",
+      "ar": "الكلمتان متشابهتان."
+     },
+     "right": {
+      "en": "A record is a row (one thing); a field is a column (one property).",
+      "ar": "السجل صف (شيء واحد)، والحقل عمود (خاصية واحدة)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the student name as the key because it is easy to read.",
+      "ar": "استعمال اسم الطالب مفتاحًا لأنه سهل القراءة."
+     },
+     "cause": {
+      "en": "Names feel unique in a small class.",
+      "ar": "تبدو الأسماء فريدة في صف صغير."
+     },
+     "right": {
+      "en": "Two students can share a name. Use a unique ID.",
+      "ar": "قد يشترك طالبان في الاسم نفسه. استعمل رقمًا فريدًا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Emerging technologies and digital citizenship",
+    "ar": "التقنيات الناشئة والمواطنة الرقمية"
+   },
+   "idea": [
+    {
+     "en": "Artificial intelligence (AI) here means programs that learn patterns from many examples and then predict or produce something: text, images, recommendations. They can be very useful, but they can be wrong, can copy unfairness hidden in the data they learned from, and do not understand like a person.",
+     "ar": "الذكاء الاصطناعي (AI) هنا برامج تتعلم أنماطًا من أمثلة كثيرة ثم تتنبأ أو تنتج شيئًا: نصًا أو صورًا أو توصيات. قد تكون مفيدة جدًا، لكنها قد تخطئ وقد تنسخ ظلمًا كامنًا في البيانات التي تعلمت منها، ولا تفهم كما يفهم الإنسان."
+    },
+    {
+     "en": "Cloud computing means renting storage and computing power from remote data centres through the Internet. The Internet of Things (IoT) means everyday objects with sensors and a network connection, such as meters and home appliances. E-learning platforms put lessons, tasks and discussion online.",
+     "ar": "الحوسبة السحابية (cloud) تعني استئجار تخزين وقدرة حاسبية من مراكز بيانات بعيدة عبر الإنترنت. وإنترنت الأشياء (IoT) أجسام يومية فيها مستشعرات واتصال بشبكة مثل العدادات والأجهزة المنزلية. ومنصات التعلم الإلكتروني تضع الدروس والمهام والنقاش على الإنترنت."
+    },
+    {
+     "en": "Digital citizenship is behaving responsibly and honestly online. Your digital footprint is the trail of what you post, search and share, plus data collected about you. It can last a long time and be seen by others.",
+     "ar": "المواطنة الرقمية سلوك مسؤول وأمين على الإنترنت. وبصمتك الرقمية (digital footprint) هي أثر ما تنشره وتبحث عنه وتشاركه مع البيانات التي تُجمع عنك، وقد تبقى طويلًا ويراها آخرون."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Balance each technology. AI: check important answers against reliable sources, do not paste private data, and say when you used it if your course requires. Cloud: easy access and sharing, but depends on the Internet and on the provider, so control who can see your files. IoT: convenience, but each connected object needs updates and a strong password. E-learning: flexibility, but it needs your own discipline and honest work.",
+     "ar": "وازن بين فوائد كل تقنية ومخاطرها. الذكاء الاصطناعي: تحقق من الإجابات المهمة بمصادر موثوقة ولا تلصق بيانات خاصة، وصرّح باستعماله إذا طلب مقررك. السحابة: وصول ومشاركة سهلان لكنها تعتمد على الإنترنت والمزوِّد، فتحكم فيمن يرى ملفاتك. إنترنت الأشياء: راحة لكن كل جهاز موصول يحتاج تحديثات وكلمة مرور قوية. التعلم الإلكتروني: مرونة لكنه يحتاج انضباطك وأمانتك."
+    },
+    {
+     "en": "Copyright is the legal right a creator has over their work. Using the work needs permission, a licence that allows it, or a legal exception whose rules differ between countries, so check. Plagiarism is presenting someone else's words, ideas or work as your own, whether it comes from a book, a friend, a website or an AI tool. The fix: quote with quotation marks and a citation, or paraphrase in your own words and still cite, and list your sources.",
+     "ar": "حقوق النشر (copyright) حق قانوني لصاحب العمل على عمله. واستعمال العمل يحتاج إذنًا أو ترخيصًا يسمح به أو استثناءً قانونيًا تختلف أحكامه بين الدول، فتحقق. والانتحال (plagiarism) هو تقديم كلمات غيرك أو أفكاره أو عمله على أنها لك، سواء جاءت من كتاب أو صديق أو موقع أو أداة ذكاء اصطناعي. والعلاج: اقتبس بعلامات اقتباس وتوثيق، أو أعد الصياغة بكلماتك مع التوثيق، واذكر مصادرك."
+    }
+   ],
+   "why": [
+    {
+     "en": "Technology changes quickly, but the habits of checking, citing and protecting your information stay useful for any tool.",
+     "ar": "تتغير التقنية بسرعة، أما عادات التحقق والتوثيق وحماية معلوماتك فتبقى نافعة مع أي أداة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Decide whether each is acceptable: (a) copying three sentences from a website into your report with no mention; (b) quoting two sentences in quotation marks with a citation; (c) rewording a paragraph from a book with only a few words changed and no citation; (d) using a picture whose licence allows reuse with credit, and giving the credit.",
+      "ar": "قرر هل كل مما يلي مقبول: (أ) نسخ ثلاث جمل من موقع إلى تقريرك دون ذكر؛ (ب) اقتباس جملتين بين علامتي اقتباس مع توثيق؛ (ج) إعادة صياغة فقرة من كتاب بتغيير كلمات قليلة دون توثيق؛ (د) استعمال صورة يسمح ترخيصها بإعادة الاستعمال مع نسبتها وذكر صاحبها."
+     },
+     "steps": [
+      {
+       "en": "(a) Someone else's words presented as yours: plagiarism, not acceptable.",
+       "ar": "(أ) كلمات غيرك على أنها لك: انتحال وغير مقبول."
+      },
+      {
+       "en": "(b) The words are marked as a quotation and the source is given: acceptable.",
+       "ar": "(ب) الكلمات موسومة اقتباسًا والمصدر مذكور: مقبول."
+      },
+      {
+       "en": "(c) The ideas and most words still come from the book and the source is hidden: plagiarism. Changing a few words does not help; cite it.",
+       "ar": "(ج) الأفكار ومعظم الكلمات من الكتاب والمصدر مخفي: انتحال. وتغيير كلمات قليلة لا يفيد، فوثّق."
+      },
+      {
+       "en": "(d) The licence permits it and you follow its condition: acceptable.",
+       "ar": "(د) الترخيص يسمح وأنت تلتزم شرطه: مقبول."
+      }
+     ],
+     "ans": {
+      "en": "(a) no; (b) yes; (c) no; (d) yes.",
+      "ar": "(أ) لا؛ (ب) نعم؛ (ج) لا؛ (د) نعم."
+     }
+    },
+    {
+     "q": {
+      "en": "A toy overlap measure counts shared words. Sentence 1: the cat sat on the mat. Sentence 2: the cat sat on a rug. Find the shared words, all different words, and the ratio shared ÷ all. What does a high ratio suggest, and why is this only a rough clue?\na = set(\"the cat sat on the mat\".split())\nb = set(\"the cat sat on a rug\".split())\nprint(len(a & b), len(a | b), round(len(a & b) / len(a | b), 2))\nOutput:\n4 7 0.57",
+      "ar": "مقياس تشابه تعليمي يعدّ الكلمات المشتركة. الجملة 1: the cat sat on the mat. الجملة 2: the cat sat on a rug. أوجد الكلمات المشتركة وكل الكلمات المختلفة والنسبة مشترك ÷ كل. ماذا توحي النسبة العالية ولماذا هي مجرد مؤشر تقريبي؟\na = set(\"the cat sat on the mat\".split())\nb = set(\"the cat sat on a rug\".split())\nprint(len(a & b), len(a | b), round(len(a & b) / len(a | b), 2))\nالمخرجات:\n4 7 0.57"
+     },
+     "steps": [
+      {
+       "en": "Different words in sentence 1: the, cat, sat, on, mat (5). In sentence 2: the, cat, sat, on, a, rug (6).",
+       "ar": "الكلمات المختلفة في الجملة 1: the وcat وsat وon وmat (5). وفي الجملة 2: the وcat وsat وon وa وrug (6)."
+      },
+      {
+       "en": "Shared: the, cat, sat, on = 4. All different words together: 7 (the, cat, sat, on, mat, a, rug).",
+       "ar": "المشتركة: the وcat وsat وon = 4. وكل الكلمات المختلفة معًا: 7 (the وcat وsat وon وmat وa وrug)."
+      },
+      {
+       "en": "Ratio = 4 ÷ 7 = 0.57.",
+       "ar": "النسبة = 4 ÷ 7 = 0.57."
+      },
+      {
+       "en": "A high ratio suggests the texts are close, but common words inflate it and a rewording hides it, so a person must judge.",
+       "ar": "النسبة العالية توحي بتقارب النصين، لكن الكلمات الشائعة ترفعها وإعادة الصياغة تخفيها، فيلزم حكم إنسان."
+      }
+     ],
+     "ans": {
+      "en": "4 shared, 7 different, ratio 0.57; only a clue, not proof.",
+      "ar": "4 مشتركة و7 مختلفة والنسبة 0.57؛ مؤشر فقط لا دليل."
+     }
+    },
+    {
+     "q": {
+      "en": "You ask an AI tool to explain a topic and want to use its answer in an assignment. List responsible steps.",
+      "ar": "طلبت من أداة ذكاء اصطناعي شرح موضوع وتريد استعمال إجابتها في واجب. اذكر خطوات مسؤولة."
+     },
+     "steps": [
+      {
+       "en": "Read the rules of your course about AI use first; follow them.",
+       "ar": "اقرأ قواعد مقررك عن استعمال الذكاء الاصطناعي أولًا والتزم بها."
+      },
+      {
+       "en": "Check the facts and numbers against a textbook or another reliable source, because the answer can be wrong or invented.",
+       "ar": "تحقق من الحقائق والأرقام بكتاب أو مصدر موثوق آخر لأن الإجابة قد تكون خاطئة أو مختلَقة."
+      },
+      {
+       "en": "Write the explanation in your own words and understand it, so you could explain it without the tool.",
+       "ar": "اكتب الشرح بكلماتك وافهمه بحيث تستطيع شرحه بدون الأداة."
+      },
+      {
+       "en": "State the use and cite sources where your course asks, and never paste in personal or private data.",
+       "ar": "اذكر الاستعمال ووثّق المصادر حيث يطلب مقررك، ولا تلصق بيانات شخصية أو سرية."
+      }
+     ],
+     "ans": {
+      "en": "Follow the course rules, verify, write in your own words, disclose and cite, protect private data.",
+      "ar": "التزم قواعد المقرر، وتحقق، واكتب بكلماتك، وصرّح ووثّق، واحمِ البيانات الخاصة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "It is on the Internet, so it is free to copy.",
+      "ar": "إنه على الإنترنت فهو حر للنسخ."
+     },
+     "cause": {
+      "en": "It is easy to copy and paste.",
+      "ar": "النسخ واللصق سهلان."
+     },
+     "right": {
+      "en": "Easy to copy does not mean allowed. Look for the licence and give credit.",
+      "ar": "سهولة النسخ لا تعني الإذن. ابحث عن الترخيص وانسب العمل لصاحبه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "If I change a few words it is no longer plagiarism.",
+      "ar": "إذا غيّرت كلمات قليلة فلم يعد انتحالًا."
+     },
+     "cause": {
+      "en": "Plagiarism is thought to mean exact copying only.",
+      "ar": "يُظن أن الانتحال نسخ حرفي فقط."
+     },
+     "right": {
+      "en": "Using the ideas or structure of others without credit is still plagiarism. Paraphrase and cite.",
+      "ar": "استعمال أفكار الآخرين أو بنائهم دون نسبة انتحال أيضًا. أعد الصياغة ووثّق."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I deleted the post, so it is gone for everyone.",
+      "ar": "حذفت المنشور فاختفى عن الجميع."
+     },
+     "cause": {
+      "en": "Deleting it removes it from your screen.",
+      "ar": "الحذف يزيله من شاشتك."
+     },
+     "right": {
+      "en": "Others may have saved or copied it. Think before posting.",
+      "ar": "قد يكون آخرون حفظوه أو نسخوه. فكّر قبل النشر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The AI wrote it confidently, so it must be correct.",
+      "ar": "كتبته أداة الذكاء الاصطناعي بثقة فهو صحيح."
+     },
+     "cause": {
+      "en": "A fluent style sounds like knowledge.",
+      "ar": "الأسلوب السلس يبدو كأنه معرفة."
+     },
+     "right": {
+      "en": "Fluent text can still be wrong. Verify important claims.",
+      "ar": "النص السلس قد يكون خاطئًا. تحقق من الادعاءات المهمة."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "A file is 3 KB. How many bytes and how many bits is it? (1 KB = 1024 bytes.)",
+    "ar": "حجم ملف 3 KB. كم بايتًا وكم بتًا هو؟ (1 KB = 1024 بايت.)"
+   },
+   "ans": {
+    "en": "3072 bytes = 24576 bits.",
+    "ar": "3072 بايت = 24576 بت."
+   },
+   "sol": [
+    {
+     "en": "Bytes = 3 × 1024 = 3072.",
+     "ar": "البايتات = 3 × 1024 = 3072."
+    },
+    {
+     "en": "Bits = 3072 × 8 = 24576.",
+     "ar": "البتات = 3072 × 8 = 24576."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "Convert binary 110010 to decimal, and decimal 29 to binary.",
+    "ar": "حوّل الثنائي 110010 إلى عشري، والعشري 29 إلى ثنائي."
+   },
+   "ans": {
+    "en": "110010 = 50; 29 = 11101.",
+    "ar": "110010 = 50؛ و29 = 11101."
+   },
+   "sol": [
+    {
+     "en": "Place values from the left: 32, 16, 8, 4, 2, 1. The 1s are at 32, 16 and 2: 32 + 16 + 2 = 50.",
+     "ar": "قيم الخانات من اليسار: 32 و16 و8 و4 و2 و1. والواحدات عند 32 و16 و2: 32 + 16 + 2 = 50."
+    },
+    {
+     "en": "For 29, take the largest powers that fit: 16 + 8 + 4 + 1 = 29, so the bits for 16, 8, 4, 2, 1 are 1 1 1 0 1.",
+     "ar": "للعدد 29 خذ أكبر القوى الممكنة: 16 + 8 + 4 + 1 = 29 فتكون بتات 16 و8 و4 و2 و1 هي 1 1 1 0 1."
+    },
+    {
+     "en": "Check by division: 29 gives remainders 1, 0, 1, 1, 1 and reading backwards gives 11101.",
+     "ar": "تحقق بالقسمة: 29 تعطي البواقي 1 و0 و1 و1 و1 وبقراءتها عكسيًا نحصل على 11101."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "A made-up phone sheet says: 8 cores, 2.2 GHz; RAM 6 GB; storage 128 GB; display 2400 × 1080; battery 4000 mAh. Which line is working memory, which is storage, and how many pixels does the display have?",
+    "ar": "ورقة مواصفات هاتف مفترض: 8 أنوية و2.2 GHz؛ رام 6 GB؛ تخزين 128 GB؛ شاشة 2400 × 1080؛ بطارية 4000 mAh. أي سطر هو ذاكرة العمل وأيها التخزين وكم نقطة في الشاشة؟"
+   },
+   "ans": {
+    "en": "RAM 6 GB is working memory; 128 GB is storage; 2,592,000 pixels.",
+    "ar": "الرام 6 GB ذاكرة العمل؛ و128 GB التخزين؛ و2,592,000 نقطة."
+   },
+   "sol": [
+    {
+     "en": "RAM is the working memory used by running programs: 6 GB.",
+     "ar": "الرام ذاكرة العمل للبرامج الجارية: 6 GB."
+    },
+    {
+     "en": "The line called storage keeps files permanently: 128 GB.",
+     "ar": "السطر المسمى تخزين يحفظ الملفات بشكل دائم: 128 GB."
+    },
+    {
+     "en": "Pixels = 2400 × 1080 = 2,592,000.",
+     "ar": "النقاط = 2400 × 1080 = 2,592,000."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "Say whether each is system or application software: printer driver, spreadsheet program, operating system, web browser. Then give the kind of file for report.xlsx, song.mp3, setup.exe, notes.txt.",
+    "ar": "بيّن هل كل مما يلي برمجيات نظام أم تطبيقات: مشغّل الطابعة وبرنامج الجداول ونظام التشغيل ومتصفح الويب. ثم بيّن نوع الملف لكل من report.xlsx وsong.mp3 وsetup.exe وnotes.txt."
+   },
+   "ans": {
+    "en": "System: driver, OS. Application: spreadsheet, browser. Files: spreadsheet, audio, program, plain text.",
+    "ar": "نظام: المشغّل ونظام التشغيل. تطبيقات: الجداول والمتصفح. الملفات: جدول بيانات وصوت وبرنامج ونص بسيط."
+   },
+   "sol": [
+    {
+     "en": "A driver and the operating system serve the computer itself: system software.",
+     "ar": "المشغّل ونظام التشغيل يخدمان الحاسب نفسه: برمجيات نظام."
+    },
+    {
+     "en": "A spreadsheet program and a browser help the user do a job: applications.",
+     "ar": "برنامج الجداول والمتصفح يساعدان المستخدم في عمل: تطبيقات."
+    },
+    {
+     "en": "Read the extension after the last dot: xlsx = spreadsheet, mp3 = audio, exe = program, txt = plain text.",
+     "ar": "اقرأ الامتداد بعد آخر نقطة: xlsx جدول وmp3 صوت وexe برنامج وtxt نص بسيط."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "For the path D:/Courses/IT101/Labs/lab2.pdf give the file name, the extension, the parent folder and the number of folders between the drive and the file.",
+    "ar": "للمسار D:/Courses/IT101/Labs/lab2.pdf أعطِ اسم الملف والامتداد والمجلد الأب وعدد المجلدات بين القرص والملف."
+   },
+   "ans": {
+    "en": "lab2.pdf; .pdf; D:\\Courses\\IT101\\Labs; 3 folders.",
+    "ar": "lab2.pdf؛ و.pdf؛ وD:\\Courses\\IT101\\Labs؛ و3 مجلدات."
+   },
+   "sol": [
+    {
+     "en": "The last part is the file name: lab2.pdf, with stem lab2 and extension .pdf.",
+     "ar": "الجزء الأخير اسم الملف: lab2.pdf اسمه الأساسي lab2 وامتداده .pdf."
+    },
+    {
+     "en": "Its parent folder is Labs, whose full path is D:\\Courses\\IT101\\Labs.",
+     "ar": "مجلده الأب Labs ومساره الكامل D:\\Courses\\IT101\\Labs."
+    },
+    {
+     "en": "Between D: and the file are Courses, IT101 and Labs: 3 folders.",
+     "ar": "بين D: والملف المجلدات Courses وIT101 وLabs: 3 مجلدات."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 5,
+   "q": {
+    "en": "Headings are (level, title): (1, Intro), (2, Background), (2, Aim), (1, Method), (2, Survey), (2, Interviews), (1, Results). Write the numbered table of contents.",
+    "ar": "العناوين بصيغة (المستوى، العنوان): (1، Intro) و(2، Background) و(2، Aim) و(1، Method) و(2، Survey) و(2، Interviews) و(1، Results). اكتب فهرس المحتويات المرقَّم."
+   },
+   "ans": {
+    "en": "1 Intro; 1.1 Background; 1.2 Aim; 2 Method; 2.1 Survey; 2.2 Interviews; 3 Results.",
+    "ar": "1 Intro؛ 1.1 Background؛ 1.2 Aim؛ 2 Method؛ 2.1 Survey؛ 2.2 Interviews؛ 3 Results."
+   },
+   "sol": [
+    {
+     "en": "Each level-1 heading adds one to the main number and restarts the sub-numbers.",
+     "ar": "كل عنوان مستوى 1 يزيد الرقم الرئيسي ويعيد ترقيم الفروع."
+    },
+    {
+     "en": "Intro = 1, with Background 1.1 and Aim 1.2.",
+     "ar": "Intro = 1 وتحته Background رقمه 1.1 وAim رقمه 1.2."
+    },
+    {
+     "en": "Method = 2, with Survey 2.1 and Interviews 2.2; Results = 3.",
+     "ar": "Method = 2 وتحته Survey رقمه 2.1 وInterviews رقمه 2.2؛ وResults = 3."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "Cells B2:B6 hold 12, 7, 15, 9, 7. Evaluate =SUM(B2:B6), =AVERAGE(B2:B6), =MAX(B2:B6), =COUNTIF(B2:B6,\">=9\") and =IF(AVERAGE(B2:B6)>10,\"high\",\"low\").",
+    "ar": "الخلايا B2:B6 فيها 12 و7 و15 و9 و7. احسب =SUM(B2:B6) و=AVERAGE(B2:B6) و=MAX(B2:B6) و=COUNTIF(B2:B6,\">=9\") و=IF(AVERAGE(B2:B6)>10,\"high\",\"low\")."
+   },
+   "ans": {
+    "en": "50; 10; 15; 3; low.",
+    "ar": "50؛ 10؛ 15؛ 3؛ low."
+   },
+   "sol": [
+    {
+     "en": "SUM: 12 + 7 + 15 + 9 + 7 = 50. AVERAGE: 50 ÷ 5 = 10. MAX: 15.",
+     "ar": "المجموع SUM: 12 + 7 + 15 + 9 + 7 = 50. والمتوسط AVERAGE: 50 ÷ 5 = 10. والأكبر MAX: 15."
+    },
+    {
+     "en": "COUNTIF at least 9: 12, 15 and 9, so 3 cells.",
+     "ar": "COUNTIF لا تقل عن 9: 12 و15 و9 فالعدد 3 خلايا."
+    },
+    {
+     "en": "IF: is 10 greater than 10? No (equal is not greater), so the answer is low.",
+     "ar": "IF: هل 10 أكبر من 10؟ لا (التساوي ليس أكبر) فالنتيجة low."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "A 25 MB file is downloaded over a 20 Mbps link with 50 ms latency. Find the time. (1 MB = 1024 × 1024 bytes.)",
+    "ar": "يُحمَّل ملف 25 MB عبر وصلة 20 Mbps وتأخيرها 50 ms. أوجد الزمن. (1 MB = 1024 × 1024 بايت.)"
+   },
+   "ans": {
+    "en": "About 10.54 s.",
+    "ar": "نحو 10.54 ث."
+   },
+   "sol": [
+    {
+     "en": "Bits = 25 × 1,048,576 × 8 = 209,715,200.",
+     "ar": "البتات = 25 × 1,048,576 × 8 = 209,715,200."
+    },
+    {
+     "en": "Transmission = 209,715,200 ÷ 20,000,000 = 10.48576 s.",
+     "ar": "زمن الإرسال = 209,715,200 ÷ 20,000,000 = 10.48576 ث."
+    },
+    {
+     "en": "Add latency 0.05 s: 10.53576 s, about 10.54 s.",
+     "ar": "أضف التأخير 0.05 ث: 10.53576 ث أي نحو 10.54 ث."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "Compare the number of passwords made of 6 random characters and of 8 random characters from a 36-character set (lowercase letters and digits). How many times larger is the second? At one billion guesses per second, how long to try all 8-character ones?",
+    "ar": "قارن عدد كلمات المرور المكونة من 6 رموز عشوائية و8 رموز عشوائية من مجموعة 36 رمزًا (أحرف صغيرة وأرقام). كم مرة الثاني أكبر؟ وبمعدل مليار تخمين في الثانية كم يلزم لتجربة كل كلمات المرور ذات الرموز الثمانية؟"
+   },
+   "ans": {
+    "en": "36^6 = 2,176,782,336; 36^8 = 2,821,109,907,456; 1296 times; about 2821 s (47 minutes).",
+    "ar": "36^6 = 2,176,782,336؛ و36^8 = 2,821,109,907,456؛ و1296 مرة؛ ونحو 2821 ث (47 دقيقة)."
+   },
+   "sol": [
+    {
+     "en": "36^6 = 2,176,782,336 and 36^8 = 2,821,109,907,456.",
+     "ar": "36^6 = 2,176,782,336 و36^8 = 2,821,109,907,456."
+    },
+    {
+     "en": "Ratio = 36^2 = 1296, because two extra characters multiply by 36 twice.",
+     "ar": "النسبة = 36^2 = 1296 لأن حرفين إضافيين يضربان في 36 مرتين."
+    },
+    {
+     "en": "Time = 2,821,109,907,456 ÷ 10^9 = 2821.1 s = 47.0 minutes (worst case).",
+     "ar": "الزمن = 2,821,109,907,456 ÷ 10^9 = 2821.1 ث = 47.0 دقيقة (أسوأ حالة)."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "Trace this program and give the output.\ns = 0\nfor i in range(1, 6):\n    if i % 2 == 1:\n        s = s + i\nprint(s)",
+    "ar": "تتبع هذا البرنامج وأعطِ مخرجاته.\ns = 0\nfor i in range(1, 6):\n    if i % 2 == 1:\n        s = s + i\nprint(s)"
+   },
+   "ans": {
+    "en": "9",
+    "ar": "يطبع: 9"
+   },
+   "sol": [
+    {
+     "en": "i takes the values 1, 2, 3, 4, 5. The test i % 2 == 1 is true for odd i: 1, 3, 5.",
+     "ar": "تأخذ i القيم 1 و2 و3 و4 و5. والاختبار i % 2 == 1 صحيح للفردية: 1 و3 و5."
+    },
+    {
+     "en": "s grows 0, 1, 4, 9 (adding 1, then 3, then 5).",
+     "ar": "تنمو s: 0 ثم 1 ثم 4 ثم 9 (بإضافة 1 ثم 3 ثم 5)."
+    },
+    {
+     "en": "The program prints 9.",
+     "ar": "يطبع البرنامج 9."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "With the student table (1 Huda IT 3.6; 2 Omar Math 3.1; 3 Lina IT 3.9; 4 Sami Math 2.8), what does SELECT name FROM student WHERE gpa > 3.5 ORDER BY name return?",
+    "ar": "في جدول الطلاب (1 Huda IT 3.6؛ 2 Omar Math 3.1؛ 3 Lina IT 3.9؛ 4 Sami Math 2.8) ماذا يرجع SELECT name FROM student WHERE gpa > 3.5 ORDER BY name؟"
+   },
+   "ans": {
+    "en": "Huda, then Lina.",
+    "ar": "Huda ثم Lina."
+   },
+   "sol": [
+    {
+     "en": "WHERE keeps rows with gpa above 3.5: Huda (3.6) and Lina (3.9).",
+     "ar": "تُبقي WHERE الصفوف التي معدلها فوق 3.5: Huda (3.6) وLina (3.9)."
+    },
+    {
+     "en": "ORDER BY name sorts alphabetically: Huda before Lina.",
+     "ar": "ترتب ORDER BY أبجديًا: Huda قبل Lina."
+    },
+    {
+     "en": "Only the name column is shown.",
+     "ar": "يظهر عمود الاسم فقط."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 1,
+   "q": {
+    "en": "An image is 1024 × 768 pixels with 8 bits per pixel. How many bytes and KB? Then find the size of 30 s of mono sound at 10,000 samples/s and 8 bits per sample, and of the stereo version.",
+    "ar": "صورة أبعادها 1024 × 768 نقطة وبـ 8 بتات للنقطة. كم بايتًا وكم KB؟ ثم أوجد حجم 30 ث من صوت أحادي بمعدل 10,000 عينة/ث و8 بتات للعينة، وحجم النسخة الستريو."
+   },
+   "ans": {
+    "en": "786,432 bytes = 768 KB; 300,000 bytes; 600,000 bytes.",
+    "ar": "786,432 بايت = 768 KB؛ و300,000 بايت؛ و600,000 بايت."
+   },
+   "sol": [
+    {
+     "en": "Pixels = 1024 × 768 = 786,432. At 8 bits = 1 byte each, size = 786,432 bytes.",
+     "ar": "النقاط = 1024 × 768 = 786,432. وبـ 8 بتات = بايت لكل نقطة يكون الحجم 786,432 بايت."
+    },
+    {
+     "en": "786,432 ÷ 1024 = 768 KB.",
+     "ar": "نحوّل البايتات إلى كيلوبايت: 786,432 ÷ 1024 = 768 KB."
+    },
+    {
+     "en": "Sound: 10,000 × 8 × 30 = 2,400,000 bits; ÷ 8 = 300,000 bytes. Stereo has two channels: 600,000 bytes.",
+     "ar": "الصوت: 10,000 × 8 × 30 = 2,400,000 بت؛ ÷ 8 = 300,000 بايت. والستريو قناتان: 600,000 بايت."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "Which are acceptable? (a) Posting a classmate's private photo without asking. (b) Citing a paragraph you paraphrased. (c) Submitting an assignment written by a friend. (d) Reading the rules of your course before using an AI tool.",
+    "ar": "أيها مقبول؟ (أ) نشر صورة خاصة لزميل دون إذنه. (ب) توثيق فقرة أعدت صياغتها. (ج) تسليم واجب كتبه صديقك. (د) قراءة قواعد مقررك قبل استعمال أداة ذكاء اصطناعي."
+   },
+   "ans": {
+    "en": "(b) and (d) are acceptable; (a) and (c) are not.",
+    "ar": "(ب) و(د) مقبولان؛ و(أ) و(ج) غير مقبولين."
+   },
+   "sol": [
+    {
+     "en": "(a) Others have a right to privacy, so you need permission.",
+     "ar": "(أ) للآخرين حق الخصوصية فتحتاج إذنًا."
+    },
+    {
+     "en": "(c) Presenting someone else's work as yours is plagiarism.",
+     "ar": "(ج) تقديم عمل غيرك على أنه لك انتحال."
+    },
+    {
+     "en": "(b) and (d) are honest and follow the rules.",
+     "ar": "(ب) و(د) أمينان ويتبعان القواعد."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 1,
+   "q": {
+    "en": "(a) Write hex 3C in binary and in decimal. (b) Write decimal 200 in hex. (c) Run-length encode WWWWWWBBWWW. (d) Decode X3Y2Z4.",
+    "ar": "(أ) اكتب 3C الست عشري بالثنائي وبالعشري. (ب) اكتب العدد العشري 200 بالست عشري. (ج) رمّز WWWWWWBBWWW بترميز الأطوال. (د) فكّ X3Y2Z4."
+   },
+   "ans": {
+    "en": "(a) 00111100 = 60; (b) C8; (c) W6B2W3; (d) XXXYYZZZZ.",
+    "ar": "(أ) 00111100 = 60؛ (ب) C8؛ (ج) W6B2W3؛ (د) XXXYYZZZZ."
+   },
+   "sol": [
+    {
+     "en": "(a) 3 = 0011 and C (12) = 1100, so 3C = 00111100; decimal = 3 × 16 + 12 = 60.",
+     "ar": "(أ) 3 = 0011 وC (12) = 1100 فتكون 3C = 00111100؛ والعشري = 3 × 16 + 12 = 60."
+    },
+    {
+     "en": "(b) 200 ÷ 16 = 12 remainder 8; 12 is C, so 200 = C8 (check: 12 × 16 + 8 = 200).",
+     "ar": "(ب) 200 ÷ 16 = 12 والباقي 8؛ و12 هي C فيكون 200 = C8 (تحقق: 12 × 16 + 8 = 200)."
+    },
+    {
+     "en": "(c) Runs: W six times, B twice, W three times: W6B2W3 (6 characters instead of 11).",
+     "ar": "(ج) التتابعات: W ست مرات وB مرتان وW ثلاث مرات: W6B2W3 (6 رموز بدل 11)."
+    },
+    {
+     "en": "(d) X three times, Y two times, Z four times: XXXYYZZZZ.",
+     "ar": "(د) X ثلاث مرات وY مرتان وZ أربع مرات: XXXYYZZZZ."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "Prices are in A2:A4 = 50, 80, 20 and the tax rate 0.15 is in E1. B2 holds the formula below, with E1 locked by dollar signs, and is copied down to B4. (a) Write B3 and B4 and the values of B2:B4. (b) What would B3 and B4 show if E1 had not been locked? (c) Evaluate COUNTIF over B2:B4 with the condition greater than 50.\nB2: =A2*(1+E1)   [E1 locked]",
+    "ar": "الأسعار في A2:A4 = 50 و80 و20 ونسبة الضريبة 0.15 في E1. الخلية B2 فيها الصيغة التالية وفيها E1 مثبّتة بعلامات الدولار، ونُسخت إلى B4. (أ) اكتب B3 وB4 وقيم B2:B4. (ب) ماذا ستظهر B3 وB4 لو لم تكن E1 مثبّتة؟ (ج) احسب COUNTIF على B2:B4 بالشرط أكبر من 50.\nB2: =A2*(1+E1)   [E1 مثبّتة]"
+   },
+   "ans": {
+    "en": "(a) B3 = 92, B4 = 23, B2 = 57.5; (b) 80 and 20; (c) 2.",
+    "ar": "(أ) B3 = 92 وB4 = 23 وB2 = 57.5؛ (ب) 80 و20؛ (ج) 2."
+   },
+   "sol": [
+    {
+     "en": "(a) Copying down changes A2 to A3 and A4; the locked cell stays:\nB3: =A3*(1+E1)   [E1 locked]\nB4: =A4*(1+E1)   [E1 locked]",
+     "ar": "(أ) النسخ للأسفل يغيّر A2 إلى A3 وA4 وتبقى الخلية المثبّتة:\nB3: =A3*(1+E1)   [E1 مثبّتة]\nB4: =A4*(1+E1)   [E1 مثبّتة]"
+    },
+    {
+     "en": "Values: B2 = 50 × 1.15 = 57.5; B3 = 80 × 1.15 = 92; B4 = 20 × 1.15 = 23.",
+     "ar": "القيم: B2 = 50 × 1.15 = 57.5؛ وB3 = 80 × 1.15 = 92؛ وB4 = 20 × 1.15 = 23."
+    },
+    {
+     "en": "(b) Unlocked, E1 moves down: B3 becomes =A3*(1+E2) and B4 becomes =A4*(1+E3). E2 and E3 are empty and count as 0, so B3 = 80 and B4 = 20.",
+     "ar": "(ب) بدون تثبيت تتحرك E1 للأسفل: تصبح B3 هي =A3*(1+E2) وB4 هي =A4*(1+E3). والخليتان E2 وE3 فارغتان وتُعدّان 0 فتكون B3 = 80 وB4 = 20."
+    },
+    {
+     "en": "(c) Values above 50 among 57.5, 92, 23 are 57.5 and 92, so the count is 2.",
+     "ar": "(ج) القيم الأكبر من 50 بين 57.5 و92 و23 هي 57.5 و92 فالعدد 2."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "Link X has 100 Mbps and 80 ms latency. Link Y has 20 Mbps and 10 ms latency. Compare them for (a) a 1 KB message and (b) a 200 MB file. (1 KB = 1024 bytes, 1 MB = 1024 × 1024 bytes.)",
+    "ar": "الوصلة X سرعتها 100 Mbps وتأخيرها 80 ms. والوصلة Y سرعتها 20 Mbps وتأخيرها 10 ms. قارن بينهما لـ (أ) رسالة 1 KB و(ب) ملف 200 MB. (1 KB = 1024 بايت و1 MB = 1024 × 1024 بايت.)"
+   },
+   "ans": {
+    "en": "(a) Y is faster: about 10.4 ms against 80.1 ms. (b) X is faster: about 16.86 s against 83.90 s.",
+    "ar": "(أ) Y أسرع: نحو 10.4 ms مقابل 80.1 ms. (ب) X أسرع: نحو 16.86 ث مقابل 83.90 ث."
+   },
+   "sol": [
+    {
+     "en": "(a) 1 KB = 8192 bits. X: 80 ms + 8192 ÷ 100,000,000 s = 80 ms + 0.08 ms = 80.08 ms.",
+     "ar": "(أ) 1 KB = 8192 بتًا. X: 80 ms + 8192 ÷ 100,000,000 ث = 80 ms + 0.08 ms = 80.08 ms."
+    },
+    {
+     "en": "Y: 10 ms + 8192 ÷ 20,000,000 s = 10 ms + 0.41 ms = 10.41 ms. Latency decides, so Y wins.",
+     "ar": "Y: 10 ms + 8192 ÷ 20,000,000 ث = 10 ms + 0.41 ms = 10.41 ms. التأخير هو الحاسم فتفوز Y."
+    },
+    {
+     "en": "(b) 200 MB = 1,677,721,600 bits. X: 16.777 s + 0.08 s = 16.857 s. Y: 83.886 s + 0.01 s = 83.896 s.",
+     "ar": "(ب) 200 MB = 1,677,721,600 بت. X: 16.777 ث + 0.08 ث = 16.857 ث. Y: 83.886 ث + 0.01 ث = 83.896 ث."
+    },
+    {
+     "en": "Bandwidth decides for the big file, so X wins.",
+     "ar": "عرض النطاق هو الحاسم للملف الكبير فتفوز X."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 0,
+   "q": {
+    "en": "A laptop has 128 GB of storage; the system uses 38 GB. Each video is 750 MB (1 GB = 1024 MB). (a) How many whole videos fit? (b) Downloading one video at 12 Mbps, how long (1 MB = 1024 × 1024 bytes)? (c) The CPU is 3 GHz and averages 3 cycles per instruction: how long does a program of 5 × 10^9 instructions take?",
+    "ar": "حاسب محمول فيه تخزين 128 GB ويستعمل النظام 38 GB. كل فيديو 750 MB (1 GB = 1024 MB). (أ) كم فيديو كاملًا يتسع؟ (ب) عند تحميل فيديو بسرعة 12 Mbps كم يستغرق (1 MB = 1024 × 1024 بايت)؟ (ج) المعالج 3 GHz ومتوسط 3 دورات للتعليمة: كم يستغرق برنامج من 5 × 10^9 تعليمة؟"
+   },
+   "ans": {
+    "en": "(a) 122 videos; (b) about 524.3 s (8.7 minutes); (c) 5 s.",
+    "ar": "(أ) 122 فيديو؛ (ب) نحو 524.3 ث (8.7 دقيقة)؛ (ج) 5 ث."
+   },
+   "sol": [
+    {
+     "en": "(a) Free = 128 - 38 = 90 GB = 92,160 MB. 92,160 ÷ 750 = 122.88, so 122 whole videos.",
+     "ar": "(أ) الحر = 128 - 38 = 90 GB = 92,160 MB. 92,160 ÷ 750 = 122.88 فيتسع 122 فيديو كاملًا."
+    },
+    {
+     "en": "(b) Bits = 750 × 1,048,576 × 8 = 6,291,456,000. Time = 6,291,456,000 ÷ 12,000,000 = 524.288 s, about 8.7 minutes.",
+     "ar": "(ب) البتات = 750 × 1,048,576 × 8 = 6,291,456,000. الزمن = 6,291,456,000 ÷ 12,000,000 = 524.288 ث أي نحو 8.7 دقيقة."
+    },
+    {
+     "en": "(c) 3 GHz = 3 × 10^9 cycles/s; instructions per second = 3 × 10^9 ÷ 3 = 10^9. Time = 5 × 10^9 ÷ 10^9 = 5 s.",
+     "ar": "(ج) 3 GHz = 3 × 10^9 دورة/ث؛ والتعليمات في الثانية = 3 × 10^9 ÷ 3 = 10^9. الزمن = 5 × 10^9 ÷ 10^9 = 5 ث."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "Predict the output and name the selection and the iteration.\nmarks = [55, 80, 40, 95, 60]\npassed = 0\nbest = marks[0]\nfor m in marks:\n    if m >= 60:\n        passed += 1\n    if m > best:\n        best = m\nprint(passed, best)",
+    "ar": "توقع المخرجات وسمِّ جزء الاختيار وجزء التكرار.\nmarks = [55, 80, 40, 95, 60]\npassed = 0\nbest = marks[0]\nfor m in marks:\n    if m >= 60:\n        passed += 1\n    if m > best:\n        best = m\nprint(passed, best)"
+   },
+   "ans": {
+    "en": "3 95. The for statement is the iteration; the two if statements are selection.",
+    "ar": "3 95. جملة for هي التكرار وجملتا if هما الاختيار."
+   },
+   "sol": [
+    {
+     "en": "Passing marks (at least 60): 80, 95, 60, so passed = 3.",
+     "ar": "الدرجات الناجحة (60 فأكثر): 80 و95 و60 فتكون passed = 3."
+    },
+    {
+     "en": "best starts at 55 and becomes 80, then 95; later marks are smaller, so best = 95.",
+     "ar": "تبدأ best من 55 ثم تصبح 80 ثم 95 والدرجات اللاحقة أصغر فتبقى best = 95."
+    },
+    {
+     "en": "The loop over the list is iteration; each if chooses whether to change a variable. Python translates and runs it with an interpreter.",
+     "ar": "الحلقة على القائمة تكرار، وكل if يقرر هل يتغير متغير. وتترجم بايثون البرنامج وتنفذه بمفسِّر."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "No previous computing knowledge is needed. You should be comfortable with basic arithmetic: multiplication, division and powers such as 2^8.",
+    "ar": "لا حاجة لأي معرفة حاسبية سابقة. يكفي أن تُحسن الحساب الأساسي: الضرب والقسمة والقوى مثل 2^8."
+   },
+   {
+    "en": "Willingness to practise on a real computer: create folders, save files, open a spreadsheet and a presentation.",
+    "ar": "الاستعداد للتدرب على حاسب حقيقي: إنشاء مجلدات وحفظ ملفات وفتح جدول وعرض تقديمي."
+   }
+  ],
+  "after": [
+   {
+    "en": "Programming Fundamentals (Python): topic 10 here is only a first look; the programming course teaches variables, loops, functions and debugging in depth.",
+    "ar": "أساسيات البرمجة (بايثون): الموضوع 10 هنا نظرة أولى فقط، ويعلّم مقرر البرمجة المتغيرات والحلقات والدوال وتصحيح الأخطاء بعمق."
+   },
+   {
+    "en": "Computer Networks: expands topic 8 into layers, addressing, routing and protocols. Databases: expands topic 11 into design, normalisation and SQL. Operating Systems: expands topics 4 and 5 into processes, memory and file systems.",
+    "ar": "شبكات الحاسب: يوسّع الموضوع 8 إلى الطبقات والعنونة والتوجيه والبروتوكولات. قواعد البيانات: يوسّع الموضوع 11 إلى التصميم والتطبيع وSQL. نظم التشغيل: يوسّع الموضوعين 4 و5 إلى العمليات والذاكرة ونظم الملفات."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Unit conversion and arithmetic: bytes, bits, KB/MB/GB, file size and transfer time. Write the unit at every step and state the convention (1 KB = 1024 bytes) if the question does not.",
+   "ar": "التحويل والحساب: البايت والبت وKB وMB وGB وحجم الملف وزمن النقل. اكتب الوحدة في كل خطوة واذكر الاصطلاح (1 KB = 1024 بايت) إذا لم يذكره السؤال."
+  },
+  {
+   "en": "Number conversion: binary, decimal and hex both ways, showing the place values or the division steps. Check by converting back.",
+   "ar": "تحويل الأعداد: ثنائي وعشري وست عشري في الاتجاهين مع إظهار قيم الخانات أو خطوات القسمة. تحقق بالتحويل العكسي."
+  },
+  {
+   "en": "Representation sizes: image bytes = width × height × bits per pixel ÷ 8; sound bytes = rate × bits × seconds × channels ÷ 8; text with a code table given in the question; run-length encoding.",
+   "ar": "أحجام التمثيل: بايتات الصورة = العرض × الارتفاع × البتات لكل نقطة ÷ 8؛ وبايتات الصوت = المعدل × البتات × الثواني × القنوات ÷ 8؛ والنص مع جدول ترميز في السؤال؛ وترميز الأطوال المتكررة."
+  },
+  {
+   "en": "Hardware and software classification: system or application software, input or output device, RAM or storage; compare storage devices by characteristic, and read a specification sheet.",
+   "ar": "تصنيف العتاد والبرمجيات: نظام أو تطبيق، إدخال أو إخراج، رام أو تخزين؛ وقارن أجهزة التخزين بالخصائص واقرأ ورقة مواصفات."
+  },
+  {
+   "en": "Files and paths: split a path into drive, folders, name, extension; resolve a relative path with two dots; apply the 3-2-1 backup rule.",
+   "ar": "الملفات والمسارات: قسّم مسارًا إلى قرص ومجلدات واسم وامتداد؛ وحلّ مسارًا نسبيًا فيه نقطتان؛ وطبّق قاعدة النسخ 3-2-1."
+  },
+  {
+   "en": "Spreadsheet evaluation: give the value of SUM, AVERAGE, IF, COUNTIF and lookup formulas; write the formula that results from copying; explain relative and absolute references; choose a chart.",
+   "ar": "تقييم الجداول: أعطِ قيمة صيغ SUM وAVERAGE وIF وCOUNTIF والبحث؛ واكتب الصيغة الناتجة عن النسخ؛ واشرح المرجع النسبي والمطلق؛ واختر الرسم."
+  },
+  {
+   "en": "Networks: put the steps of loading a page in order; explain DNS and IP; calculate transfer time = latency + size ÷ bandwidth; say which of bandwidth or latency dominates.",
+   "ar": "الشبكات: رتّب خطوات تحميل صفحة؛ واشرح DNS وIP؛ واحسب زمن النقل = التأخير + الحجم ÷ عرض النطاق؛ وبيّن أيهما يغلب عرض النطاق أم التأخير."
+  },
+  {
+   "en": "Security: compute A^L combinations; list phishing signs in a given message; name malware types by behaviour; explain 2FA and backups.",
+   "ar": "الأمن: احسب A^L؛ واذكر علامات التصيّد في رسالة معطاة؛ وسمِّ أنواع البرمجيات الخبيثة بسلوكها؛ واشرح 2FA والنسخ الاحتياطي."
+  },
+  {
+   "en": "Algorithms: write pseudocode or a step list for a small problem; trace a loop with a table; predict the output of a short program; explain compiler versus interpreter.",
+   "ar": "الخوارزميات: اكتب شبه شيفرة أو قائمة خطوات لمشكلة صغيرة؛ وتتبع حلقة بجدول؛ وتوقع مخرجات برنامج قصير؛ واشرح الفرق بين المترجم والمفسِّر."
+  },
+  {
+   "en": "Databases: name records, fields and the primary key of a table; read a simple SELECT with WHERE and ORDER BY and give its result rows.",
+   "ar": "قواعد البيانات: سمِّ السجلات والحقول والمفتاح الأساسي لجدول؛ واقرأ SELECT بسيطًا فيه WHERE وORDER BY وأعطِ صفوف نتيجته."
+  },
+  {
+   "en": "Digital citizenship: decide whether a scenario is plagiarism or a copyright problem and justify; give balanced advantages and risks of AI, cloud and IoT without exaggeration.",
+   "ar": "المواطنة الرقمية: قرر هل الموقف انتحال أو مشكلة حقوق نشر وعلّل؛ واذكر مزايا ومخاطر الذكاء الاصطناعي والسحابة وإنترنت الأشياء بتوازن ودون مبالغة."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "1 byte = 8 bits; 1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB (if the question says 1000, use 1000).",
+   "ar": "1 بايت = 8 بتات؛ و1 KB = 1024 بايت؛ و1 MB = 1024 KB؛ و1 GB = 1024 MB (وإذا ذكر السؤال 1000 فاستعمل 1000)."
+  },
+  {
+   "en": "Transfer time = size in bits ÷ speed in bits per second (add latency if given). Mbps counts bits.",
+   "ar": "زمن النقل = الحجم بالبت ÷ السرعة بالبت في الثانية (وأضف التأخير إن أُعطي). وMbps تعدّ البتات."
+  },
+  {
+   "en": "Cycle: fetch, decode, execute. RAM is fast working memory that is cleared at power off; storage keeps data.",
+   "ar": "الدورة: جلب وفك وتنفيذ. الرام ذاكرة عمل سريعة تُمسح عند الإطفاء، والتخزين يحفظ البيانات."
+  },
+  {
+   "en": "n bits make 2^n patterns. Binary place values: 128, 64, 32, 16, 8, 4, 2, 1. One hex digit = 4 bits; A = 10 ... F = 15.",
+   "ar": "n بتًا تصنع 2^n نمطًا. قيم الخانات الثنائية: 128 و64 و32 و16 و8 و4 و2 و1. والرمز الست عشري = 4 بتات؛ A = 10 ... F = 15."
+  },
+  {
+   "en": "Decimal to binary: divide by 2, read remainders from last to first.",
+   "ar": "من العشري إلى الثنائي: اقسم على 2 واقرأ البواقي من الأخير إلى الأول."
+  },
+  {
+   "en": "Image bytes = width × height × bits per pixel ÷ 8. Sound bytes = rate × bits × seconds × channels ÷ 8.",
+   "ar": "بايتات الصورة = العرض × الارتفاع × البتات لكل نقطة ÷ 8. وبايتات الصوت = المعدل × البتات × الثواني × القنوات ÷ 8."
+  },
+  {
+   "en": "Lossless compression rebuilds the original exactly; lossy does not. RLE helps only with long runs.",
+   "ar": "الضغط بلا فقد يعيد الأصل تمامًا ومع الفقد لا يعيده. وRLE ينفع مع التتابعات الطويلة فقط."
+  },
+  {
+   "en": "System software: OS, drivers, utilities. Application software: does the user's job. OS jobs: programs, memory, files, devices, interface, security.",
+   "ar": "برمجيات النظام: نظام التشغيل والمشغّلات والأدوات. برمجيات التطبيقات: تؤدي عمل المستخدم. مهام النظام: البرامج والذاكرة والملفات والأجهزة والواجهة والأمان."
+  },
+  {
+   "en": "The extension is what follows the last dot. Renaming does not convert. Distrust a name such as invoice.pdf.exe.",
+   "ar": "الامتداد هو ما بعد آخر نقطة. وإعادة التسمية لا تحوّل. واشك في اسم مثل invoice.pdf.exe."
+  },
+  {
+   "en": "Path: drive or root, then folders, then file. Two dots = parent folder. Backup 3-2-1: 3 copies, 2 kinds of media, 1 elsewhere. Sync is not backup.",
+   "ar": "المسار: قرص أو جذر ثم مجلدات ثم الملف. ونقطتان = المجلد الأب. نسخ 3-2-1: ثلاث نسخ على نوعين وواحدة في مكان آخر. والمزامنة ليست نسخًا احتياطيًا."
+  },
+  {
+   "en": "Documents: use heading styles in order, automatic table of contents, real lists and tables, alternative text for images, cite sources.",
+   "ar": "المستندات: أنماط العناوين بالترتيب وفهرس تلقائي وقوائم وجداول حقيقية ونص بديل للصور وتوثيق المصادر."
+  },
+  {
+   "en": "Slides: one idea each, short phrases, large text, strong contrast, little animation, about 1 to 2 minutes per slide.",
+   "ar": "الشرائح: فكرة لكل شريحة وعبارات قصيرة ونص كبير وتباين قوي وحركة قليلة ونحو دقيقة إلى دقيقتين للشريحة."
+  },
+  {
+   "en": "Spreadsheet: a formula starts with =. Copying shifts relative references; dollar signs lock a reference. SUM ignores text. IF(test, yes, no). COUNTIF(range, condition).",
+   "ar": "الجدول: الصيغة تبدأ بـ =. والنسخ يزيح المراجع النسبية وعلامات الدولار تثبّت المرجع. وSUM تتجاهل النص. IF(اختبار، نعم، لا). وCOUNTIF(نطاق، شرط)."
+  },
+  {
+   "en": "Charts: categories = columns; time = line; parts of a whole = pie (few slices); two numbers = scatter.",
+   "ar": "الرسوم: الفئات = أعمدة؛ والزمن = خط؛ وأجزاء الكل = دائري (شرائح قليلة)؛ ورقمان = انتشار."
+  },
+  {
+   "en": "IPv4 = 4 bytes = 32 bits, 2^32 addresses. DNS turns names into IP addresses. Page load: URL, DNS, connect, request, reply, extra files, draw.",
+   "ar": "IPv4 = 4 بايتات = 32 بتًا و2^32 عنوانًا. وDNS يحوّل الأسماء إلى عناوين IP. تحميل الصفحة: رابط ثم DNS ثم اتصال ثم طلب ثم رد ثم ملفات إضافية ثم رسم."
+  },
+  {
+   "en": "Time = latency + size ÷ bandwidth. Big files: bandwidth matters. Tiny messages: latency matters. https = encrypted, not necessarily trustworthy.",
+   "ar": "الزمن = التأخير + الحجم ÷ عرض النطاق. الملفات الكبيرة: يهم عرض النطاق. والرسائل الصغيرة: يهم التأخير. وhttps = مشفّر وليس بالضرورة موثوقًا."
+  },
+  {
+   "en": "Passwords: possibilities = A^L. Length beats cleverness. Unique password per account, password manager, 2FA, updates, backups.",
+   "ar": "كلمات المرور: الاحتمالات = A^L. والطول يتغلب على الدهاء. كلمة فريدة لكل حساب ومدير كلمات مرور و2FA وتحديثات ونسخ احتياطية."
+  },
+  {
+   "en": "Phishing signs: urgency, request for secrets, mismatched sender, odd link, generic greeting, unexpected attachment. Do not click; go to the site yourself.",
+   "ar": "علامات التصيّد: استعجال وطلب أسرار ومرسل غير مطابق ورابط غريب وتحية عامة ومرفق غير متوقع. لا تنقر، وادخل الموقع بنفسك."
+  },
+  {
+   "en": "Malware: virus (attaches to files), worm (spreads by itself), trojan (disguised), ransomware (locks files), spyware (watches).",
+   "ar": "البرمجيات الخبيثة: فيروس (يلتصق بالملفات) ودودة (تنتشر وحدها) وحصان طروادة (متنكر) وفدية (تقفل الملفات) وتجسس (يراقب)."
+  },
+  {
+   "en": "Algorithm blocks: sequence, selection, iteration. In a program, = stores a value. range(1, 5) stops before 5. Compiler translates all first; interpreter line by line.",
+   "ar": "لبنات الخوارزمية: تتابع واختيار وتكرار. وفي البرنامج = تخزّن قيمة. وrange(1, 5) تتوقف قبل 5. المترجم يترجم كل شيء أولًا والمفسِّر سطرًا سطرًا."
+  },
+  {
+   "en": "Database: table = rows (records) × columns (fields); primary key is unique. SELECT columns FROM table WHERE condition ORDER BY column.",
+   "ar": "قاعدة البيانات: جدول = صفوف (سجلات) × أعمدة (حقول)؛ والمفتاح الأساسي فريد. SELECT أعمدة FROM جدول WHERE شرط ORDER BY عمود."
+  },
+  {
+   "en": "Citing: quote with marks and a source, or paraphrase and still cite. Changing a few words is not enough. Check AI answers; protect private data; posts can last.",
+   "ar": "التوثيق: اقتبس بعلامات ومصدر أو أعد الصياغة ووثّق أيضًا. وتغيير كلمات قليلة لا يكفي. تحقق من إجابات الذكاء الاصطناعي واحمِ البيانات الخاصة؛ فالمنشورات قد تدوم."
+  }
+ ]
+}

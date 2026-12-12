@@ -1,0 +1,3182 @@
+{
+ "id": "g_digital",
+ "v": 1,
+ "title": {
+  "en": "Digital Logic Design",
+  "ar": "تصميم المنطق الرقمي"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Every phone, car, lift and processor is built from tiny switches that are either on or off. Digital logic design is the subject that shows how a handful of simple gates, combined with a few memory elements, can add numbers, count, take decisions and remember. It is the base for computer organization, microprocessors and embedded systems.",
+    "ar": "كل هاتف وسيارة ومصعد ومعالج مبني من مفاتيح صغيرة إما مشغّلة أو مطفأة. وتصميم المنطق الرقمي هو المادة التي تبيّن كيف أن عددًا قليلًا من البوابات البسيطة مع بعض عناصر الذاكرة يستطيع أن يجمع الأعداد ويعدّ ويتخذ قرارات ويتذكر. وهو الأساس لتنظيم الحاسب والمعالجات الدقيقة والأنظمة المدمجة."
+   },
+   {
+    "en": "The subject is also very learnable: the rules are few, every answer can be checked by a truth table, and the same method (table, simplify, draw) solves most problems. Marks in this course come from being careful and systematic, not from guessing.",
+    "ar": "والمادة سهلة التعلم أيضًا: قواعدها قليلة وكل جواب يمكن فحصه بجدول حقيقة، والطريقة نفسها (جدول ثم تبسيط ثم رسم) تحل معظم المسائل. والدرجات في هذا المقرر تأتي من الدقة والتنظيم لا من التخمين."
+   }
+  ],
+  "where": [
+   {
+    "en": "Typical places: the adder inside a processor, the decoder that selects a memory chip, the seven-segment display of a clock or lift, the counter in a timer, the state machine of a traffic light or a vending machine, and the programmable chips (FPGA and similar) used to prototype new hardware.",
+    "ar": "أمثلة نموذجية: الجامع داخل المعالج، والمفكّك (decoder) الذي يختار شريحة ذاكرة، وشاشة المقاطع السبعة في الساعة أو المصعد، والعداد في المؤقّت، وآلة الحالات في إشارة المرور أو آلة البيع، والشرائح القابلة للبرمجة (FPGA وأشباهها) المستعملة في تجريب العتاد الجديد."
+   },
+   {
+    "en": "The ideas are also used outside hardware: Boolean conditions in programming, database queries, and the logic of search filters are the same algebra you learn here.",
+    "ar": "وتُستعمل الأفكار خارج العتاد أيضًا: الشروط البولية في البرمجة واستعلامات قواعد البيانات ومنطق مرشحات البحث هي الجبر نفسه الذي تتعلمه هنا."
+   }
+  ],
+  "journey": [
+   {
+    "en": "The order is deliberate. Topics 1-2 give the language of bits (numbers, signed numbers, codes). Topics 3-5 give the algebra, the standard forms and the K-map tool. Topics 6-8 use them to build adders, multiplexers, decoders and complete designs. Topics 9-10 add memory (flip-flops), then registers and counters. Topic 11 combines everything into state machines, and topic 12 looks at memory chips, programmable logic and trade-offs.",
+    "ar": "الترتيب مقصود. الموضوعان 1 و2 يعطيان لغة الخانات (bits): الأعداد والأعداد ذات الإشارة والأكواد. والمواضيع 3 إلى 5 تعطي الجبر والصيغ القياسية وأداة خريطة كارنوه. والمواضيع 6 إلى 8 تستعملها لبناء دارات الجمع والمجمّعات والمفكّكات والتصاميم الكاملة. والموضوعان 9 و10 يضيفان الذاكرة (القلّابات) ثم المسجلات والعدّادات. والموضوع 11 يجمع كل شيء في آلات الحالات، والموضوع 12 ينظر في شرائح الذاكرة والمنطق القابل للبرمجة والمفاضلات."
+   },
+   {
+    "en": "How to study: for every new circuit write its truth table first and check the circuit on two or three rows. For every simplification, test the answer on a row where the original and the simplified version could differ. Practise K-maps by hand until grouping is automatic, because it is in every exam.",
+    "ar": "كيف تدرس: لكل دارة جديدة اكتب جدول حقيقتها أولًا وافحص الدارة على صفين أو ثلاثة. ولكل تبسيط اختبر الجواب على صف قد يختلف فيه الأصل عن المبسّط. وتدرّب على خرائط كارنوه باليد حتى يصير التجميع تلقائيًا لأنها في كل امتحان."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Number systems and codes → give the bit patterns → used by every later topic",
+   "ar": "أنظمة العدّ والأكواد → تعطي أنماط الخانات → تُستعمل في كل المواضيع اللاحقة"
+  },
+  {
+   "en": "Signed numbers (2's complement) → need binary addition → lead to the adder/subtractor",
+   "ar": "الأعداد ذات الإشارة (متمم الاثنين) → تحتاج الجمع الثنائي → تقود إلى الجامع/الطارح"
+  },
+  {
+   "en": "Boolean algebra and gates → need AND, OR, NOT and the laws → lead to truth tables and simplification",
+   "ar": "الجبر البولي والبوابات → يحتاج AND وOR وNOT والقوانين → يقود إلى جداول الحقيقة والتبسيط"
+  },
+  {
+   "en": "Truth table → needs minterms and maxterms → leads to canonical SOP and POS",
+   "ar": "جدول الحقيقة → يحتاج الحدود الدنيا والعليا → يقود إلى SOP وPOS القانونيتين"
+  },
+  {
+   "en": "Canonical SOP/POS → need adjacency and grouping → lead to the K-map and the minimal circuit",
+   "ar": "SOP وPOS القانونيتان → تحتاجان التجاور والتجميع → تقودان إلى خريطة كارنوه والدارة الصغرى"
+  },
+  {
+   "en": "Minimal circuits → combine into adders, comparators, MUX, decoders, encoders → lead to the design procedure",
+   "ar": "الدارات الصغرى → تتجمع في جامعات ومقارنات ومجمّعات ومفكّكات ومشفّرات → تقود إلى طريقة التصميم"
+  },
+  {
+   "en": "Combinational logic + feedback → needs latches → leads to flip-flops (edge triggered)",
+   "ar": "المنطق التوافقي + التغذية الراجعة → يحتاج المزاليج → يقود إلى القلّابات (المفعّلة بالحافة)"
+  },
+  {
+   "en": "Flip-flops → need a common clock → lead to registers, shift registers and counters",
+   "ar": "القلّابات → تحتاج ساعة مشتركة → تقود إلى المسجلات ومسجلات الإزاحة والعدادات"
+  },
+  {
+   "en": "Counters and registers + combinational logic → lead to finite state machines (Mealy and Moore)",
+   "ar": "العدادات والمسجلات + المنطق التوافقي → تقود إلى آلات الحالات المنتهية (ميلي ومور)"
+  },
+  {
+   "en": "A truth table stored in memory → leads to ROM, PLA, PAL and to hardware description languages",
+   "ar": "جدول حقيقة مخزّن في ذاكرة → يقود إلى ROM وPLA وPAL ولغات وصف العتاد"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Number systems and conversions",
+    "ar": "أنظمة العدّ والتحويل بينها"
+   },
+   "idea": [
+    {
+     "en": "A digital circuit can only tell two voltages apart, so it counts with two symbols, 0 and 1; each of them is called a bit. A number system is just a way of writing quantities with a fixed set of symbols. Decimal uses ten symbols; binary uses two; octal uses eight; hexadecimal uses sixteen.",
+     "ar": "الدارة الرقمية لا تميّز إلا بين جهدين، لذلك تعدّ برمزين فقط هما 0 و1، ويسمى كل رمز منهما خانة ثنائية (bit). نظام العدّ طريقة لكتابة الكميات بمجموعة ثابتة من الرموز: العشري عشرة رموز، والثنائي رمزان، والثماني ثمانية، والست عشري ستة عشر."
+    },
+    {
+     "en": "All of them work like the decimal number you already know: the position of a digit tells how much it is worth. In 345 the 3 means three hundreds. In binary each position is worth twice the one on its right.",
+     "ar": "وكلها تعمل مثل العدد العشري الذي تعرفه: موضع الرقم يحدد قيمته. في 345 الرقم 3 يعني ثلاث مئات. وفي الثنائي كل موضع تساوي قيمته ضعف الموضع الذي على يمينه."
+    },
+    {
+     "en": "Picture a car odometer whose wheels show only 0 and 1: the count goes 0, 1, 10, 11, 100, because a wheel that passes its last digit returns to 0 and pushes the next wheel on by one.",
+     "ar": "تخيّل عدّاد المسافة في السيارة وعلى كل عجلة منه الرقمان 0 و1 فقط: يمشي العدّ 0 ثم 1 ثم 10 ثم 11 ثم 100، لأن العجلة التي تتجاوز آخر رقم لها تعود إلى 0 وتدفع العجلة المجاورة خطوة واحدة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "In base $r$ the digits are $0,\\dots,r-1$ and the number $d_{n-1}\\dots d_1d_0.d_{-1}d_{-2}$ has value $\\sum d_i r^i$. Binary $r=2$; octal $r=8$ (digits 0-7); hexadecimal $r=16$ (digits 0-9 then A=10, B=11, C=12, D=13, E=14, F=15).",
+     "ar": "في الأساس $r$ تكون الأرقام $0,\\dots,r-1$، وقيمة العدد $d_{n-1}\\dots d_1d_0.d_{-1}d_{-2}$ هي $\\sum d_i r^i$. الثنائي $r=2$، والثماني $r=8$ (الأرقام 0 إلى 7)، والست عشري $r=16$ (الأرقام 0 إلى 9 ثم A=10 وB=11 وC=12 وD=13 وE=14 وF=15)."
+    },
+    {
+     "en": "Decimal to base $r$: for the integer part divide repeatedly by $r$ and read the remainders from last to first; for the fraction part multiply repeatedly by $r$ and read the integer parts from first to last.",
+     "ar": "من العشري إلى الأساس $r$: للجزء الصحيح اقسم بالتكرار على $r$ واقرأ البواقي من الأخير إلى الأول؛ وللجزء الكسري اضرب بالتكرار في $r$ واقرأ الأجزاء الصحيحة من الأول إلى الأخير."
+    },
+    {
+     "en": "Binary to octal: group bits in threes; binary to hex: group bits in fours. Start grouping at the radix point and go outwards, padding with zeros at the far ends. Each group becomes one octal or hex digit.",
+     "ar": "من الثنائي إلى الثماني: اجمع كل ثلاث خانات؛ ومن الثنائي إلى الست عشري: اجمع كل أربع خانات. ابدأ التجميع من الفاصلة وسِر إلى الخارج، وأضف أصفارًا في الطرفين البعيدين. كل مجموعة تصبح رقمًا ثمانيًا أو ست عشريًا."
+    }
+   ],
+   "why": [
+    {
+     "en": "Hardware stores bits, but long bit strings are unreadable. Hex and octal are short labels for bit strings (one hex digit = exactly 4 bits), so engineers use them to read addresses, memory contents and codes.",
+     "ar": "العتاد يخزّن الخانات الثنائية، لكن السلاسل الطويلة منها يصعب قراءتها. الست عشري والثماني اختصار للسلاسل الثنائية (الرقم الست عشري الواحد يساوي 4 خانات بالضبط)، ولهذا يستعملهما المهندسون لقراءة العناوين ومحتويات الذاكرة والأكواد."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "(a) Convert $1101_2$ to decimal. (b) Convert $45_{10}$ to binary.",
+      "ar": "(أ) حوّل $1101_2$ إلى عشري. (ب) حوّل $45_{10}$ إلى ثنائي."
+     },
+     "steps": [
+      {
+       "en": "(a) Write the place values under the bits, from the right: $1,2,4,8$. So the bits $1,1,0,1$ (left to right) sit on $8,4,2,1$.",
+       "ar": "(أ) اكتب قيم المواضع تحت الخانات من اليمين: $1,2,4,8$. فالخانات $1,1,0,1$ من اليسار إلى اليمين تقع على $8,4,2,1$."
+      },
+      {
+       "en": "Add the place values where the bit is 1: $8+4+0+1=13$. So $1101_2=13_{10}$.",
+       "ar": "اجمع قيم المواضع التي فيها الخانة 1: $8+4+0+1=13$. إذن $1101_2=13_{10}$."
+      },
+      {
+       "en": "(b) Divide 45 by 2 and keep the remainder: $45=2\\cdot22+1$, so remainder 1.",
+       "ar": "(ب) اقسم 45 على 2 واحتفظ بالباقي: $45=2\\cdot22+1$ فالباقي 1."
+      },
+      {
+       "en": "Keep dividing the quotient: $22=2\\cdot11+0$; $11=2\\cdot5+1$; $5=2\\cdot2+1$; $2=2\\cdot1+0$; $1=2\\cdot0+1$. Stop when the quotient is 0.",
+       "ar": "استمر بقسمة الناتج: $22=2\\cdot11+0$ ثم $11=2\\cdot5+1$ ثم $5=2\\cdot2+1$ ثم $2=2\\cdot1+0$ ثم $1=2\\cdot0+1$. توقف عندما يصير الناتج 0."
+      },
+      {
+       "en": "The remainders in the order produced are $1,0,1,1,0,1$. Read them from LAST to FIRST: $101101$.",
+       "ar": "البواقي بترتيب ظهورها هي $1,0,1,1,0,1$. اقرأها من الأخير إلى الأول: $101101$."
+      },
+      {
+       "en": "Check: $32+8+4+1=45$. So $45_{10}=101101_2$.",
+       "ar": "تحقق: $32+8+4+1=45$. إذن $45_{10}=101101_2$."
+      }
+     ],
+     "ans": {
+      "en": "(a) $13$. (b) $101101_2$.",
+      "ar": "(أ) $13$. (ب) $101101_2$."
+     }
+    },
+    {
+     "q": {
+      "en": "Exam style: convert $45.6875_{10}$ to binary, then to hexadecimal and to octal.",
+      "ar": "بنمط الامتحان: حوّل $45.6875_{10}$ إلى ثنائي، ثم إلى ست عشري وإلى ثماني."
+     },
+     "steps": [
+      {
+       "en": "Integer part: from the previous example $45_{10}=101101_2$.",
+       "ar": "الجزء الصحيح: من المثال السابق $45_{10}=101101_2$."
+      },
+      {
+       "en": "Fraction part: multiply by 2 and take the integer part each time. $0.6875\\times2=1.375$ gives bit 1; keep $0.375$.",
+       "ar": "الجزء الكسري: اضرب في 2 وخذ الجزء الصحيح كل مرة. $0.6875\\times2=1.375$ يعطي الخانة 1 ونكمل بـ $0.375$."
+      },
+      {
+       "en": "$0.375\\times2=0.75$ gives 0; $0.75\\times2=1.5$ gives 1; $0.5\\times2=1.0$ gives 1 and the fraction is now 0, so we stop. Read first to last: $0.1011$.",
+       "ar": "$0.375\\times2=0.75$ يعطي 0؛ $0.75\\times2=1.5$ يعطي 1؛ $0.5\\times2=1.0$ يعطي 1 ويصير الكسر 0 فنتوقف. نقرأ من الأول إلى الأخير: $0.1011$."
+      },
+      {
+       "en": "So $45.6875_{10}=101101.1011_2$.",
+       "ar": "إذن $45.6875_{10}=101101.1011_2$."
+      },
+      {
+       "en": "Hex: group by 4 from the point, padding with zeros: $0010\\;1101\\;.\\;1011$. These are $2,\\ D,\\ .\\ B$, so the result is $2D.B_{16}$.",
+       "ar": "الست عشري: نجمع كل 4 خانات من الفاصلة ونضيف أصفارًا: $0010\\;1101\\;.\\;1011$. وهذه تساوي $2,\\ D,\\ .\\ B$ فالناتج $2D.B_{16}$."
+      },
+      {
+       "en": "Octal: group by 3: $101\\;101\\;.\\;101\\;100$ (we padded the last group with a zero). These are $5,5,.5,4$, so the result is $55.54_8$.",
+       "ar": "الثماني: نجمع كل 3 خانات: $101\\;101\\;.\\;101\\;100$ (أضفنا صفرًا في المجموعة الأخيرة). وهذه $5,5,.5,4$ فالناتج $55.54_8$."
+      },
+      {
+       "en": "Check the hex: $2\\cdot16+13+11/16=45.6875$. Correct.",
+       "ar": "تحقق من الست عشري: $2\\cdot16+13+11/16=45.6875$. صحيح."
+      }
+     ],
+     "ans": {
+      "en": "$101101.1011_2=2D.B_{16}=55.54_8$.",
+      "ar": "إذن $101101.1011_2=2D.B_{16}=55.54_8$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Writing the remainders in the order they appear: for 13 they are $1,0,1,1$, so the student writes $1011$.",
+      "ar": "كتابة البواقي بترتيب ظهورها: للعدد 13 تظهر $1,0,1,1$ فيكتب الطالب $1011$."
+     },
+     "cause": {
+      "en": "We write the first remainder first, as in normal reading order.",
+      "ar": "لأننا اعتدنا أن نكتب ما نحصل عليه أولًا في البداية."
+     },
+     "right": {
+      "en": "The first remainder is the least significant bit (the rightmost). Read the list from the last remainder back to the first: $13\\to1101$.",
+      "ar": "أول باقٍ هو الخانة الأقل أهمية (أقصى اليمين). اقرأ القائمة من الباقي الأخير إلى الأول: $13\\to1101$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Grouping $1101101_2$ in threes from the left: $110\\;110\\;1$.",
+      "ar": "تجميع $1101101_2$ كل ثلاث خانات من اليسار: $110\\;110\\;1$."
+     },
+     "cause": {
+      "en": "We read left to right, so we start grouping there.",
+      "ar": "لأننا نقرأ من اليسار إلى اليمين فنبدأ التجميع من هناك."
+     },
+     "right": {
+      "en": "Start at the radix point (for an integer, the right end): $001\\;101\\;101=155_8$. Zeros are added on the left, where they do not change the value.",
+      "ar": "ابدأ من الفاصلة (وفي العدد الصحيح من أقصى اليمين): $001\\;101\\;101=155_8$. تُضاف الأصفار على اليسار حيث لا تغيّر القيمة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing $10_{16}$ as ten.",
+      "ar": "اعتبار $10_{16}$ يساوي عشرة."
+     },
+     "cause": {
+      "en": "The symbols 1 and 0 look like the decimal ten.",
+      "ar": "لأن الرمزين 1 و0 يبدوان كالعشرة العشرية."
+     },
+     "right": {
+      "en": "In base 16 the string $10$ means $1\\cdot16+0=16$. Ten is the single digit A. Always say the base of a number.",
+      "ar": "في الأساس 16 العدد $10$ يعني $1\\cdot16+0=16$. أما العشرة فهي الرقم الواحد A. اذكر دائمًا أساس العدد."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Binary arithmetic, signed numbers and codes",
+    "ar": "الحساب الثنائي والأعداد ذات الإشارة والأكواد"
+   },
+   "idea": [
+    {
+     "en": "Binary addition works like decimal addition, column by column with a carry, except that 1+1 already makes a carry, because 2 is written 10. A computer has a fixed number of bits, say 4 or 8, so every result must fit in them.",
+     "ar": "الجمع الثنائي مثل الجمع العشري: عمودًا عمودًا مع حمل (carry)، لكن 1+1 تعطي حملًا فورًا لأن العدد 2 يُكتب 10. وللحاسب عدد ثابت من الخانات مثل 4 أو 8، فيجب أن تتسع النتيجة فيها."
+    },
+    {
+     "en": "To store negative numbers we need a rule for the sign. The best rule is 2's complement: it lets the SAME adder circuit add and subtract. Besides plain binary there are codes made for special jobs: BCD for decimal digits, Gray code for position sensors, parity for error detection.",
+     "ar": "لتخزين الأعداد ذات الإشارة (signed numbers) أي الموجبة والسالبة نحتاج قاعدة للإشارة، وأفضلها متمم الاثنين (2's complement) لأنه يتيح لنفس دارة الجمع أن تجمع وتطرح. وإلى جانب الثنائي العادي توجد أكواد لأغراض خاصة: BCD للأرقام العشرية، وكود غراي لحساسات الموضع، وخانة التكافؤ (parity) لكشف الخطأ."
+    },
+    {
+     "en": "Picture a car odometer turned backwards: one step back from 0000 shows 1111. In 2's complement the pattern 1111 is exactly the number -1, which is why the same adder can handle negative numbers. (The picture works because the counter has a fixed number of wheels.)",
+     "ar": "تخيّل عدّاد المسافة وهو يرجع إلى الوراء: خطوة واحدة إلى الخلف من 0000 تعطي 1111. وفي متمم الاثنين النمط 1111 هو العدد $-1$ بالضبط، ولهذا تستطيع دارة الجمع نفسها أن تتعامل مع الأعداد السالبة. (ينجح التشبيه لأن للعدّاد عددًا ثابتًا من العجلات.)"
+    }
+   ],
+   "rule": [
+    {
+     "en": "Addition rules per column: $0+0=0$, $0+1=1$, $1+1=10$ (sum 0, carry 1), $1+1+1=11$ (sum 1, carry 1). For $n$ bits (unsigned numbers run from 0 to $2^n-1$): sign-magnitude and 1's complement cover $-(2^{n-1}-1)$ to $2^{n-1}-1$ (two zeros); 2's complement covers $-2^{n-1}$ to $2^{n-1}-1$ (one zero).",
+     "ar": "قواعد الجمع في العمود: $0+0=0$ و$0+1=1$ و$1+1=10$ (المجموع 0 والحمل 1) و$1+1+1=11$ (المجموع 1 والحمل 1). لعدد $n$ من الخانات (والأعداد بلا إشارة من 0 إلى $2^n-1$): مقدار وإشارة ومتمم الواحد يغطيان من $-(2^{n-1}-1)$ إلى $2^{n-1}-1$ (صفران)، ومتمم الاثنين يغطي من $-2^{n-1}$ إلى $2^{n-1}-1$ (صفر واحد)."
+    },
+    {
+     "en": "Negative of $x$: sign-magnitude: flip the sign bit. 1's complement: flip every bit. 2's complement: flip every bit and add 1 (shortcut: copy bits from the right up to and including the first 1, flip the rest). Subtraction: $A-B=A+(\\text{2's complement of }B)$ and the final carry-out is discarded.",
+     "ar": "سالب العدد $x$: في المقدار والإشارة نقلب خانة الإشارة. في متمم الواحد نقلب كل الخانات. في متمم الاثنين نقلب كل الخانات ونضيف 1 (اختصار: انسخ الخانات من اليمين حتى أول 1 وبعده، ثم اقلب الباقي). الطرح: نجمع إلى $A$ متمم الاثنين للعدد $B$ أي $A-B=A+B'+1$ ونُهمل الحمل الخارج الأخير."
+    },
+    {
+     "en": "Overflow in 2's complement happens when the true result does not fit: two numbers of the same sign give a result of the opposite sign. Equivalent test: carry INTO the sign bit differs from carry OUT of it. When adding, numbers of opposite signs never overflow. To widen a number, copy the sign bit to the left (sign extension).",
+     "ar": "الفيضان (overflow) في متمم الاثنين يحدث عندما لا تتسع النتيجة الحقيقية: عددان بنفس الإشارة يعطيان نتيجة بإشارة معاكسة. اختبار مكافئ: الحمل الداخل إلى خانة الإشارة يختلف عن الحمل الخارج منها. وعند الجمع لا يفيض عددان مختلفا الإشارة أبدًا. ولتوسيع عدد انسخ خانة الإشارة إلى اليسار."
+    },
+    {
+     "en": "BCD: each decimal digit is its own 4 bits (59 is $0101\\;1001$); codes 1010 to 1111 are unused. Gray code: neighbouring numbers differ in exactly one bit; $g=b\\oplus(b\\gg1)$. Even parity: add a bit so the total number of 1s is even; it detects any single-bit error (in fact any odd number of flipped bits) but not two flipped bits.",
+     "ar": "BCD: كل رقم عشري يأخذ 4 خانات خاصة به (العدد 59 هو $0101\\;1001$)، والرموز 1010 إلى 1111 غير مستعملة. كود غراي: العددان المتجاوران يختلفان في خانة واحدة فقط؛ $g=b\\oplus(b\\gg1)$. التكافؤ الزوجي (even parity): نضيف خانة لكي يكون عدد الآحاد زوجيًا؛ ويكشف أي خطأ في خانة واحدة (بل أي عدد فردي من الخانات المقلوبة) ولا يكشف انقلاب خانتين."
+    }
+   ],
+   "why": [
+    {
+     "en": "2's complement is used in practically every processor because subtraction needs no new hardware: invert and add one. Overflow checking is essential, since the circuit never complains: it silently returns a wrong answer.",
+     "ar": "متمم الاثنين مستعمل في كل المعالجات تقريبًا لأن الطرح لا يحتاج عتادًا جديدًا: اقلب وأضف واحدًا. وفحص الفيضان ضروري لأن الدارة لا تشتكي: هي تعطي جوابًا خاطئًا بصمت."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Using 4-bit 2's complement, compute $7-5$ and $5-7$.",
+      "ar": "باستعمال متمم الاثنين بأربع خانات احسب $7-5$ و$5-7$."
+     },
+     "steps": [
+      {
+       "en": "Write the numbers: $7=0111$, $5=0101$.",
+       "ar": "نكتب الأعداد: $7=0111$ و$5=0101$."
+      },
+      {
+       "en": "Find $-5$: flip $0101$ to $1010$, add 1: $1011$. So $-5=1011$.",
+       "ar": "نجد $-5$: نقلب $0101$ فتصير $1010$ ثم نضيف 1 فتصير $1011$. إذن $-5=1011$."
+      },
+      {
+       "en": "$7-5=0111+1011=1\\,0010$. Drop the carry-out (the leftmost 1): the 4-bit result is $0010=2$. Correct.",
+       "ar": "$7-5=0111+1011=1\\,0010$. نهمل الحمل الخارج (الواحد الأيسر) فتكون النتيجة $0010=2$. صحيح."
+      },
+      {
+       "en": "Find $-7$: flip $0111$ to $1000$, add 1: $1001$.",
+       "ar": "نجد $-7$: نقلب $0111$ فتصير $1000$ ثم نضيف 1 فتصير $1001$."
+      },
+      {
+       "en": "$5-7=0101+1001=1110$ with no carry-out. The sign bit is 1, so the result is negative: flip $1110\\to0001$, add 1 $\\to0010$, so the value is $-2$. Correct.",
+       "ar": "$5-7=0101+1001=1110$ دون حمل خارج. خانة الإشارة 1 فالنتيجة سالبة: نقلب $1110\\to0001$ ونضيف 1 فتصير $0010$ أي القيمة $-2$. صحيح."
+      }
+     ],
+     "ans": {
+      "en": "$7-5=0010$ (that is $+2$) and $5-7=1110$ (that is $-2$).",
+      "ar": "$7-5=0010$ (أي $+2$) و$5-7=1110$ (أي $-2$)."
+     }
+    },
+    {
+     "q": {
+      "en": "Exam style: (a) write $-25$ in 8-bit sign-magnitude, 1's complement and 2's complement. (b) Add $100+50$ in 8-bit 2's complement and decide whether overflow occurs.",
+      "ar": "بنمط الامتحان: (أ) اكتب $-25$ بثماني خانات في المقدار والإشارة ومتمم الواحد ومتمم الاثنين. (ب) اجمع $100+50$ بمتمم الاثنين وثماني خانات وحدد هل حدث فيضان."
+     },
+     "steps": [
+      {
+       "en": "(a) $25=00011001$ in 8 bits (since $16+8+1=25$).",
+       "ar": "(أ) $25=00011001$ بثماني خانات (لأن $16+8+1=25$)."
+      },
+      {
+       "en": "Sign-magnitude: only the sign bit changes: $10011001$.",
+       "ar": "المقدار والإشارة: تتغير خانة الإشارة فقط: $10011001$."
+      },
+      {
+       "en": "1's complement: flip every bit of $00011001$: $11100110$.",
+       "ar": "متمم الواحد: نقلب كل خانات $00011001$: $11100110$."
+      },
+      {
+       "en": "2's complement: add 1 to the 1's complement: $11100110+1=11100111$. Check: $231-256=-25$.",
+       "ar": "متمم الاثنين: نضيف 1 إلى متمم الواحد: $11100110+1=11100111$. تحقق: $231-256=-25$."
+      },
+      {
+       "en": "(b) $100=01100100$ and $50=00110010$. Add: $01100100+00110010=10010110$.",
+       "ar": "(ب) $100=01100100$ و$50=00110010$. نجمع: $01100100+00110010=10010110$."
+      },
+      {
+       "en": "Both operands are positive but the sum has sign bit 1, so it reads as negative ($-106$). The true sum 150 is larger than 127: overflow.",
+       "ar": "العددان موجبان لكن المجموع خانة إشارته 1 فيُقرأ سالبًا ($-106$). المجموع الحقيقي 150 أكبر من 127: يوجد فيضان."
+      },
+      {
+       "en": "Confirm with carries: carry into the sign bit is 1, carry out of it is 0. They differ, so overflow.",
+       "ar": "تأكيد بالحمل: الحمل الداخل إلى خانة الإشارة 1 والخارج منها 0. هما مختلفان فيوجد فيضان."
+      }
+     ],
+     "ans": {
+      "en": "(a) $10011001$, $11100110$, $11100111$. (b) $10010110$, overflow (150 does not fit in 8 bits, range is up to 127).",
+      "ar": "(أ) $10011001$ و$11100110$ و$11100111$. (ب) $10010110$ مع فيضان (150 لا تتسع في 8 خانات والمدى حتى 127)."
+     }
+    },
+    {
+     "q": {
+      "en": "Add the BCD numbers 27 and 35, convert $1011$ to Gray code, and give the even-parity bit for the data $1011001$.",
+      "ar": "اجمع العددين 27 و35 بصيغة BCD، وحوّل $1011$ إلى كود غراي، وأعطِ بت التكافؤ الزوجي للبيانات $1011001$."
+     },
+     "steps": [
+      {
+       "en": "$27=0010\\;0111$ and $35=0011\\;0101$ in BCD.",
+       "ar": "في BCD: $27=0010\\;0111$ و$35=0011\\;0101$."
+      },
+      {
+       "en": "Low digit: $0111+0101=1100$, which is 12, not a valid BCD digit. Add $0110$ (6): $1100+0110=1\\,0010$. Digit $0010=2$, carry 1.",
+       "ar": "الرقم الأدنى: $0111+0101=1100$ أي 12 وهو رمز BCD غير صالح. نضيف $0110$ (أي 6): $1100+0110=1\\,0010$. الرقم $0010=2$ والحمل 1."
+      },
+      {
+       "en": "High digit: $0010+0011+1(\\text{carry})=0110=6$, already valid. Result $0110\\;0010=62$.",
+       "ar": "الرقم الأعلى: $0010+0011+1=0110=6$ (الواحد الأخير هو الحمل) وهو صالح. النتيجة $0110\\;0010=62$."
+      },
+      {
+       "en": "Gray: keep the first bit, then XOR each bit with the bit before it. $1011\\to1,\\ 1\\oplus0=1,\\ 0\\oplus1=1,\\ 1\\oplus1=0$, giving $1110$.",
+       "ar": "غراي: نبقي الخانة الأولى ثم نجري XOR بين كل خانة والتي قبلها. $1011\\to1,\\ 1\\oplus0=1,\\ 0\\oplus1=1,\\ 1\\oplus1=0$ فيكون $1110$."
+      },
+      {
+       "en": "Parity: $1011001$ has four 1s, which is already even, so the even-parity bit is 0 (odd parity would need 1).",
+       "ar": "التكافؤ: $1011001$ فيها أربعة آحاد وهذا زوجي أصلًا، فبت التكافؤ الزوجي هو 0 (والفردي يحتاج 1)."
+      }
+     ],
+     "ans": {
+      "en": "BCD sum $0110\\;0010$ (62); Gray $1110$; even-parity bit 0.",
+      "ar": "مجموع BCD هو $0110\\;0010$ (أي 62)؛ غراي $1110$؛ بت التكافؤ الزوجي 0."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Forgetting to discard the carry-out in 2's complement subtraction, so $7-5$ looks like $10010$.",
+      "ar": "نسيان إهمال الحمل الخارج في الطرح بمتمم الاثنين فيبدو $7-5$ كأنه $10010$."
+     },
+     "cause": {
+      "en": "In ordinary addition we never throw a carry away.",
+      "ar": "في الجمع العادي لا نرمي الحمل أبدًا."
+     },
+     "right": {
+      "en": "The register has only 4 bits, so the fifth bit does not exist. The 4-bit answer $0010$ is right.",
+      "ar": "المسجل فيه 4 خانات فقط، فالخانة الخامسة غير موجودة. الجواب بأربع خانات $0010$ صحيح."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Saying that $0101+0100=1001$ is $-7$ and accepting it.",
+      "ar": "قبول أن $0101+0100=1001$ تساوي $-7$ دون اعتراض."
+     },
+     "cause": {
+      "en": "We trust the adder output and forget that 4 bits only reach $+7$.",
+      "ar": "نثق بمخرج الجامع وننسى أن 4 خانات لا تتجاوز $+7$."
+     },
+     "right": {
+      "en": "$5+4=9>7$ does not fit. Two positives gave a negative-looking result, so overflow occurred and the result is invalid.",
+      "ar": "$5+4=9>7$ لا تتسع. موجبان أعطيا نتيجة تبدو سالبة فهذا فيضان والنتيجة غير صالحة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Adding BCD digits as plain binary: $0111+0101=1100$ and writing 12 as a digit.",
+      "ar": "جمع أرقام BCD كثنائي عادي: $0111+0101=1100$ وكتابة 12 كرقم."
+     },
+     "cause": {
+      "en": "The 4-bit sum is a valid binary number, so it looks fine.",
+      "ar": "المجموع ذو 4 خانات عدد ثنائي صالح فيبدو سليمًا."
+     },
+     "right": {
+      "en": "A BCD digit must be 0 to 9. If the sum exceeds 9 (or makes a carry), add $0110$ to skip the six unused codes.",
+      "ar": "رقم BCD يجب أن يكون من 0 إلى 9. إذا زاد المجموع على 9 (أو نتج حمل) نضيف $0110$ لنتخطى الرموز الستة غير المستعملة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Boolean algebra and logic gates",
+    "ar": "الجبر البولي والبوابات المنطقية"
+   },
+   "idea": [
+    {
+     "en": "A Boolean variable has only two values, 0 and 1 (false and true, off and on). Three basic operations are enough: AND (both must be 1), OR (at least one is 1) and NOT (flip). A logic gate is a small circuit that performs one of these operations.",
+     "ar": "المتغير البولي (Boolean variable) له قيمتان فقط: 0 و1 (خطأ وصواب، إطفاء وتشغيل). تكفي ثلاث عمليات أساسية: AND (يجب أن يكون الاثنان 1) وOR (يكفي أن يكون أحدهما 1) وNOT (القلب). والبوابة المنطقية دارة صغيرة تنفذ إحدى هذه العمليات."
+    },
+    {
+     "en": "Boolean algebra is ordinary algebra in which every variable can only be 0 or 1. Its laws let us rewrite a circuit into an equal but smaller one, which saves parts, money and power. Analogy: AND is two switches in series, OR is two switches in parallel (the analogy stops at NOT, which needs an inverting switch).",
+     "ar": "الجبر البولي جبر عادي لكن كل متغير فيه لا يأخذ إلا القيمتين 0 و1. وقوانينه تسمح بإعادة كتابة الدارة إلى دارة مساوية وأصغر، فنوفّر القطع والمال والطاقة. تشبيه: AND مفتاحان على التوالي، وOR مفتاحان على التوازي (ويتوقف التشبيه عند NOT لأنه يحتاج مفتاحًا عاكسًا)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Operations: $AB$ is AND, $A+B$ is OR, $A'$ is NOT, $A\\oplus B=A'B+AB'$ is XOR (1 when inputs differ), NAND $=(AB)'$, NOR $=(A+B)'$, XNOR $=(A\\oplus B)'$ (1 when inputs are equal). Note: $+$ means OR here, not addition.",
+     "ar": "العمليات: $AB$ تعني AND، و$A+B$ تعني OR، و$A'$ تعني NOT، و$A\\oplus B=A'B+AB'$ هي XOR (تساوي 1 عندما يختلف المدخلان)، وNAND $=(AB)'$ وNOR $=(A+B)'$ وXNOR $=(A\\oplus B)'$ (تساوي 1 عندما يتساوى المدخلان). انتبه: الإشارة $+$ هنا تعني OR وليست جمعًا."
+    },
+    {
+     "en": "Laws: $A+0=A$, $A\\cdot1=A$, $A+1=1$, $A\\cdot0=0$, $A+A=A$, $AA=A$, $A+A'=1$, $AA'=0$, $(A')'=A$. Distributive: $A(B+C)=AB+AC$ and also $A+BC=(A+B)(A+C)$. Absorption: $A+AB=A$, $A(A+B)=A$. Also $A+A'B=A+B$. Consensus: $AB+A'C+BC=AB+A'C$.",
+     "ar": "القوانين: $A+0=A$ و$A\\cdot1=A$ و$A+1=1$ و$A\\cdot0=0$ و$A+A=A$ و$AA=A$ و$A+A'=1$ و$AA'=0$ و$(A')'=A$. التوزيع: $A(B+C)=AB+AC$ وكذلك $A+BC=(A+B)(A+C)$. الامتصاص: $A+AB=A$ و$A(A+B)=A$. وأيضًا $A+A'B=A+B$. الإجماع: $AB+A'C+BC=AB+A'C$."
+    },
+    {
+     "en": "De Morgan: $(A+B)'=A'B'$ and $(AB)'=A'+B'$. To complement any expression, swap AND with OR and complement every variable. Duality: swapping AND with OR and 0 with 1 in a true law gives another true law. NAND alone, or NOR alone, can build every function (universal gates).",
+     "ar": "دي مورغان: $(A+B)'=A'B'$ و$(AB)'=A'+B'$. ولإيجاد متمم أي عبارة نبدّل AND مع OR ونعكس كل متغير. الثنائية (duality): تبديل AND مع OR و0 مع 1 في قانون صحيح يعطي قانونًا صحيحًا آخر. وتكفي NAND وحدها أو NOR وحدها لبناء أي دالة (بوابات شاملة)."
+    },
+    {
+     "en": "NAND-only building: $A'=(AA)'$ (tie both inputs together); $AB=((AB)')'$; $A+B=(A'B')'$ = NAND of the two inverted inputs. Any SOP expression becomes a two-level NAND-NAND circuit.",
+     "ar": "البناء بـ NAND فقط: $A'=(AA)'$ (نوصل المدخلين معًا)؛ $AB=((AB)')'$؛ $A+B=(A'B')'$ أي NAND لمدخلين معكوسين. وأي عبارة SOP تصبح دارة من مستويين NAND-NAND."
+    }
+   ],
+   "why": [
+    {
+     "en": "Every digital circuit is a Boolean expression in hardware. Simplifying the expression removes gates, and NAND/NOR are the cheapest gates to make, so real circuits are often built with only one of them.",
+     "ar": "كل دارة رقمية هي عبارة بولية منفّذة بالعتاد. وتبسيط العبارة يحذف بوابات، وبوابتا NAND وNOR أرخص البوابات صنعًا، لذلك كثيرًا ما تُبنى الدارات الحقيقية بنوع واحد منهما."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Simplify $F=AB+AB'$.",
+      "ar": "بسّط $F=AB+AB'$."
+     },
+     "steps": [
+      {
+       "en": "Both terms contain $A$. Factor it out using the distributive law: $F=A(B+B')$.",
+       "ar": "في الحدّين العامل $A$. نُخرجه بقانون التوزيع: $F=A(B+B')$."
+      },
+      {
+       "en": "A variable ORed with its own complement is always 1: $B+B'=1$.",
+       "ar": "المتغير مع متممه بعملية OR يعطي دائمًا 1: $B+B'=1$."
+      },
+      {
+       "en": "So $F=A\\cdot1=A$.",
+       "ar": "إذن $F=A\\cdot1=A$."
+      },
+      {
+       "en": "Meaning: the output does not depend on $B$ at all, so the circuit is just a wire from $A$.",
+       "ar": "المعنى: المخرج لا يعتمد على $B$ أبدًا، فالدارة مجرد سلك من $A$."
+      }
+     ],
+     "ans": {
+      "en": "$F=A$.",
+      "ar": "إذن $F=A$."
+     }
+    },
+    {
+     "q": {
+      "en": "Prove the consensus law $AB+A'C+BC=AB+A'C$ using algebra.",
+      "ar": "أثبت بالجبر قانون الإجماع $AB+A'C+BC=AB+A'C$."
+     },
+     "steps": [
+      {
+       "en": "Multiply the extra term by $(A+A')=1$: $BC=BC(A+A')=ABC+A'BC$.",
+       "ar": "نضرب الحد الزائد في $(A+A')=1$: $BC=BC(A+A')=ABC+A'BC$."
+      },
+      {
+       "en": "The left side is now $AB+A'C+ABC+A'BC$.",
+       "ar": "يصير الطرف الأيسر $AB+A'C+ABC+A'BC$."
+      },
+      {
+       "en": "Absorption: $AB+ABC=AB(1+C)=AB$.",
+       "ar": "الامتصاص: $AB+ABC=AB(1+C)=AB$."
+      },
+      {
+       "en": "Absorption again: $A'C+A'BC=A'C(1+B)=A'C$.",
+       "ar": "الامتصاص مرة أخرى: $A'C+A'BC=A'C(1+B)=A'C$."
+      },
+      {
+       "en": "What remains is $AB+A'C$, so the term $BC$ was redundant.",
+       "ar": "يبقى $AB+A'C$ إذن الحد $BC$ كان زائدًا."
+      }
+     ],
+     "ans": {
+      "en": "Both sides equal $AB+A'C$ (checked on all 8 input rows as well).",
+      "ar": "الطرفان يساويان $AB+A'C$ (وتم التحقق على الصفوف الثمانية للمدخلات أيضًا)."
+     }
+    },
+    {
+     "q": {
+      "en": "Exam style: (a) Find the complement of $F=A(B'+C)$. (b) Draw $F=AB+CD$ using NAND gates only, described in words.",
+      "ar": "بنمط الامتحان: (أ) أوجد متمم $F=A(B'+C)$. (ب) صِف دارة $F=AB+CD$ باستعمال بوابات NAND فقط."
+     },
+     "steps": [
+      {
+       "en": "(a) Apply De Morgan to the outer AND: $F'=A'+(B'+C)'$.",
+       "ar": "(أ) نطبق دي مورغان على AND الخارجية: $F'=A'+(B'+C)'$."
+      },
+      {
+       "en": "Apply De Morgan to the inner OR: $(B'+C)'=B''C'=BC'$.",
+       "ar": "نطبق دي مورغان على OR الداخلية: $(B'+C)'=B''C'=BC'$."
+      },
+      {
+       "en": "So $F'=A'+BC'$. (Checked on all 8 rows: it is the opposite of $F$ in every row.)",
+       "ar": "إذن $F'=A'+BC'$. (تم التحقق على الصفوف الثمانية: هو عكس $F$ في كل صف.)"
+      },
+      {
+       "en": "(b) Double complement: $F=AB+CD=((AB+CD)')'=((AB)'\\,(CD)')'$.",
+       "ar": "(ب) المتمم المزدوج: $F=AB+CD=((AB+CD)')'=((AB)'\\,(CD)')'$."
+      },
+      {
+       "en": "Read this as gates: gate 1 is NAND of $A,B$; gate 2 is NAND of $C,D$; gate 3 is NAND of the outputs of gates 1 and 2.",
+       "ar": "نقرأها كبوابات: البوابة 1 هي NAND للمدخلين $A,B$؛ والبوابة 2 هي NAND للمدخلين $C,D$؛ والبوابة 3 هي NAND لمخرجي البوابتين 1 و2."
+      },
+      {
+       "en": "So the circuit has three 2-input NAND gates and the output of gate 3 is $F$.",
+       "ar": "إذن الدارة ثلاث بوابات NAND بمدخلين، ومخرج البوابة 3 هو $F$."
+      }
+     ],
+     "ans": {
+      "en": "(a) $F'=A'+BC'$. (b) Three 2-input NANDs: NAND($A,B$), NAND($C,D$), then NAND of those two.",
+      "ar": "(أ) $F'=A'+BC'$. (ب) ثلاث بوابات NAND: NAND($A,B$) وNAND($C,D$) ثم NAND لمخرجيهما."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "$(A+B)'=A'+B'$.",
+      "ar": "كتابة $(A+B)'=A'+B'$."
+     },
+     "cause": {
+      "en": "We just push the prime inside and forget that the operator changes.",
+      "ar": "ندخل علامة المتمم إلى الداخل وننسى أن العملية تتغير."
+     },
+     "right": {
+      "en": "The operator must flip: $(A+B)'=A'B'$. Test with $A=1,B=0$: left side $=0$, wrong version $=0+1=1$.",
+      "ar": "يجب أن تنقلب العملية: $(A+B)'=A'B'$. جرّب $A=1,B=0$: الطرف الأيسر $=0$ والصيغة الخاطئة $=0+1=1$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "$A+A'B=A$.",
+      "ar": "كتابة $A+A'B=A$."
+     },
+     "cause": {
+      "en": "It looks like the absorption law $A+AB=A$.",
+      "ar": "لأنها تشبه قانون الامتصاص $A+AB=A$."
+     },
+     "right": {
+      "en": "Absorption needs $AB$, not $A'B$. The correct result is $A+A'B=A+B$ (check $A=0,B=1$: left side is 1, so it is not $A$).",
+      "ar": "الامتصاص يحتاج $AB$ وليس $A'B$. الناتج الصحيح $A+A'B=A+B$ (جرّب $A=0,B=1$: الطرف الأيسر 1 فليس $A$)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Treating NAND as associative: $(A\\ \\mathrm{NAND}\\ B)\\ \\mathrm{NAND}\\ C=A\\ \\mathrm{NAND}\\ (B\\ \\mathrm{NAND}\\ C)$.",
+      "ar": "اعتبار NAND عملية تجميعية: $(A\\ \\mathrm{NAND}\\ B)\\ \\mathrm{NAND}\\ C=A\\ \\mathrm{NAND}\\ (B\\ \\mathrm{NAND}\\ C)$."
+     },
+     "cause": {
+      "en": "AND and OR are associative, so we assume the same for their complements.",
+      "ar": "AND وOR تجميعيتان فنفترض الشيء نفسه لمتمميهما."
+     },
+     "right": {
+      "en": "NAND and NOR are not associative. A 3-input NAND is $(ABC)'$, not two chained 2-input NANDs.",
+      "ar": "NAND وNOR ليستا تجميعيتين. بوابة NAND بثلاثة مدخلات هي $(ABC)'$ وليست بوابتين متتاليتين بمدخلين."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Representing a Boolean function: truth table, SOP and POS",
+    "ar": "تمثيل الدالة البولية: جدول الحقيقة وSOP وPOS"
+   },
+   "idea": [
+    {
+     "en": "A truth table lists the output for every input combination; with $n$ inputs it has $2^n$ rows. It is the complete, unambiguous description of what a circuit does. From the table we can always write an expression, and from the expression a gate diagram.",
+     "ar": "جدول الحقيقة (truth table) يسرد المخرج لكل تركيبة من المدخلات؛ ولـ $n$ مدخلًا فيه $2^n$ صفًا. وهو الوصف الكامل غير الملتبس لما تفعله الدارة. ومن الجدول نكتب دائمًا عبارة، ومن العبارة مخطط البوابات."
+    },
+    {
+     "en": "There are two standard ways. Sum of products (SOP): for each row where the output is 1, write an AND term that is true only in that row, then OR the terms together. Product of sums (POS): for each row where the output is 0, write an OR term that is false only in that row, then AND them together.",
+     "ar": "توجد طريقتان قياسيتان. مجموع حواصل الضرب (SOP): لكل صف مخرجه 1 نكتب حد AND لا يصدق إلا في ذلك الصف، ثم نجمع الحدود بـ OR. وحاصل ضرب المجاميع (POS): لكل صف مخرجه 0 نكتب حد OR لا يكذب إلا في ذلك الصف، ثم نضرب الحدود بـ AND."
+    },
+    {
+     "en": "Everyday picture: a table that lists every possible vote of three friends and the group decision for each vote. Nothing is hidden, so if the table is right the circuit built from it is right.",
+     "ar": "صورة من الحياة: جدول يسرد كل تصويت ممكن لثلاثة أصدقاء وقرار المجموعة لكل تصويت. لا شيء مخفي في الجدول، فإذا كان صحيحًا كانت الدارة المبنية منه صحيحة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Row number $i$ is the binary number formed by the inputs (first variable is the most significant bit). Minterm $m_i$: AND of all variables, a variable is written plain if its bit is 1 and complemented if 0. Maxterm $M_i$: OR of all variables, written plain if its bit is 0 and complemented if 1. So $M_i=m_i'$.",
+     "ar": "رقم الصف $i$ هو العدد الثنائي المكوّن من المدخلات (المتغير الأول هو الخانة الأعلى). الحد الأدنى (minterm) $m_i$: AND لكل المتغيرات، يُكتب المتغير عاديًا إذا كانت خانته 1 ومتممًا إذا كانت 0. الحد الأعلى (maxterm) $M_i$: OR لكل المتغيرات، يُكتب عاديًا إذا كانت خانته 0 ومتممًا إذا كانت 1. إذن $M_i=m_i'$."
+    },
+    {
+     "en": "Canonical SOP: $F=\\sum m(\\ldots)$ listing the rows where $F=1$. Canonical POS: $F=\\prod M(\\ldots)$ listing the rows where $F=0$. Both describe the same function, and the two index lists together contain every row number exactly once. A function of $n$ variables can be one of $2^{2^n}$ different functions.",
+     "ar": "الصيغة القانونية SOP: $F=\\sum m(\\ldots)$ بذكر الصفوف التي فيها $F=1$. والصيغة القانونية POS: $F=\\prod M(\\ldots)$ بذكر الصفوف التي فيها $F=0$. كلتاهما تصفان الدالة نفسها، وقائمتا الأرقام معًا تحتويان كل رقم صف مرة واحدة. ولدالة من $n$ متغيرًا يوجد $2^{2^n}$ دالة مختلفة."
+    },
+    {
+     "en": "To convert an expression to canonical form, multiply every term that lacks a variable by $(X+X')$ for each missing variable $X$, expand, and remove repeated terms.",
+     "ar": "لتحويل عبارة إلى الصيغة القانونية نضرب كل حد ينقصه متغير في $(X+X')$ لكل متغير ناقص $X$، ثم نفك الأقواس ونحذف الحدود المكررة."
+    }
+   ],
+   "why": [
+    {
+     "en": "The truth table is how a specification is first written, and the canonical forms are the mechanical bridge to a circuit. They are not minimal, so the next topic shows how to shrink them.",
+     "ar": "جدول الحقيقة هو الطريقة الأولى لكتابة المواصفات، والصيغ القانونية هي الجسر الآلي إلى الدارة. وهي ليست الأصغر، لذلك يبيّن الموضوع التالي كيف نصغّرها."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Warm-up: $F(A,B)=1$ exactly when $A$ and $B$ are different. Write the truth table, the canonical SOP and the canonical POS.",
+      "ar": "تمهيد: $F(A,B)=1$ تمامًا عندما يختلف $A$ عن $B$. اكتب جدول الحقيقة وصيغتي SOP وPOS القانونيتين."
+     },
+     "steps": [
+      {
+       "en": "Two inputs give $2^2=4$ rows, numbered by the binary number $AB$: row 0 is 00, row 1 is 01, row 2 is 10, row 3 is 11.",
+       "ar": "مدخلان يعطيان $2^2=4$ صفوف مرقمة بالعدد الثنائي $AB$: الصف 0 هو 00 والصف 1 هو 01 والصف 2 هو 10 والصف 3 هو 11."
+      },
+      {
+       "en": "$A$ and $B$ differ in rows 01 and 10, so $F=1$ in rows 1 and 2, and $F=0$ in rows 0 and 3.",
+       "ar": "$A$ و$B$ مختلفان في الصفين 01 و10 فتكون $F=1$ في الصفين 1 و2، و$F=0$ في الصفين 0 و3."
+      },
+      {
+       "en": "SOP: for each row with $F=1$ write an AND that is true only there. Row 1 (A=0, B=1) gives $A'B$; row 2 (A=1, B=0) gives $AB'$. So $F=A'B+AB'=\\sum m(1,2)$.",
+       "ar": "SOP: لكل صف فيه $F=1$ نكتب حد AND لا يصدق إلا فيه. الصف 1 ($A=0,B=1$) يعطي $A'B$ والصف 2 ($A=1,B=0$) يعطي $AB'$. إذن $F=A'B+AB'=\\sum m(1,2)$."
+      },
+      {
+       "en": "POS: for each row with $F=0$ write an OR that is false only there. Row 0 (A=0, B=0) gives $A+B$; row 3 (A=1, B=1) gives $A'+B'$. So $F=(A+B)(A'+B')=\\prod M(0,3)$.",
+       "ar": "POS: لكل صف فيه $F=0$ نكتب حد OR لا يكذب إلا فيه. الصف 0 ($A=0,B=0$) يعطي $A+B$ والصف 3 ($A=1,B=1$) يعطي $A'+B'$. إذن $F=(A+B)(A'+B')=\\prod M(0,3)$."
+      },
+      {
+       "en": "Check row 1 ($A=0,B=1$): SOP gives $A'B=1$; POS gives $(0+1)(1+0)=1$. Check row 0: POS gives $(0+0)=0$. Both forms agree with the table.",
+       "ar": "تحقق من الصف 1 ($A=0,B=1$): الـ SOP تعطي $A'B=1$ والـ POS تعطي $(0+1)(1+0)=1$. وتحقق من الصف 0: الـ POS تعطي $(0+0)=0$. الصيغتان تتفقان مع الجدول."
+      }
+     ],
+     "ans": {
+      "en": "$F=\\sum m(1,2)=\\prod M(0,3)$, which is the XOR $A\\oplus B$.",
+      "ar": "$F=\\sum m(1,2)=\\prod M(0,3)$ وهي XOR أي $A\\oplus B$."
+     }
+    },
+    {
+     "q": {
+      "en": "The output $F(A,B,C)$ is 1 exactly when an odd number of the inputs are 1. Write the truth table, canonical SOP and canonical POS.",
+      "ar": "المخرج $F(A,B,C)$ يساوي 1 عندما يكون عدد المدخلات التي قيمتها 1 فرديًا. اكتب جدول الحقيقة وصيغة SOP وصيغة POS القانونيتين."
+     },
+     "steps": [
+      {
+       "en": "Rows $ABC$ from 000 to 111 are numbered 0 to 7. An odd count of 1s occurs in rows 001, 010, 100, 111, i.e. rows 1, 2, 4, 7.",
+       "ar": "الصفوف $ABC$ من 000 إلى 111 مرقمة من 0 إلى 7. العدد الفردي من الآحاد يحدث في الصفوف 001 و010 و100 و111 أي الأرقام 1 و2 و4 و7."
+      },
+      {
+       "en": "So $F=1$ in rows 1, 2, 4, 7 and $F=0$ in rows 0, 3, 5, 6.",
+       "ar": "إذن $F=1$ في الصفوف 1 و2 و4 و7، و$F=0$ في الصفوف 0 و3 و5 و6."
+      },
+      {
+       "en": "SOP: row 1 is 001, so $m_1=A'B'C$; row 2 gives $A'BC'$; row 4 gives $AB'C'$; row 7 gives $ABC$. $F=A'B'C+A'BC'+AB'C'+ABC=\\sum m(1,2,4,7)$.",
+       "ar": "SOP: الصف 1 هو 001 فـ $m_1=A'B'C$؛ والصف 2 يعطي $A'BC'$؛ والصف 4 يعطي $AB'C'$؛ والصف 7 يعطي $ABC$. $F=A'B'C+A'BC'+AB'C'+ABC=\\sum m(1,2,4,7)$."
+      },
+      {
+       "en": "POS: for a 0-row we write the OR that fails there. Row 0 (000): $M_0=A+B+C$. Row 3 (011): $M_3=A+B'+C'$. Row 5 (101): $M_5=A'+B+C'$. Row 6 (110): $M_6=A'+B'+C$.",
+       "ar": "POS: لكل صف قيمته 0 نكتب حد OR الذي يكذب هناك. الصف 0 (000): $M_0=A+B+C$. الصف 3 (011): $M_3=A+B'+C'$. الصف 5 (101): $M_5=A'+B+C'$. الصف 6 (110): $M_6=A'+B'+C$."
+      },
+      {
+       "en": "$F=\\prod M(0,3,5,6)=(A+B+C)(A+B'+C')(A'+B+C')(A'+B'+C)$. Both forms were checked on all 8 rows and equal $A\\oplus B\\oplus C$.",
+       "ar": "$F=\\prod M(0,3,5,6)=(A+B+C)(A+B'+C')(A'+B+C')(A'+B'+C)$. تم التحقق من الصيغتين على الصفوف الثمانية وهما تساويان $A\\oplus B\\oplus C$."
+      }
+     ],
+     "ans": {
+      "en": "$F=\\sum m(1,2,4,7)=\\prod M(0,3,5,6)$, which is the 3-input XOR.",
+      "ar": "$F=\\sum m(1,2,4,7)=\\prod M(0,3,5,6)$ وهي XOR بثلاثة مدخلات."
+     }
+    },
+    {
+     "q": {
+      "en": "Convert $F=A+B'C$ to canonical SOP.",
+      "ar": "حوّل $F=A+B'C$ إلى الصيغة القانونية SOP."
+     },
+     "steps": [
+      {
+       "en": "The term $A$ lacks $B$ and $C$. Multiply by $(B+B')(C+C')$: $A=ABC+ABC'+AB'C+AB'C'$.",
+       "ar": "الحد $A$ ينقصه $B$ و$C$. نضرب في $(B+B')(C+C')$: $A=ABC+ABC'+AB'C+AB'C'$."
+      },
+      {
+       "en": "The term $B'C$ lacks $A$. Multiply by $(A+A')$: $B'C=AB'C+A'B'C$.",
+       "ar": "الحد $B'C$ ينقصه $A$. نضرب في $(A+A')$: $B'C=AB'C+A'B'C$."
+      },
+      {
+       "en": "Collect all terms and delete the repeated $AB'C$: $ABC+ABC'+AB'C+AB'C'+A'B'C$.",
+       "ar": "نجمع الحدود ونحذف $AB'C$ المكررة: $ABC+ABC'+AB'C+AB'C'+A'B'C$."
+      },
+      {
+       "en": "Convert to row numbers: $ABC=7$, $ABC'=6$, $AB'C=5$, $AB'C'=4$, $A'B'C=1$.",
+       "ar": "نحوّل إلى أرقام الصفوف: $ABC=7$ و$ABC'=6$ و$AB'C=5$ و$AB'C'=4$ و$A'B'C=1$."
+      }
+     ],
+     "ans": {
+      "en": "$F=\\sum m(1,4,5,6,7)$.",
+      "ar": "إذن $F=\\sum m(1,4,5,6,7)$."
+     }
+    },
+    {
+     "q": {
+      "en": "Exam style: $F(A,B,C)=1$ exactly when two of the three inputs are 1. Write SOP and describe the gate diagram.",
+      "ar": "بنمط الامتحان: $F(A,B,C)=1$ تمامًا عندما يكون اثنان من المدخلات الثلاثة 1. اكتب SOP وصِف مخطط البوابات."
+     },
+     "steps": [
+      {
+       "en": "Exactly two 1s: rows 011, 101, 110, i.e. rows 3, 5, 6.",
+       "ar": "اثنان بالضبط: الصفوف 011 و101 و110 أي الأرقام 3 و5 و6."
+      },
+      {
+       "en": "$F=\\sum m(3,5,6)=A'BC+AB'C+ABC'$.",
+       "ar": "فتكون $F=\\sum m(3,5,6)=A'BC+AB'C+ABC'$."
+      },
+      {
+       "en": "Gate diagram: three NOT gates make $A',B',C'$; three 3-input AND gates form the three terms; one 3-input OR gate collects them into $F$.",
+       "ar": "مخطط البوابات: ثلاث بوابات NOT تعطي $A',B',C'$؛ وثلاث بوابات AND بثلاثة مدخلات تكوّن الحدود الثلاثة؛ وبوابة OR واحدة بثلاثة مدخلات تجمعها في $F$."
+      },
+      {
+       "en": "No two of these minterms differ in a single variable, so this SOP cannot be simplified further (the K-map topic explains why).",
+       "ar": "لا يوجد حدّان من هذه الحدود يختلفان في متغير واحد، لذلك لا يمكن تبسيط هذه الصيغة أكثر (يشرح موضوع خرائط كارنوه السبب)."
+      }
+     ],
+     "ans": {
+      "en": "$F=A'BC+AB'C+ABC'$: 3 inverters, 3 AND3 gates, 1 OR3 gate.",
+      "ar": "$F=A'BC+AB'C+ABC'$: ثلاثة عواكس وثلاث بوابات AND3 وبوابة OR3 واحدة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Writing the maxterm of row 3 (011) with the minterm rule, giving $A'+B+C$.",
+      "ar": "كتابة الحد الأعلى للصف 3 (011) بقاعدة الحد الأدنى فيصير $A'+B+C$."
+     },
+     "cause": {
+      "en": "We copy the minterm habit: 1 means plain.",
+      "ar": "ننسخ عادة الحد الأدنى: القيمة 1 تعني المتغير عاديًا."
+     },
+     "right": {
+      "en": "For maxterms it is the opposite: bit 0 means plain, bit 1 means complemented. Row 3 (011) gives $A+B'+C'$, which is 0 only for $A=0,B=1,C=1$.",
+      "ar": "في الحد الأعلى العكس: الخانة 0 تعني المتغير عاديًا والخانة 1 تعني متمّمًا. الصف 3 (011) يعطي $A+B'+C'$ وهو 0 فقط عند $A=0,B=1,C=1$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the same row numbers in $\\sum m$ and $\\prod M$ for one function.",
+      "ar": "استعمال أرقام الصفوف نفسها في $\\sum m$ و$\\prod M$ للدالة الواحدة."
+     },
+     "cause": {
+      "en": "Both lists look like 'the interesting rows'.",
+      "ar": "لأن القائمتين تبدوان كأنهما 'الصفوف المهمة'."
+     },
+     "right": {
+      "en": "$\\sum m$ lists the rows where $F=1$; $\\prod M$ lists the rows where $F=0$. For 3 variables, $\\sum m(1,2,4,7)=\\prod M(0,3,5,6)$; together the lists cover 0 to 7.",
+      "ar": "$\\sum m$ تسرد الصفوف التي $F=1$ فيها، و$\\prod M$ تسرد الصفوف التي $F=0$ فيها. لثلاثة متغيرات $\\sum m(1,2,4,7)=\\prod M(0,3,5,6)$ وتغطي القائمتان معًا 0 إلى 7."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Calling $F=A+B'C$ canonical because it is a sum of products.",
+      "ar": "اعتبار $F=A+B'C$ قانونية لأنها مجموع حواصل ضرب."
+     },
+     "cause": {
+      "en": "SOP and canonical SOP sound the same.",
+      "ar": "لأن SOP وSOP القانونية تبدوان متماثلتين."
+     },
+     "right": {
+      "en": "Canonical means every term contains every variable. $A$ and $B'C$ miss variables, so expand them first.",
+      "ar": "القانونية تعني أن كل حد يحتوي كل المتغيرات. $A$ و$B'C$ ينقصهما متغيرات فيجب فكهما أولًا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Karnaugh maps: minimizing a function",
+    "ar": "خرائط كارنوه: تبسيط الدالة"
+   },
+   "idea": [
+    {
+     "en": "Algebra can simplify a function, but you must spot the right law at the right moment. A Karnaugh map (K-map) is the truth table redrawn as a grid so that you can SEE the simplification: two neighbouring 1s that differ in one variable merge, because $XY+XY'=X$.",
+     "ar": "الجبر يبسّط الدالة لكن عليك أن تلاحظ القانون المناسب في اللحظة المناسبة. خريطة كارنوه (K-map) هي جدول الحقيقة معاد رسمه كشبكة بحيث ترى التبسيط بعينك: واحدان متجاوران يختلفان في متغير واحد يندمجان لأن $XY+XY'=X$."
+    },
+    {
+     "en": "The trick is the order of the labels. They run 00, 01, 11, 10 (Gray order, only one bit changes between neighbours), not 00, 01, 10, 11. Because of this order the left and right edges touch, and so do the top and bottom edges.",
+     "ar": "السر في ترتيب العناوين: 00 ثم 01 ثم 11 ثم 10 (ترتيب غراي، خانة واحدة فقط تتغير بين الجارين) وليس 00 و01 و10 و11. وبسبب هذا الترتيب تتلامس الحافة اليسرى مع اليمنى وكذلك العليا مع السفلى."
+    },
+    {
+     "en": "Everyday picture: instead of listing every student in a block of neighbouring seats, you say 'the whole front-left block'. A group of 1s on the map is that short label for many table rows.",
+     "ar": "صورة من الحياة: بدل أن تسرد كل طالب في كتلة مقاعد متجاورة تقول 'كتلة المقدمة اليسرى كلها'. ومجموعة الآحاد على الخريطة هي هذا الاسم المختصر لعدة صفوف من الجدول."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Layout: 2 variables = 2x2 grid; 3 variables = 2 rows ($A$) by 4 columns ($BC$ = 00,01,11,10); 4 variables = 4 rows ($AB$ = 00,01,11,10) by 4 columns ($CD$ = 00,01,11,10). The cell in row $AB$, column $CD$ is minterm number $8A+4B+2C+D$.",
+     "ar": "الشكل: متغيران = شبكة 2x2؛ ثلاثة متغيرات = صفان ($A$) وأربعة أعمدة ($BC$ بالترتيب 00,01,11,10)؛ أربعة متغيرات = أربعة صفوف ($AB$ بالترتيب 00,01,11,10) وأربعة أعمدة ($CD$ بالترتيب 00,01,11,10). الخلية في الصف $AB$ والعمود $CD$ هي الحد الأدنى رقم $8A+4B+2C+D$."
+    },
+    {
+     "en": "Grouping rules: a group is a rectangle of 1s whose size is 1, 2, 4, 8 or 16 (a power of 2; never 3, 5 or 6); it may wrap around the edges; groups may overlap; make each group as large as possible; cover every 1 using as few groups as possible.",
+     "ar": "قواعد التجميع: المجموعة مستطيل من الآحاد حجمه 1 أو 2 أو 4 أو 8 أو 16 (قوة للعدد 2، وليس 3 أو 5 أو 6 أبدًا)؛ ويجوز أن تلتف حول الحواف؛ ويجوز تداخل المجموعات؛ ونجعل كل مجموعة أكبر ما يمكن؛ ونغطي كل 1 بأقل عدد من المجموعات."
+    },
+    {
+     "en": "Reading a group: keep the variables that stay constant over the whole group (plain if 1, complemented if 0) and drop the variables that change. A bigger group drops more variables, so it gives a shorter term. Covering all the 1s with the fewest and largest groups gives a minimal SOP.",
+     "ar": "قراءة المجموعة: نبقي المتغيرات الثابتة في كل المجموعة (عادية إذا كانت 1 ومتممة إذا كانت 0) ونحذف المتغيرات المتغيرة. المجموعة الأكبر تحذف متغيرات أكثر فتعطي حدًا أقصر. وتغطية كل الآحاد بأقل عدد من أكبر المجموعات تعطي SOP الأصغر."
+    },
+    {
+     "en": "Prime implicant (PI) = a group that cannot be enlarged. Essential PI = a PI that covers some 1 that no other PI covers; it must be in the answer. Don't-care cells (X: inputs that never occur or whose output is free) may be used as 1 if that makes a group bigger, but never need to be covered.",
+     "ar": "المضمَّن الأولي (prime implicant) هو مجموعة لا يمكن توسيعها. والمضمَّن الأولي الأساسي (essential) هو الذي يغطي 1 لا يغطيه غيره، فيجب أن يكون في الجواب. وخلايا عدم الاكتراث (don't care، ويُرمز لها بـ X) هي مدخلات لا تحدث أو مخرجها حر؛ يجوز اعتبارها 1 إذا كبّرت مجموعة، ولا يجب تغطيتها."
+    },
+    {
+     "en": "Minimal POS: group the 0s (and X's) instead, read the groups as a SOP of $F'$, then complement with De Morgan. Equivalent shortcut: for each group write an OR of the variables, plain if 0 and complemented if 1.",
+     "ar": "POS الأصغر: نجمّع الأصفار (وخلايا X) بدل الآحاد، ونقرأ المجموعات كـ SOP للدالة $F'$ ثم نأخذ المتمم بدي مورغان. اختصار مكافئ: لكل مجموعة نكتب OR للمتغيرات، عادي إذا كان 0 ومتمم إذا كان 1."
+    },
+    {
+     "en": "A minimal answer is not always unique: if two different covers have the same number of terms and literals, both are correct (a worked example below shows this).",
+     "ar": "الجواب الأصغر ليس دائمًا وحيدًا: إذا كان لغطاءين مختلفين عدد الحدود والرموز نفسه فكلاهما صحيح (ويبيّن ذلك مثال محلول أدناه)."
+    }
+   ],
+   "why": [
+    {
+     "en": "A K-map gives a minimal two-level circuit by eye for up to four variables. Beyond that we use a computer algorithm (Quine-McCluskey) that does the same job systematically.",
+     "ar": "خريطة كارنوه تعطي دارة صغرى من مستويين بالنظر حتى أربعة متغيرات. وما زاد على ذلك نستعمل خوارزمية حاسوبية (كوين-ماكلاسكي) تؤدي العمل نفسه بطريقة منظمة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Minimize $F(A,B,C)=\\sum m(0,1,3,7)$.",
+      "ar": "بسّط $F(A,B,C)=\\sum m(0,1,3,7)$."
+     },
+     "steps": [
+      {
+       "en": "Draw the map: row $A=0$ has columns $BC=00,01,11,10$ holding $m_0,m_1,m_3,m_2=1,1,1,0$. Row $A=1$ holds $m_4,m_5,m_7,m_6=0,0,1,0$.",
+       "ar": "نرسم الخريطة: الصف $A=0$ فيه الأعمدة $BC=00,01,11,10$ وقيمها $m_0,m_1,m_3,m_2=1,1,1,0$. والصف $A=1$ فيه $m_4,m_5,m_7,m_6=0,0,1,0$."
+      },
+      {
+       "en": "Find all prime implicants (largest groups): $\\{m_0,m_1\\}$ is $A'B'$ (here $A=0,B=0$ stay, $C$ changes); $\\{m_1,m_3\\}$ is $A'C$; $\\{m_3,m_7\\}$ is $BC$.",
+       "ar": "نجد كل المضمَّنات الأولية (أكبر المجموعات): $\\{m_0,m_1\\}$ هي $A'B'$ (يثبت $A=0,B=0$ ويتغير $C$)؛ و$\\{m_1,m_3\\}$ هي $A'C$؛ و$\\{m_3,m_7\\}$ هي $BC$."
+      },
+      {
+       "en": "$m_0$ is covered only by $A'B'$, so $A'B'$ is essential. $m_7$ is covered only by $BC$, so $BC$ is essential.",
+       "ar": "$m_0$ لا يغطيها إلا $A'B'$ فهي أساسية. و$m_7$ لا يغطيها إلا $BC$ فهي أساسية."
+      },
+      {
+       "en": "These two already cover $m_1$ (in $A'B'$) and $m_3$ (in $BC$), so $A'C$ is not needed.",
+       "ar": "وهاتان تغطيان $m_1$ (في $A'B'$) و$m_3$ (في $BC$) فلا نحتاج $A'C$."
+      }
+     ],
+     "ans": {
+      "en": "$F=A'B'+BC$ (2 terms, 4 literals; no cover with fewer terms or literals exists).",
+      "ar": "$F=A'B'+BC$ (حدّان و4 رموز؛ ولا يوجد غطاء بحدود أو رموز أقل)."
+     }
+    },
+    {
+     "q": {
+      "en": "Minimize $F(A,B,C,D)=\\sum m(0,2,5,7,8,10,13,15)$.",
+      "ar": "بسّط $F(A,B,C,D)=\\sum m(0,2,5,7,8,10,13,15)$."
+     },
+     "steps": [
+      {
+       "en": "Mark the 1s on the 4x4 map. Rows $AB=00,01,11,10$ and columns $CD=00,01,11,10$. $m_0,m_2$ are the left and right ends of row 00; $m_8,m_{10}$ the ends of row 10.",
+       "ar": "نعلّم الآحاد على الخريطة 4x4. الصفوف $AB=00,01,11,10$ والأعمدة $CD=00,01,11,10$. الخليتان $m_0,m_2$ طرفا الصف 00، و$m_8,m_{10}$ طرفا الصف 10."
+      },
+      {
+       "en": "The four corners $m_0,m_2,m_8,m_{10}$ touch each other by wrap-around. They form one group of 4. Constant: $B=0$ and $D=0$. Term: $B'D'$.",
+       "ar": "الزوايا الأربع $m_0,m_2,m_8,m_{10}$ تتلامس بالالتفاف فتشكل مجموعة من 4. الثابت: $B=0$ و$D=0$. الحد: $B'D'$."
+      },
+      {
+       "en": "The middle block $m_5,m_7,m_{13},m_{15}$ is a 2x2 square. Constant: $B=1$ and $D=1$. Term: $BD$.",
+       "ar": "الكتلة الوسطى $m_5,m_7,m_{13},m_{15}$ مربع 2x2. الثابت: $B=1$ و$D=1$. الحد: $BD$."
+      },
+      {
+       "en": "All eight 1s are covered and both groups are essential.",
+       "ar": "كل الآحاد الثمانية مغطاة والمجموعتان أساسيتان."
+      }
+     ],
+     "ans": {
+      "en": "$F=B'D'+BD$, which is $(B\\oplus D)'$ (XNOR).",
+      "ar": "$F=B'D'+BD$ وهي $(B\\oplus D)'$ أي XNOR."
+     }
+    },
+    {
+     "q": {
+      "en": "Exam style: minimize $F(A,B,C,D)=\\sum m(1,3,7,11,15)$ with don't-cares $d(0,2,5)$.",
+      "ar": "بنمط الامتحان: بسّط $F(A,B,C,D)=\\sum m(1,3,7,11,15)$ مع حالات عدم الاكتراث $d(0,2,5)$."
+     },
+     "steps": [
+      {
+       "en": "Mark 1s at 1,3,7,11,15 and X at 0,2,5. The 1s are all in column $CD=01$ or $11$.",
+       "ar": "نعلّم 1 عند 1 و3 و7 و11 و15 وX عند 0 و2 و5. الآحاد كلها في العمودين $CD=01$ و$CD=11$."
+      },
+      {
+       "en": "Group $\\{m_3,m_7,m_{11},m_{15}\\}$: a column of 4 with $C=1,D=1$. Term $CD$. It is essential because only it covers $m_{11}$ and $m_{15}$.",
+       "ar": "نجمّع $\\{m_3,m_7,m_{11},m_{15}\\}$: عمود من 4 فيه $C=1,D=1$. الحد $CD$. وهو أساسي لأنه الوحيد الذي يغطي $m_{11}$ و$m_{15}$."
+      },
+      {
+       "en": "$m_1$ is still uncovered. Use the don't-cares $m_0,m_2$ (treated as 1): $\\{m_0,m_1,m_2,m_3\\}$ is a group of 4 with $A=0,B=0$. Term $A'B'$.",
+       "ar": "يبقى $m_1$ دون تغطية. نستعمل خليتي عدم الاكتراث $m_0,m_2$ (نعتبرها 1): $\\{m_0,m_1,m_2,m_3\\}$ مجموعة من 4 فيها $A=0,B=0$. الحد $A'B'$."
+      },
+      {
+       "en": "We did not have to cover the X's, we only used them to make the group bigger. $F=A'B'+CD$.",
+       "ar": "لم نكن مضطرين لتغطية خلايا X، فقط استعملناها لتكبير المجموعة. $F=A'B'+CD$."
+      },
+      {
+       "en": "Note: using $m_5$ instead, $\\{m_1,m_3,m_5,m_7\\}=A'D$ also works and gives $F=A'D+CD$, with the same cost. A minimal answer is not always unique; both answers are correct on all 16 inputs (the don't-care rows may differ).",
+       "ar": "ملاحظة: باستعمال $m_5$ بدلًا من ذلك تعطي $\\{m_1,m_3,m_5,m_7\\}=A'D$ جوابًا آخر $F=A'D+CD$ بالكلفة نفسها. الجواب الأصغر ليس دائمًا وحيدًا؛ وكلا الجوابين صحيح على كل المدخلات الستة عشر (وقد تختلف قيمتاهما في صفوف عدم الاكتراث)."
+      }
+     ],
+     "ans": {
+      "en": "$F=A'B'+CD$ (or equivalently $A'D+CD$).",
+      "ar": "$F=A'B'+CD$ (أو مكافئها $A'D+CD$)."
+     }
+    },
+    {
+     "q": {
+      "en": "Find the minimal POS of $F(A,B,C)=\\prod M(0,2,5)$.",
+      "ar": "أوجد POS الأصغر للدالة $F(A,B,C)=\\prod M(0,2,5)$."
+     },
+     "steps": [
+      {
+       "en": "$F=0$ in rows 0, 2, 5 and $F=1$ elsewhere. Put 0s in cells $m_0,m_2,m_5$ and group the zeros.",
+       "ar": "$F=0$ في الصفوف 0 و2 و5 وتساوي 1 في الباقي. نضع أصفارًا في الخلايا $m_0,m_2,m_5$ ونجمّع الأصفار."
+      },
+      {
+       "en": "Zeros $m_0=000$ and $m_2=010$ are neighbours: constant $A=0,C=0$, so $F'$ contains $A'C'$.",
+       "ar": "الصفران $m_0=000$ و$m_2=010$ متجاوران: الثابت $A=0,C=0$ فيحتوي $F'$ الحد $A'C'$."
+      },
+      {
+       "en": "The zero $m_5=101$ has no neighbouring zero, so it stays alone: $F'$ contains $AB'C$.",
+       "ar": "الصفر $m_5=101$ ليس له جار صفري فيبقى وحده: يحتوي $F'$ الحد $AB'C$."
+      },
+      {
+       "en": "$F'=A'C'+AB'C$. Complement with De Morgan: $F=(A'C')'\\cdot(AB'C)'=(A+C)(A'+B+C')$.",
+       "ar": "$F'=A'C'+AB'C$. نأخذ المتمم بدي مورغان: $F=(A'C')'\\cdot(AB'C)'=(A+C)(A'+B+C')$."
+      }
+     ],
+     "ans": {
+      "en": "$F=(A+C)(A'+B+C')$.",
+      "ar": "إذن $F=(A+C)(A'+B+C')$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Circling a group of 3 or 6 cells, or a diagonal pair.",
+      "ar": "تحديد مجموعة من 3 أو 6 خلايا أو زوج قطري."
+     },
+     "cause": {
+      "en": "Three 1s in a row look like they belong together.",
+      "ar": "لأن ثلاثة آحاد متجاورة تبدو كأنها مجموعة."
+     },
+     "right": {
+      "en": "Only 1, 2, 4, 8, 16 are allowed, and cells must share a side. Split three 1s into a group of 2 plus another group (overlapping is allowed).",
+      "ar": "المسموح 1 أو 2 أو 4 أو 8 أو 16 فقط، ويجب أن تشترك الخلايا بضلع. قسّم ثلاثة آحاد إلى مجموعة من 2 ومجموعة أخرى (والتداخل مسموح)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Labelling the columns 00, 01, 10, 11.",
+      "ar": "ترقيم الأعمدة 00 و01 و10 و11."
+     },
+     "cause": {
+      "en": "This is the normal counting order.",
+      "ar": "لأنه ترتيب العدّ المعتاد."
+     },
+     "right": {
+      "en": "Use Gray order 00, 01, 11, 10. Otherwise neighbours differ in two bits and the groups no longer simplify.",
+      "ar": "استعمل ترتيب غراي 00 و01 و11 و10. وإلا اختلف الجاران في خانتين ولم تعد المجموعات تبسّط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting wrap-around, so the four corners are read as four separate terms.",
+      "ar": "نسيان الالتفاف فتُقرأ الزوايا الأربع كأربعة حدود منفصلة."
+     },
+     "cause": {
+      "en": "On paper the corners are far apart.",
+      "ar": "لأن الزوايا بعيدة عن بعضها على الورق."
+     },
+     "right": {
+      "en": "The map is really a donut: left touches right and top touches bottom. The four corners are one group of 4, here $B'D'$.",
+      "ar": "الخريطة في الحقيقة كالكعكة: اليسار يلامس اليمين والأعلى يلامس الأسفل. الزوايا الأربع مجموعة واحدة، هنا $B'D'$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forcing every don't-care to be covered, so extra terms appear.",
+      "ar": "إجبار تغطية كل خلية عدم اكتراث فتظهر حدود زائدة."
+     },
+     "cause": {
+      "en": "A cell with an X looks like a cell with a 1.",
+      "ar": "لأن خلية X تبدو كخلية 1."
+     },
+     "right": {
+      "en": "An X is optional: use it only to enlarge a group, then ignore the leftover X's.",
+      "ar": "خلية X اختيارية: استعملها فقط لتكبير مجموعة ثم تجاهل ما بقي منها."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Arithmetic circuits: adders, subtractors, comparators",
+    "ar": "الدارات الحسابية: الجامع والطارح والمقارن"
+   },
+   "idea": [
+    {
+     "en": "To add two bits we need two outputs: the sum bit and the carry bit. A half adder does exactly that for two bits. A full adder also accepts the carry that arrives from the column on the right, so it can be chained to add numbers of any width.",
+     "ar": "لجمع خانتين نحتاج مخرجين: خانة المجموع وخانة الحمل. نصف الجامع (half adder) يفعل ذلك لخانتين. والجامع الكامل (full adder) يقبل أيضًا الحمل القادم من العمود الأيمن، فيمكن توصيله بسلسلة لجمع أعداد بأي عرض."
+    },
+    {
+     "en": "Chain $n$ full adders so that each carry-out feeds the next carry-in: this is the ripple-carry adder. It is just column addition on paper, done by hardware. The same adder can also subtract, using 2's complement.",
+     "ar": "نوصّل $n$ جامعًا كاملًا بحيث يغذي حمل الخرج كل مرحلة تالية: هذا هو الجامع المتتالي الحمل (ripple-carry). وهو جمع الأعمدة على الورق منفذًا بالعتاد. ويستطيع الجامع نفسه أن يطرح أيضًا باستعمال متمم الاثنين."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Half adder: $S=A\\oplus B$, $C=AB$. Full adder: $S=A\\oplus B\\oplus C_{in}$, $C_{out}=AB+C_{in}(A\\oplus B)=AB+AC_{in}+BC_{in}$. A full adder is two half adders plus one OR gate (5 gates: 2 XOR, 2 AND, 1 OR).",
+     "ar": "نصف الجامع: $S=A\\oplus B$ و$C=AB$. الجامع الكامل: $S=A\\oplus B\\oplus C_{in}$ و$C_{out}=AB+C_{in}(A\\oplus B)=AB+AC_{in}+BC_{in}$. والجامع الكامل نصفا جامع وبوابة OR واحدة (5 بوابات: 2 XOR و2 AND وOR)."
+    },
+    {
+     "en": "Adder/subtractor: feed each $B_i$ through an XOR with a control $M$ and set $C_{in}=M$. $M=0$ gives $A+B$; $M=1$ gives $A+B'+1=A-B$. For signed numbers overflow $V=c_{n-1}\\oplus c_n$ (carry into the sign bit XOR carry out of it). For unsigned subtraction a final carry-out of 1 means $A\\ge B$.",
+     "ar": "جامع/طارح: نمرّر كل $B_i$ عبر XOR مع إشارة تحكم $M$ ونجعل $C_{in}=M$. عندما $M=0$ نحصل على $A+B$، وعندما $M=1$ نحصل على $A+B'+1=A-B$. وللأعداد ذات الإشارة يكون الفيضان $V=c_{n-1}\\oplus c_n$ (الحمل الداخل إلى خانة الإشارة XOR الحمل الخارج منها). وفي طرح الأعداد بلا إشارة، الحمل الخارج 1 يعني $A\\ge B$."
+    },
+    {
+     "en": "1-bit comparator: $A>B$ is $AB'$, $A=B$ is $(A\\oplus B)'$, $A<B$ is $A'B$. 2-bit numbers $A_1A_0$ and $B_1B_0$: $A>B$ is $A_1B_1'+(A_1\\oplus B_1)'A_0B_0'$ and $A=B$ is $(A_1\\oplus B_1)'(A_0\\oplus B_0)'$. Compare from the most significant bit down.",
+     "ar": "المقارن ذو خانة واحدة: $A>B$ هي $AB'$ و$A=B$ هي $(A\\oplus B)'$ و$A<B$ هي $A'B$. للعددين $A_1A_0$ و$B_1B_0$: $A>B$ هي $A_1B_1'+(A_1\\oplus B_1)'A_0B_0'$ و$A=B$ هي $(A_1\\oplus B_1)'(A_0\\oplus B_0)'$. نقارن من الخانة الأعلى نزولًا."
+    },
+    {
+     "en": "Ripple-carry delay grows with width: the carry may have to pass through every stage, about 2 gate levels per stage, so $2n$ levels for $n$ bits. Faster adders (carry-lookahead) compute carries in parallel at the price of more gates.",
+     "ar": "تأخير الجامع المتتالي الحمل يكبر مع العرض: قد يمرّ الحمل بكل مرحلة، نحو مستويين من البوابات لكل مرحلة، أي $2n$ مستوى لـ $n$ خانة. وتوجد دارات جمع أسرع (carry-lookahead) تحسب الحمل بالتوازي مقابل بوابات أكثر."
+    }
+   ],
+   "why": [
+    {
+     "en": "Every addition, subtraction, address calculation and comparison inside a processor is done by circuits like these. They are also the first example where we see a speed against size trade-off.",
+     "ar": "كل جمع وطرح وحساب عناوين ومقارنة داخل المعالج تنفذه دارات كهذه. وهي أيضًا أول مثال نرى فيه المفاضلة بين السرعة والحجم."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Warm-up: use a half adder to add the bits $1+1$ and then $1+0$.",
+      "ar": "تمهيد: استعمل نصف جامع لجمع الخانتين $1+1$ ثم $1+0$."
+     },
+     "steps": [
+      {
+       "en": "A half adder has two outputs: the sum $S=A\\oplus B$ and the carry $C=AB$.",
+       "ar": "لنصف الجامع مخرجان: المجموع $S=A\\oplus B$ والحمل $C=AB$."
+      },
+      {
+       "en": "For $A=1,B=1$: $S=1\\oplus1=0$ and $C=1\\cdot1=1$. In ordinary words, $1+1=10_2$: write 0, carry 1.",
+       "ar": "عند $A=1,B=1$: $S=1\\oplus1=0$ و$C=1\\cdot1=1$. أي أن $1+1=10_2$: نكتب 0 ونحمل 1."
+      },
+      {
+       "en": "For $A=1,B=0$: $S=1\\oplus0=1$ and $C=1\\cdot0=0$. So $1+0=01_2$: write 1, no carry.",
+       "ar": "عند $A=1,B=0$: $S=1\\oplus0=1$ و$C=1\\cdot0=0$. أي أن $1+0=01_2$: نكتب 1 ولا حمل."
+      },
+      {
+       "en": "The full adder (next examples) does the same job but also accepts a carry coming in from the column on the right.",
+       "ar": "الجامع الكامل (في الأمثلة التالية) يفعل الشيء نفسه لكنه يقبل أيضًا حملًا قادمًا من العمود الأيمن."
+      }
+     ],
+     "ans": {
+      "en": "$1+1$: $S=0,C=1$. $1+0$: $S=1,C=0$.",
+      "ar": "$1+1$: $S=0,C=1$. و$1+0$: $S=1,C=0$."
+     }
+    },
+    {
+     "q": {
+      "en": "Add $0110$ and $0111$ (6+7) with a 4-bit ripple-carry adder, showing every stage.",
+      "ar": "اجمع $0110$ و$0111$ (6+7) بجامع من 4 مراحل، مع إظهار كل مرحلة."
+     },
+     "steps": [
+      {
+       "en": "Stage 0 (rightmost): $A_0=0,B_0=1,C_{in}=0$. Sum $=0+1+0=1$, carry 0.",
+       "ar": "المرحلة 0 (الأقصى يمينًا): $A_0=0,B_0=1,C_{in}=0$. المجموع $=0+1+0=1$ والحمل 0."
+      },
+      {
+       "en": "Stage 1: $A_1=1,B_1=1,C_{in}=0$. Sum $=1+1+0=10$: sum bit 0, carry 1.",
+       "ar": "المرحلة 1: $A_1=1,B_1=1,C_{in}=0$. المجموع $=1+1+0=10$: خانة المجموع 0 والحمل 1."
+      },
+      {
+       "en": "Stage 2: $A_2=1,B_2=1,C_{in}=1$. Sum $=1+1+1=11$: sum bit 1, carry 1.",
+       "ar": "المرحلة 2: $A_2=1,B_2=1,C_{in}=1$. المجموع $=1+1+1=11$: خانة المجموع 1 والحمل 1."
+      },
+      {
+       "en": "Stage 3: $A_3=0,B_3=0,C_{in}=1$. Sum $=0+0+1=1$, carry 0.",
+       "ar": "المرحلة 3: $A_3=0,B_3=0,C_{in}=1$. المجموع $=0+0+1=1$ والحمل 0."
+      },
+      {
+       "en": "Read the sum bits from stage 3 down to stage 0: $1101=13$, final carry 0.",
+       "ar": "نقرأ خانات المجموع من المرحلة 3 نزولًا إلى 0: $1101=13$ والحمل النهائي 0."
+      },
+      {
+       "en": "For signed numbers the carry into the sign bit (stage 3) is 1 but the carry out is 0, so $V=1$: overflow, because 13 does not fit in 4-bit signed range (max 7). For unsigned numbers it is fine (carry-out 0).",
+       "ar": "للأعداد ذات الإشارة الحمل الداخل إلى خانة الإشارة (المرحلة 3) يساوي 1 والخارج 0 فـ $V=1$: فيضان لأن 13 لا تتسع في مدى الأعداد ذات الإشارة (الأعلى 7). أما للأعداد بلا إشارة فالنتيجة سليمة (الحمل الخارج 0)."
+      }
+     ],
+     "ans": {
+      "en": "$0110+0111=1101$; unsigned result 13 is valid, signed overflow flag is 1.",
+      "ar": "$0110+0111=1101$؛ النتيجة 13 صالحة كعدد بلا إشارة، لكن علم الفيضان للأعداد ذات الإشارة يساوي 1."
+     }
+    },
+    {
+     "q": {
+      "en": "Derive the full-adder outputs from its truth table.",
+      "ar": "استنتج مخرجي الجامع الكامل من جدول الحقيقة."
+     },
+     "steps": [
+      {
+       "en": "The output is the binary number $A+B+C_{in}$ written with two bits: (carry, sum). Inputs $ABC_{in}$ from 000 to 111 give $A+B+C_{in}=0,1,1,2,1,2,2,3$.",
+       "ar": "المخرج هو العدد الثنائي $A+B+C_{in}$ مكتوبًا بخانتين: (حمل، مجموع). المدخلات $ABC_{in}$ من 000 إلى 111 تعطي $A+B+C_{in}=0,1,1,2,1,2,2,3$."
+      },
+      {
+       "en": "The sum bit is 1 when the total is odd: rows 1, 2, 4, 7. So $S=\\sum m(1,2,4,7)$, the 3-input XOR: $S=A\\oplus B\\oplus C_{in}$.",
+       "ar": "خانة المجموع 1 عندما يكون المجموع فرديًا: الصفوف 1 و2 و4 و7. إذن $S=\\sum m(1,2,4,7)$ وهي XOR بثلاثة مدخلات: $S=A\\oplus B\\oplus C_{in}$."
+      },
+      {
+       "en": "The carry bit is 1 when the total is 2 or 3: rows 3, 5, 6, 7. $C_{out}=\\sum m(3,5,6,7)$.",
+       "ar": "خانة الحمل 1 عندما يكون المجموع 2 أو 3: الصفوف 3 و5 و6 و7. $C_{out}=\\sum m(3,5,6,7)$."
+      },
+      {
+       "en": "K-map of $C_{out}$: the three groups $\\{m_3,m_7\\}=BC_{in}$, $\\{m_5,m_7\\}=AC_{in}$, $\\{m_6,m_7\\}=AB$ give $C_{out}=AB+AC_{in}+BC_{in}$ (the majority function).",
+       "ar": "خريطة $C_{out}$: المجموعات الثلاث $\\{m_3,m_7\\}=BC_{in}$ و$\\{m_5,m_7\\}=AC_{in}$ و$\\{m_6,m_7\\}=AB$ تعطي $C_{out}=AB+AC_{in}+BC_{in}$ (دالة الأغلبية)."
+      },
+      {
+       "en": "The map of $S$ has 1s only on diagonals, no two adjacent, so nothing merges: XOR is already the simplest form.",
+       "ar": "خريطة $S$ آحادها قطرية ولا يتجاور اثنان منها فلا شيء يندمج: XOR هي أبسط صيغة."
+      }
+     ],
+     "ans": {
+      "en": "$S=A\\oplus B\\oplus C_{in}$ and $C_{out}=AB+AC_{in}+BC_{in}$ (equivalently $AB+C_{in}(A\\oplus B)$).",
+      "ar": "$S=A\\oplus B\\oplus C_{in}$ و$C_{out}=AB+AC_{in}+BC_{in}$ (أو $AB+C_{in}(A\\oplus B)$)."
+     }
+    },
+    {
+     "q": {
+      "en": "Exam style: show how a 4-bit adder/subtractor computes $9-5$, and what the final carry tells.",
+      "ar": "بنمط الامتحان: بيّن كيف يحسب جامع/طارح بأربع خانات $9-5$ وماذا يخبرنا الحمل النهائي."
+     },
+     "steps": [
+      {
+       "en": "Set $M=1$ (subtract), so $C_{in}=1$. $A=9=1001$ and $B=5=0101$.",
+       "ar": "نجعل $M=1$ (طرح) فيكون $C_{in}=1$. $A=9=1001$ و$B=5=0101$."
+      },
+      {
+       "en": "The XOR gates invert $B$: $0101\\to1010$.",
+       "ar": "بوابات XOR تعكس $B$: $0101\\to1010$."
+      },
+      {
+       "en": "The adder computes $1001+1010+1$. First $1001+1010=10011$, then $+1$ gives $10100$.",
+       "ar": "يحسب الجامع $1001+1010+1$. أولًا $1001+1010=10011$ ثم $+1$ تعطي $10100$."
+      },
+      {
+       "en": "Keep 4 bits: $0100=4$. The carry-out is 1, which for unsigned numbers means $A\\ge B$ (no borrow).",
+       "ar": "نحتفظ بأربع خانات: $0100=4$. الحمل الخارج 1 وهذا للأعداد بلا إشارة يعني $A\\ge B$ (لا استعارة)."
+      }
+     ],
+     "ans": {
+      "en": "$9-5=0100=4$ with carry-out 1.",
+      "ar": "$9-5=0100=4$ والحمل الخارج 1."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Subtracting by only inverting $B$ and forgetting $C_{in}=1$: $9-5\\to1001+1010=1\\,0011$, which is 3.",
+      "ar": "الطرح بعكس $B$ فقط ونسيان $C_{in}=1$: $9-5\\to1001+1010=1\\,0011$ أي 3."
+     },
+     "cause": {
+      "en": "We remember 'invert' but forget the '+1' of 2's complement.",
+      "ar": "نتذكر 'اقلب' وننسى '+1' الخاصة بمتمم الاثنين."
+     },
+     "right": {
+      "en": "Inverting alone gives the 1's complement, one short. The control $M$ must also drive $C_{in}$; the correct answer is $1001+1010+1=10100\\to0100=4$.",
+      "ar": "القلب وحده يعطي متمم الواحد، أي ينقص واحدًا. يجب أن تغذي $M$ أيضًا $C_{in}$؛ والجواب الصحيح $1001+1010+1=10100\\to0100=4$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Saying a ripple-carry adder takes the same time for 4 bits and for 64 bits.",
+      "ar": "القول إن الجامع المتتالي الحمل يحتاج الوقت نفسه لـ 4 خانات و64 خانة."
+     },
+     "cause": {
+      "en": "All the full adders exist at the same time, so it feels parallel.",
+      "ar": "لأن كل مراحل الجمع موجودة معًا فيبدو الأمر متوازيًا."
+     },
+     "right": {
+      "en": "Stage $i$ must wait for the carry from stage $i-1$, so the worst-case delay grows with the number of bits.",
+      "ar": "المرحلة $i$ تنتظر حمل المرحلة $i-1$، فيكبر التأخير في أسوأ الحالات مع عدد الخانات."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Treating a carry-out of 1 as an overflow in signed addition (or ignoring it in unsigned addition).",
+      "ar": "اعتبار الحمل الخارج 1 فيضانًا في جمع الأعداد ذات الإشارة (أو إهماله في جمع الأعداد بلا إشارة)."
+     },
+     "cause": {
+      "en": "Both are called 'overflow' in everyday talk.",
+      "ar": "لأن كليهما يسمى 'فيضانًا' في الكلام العادي."
+     },
+     "right": {
+      "en": "Unsigned overflow = carry-out 1. Signed overflow = carry into sign bit differs from carry out. They are different tests: $-3+(-4)$ in 4 bits has carry-out 1 but no signed overflow.",
+      "ar": "فيضان الأعداد بلا إشارة = حمل خارج 1. وفيضان الأعداد ذات الإشارة = اختلاف الحمل الداخل إلى خانة الإشارة عن الخارج منها. اختباران مختلفان: $-3+(-4)$ بأربع خانات فيها حمل خارج 1 ولا فيضان فيها."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Decoders, encoders, multiplexers and demultiplexers",
+    "ar": "المفكّكات والمشفّرات والمجمّعات والموزّعات"
+   },
+   "idea": [
+    {
+     "en": "These blocks route information. A decoder turns a binary number into 'one wire out of many': the wire whose number equals the input goes to 1. An encoder does the reverse. A multiplexer (MUX) is a selector switch: it picks one of several inputs and sends it to the output. A demultiplexer (DEMUX) sends one input to one chosen output.",
+     "ar": "هذه الكتل توجّه المعلومات. المفكّك (decoder) يحوّل عددًا ثنائيًا إلى 'سلك واحد من عدة أسلاك': السلك الذي رقمه يساوي المدخل يصير 1. والمشفّر (encoder) يفعل العكس. والمجمّع (multiplexer, MUX) مفتاح انتقاء: يختار مدخلًا واحدًا من عدة مداخل ويرسله إلى المخرج. والموزّع (demultiplexer) يرسل مدخلًا واحدًا إلى مخرج مختار."
+    },
+    {
+     "en": "Everyday pictures: a decoder is like a board of room lamps in a hotel: the room number you enter switches on exactly one lamp. A multiplexer is a railway points switch: it connects exactly one of several tracks to the single track ahead.",
+     "ar": "صورتان من الحياة: المفكّك كلوحة مصابيح الغرف في فندق: رقم الغرفة الذي تدخله يضيء مصباحًا واحدًا فقط. والمجمّع كمحوّل سكة حديد: يصل مسارًا واحدًا فقط من عدة مسارات بالمسار الأمامي الوحيد."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Decoder $n\\to2^n$: output $Y_i=1$ exactly when the input number is $i$, so each output is one minterm. An enable input $E$ forces all outputs to 0 when $E=0$. Example 2-to-4: $Y_0=A'B'$, $Y_1=A'B$, $Y_2=AB'$, $Y_3=AB$.",
+     "ar": "المفكّك من $n$ إلى $2^n$: المخرج $Y_i=1$ تمامًا عندما يكون العدد المدخل $i$، فكل مخرج هو حد أدنى واحد. ومدخل التمكين $E$ يجعل كل المخارج 0 عندما $E=0$. مثال 2 إلى 4: $Y_0=A'B'$ و$Y_1=A'B$ و$Y_2=AB'$ و$Y_3=AB$."
+    },
+    {
+     "en": "Encoder $2^n\\to n$ assumes only one input is 1. A 4-to-2 encoder: $A_1=D_2+D_3$, $A_0=D_1+D_3$. A priority encoder allows several inputs to be 1 and outputs the number of the highest one: $A_1=D_3+D_2$, $A_0=D_3+D_2'D_1$, and a valid bit $V=D_0+D_1+D_2+D_3$ tells whether any input was 1.",
+     "ar": "المشفّر من $2^n$ إلى $n$ يفترض أن مدخلًا واحدًا فقط يساوي 1. مشفّر 4 إلى 2: $A_1=D_2+D_3$ و$A_0=D_1+D_3$. أما مشفّر الأولوية (priority encoder) فيسمح بأكثر من مدخل 1 ويخرج رقم أعلاها: $A_1=D_3+D_2$ و$A_0=D_3+D_2'D_1$، وخانة الصلاحية $V=D_0+D_1+D_2+D_3$ تخبر هل وُجد مدخل يساوي 1."
+    },
+    {
+     "en": "MUX $2^n$-to-1 with select lines $S_{n-1}\\dots S_0$: $Y=\\sum m_i I_i$, that is, the output equals the data input whose number is on the selects. 4-to-1: $Y=S_1'S_0'I_0+S_1'S_0I_1+S_1S_0'I_2+S_1S_0I_3$. A DEMUX is a decoder whose enable is the data input.",
+     "ar": "المجمّع من $2^n$ إلى 1 بخطوط انتقاء $S_{n-1}\\dots S_0$: $Y=\\sum m_i I_i$ أي أن المخرج يساوي مدخل البيانات الذي رقمه على خطوط الانتقاء. مجمّع 4 إلى 1: $Y=S_1'S_0'I_0+S_1'S_0I_1+S_1S_0'I_2+S_1S_0I_3$. والموزّع هو مفكّك مدخل التمكين فيه هو البيانات."
+    },
+    {
+     "en": "Implementing a function: with a decoder, OR the outputs of its minterms (a 3-to-8 decoder plus one OR gate per function). With a MUX: either connect 0/1 constants to all $2^n$ data inputs from the truth table, or use a $2^{n-1}$-to-1 MUX, put $n-1$ variables on the selects and connect each data input to $0$, $1$, the last variable or its complement.",
+     "ar": "تنفيذ دالة: بالمفكّك نجمع (OR) مخارج حدوده الدنيا (مفكّك 3 إلى 8 مع بوابة OR لكل دالة). وبالمجمّع: إما نوصل ثوابت 0/1 إلى كل المداخل الـ $2^n$ من جدول الحقيقة، أو نستعمل مجمّعًا $2^{n-1}$ إلى 1 ونضع $n-1$ متغيرًا على الانتقاء ونوصل كل مدخل بيانات بـ $0$ أو $1$ أو المتغير الأخير أو متممه."
+    }
+   ],
+   "why": [
+    {
+     "en": "Memories, processor buses, address selection and display drivers are all built from these blocks. A MUX or decoder also gives a quick way to implement any function without simplifying it.",
+     "ar": "الذواكر وناقلات المعالج واختيار العناوين ومشغّلات الشاشات كلها مبنية من هذه الكتل. والمجمّع أو المفكّك يعطي أيضًا طريقة سريعة لتنفيذ أي دالة دون تبسيطها."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Warm-up: a 2-to-4 decoder with enable $E$ has inputs $AB=10$. Give $Y_0\\dots Y_3$ when $E=1$ and when $E=0$. Then a 4-to-1 MUX has data $I_0I_1I_2I_3=0110$ and selects $S_1S_0=10$: what is $Y$?",
+      "ar": "تمهيد: مفكّك 2 إلى 4 بمدخل تمكين $E$ والمدخل $AB=10$. أعطِ $Y_0\\dots Y_3$ عندما $E=1$ وعندما $E=0$. ثم مجمّع 4 إلى 1 بيانات مداخله $I_0I_1I_2I_3=0110$ وخطا انتقائه $S_1S_0=10$: ما قيمة $Y$؟"
+     },
+     "steps": [
+      {
+       "en": "The input $AB=10$ is the binary number 2, so with $E=1$ only $Y_2$ is 1: $Y_0Y_1Y_2Y_3=0010$.",
+       "ar": "المدخل $AB=10$ هو العدد الثنائي 2، فعندما $E=1$ يكون $Y_2$ وحده يساوي 1: $Y_0Y_1Y_2Y_3=0010$."
+      },
+      {
+       "en": "With $E=0$ the enable forces every output to 0: $0000$.",
+       "ar": "وعندما $E=0$ يجبر التمكين كل المخارج على 0: $0000$."
+      },
+      {
+       "en": "For the MUX the selects $S_1S_0=10$ are the number 2, so $Y$ copies input $I_2$.",
+       "ar": "في المجمّع خطا الانتقاء $S_1S_0=10$ هما الرقم 2، فيأخذ $Y$ قيمة المدخل $I_2$."
+      },
+      {
+       "en": "In $I_0I_1I_2I_3=0110$ the input $I_2$ is the third symbol, which is 1. So $Y=1$.",
+       "ar": "في $I_0I_1I_2I_3=0110$ المدخل $I_2$ هو الرمز الثالث وقيمته 1. إذن $Y=1$."
+      }
+     ],
+     "ans": {
+      "en": "Decoder: $0010$ (with $E=1$), $0000$ (with $E=0$). MUX: $Y=1$.",
+      "ar": "المفكّك: $0010$ (عند $E=1$) و$0000$ (عند $E=0$). المجمّع: $Y=1$."
+     }
+    },
+    {
+     "q": {
+      "en": "Implement the full adder with one 3-to-8 decoder and two OR gates.",
+      "ar": "نفّذ الجامع الكامل بمفكّك 3 إلى 8 وبوابتي OR."
+     },
+     "steps": [
+      {
+       "en": "Connect $A,B,C_{in}$ to the decoder inputs (with $A$ the most significant). Output $Y_i$ is 1 only for input number $i$.",
+       "ar": "نوصّل $A,B,C_{in}$ بمداخل المفكّك (و$A$ الأعلى أهمية). المخرج $Y_i$ يساوي 1 فقط عند الرقم $i$."
+      },
+      {
+       "en": "From the full-adder truth table: $S=\\sum m(1,2,4,7)$ and $C_{out}=\\sum m(3,5,6,7)$.",
+       "ar": "من جدول الجامع الكامل: $S=\\sum m(1,2,4,7)$ و$C_{out}=\\sum m(3,5,6,7)$."
+      },
+      {
+       "en": "One 4-input OR gate takes $Y_1,Y_2,Y_4,Y_7$ and produces $S$.",
+       "ar": "بوابة OR بأربعة مداخل تأخذ $Y_1,Y_2,Y_4,Y_7$ وتخرج $S$."
+      },
+      {
+       "en": "A second 4-input OR gate takes $Y_3,Y_5,Y_6,Y_7$ and produces $C_{out}$.",
+       "ar": "بوابة OR ثانية بأربعة مداخل تأخذ $Y_3,Y_5,Y_6,Y_7$ وتخرج $C_{out}$."
+      },
+      {
+       "en": "Check one case: $A=1,B=0,C_{in}=1$ is number 5, so only $Y_5$ is 1, giving $S=0$, $C_{out}=1$, and indeed $1+0+1=10$.",
+       "ar": "فحص حالة: $A=1,B=0,C_{in}=1$ هي الرقم 5 فلا يساوي 1 إلا $Y_5$ فيكون $S=0$ و$C_{out}=1$ وفعلًا $1+0+1=10$."
+      }
+     ],
+     "ans": {
+      "en": "$S=Y_1+Y_2+Y_4+Y_7$ and $C_{out}=Y_3+Y_5+Y_6+Y_7$. (Checked exhaustively against $A+B+C_{in}$.)",
+      "ar": "$S=Y_1+Y_2+Y_4+Y_7$ و$C_{out}=Y_3+Y_5+Y_6+Y_7$. (تم التحقق الشامل مع $A+B+C_{in}$.)"
+     }
+    },
+    {
+     "q": {
+      "en": "Implement $F(A,B,C)=\\sum m(1,2,6,7)$ with one 4-to-1 MUX, with $A,B$ on the select lines ($A=S_1$, $B=S_0$).",
+      "ar": "نفّذ $F(A,B,C)=\\sum m(1,2,6,7)$ بمجمّع 4 إلى 1 واحد وعلى خطي الانتقاء $A,B$ (حيث $A=S_1$ و$B=S_0$)."
+     },
+     "steps": [
+      {
+       "en": "Make a small table with one row for each value of $AB$, listing $F$ for $C=0$ and $C=1$.",
+       "ar": "نرسم جدولًا صغيرًا لكل قيمة من $AB$ نكتب فيه $F$ عند $C=0$ وعند $C=1$."
+      },
+      {
+       "en": "$AB=00$: minterms 0 and 1. $F(C=0)=0$, $F(C=1)=1$. So $F=C$ and $I_0=C$.",
+       "ar": "$AB=00$: الحدّان 0 و1. $F(C=0)=0$ و$F(C=1)=1$. إذن $F=C$ و$I_0=C$."
+      },
+      {
+       "en": "$AB=01$: minterms 2 and 3. $F(C=0)=1$, $F(C=1)=0$. So $F=C'$ and $I_1=C'$.",
+       "ar": "$AB=01$: الحدّان 2 و3. $F(C=0)=1$ و$F(C=1)=0$. إذن $F=C'$ و$I_1=C'$."
+      },
+      {
+       "en": "$AB=10$: minterms 4 and 5, both 0. So $I_2=0$.",
+       "ar": "$AB=10$: الحدّان 4 و5 كلاهما 0. إذن $I_2=0$."
+      },
+      {
+       "en": "$AB=11$: minterms 6 and 7, both 1. So $I_3=1$.",
+       "ar": "$AB=11$: الحدّان 6 و7 كلاهما 1. إذن $I_3=1$."
+      },
+      {
+       "en": "Connect $I_0=C$, $I_1=C'$ (needs one inverter), $I_2=0$, $I_3=1$. The MUX alone, plus one NOT gate, is the whole circuit.",
+       "ar": "نوصّل $I_0=C$ و$I_1=C'$ (تحتاج عاكسًا) و$I_2=0$ و$I_3=1$. المجمّع مع بوابة NOT واحدة هما الدارة كلها."
+      }
+     ],
+     "ans": {
+      "en": "$I_0=C,\\ I_1=C',\\ I_2=0,\\ I_3=1$ (checked on all 8 input rows).",
+      "ar": "$I_0=C$ و$I_1=C'$ و$I_2=0$ و$I_3=1$ (تم التحقق على الصفوف الثمانية)."
+     }
+    },
+    {
+     "q": {
+      "en": "Exam style: for the 4-to-2 priority encoder (highest priority $D_3$) derive $A_1,A_0,V$ and give the outputs for $D_3D_2D_1D_0=0110$.",
+      "ar": "بنمط الامتحان: لمشفّر الأولوية 4 إلى 2 (الأعلى أولوية $D_3$) استنتج $A_1,A_0,V$ وأعطِ المخارج عند $D_3D_2D_1D_0=0110$."
+     },
+     "steps": [
+      {
+       "en": "Rule: the output number is the number of the highest-numbered input that is 1. $D_3=1$ gives 11; else $D_2=1$ gives 10; else $D_1=1$ gives 01; else 00.",
+       "ar": "القاعدة: رقم المخرج هو رقم أعلى مدخل يساوي 1. إذا $D_3=1$ فالمخرج 11؛ وإلا إذا $D_2=1$ فـ 10؛ وإلا إذا $D_1=1$ فـ 01؛ وإلا 00."
+      },
+      {
+       "en": "$A_1=1$ for the outputs 10 and 11, which happen when $D_3=1$ or $D_2=1$. So $A_1=D_3+D_2$.",
+       "ar": "$A_1=1$ في المخرجين 10 و11 وهما يحدثان عندما $D_3=1$ أو $D_2=1$. إذن $A_1=D_3+D_2$."
+      },
+      {
+       "en": "$A_0=1$ for outputs 11 and 01: output 11 needs $D_3=1$; output 01 needs $D_1=1$ AND nothing higher, i.e. $D_2=0$ (and $D_3=0$, which is covered by the first term). So $A_0=D_3+D_2'D_1$.",
+       "ar": "$A_0=1$ في المخرجين 11 و01: المخرج 11 يحتاج $D_3=1$؛ والمخرج 01 يحتاج $D_1=1$ ولا مدخل أعلى منه أي $D_2=0$ (و$D_3=0$ وهذا مغطى بالحد الأول). إذن $A_0=D_3+D_2'D_1$."
+      },
+      {
+       "en": "$V=D_0+D_1+D_2+D_3$, because with all inputs 0 the output 00 is meaningless and $V$ says so.",
+       "ar": "$V=D_0+D_1+D_2+D_3$ لأنه عندما تكون كل المداخل 0 يكون المخرج 00 بلا معنى وتقول $V$ ذلك."
+      },
+      {
+       "en": "For $D_3D_2D_1D_0=0110$: $A_1=0+1=1$; $A_0=0+1'\\cdot1=0+0=0$; $V=1$. Output 10: the encoder reports input 2 and ignores input 1.",
+       "ar": "عند $D_3D_2D_1D_0=0110$: $A_1=0+1=1$؛ و$A_0=0+1'\\cdot1=0+0=0$؛ و$V=1$. المخرج 10: المشفّر يعلن المدخل 2 ويتجاهل المدخل 1."
+      }
+     ],
+     "ans": {
+      "en": "$A_1=D_3+D_2$, $A_0=D_3+D_2'D_1$, $V=D_0+D_1+D_2+D_3$; for 0110 the output is $A_1A_0=10$, $V=1$.",
+      "ar": "$A_1=D_3+D_2$ و$A_0=D_3+D_2'D_1$ و$V=D_0+D_1+D_2+D_3$؛ وعند 0110 المخرج $A_1A_0=10$ و$V=1$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the simple encoder $A_1=D_2+D_3,\\ A_0=D_1+D_3$ when $D_1$ and $D_2$ are both 1: it outputs 11.",
+      "ar": "استعمال المشفّر البسيط $A_1=D_2+D_3,\\ A_0=D_1+D_3$ عندما $D_1$ و$D_2$ كلاهما 1: يخرج 11."
+     },
+     "cause": {
+      "en": "We forget the assumption that only one input is active.",
+      "ar": "ننسى الافتراض بأن مدخلًا واحدًا فقط يكون فعّالًا."
+     },
+     "right": {
+      "en": "11 means input 3, which is wrong (input 3 is 0). When several inputs can be 1 at once, a priority encoder is required.",
+      "ar": "11 تعني المدخل 3 وهذا خطأ (المدخل 3 يساوي 0). عندما يمكن أن يكون أكثر من مدخل 1 معًا نحتاج مشفّر أولوية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Putting the select lines in the wrong order, e.g. reading $S_1S_0=01$ as input $I_2$.",
+      "ar": "عكس ترتيب خطوط الانتقاء، كقراءة $S_1S_0=01$ على أنها المدخل $I_2$."
+     },
+     "cause": {
+      "en": "We read the select bits from the wrong end.",
+      "ar": "نقرأ خانات الانتقاء من الطرف الخطأ."
+     },
+     "right": {
+      "en": "$S_1$ is the most significant select bit, so $S_1S_0=01$ is number 1: input $I_1$.",
+      "ar": "$S_1$ هي خانة الانتقاء الأعلى أهمية فـ $S_1S_0=01$ هو الرقم 1: المدخل $I_1$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Confusing the direction: using a MUX to send one signal to many destinations.",
+      "ar": "الخلط في الاتجاه: استعمال المجمّع لإرسال إشارة واحدة إلى وجهات متعددة."
+     },
+     "cause": {
+      "en": "MUX and DEMUX have similar drawings.",
+      "ar": "لأن رسمي المجمّع والموزّع متشابهان."
+     },
+     "right": {
+      "en": "MUX = many inputs, one output (selects the source). DEMUX = one input, many outputs (selects the destination).",
+      "ar": "المجمّع: مداخل كثيرة ومخرج واحد (يختار المصدر). الموزّع: مدخل واحد ومخارج كثيرة (يختار الوجهة)."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Combinational design procedure and hazards",
+    "ar": "خطوات تصميم الدارات التوافقية والمخاطر"
+   },
+   "idea": [
+    {
+     "en": "Designing a circuit from a word problem is always the same five steps: name the inputs and outputs, write the truth table, simplify (K-map), draw the gates, and check. No step needs genius: the work is in reading the problem carefully and not skipping the truth table.",
+     "ar": "تصميم دارة من مسألة لفظية يمر دائمًا بخمس خطوات: سمِّ المدخلات والمخارج، واكتب جدول الحقيقة، وبسّط (بخريطة كارنوه)، وارسم البوابات، ثم تحقق. لا تحتاج خطوة إلى عبقرية: العمل في قراءة المسألة بدقة وعدم تجاوز جدول الحقيقة."
+    },
+    {
+     "en": "A combinational circuit has no memory: its output depends only on the present inputs. In a real circuit the signals do not change at exactly the same instant, and this can create short unwanted pulses called hazards.",
+     "ar": "الدارة التوافقية (combinational) لا ذاكرة لها: مخرجها يعتمد على المدخلات الحالية فقط. وفي الدارة الحقيقية لا تتغير الإشارات في اللحظة نفسها تمامًا، وقد ينتج عن ذلك نبضات قصيرة غير مرغوبة تسمى المخاطر (hazards)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Procedure: (1) define inputs/outputs and what 1 means; (2) truth table with $2^n$ rows; (3) one K-map per output (use don't-cares for impossible input combinations); (4) write minimal SOP or POS; (5) draw gates and verify with a few rows, or all rows.",
+     "ar": "الخطوات: (1) عرّف المدخلات والمخارج وماذا تعني 1؛ (2) جدول الحقيقة بـ $2^n$ صفًا؛ (3) خريطة لكل مخرج (استعمل حالات عدم الاكتراث لتراكيب المدخلات المستحيلة)؛ (4) اكتب SOP أو POS الأصغر؛ (5) ارسم البوابات وتحقق من بعض الصفوف أو كلها."
+    },
+    {
+     "en": "BCD to seven-segment: segments are named $a$ (top), $b$ (upper right), $c$ (lower right), $d$ (bottom), $e$ (lower left), $f$ (upper left), $g$ (middle). Input codes 1010 to 1111 never occur, so they are don't-cares for all 7 outputs.",
+     "ar": "من BCD إلى سبعة مقاطع: المقاطع $a$ (أعلى) و$b$ (أعلى يمين) و$c$ (أسفل يمين) و$d$ (أسفل) و$e$ (أسفل يسار) و$f$ (أعلى يسار) و$g$ (وسط). الرموز 1010 إلى 1111 لا تحدث أبدًا فهي حالات عدم اكتراث للمخارج السبعة."
+    },
+    {
+     "en": "Hazard (cautious summary): when one input changes, an output that should stay at 1 may briefly dip to 0 (static-1 hazard). It can occur in a two-level SOP when two product terms 'hand over' the 1 and one of them turns off slightly before the other turns on. Adding the consensus term, which covers the handover, removes this particular hazard.",
+     "ar": "المخاطر (ملخص حذر): عندما يتغير مدخل واحد قد ينخفض مخرج يفترض أن يبقى 1 إلى 0 لحظة قصيرة (خطر ساكن-1). وقد يحدث ذلك في SOP من مستويين عندما يتبادل حدّان إبقاء المخرج 1 ويُطفأ أحدهما قبل أن يُشغَّل الآخر بقليل. وإضافة حد الإجماع الذي يغطي نقطة التبادل تزيل هذا الخطر بالذات."
+    }
+   ],
+   "why": [
+    {
+     "en": "This procedure is how every small logic block is designed. Hazards usually do not matter when the next stage only looks at the signal at a clock tick, after everything has settled; they matter when the signal drives a clock, a reset or an asynchronous input. Whether a glitch really appears depends on the actual gate delays, so we say 'may'.",
+     "ar": "هذه الخطوات هي طريقة تصميم كل كتلة منطقية صغيرة. والمخاطر لا تهم عادة إذا كانت المرحلة التالية تنظر إلى الإشارة عند نبضة الساعة بعد استقرار كل شيء؛ وتهم عندما تقود الإشارة ساعة أو إعادة ضبط أو مدخلًا غير متزامن. وظهور النبضة فعليًا يعتمد على تأخيرات البوابات الحقيقية لذلك نقول 'قد'."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Design a majority voter: three judges $A,B,C$ vote 1 (yes) or 0 (no); the output is 1 when at least two vote yes.",
+      "ar": "صمّم دارة تصويت بالأغلبية: ثلاثة حكام $A,B,C$ يصوّت كل منهم 1 (نعم) أو 0 (لا)؛ المخرج 1 عندما يصوّت اثنان على الأقل بنعم."
+     },
+     "steps": [
+      {
+       "en": "Inputs $A,B,C$; output $F$. The truth table has 8 rows.",
+       "ar": "المدخلات $A,B,C$ والمخرج $F$. جدول الحقيقة 8 صفوف."
+      },
+      {
+       "en": "$F=1$ when at least two inputs are 1: rows 011, 101, 110, 111, i.e. $F=\\sum m(3,5,6,7)$.",
+       "ar": "$F=1$ عندما يكون مدخلان على الأقل 1: الصفوف 011 و101 و110 و111 أي $F=\\sum m(3,5,6,7)$."
+      },
+      {
+       "en": "K-map: groups $\\{m_3,m_7\\}=BC$, $\\{m_5,m_7\\}=AC$, $\\{m_6,m_7\\}=AB$. All three are essential (each covers a 1 alone: $m_3$, $m_5$, $m_6$).",
+       "ar": "الخريطة: المجموعات $\\{m_3,m_7\\}=BC$ و$\\{m_5,m_7\\}=AC$ و$\\{m_6,m_7\\}=AB$. وكلها أساسية (كل منها ينفرد بتغطية 1: $m_3$ و$m_5$ و$m_6$)."
+      },
+      {
+       "en": "$F=AB+AC+BC$. Circuit: three 2-input ANDs feeding one 3-input OR (4 gates). With NANDs only: three NAND2 gates feeding one NAND3.",
+       "ar": "$F=AB+AC+BC$. الدارة: ثلاث بوابات AND بمدخلين تغذي OR واحدة بثلاثة مداخل (4 بوابات). وبـ NAND فقط: ثلاث NAND2 تغذي NAND3."
+      },
+      {
+       "en": "Check: $A=1,B=0,C=1$ gives $0+1+0=1$ (two yes votes); $A=0,B=0,C=1$ gives 0.",
+       "ar": "تحقق: $A=1,B=0,C=1$ تعطي $0+1+0=1$ (صوتا نعم)؛ و$A=0,B=0,C=1$ تعطي 0."
+      }
+     ],
+     "ans": {
+      "en": "$F=AB+AC+BC$ (minimal: 3 terms, 6 literals).",
+      "ar": "$F=AB+AC+BC$ (الأصغر: 3 حدود و6 رموز)."
+     }
+    },
+    {
+     "q": {
+      "en": "A simple alarm: inputs $P$ (panic button), $K$ (system armed), $D$ (door open), $W$ (window open). The siren sounds if the panic button is pressed, or if the system is armed and the door or window is open. Design it.",
+      "ar": "إنذار بسيط: المدخلات $P$ (زر الذعر) و$K$ (النظام مفعّل) و$D$ (الباب مفتوح) و$W$ (النافذة مفتوحة). تصدر الصافرة إذا ضُغط زر الذعر، أو إذا كان النظام مفعّلًا والباب أو النافذة مفتوحة. صمّمه."
+     },
+     "steps": [
+      {
+       "en": "Translate the sentence directly: siren $F=P+K(D+W)$. 'Or' is OR, 'and' is AND.",
+       "ar": "نترجم الجملة مباشرة: الصافرة $F=P+K(D+W)$. كلمة 'أو' هي OR وكلمة 'و' هي AND."
+      },
+      {
+       "en": "Truth table of 16 rows: $F=1$ in the 8 rows with $P=1$, and also when $P=0$ and $K=1$ and at least one of $D,W$ is 1 (3 rows). That is 11 rows in all.",
+       "ar": "جدول الحقيقة 16 صفًا: $F=1$ في الصفوف الثمانية التي فيها $P=1$ وأيضًا عندما $P=0$ و$K=1$ وأحد $D,W$ على الأقل يساوي 1 (3 صفوف). المجموع 11 صفًا."
+      },
+      {
+       "en": "K-map: the 8 cells with $P=1$ form one group of 8, giving the single literal $P$. The remaining 1s are $P=0$, $K=1$, $(D,W)\\ne(0,0)$.",
+       "ar": "الخريطة: الخلايا الثماني التي فيها $P=1$ مجموعة من 8 تعطي الرمز $P$ وحده. والآحاد الباقية هي $P=0$ و$K=1$ و$(D,W)\\ne(0,0)$."
+      },
+      {
+       "en": "Those remaining 1s enlarge into $KD$ (4 cells) and $KW$ (4 cells), using the cells with $P=1$ to make the groups bigger.",
+       "ar": "وتتسع هذه الآحاد إلى $KD$ (4 خلايا) و$KW$ (4 خلايا) باستعمال خلايا $P=1$ لتكبير المجموعتين."
+      },
+      {
+       "en": "$F=P+KD+KW$ (3 terms, 5 literals). Factored form $P+K(D+W)$ needs only 3 gates: an OR, an AND, an OR.",
+       "ar": "$F=P+KD+KW$ (3 حدود و5 رموز). والصيغة المحلّلة $P+K(D+W)$ تحتاج 3 بوابات فقط: OR وAND وOR."
+      }
+     ],
+     "ans": {
+      "en": "$F=P+KD+KW=P+K(D+W)$.",
+      "ar": "إذن $F=P+KD+KW=P+K(D+W)$."
+     }
+    },
+    {
+     "q": {
+      "en": "Exam style: design segment $e$ of a BCD to seven-segment decoder, with input $ABCD$ ($A$ most significant). Segment $e$ is on for the digits 0, 2, 6, 8 only.",
+      "ar": "بنمط الامتحان: صمّم المقطع $e$ في مفكّك BCD إلى سبعة مقاطع، المدخل $ABCD$ ($A$ الأعلى). المقطع $e$ يضيء للأرقام 0 و2 و6 و8 فقط."
+     },
+     "steps": [
+      {
+       "en": "Digit patterns (segments lit), for the usual digit shapes: 0 = abcdef, 1 = bc, 2 = abdeg, 3 = abcdg, 4 = bcfg, 5 = acdfg, 6 = acdefg, 7 = abc, 8 = abcdefg, 9 = abcdfg. (Displays differ in the shapes of 6, 7 and 9, so an exam gives the table.) Segment $e$ appears in 0, 2, 6, 8.",
+       "ar": "أنماط الأرقام (المقاطع المضاءة) بالأشكال المعتادة: 0 = abcdef و1 = bc و2 = abdeg و3 = abcdg و4 = bcfg و5 = acdfg و6 = acdefg و7 = abc و8 = abcdefg و9 = abcdfg. (تختلف الشاشات في شكل 6 و7 و9 لذلك يعطي الامتحان الجدول.) المقطع $e$ يظهر في 0 و2 و6 و8."
+      },
+      {
+       "en": "So $e=\\sum m(0,2,6,8)$ with don't-cares $d(10,11,12,13,14,15)$.",
+       "ar": "إذن $e=\\sum m(0,2,6,8)$ مع حالات عدم الاكتراث $d(10,11,12,13,14,15)$."
+      },
+      {
+       "en": "Group $\\{m_0,m_2,m_8,m_{10}\\}$ (corners, $m_{10}$ is a don't-care): $B=0,D=0$, term $B'D'$.",
+       "ar": "نجمّع $\\{m_0,m_2,m_8,m_{10}\\}$ (الزوايا، و$m_{10}$ حالة عدم اكتراث): $B=0,D=0$ والحد $B'D'$."
+      },
+      {
+       "en": "Group $\\{m_2,m_6,m_{10},m_{14}\\}$ (the whole $CD=10$ column, where $m_{10},m_{14}$ are don't-cares): $C=1,D=0$, term $CD'$. It covers $m_6$, which nothing else covers.",
+       "ar": "نجمّع $\\{m_2,m_6,m_{10},m_{14}\\}$ (العمود $CD=10$ كله، و$m_{10}$ و$m_{14}$ حالتا عدم اكتراث): $C=1,D=0$ والحد $CD'$. وهو يغطي $m_6$ التي لا يغطيها غيره."
+      },
+      {
+       "en": "$e=B'D'+CD'=D'(B'+C)$: two terms, four literals. Without the don't-cares the answer would be larger.",
+       "ar": "$e=B'D'+CD'=D'(B'+C)$: حدّان وأربعة رموز. ولولا حالات عدم الاكتراث لكان الجواب أكبر."
+      },
+      {
+       "en": "Gate description: one NOT for $B$, one for $D$; one OR of $B'$ and $C$; one AND with $D'$. Three gates plus inverters. (For comparison, segment $c$ simplifies to just $B+C'+D$.)",
+       "ar": "وصف البوابات: عاكس لـ $B$ وعاكس لـ $D$؛ وبوابة OR بين $B'$ و$C$؛ وبوابة AND مع $D'$. ثلاث بوابات مع العواكس. (للمقارنة المقطع $c$ يبسّط إلى $B+C'+D$ فقط.)"
+      }
+     ],
+     "ans": {
+      "en": "$e=B'D'+CD'$ (verified on digits 0 to 9 against the segment table).",
+      "ar": "$e=B'D'+CD'$ (تم التحقق على الأرقام 0 إلى 9 مع جدول المقاطع)."
+     }
+    },
+    {
+     "q": {
+      "en": "Show a possible static-1 hazard in $F=AB+A'C$ and the fix.",
+      "ar": "بيّن خطرًا ساكنًا-1 محتملًا في $F=AB+A'C$ وعلاجه."
+     },
+     "steps": [
+      {
+       "en": "Fix $B=1$, $C=1$. Then $F=A+A'=1$ for both values of $A$, so $F$ should stay 1 when $A$ changes from 1 to 0.",
+       "ar": "نثبّت $B=1$ و$C=1$. فيكون $F=A+A'=1$ لكلتا قيمتي $A$ فيجب أن يبقى $F$ يساوي 1 عندما يتغير $A$ من 1 إلى 0."
+      },
+      {
+       "en": "When $A$ falls, the term $AB$ turns off quickly. The term $A'C$ turns on only after the inverter has produced $A'$, which takes some extra time.",
+       "ar": "عندما ينزل $A$ يُطفأ الحد $AB$ بسرعة. أما الحد $A'C$ فلا يُشغَّل إلا بعد أن ينتج العاكس $A'$ وهذا يستغرق زمنًا إضافيًا."
+      },
+      {
+       "en": "In that short gap both terms are 0, so $F$ may briefly drop to 0: a glitch. (In a simple model with one unit of delay per gate, the output does dip for one time unit.)",
+       "ar": "في تلك الفجوة القصيرة يكون الحدان 0 فقد ينخفض $F$ إلى 0 لحظة: نبضة خاطئة. (في نموذج بسيط بتأخير وحدة زمنية واحدة لكل بوابة ينخفض المخرج فعلًا لوحدة زمنية واحدة.)"
+      },
+      {
+       "en": "Fix: add the consensus term $BC$. Then $F=AB+A'C+BC$ is the same function, and $BC$ stays 1 throughout the change, so the output has no dip (in the same simple model it stays at 1).",
+       "ar": "العلاج: نضيف حد الإجماع $BC$. فتصير $F=AB+A'C+BC$ وهي الدالة نفسها، ويبقى $BC$ يساوي 1 طوال التغير فلا ينخفض المخرج (وفي النموذج البسيط نفسه يبقى عند 1)."
+      }
+     ],
+     "ans": {
+      "en": "Hazard possible with $F=AB+A'C$; the redundant term $BC$ removes it. The cost is one extra gate.",
+      "ar": "الخطر ممكن في $F=AB+A'C$؛ والحد الزائد $BC$ يزيله. والثمن بوابة إضافية."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Skipping the truth table and writing the expression directly from the story.",
+      "ar": "تخطي جدول الحقيقة وكتابة العبارة مباشرة من القصة."
+     },
+     "cause": {
+      "en": "The truth table feels like extra work.",
+      "ar": "لأن الجدول يبدو عملًا إضافيًا."
+     },
+     "right": {
+      "en": "Words like 'at least', 'exactly' and 'unless' are easy to misread. The table forces you to decide each case and gives you something to check the final circuit against.",
+      "ar": "عبارات مثل 'على الأقل' و'بالضبط' و'ما لم' يسهل فهمها خطأً. الجدول يجبرك على حسم كل حالة ويعطيك مرجعًا لفحص الدارة النهائية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Treating the unused BCD codes 1010 to 1111 as 0 in the seven-segment decoder.",
+      "ar": "اعتبار رموز BCD غير المستعملة 1010 إلى 1111 أصفارًا في مفكّك المقاطع."
+     },
+     "cause": {
+      "en": "We only listed the digits 0 to 9 and left the rest blank.",
+      "ar": "لأننا كتبنا الأرقام 0 إلى 9 فقط وتركنا الباقي فارغًا."
+     },
+     "right": {
+      "en": "These inputs never occur, so mark them X (don't-care). That makes bigger groups and a smaller circuit.",
+      "ar": "هذه المدخلات لا تحدث أبدًا فنعلّمها X (عدم اكتراث). وهذا يعطي مجموعات أكبر ودارة أصغر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Removing the consensus term $BC$ from $AB+A'C+BC$ in every circuit because it is 'redundant'.",
+      "ar": "حذف حد الإجماع $BC$ من $AB+A'C+BC$ في كل دارة لأنه 'زائد'."
+     },
+     "cause": {
+      "en": "Algebraically it is redundant, and smaller looks better.",
+      "ar": "لأنه جبريًا زائد، والأصغر يبدو أفضل."
+     },
+     "right": {
+      "en": "In a clocked design the smaller form is fine. If the output must be glitch-free (for instance it drives a clock or reset), the extra term is useful.",
+      "ar": "في التصميم المتزامن الصيغة الأصغر مقبولة. وإن وجب أن يكون المخرج خاليًا من النبضات الخاطئة (كأن يقود ساعة أو إعادة ضبط) فالحد الإضافي مفيد."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Latches and flip-flops",
+    "ar": "المزاليج (latches) والقلّابات (flip-flops)"
+   },
+   "idea": [
+    {
+     "en": "A combinational circuit forgets everything. A sequential circuit remembers: its output depends on the inputs AND on what happened before, which is stored as the state. The smallest memory element stores one bit.",
+     "ar": "الدارة التوافقية تنسى كل شيء. أما الدارة التتابعية (sequential) فتتذكر: مخرجها يعتمد على المدخلات وعلى ما حدث قبلها، وهذا يُخزَّن في الحالة (state). وأصغر عنصر ذاكرة يخزّن خانة واحدة."
+    },
+    {
+     "en": "Memory is made by feedback: two gates whose outputs feed each other's inputs hold their values, like two people each repeating what the other said. A latch changes whenever its enable is on (level sensitive). A flip-flop changes only at one instant of the clock, the rising or falling edge, like a camera taking a snapshot.",
+     "ar": "الذاكرة تُصنع بالتغذية الراجعة: بوابتان يغذي مخرج كل منهما مدخل الأخرى فتحتفظان بقيمتيهما، كشخصين يكرر كل منهما ما قاله الآخر. المزلاج (latch) يتغير طالما التمكين شغّال (حساس للمستوى). والقلّاب (flip-flop) يتغير في لحظة واحدة من الساعة هي حافة الصعود أو النزول، مثل كاميرا تلتقط صورة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "SR latch (two NOR gates): $S=1,R=0$ sets $Q=1$; $S=0,R=1$ resets $Q=0$; $S=R=0$ holds; $S=R=1$ is forbidden (both outputs become 0, and if both inputs then return to 0 together the result is unpredictable). D latch: while enable is 1, $Q$ follows $D$; when enable is 0, $Q$ holds.",
+     "ar": "مزلاج SR (بوابتا NOR): $S=1,R=0$ يضبط $Q=1$؛ و$S=0,R=1$ يعيد $Q=0$؛ و$S=R=0$ يحتفظ؛ و$S=R=1$ ممنوع (يصير المخرجان 0، وإذا عاد المدخلان إلى 0 معًا فالنتيجة غير متوقعة). مزلاج D: طالما التمكين 1 يتبع $Q$ المدخل $D$؛ وعندما يكون 0 يحتفظ."
+    },
+    {
+     "en": "Characteristic equations ($Q$ is the present state, $Q^+$ the state after the clock edge): SR: $Q^+=S+R'Q$ with $SR=0$. D: $Q^+=D$. JK: $Q^+=JQ'+K'Q$ (00 hold, 01 reset, 10 set, 11 toggle). T: $Q^+=T\\oplus Q$ (0 hold, 1 toggle).",
+     "ar": "معادلات الخصائص (characteristic equations)، حيث $Q$ الحالة الحالية و$Q^+$ الحالة بعد حافة الساعة: SR: $Q^+=S+R'Q$ مع $SR=0$. D: $Q^+=D$. JK: $Q^+=JQ'+K'Q$ (00 احتفاظ و01 تصفير و10 ضبط و11 قلب). T: $Q^+=T\\oplus Q$ (0 احتفاظ و1 قلب)."
+    },
+    {
+     "en": "Excitation table (what inputs give $Q\\to Q^+$): D: $D=Q^+$. T: $T=Q\\oplus Q^+$. JK: $0\\to0$: $J=0,K=X$; $0\\to1$: $J=1,K=X$; $1\\to0$: $J=X,K=1$; $1\\to1$: $J=X,K=0$. SR: $0\\to0$: $S=0,R=X$; $0\\to1$: $S=1,R=0$; $1\\to0$: $S=0,R=1$; $1\\to1$: $S=X,R=0$. Designers use it to find flip-flop inputs.",
+     "ar": "جدول الإثارة (أي مدخلات تعطي الانتقال $Q\\to Q^+$): D: $D=Q^+$. T: $T=Q\\oplus Q^+$. JK: $0\\to0$: $J=0,K=X$؛ $0\\to1$: $J=1,K=X$؛ $1\\to0$: $J=X,K=1$؛ $1\\to1$: $J=X,K=0$. SR: $0\\to0$: $S=0,R=X$؛ $0\\to1$: $S=1,R=0$؛ $1\\to0$: $S=0,R=1$؛ $1\\to1$: $S=X,R=0$. يستعمله المصممون لإيجاد مدخلات القلّاب."
+    },
+    {
+     "en": "Timing in words: the data must be steady for a short time BEFORE the clock edge (setup time) and stay steady for a short time AFTER it (hold time). If it changes inside this window the flip-flop may store a wrong or undecided value. These times are listed in the component's data sheet; we do not need numbers here.",
+     "ar": "التوقيت بالكلمات: يجب أن تكون البيانات ثابتة لفترة قصيرة قبل حافة الساعة (زمن الإعداد setup) وأن تبقى ثابتة لفترة قصيرة بعدها (زمن الاحتفاظ hold). وإذا تغيرت داخل هذه النافذة فقد يخزّن القلّاب قيمة خاطئة أو غير محسومة. هذه الأزمنة مكتوبة في ورقة بيانات القطعة، ولا نحتاج أرقامًا هنا."
+    }
+   ],
+   "why": [
+    {
+     "en": "Every register, counter and state machine is built from flip-flops. Using edge triggering means the whole circuit changes at one tick and the signals have the rest of the clock period to settle, which makes large designs predictable.",
+     "ar": "كل مسجل وعداد وآلة حالات مبني من قلّابات. والتفعيل بالحافة يعني أن الدارة كلها تتغير عند نبضة واحدة وتأخذ الإشارات بقية دورة الساعة لتستقر، فتصبح التصاميم الكبيرة قابلة للتوقع."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A NOR-gate SR latch starts at $Q=0$. Apply $(S,R)=(1,0),(0,0),(0,1),(0,0),(1,1)$ one after the other. Find $Q$ and $Q'$ after each.",
+      "ar": "مزلاج SR من بوابتي NOR يبدأ عند $Q=0$. طبّق $(S,R)=(1,0),(0,0),(0,1),(0,0),(1,1)$ تباعًا. أوجد $Q$ و$Q'$ بعد كل خطوة."
+     },
+     "steps": [
+      {
+       "en": "The gates are $Q=\\mathrm{NOR}(R,Q')$ and $Q'=\\mathrm{NOR}(S,Q)$. Start: $Q=0,Q'=1$.",
+       "ar": "البوابتان هما $Q=\\mathrm{NOR}(R,Q')$ و$Q'=\\mathrm{NOR}(S,Q)$. البداية: $Q=0,Q'=1$."
+      },
+      {
+       "en": "$(1,0)$: $Q'=\\mathrm{NOR}(1,\\cdot)=0$, then $Q=\\mathrm{NOR}(0,0)=1$. So $Q=1,Q'=0$ (set).",
+       "ar": "$(1,0)$: $Q'=\\mathrm{NOR}(1,\\cdot)=0$ ثم $Q=\\mathrm{NOR}(0,0)=1$. إذن $Q=1,Q'=0$ (ضبط)."
+      },
+      {
+       "en": "$(0,0)$: $Q'=\\mathrm{NOR}(0,1)=0$ and $Q=\\mathrm{NOR}(0,0)=1$. Nothing changes: it remembers $Q=1$.",
+       "ar": "$(0,0)$: $Q'=\\mathrm{NOR}(0,1)=0$ و$Q=\\mathrm{NOR}(0,0)=1$. لا شيء يتغير: يتذكر $Q=1$."
+      },
+      {
+       "en": "$(0,1)$: $Q=\\mathrm{NOR}(1,\\cdot)=0$, then $Q'=\\mathrm{NOR}(0,0)=1$. So $Q=0,Q'=1$ (reset).",
+       "ar": "$(0,1)$: $Q=\\mathrm{NOR}(1,\\cdot)=0$ ثم $Q'=\\mathrm{NOR}(0,0)=1$. إذن $Q=0,Q'=1$ (تصفير)."
+      },
+      {
+       "en": "$(0,0)$ again: holds $Q=0,Q'=1$.",
+       "ar": "$(0,0)$ مرة أخرى: يحتفظ بـ $Q=0,Q'=1$."
+      },
+      {
+       "en": "$(1,1)$: both gates see a 1 at an input, so $Q=0$ and $Q'=0$. They are not complements, which breaks the meaning of $Q'$: this is the forbidden input.",
+       "ar": "$(1,1)$: كل بوابة ترى 1 في أحد مدخليها فيكون $Q=0$ و$Q'=0$. ليسا متتامّين وهذا يفسد معنى $Q'$: هذا هو المدخل الممنوع."
+      }
+     ],
+     "ans": {
+      "en": "$(Q,Q')$ = $(1,0),(1,0),(0,1),(0,1),(0,0)$.",
+      "ar": "الأزواج $(Q,Q')$ بالترتيب: $(1,0),(1,0),(0,1),(0,1),(0,0)$."
+     }
+    },
+    {
+     "q": {
+      "en": "Exam style: a JK flip-flop starts at $Q=0$. On five successive clock edges the inputs $(J,K)$ are $(1,0),(0,0),(1,1),(0,1),(1,1)$. Find $Q$ after each edge.",
+      "ar": "بنمط الامتحان: قلّاب JK يبدأ عند $Q=0$. عند خمس حواف ساعة متتالية تكون المدخلات $(J,K)$ هي $(1,0),(0,0),(1,1),(0,1),(1,1)$. أوجد $Q$ بعد كل حافة."
+     },
+     "steps": [
+      {
+       "en": "Use $Q^+=JQ'+K'Q$ at each edge, with the present $Q$.",
+       "ar": "نستعمل $Q^+=JQ'+K'Q$ عند كل حافة مع $Q$ الحالية."
+      },
+      {
+       "en": "Edge 1: $J=1,K=0$ is 'set': $Q^+=1\\cdot1+1\\cdot0=1$.",
+       "ar": "الحافة 1: $J=1,K=0$ ضبط: $Q^+=1\\cdot1+1\\cdot0=1$."
+      },
+      {
+       "en": "Edge 2: $J=0,K=0$ is 'hold': $Q^+=0+1\\cdot1=1$.",
+       "ar": "الحافة 2: $J=0,K=0$ احتفاظ: $Q^+=0+1\\cdot1=1$."
+      },
+      {
+       "en": "Edge 3: $J=K=1$ is 'toggle': $Q=1$ becomes 0.",
+       "ar": "الحافة 3: $J=K=1$ قلب: $Q=1$ تصير 0."
+      },
+      {
+       "en": "Edge 4: $J=0,K=1$ is 'reset': $Q$ stays 0.",
+       "ar": "الحافة 4: $J=0,K=1$ تصفير: تبقى $Q=0$."
+      },
+      {
+       "en": "Edge 5: $J=K=1$ toggle again: $Q=0$ becomes 1.",
+       "ar": "الحافة 5: $J=K=1$ قلب مرة أخرى: $Q=0$ تصير 1."
+      }
+     ],
+     "ans": {
+      "en": "$Q=1,1,0,0,1$ after the five edges.",
+      "ar": "$Q=1,1,0,0,1$ بعد الحواف الخمس."
+     }
+    },
+    {
+     "q": {
+      "en": "Compare a D latch with a D flip-flop (rising edge). Clock $=0,1,1,1,0,0,1,1,0$ and $D=0,1,0,1,1,0,0,1,1$ in nine time steps; both start at 0. Find both outputs.",
+      "ar": "قارن بين مزلاج D وقلّاب D (حافة صعود). الساعة $=0,1,1,1,0,0,1,1,0$ و$D=0,1,0,1,1,0,0,1,1$ في تسع خطوات زمنية؛ وكلاهما يبدأ من 0. أوجد المخرجين."
+     },
+     "steps": [
+      {
+       "en": "Latch rule: when clock $=1$, $Q=D$; when clock $=0$, hold. Flip-flop rule: $Q$ changes only at the steps where the clock goes from 0 to 1 (steps 2 and 7), taking $D$ at that moment.",
+       "ar": "قاعدة المزلاج: عندما الساعة $=1$ تكون $Q=D$؛ وعندما $=0$ يحتفظ. وقاعدة القلّاب: تتغير $Q$ فقط في الخطوتين اللتين تنتقل فيهما الساعة من 0 إلى 1 (الخطوتان 2 و7) فتأخذ $D$ في تلك اللحظة."
+      },
+      {
+       "en": "Latch: step 1 (clock 0) holds 0; steps 2,3,4 (clock 1) follow $D=1,0,1$; steps 5,6 (clock 0) hold 1; steps 7,8 follow $D=0,1$; step 9 holds 1. Output: $0,1,0,1,1,1,0,1,1$.",
+       "ar": "المزلاج: الخطوة 1 (الساعة 0) يحتفظ بـ 0؛ والخطوات 2 و3 و4 (الساعة 1) تتبع $D=1,0,1$؛ والخطوتان 5 و6 (الساعة 0) تحتفظان بـ 1؛ والخطوتان 7 و8 تتبعان $D=0,1$؛ والخطوة 9 تحتفظ بـ 1. المخرج: $0,1,0,1,1,1,0,1,1$."
+      },
+      {
+       "en": "Flip-flop: step 2 samples $D=1$, so $Q=1$ and stays 1 until step 7. Step 7 samples $D=0$, so $Q=0$ until the end. Output: $0,1,1,1,1,1,0,0,0$.",
+       "ar": "القلّاب: الخطوة 2 تأخذ عيّنة $D=1$ فتصير $Q=1$ وتبقى حتى الخطوة 7. والخطوة 7 تأخذ $D=0$ فتصير $Q=0$ حتى النهاية. المخرج: $0,1,1,1,1,1,0,0,0$."
+      },
+      {
+       "en": "The latch output wiggled while the clock was high (steps 2 to 4); the flip-flop ignored all changes of $D$ except the value at the edge.",
+       "ar": "مخرج المزلاج تذبذب والساعة مرتفعة (الخطوات 2 إلى 4)، أما القلّاب فتجاهل كل تغيرات $D$ ما عدا قيمتها عند الحافة."
+      }
+     ],
+     "ans": {
+      "en": "Latch: $0,1,0,1,1,1,0,1,1$. Flip-flop: $0,1,1,1,1,1,0,0,0$.",
+      "ar": "المزلاج: $0,1,0,1,1,1,0,1,1$. القلّاب: $0,1,1,1,1,1,0,0,0$."
+     }
+    },
+    {
+     "q": {
+      "en": "Build a T flip-flop from (a) a JK flip-flop and (b) a D flip-flop.",
+      "ar": "ابنِ قلّاب T من (أ) قلّاب JK و(ب) قلّاب D."
+     },
+     "steps": [
+      {
+       "en": "(a) The JK equation is $Q^+=JQ'+K'Q$. Tie $J=K=T$: $Q^+=TQ'+T'Q=T\\oplus Q$. This is exactly the T equation.",
+       "ar": "(أ) معادلة JK هي $Q^+=JQ'+K'Q$. نوصّل $J=K=T$ فتصير $Q^+=TQ'+T'Q=T\\oplus Q$ وهي معادلة T تمامًا."
+      },
+      {
+       "en": "(b) A D flip-flop gives $Q^+=D$. We want $Q^+=T\\oplus Q$, so connect $D=T\\oplus Q$ (one XOR gate whose inputs are $T$ and the flip-flop's own output).",
+       "ar": "(ب) قلّاب D يعطي $Q^+=D$. نريد $Q^+=T\\oplus Q$ فنوصّل $D=T\\oplus Q$ (بوابة XOR مدخلاها $T$ ومخرج القلّاب نفسه)."
+      },
+      {
+       "en": "Check with the excitation table: for $Q\\to Q^+$ we need $D=Q^+$; $0\\to1$ gives $D=1=T\\oplus0$ with $T=1$; $1\\to1$ gives $D=1=T\\oplus1$ with $T=0$. Correct.",
+       "ar": "تحقق بجدول الإثارة: للانتقال $Q\\to Q^+$ نحتاج $D=Q^+$؛ و$0\\to1$ يعطي $D=1=T\\oplus0$ مع $T=1$؛ و$1\\to1$ يعطي $D=1=T\\oplus1$ مع $T=0$. صحيح."
+      }
+     ],
+     "ans": {
+      "en": "(a) $J=K=T$. (b) $D=T\\oplus Q$.",
+      "ar": "(أ) $J=K=T$. (ب) $D=T\\oplus Q$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Saying a latch and a flip-flop are the same thing.",
+      "ar": "القول إن المزلاج والقلّاب شيء واحد."
+     },
+     "cause": {
+      "en": "Both store one bit and many books use 'latch' loosely.",
+      "ar": "لأن كليهما يخزّن خانة واحدة وكثيرًا ما تستعمل الكتب كلمة 'latch' بتساهل."
+     },
+     "right": {
+      "en": "A latch follows its input for the whole time the enable is on; a flip-flop samples only at the clock edge. The D example above shows different outputs for the same inputs.",
+      "ar": "المزلاج يتبع مدخله طوال مدة التمكين، والقلّاب يأخذ عيّنة عند حافة الساعة فقط. مثال D أعلاه يعطي مخرجين مختلفين للمدخلات نفسها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Believing $J=K=1$ means 'hold' or 'invalid' in a JK flip-flop.",
+      "ar": "الاعتقاد أن $J=K=1$ تعني 'احتفاظ' أو 'ممنوع' في قلّاب JK."
+     },
+     "cause": {
+      "en": "It resembles the forbidden $S=R=1$ of the SR latch.",
+      "ar": "لأنها تشبه $S=R=1$ الممنوعة في مزلاج SR."
+     },
+     "right": {
+      "en": "JK has no forbidden input: $J=K=1$ toggles $Q$. That is exactly why JK was invented.",
+      "ar": "قلّاب JK ليس فيه مدخل ممنوع: $J=K=1$ تقلب $Q$. وهذا هو سبب اختراعه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Mixing up the characteristic table (what happens for given inputs) with the excitation table (which inputs are needed for a wanted change).",
+      "ar": "الخلط بين جدول الخصائص (ماذا يحدث لمدخلات معطاة) وجدول الإثارة (أي مدخلات نحتاج لتغيير مطلوب)."
+     },
+     "cause": {
+      "en": "Both tables list $Q$, $Q^+$ and the inputs.",
+      "ar": "لأن الجدولين يذكران $Q$ و$Q^+$ والمدخلات."
+     },
+     "right": {
+      "en": "Analysis (given inputs, find the next state) uses the characteristic table. Design (given the wanted transition, find the inputs) uses the excitation table.",
+      "ar": "التحليل (من المدخلات نجد الحالة التالية) يستعمل جدول الخصائص. والتصميم (من الانتقال المطلوب نجد المدخلات) يستعمل جدول الإثارة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Registers and counters",
+    "ar": "المسجلات والعدادات"
+   },
+   "idea": [
+    {
+     "en": "A register is a row of flip-flops sharing one clock, storing a multi-bit word. A shift register moves the stored bits one place at every clock tick, like people passing a bucket along a line. A counter is a register whose stored value steps through a fixed sequence at every tick.",
+     "ar": "المسجل (register) صف من القلّابات تشترك في ساعة واحدة وتخزّن كلمة متعددة الخانات. ومسجل الإزاحة (shift register) يحرّك الخانات المخزّنة موضعًا واحدًا عند كل نبضة، مثل أشخاص يمررون دلوًا على صف. والعداد (counter) مسجل تتقدم قيمته المخزّنة في تسلسل ثابت عند كل نبضة."
+    },
+    {
+     "en": "There are two ways to build a counter. In a ripple (asynchronous) counter each flip-flop is clocked by the output of the previous one, so the change ripples along. In a synchronous counter all flip-flops get the same clock and extra gates decide which ones toggle.",
+     "ar": "يوجد أسلوبان لبناء العداد. في العداد المتتالي (ripple أو غير المتزامن) يُقاد كل قلّاب بمخرج القلّاب الذي قبله فيسري التغيير على طول السلسلة. وفي العداد المتزامن تأخذ كل القلّابات الساعة نفسها وتقرر بوابات إضافية أيها تنقلب."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Serial-in shift register of $n$ D flip-flops: $Q_0^+=x$ where $x$ is the serial input, and $Q_i^+=Q_{i-1}$. After $n$ pulses the first bit has reached the last flip-flop. Parallel load adds a MUX in front of each D input. Shifting a binary number left by one place doubles it.",
+     "ar": "مسجل إزاحة بدخل تسلسلي من $n$ قلّاب D: $Q_0^+=x$ حيث $x$ هو الدخل التسلسلي، و$Q_i^+=Q_{i-1}$. بعد $n$ نبضة تصل الخانة الأولى إلى القلّاب الأخير. والتحميل المتوازي يضيف مجمّعًا أمام كل مدخل D. وإزاحة العدد الثنائي موضعًا إلى اليسار تضاعفه."
+    },
+    {
+     "en": "Synchronous binary up-counter with T flip-flops: $T_0=1$, $T_1=Q_0$, $T_2=Q_1Q_0$, $T_3=Q_2Q_1Q_0$ (a bit toggles when all lower bits are 1). In a ripple up-counter each flip-flop is clocked by the previous output (toggling on its falling edge), so the delays add up and the outputs may briefly show wrong values while the change ripples along.",
+     "ar": "عداد ثنائي تصاعدي متزامن بقلّابات T: $T_0=1$ و$T_1=Q_0$ و$T_2=Q_1Q_0$ و$T_3=Q_2Q_1Q_0$ (تنقلب الخانة عندما تكون كل الخانات الأدنى 1). وفي العداد المتتالي التصاعدي يُقاد كل قلّاب بمخرج القلّاب السابق (وينقلب عند حافة نزوله)، فتتراكم التأخيرات وقد تظهر المخارج قيمًا خاطئة لحظيًا أثناء سريان التغيير."
+    },
+    {
+     "en": "Modulo-$N$ counter: counts $0$ to $N-1$ then returns to 0. It needs $\\lceil\\log_2N\\rceil$ flip-flops (mod 6 needs 3, mod 10 needs 4). Design: write the next-state table, use the unused states as don't-cares, and find the flip-flop input equations by K-maps. A ripple counter can also be cut short by clearing it when it reaches $N$.",
+     "ar": "عداد بمقياس $N$ (modulo-$N$): يعدّ من $0$ إلى $N-1$ ثم يعود إلى 0. ويحتاج $\\lceil\\log_2N\\rceil$ قلّابًا (مقياس 6 يحتاج 3 ومقياس 10 يحتاج 4). التصميم: نكتب جدول الحالة التالية ونعتبر الحالات غير المستعملة حالات عدم اكتراث ونوجد معادلات مداخل القلّابات بخرائط كارنوه. ويمكن أيضًا قطع عداد متتالي بتصفيره عندما يصل إلى $N$."
+    },
+    {
+     "en": "Ring counter: $n$ flip-flops, one 1 circulates ($1000\\to0100\\to\\dots$): $n$ states. Johnson (twisted-ring) counter: the inverted last output feeds the first input: $2n$ states with the same $n$ flip-flops, and every state is detected by a 2-input AND gate.",
+     "ar": "عداد الحلقة (ring): $n$ قلّابًا وواحد (1) يدور ($1000\\to0100\\to\\dots$): $n$ حالة. وعداد جونسون (الحلقة الملتوية): المخرج الأخير معكوسًا يغذي المدخل الأول: $2n$ حالة بالقلّابات الـ $n$ نفسها، وكل حالة تُكتشف ببوابة AND بمدخلين."
+    }
+   ],
+   "why": [
+    {
+     "en": "Registers hold data inside every processor, shift registers convert between serial and parallel data, and counters generate addresses, time delays and sequences. Synchronous counters are used in practice because all outputs change together.",
+     "ar": "المسجلات تحمل البيانات داخل كل معالج، ومسجلات الإزاحة تحوّل بين البيانات التسلسلية والمتوازية، والعدادات تولّد العناوين وفترات التأخير والتسلسلات. وتُستعمل العدادات المتزامنة عمليًا لأن كل مخارجها تتغير معًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 4-bit serial-in shift register $Q_0Q_1Q_2Q_3$ starts at $0000$. The serial input bits $1,0,1,1,0,0$ are applied one per clock pulse. Give the contents after each pulse.",
+      "ar": "مسجل إزاحة بأربع خانات $Q_0Q_1Q_2Q_3$ يبدأ عند $0000$. تُطبَّق خانات الدخل التسلسلي $1,0,1,1,0,0$ واحدة لكل نبضة. أعطِ المحتوى بعد كل نبضة."
+     },
+     "steps": [
+      {
+       "en": "At each pulse every bit moves one place to the right and the new bit enters $Q_0$.",
+       "ar": "عند كل نبضة تتحرك كل خانة موضعًا إلى اليمين وتدخل الخانة الجديدة إلى $Q_0$."
+      },
+      {
+       "en": "Pulse 1 (input 1): $1000$. Pulse 2 (input 0): $0100$.",
+       "ar": "النبضة 1 (الدخل 1): $1000$. النبضة 2 (الدخل 0): $0100$."
+      },
+      {
+       "en": "Pulse 3 (input 1): $1010$. Pulse 4 (input 1): $1101$.",
+       "ar": "النبضة 3 (الدخل 1): $1010$. النبضة 4 (الدخل 1): $1101$."
+      },
+      {
+       "en": "After 4 pulses the register holds all four input bits, with the FIRST bit (1) in $Q_3$ and the last in $Q_0$.",
+       "ar": "بعد 4 نبضات يحمل المسجل خانات الدخل الأربع، والخانة الأولى (1) في $Q_3$ والأخيرة في $Q_0$."
+      },
+      {
+       "en": "Pulse 5 (input 0): $0110$. Pulse 6 (input 0): $0011$. The first bits have been pushed out at the right end.",
+       "ar": "النبضة 5 (الدخل 0): $0110$. النبضة 6 (الدخل 0): $0011$. وقد خرجت الخانات الأولى من الطرف الأيمن."
+      }
+     ],
+     "ans": {
+      "en": "$1000,\\ 0100,\\ 1010,\\ 1101,\\ 0110,\\ 0011$.",
+      "ar": "الحالات: $1000,\\ 0100,\\ 1010,\\ 1101,\\ 0110,\\ 0011$."
+     }
+    },
+    {
+     "q": {
+      "en": "Trace a 3-bit synchronous up-counter built from T flip-flops ($T_0=1,\\ T_1=Q_0,\\ T_2=Q_1Q_0$) over 9 clock pulses starting at $000$ ($Q_2Q_1Q_0$).",
+      "ar": "تتبّع عدادًا تصاعديًا متزامنًا بثلاث خانات مبنيًا من قلّابات T ($T_0=1,\\ T_1=Q_0,\\ T_2=Q_1Q_0$) عبر 9 نبضات بدءًا من $000$ ($Q_2Q_1Q_0$)."
+     },
+     "steps": [
+      {
+       "en": "At each pulse a flip-flop toggles if its $T$ is 1, otherwise it holds. $Q_0$ toggles every pulse.",
+       "ar": "عند كل نبضة ينقلب القلّاب إذا كانت $T$ تساوي 1 وإلا يحتفظ. $Q_0$ تنقلب مع كل نبضة."
+      },
+      {
+       "en": "State $000$: $T_1=0,T_2=0$, so only $Q_0$ toggles: next $001$.",
+       "ar": "الحالة $000$: $T_1=0,T_2=0$ فتنقلب $Q_0$ فقط: التالية $001$."
+      },
+      {
+       "en": "State $001$: $T_1=Q_0=1$, $T_2=0$: $Q_0$ and $Q_1$ toggle: next $010$.",
+       "ar": "الحالة $001$: $T_1=Q_0=1$ و$T_2=0$: تنقلب $Q_0$ و$Q_1$: التالية $010$."
+      },
+      {
+       "en": "State $011$: $T_1=1$ and $T_2=Q_1Q_0=1$: all three toggle: next $100$.",
+       "ar": "الحالة $011$: $T_1=1$ و$T_2=Q_1Q_0=1$: تنقلب الثلاث: التالية $100$."
+      },
+      {
+       "en": "Continuing: $000,001,010,011,100,101,110,111$ and then back to $000$ on pulse 8. This is a modulo-8 counter.",
+       "ar": "بالاستمرار: $000,001,010,011,100,101,110,111$ ثم العودة إلى $000$ عند النبضة 8. هذا عداد بمقياس 8."
+      },
+      {
+       "en": "Pulse 9 gives $001$ again, so the sequence repeats every 8 pulses.",
+       "ar": "النبضة 9 تعطي $001$ من جديد فيتكرر التسلسل كل 8 نبضات."
+      }
+     ],
+     "ans": {
+      "en": "$000\\to001\\to010\\to011\\to100\\to101\\to110\\to111\\to000\\to001$.",
+      "ar": "التسلسل: $000\\to001\\to010\\to011\\to100\\to101\\to110\\to111\\to000\\to001$."
+     }
+    },
+    {
+     "q": {
+      "en": "Exam style: design a synchronous modulo-6 counter (states 0 to 5, then back to 0) with D flip-flops. Unused states 6 and 7 are don't-cares.",
+      "ar": "بنمط الامتحان: صمّم عدادًا متزامنًا بمقياس 6 (الحالات 0 إلى 5 ثم العودة إلى 0) بقلّابات D. الحالتان غير المستعملتين 6 و7 حالتا عدم اكتراث."
+     },
+     "steps": [
+      {
+       "en": "We need 3 flip-flops $Q_2Q_1Q_0$ because $2^3=8\\ge6$.",
+       "ar": "نحتاج 3 قلّابات $Q_2Q_1Q_0$ لأن $2^3=8\\ge6$."
+      },
+      {
+       "en": "Next-state table: $000\\to001$, $001\\to010$, $010\\to011$, $011\\to100$, $100\\to101$, $101\\to000$; states 110 and 111 are X.",
+       "ar": "جدول الحالة التالية: $000\\to001$ و$001\\to010$ و$010\\to011$ و$011\\to100$ و$100\\to101$ و$101\\to000$؛ والحالتان 110 و111 هما X."
+      },
+      {
+       "en": "For D flip-flops $D_i$ equals the next value of $Q_i$. $D_0$ is 1 for states 0, 2, 4 and 0 for 1, 3, 5: $D_0=Q_0'$.",
+       "ar": "في قلّابات D تساوي $D_i$ القيمة التالية لـ $Q_i$. $D_0$ تساوي 1 في الحالات 0 و2 و4 وتساوي 0 في 1 و3 و5: $D_0=Q_0'$."
+      },
+      {
+       "en": "$D_1$ is 1 for states 1 and 2 only. With X at 6: group $\\{2,6\\}=Q_1Q_0'$ and the single cell 1: $D_1=Q_2'Q_1'Q_0+Q_1Q_0'$.",
+       "ar": "$D_1$ تساوي 1 في الحالتين 1 و2 فقط. ومع X عند 6: نجمّع $\\{2,6\\}=Q_1Q_0'$ والخلية 1 وحدها: $D_1=Q_2'Q_1'Q_0+Q_1Q_0'$."
+      },
+      {
+       "en": "$D_2$ is 1 for states 3 and 4 only. With X at 7 and 6: group $\\{3,7\\}=Q_1Q_0$ and $\\{4,6\\}=Q_2Q_0'$: $D_2=Q_1Q_0+Q_2Q_0'$.",
+       "ar": "$D_2$ تساوي 1 في الحالتين 3 و4 فقط. ومع X عند 7 و6: نجمّع $\\{3,7\\}=Q_1Q_0$ و$\\{4,6\\}=Q_2Q_0'$: $D_2=Q_1Q_0+Q_2Q_0'$."
+      },
+      {
+       "en": "Safety check: what if the counter wakes up in an unused state? With these equations state 6 goes to 7 and state 7 goes to 4, which is a valid state, so it recovers. Always check the unused states like this; a counter that can get stuck in an unused loop is a bad design.",
+       "ar": "فحص الأمان: ماذا لو بدأ العداد في حالة غير مستعملة؟ بهذه المعادلات تذهب الحالة 6 إلى 7 والحالة 7 إلى 4 وهي حالة صالحة، فيتعافى العداد. افحص دائمًا الحالات غير المستعملة بهذه الطريقة؛ فالعداد الذي قد يعلق في حلقة غير مستعملة تصميم رديء."
+      }
+     ],
+     "ans": {
+      "en": "$D_0=Q_0'$, $D_1=Q_2'Q_1'Q_0+Q_1Q_0'$, $D_2=Q_1Q_0+Q_2Q_0'$ (the cycle 0 to 5 was checked state by state).",
+      "ar": "$D_0=Q_0'$ و$D_1=Q_2'Q_1'Q_0+Q_1Q_0'$ و$D_2=Q_1Q_0+Q_2Q_0'$ (وتم فحص الدورة 0 إلى 5 حالة بحالة)."
+     }
+    },
+    {
+     "q": {
+      "en": "Write the state sequences of a 4-bit ring counter (start $1000$) and a 4-bit Johnson counter (start $0000$), shifting right with $Q_0$ as the first bit.",
+      "ar": "اكتب تسلسل حالات عداد حلقة بأربع خانات (يبدأ $1000$) وعداد جونسون بأربع خانات (يبدأ $0000$) مع الإزاحة إلى اليمين و$Q_0$ هي الخانة الأولى."
+     },
+     "steps": [
+      {
+       "en": "Ring: the last bit $Q_3$ is fed back to $Q_0$ unchanged. $1000\\to0100\\to0010\\to0001\\to1000$: 4 states.",
+       "ar": "الحلقة: تُعاد الخانة الأخيرة $Q_3$ إلى $Q_0$ كما هي. $1000\\to0100\\to0010\\to0001\\to1000$: 4 حالات."
+      },
+      {
+       "en": "Johnson: $Q_3'$ is fed to $Q_0$. From $0000$ the input is $1$: $1000$; then $1100$; $1110$; $1111$.",
+       "ar": "جونسون: تُعاد $Q_3'$ إلى $Q_0$. من $0000$ يكون الدخل 1: $1000$ ثم $1100$ ثم $1110$ ثم $1111$."
+      },
+      {
+       "en": "Now $Q_3=1$, so the fed-back bit is 0: $0111$, $0011$, $0001$, $0000$ and the cycle repeats.",
+       "ar": "الآن $Q_3=1$ فالخانة المعادة 0: $0111$ ثم $0011$ ثم $0001$ ثم $0000$ وتتكرر الدورة."
+      },
+      {
+       "en": "Johnson has 8 states with the same 4 flip-flops, twice the ring counter.",
+       "ar": "لجونسون 8 حالات بالقلّابات الأربعة نفسها أي ضعف عداد الحلقة."
+      }
+     ],
+     "ans": {
+      "en": "Ring: $1000,0100,0010,0001$. Johnson: $0000,1000,1100,1110,1111,0111,0011,0001$.",
+      "ar": "الحلقة: $1000,0100,0010,0001$. جونسون: $0000,1000,1100,1110,1111,0111,0011,0001$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Reading a shift register as if the whole new word appears at once.",
+      "ar": "قراءة مسجل الإزاحة كأن الكلمة الجديدة كلها تظهر دفعة واحدة."
+     },
+     "cause": {
+      "en": "We think of a register as a memory cell loaded in one step.",
+      "ar": "لأننا نفكر في المسجل كخلية ذاكرة تُحمَّل في خطوة واحدة."
+     },
+     "right": {
+      "en": "Serial input enters one bit per pulse. $n$ pulses are needed to fill $n$ bits, and each pulse also moves the old bits.",
+      "ar": "الدخل التسلسلي يدخل خانة واحدة لكل نبضة. نحتاج $n$ نبضة لملء $n$ خانة وكل نبضة تحرّك الخانات القديمة أيضًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using 3 flip-flops for a mod-10 counter because there are only 10 states.",
+      "ar": "استعمال 3 قلّابات لعداد مقياس 10 لأن الحالات 10 فقط."
+     },
+     "cause": {
+      "en": "Confusing the number of states with the number of bits.",
+      "ar": "الخلط بين عدد الحالات وعدد الخانات."
+     },
+     "right": {
+      "en": "$n$ flip-flops give $2^n$ codes. $2^3=8<10$, so 4 flip-flops are needed; six codes stay unused.",
+      "ar": "$n$ قلّابًا تعطي $2^n$ رمزًا. $2^3=8<10$ فنحتاج 4 قلّابات وتبقى ستة رموز غير مستعملة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Assuming a ripple counter's outputs are correct right after each pulse.",
+      "ar": "افتراض أن مخارج العداد المتتالي صحيحة فور كل نبضة."
+     },
+     "cause": {
+      "en": "On paper all bits change together.",
+      "ar": "لأن كل الخانات تتغير معًا على الورق."
+     },
+     "right": {
+      "en": "Each stage adds its own delay, so for a short time the outputs may show wrong intermediate values. Synchronous counters avoid this by using one common clock.",
+      "ar": "كل مرحلة تضيف تأخيرها فقد تُظهر المخارج قيمًا وسيطة خاطئة لحظة قصيرة. والعدادات المتزامنة تتجنب ذلك بساعة مشتركة واحدة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Finite state machines: Mealy, Moore and a sequence detector",
+    "ar": "آلات الحالات المنتهية: ميلي ومور وكاشف تسلسل"
+   },
+   "idea": [
+    {
+     "en": "A finite state machine (FSM) is a circuit that is always in exactly one of a small number of named states. At each clock tick it looks at its input, moves to a next state, and produces an output. The states are the machine's memory of what has happened so far.",
+     "ar": "آلة الحالات المنتهية (FSM) دارة تكون دائمًا في حالة واحدة بالضبط من عدد صغير من الحالات المسماة. عند كل نبضة ساعة تنظر إلى مدخلها وتنتقل إلى حالة تالية وتنتج مخرجًا. والحالات هي ذاكرة الآلة لما حدث حتى الآن."
+    },
+    {
+     "en": "Example: a lock that opens when it sees the bits 1, 0, 1 in a row. After a 1 it is 'waiting for 0'; after 1,0 it is 'waiting for 1'. Naming what you still need to see is the whole art of designing the states.",
+     "ar": "مثال: قفل يفتح عندما يرى الخانات 1 ثم 0 ثم 1 متتالية. بعد 1 يكون 'ينتظر 0'، وبعد 1,0 يكون 'ينتظر 1'. وتسمية ما ما زلنا بحاجة إلى رؤيته هي كل فن تصميم الحالات."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Mealy machine: the output depends on the present state AND the present input (written on the arrow as input/output). Moore machine: the output depends only on the present state (written inside the state). A Moore machine often needs more states, and (as in the 101 detector below) its output typically appears one clock later than the Mealy output for the same pattern.",
+     "ar": "آلة ميلي (Mealy): المخرج يعتمد على الحالة الحالية وعلى المدخل الحالي (يُكتب على السهم بصيغة مدخل/مخرج). وآلة مور (Moore): المخرج يعتمد على الحالة الحالية فقط (يُكتب داخل الحالة). وتحتاج آلة مور في الغالب حالات أكثر، ويظهر مخرجها عادة بعد نبضة من مخرج ميلي للنمط نفسه (كما في كاشف 101 أدناه)."
+    },
+    {
+     "en": "State diagrams are described by a state table: one row per (present state, input) giving next state and output. Design steps: (1) define states and draw the table, (2) reduce states, (3) assign binary codes, (4) write the next-state and output tables, (5) simplify the flip-flop input equations and output equations with K-maps (unused codes are don't-cares), (6) draw the circuit and simulate.",
+     "ar": "مخططات الحالة نصفها بجدول الحالة: صف لكل (حالة حالية، مدخل) يعطي الحالة التالية والمخرج. خطوات التصميم: (1) عرّف الحالات واكتب الجدول، (2) اختزل الحالات، (3) أسند رموزًا ثنائية، (4) اكتب جدولي الحالة التالية والمخرج، (5) بسّط معادلات مداخل القلّابات والمخرج بخرائط كارنوه (الرموز غير المستعملة حالات عدم اكتراث)، (6) ارسم الدارة وحاكِها."
+    },
+    {
+     "en": "State reduction (outline): two states are equivalent if they give the same output for every input and go to equivalent states. Start by grouping states with identical outputs, then split any group whose members go to different groups; repeat until nothing splits. Each final group becomes one state.",
+     "ar": "اختزال الحالات (مخطط عام): تتكافأ حالتان إذا أعطتا المخرج نفسه لكل مدخل وذهبتا إلى حالات متكافئة. نبدأ بتجميع الحالات ذات المخارج المتطابقة ثم نقسم أي مجموعة يذهب أعضاؤها إلى مجموعات مختلفة، ونكرر حتى لا ينقسم شيء. وكل مجموعة نهائية تصبح حالة واحدة."
+    }
+   ],
+   "why": [
+    {
+     "en": "Almost every control unit is an FSM: traffic lights, vending machines, protocol controllers and the control part of a processor. The sequence detector is the standard exercise because it shows all the steps of the method.",
+     "ar": "تقريبًا كل وحدة تحكم هي FSM: إشارات المرور وآلات البيع ومتحكّمات البروتوكولات وجزء التحكم في المعالج. وكاشف التسلسل هو التمرين القياسي لأنه يُظهر كل خطوات الطريقة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Warm-up: this Mealy machine starts in state $A$. Table (next state / output $Z$): $A$: input 0 gives $A/0$, input 1 gives $B/0$. $B$: input 0 gives $C/0$, input 1 gives $B/0$. $C$: input 0 gives $A/0$, input 1 gives $B/1$. Trace the input $1,1,0,1$.",
+      "ar": "تمهيد: آلة ميلي هذه تبدأ من الحالة $A$. الجدول (التالية / المخرج $Z$): $A$: المدخل 0 يعطي $A/0$ والمدخل 1 يعطي $B/0$. $B$: المدخل 0 يعطي $C/0$ والمدخل 1 يعطي $B/0$. $C$: المدخل 0 يعطي $A/0$ والمدخل 1 يعطي $B/1$. تتبّع المدخل $1,1,0,1$."
+     },
+     "steps": [
+      {
+       "en": "Start in $A$. First input 1: the row for $A$ with input 1 says $B/0$. So the state is now $B$ and $Z=0$.",
+       "ar": "نبدأ في $A$. المدخل الأول 1: صف $A$ مع المدخل 1 يقول $B/0$. فتصير الحالة $B$ و$Z=0$."
+      },
+      {
+       "en": "Second input 1: in $B$ with input 1 the table says $B/0$. State $B$, $Z=0$.",
+       "ar": "المدخل الثاني 1: في $B$ مع المدخل 1 يقول الجدول $B/0$. الحالة $B$ و$Z=0$."
+      },
+      {
+       "en": "Third input 0: in $B$ with input 0 the table says $C/0$. State $C$, $Z=0$.",
+       "ar": "المدخل الثالث 0: في $B$ مع المدخل 0 يقول الجدول $C/0$. الحالة $C$ و$Z=0$."
+      },
+      {
+       "en": "Fourth input 1: in $C$ with input 1 the table says $B/1$. State $B$, $Z=1$.",
+       "ar": "المدخل الرابع 1: في $C$ مع المدخل 1 يقول الجدول $B/1$. الحالة $B$ و$Z=1$."
+      },
+      {
+       "en": "The last three inputs were $1,0,1$, and $Z$ became 1 exactly then. This table is a detector for the pattern 101; the next example designs it from scratch.",
+       "ar": "آخر ثلاثة مداخل كانت $1,0,1$ وصارت $Z=1$ عندها بالضبط. هذا الجدول كاشف للنمط 101؛ والمثال التالي يصممه من البداية."
+      }
+     ],
+     "ans": {
+      "en": "States after each input: $B,B,C,B$. Outputs: $Z=0,0,0,1$.",
+      "ar": "الحالات بعد كل مدخل: $B,B,C,B$. والمخارج: $Z=0,0,0,1$."
+     }
+    },
+    {
+     "q": {
+      "en": "Design a Mealy machine that outputs $Z=1$ when the last three input bits are $1,0,1$ (overlapping allowed, so $10101$ gives two detections). Use D flip-flops.",
+      "ar": "صمّم آلة ميلي تخرج $Z=1$ عندما تكون آخر ثلاث خانات دخل هي $1,0,1$ (مع السماح بالتداخل فتعطي $10101$ كشفين). استعمل قلّابات D."
+     },
+     "steps": [
+      {
+       "en": "States: $A$ = no useful progress yet (last bit was 0, or start); $B$ = just saw a 1; $C$ = just saw $1,0$.",
+       "ar": "الحالات: $A$ = لا تقدم مفيد بعد (آخر خانة كانت 0 أو البداية)؛ $B$ = رأينا 1 للتو؛ $C$ = رأينا $1,0$ للتو."
+      },
+      {
+       "en": "State table (next state / $Z$): $A$: input 0 gives $A/0$, input 1 gives $B/0$. $B$: input 0 gives $C/0$, input 1 gives $B/0$ (still just a 1). $C$: input 0 gives $A/0$, input 1 gives $B/1$ (pattern complete; this last 1 can start a new pattern, so go to $B$).",
+       "ar": "جدول الحالة (التالية / $Z$): $A$: المدخل 0 يعطي $A/0$ والمدخل 1 يعطي $B/0$. $B$: المدخل 0 يعطي $C/0$ والمدخل 1 يعطي $B/0$ (لا نزال عند 1 فقط). $C$: المدخل 0 يعطي $A/0$ والمدخل 1 يعطي $B/1$ (اكتمل النمط، وهذا الـ 1 الأخير قد يبدأ نمطًا جديدًا لذلك نذهب إلى $B$)."
+      },
+      {
+       "en": "Three states need 2 flip-flops. Codes $Q_1Q_0$: $A=00$, $B=01$, $C=10$. Code 11 is unused (don't-care).",
+       "ar": "ثلاث حالات تحتاج قلّابين. الرموز $Q_1Q_0$: $A=00$ و$B=01$ و$C=10$. الرمز 11 غير مستعمل (عدم اكتراث)."
+      },
+      {
+       "en": "Next-state bit $Q_0^+$ is 1 exactly when the next state is $B$, which happens whenever $x=1$: $D_0=x$.",
+       "ar": "الخانة التالية $Q_0^+$ تساوي 1 تمامًا عندما تكون الحالة التالية $B$ وهذا يحدث كلما $x=1$: $D_0=x$."
+      },
+      {
+       "en": "$Q_1^+$ is 1 exactly when the next state is $C$: from $B$ with $x=0$. With the don't-care of code 11: $D_1=Q_0x'$.",
+       "ar": "$Q_1^+$ تساوي 1 تمامًا عندما تكون الحالة التالية $C$: من $B$ مع $x=0$. ومع اعتبار الرمز 11 حالة عدم اكتراث: $D_1=Q_0x'$."
+      },
+      {
+       "en": "Output: $Z=1$ only in state $C$ with $x=1$: $Z=Q_1x$.",
+       "ar": "المخرج: $Z=1$ فقط في الحالة $C$ مع $x=1$: $Z=Q_1x$."
+      },
+      {
+       "en": "Simulate on input $1,0,1,0,1,1,0,1$ from state $A$: states after each tick $B,C,B,C,B,B,C,B$ and $Z=0,0,1,0,1,0,0,1$. This agrees with looking for 101 directly in the input.",
+       "ar": "نحاكي المدخل $1,0,1,0,1,1,0,1$ من الحالة $A$: الحالات بعد كل نبضة $B,C,B,C,B,B,C,B$ و$Z=0,0,1,0,1,0,0,1$. وهذا يطابق البحث المباشر عن 101 في المدخل."
+      }
+     ],
+     "ans": {
+      "en": "$D_1=Q_0x'$, $D_0=x$, $Z=Q_1x$; for input $10101101$ the output is $00101001$.",
+      "ar": "$D_1=Q_0x'$ و$D_0=x$ و$Z=Q_1x$؛ وللمدخل $10101101$ يكون المخرج $00101001$."
+     }
+    },
+    {
+     "q": {
+      "en": "Design the Moore version of the 101 detector and compare it with the Mealy version.",
+      "ar": "صمّم النسخة المورية من كاشف 101 وقارنها بنسخة ميلي."
+     },
+     "steps": [
+      {
+       "en": "A Moore output depends on the state only, so we need a state that means 'pattern just completed': $A$ (nothing), $B$ (saw 1), $C$ (saw 10), $D$ (saw 101, output 1).",
+       "ar": "مخرج مور يعتمد على الحالة فقط فنحتاج حالة تعني 'اكتمل النمط للتو': $A$ (لا شيء) و$B$ (رأينا 1) و$C$ (رأينا 10) و$D$ (رأينا 101 والمخرج 1)."
+      },
+      {
+       "en": "Transitions: $A$: 0 to $A$, 1 to $B$. $B$: 0 to $C$, 1 to $B$. $C$: 0 to $A$, 1 to $D$. $D$: 0 to $C$ (the last $0$ after $10\\,1$ gives suffix $10$), 1 to $B$.",
+       "ar": "الانتقالات: $A$: 0 إلى $A$ و1 إلى $B$. $B$: 0 إلى $C$ و1 إلى $B$. $C$: 0 إلى $A$ و1 إلى $D$. $D$: 0 إلى $C$ (الخانة $0$ بعد $101$ تعطي لاحقة $10$) و1 إلى $B$."
+      },
+      {
+       "en": "Four states, so 2 flip-flops, with codes $A=00,B=01,C=10,D=11$. Then $Z=Q_1Q_0$ (it depends on the state alone), $D_0=x$, $D_1=Q_0x'+Q_1Q_0'x$.",
+       "ar": "أربع حالات فقلّابان، والرموز $A=00,B=01,C=10,D=11$. فيكون $Z=Q_1Q_0$ (يعتمد على الحالة وحدها) و$D_0=x$ و$D_1=Q_0x'+Q_1Q_0'x$."
+      },
+      {
+       "en": "Input $10101101$: the Moore output sequence seen in the clock cycles is $0,0,0,1,0,1,0,0,1$: the same detections as Mealy but shifted one cycle later.",
+       "ar": "المدخل $10101101$: تسلسل مخرج مور المرئي في دورات الساعة هو $0,0,0,1,0,1,0,0,1$: الكشوف نفسها كما في ميلي لكن متأخرة دورة واحدة."
+      },
+      {
+       "en": "Comparison: Mealy 3 states, output reacts in the same cycle, but it may change in the middle of a cycle if the input changes then. Moore 4 states, output only changes at clock edges, so it is cleaner.",
+       "ar": "المقارنة: ميلي 3 حالات ويستجيب مخرجه في الدورة نفسها لكنه قد يتغير في منتصف الدورة إذا تغير المدخل حينها. ومور 4 حالات ومخرجه يتغير عند حواف الساعة فقط فهو أنظف."
+      }
+     ],
+     "ans": {
+      "en": "Moore: 4 states, $Z=Q_1Q_0$, $D_0=x$, $D_1=Q_0x'+Q_1Q_0'x$; output one cycle later than Mealy.",
+      "ar": "مور: 4 حالات و$Z=Q_1Q_0$ و$D_0=x$ و$D_1=Q_0x'+Q_1Q_0'x$؛ والمخرج متأخر دورة عن ميلي."
+     }
+    },
+    {
+     "q": {
+      "en": "Exam style: reduce this Mealy table (next state / output for input 0 and 1): $A$: $A/0,\\ B/0$. $B$: $C/0,\\ D/0$. $C$: $A/0,\\ B/1$. $D$: $C/0,\\ D/0$.",
+      "ar": "بنمط الامتحان: اختزل جدول ميلي هذا (التالية / المخرج للمدخلين 0 و1): $A$: $A/0,\\ B/0$. $B$: $C/0,\\ D/0$. $C$: $A/0,\\ B/1$. $D$: $C/0,\\ D/0$."
+     },
+     "steps": [
+      {
+       "en": "Group by output pattern (outputs for input 0, input 1): $A=(0,0)$, $B=(0,0)$, $D=(0,0)$, $C=(0,1)$. Groups: $\\{A,B,D\\}$ and $\\{C\\}$.",
+       "ar": "نجمّع حسب نمط المخرج (لمدخل 0 ومدخل 1): $A=(0,0)$ و$B=(0,0)$ و$D=(0,0)$ و$C=(0,1)$. المجموعتان: $\\{A,B,D\\}$ و$\\{C\\}$."
+      },
+      {
+       "en": "Check where each member of $\\{A,B,D\\}$ goes. $A$: to $A,B$ (both in group 1). $B$: to $C,D$ (group 2, group 1). $D$: to $C,D$ (group 2, group 1).",
+       "ar": "نفحص إلى أين يذهب كل عضو في $\\{A,B,D\\}$. $A$: إلى $A,B$ (كلاهما في المجموعة 1). $B$: إلى $C,D$ (المجموعة 2 ثم المجموعة 1). $D$: إلى $C,D$ (المجموعة 2 ثم 1)."
+      },
+      {
+       "en": "$A$ behaves differently from $B$ and $D$, so split: $\\{A\\},\\{B,D\\},\\{C\\}$.",
+       "ar": "$A$ تتصرف بخلاف $B$ و$D$ فنقسم: $\\{A\\},\\{B,D\\},\\{C\\}$."
+      },
+      {
+       "en": "Check again: $B$ goes to $(C,D)$ and $D$ goes to $(C,D)$: identical groups, so no more splits. So $B\\equiv D$.",
+       "ar": "نفحص مرة أخرى: $B$ تذهب إلى $(C,D)$ و$D$ تذهب إلى $(C,D)$: مجموعات متطابقة فلا انقسام آخر. إذن $B\\equiv D$."
+      },
+      {
+       "en": "Merge $D$ into $B$: $A$: $A/0,B/0$; $B$: $C/0,B/0$; $C$: $A/0,B/1$. This is exactly the 3-state 101 detector, so the 4-state table was wasting a state.",
+       "ar": "ندمج $D$ في $B$: $A$: $A/0,B/0$؛ $B$: $C/0,B/0$؛ $C$: $A/0,B/1$. وهذا بالضبط كاشف 101 بثلاث حالات، فكان جدول الحالات الأربع يهدر حالة."
+      }
+     ],
+     "ans": {
+      "en": "$B$ and $D$ are equivalent; the reduced machine has 3 states.",
+      "ar": "$B$ و$D$ متكافئتان؛ والآلة المختزلة ثلاث حالات."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "After detecting 101, returning to the start state $A$, so $10101$ gives only one detection.",
+      "ar": "العودة إلى الحالة الابتدائية $A$ بعد كشف 101 فيعطي $10101$ كشفًا واحدًا فقط."
+     },
+     "cause": {
+      "en": "We treat each detection as a fresh start.",
+      "ar": "نعتبر كل كشف بداية جديدة."
+     },
+     "right": {
+      "en": "With overlapping allowed, the final 1 of $101$ is also the first 1 of the next pattern, so go to $B$ (just saw 1), not to $A$. Read the problem to see whether overlap is allowed.",
+      "ar": "عند السماح بالتداخل يكون الـ 1 الأخير في $101$ هو أيضًا الـ 1 الأول في النمط التالي، فنذهب إلى $B$ (رأينا 1) وليس إلى $A$. اقرأ المسألة لتعرف هل التداخل مسموح."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing the Mealy output inside the state circle instead of on the transition.",
+      "ar": "كتابة مخرج ميلي داخل دائرة الحالة بدل كتابته على الانتقال."
+     },
+     "cause": {
+      "en": "Moore diagrams look simpler and are drawn that way.",
+      "ar": "لأن مخططات مور تبدو أبسط وتُرسم هكذا."
+     },
+     "right": {
+      "en": "In Mealy the output depends on the input as well, so it belongs to the transition (input/output). In Moore it belongs to the state.",
+      "ar": "في ميلي يعتمد المخرج على المدخل أيضًا فمكانه الانتقال (مدخل/مخرج). وفي مور مكانه الحالة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Ignoring the unused state codes, so the K-maps are larger and the circuit is not minimal.",
+      "ar": "تجاهل رموز الحالات غير المستعملة فتكبر الخرائط وتخرج الدارة غير صغرى."
+     },
+     "cause": {
+      "en": "They are not in the state table, so they seem irrelevant.",
+      "ar": "لأنها غير موجودة في جدول الحالة فتبدو بلا أهمية."
+     },
+     "right": {
+      "en": "Mark them X in the K-maps: they never occur, so they may be used to make groups bigger. (Also check that the final circuit does not get stuck if it ever starts there.)",
+      "ar": "علّمها X في الخرائط: لا تحدث أبدًا فيمكن استعمالها لتكبير المجموعات. (وافحص أيضًا أن الدارة النهائية لا تعلق إذا بدأت من تلك الحالات.)"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Memory, programmable logic, hardware description and trade-offs",
+    "ar": "الذاكرة والمنطق القابل للبرمجة والوصف العتادي والمفاضلات"
+   },
+   "idea": [
+    {
+     "en": "A memory is a big table of words. You give an address, and you get the word stored there (read) or you store a new word there (write). RAM can be read and written; ROM can only be read, and keeps its contents without power. The number of address lines decides how many words, and the width decides how many bits each word has.",
+     "ar": "الذاكرة جدول كبير من الكلمات. تعطيها عنوانًا فتعطيك الكلمة المخزنة هناك (قراءة) أو تخزّن فيها كلمة جديدة (كتابة). الذاكرة RAM تُقرأ وتُكتب، والذاكرة ROM تُقرأ فقط وتحتفظ بمحتواها دون كهرباء. وعدد خطوط العنوان يحدد عدد الكلمات، والعرض يحدد عدد خانات كل كلمة."
+    },
+    {
+     "en": "A ROM is also a logic circuit: its address lines are the inputs and each stored bit column is one output function. So any truth table can be 'written' into a ROM. Programmable logic devices (PLA, PAL) are cheaper versions of this idea: a grid of AND gates followed by a grid of OR gates, with connections you can program.",
+     "ar": "الذاكرة ROM هي أيضًا دارة منطقية: خطوط العنوان هي المداخل وكل عمود من الخانات المخزنة دالة مخرج. فأي جدول حقيقة يمكن 'كتابته' في ROM. والأجهزة المنطقية القابلة للبرمجة (PLA وPAL) نسخ أرخص من الفكرة: شبكة بوابات AND تليها شبكة بوابات OR مع وصلات يمكن برمجتها."
+    },
+    {
+     "en": "Picture a cupboard with numbered drawers: the address is the drawer number and the word is what is inside. Ten address wires can number $2^{10}=1024$ drawers.",
+     "ar": "تخيّل خزانة فيها أدراج مرقمة: العنوان هو رقم الدرج والكلمة هي ما بداخله. وعشرة أسلاك عنوان تستطيع ترقيم $2^{10}=1024$ درجًا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "A memory with $k$ address lines and $m$ data lines has $2^k$ words of $m$ bits, a capacity of $2^k\\cdot m$ bits. Lines needed for $N$ words: $k=\\lceil\\log_2N\\rceil$. Here $1\\text{K}=1024$. To build larger memories from small chips: more words = more chips selected by a decoder on the extra address bits; wider words = chips side by side sharing the address.",
+     "ar": "ذاكرة فيها $k$ خط عنوان و$m$ خط بيانات تحتوي $2^k$ كلمة من $m$ خانة وسعتها $2^k\\cdot m$ خانة. عدد الخطوط لـ $N$ كلمة: $k=\\lceil\\log_2N\\rceil$. هنا $1\\text{K}=1024$. ولبناء ذاكرة أكبر من شرائح صغيرة: كلمات أكثر = شرائح أكثر يختار بينها مفكّك على خانات العنوان الإضافية؛ وكلمات أعرض = شرائح جنبًا إلى جنب تتشارك العنوان."
+    },
+    {
+     "en": "ROM as logic: a ROM with $n$ address lines and $m$ outputs implements $m$ functions of $n$ variables; word $i$ holds the values of the functions for input $i$. Conceptually it is a fixed decoder (all $2^n$ minterms) plus a programmable OR plane.",
+     "ar": "ROM كمنطق: ذاكرة ROM بـ $n$ خط عنوان و$m$ مخرجًا تنفذ $m$ دالة من $n$ متغيرًا؛ والكلمة $i$ تحمل قيم الدوال للمدخل $i$. وهي من حيث الفكرة مفكّك ثابت (كل الحدود الدنيا الـ $2^n$) مع مستوى OR قابل للبرمجة."
+    },
+    {
+     "en": "PLA: both the AND plane and the OR plane are programmable, and product terms can be shared between outputs; it stores only the product terms you need. PAL: only the AND plane is programmable and each output has its own fixed OR gate, so it is simpler and cheaper but cannot share terms.",
+     "ar": "PLA: مستوى AND ومستوى OR كلاهما قابل للبرمجة ويمكن أن تتشارك المخارج حدود الضرب (product terms)؛ وهو يخزّن الحدود التي تحتاجها فقط. وPAL: مستوى AND وحده قابل للبرمجة ولكل مخرج بوابة OR ثابتة خاصة به، فهو أبسط وأرخص لكنه لا يشارك الحدود."
+    },
+    {
+     "en": "A hardware description language (HDL) describes a circuit as text: what the parts are and how they connect, or what the circuit does. Tools use that text for simulation (test before building) and for synthesis (automatically producing gates or a programmable-chip configuration). Unlike a normal program, its statements describe parts that all work at the same time.",
+     "ar": "لغة وصف العتاد (HDL) تصف الدارة كنص: ما الأجزاء وكيف تتصل أو ماذا تفعل الدارة. وتستعمل الأدوات هذا النص للمحاكاة (الاختبار قبل التصنيع) وللتوليف (إنتاج البوابات أو إعدادات الشريحة القابلة للبرمجة آليًا). وعلى خلاف البرنامج العادي فإن عباراتها تصف أجزاء تعمل كلها في الوقت نفسه."
+    },
+    {
+     "en": "Trade-offs: fewer gates and fewer gate inputs means smaller area, lower cost and power. Delay is the number of gate levels on the longest path. Two-level logic is fast but needs wide gates; sharing and factoring reduce size but add levels; a ripple adder is small but slow, a faster adder is bigger.",
+     "ar": "المفاضلات: بوابات أقل ومداخل بوابات أقل تعني مساحة أصغر وكلفة وطاقة أقل. والتأخير هو عدد مستويات البوابات على أطول مسار. المنطق ذو المستويين سريع لكنه يحتاج بوابات عريضة؛ والتشارك والتحليل إلى عوامل يصغّران الحجم لكن يزيدان المستويات؛ والجامع المتتالي صغير وبطيء والجامع الأسرع أكبر."
+    }
+   ],
+   "why": [
+    {
+     "en": "Memory sizes are asked in every digital course and in everyday computer specifications; ROM and PLA show that a truth table is a design in itself; and trade-off thinking is what separates a working design from a good one.",
+     "ar": "أحجام الذاكرة تُسأل في كل مقرر رقمي وفي مواصفات الحاسبات اليومية؛ وROM وPLA تُظهران أن جدول الحقيقة تصميم بحد ذاته؛ وتفكير المفاضلة هو ما يفصل التصميم العامل عن الجيد."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "(a) A memory is $4\\text{K}\\times8$. How many address lines, data lines and bits? (b) How many address lines for 32K words of 16 bits and what is its capacity in bytes?",
+      "ar": "(أ) ذاكرة بحجم $4\\text{K}\\times8$. كم خط عنوان وخط بيانات وخانة؟ (ب) كم خط عنوان لذاكرة 32K كلمة بعرض 16 خانة وما سعتها بالبايت؟"
+     },
+     "steps": [
+      {
+       "en": "(a) $4\\text{K}=4\\cdot1024=4096=2^{12}$ words, so 12 address lines.",
+       "ar": "(أ) $4\\text{K}=4\\cdot1024=4096=2^{12}$ كلمة إذن 12 خط عنوان."
+      },
+      {
+       "en": "Each word has 8 bits, so 8 data lines. Capacity $=4096\\cdot8=32768$ bits $=4096$ bytes.",
+       "ar": "كل كلمة 8 خانات إذن 8 خطوط بيانات. السعة $=4096\\cdot8=32768$ خانة $=4096$ بايت."
+      },
+      {
+       "en": "(b) $32\\text{K}=32\\cdot1024=32768=2^{15}$, so 15 address lines.",
+       "ar": "(ب) $32\\text{K}=32\\cdot1024=32768=2^{15}$ إذن 15 خط عنوان."
+      },
+      {
+       "en": "Bits $=32768\\cdot16=524288$. Bytes $=524288/8=65536$.",
+       "ar": "عدد الخانات $=32768\\cdot16=524288$. وعدد البايتات $=524288/8=65536$."
+      }
+     ],
+     "ans": {
+      "en": "(a) 12 address lines, 8 data lines, 32768 bits. (b) 15 address lines, 65536 bytes.",
+      "ar": "(أ) 12 خط عنوان و8 خطوط بيانات و32768 خانة. (ب) 15 خط عنوان و65536 بايت."
+     }
+    },
+    {
+     "q": {
+      "en": "Show how an $8\\times2$ ROM implements a full adder and list its contents.",
+      "ar": "بيّن كيف تنفذ ذاكرة ROM بحجم $8\\times2$ جامعًا كاملًا واكتب محتوياتها."
+     },
+     "steps": [
+      {
+       "en": "The full adder has 3 inputs $A,B,C_{in}$ and 2 outputs $S,C_{out}$, so we need $2^3=8$ words of 2 bits.",
+       "ar": "للجامع الكامل 3 مداخل $A,B,C_{in}$ ومخرجان $S,C_{out}$ فنحتاج $2^3=8$ كلمات من خانتين."
+      },
+      {
+       "en": "Connect $A,B,C_{in}$ to the address lines. The word at address $i$ must be $(C_{out},S)$ for the input $i$.",
+       "ar": "نوصّل $A,B,C_{in}$ بخطوط العنوان. والكلمة عند العنوان $i$ يجب أن تكون $(C_{out},S)$ للمدخل $i$."
+      },
+      {
+       "en": "Addresses 0 to 7 hold: $00,\\ 01,\\ 01,\\ 10,\\ 01,\\ 10,\\ 10,\\ 11$ (each is the binary value of $A+B+C_{in}$).",
+       "ar": "العناوين 0 إلى 7 تحمل: $00,\\ 01,\\ 01,\\ 10,\\ 01,\\ 10,\\ 10,\\ 11$ (كل منها هو القيمة الثنائية لـ $A+B+C_{in}$)."
+      },
+      {
+       "en": "The left bit of the word is $C_{out}$, the right bit is $S$. No simplification is needed: the truth table IS the design.",
+       "ar": "الخانة اليسرى في الكلمة هي $C_{out}$ واليمنى هي $S$. لا حاجة إلى تبسيط: جدول الحقيقة هو التصميم نفسه."
+      }
+     ],
+     "ans": {
+      "en": "Contents (address 0 to 7): $00,01,01,10,01,10,10,11$ as $(C_{out}S)$.",
+      "ar": "المحتويات (العناوين 0 إلى 7): $00,01,01,10,01,10,10,11$ بصيغة $(C_{out}S)$."
+     }
+    },
+    {
+     "q": {
+      "en": "Exam style: program a PLA with 3 inputs $A,B,C$ to produce $F_1=AB+A'C$ and $F_2=AB+BC'$. How many product terms does it need compared with a PAL?",
+      "ar": "بنمط الامتحان: برمج PLA بثلاثة مداخل $A,B,C$ ليعطي $F_1=AB+A'C$ و$F_2=AB+BC'$. كم حد ضرب يحتاج مقارنة بـ PAL؟"
+     },
+     "steps": [
+      {
+       "en": "List the distinct product terms: $P_1=AB$, $P_2=A'C$, $P_3=BC'$. The term $AB$ appears in both functions.",
+       "ar": "نسرد حدود الضرب المختلفة: $P_1=AB$ و$P_2=A'C$ و$P_3=BC'$. الحد $AB$ يظهر في الدالتين."
+      },
+      {
+       "en": "AND plane (columns $A,B,C$; 1 = plain, 0 = complemented, - = not connected): $P_1=11-$, $P_2=0-1$, $P_3=-10$.",
+       "ar": "مستوى AND (الأعمدة $A,B,C$؛ 1 = عادي و0 = متمم و- = غير موصول): $P_1=11-$ و$P_2=0-1$ و$P_3=-10$."
+      },
+      {
+       "en": "OR plane: $F_1$ connects to $P_1,P_2$; $F_2$ connects to $P_1,P_3$.",
+       "ar": "مستوى OR: $F_1$ يتصل بـ $P_1,P_2$؛ و$F_2$ يتصل بـ $P_1,P_3$."
+      },
+      {
+       "en": "The PLA needs 3 product lines because $P_1$ is shared. A PAL gives each output its own AND terms, so $AB$ is generated twice: 4 product terms in total.",
+       "ar": "يحتاج PLA ثلاثة خطوط حدود لأن $P_1$ مشترك. أما PAL فيعطي كل مخرج حدوده الخاصة فيتولد $AB$ مرتين: 4 حدود في المجموع."
+      },
+      {
+       "en": "Check: $F_1=\\sum m(1,3,6,7)$ and $F_2=\\sum m(2,6,7)$; the programmed planes give exactly these on all 8 inputs.",
+       "ar": "تحقق: $F_1=\\sum m(1,3,6,7)$ و$F_2=\\sum m(2,6,7)$؛ والمستويان المبرمجان يعطيان بالضبط هذه القيم على المدخلات الثمانية."
+      }
+     ],
+     "ans": {
+      "en": "PLA: 3 product terms (shared $AB$); PAL: 4.",
+      "ar": "PLA: 3 حدود ضرب ($AB$ مشترك)؛ PAL: 4."
+     }
+    },
+    {
+     "q": {
+      "en": "Compare two implementations: (a) $F=AB+AC+AD$ as SOP versus factored; (b) 4-input parity as SOP versus XOR gates.",
+      "ar": "قارن بين تنفيذين: (أ) $F=AB+AC+AD$ كـ SOP مقابل الصيغة المحلّلة؛ (ب) تكافؤ 4 مداخل كـ SOP مقابل بوابات XOR."
+     },
+     "steps": [
+      {
+       "en": "(a) SOP: three AND2 and one OR3 = 4 gates, 9 gate inputs, 2 levels.",
+       "ar": "(أ) SOP: ثلاث AND2 وواحدة OR3 = 4 بوابات و9 مداخل بوابات ومستويان."
+      },
+      {
+       "en": "Factor: $F=A(B+C+D)$: one OR3 and one AND2 = 2 gates, 5 gate inputs, also 2 levels. Same function (checked on all 16 inputs), half the gates.",
+       "ar": "التحليل: $F=A(B+C+D)$: OR3 واحدة وAND2 واحدة = بوابتان و5 مداخل ومستويان أيضًا. الدالة نفسها (تم التحقق على المدخلات الستة عشر) بنصف البوابات."
+      },
+      {
+       "en": "(b) Odd parity of $A,B,C,D$ has 8 minterms and none can merge (no two differ in one bit). SOP: 8 AND4 gates, one OR8, plus inverters.",
+       "ar": "(ب) التكافؤ الفردي لـ $A,B,C,D$ فيه 8 حدود دنيا ولا يمكن دمج أي منها (لا يختلف اثنان في خانة واحدة). SOP: ثماني بوابات AND4 وبوابة OR8 مع العواكس."
+      },
+      {
+       "en": "With XOR gates: $A\\oplus B\\oplus C\\oplus D$ needs only 3 XOR2 gates, arranged as a tree of depth 2.",
+       "ar": "ببوابات XOR: $A\\oplus B\\oplus C\\oplus D$ تحتاج 3 بوابات XOR2 فقط على شكل شجرة بعمق 2."
+      },
+      {
+       "en": "Lesson: the smallest SOP is not always the smallest circuit. Choose the style that fits the function and the gates you have.",
+       "ar": "العبرة: أصغر SOP ليس دائمًا أصغر دارة. اختر الأسلوب المناسب للدالة وللبوابات المتوفرة."
+      }
+     ],
+     "ans": {
+      "en": "(a) Factored form: 2 gates instead of 4. (b) XOR tree: 3 gates instead of 9 (plus 4 inverters).",
+      "ar": "(أ) الصيغة المحلّلة: بوابتان بدل 4. (ب) شجرة XOR: 3 بوابات بدل 9 (مع 4 عواكس)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Computing the address lines as the number of words (4096 lines for a 4K memory).",
+      "ar": "حساب خطوط العنوان على أنها عدد الكلمات (4096 خطًا لذاكرة 4K)."
+     },
+     "cause": {
+      "en": "Confusing the number of words with the number of bits needed to name them.",
+      "ar": "الخلط بين عدد الكلمات وعدد الخانات اللازمة لتسميتها."
+     },
+     "right": {
+      "en": "Addresses are binary numbers: $k=\\log_2 N$ where $N$ is the number of words. 4096 words need 12 lines.",
+      "ar": "العناوين أعداد ثنائية: $k=\\log_2 N$ حيث $N$ عدد الكلمات. 4096 كلمة تحتاج 12 خطًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Taking $1\\text{K}=1000$ in memory sizes.",
+      "ar": "اعتبار $1\\text{K}=1000$ في أحجام الذاكرة."
+     },
+     "cause": {
+      "en": "In daily life K means a thousand.",
+      "ar": "لأن K تعني ألفًا في الحياة اليومية."
+     },
+     "right": {
+      "en": "In memory addressing $1\\text{K}=2^{10}=1024$, because sizes are powers of two. State the convention in your answer.",
+      "ar": "في عنونة الذاكرة $1\\text{K}=2^{10}=1024$ لأن الأحجام قوى للعدد 2. اذكر الاصطلاح في جوابك."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Thinking a ROM 'runs a program' to compute its output.",
+      "ar": "الاعتقاد أن ROM 'تشغّل برنامجًا' لتحسب مخرجها."
+     },
+     "cause": {
+      "en": "We associate memory with computers and programs.",
+      "ar": "لأننا نربط الذاكرة بالحواسيب والبرامج."
+     },
+     "right": {
+      "en": "A ROM is a lookup table: the input is the address and the output is the stored word. It is a combinational logic circuit with no program.",
+      "ar": "ROM جدول بحث: المدخل هو العنوان والمخرج هو الكلمة المخزنة. هي دارة منطقية توافقية بلا برنامج."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "Convert $1011011_2$ to decimal.",
+    "ar": "حوّل $1011011_2$ إلى عشري."
+   },
+   "ans": {
+    "en": "$91$.",
+    "ar": "القيمة العشرية $91$."
+   },
+   "sol": [
+    {
+     "en": "Place values from the right: $1,2,4,8,16,32,64$. The bits from the left are $1,0,1,1,0,1,1$ on $64,32,16,8,4,2,1$.",
+     "ar": "قيم المواضع من اليمين: $1,2,4,8,16,32,64$. والخانات من اليسار $1,0,1,1,0,1,1$ تقع على $64,32,16,8,4,2,1$."
+    },
+    {
+     "en": "Add the places holding a 1: $64+16+8+2+1=91$.",
+     "ar": "نجمع المواضع التي فيها 1: $64+16+8+2+1=91$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "Write $100_{10}$ in binary, octal and hexadecimal.",
+    "ar": "اكتب $100_{10}$ بالثنائي والثماني والست عشري."
+   },
+   "ans": {
+    "en": "$1100100_2=144_8=64_{16}$.",
+    "ar": "الأعداد الثلاثة: $1100100_2=144_8=64_{16}$."
+   },
+   "sol": [
+    {
+     "en": "Divide by 2: remainders in order $0,0,1,0,0,1,1$ (from $100,50,25,12,6,3,1$). Read from last to first: $1100100$.",
+     "ar": "نقسم على 2: البواقي بالترتيب $0,0,1,0,0,1,1$ (من $100,50,25,12,6,3,1$). نقرأ من الأخير إلى الأول: $1100100$."
+    },
+    {
+     "en": "Octal: group in threes from the right: $001\\;100\\;100=1,4,4$, so $144_8$.",
+     "ar": "الثماني: نجمع كل ثلاث خانات من اليمين: $001\\;100\\;100=1,4,4$ أي $144_8$."
+    },
+    {
+     "en": "Hex: group in fours: $0110\\;0100=6,4$, so $64_{16}$. Check: $6\\cdot16+4=100$.",
+     "ar": "الست عشري: نجمع كل أربع خانات: $0110\\;0100=6,4$ أي $64_{16}$. تحقق: $6\\cdot16+4=100$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "Write $+18$ and $-18$ in 8-bit 2's complement.",
+    "ar": "اكتب $+18$ و$-18$ بمتمم الاثنين بثماني خانات."
+   },
+   "ans": {
+    "en": "$+18=00010010$, $-18=11101110$.",
+    "ar": "$+18=00010010$ و$-18=11101110$."
+   },
+   "sol": [
+    {
+     "en": "$18=16+2$, so in 8 bits $+18=00010010$.",
+     "ar": "$18=16+2$ فبثماني خانات $+18=00010010$."
+    },
+    {
+     "en": "Flip every bit: $11101101$. Add 1: $11101110$.",
+     "ar": "نقلب كل الخانات: $11101101$. نضيف 1: $11101110$."
+    },
+    {
+     "en": "Check with the shortcut: copy from the right up to the first 1 ($10$) and flip the rest: $111011\\,10$. Same.",
+     "ar": "تحقق بالاختصار: ننسخ من اليمين حتى أول 1 ($10$) ونقلب الباقي: $111011\\,10$. النتيجة نفسها."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "Simplify $F=A'B+A'B'+AB$.",
+    "ar": "بسّط $F=A'B+A'B'+AB$."
+   },
+   "ans": {
+    "en": "$F=A'+B$.",
+    "ar": "إذن $F=A'+B$."
+   },
+   "sol": [
+    {
+     "en": "Factor the first two terms: $A'B+A'B'=A'(B+B')=A'$.",
+     "ar": "نحلّل الحدّين الأولين: $A'B+A'B'=A'(B+B')=A'$."
+    },
+    {
+     "en": "So $F=A'+AB$. Use $X+X'Y=X+Y$ with $X=A'$: $A'+AB=A'+B$.",
+     "ar": "فيكون $F=A'+AB$. نستعمل $X+X'Y=X+Y$ مع $X=A'$: $A'+AB=A'+B$."
+    },
+    {
+     "en": "Check $A=1,B=0$: original terms are $0,0,0$ so $F=0$; $A'+B=0$. Check $A=0,B=0$: $F=1$ and $A'+B=1$.",
+     "ar": "تحقق عند $A=1,B=0$: الحدود الأصلية $0,0,0$ فـ $F=0$ و$A'+B=0$. وعند $A=0,B=0$: $F=1$ و$A'+B=1$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "$F(A,B,C)=\\sum m(2,3,7)$. Write the minterms as products and give the maxterm list.",
+    "ar": "$F(A,B,C)=\\sum m(2,3,7)$. اكتب الحدود الدنيا على شكل حواصل ضرب وأعطِ قائمة الحدود العليا."
+   },
+   "ans": {
+    "en": "$F=A'BC'+A'BC+ABC$ and $F=\\prod M(0,1,4,5,6)$.",
+    "ar": "$F=A'BC'+A'BC+ABC$ و$F=\\prod M(0,1,4,5,6)$."
+   },
+   "sol": [
+    {
+     "en": "Convert the numbers to bits: $2=010$, $3=011$, $7=111$.",
+     "ar": "نحوّل الأرقام إلى خانات: $2=010$ و$3=011$ و$7=111$."
+    },
+    {
+     "en": "A 1 means the variable is plain, a 0 means complemented: $010\\to A'BC'$, $011\\to A'BC$, $111\\to ABC$.",
+     "ar": "الخانة 1 تعني المتغير عاديًا والخانة 0 تعني متممًا: $010\\to A'BC'$ و$011\\to A'BC$ و$111\\to ABC$."
+    },
+    {
+     "en": "The maxterms are the rows not in the list: $0,1,4,5,6$.",
+     "ar": "الحدود العليا هي الصفوف غير الموجودة في القائمة: $0,1,4,5,6$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 8,
+   "q": {
+    "en": "A T flip-flop has $Q=1$. Give $Q$ after each of 3 clock pulses with $T=1$, and after a 4th pulse with $T=0$.",
+    "ar": "قلّاب T فيه $Q=1$. أعطِ $Q$ بعد كل نبضة من 3 نبضات بـ $T=1$ ثم بعد نبضة رابعة بـ $T=0$."
+   },
+   "ans": {
+    "en": "$0,1,0$ then $0$.",
+    "ar": "$0,1,0$ ثم $0$."
+   },
+   "sol": [
+    {
+     "en": "$T=1$ toggles: $1\\to0$ after pulse 1, $0\\to1$ after pulse 2, $1\\to0$ after pulse 3.",
+     "ar": "$T=1$ تقلب: $1\\to0$ بعد النبضة 1 ثم $0\\to1$ بعد النبضة 2 ثم $1\\to0$ بعد النبضة 3."
+    },
+    {
+     "en": "$T=0$ holds, so after the 4th pulse $Q$ stays 0.",
+     "ar": "$T=0$ تحتفظ فبعد النبضة الرابعة تبقى $Q=0$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 1,
+   "q": {
+    "en": "In 4-bit 2's complement add $-3$ and $-4$. Give the result, its decimal value, and whether overflow occurs.",
+    "ar": "اجمع $-3$ و$-4$ بمتمم الاثنين بأربع خانات. أعطِ النتيجة وقيمتها العشرية وهل يحدث فيضان."
+   },
+   "ans": {
+    "en": "$1001=-7$, no overflow.",
+    "ar": "$1001=-7$ ولا فيضان."
+   },
+   "sol": [
+    {
+     "en": "$-3$: $0011\\to1100\\to1101$. $-4$: $0100\\to1011\\to1100$.",
+     "ar": "$-3$: $0011\\to1100\\to1101$. و$-4$: $0100\\to1011\\to1100$."
+    },
+    {
+     "en": "Add: $1101+1100=1\\,1001$. Drop the carry-out: $1001$.",
+     "ar": "نجمع: $1101+1100=1\\,1001$. نهمل الحمل الخارج: $1001$."
+    },
+    {
+     "en": "$1001$ has sign bit 1: value $-8+1=-7$, which equals $-3-4$.",
+     "ar": "$1001$ خانة إشارتها 1: القيمة $-8+1=-7$ وهي تساوي $-3-4$."
+    },
+    {
+     "en": "Carry into the sign bit: lower three bits $101+100=1001$, carry 1. Carry out of the sign bit: 1. Equal, so no overflow.",
+     "ar": "الحمل الداخل إلى خانة الإشارة: الخانات الثلاث الدنيا $101+100=1001$ فالحمل 1. والحمل الخارج منها 1. متساويان فلا فيضان."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 2,
+   "q": {
+    "en": "Build XOR from four 2-input NAND gates. Describe the connections and check one input row.",
+    "ar": "ابنِ XOR من أربع بوابات NAND بمدخلين. صِف التوصيلات وافحص صفًا واحدًا."
+   },
+   "ans": {
+    "en": "$N_1=\\overline{AB}$, $N_2=\\overline{A N_1}$, $N_3=\\overline{B N_1}$, output $=\\overline{N_2N_3}$.",
+    "ar": "$N_1=\\overline{AB}$ و$N_2=\\overline{A N_1}$ و$N_3=\\overline{B N_1}$ والمخرج $=\\overline{N_2N_3}$."
+   },
+   "sol": [
+    {
+     "en": "Gate 1: NAND of $A,B$ gives $N_1$. Gate 2: NAND of $A,N_1$ gives $N_2$. Gate 3: NAND of $B,N_1$ gives $N_3$. Gate 4: NAND of $N_2,N_3$ gives the output.",
+     "ar": "البوابة 1: NAND للمدخلين $A,B$ تعطي $N_1$. البوابة 2: NAND للمدخلين $A,N_1$ تعطي $N_2$. البوابة 3: NAND للمدخلين $B,N_1$ تعطي $N_3$. البوابة 4: NAND للمدخلين $N_2,N_3$ تعطي المخرج."
+    },
+    {
+     "en": "Row $A=1,B=0$: $N_1=1$; $N_2=\\mathrm{NAND}(1,1)=0$; $N_3=\\mathrm{NAND}(0,1)=1$; output $=\\mathrm{NAND}(0,1)=1$. Correct, since $1\\oplus0=1$.",
+     "ar": "الصف $A=1,B=0$: $N_1=1$؛ $N_2=\\mathrm{NAND}(1,1)=0$؛ $N_3=\\mathrm{NAND}(0,1)=1$؛ المخرج $=\\mathrm{NAND}(0,1)=1$. صحيح لأن $1\\oplus0=1$."
+    },
+    {
+     "en": "Row $A=1,B=1$: $N_1=0$, $N_2=1$, $N_3=1$, output $=0$. Correct. (The other two rows work the same way: $A=0,B=0$ gives output 0 and $A=0,B=1$ gives output 1.)",
+     "ar": "الصف $A=1,B=1$: $N_1=0$ و$N_2=1$ و$N_3=1$ والمخرج $=0$. صحيح. (والصفان الباقيان بالطريقة نفسها: $A=0,B=0$ يعطي المخرج 0 و$A=0,B=1$ يعطي المخرج 1.)"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 4,
+   "q": {
+    "en": "Minimize $F(A,B,C,D)=\\sum m(0,1,2,5,8,9,10)$.",
+    "ar": "بسّط $F(A,B,C,D)=\\sum m(0,1,2,5,8,9,10)$."
+   },
+   "ans": {
+    "en": "$F=B'D'+B'C'+A'C'D$.",
+    "ar": "إذن $F=B'D'+B'C'+A'C'D$."
+   },
+   "sol": [
+    {
+     "en": "Corners $\\{0,2,8,10\\}$ form a group of 4 with $B=0,D=0$: $B'D'$.",
+     "ar": "الزوايا $\\{0,2,8,10\\}$ مجموعة من 4 فيها $B=0,D=0$: $B'D'$."
+    },
+    {
+     "en": "Rows $AB=00$ and $AB=10$ touch by wrap-around; with columns $CD=00,01$ they give $\\{0,1,8,9\\}$ where $B=0,C=0$: $B'C'$.",
+     "ar": "العمودان 00 و01 في الصفين $AB=00$ و$10$ يعطيان $\\{0,1,8,9\\}$: $B=0,C=0$: $B'C'$ (الصفان 00 و10 متلامسان بالالتفاف)."
+    },
+    {
+     "en": "Cell 5 ($0101$) is still uncovered. Pair it with cell 1: $\\{1,5\\}$ has $A=0,C=0,D=1$: $A'C'D$.",
+     "ar": "الخلية 5 ($0101$) ما زالت دون تغطية. نقرنها بالخلية 1: $\\{1,5\\}$ فيها $A=0,C=0,D=1$: $A'C'D$."
+    },
+    {
+     "en": "The answer has 3 terms and 7 literals; no cover with fewer terms or fewer literals exists, and the function matches the table on all 16 inputs.",
+     "ar": "الجواب فيه 3 حدود و7 رموز؛ ولا يوجد غطاء بحدود أو رموز أقل، والدالة تطابق الجدول على المدخلات الستة عشر."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 5,
+   "q": {
+    "en": "Add $1011+0101$ in a 4-bit ripple-carry adder (unsigned). Give each stage's carry-out and the final sum and carry.",
+    "ar": "اجمع $1011+0101$ في جامع متتالي الحمل بأربع خانات (أعداد بلا إشارة). أعطِ حمل خرج كل مرحلة والمجموع النهائي والحمل."
+   },
+   "ans": {
+    "en": "Sum $0000$, final carry $1$ (this is $16$, which does not fit in 4 bits).",
+    "ar": "المجموع $0000$ والحمل النهائي $1$ (وهذا يمثل 16 وهي لا تتسع في 4 خانات)."
+   },
+   "sol": [
+    {
+     "en": "Stage 0: $1+1+0=10$: sum 0, carry 1.",
+     "ar": "المرحلة 0: $1+1+0=10$: المجموع 0 والحمل 1."
+    },
+    {
+     "en": "Stage 1: $1+0+1=10$: sum 0, carry 1. Stage 2: $0+1+1=10$: sum 0, carry 1.",
+     "ar": "المرحلة 1: $1+0+1=10$: المجموع 0 والحمل 1. المرحلة 2: $0+1+1=10$: المجموع 0 والحمل 1."
+    },
+    {
+     "en": "Stage 3: $1+0+1=10$: sum 0, carry 1.",
+     "ar": "المرحلة 3: $1+0+1=10$: المجموع 0 والحمل 1."
+    },
+    {
+     "en": "Sum bits $0000$ and carry-out 1. For unsigned numbers carry-out 1 means overflow ($11+5=16>15$).",
+     "ar": "خانات المجموع $0000$ والحمل الخارج 1. للأعداد بلا إشارة الحمل الخارج 1 يعني فيضانًا ($11+5=16>15$)."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "Implement $F(A,B,C)=\\sum m(0,3,5,6)$ with a 4-to-1 MUX using $A,B$ as selects ($A=S_1$). Give $I_0,I_1,I_2,I_3$.",
+    "ar": "نفّذ $F(A,B,C)=\\sum m(0,3,5,6)$ بمجمّع 4 إلى 1 بجعل $A,B$ خطي الانتقاء ($A=S_1$). أعطِ $I_0,I_1,I_2,I_3$."
+   },
+   "ans": {
+    "en": "$I_0=C',\\ I_1=C,\\ I_2=C,\\ I_3=C'$.",
+    "ar": "$I_0=C'$ و$I_1=C$ و$I_2=C$ و$I_3=C'$."
+   },
+   "sol": [
+    {
+     "en": "$AB=00$: minterms 0, 1. $F(0)=1$, $F(1)=0$ (1 is not in the list), so $I_0=C'$.",
+     "ar": "$AB=00$: الحدّان 0 و1. $F=1$ عند $C=0$ و$F=0$ عند $C=1$ (1 ليس في القائمة) فـ $I_0=C'$."
+    },
+    {
+     "en": "$AB=01$: minterms 2, 3. Only 3 is in the list, so $F=C$: $I_1=C$.",
+     "ar": "$AB=01$: الحدّان 2 و3. 3 فقط في القائمة فـ $F=C$: $I_1=C$."
+    },
+    {
+     "en": "$AB=10$: minterms 4, 5. Only 5 is in the list: $I_2=C$.",
+     "ar": "$AB=10$: الحدّان 4 و5. 5 فقط في القائمة: $I_2=C$."
+    },
+    {
+     "en": "$AB=11$: minterms 6, 7. Only 6 is in the list: $F=C'$, $I_3=C'$. (This is the even-parity function.)",
+     "ar": "$AB=11$: الحدّان 6 و7. 6 فقط في القائمة: $F=C'$ أي $I_3=C'$. (وهذه دالة التكافؤ الزوجي.)"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "A 3-bit Johnson counter starts at $000$ and shifts right ($Q_0$ gets $Q_2'$). List its states. How many states does it have, and how many would a 3-bit ring counter have?",
+    "ar": "عداد جونسون بثلاث خانات يبدأ من $000$ ويزيح إلى اليمين ($Q_0$ تأخذ $Q_2'$). اكتب حالاته. كم حالة له وكم حالة لعداد حلقة بثلاث خانات؟"
+   },
+   "ans": {
+    "en": "$000,100,110,111,011,001$: 6 states; the ring counter has 3.",
+    "ar": "$000,100,110,111,011,001$: 6 حالات؛ وعداد الحلقة له 3."
+   },
+   "sol": [
+    {
+     "en": "From $000$: $Q_2'=1$ enters, giving $100$; then $110$; then $111$.",
+     "ar": "من $000$: تدخل $Q_2'=1$ فيصير $100$ ثم $110$ ثم $111$."
+    },
+    {
+     "en": "Now $Q_2'=0$ enters: $011$, then $001$, then $000$ again.",
+     "ar": "الآن تدخل $Q_2'=0$: $011$ ثم $001$ ثم $000$ من جديد."
+    },
+    {
+     "en": "That is $2n=6$ states for $n=3$ flip-flops. A ring counter has only $n=3$ states.",
+     "ar": "أي $2n=6$ حالات لـ $n=3$ قلّابات. أما عداد الحلقة فله $n=3$ حالات فقط."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "Minimize $F(A,B,C,D)=\\sum m(4,5,6,8,9,10,13)$ with don't-cares $d(0,7,15)$.",
+    "ar": "بسّط $F(A,B,C,D)=\\sum m(4,5,6,8,9,10,13)$ مع حالات عدم الاكتراث $d(0,7,15)$."
+   },
+   "ans": {
+    "en": "$F=A'B+AB'D'+AC'D$ (3 terms, 8 literals).",
+    "ar": "$F=A'B+AB'D'+AC'D$ (3 حدود و8 رموز)."
+   },
+   "sol": [
+    {
+     "en": "Group $\\{4,5,6,7\\}$ using the don't-care 7: row $AB=01$ is all 1 or X, so the term is $A'B$.",
+     "ar": "نجمّع $\\{4,5,6,7\\}$ باستعمال خلية عدم الاكتراث 7: الصف $AB=01$ كله 1 أو X فالحد $A'B$."
+    },
+    {
+     "en": "Cells 8 and 10 remain: $\\{8,10\\}$ share $A=1,B=0,D=0$: $AB'D'$. (Using $\\{0,8\\}$ or $\\{0,2,8,10\\}$ is impossible because 2 is a 0.)",
+     "ar": "تبقى الخليتان 8 و10: $\\{8,10\\}$ تشتركان في $A=1,B=0,D=0$: $AB'D'$. (واستعمال $\\{0,8\\}$ أو $\\{0,2,8,10\\}$ غير ممكن لأن 2 تساوي 0.)"
+    },
+    {
+     "en": "Cells 9 and 13 remain: $\\{9,13\\}$ share $A=1,C=0,D=1$: $AC'D$.",
+     "ar": "تبقى الخليتان 9 و13: $\\{9,13\\}$ تشتركان في $A=1,C=0,D=1$: $AC'D$."
+    },
+    {
+     "en": "Every 1 is covered. No cover with fewer terms or literals exists, and this is the only cover with 3 terms and 8 literals; the cell 15 is not needed.",
+     "ar": "كل الآحاد مغطاة. ولا يوجد غطاء بحدود أو رموز أقل، وهذا هو الغطاء الوحيد بـ 3 حدود و8 رموز؛ والخلية 15 غير لازمة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "Design segment $b$ (upper right) of the BCD to seven-segment decoder. It is lit for digits 0,1,2,3,4,7,8,9 and off for 5 and 6; codes 10-15 are don't-cares. Give the minimal SOP.",
+    "ar": "صمّم المقطع $b$ (أعلى اليمين) في مفكّك BCD إلى سبعة مقاطع. يضيء للأرقام 0 و1 و2 و3 و4 و7 و8 و9 ويطفأ في 5 و6؛ والرموز 10-15 حالات عدم اكتراث. أعطِ SOP الأصغر."
+   },
+   "ans": {
+    "en": "$b=B'+C'D'+CD$.",
+    "ar": "إذن $b=B'+C'D'+CD$."
+   },
+   "sol": [
+    {
+     "en": "$b=\\sum m(0,1,2,3,4,7,8,9)$ with don't-cares for codes 10 to 15. The only 0s are $m_5=0101$ and $m_6=0110$.",
+     "ar": "$b=\\sum m(0,1,2,3,4,7,8,9)$ مع حالات عدم الاكتراث للرموز 10 إلى 15. الأصفار الوحيدة هي $m_5=0101$ و$m_6=0110$."
+    },
+    {
+     "en": "Group the 8 cells with $B=0$ (rows $AB=00$ and $10$; the row-10 cells 10, 11 are don't-cares): term $B'$.",
+     "ar": "نجمّع الخلايا الثماني التي فيها $B=0$ (الصفان $AB=00$ و$10$؛ وخلايا الصف 10 وهي 10 و11 حالتا عدم اكتراث): الحد $B'$."
+    },
+    {
+     "en": "Cell 4 ($0100$) is left: group $\\{4,12\\}$ and with don't-cares $\\{0,4,12,8\\}$, the column $CD=00$: term $C'D'$.",
+     "ar": "تبقى الخلية 4 ($0100$): نجمّع $\\{4,12\\}$ ومع حالات عدم الاكتراث $\\{0,4,12,8\\}$ أي العمود $CD=00$: الحد $C'D'$."
+    },
+    {
+     "en": "Cell 7 ($0111$) is left: group the column $CD=11$ (cells 3, 7, 15, 11): term $CD$.",
+     "ar": "تبقى الخلية 7 ($0111$): نجمّع العمود $CD=11$ (الخلايا 3 و7 و15 و11): الحد $CD$."
+    },
+    {
+     "en": "$b=B'+C'D'+CD$: check 5 ($B=1,C=0,D=1$): all three terms are 0. Check 6: $B'=0$, $C'D'=0$, $CD=0$. Good.",
+     "ar": "$b=B'+C'D'+CD$: تحقق من 5 ($B=1,C=0,D=1$): الحدود الثلاثة 0. وتحقق من 6: $B'=0$ و$C'D'=0$ و$CD=0$. جيد."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 10,
+   "q": {
+    "en": "Design a Mealy machine with one D flip-flop that outputs $Z=1$ when the last two inputs are $1,1$ (overlapping). Give the state table, $D$ and $Z$, and the output for input $0110111$.",
+    "ar": "صمّم آلة ميلي بقلّاب D واحد تخرج $Z=1$ عندما يكون آخر مدخلين $1,1$ (مع التداخل). أعطِ جدول الحالة و$D$ و$Z$ والمخرج للمدخل $0110111$."
+   },
+   "ans": {
+    "en": "$D=x$, $Z=Qx$; output $0010011$.",
+    "ar": "$D=x$ و$Z=Qx$؛ والمخرج $0010011$."
+   },
+   "sol": [
+    {
+     "en": "States: $A$ = last bit was 0 (or start), $B$ = last bit was 1. Table: $A$: $0\\to A/0$, $1\\to B/0$. $B$: $0\\to A/0$, $1\\to B/1$.",
+     "ar": "الحالات: $A$ = آخر خانة 0 (أو البداية)، $B$ = آخر خانة 1. الجدول: $A$: $0\\to A/0$ و$1\\to B/0$. $B$: $0\\to A/0$ و$1\\to B/1$."
+    },
+    {
+     "en": "Two states need one flip-flop: $Q=0$ for $A$, $Q=1$ for $B$. The next state is $B$ exactly when $x=1$, so $D=x$ (the flip-flop just remembers the last bit).",
+     "ar": "حالتان تحتاجان قلّابًا واحدًا: $Q=0$ للحالة $A$ و$Q=1$ للحالة $B$. الحالة التالية $B$ تمامًا عندما $x=1$ فـ $D=x$ (القلّاب يتذكر آخر خانة فقط)."
+    },
+    {
+     "en": "$Z=1$ only when in $B$ with $x=1$: $Z=Qx$.",
+     "ar": "$Z=1$ فقط في الحالة $B$ مع $x=1$: $Z=Qx$."
+    },
+    {
+     "en": "Input $0,1,1,0,1,1,1$ from $Q=0$: $Z=0\\cdot0,\\ 0\\cdot1,\\ 1\\cdot1,\\ 1\\cdot0,\\ 0\\cdot1,\\ 1\\cdot1,\\ 1\\cdot1=0,0,1,0,0,1,1$.",
+     "ar": "المدخل $0,1,1,0,1,1,1$ من $Q=0$: $Z=0\\cdot0,\\ 0\\cdot1,\\ 1\\cdot1,\\ 1\\cdot0,\\ 0\\cdot1,\\ 1\\cdot1,\\ 1\\cdot1=0,0,1,0,0,1,1$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 11,
+   "q": {
+    "en": "A $16\\text{K}\\times8$ memory is built from $4\\text{K}\\times4$ chips. How many chips, how many address lines in total, and how are the chips selected?",
+    "ar": "نريد بناء ذاكرة $16\\text{K}\\times8$ من شرائح $4\\text{K}\\times4$. كم شريحة وكم خط عنوان إجمالًا وكيف تُختار الشرائح؟"
+   },
+   "ans": {
+    "en": "8 chips, 14 address lines; a 2-to-4 decoder on the top 2 address bits selects one of 4 rows.",
+    "ar": "8 شرائح و14 خط عنوان؛ ومفكّك 2 إلى 4 على خانتي العنوان العليين يختار صفًا من 4."
+   },
+   "sol": [
+    {
+     "en": "Width: each word is 8 bits and a chip gives 4, so each row uses 2 chips side by side.",
+     "ar": "العرض: الكلمة 8 خانات والشريحة تعطي 4 فكل صف يستعمل شريحتين جنبًا إلى جنب."
+    },
+    {
+     "en": "Depth: $16\\text{K}/4\\text{K}=4$ rows of chips. Total chips $=4\\cdot2=8$.",
+     "ar": "العمق: $16\\text{K}/4\\text{K}=4$ صفوف من الشرائح. إجمالي الشرائح $=4\\cdot2=8$."
+    },
+    {
+     "en": "$16\\text{K}=2^{14}$ words, so 14 address lines. Each chip has $4\\text{K}=2^{12}$ words, so the low 12 lines go to all chips.",
+     "ar": "$16\\text{K}=2^{14}$ كلمة إذن 14 خط عنوان. وكل شريحة فيها $4\\text{K}=2^{12}$ كلمة فالخطوط الدنيا الـ 12 تذهب إلى كل الشرائح."
+    },
+    {
+     "en": "The top 2 lines feed a 2-to-4 decoder whose 4 outputs enable the 4 rows.",
+     "ar": "الخطان الأعليان يغذيان مفكّك 2 إلى 4 تمكّن مخارجه الأربعة الصفوف الأربعة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "A 4-bit adder/subtractor computes $5-(-4)$ in 2's complement ($M=1$). Give the bits, the result, the carries and say whether overflow occurs.",
+    "ar": "جامع/طارح بأربع خانات يحسب $5-(-4)$ بمتمم الاثنين ($M=1$). أعطِ الخانات والنتيجة والحمل وقل هل يحدث فيضان."
+   },
+   "ans": {
+    "en": "Result $1001$ (that reads $-7$, but the true answer is $9$): overflow.",
+    "ar": "النتيجة $1001$ (تُقرأ $-7$ والجواب الحقيقي $9$): يوجد فيضان."
+   },
+   "sol": [
+    {
+     "en": "$A=5=0101$ and $B=-4=1100$. With $M=1$ the XORs turn $B$ into $0011$ and $C_{in}=1$.",
+     "ar": "$A=5=0101$ و$B=-4=1100$. مع $M=1$ تحوّل بوابات XOR العدد $B$ إلى $0011$ ويكون $C_{in}=1$."
+    },
+    {
+     "en": "Add: $0101+0011+1=1001$. Stage carries: stage 0 carry 1, stage 1 carry 1, stage 2 carry 1, stage 3 carry 0.",
+     "ar": "نجمع: $0101+0011+1=1001$. حمل المراحل: المرحلة 0 حمل 1 والمرحلة 1 حمل 1 والمرحلة 2 حمل 1 والمرحلة 3 حمل 0."
+    },
+    {
+     "en": "Carry into the sign bit is 1, carry out is 0: they differ, so $V=1$ and overflow occurred.",
+     "ar": "الحمل الداخل إلى خانة الإشارة 1 والخارج 0: مختلفان فـ $V=1$ وقد حدث فيضان."
+    },
+    {
+     "en": "Indeed 9 is outside the 4-bit signed range $-8$ to $7$, and $1001$ reads as $-7$, a wrong answer.",
+     "ar": "فعلًا 9 خارج مدى الأعداد ذات الإشارة بأربع خانات ($-8$ إلى $7$) و$1001$ تُقرأ $-7$ وهذا جواب خاطئ."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "Use two JK flip-flops to design a 2-bit up-counter $00\\to01\\to10\\to11\\to00$. Find $J_0,K_0,J_1,K_1$ using the excitation table.",
+    "ar": "استعمل قلّابي JK لتصميم عداد تصاعدي بخانتين $00\\to01\\to10\\to11\\to00$. أوجد $J_0,K_0,J_1,K_1$ بجدول الإثارة."
+   },
+   "ans": {
+    "en": "$J_0=K_0=1$, $J_1=K_1=Q_0$.",
+    "ar": "$J_0=K_0=1$ و$J_1=K_1=Q_0$."
+   },
+   "sol": [
+    {
+     "en": "$Q_0$ goes $0\\to1\\to0\\to1$ in the four states: it needs 'set' then 'reset' alternately, which is a toggle every clock. Excitation: $0\\to1$ needs $J=1,K=X$; $1\\to0$ needs $J=X,K=1$. Choosing $J_0=K_0=1$ satisfies both.",
+     "ar": "$Q_0$ تذهب $0\\to1\\to0\\to1$ في الحالات الأربع: تحتاج ضبطًا ثم تصفيرًا بالتناوب أي قلبًا في كل نبضة. جدول الإثارة: $0\\to1$ يحتاج $J=1,K=X$؛ و$1\\to0$ يحتاج $J=X,K=1$. واختيار $J_0=K_0=1$ يحقق الاثنين."
+    },
+    {
+     "en": "$Q_1$ in states $00,01,10,11$ goes $0\\to0$, $0\\to1$, $1\\to1$, $1\\to0$. So $J_1$ must be $0,1,X,X$ and $K_1$ must be $X,X,0,1$ in those states.",
+     "ar": "$Q_1$ في الحالات $00,01,10,11$ تنتقل $0\\to0$ و$0\\to1$ و$1\\to1$ و$1\\to0$. فيجب أن تكون $J_1$ هي $0,1,X,X$ و$K_1$ هي $X,X,0,1$ في هذه الحالات."
+    },
+    {
+     "en": "$J_1=1$ only in state $01$ (and the X's are free); the simplest choice is $J_1=Q_0$ (it is 0 in state 00, 1 in 01, and X in 10, 11). Likewise $K_1=Q_0$ (0 in state 10, 1 in 11).",
+     "ar": "$J_1=1$ في الحالة $01$ فقط (والـ X حرة)؛ وأبسط اختيار $J_1=Q_0$ (تساوي 0 في الحالة 00 و1 في 01 وX في 10 و11). وكذلك $K_1=Q_0$ (0 في الحالة 10 و1 في 11)."
+    },
+    {
+     "en": "Check all four states: from $00$, $J_0=K_0=1$ toggles $Q_0$ and $J_1=K_1=Q_0=0$ holds $Q_1$, giving $01$. From $01$ both toggle: $10$. From $10$ only $Q_0$ toggles: $11$. From $11$ both toggle: $00$.",
+     "ar": "نفحص الحالات الأربع: من $00$ تقلب $J_0=K_0=1$ الخانة $Q_0$ وتُبقي $J_1=K_1=Q_0=0$ على $Q_1$ فنحصل على $01$. ومن $01$ تنقلب الخانتان: $10$. ومن $10$ تنقلب $Q_0$ فقط: $11$. ومن $11$ تنقلب الخانتان: $00$."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Discrete Mathematics: logic, sets and Boolean algebra are the same laws as here (union is OR, intersection is AND, complement is NOT), and binary numbers appear in counting and proofs.",
+    "ar": "الرياضيات المتقطعة (Discrete Mathematics): المنطق والمجموعات والجبر البولي هي القوانين نفسها هنا (الاتحاد هو OR والتقاطع هو AND والمتمم هو NOT)، والأعداد الثنائية تظهر في العدّ والبراهين."
+   },
+   {
+    "en": "School algebra and basic arithmetic with fractions and powers of two. No electronics knowledge is needed to start.",
+    "ar": "جبر المرحلة الثانوية والحساب الأساسي مع الكسور وقوى العدد 2. ولا نحتاج معرفة بالإلكترونيات للبدء."
+   }
+  ],
+  "after": [
+   {
+    "en": "Computer Organization and Architecture: the ALU, registers, memory and control unit are built from the blocks in this pack.",
+    "ar": "تنظيم الحاسب ومعماريته: وحدة الحساب والمنطق والمسجلات والذاكرة ووحدة التحكم مبنية من الكتل الموجودة في هذه الحزمة."
+   },
+   {
+    "en": "Microprocessors and embedded systems, VLSI and FPGA design, and later courses using a hardware description language.",
+    "ar": "المعالجات الدقيقة والأنظمة المدمجة وتصميم VLSI وFPGA والمقررات اللاحقة التي تستعمل لغة وصف العتاد."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Number conversions: decimal to binary/octal/hex including a fraction, and hex or octal to binary by grouping. Show the division and multiplication steps and check by converting back.",
+   "ar": "تحويل الأعداد: من العشري إلى الثنائي والثماني والست عشري مع كسر، ومن الست عشري أو الثماني إلى الثنائي بالتجميع. اكتب خطوات القسمة والضرب وتحقق بالتحويل العكسي."
+  },
+  {
+   "en": "Signed arithmetic: write a negative number in 3 formats, do 2's complement addition or subtraction in n bits, and state whether overflow occurs with the reason (carry in versus carry out of the sign bit).",
+   "ar": "الحساب بالأعداد ذات الإشارة: اكتب عددًا سالبًا بثلاث صيغ، وأجرِ جمعًا أو طرحًا بمتمم الاثنين بـ n خانة، وبيّن هل يحدث فيضان مع السبب (الحمل الداخل مقابل الخارج من خانة الإشارة)."
+  },
+  {
+   "en": "Simplify or prove with Boolean laws, take the complement with De Morgan, or convert an expression to NAND-only or NOR-only. Show each law used.",
+   "ar": "التبسيط أو الإثبات بقوانين الجبر البولي، وأخذ المتمم بدي مورغان، أو تحويل عبارة إلى NAND فقط أو NOR فقط. اذكر القانون المستعمل في كل خطوة."
+  },
+  {
+   "en": "From a truth table or a word problem write canonical SOP (sum of minterms) and POS (product of maxterms), then draw or describe the gates.",
+   "ar": "من جدول حقيقة أو مسألة لفظية اكتب SOP القانونية (مجموع الحدود الدنيا) وPOS (حاصل ضرب الحدود العليا)، ثم ارسم البوابات أو صِفها."
+  },
+  {
+   "en": "K-map minimization with 3 or 4 variables and don't-cares: draw the map, circle the prime implicants, say which are essential, and write the minimal SOP or POS.",
+   "ar": "تبسيط بخريطة كارنوه لثلاثة أو أربعة متغيرات مع حالات عدم الاكتراث: ارسم الخريطة وحدّد المضمَّنات الأولية وبيّن الأساسية منها واكتب SOP أو POS الأصغر."
+  },
+  {
+   "en": "Combinational blocks: implement a function with a decoder plus OR, or with a MUX (find the data inputs), design a full adder or comparator, or derive a priority encoder.",
+   "ar": "الكتل التوافقية: نفّذ دالة بمفكّك مع OR أو بمجمّع (أوجد مداخل البيانات)، أو صمّم جامعًا كاملًا أو مقارنًا، أو استنتج مشفّر أولوية."
+  },
+  {
+   "en": "Sequential analysis and design: complete a characteristic or excitation table, give the output of a flip-flop circuit over several clock pulses, design a synchronous counter, or draw a trace table of a shift register.",
+   "ar": "التحليل والتصميم التتابعي: أكمل جدول خصائص أو إثارة، وأعطِ مخرج دارة قلّابات عبر عدة نبضات، وصمّم عدادًا متزامنًا، أو ارسم جدول تتبع لمسجل إزاحة."
+  },
+  {
+   "en": "FSM design: build the state table for a sequence detector (Mealy or Moore), assign state codes, derive D-input and output equations, and test with an input string.",
+   "ar": "تصميم آلة الحالات: ابنِ جدول الحالة لكاشف تسلسل (ميلي أو مور) وأسند رموز الحالات واستنتج معادلات مداخل D والمخرج واختبرها بسلسلة مدخلات."
+  },
+  {
+   "en": "Memory: find address lines, data lines and capacity, build a large memory from small chips, or implement a function in a ROM or PLA.",
+   "ar": "الذاكرة: أوجد خطوط العنوان والبيانات والسعة، أو ابنِ ذاكرة كبيرة من شرائح صغيرة، أو نفّذ دالة في ROM أو PLA."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Place value: $\\sum d_ir^i$. Hex digits A-F = 10-15. Binary to octal: groups of 3 bits; to hex: groups of 4, from the radix point.",
+   "ar": "قيمة الموضع: $\\sum d_ir^i$. الأرقام A-F تساوي 10 إلى 15. من الثنائي إلى الثماني: مجموعات من 3 خانات؛ وإلى الست عشري: 4 خانات، من الفاصلة."
+  },
+  {
+   "en": "Decimal to base $r$: integer part by repeated division (read remainders last to first); fraction by repeated multiplication (read integer parts first to last).",
+   "ar": "من العشري إلى الأساس $r$: الصحيح بالقسمة المتكررة (البواقي من الأخير إلى الأول)؛ والكسر بالضرب المتكرر (الأجزاء الصحيحة من الأول إلى الأخير)."
+  },
+  {
+   "en": "2's complement: flip bits and add 1. $n$-bit range $-2^{n-1}$ to $2^{n-1}-1$. $A-B=A+B'+1$, drop the carry-out.",
+   "ar": "متمم الاثنين: اقلب الخانات وأضف 1. مدى $n$ خانة من $-2^{n-1}$ إلى $2^{n-1}-1$. $A-B=A+B'+1$ مع إهمال الحمل الخارج."
+  },
+  {
+   "en": "Signed overflow: same-sign operands give opposite-sign result, or carry into sign bit $\\ne$ carry out of it.",
+   "ar": "فيضان الأعداد ذات الإشارة: عددان بإشارة واحدة يعطيان نتيجة بإشارة معاكسة، أو الحمل الداخل إلى خانة الإشارة $\\ne$ الخارج منها."
+  },
+  {
+   "en": "BCD: 4 bits per decimal digit, add 0110 when a digit sum exceeds 9. Gray: $g=b\\oplus(b\\gg1)$. Even parity: total number of 1s even.",
+   "ar": "BCD: 4 خانات لكل رقم عشري، نضيف 0110 عندما يزيد مجموع الرقم على 9. غراي: $g=b\\oplus(b\\gg1)$. التكافؤ الزوجي: عدد الآحاد الكلي زوجي."
+  },
+  {
+   "en": "Laws: $A+A'=1$, $AA'=0$, $A+AB=A$, $A+A'B=A+B$, $A+BC=(A+B)(A+C)$, consensus $AB+A'C+BC=AB+A'C$.",
+   "ar": "القوانين: $A+A'=1$ و$AA'=0$ و$A+AB=A$ و$A+A'B=A+B$ و$A+BC=(A+B)(A+C)$ والإجماع $AB+A'C+BC=AB+A'C$."
+  },
+  {
+   "en": "De Morgan: $(A+B)'=A'B'$, $(AB)'=A'+B'$. NAND and NOR are universal. XOR: $A\\oplus B=A'B+AB'$.",
+   "ar": "دي مورغان: $(A+B)'=A'B'$ و$(AB)'=A'+B'$. NAND وNOR شاملتان. XOR: $A\\oplus B=A'B+AB'$."
+  },
+  {
+   "en": "Minterm: 1 = plain, 0 = complemented. Maxterm: 0 = plain, 1 = complemented. $\\sum m$ lists the rows with $F=1$, $\\prod M$ the rows with $F=0$.",
+   "ar": "الحد الأدنى: 1 = عادي و0 = متمم. الحد الأعلى: 0 = عادي و1 = متمم. $\\sum m$ تسرد الصفوف التي $F=1$ و$\\prod M$ الصفوف التي $F=0$."
+  },
+  {
+   "en": "K-map: Gray order 00,01,11,10; groups of 1,2,4,8,16; wrap-around allowed; biggest groups; keep the constant variables; X used only if it helps; POS = group the 0s then complement.",
+   "ar": "خريطة كارنوه: ترتيب غراي 00,01,11,10؛ مجموعات 1 و2 و4 و8 و16؛ الالتفاف مسموح؛ أكبر المجموعات؛ نبقي المتغيرات الثابتة؛ X تُستعمل إن أفادت؛ POS = نجمّع الأصفار ثم نأخذ المتمم."
+  },
+  {
+   "en": "Half adder: $S=A\\oplus B$, $C=AB$. Full adder: $S=A\\oplus B\\oplus C_{in}$, $C_{out}=AB+AC_{in}+BC_{in}$. Subtractor: XOR on $B$ with $M$, $C_{in}=M$.",
+   "ar": "نصف الجامع: $S=A\\oplus B$ و$C=AB$. الجامع الكامل: $S=A\\oplus B\\oplus C_{in}$ و$C_{out}=AB+AC_{in}+BC_{in}$. الطارح: XOR على $B$ مع $M$ و$C_{in}=M$."
+  },
+  {
+   "en": "Decoder: output $i$ = minterm $i$. MUX: $Y=\\sum m_iI_i$. Function with a MUX: $n-1$ variables on the selects, data inputs from $\\{0,1,X,X'\\}$. Priority encoder: highest input wins.",
+   "ar": "المفكّك: المخرج $i$ = الحد الأدنى $i$. المجمّع: $Y=\\sum m_iI_i$. دالة بمجمّع: $n-1$ متغيرًا على الانتقاء ومداخل البيانات من $\\{0,1,X,X'\\}$. مشفّر الأولوية: الأعلى يفوز."
+  },
+  {
+   "en": "Latches follow the input while enabled; flip-flops sample at the clock edge. SR: $Q^+=S+R'Q$ (no $S=R=1$). D: $Q^+=D$. JK: $Q^+=JQ'+K'Q$. T: $Q^+=T\\oplus Q$.",
+   "ar": "المزاليج تتبع المدخل ما دام التمكين شغّالًا؛ والقلّابات تأخذ عيّنة عند حافة الساعة. SR: $Q^+=S+R'Q$ (ممنوع $S=R=1$). D: $Q^+=D$. JK: $Q^+=JQ'+K'Q$. T: $Q^+=T\\oplus Q$."
+  },
+  {
+   "en": "Excitation: D: $D=Q^+$; T: $T=Q\\oplus Q^+$; JK: $0\\to0$ is $0X$, $0\\to1$ is $1X$, $1\\to0$ is $X1$, $1\\to1$ is $X0$.",
+   "ar": "الإثارة: D: $D=Q^+$؛ T: $T=Q\\oplus Q^+$؛ JK: $0\\to0$ هي $0X$ و$0\\to1$ هي $1X$ و$1\\to0$ هي $X1$ و$1\\to1$ هي $X0$."
+  },
+  {
+   "en": "Sync counter with T flip-flops: $T_i$ = AND of all lower bits. Mod-$N$ needs $\\lceil\\log_2N\\rceil$ flip-flops. Ring: $n$ states. Johnson: $2n$ states.",
+   "ar": "عداد متزامن بقلّابات T: $T_i$ = AND لكل الخانات الأدنى. مقياس $N$ يحتاج $\\lceil\\log_2N\\rceil$ قلّابًا. الحلقة: $n$ حالة. جونسون: $2n$ حالة."
+  },
+  {
+   "en": "FSM: Mealy output = f(state, input), on the arrow; Moore output = f(state), in the state. Steps: states, table, reduce, encode, equations, simulate.",
+   "ar": "آلة الحالات: مخرج ميلي = f(الحالة، المدخل) على السهم؛ ومخرج مور = f(الحالة) داخل الحالة. الخطوات: الحالات ثم الجدول ثم الاختزال ثم الترميز ثم المعادلات ثم المحاكاة."
+  },
+  {
+   "en": "Memory: $k$ address lines, $m$ data lines: $2^k$ words, $2^km$ bits. $1\\text{K}=1024$. ROM = fixed AND (decoder) + programmable OR. PLA: both planes programmable; PAL: only AND.",
+   "ar": "الذاكرة: $k$ خط عنوان و$m$ خط بيانات: $2^k$ كلمة و$2^km$ خانة. $1\\text{K}=1024$. ROM = AND ثابتة (مفكّك) + OR قابلة للبرمجة. PLA: المستويان قابلان للبرمجة؛ PAL: AND فقط."
+  }
+ ]
+}

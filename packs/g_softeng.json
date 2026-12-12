@@ -1,0 +1,2568 @@
+{
+ "id": "g_softeng",
+ "v": 1,
+ "title": {
+  "en": "Software Engineering and Systems Analysis",
+  "ar": "هندسة البرمجيات وتحليل النظم"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Almost every program that matters is built by a team, changed for years and paid for by someone. Software engineering is the set of habits that make this work: understand what is needed, model it, design it, build it in small safe steps, test it, and keep it healthy after release.",
+    "ar": "كل برنامج مهم تقريباً يبنيه فريق ويتغير سنوات ويدفع ثمنه شخص ما. وهندسة البرمجيات مجموعة العادات التي تجعل هذا العمل ينجح: فهم المطلوب ونمذجته وتصميمه وبناؤه بخطوات صغيرة آمنة واختباره وإبقاؤه سليماً بعد الإصدار."
+   },
+   {
+    "en": "The course mixes pictures, rules and small calculations. Diagrams (UML, DFD, ER) are drawn in words here; the arithmetic (coverage, V(G), function points, velocity) is always shown step by step.",
+    "ar": "يجمع المقرر الرسوم والقواعد والحسابات الصغيرة. تُوصف المخططات (UML وDFD وER) هنا بالكلمات؛ وتُعرض الحسابات (التغطية وV(G) ونقاط الوظائف والسرعة) دائماً خطوة خطوة."
+   }
+  ],
+  "where": [
+   {
+    "en": "Every software company, bank, hospital system, government portal and mobile app team uses these ideas: requirements, version control, code review, testing and sprints. The exam questions in this course come from the same work: write a use case, draw a class diagram, count function points, design tests.",
+    "ar": "تستخدم كل شركة برمجيات وبنك ونظام مستشفى وبوابة حكومية وفريق تطبيقات جوال هذه الأفكار: المتطلبات وإدارة الإصدارات ومراجعة الشيفرة والاختبار والسبرنتات. وأسئلة الامتحان في هذا المقرر تأتي من العمل نفسه: اكتب حالة استخدام وارسم مخطط أصناف واحسب نقاط الوظائف وصمّم اختبارات."
+   },
+   {
+    "en": "Graduates meet them in projects, internships and graduation projects. A student who can write a testable requirement and a clean commit is already useful to a team.",
+    "ar": "يلقاها الخريجون في المشاريع والتدريب ومشروع التخرج. والطالب الذي يكتب متطلباً قابلاً للاختبار والتزاماً نظيفاً مفيد لفريقه من الآن."
+   }
+  ],
+  "journey": [
+   {
+    "en": "The order is the order of a project. Process models and why projects fail (0); requirements (1); UML models (2); data models, DFD and ER (3); architecture and principles (4); design patterns (5); implementation and version control (6); testing (7); maintenance and refactoring (8); metrics and estimation (9); agile and Scrum (10); and last quality, security, ethics, documentation and a mini case study that uses everything (11). Each topic uses only what came before.",
+    "ar": "الترتيب هو ترتيب المشروع. نماذج العملية وأسباب فشل المشاريع (0)؛ والمتطلبات (1)؛ ونماذج UML (2)؛ ونماذج البيانات DFD وER (3)؛ والمعمارية والمبادئ (4)؛ وأنماط التصميم (5)؛ والتنفيذ وإدارة الإصدارات (6)؛ والاختبار (7)؛ والصيانة وإعادة الهيكلة (8)؛ والمقاييس والتقدير (9)؛ والمنهج المرن وسكرم (10)؛ وأخيراً الجودة والأمن والأخلاقيات والتوثيق ودراسة حالة مصغرة تستعمل كل ما سبق (11). وكل موضوع يستخدم ما سبقه فقط."
+   },
+   {
+    "en": "Java code runs inside a class Main with java.util.* imported; each output shown is the real output of the compiled program. Git commands were run in a temporary repository and their real output is pasted.",
+    "ar": "تعمل شيفرة جافا داخل صنف Main مع استيراد java.util.*؛ وكل مخرجات معروضة هي المخرجات الفعلية للبرنامج المترجَم. ونُفّذت أوامر git في مستودع مؤقت ولُصقت مخرجاتها الفعلية."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Why projects fail (unclear needs, change, weak testing) → process model chosen to match the uncertainty → activities: specify, design, build, validate, evolve",
+   "ar": "أسباب فشل المشاريع (غموض الحاجة والتغيير وضعف الاختبار) ← نموذج عملية يناسب درجة عدم اليقين ← أنشطة: مواصفات وتصميم وبناء وتحقق وتطوير"
+  },
+  {
+   "en": "Requirements (functional, non-functional, stories, priorities) → models: use case, class, sequence, activity, state, DFD, ER → design and architecture",
+   "ar": "المتطلبات (وظيفية وغير وظيفية وقصص وأولويات) ← النماذج: حالات استخدام وأصناف وتتابع ونشاط وحالات وDFD وER ← التصميم والمعمارية"
+  },
+  {
+   "en": "Architecture (layers, client-server, MVC) + principles (cohesion, coupling, SOLID) → patterns (Singleton, Factory, Observer, Strategy)",
+   "ar": "المعمارية (طبقات وعميل وخادم وMVC) + المبادئ (تماسك واقتران وSOLID) ← الأنماط (Singleton وFactory وObserver وStrategy)"
+  },
+  {
+   "en": "Code in small commits on branches → review → merge → tests at unit, integration, system, acceptance levels (equivalence, boundaries, coverage, TDD)",
+   "ar": "شيفرة في التزامات صغيرة على فروع ← مراجعة ← دمج ← اختبارات على مستويات الوحدة والتكامل والنظام والقبول (تكافؤ وحدود وتغطية وTDD)"
+  },
+  {
+   "en": "After release: four kinds of maintenance → refactoring with tests → technical debt interest",
+   "ar": "بعد الإصدار: أربعة أنواع صيانة ← إعادة هيكلة باختبارات ← فائدة الدين التقني"
+  },
+  {
+   "en": "Measure and plan: LOC caveats, function points, V(G) = E - N + 2, effort = size / productivity → Scrum velocity and burndown",
+   "ar": "القياس والتخطيط: تحفظات LOC ونقاط الوظائف وV(G) = E - N + 2 والجهد = الحجم ÷ الإنتاجية ← سرعة سكرم والاحتراق"
+  },
+  {
+   "en": "Quality (review, defect density, removal efficiency) + security (least privilege, validation) + privacy + ethics + documentation → the mini case study ties all together",
+   "ar": "الجودة (مراجعة وكثافة عيوب وكفاءة إزالة) + الأمن (أقل امتياز وتحقق) + الخصوصية + الأخلاقيات + التوثيق ← دراسة الحالة تجمع كل شيء"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "What software engineering is, and software process models",
+    "ar": "ما هندسة البرمجيات ونماذج عملية التطوير"
+   },
+   "idea": [
+    {
+     "en": "Software engineering means building software the way engineers build a bridge: with a plan, a team, checks along the way, and a design that can be repaired later. Writing a small program for yourself is programming. Building a system that other people pay for, depend on and change for years is engineering. The comparison with a bridge stops at one point: software has no physical material, copying it costs almost nothing, and the customer keeps changing what is wanted.",
+     "ar": "هندسة البرمجيات (software engineering) معناها بناء البرنامج كما يبني المهندس جسراً: بخطة وفريق وفحوص في الطريق وتصميم يمكن إصلاحه لاحقاً. كتابة برنامج صغير لنفسك برمجة. أما بناء نظام يدفع الناس ثمنه ويعتمدون عليه ويغيّرونه سنوات فهو هندسة. ويتوقف التشبيه بالجسر عند نقطة: البرمجيات بلا مادة ملموسة، ونسخها شبه مجاني، والعميل يغيّر ما يريد باستمرار."
+    },
+    {
+     "en": "Projects often fail for ordinary reasons, not for lack of clever code: the requirements were unclear or kept changing, users were not involved, the estimate was too optimistic, testing was left to the end, the team did not communicate, or too much was attempted in one step. Process models exist to reduce exactly these risks.",
+     "ar": "كثيراً ما تفشل المشاريع لأسباب عادية لا لنقص في الذكاء البرمجي: متطلبات غير واضحة أو متغيرة، أو غياب المستخدمين، أو تقدير متفائل أكثر من اللازم، أو ترك الاختبار للنهاية، أو ضعف التواصل في الفريق، أو محاولة إنجاز الكثير دفعة واحدة. ونماذج العملية وُجدت لتخفيف هذه المخاطر تحديداً."
+    }
+   ],
+   "rule": [
+    {
+     "en": "A software process is the set of activities that turns an idea into working software: specification (what is needed), design and implementation (how it is built), validation (is it right) and evolution (changing it after release).",
+     "ar": "عملية البرمجيات (software process) هي مجموعة الأنشطة التي تحوّل فكرة إلى برنامج يعمل: المواصفات (ما المطلوب)، والتصميم والتنفيذ (كيف يُبنى)، والتحقق (هل هو صحيح)، والتطوير اللاحق (تغييره بعد الإصدار)."
+    },
+    {
+     "en": "A process model arranges these activities in time. Waterfall: each phase finishes before the next starts. Incremental: build and deliver the system in slices, each slice adds working features. Prototype: build a quick, rough version so users can react to it. Spiral: repeat loops of plan, risk analysis, build and review, so the riskiest parts are tackled first. Agile: short iterations, working software every one or two weeks, constant customer feedback.",
+     "ar": "ونموذج العملية يرتب هذه الأنشطة زمنياً. الشلال (waterfall): تنتهي كل مرحلة قبل بدء التي تليها. التزايدي (incremental): يُبنى النظام ويُسلَّم شرائح تضيف كل منها خصائص تعمل. النموذج الأولي (prototype): نسخة سريعة خشنة ليتفاعل معها المستخدمون. الحلزوني (spiral): دورات من التخطيط وتحليل المخاطر والبناء والمراجعة، فتُعالَج الأجزاء الأخطر أولاً. المرن (agile): دورات قصيرة وبرنامج يعمل كل أسبوع أو أسبوعين وتغذية راجعة دائمة من العميل."
+    }
+   ],
+   "why": [
+    {
+     "en": "Choosing a model is choosing how to handle uncertainty: the more the requirements are unclear or the technology is risky, the more you want early feedback and short loops; the more everything is known and fixed by contract, the more a plan-driven model fits.",
+     "ar": "اختيار النموذج هو اختيار طريقة التعامل مع عدم اليقين: كلما كانت المتطلبات غامضة أو التقنية خطرة احتجت تغذية راجعة مبكرة ودورات قصيرة، وكلما كان كل شيء معروفاً وثابتاً بعقد ناسب النموذج المخطط مسبقاً."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Choose a process model and justify it. (a) A ministry orders an upgrade of a payroll system whose rules are fixed by regulation, with a signed fixed scope. (b) A start-up wants a student-booking app but is unsure what students will use.",
+      "ar": "اختر نموذج عملية وبرّر اختيارك. (أ) وزارة تطلب ترقية نظام رواتب قواعده ثابتة بحكم الأنظمة ونطاقه محدد بعقد موقّع. (ب) شركة ناشئة تريد تطبيق حجز للطلاب لكنها غير متأكدة مما سيستخدمه الطلاب."
+     },
+     "steps": [
+      {
+       "en": "Look at the uncertainty: in (a) requirements are known and stable; in (b) the main question is what users want.",
+       "ar": "انظر إلى عدم اليقين: في (أ) المتطلبات معروفة وثابتة، وفي (ب) السؤال الأساسي هو ماذا يريد المستخدمون."
+      },
+      {
+       "en": "For (a) a plan-driven model fits: waterfall, or incremental if parts can be delivered one by one. Reason: little change is expected and the contract needs a fixed plan.",
+       "ar": "في (أ) يناسب النموذج المخطط مسبقاً: الشلال، أو التزايدي إن أمكن تسليم الأجزاء تباعاً. السبب: التغيير المتوقع قليل والعقد يحتاج خطة ثابتة."
+      },
+      {
+       "en": "For (b) choose agile with an early prototype. Reason: the value is in learning from real users, so short loops and feedback reduce the risk of building the wrong thing.",
+       "ar": "في (ب) اختر المرن مع نموذج أولي مبكر. السبب: القيمة في التعلم من مستخدمين حقيقيين، فالدورات القصيرة والتغذية الراجعة تقلل خطر بناء الشيء الخطأ."
+      },
+      {
+       "en": "State the cost of each choice: waterfall is slow to react to change; agile needs a customer who is available often.",
+       "ar": "اذكر ثمن كل اختيار: الشلال بطيء الاستجابة للتغيير، والمرن يحتاج عميلاً متاحاً باستمرار."
+      }
+     ],
+     "ans": {
+      "en": "(a) waterfall or incremental; (b) agile with a prototype.",
+      "ar": "(أ) الشلال أو التزايدي؛ (ب) المرن مع نموذج أولي."
+     }
+    },
+    {
+     "q": {
+      "en": "A hospital wants a new scheduling system. The technology (voice booking) is new and might not work well, the budget is large, and a failure would be costly. Which model, and why?",
+      "ar": "مستشفى يريد نظام جدولة جديداً. التقنية (الحجز الصوتي) جديدة وقد لا تنجح، والميزانية كبيرة، والفشل مكلف. أي نموذج ولماذا؟"
+     },
+     "steps": [
+      {
+       "en": "The dominant issue is technical risk, not unclear screens.",
+       "ar": "المشكلة الغالبة هي الخطر التقني لا غموض الشاشات."
+      },
+      {
+       "en": "The spiral model fits: each loop starts with risk analysis.",
+       "ar": "يناسب النموذج الحلزوني: كل دورة تبدأ بتحليل المخاطر."
+      },
+      {
+       "en": "Loop 1: build a throw-away prototype of voice booking only, and test whether it works. If it fails, stop cheaply or change the plan.",
+       "ar": "الدورة 1: نبني نموذجاً أولياً للحجز الصوتي فقط ونختبر نجاحه. إن فشل نتوقف بتكلفة قليلة أو نغيّر الخطة."
+      },
+      {
+       "en": "Later loops build the safe parts (patients, doctors, slots) in increments, keeping a review at the end of each loop.",
+       "ar": "الدورات اللاحقة تبني الأجزاء الآمنة (المرضى والأطباء والمواعيد) تزايدياً مع مراجعة في نهاية كل دورة."
+      }
+     ],
+     "ans": {
+      "en": "Spiral: tackle the voice-booking risk first, then build the rest incrementally.",
+      "ar": "الحلزوني: نعالج خطر الحجز الصوتي أولاً ثم نبني الباقي تزايدياً."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Waterfall is always old-fashioned and wrong.",
+      "ar": "الشلال دائماً قديم وخاطئ."
+     },
+     "cause": {
+      "en": "Agile is popular, so students assume every older model failed.",
+      "ar": "لأن المرن شائع يظن الطلاب أن كل ما قبله فشل."
+     },
+     "right": {
+      "en": "Waterfall is reasonable when requirements are stable and contract-fixed. The question is always fit, not fashion.",
+      "ar": "الشلال معقول عندما تكون المتطلبات ثابتة ومحددة بعقد. السؤال دائماً عن المناسبة لا عن الموضة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Agile means no documentation and no planning.",
+      "ar": "المرن يعني بلا توثيق وبلا تخطيط."
+     },
+     "cause": {
+      "en": "The agile slogan values working software over documentation, and it is read as zero documentation.",
+      "ar": "شعار المرن يفضّل البرنامج العامل على التوثيق فيُفهم أنه لا توثيق."
+     },
+     "right": {
+      "en": "Agile plans in short horizons and keeps just enough documentation. It values documents less than working software, not at zero.",
+      "ar": "المرن يخطط لآفاق قصيرة ويبقي توثيقاً كافياً. هو يقدّر الوثائق أقل من البرنامج العامل لا أنها صفر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A prototype is the first version of the final product.",
+      "ar": "النموذج الأولي هو النسخة الأولى من المنتج النهائي."
+     },
+     "cause": {
+      "en": "The prototype works on screen, so it seems finished.",
+      "ar": "النموذج الأولي يعمل على الشاشة فيبدو منتهياً."
+     },
+     "right": {
+      "en": "A throw-away prototype exists to learn what is needed. It is built quickly and usually discarded; the real system is built with proper design and tests.",
+      "ar": "النموذج الأولي المؤقت غايته معرفة المطلوب. يُبنى بسرعة وغالباً يُهمل، ويُبنى النظام الفعلي بتصميم واختبارات سليمة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Requirements engineering",
+    "ar": "هندسة المتطلبات"
+   },
+   "idea": [
+    {
+     "en": "A requirement is a sentence that says what the system must do, or how well it must do it. Think of an order at a restaurant: the dish you ask for is a functional requirement, and 'hot and within ten minutes' is a non-functional one. Many late and over-budget projects learned what was really needed too late, or never.",
+     "ar": "المتطلب (requirement) جملة تقول ماذا يجب أن يفعل النظام أو بأي جودة. فكّر في طلب مطعم: الطبق الذي تطلبه متطلب وظيفي، وعبارة ساخن وخلال عشر دقائق متطلب غير وظيفي. وكثير من المشاريع المتأخرة والمتجاوزة للميزانية عرفت المطلوب بعد فوات الأوان أو لم تعرفه أبداً."
+    },
+    {
+     "en": "Requirements engineering has four jobs: find the requirements (elicitation), write them down clearly (specification), check them with the stakeholders (validation) and manage changes to them (management).",
+     "ar": "لهندسة المتطلبات أربع مهام: اكتشاف المتطلبات (elicitation)، وكتابتها بوضوح (specification)، وفحصها مع أصحاب المصلحة (validation)، وإدارة تغيّرها (management)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Functional requirement: a service or behaviour, for example 'The system shall let a patient cancel an appointment.' Non-functional requirement: a quality or constraint on the system, such as performance, security, usability, reliability or a legal limit.",
+     "ar": "المتطلب الوظيفي (functional): خدمة أو سلوك، مثل: يتيح النظام للمريض إلغاء موعد. والمتطلب غير الوظيفي (non-functional): جودة أو قيد على النظام كالأداء والأمن وسهولة الاستخدام والاعتمادية أو حد قانوني."
+    },
+    {
+     "en": "Elicitation techniques: interviews, questionnaires, observation of real work, workshops, prototypes, and study of existing documents. A user story has the form: As a [role], I want [goal], so that [benefit]. Its acceptance criteria are checkable conditions, often written Given [context], When [action], Then [result].",
+     "ar": "أساليب الاستخلاص: المقابلات والاستبيانات وملاحظة العمل الفعلي وورش العمل والنماذج الأولية ودراسة الوثائق القائمة. وصيغة قصة المستخدم (user story): بصفتي [الدور] أريد [الهدف] لكي [الفائدة]. ومعايير القبول (acceptance criteria) شروط قابلة للفحص، وتُكتب غالباً: بافتراض [السياق] وعندما [الفعل] فإن [النتيجة]."
+    },
+    {
+     "en": "Quality checklist for each requirement: unambiguous, testable, complete, consistent with the others, feasible, necessary, and traceable (has an identifier you can follow to design and tests). Prioritization by score: give each requirement a benefit score and a cost score (for example 1 to 5) and rank by benefit divided by cost.",
+     "ar": "قائمة فحص الجودة لكل متطلب: غير ملتبس، وقابل للاختبار، وكامل، ومتسق مع غيره، وممكن التنفيذ، وضروري، وقابل للتتبع (له رقم تتبعه إلى التصميم والاختبارات). ولترتيب الأولويات بالدرجات: أعطِ كل متطلب درجة فائدة ودرجة تكلفة (مثلاً من 1 إلى 5) ثم رتّب حسب الفائدة مقسومة على التكلفة."
+    }
+   ],
+   "why": [
+    {
+     "en": "A requirement that cannot be tested cannot be accepted or rejected, so disputes come at delivery. Writing it testable up front turns an argument into a check.",
+     "ar": "المتطلب الذي لا يمكن اختباره لا يمكن قبوله أو رفضه، فتأتي الخلافات عند التسليم. وكتابته قابلاً للاختبار من البداية تحوّل الجدال إلى فحص."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Classify each as functional (F) or non-functional (N): (1) The system sends an SMS reminder 24 hours before an appointment. (2) Search results appear within 2 seconds for 95% of requests. (3) Only doctors can open a patient's medical notes. (4) A receptionist can reschedule an appointment. (5) The system is available 99% of the time during working hours.",
+      "ar": "صنّف كلاً منها وظيفياً (F) أو غير وظيفي (N): (1) يرسل النظام رسالة تذكير قبل الموعد بـ 24 ساعة. (2) تظهر نتائج البحث خلال ثانيتين لـ 95% من الطلبات. (3) لا يفتح السجل الطبي للمريض إلا الأطباء. (4) تستطيع موظفة الاستقبال إعادة جدولة موعد. (5) يكون النظام متاحاً 99% من وقت الدوام."
+     },
+     "steps": [
+      {
+       "en": "Ask: is it a thing the system does for a user, or a quality of how it does it?",
+       "ar": "اسأل: هل هو شيء يفعله النظام لمستخدم، أم جودة في طريقة فعله؟"
+      },
+      {
+       "en": "(1) sends a reminder: a behaviour, so F. (4) reschedule: a behaviour, so F.",
+       "ar": "(1) إرسال تذكير: سلوك فهو F. (4) إعادة الجدولة: سلوك فهو F."
+      },
+      {
+       "en": "(2) is a performance target: N. (5) is an availability target: N.",
+       "ar": "(2) هدف أداء فهو N. (5) هدف توافر فهو N."
+      },
+      {
+       "en": "(3) restricts who may see data: it is a security constraint, so N, even though it is about a feature.",
+       "ar": "(3) يقيّد من يرى البيانات: قيد أمني فهو N وإن تعلق بخاصية."
+      }
+     ],
+     "ans": {
+      "en": "F: 1, 4. N: 2, 3, 5.",
+      "ar": "F: ‏1 و4. N: ‏2 و3 و5."
+     }
+    },
+    {
+     "q": {
+      "en": "Rewrite the vague requirement 'The booking page must be fast and easy' so that it is testable. Then write one user story with two acceptance criteria for cancelling an appointment.",
+      "ar": "أعد كتابة المتطلب الغامض 'صفحة الحجز يجب أن تكون سريعة وسهلة' ليصبح قابلاً للاختبار. ثم اكتب قصة مستخدم لإلغاء موعد بمعيارَي قبول."
+     },
+     "steps": [
+      {
+       "en": "'Fast' and 'easy' cannot be measured, so replace each with a number or a task.",
+       "ar": "كلمتا سريعة وسهلة لا تُقاسان، فنستبدل بكل منهما رقماً أو مهمة."
+      },
+      {
+       "en": "Performance: the booking page loads in under 3 seconds on a normal connection for 95% of requests.",
+       "ar": "الأداء: تُحمَّل صفحة الحجز في أقل من 3 ثوانٍ على اتصال عادي لـ 95% من الطلبات."
+      },
+      {
+       "en": "Usability: a first-time user books an appointment in at most 5 steps without help, tested with 5 volunteers.",
+       "ar": "سهولة الاستخدام: يحجز مستخدم جديد موعداً في خمس خطوات على الأكثر دون مساعدة، باختبار خمسة متطوعين."
+      },
+      {
+       "en": "Story: As a patient, I want to cancel my appointment, so that the slot is free for someone else.",
+       "ar": "القصة: بصفتي مريضاً أريد إلغاء موعدي لكي يتاح الموعد لشخص آخر."
+      },
+      {
+       "en": "Criterion 1: Given a confirmed appointment more than 2 hours away, when I press Cancel, then its status becomes Cancelled and the slot becomes free.",
+       "ar": "المعيار 1: بافتراض موعد مؤكد يبعد أكثر من ساعتين، عندما أضغط إلغاء فإن حالته تصبح ملغى ويتاح الموعد."
+      },
+      {
+       "en": "Criterion 2: Given an appointment less than 2 hours away, when I press Cancel, then the system refuses and shows the clinic phone number.",
+       "ar": "المعيار 2: بافتراض موعد يبعد أقل من ساعتين، عندما أضغط إلغاء فإن النظام يرفض ويعرض رقم هاتف العيادة."
+      }
+     ],
+     "ans": {
+      "en": "Numbers replace vague words; the story has a role, goal, benefit and checkable criteria.",
+      "ar": "الأرقام تحل محل الكلمات الغامضة، وللقصة دور وهدف وفائدة ومعايير قابلة للفحص."
+     }
+    },
+    {
+     "q": {
+      "en": "Prioritize four requirements by benefit/cost. R1 online booking: benefit 5, cost 3. R2 SMS reminder: benefit 4, cost 2. R3 monthly reports: benefit 3, cost 4. R4 card payment: benefit 4, cost 5.",
+      "ar": "رتّب أربعة متطلبات بنسبة الفائدة إلى التكلفة. R1 الحجز عبر الإنترنت: فائدة 5 وتكلفة 3. R2 رسالة التذكير: فائدة 4 وتكلفة 2. R3 التقارير الشهرية: فائدة 3 وتكلفة 4. R4 الدفع بالبطاقة: فائدة 4 وتكلفة 5."
+     },
+     "steps": [
+      {
+       "en": "Score = benefit / cost. R1: 5/3 = 1.67.",
+       "ar": "الدرجة = الفائدة ÷ التكلفة. R1: ‏5÷3 = 1.67."
+      },
+      {
+       "en": "R2: 4/2 = 2.00. R3: 3/4 = 0.75. R4: 4/5 = 0.80.",
+       "ar": "R2: ‏4÷2 = 2.00. وR3: ‏3÷4 = 0.75. وR4: ‏4÷5 = 0.80."
+      },
+      {
+       "en": "Sort from largest to smallest: R2 (2.00), R1 (1.67), R4 (0.80), R3 (0.75).",
+       "ar": "نرتب من الأكبر إلى الأصغر: R2 ‏(2.00) ثم R1 ‏(1.67) ثم R4 ‏(0.80) ثم R3 ‏(0.75)."
+      },
+      {
+       "en": "The team builds R2 first because it gives the most benefit per unit of effort.",
+       "ar": "يبني الفريق R2 أولاً لأنه يعطي أكبر فائدة لكل وحدة جهد."
+      }
+     ],
+     "ans": {
+      "en": "Order: R2, R1, R4, R3.",
+      "ar": "الترتيب: R2 ثم R1 ثم R4 ثم R3."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "'The system shall be user friendly.'",
+      "ar": "يجب أن يكون النظام سهل الاستخدام."
+     },
+     "cause": {
+      "en": "It sounds like a requirement and nobody objects to it.",
+      "ar": "تبدو كمتطلب ولا يعترض عليها أحد."
+     },
+     "right": {
+      "en": "Replace it with a measurable statement, such as a task completed in at most 5 steps by a new user.",
+      "ar": "استبدلها بعبارة قابلة للقياس مثل إنجاز مهمة في خمس خطوات على الأكثر بواسطة مستخدم جديد."
+     }
+    },
+    {
+     "wrong": {
+      "en": "'The system shall use a MySQL database.' written as a requirement.",
+      "ar": "كتابة 'يستخدم النظام قاعدة MySQL' كمتطلب."
+     },
+     "cause": {
+      "en": "Students mix the need with a design choice already in their head.",
+      "ar": "يخلط الطلاب بين الحاجة وقرار تصميمي موجود في أذهانهم."
+     },
+     "right": {
+      "en": "State the need (store appointments for 5 years and search them in under 2 seconds) and leave the technology to design, unless the client really imposes it.",
+      "ar": "اكتب الحاجة (حفظ المواعيد خمس سنوات والبحث فيها في أقل من ثانيتين) واترك التقنية للتصميم، إلا إذا فرضها العميل فعلاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A user story with no acceptance criteria.",
+      "ar": "قصة مستخدم بلا معايير قبول."
+     },
+     "cause": {
+      "en": "The one-line story feels complete, so the details are postponed.",
+      "ar": "القصة ذات السطر الواحد تبدو كاملة فتؤجَّل التفاصيل."
+     },
+     "right": {
+      "en": "Without criteria, developer and client may understand it differently. Write 2 or 3 checkable criteria before work starts.",
+      "ar": "بلا معايير قد يفهمها المطور والعميل بشكل مختلف. اكتب معيارين أو ثلاثة قابلة للفحص قبل بدء العمل."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "System modelling with UML",
+    "ar": "نمذجة النظم بلغة UML"
+   },
+   "idea": [
+    {
+     "en": "UML (Unified Modeling Language) is a standard way to draw a software system before building it, like an architect's drawings. Each diagram answers one question: who uses the system and for what (use case), what things exist and how they relate (class), who talks to whom and in what order (sequence), what steps happen (activity), and how one object changes over its life (state). Here every diagram is described in words precisely enough to redraw it.",
+     "ar": "لغة UML (Unified Modeling Language) طريقة معيارية لرسم النظام قبل بنائه، مثل مخططات المهندس المعماري. كل مخطط يجيب عن سؤال واحد: من يستخدم النظام ولماذا (حالات الاستخدام)، وما الأشياء الموجودة وعلاقاتها (الأصناف)، ومن يخاطب من وبأي ترتيب (التتابع)، وما الخطوات التي تحدث (النشاط)، وكيف يتغير كائن واحد عبر حياته (الحالات). وهنا نصف كل مخطط بالكلمات بدقة تكفي لإعادة رسمه."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Use case diagram: stick-figure actors outside a system box, ovals for use cases inside it, a line between an actor and each use case it takes part in. 'include' means the included use case always runs as part of the base one; 'extend' means it runs only in a special condition. The dashed include arrow points from the base case to the included one; the extend arrow points from the extending case to the base. A use case description lists: name, actor, precondition, main flow (numbered steps), alternative flows, postcondition.",
+     "ar": "مخطط حالات الاستخدام (use case): ممثلون بأشكال بشرية خارج إطار النظام، وأشكال بيضوية لحالات الاستخدام داخله، وخط بين الممثل وكل حالة يشارك فيها. العلاقة include تعني أن الحالة المضمّنة تُنفَّذ دائماً ضمن الأساسية، وextend تعني أنها تُنفَّذ في شرط خاص فقط. وسهم include المتقطع يخرج من الحالة الأساسية إلى المضمّنة، وسهم extend يخرج من الحالة الممتدة إلى الأساسية. ويتضمن وصف الحالة: الاسم والممثل والشرط المسبق والمسار الرئيسي (خطوات مرقمة) والمسارات البديلة والشرط اللاحق."
+    },
+    {
+     "en": "Class diagram: a box per class with three parts (name, attributes, operations); visibility marks are + public, - private, # protected. Multiplicity on each end of a line: 1, 0..1, 0..* (any number), 1..* (at least one). Aggregation (hollow diamond at the whole's end) is a weak whole-part link; composition (filled diamond at the whole's end) is a strong one: the part cannot exist without the whole and goes when the whole goes; generalization (hollow triangle at the parent) means is-a.",
+     "ar": "مخطط الأصناف (class): مستطيل لكل صنف بثلاثة أجزاء (الاسم والخصائص والعمليات)، وعلامات الظهور: + عام و- خاص و# محمي. وعلى طرفَي كل خط تعدّد (multiplicity): ‏1 أو 0..1 أو 0..* (أي عدد) أو 1..* (واحد على الأقل). التجميع (aggregation) بمعين أجوف عند طرف الكل علاقة كل وجزء ضعيفة، والتركيب (composition) بمعين مملوء عند طرف الكل علاقة قوية: لا يوجد الجزء بدون الكل ويزول بزواله، والتعميم (generalization) بمثلث أجوف عند الأب يعني: هو نوع من."
+    },
+    {
+     "en": "Sequence diagram: objects across the top with a dashed lifeline down; messages are arrows read from top to bottom, so the vertical order is the time order. We write it as an ordered message list. An alt fragment shows alternatives with a guard. Activity diagram: a start dot, rounded actions, diamonds for decisions, bars for parallel fork and join, an end dot. State diagram: states as rounded boxes, transitions labelled event [guard] / action.",
+     "ar": "مخطط التتابع (sequence): الكائنات في الأعلى يهبط منها خط حياة متقطع، والرسائل أسهم تُقرأ من الأعلى إلى الأسفل، فالترتيب الرأسي هو الترتيب الزمني. ونكتبه قائمةً مرتبة بالرسائل. ويبيّن الجزء alt بدائل بشرط حارس. مخطط النشاط (activity): نقطة بداية وإجراءات بحواف مستديرة ومعينات للقرارات وأشرطة للتفرع والالتقاء المتوازيين ونقطة نهاية. مخطط الحالات (state): حالات كمستطيلات مستديرة وانتقالات عليها: حدث [شرط] / فعل."
+    }
+   ],
+   "why": [
+    {
+     "en": "Models let a team find mistakes when they are cheap to fix, on paper, and give developers, testers and clients a common picture to argue about.",
+     "ar": "تتيح النماذج اكتشاف الأخطاء حين يكون إصلاحها رخيصاً على الورق، وتعطي المطورين والمختبرين والعملاء صورة مشتركة يتناقشون حولها."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Write the use case description for 'Book appointment' in a small clinic system, with one alternative flow and a use case relationship.",
+      "ar": "اكتب وصف حالة الاستخدام 'حجز موعد' في نظام عيادة صغير، مع مسار بديل واحد وعلاقة بين حالات الاستخدام."
+     },
+     "steps": [
+      {
+       "en": "Name: Book appointment. Actor: Patient. Precondition: the patient is logged in.",
+       "ar": "الاسم: حجز موعد. الممثل: المريض. الشرط المسبق: المريض مسجل الدخول."
+      },
+      {
+       "en": "Main flow: 1 Patient chooses a doctor and a date. 2 System shows free slots. 3 Patient selects a slot. 4 System checks the slot is still free.",
+       "ar": "المسار الرئيسي: 1 يختار المريض طبيباً وتاريخاً. 2 يعرض النظام المواعيد الشاغرة. 3 يختار المريض موعداً. 4 يتحقق النظام أن الموعد ما زال شاغراً."
+      },
+      {
+       "en": "5 System saves the appointment as Confirmed. 6 System shows a confirmation and sends an SMS.",
+       "ar": "5 يحفظ النظام الموعد بحالة مؤكد. 6 يعرض النظام تأكيداً ويرسل رسالة نصية."
+      },
+      {
+       "en": "Alternative flow at step 4: the slot was taken by someone else. The system shows a message and returns to step 2.",
+       "ar": "مسار بديل عند الخطوة 4: أخذ شخص آخر الموعد. يعرض النظام رسالة ويعود إلى الخطوة 2."
+      },
+      {
+       "en": "Relationships: Book appointment includes 'Check availability' (always runs). 'Join waiting list' extends it (only when no slot is free).",
+       "ar": "العلاقات: حجز موعد تضمّن (include) حالة 'فحص التوافر' (تُنفّذ دائماً). و'الانضمام إلى قائمة الانتظار' تمدّها (extend) فقط حين لا يوجد موعد شاغر."
+      },
+      {
+       "en": "Postcondition: one new Confirmed appointment exists and the slot is no longer free.",
+       "ar": "الشرط اللاحق: يوجد موعد مؤكد جديد ولم يعد الموعد شاغراً."
+      }
+     ],
+     "ans": {
+      "en": "A description with name, actor, pre/postcondition, numbered main flow, alternative flow, include and extend.",
+      "ar": "وصف يضم الاسم والممثل والشرطين المسبق واللاحق والمسار الرئيسي المرقم والمسار البديل وinclude وextend."
+     }
+    },
+    {
+     "q": {
+      "en": "Draw in words the class diagram for: a clinic employs many doctors and each doctor works for exactly one clinic; a patient may have any number of appointments; each appointment is for exactly one patient and one doctor; an invoice has one or more lines, and lines do not exist without their invoice.",
+      "ar": "صف بالكلمات مخطط الأصناف: تعيّن العيادة أطباء كثيرين ولكل طبيب عيادة واحدة بالضبط؛ وللمريض أي عدد من المواعيد؛ وكل موعد لمريض واحد وطبيب واحد بالضبط؛ وللفاتورة بند واحد أو أكثر ولا توجد البنود بدون فاتورتها."
+     },
+     "steps": [
+      {
+       "en": "Pick the nouns as classes: Clinic, Doctor, Patient, Appointment, Invoice, InvoiceLine.",
+       "ar": "نأخذ الأسماء أصنافاً: Clinic وDoctor وPatient وAppointment وInvoice وInvoiceLine."
+      },
+      {
+       "en": "Clinic and Doctor: association (or aggregation). At the Clinic end the multiplicity is 1, at the Doctor end 0..* (a new clinic may have none yet, or use 1..* if the rule says at least one).",
+       "ar": "Clinic وDoctor: ارتباط (أو تجميع). عند طرف Clinic التعدد 1 وعند طرف Doctor التعدد 0..* (قد لا يكون للعيادة الجديدة أطباء بعد، أو 1..* إن نصت القاعدة على واحد على الأقل)."
+      },
+      {
+       "en": "Patient 1 to 0..* Appointment, and Doctor 1 to 0..* Appointment: each appointment has exactly one of each, so the Appointment end of each line shows 0..* and the other end 1.",
+       "ar": "Patient بـ 1 إلى 0..* Appointment، وDoctor بـ 1 إلى 0..* Appointment: لكل موعد مريض واحد وطبيب واحد، فيظهر 0..* عند طرف Appointment في كل خط و1 عند الطرف الآخر."
+      },
+      {
+       "en": "Invoice and InvoiceLine: composition (filled diamond at Invoice), multiplicity 1 at Invoice and 1..* at InvoiceLine, because a line cannot exist alone.",
+       "ar": "Invoice وInvoiceLine: تركيب (معين مملوء عند Invoice) بتعدد 1 عند Invoice و1..* عند InvoiceLine، لأن البند لا يوجد وحده."
+      },
+      {
+       "en": "Add attributes only if needed, for example Appointment: date, time, status.",
+       "ar": "نضيف الخصائص عند الحاجة فقط، مثل Appointment: التاريخ والوقت والحالة."
+      }
+     ],
+     "ans": {
+      "en": "Six classes; 1 to 0..* links from Clinic, Patient and Doctor to their dependents; composition 1 to 1..* between Invoice and InvoiceLine.",
+      "ar": "ستة أصناف؛ وروابط 1 إلى 0..* من Clinic وPatient وDoctor إلى التابع لكل منها؛ وتركيب 1 إلى 1..* بين Invoice وInvoiceLine."
+     }
+    },
+    {
+     "q": {
+      "en": "Give the sequence of messages for booking a slot (with an alt for a taken slot) and the state diagram of an Appointment as step lists.",
+      "ar": "اكتب تتابع الرسائل لحجز موعد (مع بديل alt لموعد مأخوذ) ومخطط حالات الموعد على شكل قوائم خطوات."
+     },
+     "steps": [
+      {
+       "en": "Objects left to right: Patient, BookingPage, BookingService, SlotStore, Notifier.",
+       "ar": "الكائنات من اليسار إلى اليمين: Patient وBookingPage وBookingService وSlotStore وNotifier."
+      },
+      {
+       "en": "Messages in order: 1 Patient to BookingPage: selectSlot. 2 BookingPage to BookingService: book(slot). 3 BookingService to SlotStore: isFree(slot). 4 SlotStore returns true or false.",
+       "ar": "الرسائل بالترتيب: 1 من Patient إلى BookingPage: selectSlot. 2 من BookingPage إلى BookingService: book(slot). 3 من BookingService إلى SlotStore: isFree(slot). 4 يعيد SlotStore القيمة true أو false."
+      },
+      {
+       "en": "alt [free]: 5 BookingService to SlotStore: save(slot). 6 BookingService to Notifier: sendSms. 7 BookingService returns Confirmed to BookingPage.",
+       "ar": "alt ‏[شاغر]: 5 من BookingService إلى SlotStore: save(slot). 6 من BookingService إلى Notifier: sendSms. 7 يعيد BookingService القيمة Confirmed إلى BookingPage."
+      },
+      {
+       "en": "alt [taken]: 5 BookingService returns Rejected to BookingPage, which shows a message.",
+       "ar": "alt ‏[مأخوذ]: 5 يعيد BookingService القيمة Rejected إلى BookingPage فيعرض رسالة."
+      },
+      {
+       "en": "States: start leads to Requested. Requested to Confirmed on event confirm [slot free]. Requested to Rejected on reject. Confirmed to Cancelled on cancel [more than 2 hours before]. Confirmed to Completed on visitDone. Cancelled, Rejected and Completed lead to the end.",
+       "ar": "الحالات: البداية إلى Requested. من Requested إلى Confirmed بالحدث confirm ‏[الموعد شاغر]. ومن Requested إلى Rejected بالحدث reject. ومن Confirmed إلى Cancelled بالحدث cancel ‏[قبل الموعد بأكثر من ساعتين]. ومن Confirmed إلى Completed بالحدث visitDone. وتؤدي Cancelled وRejected وCompleted إلى النهاية."
+      }
+     ],
+     "ans": {
+      "en": "Seven numbered messages with an alt block; five states with guarded transitions.",
+      "ar": "سبع رسائل مرقمة مع كتلة alt؛ وخمس حالات بانتقالات ذات شروط."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Drawing the actor as a part of the system, such as a Database actor inside the box.",
+      "ar": "رسم الممثل جزءاً من النظام، كممثل 'قاعدة البيانات' داخل الإطار."
+     },
+     "cause": {
+      "en": "Actors look like components, so they are drawn where the components are.",
+      "ar": "الممثلون يشبهون المكونات فيُرسمون حيث توجد المكونات."
+     },
+     "right": {
+      "en": "Actors are outside the system boundary: people or other systems that interact with it. The database is inside.",
+      "ar": "الممثلون خارج حدود النظام: أشخاص أو أنظمة أخرى تتفاعل معه. وقاعدة البيانات داخله."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Reading multiplicity backwards, so that 'Doctor 1 ... 0..* Appointment' means a doctor has one appointment.",
+      "ar": "قراءة التعدد بالعكس بحيث يعني 'Doctor 1 ... 0..* Appointment' أن للطبيب موعداً واحداً."
+     },
+     "cause": {
+      "en": "The number written next to a class is mistaken for the count of that class's objects per other object.",
+      "ar": "يُظن أن الرقم المكتوب قرب الصنف هو عدد كائنات ذلك الصنف المرتبطة بالصنف نفسه."
+     },
+     "right": {
+      "en": "The number at one end tells how many objects of that end's class link to ONE object at the other end. One Doctor has 0..* appointments.",
+      "ar": "الرقم عند طرف يبين كم كائناً من صنف ذلك الطرف يرتبط بكائن واحد من الطرف الآخر. للطبيب الواحد 0..* موعد."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Putting the order of messages by left-to-right position in the sequence diagram.",
+      "ar": "ترتيب الرسائل بحسب موقعها من اليسار إلى اليمين في مخطط التتابع."
+     },
+     "cause": {
+      "en": "In most diagrams the horizontal axis carries meaning.",
+      "ar": "في أكثر المخططات يحمل المحور الأفقي معنى."
+     },
+     "right": {
+      "en": "Time runs from top to bottom; the horizontal position only shows which objects are involved.",
+      "ar": "يجري الزمن من الأعلى إلى الأسفل، والموضع الأفقي يبين الكائنات المشاركة فقط."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Data flow diagrams and entity-relationship diagrams",
+    "ar": "مخططات تدفق البيانات ومخططات الكيانات والعلاقات"
+   },
+   "idea": [
+    {
+     "en": "A data flow diagram (DFD) shows how data moves through a system: where it enters, what processes change it, where it is stored and where it leaves. It does not show order or decisions. An entity-relationship diagram (ER) shows what data the system must remember and how the pieces relate. Example system for both: a small library that lends books to members.",
+     "ar": "مخطط تدفق البيانات (DFD) يبين كيف تتحرك البيانات داخل النظام: أين تدخل وما العمليات التي تغيّرها وأين تُخزَّن وأين تخرج. ولا يبين الترتيب ولا القرارات. ومخطط الكيانات والعلاقات (ER) يبين ما البيانات التي يجب أن يتذكرها النظام وكيف ترتبط. والنظام المثال لكليهما مكتبة صغيرة تعير الكتب للأعضاء."
+    },
+    {
+     "en": "Picture a parcel company. The DFD is the route of the parcels: where they arrive, which desk handles them, which shelf keeps them, where they leave. The ER is the list of what the company must remember: parcels, customers and who sent what. The picture stops being exact because a DFD follows data, which can be copied, not physical boxes.",
+     "ar": "تخيّل شركة شحن. مخطط DFD هو طريق الطرود: أين تصل وأي مكتب يعالجها وأي رف يحفظها ومن أين تخرج. ومخطط ER قائمة ما يجب أن تتذكره الشركة: الطرود والعملاء ومن أرسل ماذا. ولا يكتمل التشبيه لأن DFD يتتبع بيانات يمكن نسخها لا صناديق مادية."
+    }
+   ],
+   "rule": [
+    {
+     "en": "DFD symbols: external entity (a person or system outside, drawn as a square), process (a circle or rounded box that transforms data, numbered), data store (open-ended box, named D1, D2), data flow (labelled arrow). Rules in this classical notation: a process needs at least one input and one output; every flow has a process at one end at least, so none goes directly between two stores, two external entities, or an entity and a store; every flow is labelled with the data it carries.",
+     "ar": "رموز DFD: كيان خارجي (شخص أو نظام خارجي، يُرسم مربعاً)، وعملية (دائرة أو مستطيل مستدير تحوّل البيانات، مرقمة)، ومخزن بيانات (مستطيل مفتوح الطرف باسم D1 وD2)، وتدفق بيانات (سهم مسمّى). القواعد في هذا الترميز التقليدي: للعملية مدخل واحد ومخرج واحد على الأقل؛ وفي كل تدفق عملية عند أحد طرفيه على الأقل، فلا تدفق مباشر بين مخزنين أو بين كيانين خارجيين أو بين كيان ومخزن؛ وكل تدفق مسمّى بالبيانات التي يحملها."
+    },
+    {
+     "en": "Level 0 (context diagram) shows the whole system as ONE process with its external entities and flows. Level 1 splits that process into its main sub-processes (1.0, 2.0, 3.0) and adds data stores. Balancing: a process and its detailed diagram must have the same inputs and outputs, so the flows crossing the system boundary at level 1 must match those of level 0.",
+     "ar": "المستوى 0 (مخطط السياق) يعرض النظام كله عملية واحدة مع كياناته الخارجية وتدفقاته. والمستوى 1 يفصّل تلك العملية إلى عملياتها الرئيسية (1.0 و2.0 و3.0) ويضيف مخازن البيانات. والموازنة (balancing): للعملية ومخططها المفصَّل المدخلات والمخرجات نفسها، فالتدفقات التي تعبر حدود النظام في المستوى 1 يجب أن تطابق تدفقات المستوى 0."
+    },
+    {
+     "en": "ER diagram: entity (a thing with data, drawn as a box), attribute (a property; underline the primary key), relationship (a line with cardinality 1:1, 1:N or M:N). A many-to-many relationship is resolved into a new entity holding two foreign keys. A foreign key is an attribute that holds another entity's primary key.",
+     "ar": "مخطط ER: كيان (شيء له بيانات، يُرسم مستطيلاً)، وخاصية (صفة، يُوضع خط تحت المفتاح الأساسي)، وعلاقة (خط بنوع تعدد 1:1 أو 1:N أو M:N). وتُحوَّل العلاقة متعدد بمتعدد إلى كيان جديد يحمل مفتاحين أجنبيين. والمفتاح الأجنبي خاصية تحمل المفتاح الأساسي لكيان آخر."
+    }
+   ],
+   "why": [
+    {
+     "en": "DFD finds missing data and processes early. ER becomes the table design of the database (see Databases).",
+     "ar": "يكشف DFD البيانات والعمليات الناقصة مبكراً. ويصبح ER تصميم جداول قاعدة البيانات (انظر مقرر قواعد البيانات)."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Draw (describe) the DFD level 0 and level 1 for the library system: members borrow and return books; the librarian registers members.",
+      "ar": "صف مخطط DFD في المستوى 0 والمستوى 1 لنظام المكتبة: يستعير الأعضاء الكتب ويعيدونها وتسجّل أمينة المكتبة الأعضاء."
+     },
+     "steps": [
+      {
+       "en": "Level 0: one process '0 Library system'. External entities: Member and Librarian.",
+       "ar": "المستوى 0: عملية واحدة '0 نظام المكتبة'، والكيانان الخارجيان: العضو والأمينة."
+      },
+      {
+       "en": "Flows in: Member sends 'borrow request' and 'returned book'; Librarian sends 'new member details'. Flows out: Member receives 'loan receipt' and 'due-date notice'; Librarian receives 'overdue report'.",
+       "ar": "التدفقات الداخلة: يرسل العضو 'طلب استعارة' و'كتاباً مُعاداً'، وترسل الأمينة 'بيانات عضو جديد'. التدفقات الخارجة: يستلم العضو 'إيصال إعارة' و'إشعار موعد الإرجاع'، وتستلم الأمينة 'تقرير التأخر'."
+      },
+      {
+       "en": "Level 1 splits process 0 into 1.0 Register member, 2.0 Issue book, 3.0 Return book, 4.0 Report overdue.",
+       "ar": "يفصّل المستوى 1 العملية 0 إلى 1.0 تسجيل عضو، و2.0 إعارة كتاب، و3.0 إرجاع كتاب، و4.0 تقرير التأخر."
+      },
+      {
+       "en": "Stores: D1 Members, D2 Books, D3 Loans. Internal flows: 1.0 writes to D1; 2.0 reads D1 and D2 and writes D3; 3.0 updates D3 and D2; 4.0 reads D3 and D1.",
+       "ar": "المخازن: D1 الأعضاء وD2 الكتب وD3 الإعارات. التدفقات الداخلية: 1.0 تكتب في D1؛ و2.0 تقرأ D1 وD2 وتكتب في D3؛ و3.0 تحدّث D3 وD2؛ و4.0 تقرأ D3 وD1."
+      },
+      {
+       "en": "Balance check: the six external flows of level 0 appear unchanged at level 1, and no flow joins two stores directly.",
+       "ar": "فحص الموازنة: تظهر التدفقات الستة الخارجية للمستوى 0 دون تغيير في المستوى 1، ولا يوجد تدفق يربط مخزنين مباشرة."
+      }
+     ],
+     "ans": {
+      "en": "One context process with 2 entities; four numbered sub-processes with 3 stores; external flows balanced.",
+      "ar": "عملية سياق واحدة وكيانان خارجيان؛ وأربع عمليات فرعية مرقمة وثلاثة مخازن؛ والتدفقات الخارجية متوازنة."
+     }
+    },
+    {
+     "q": {
+      "en": "Build the ER design: a member can borrow many copies over time; a book title can have many physical copies; a copy is of exactly one title. Show keys and cardinalities.",
+      "ar": "ابنِ تصميم ER: يستعير العضو نسخاً كثيرة عبر الزمن؛ وللعنوان الواحد نسخ مادية كثيرة؛ والنسخة من عنوان واحد بالضبط. بيّن المفاتيح والتعدد."
+     },
+     "steps": [
+      {
+       "en": "Entities: Member (MemberID, Name), Book (ISBN, Title), Copy (CopyID, ISBN), Loan (LoanID, MemberID, CopyID, DueDate).",
+       "ar": "الكيانات: Member ‏(MemberID, Name) وBook ‏(ISBN, Title) وCopy ‏(CopyID, ISBN) وLoan ‏(LoanID, MemberID, CopyID, DueDate)."
+      },
+      {
+       "en": "Book to Copy is 1:N. Copy holds ISBN as a foreign key pointing at Book.",
+       "ar": "العلاقة Book إلى Copy هي 1:N. وتحمل Copy المفتاح الأجنبي ISBN الذي يشير إلى Book."
+      },
+      {
+       "en": "Member and Copy are many-to-many: one member borrows many copies and one copy is borrowed by many members at different times.",
+       "ar": "العلاقة بين Member وCopy متعدد بمتعدد: يستعير العضو الواحد نسخاً كثيرة، وتُستعار النسخة الواحدة من أعضاء كثيرين في أوقات مختلفة."
+      },
+      {
+       "en": "Resolve it with Loan: Member 1:N Loan and Copy 1:N Loan. Loan carries the two foreign keys and the facts about the event, such as DueDate.",
+       "ar": "نحلّها بالكيان Loan: العلاقة Member إلى Loan هي 1:N وCopy إلى Loan هي 1:N. ويحمل Loan المفتاحين الأجنبيين ومعلومات الحدث مثل DueDate."
+      }
+     ],
+     "ans": {
+      "en": "Four entities: Book 1:N Copy, Member 1:N Loan, Copy 1:N Loan.",
+      "ar": "أربعة كيانات: Book إلى Copy بـ 1:N، وMember إلى Loan بـ 1:N، وCopy إلى Loan بـ 1:N."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A data flow from one data store directly to another store.",
+      "ar": "تدفق بيانات من مخزن مباشرة إلى مخزن آخر."
+     },
+     "cause": {
+      "en": "The data really moves, so it is drawn as it happens in the database.",
+      "ar": "البيانات تنتقل فعلاً فتُرسم كما تحدث في قاعدة البيانات."
+     },
+     "right": {
+      "en": "Some process must do the moving. Insert a process between the two stores.",
+      "ar": "لا بد أن تنقلها عملية ما. أدرج عملية بين المخزنين."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Showing the order of steps and yes/no decisions in a DFD.",
+      "ar": "إظهار ترتيب الخطوات وقرارات نعم/لا في DFD."
+     },
+     "cause": {
+      "en": "A DFD looks like a flowchart.",
+      "ar": "يشبه DFD مخطط سير العمليات."
+     },
+     "right": {
+      "en": "A DFD shows data movement only. Order and decisions belong in an activity diagram or flowchart.",
+      "ar": "يبين DFD حركة البيانات فقط. أما الترتيب والقرارات فمكانها مخطط النشاط أو مخطط السير."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Leaving a many-to-many relationship as a single line between two entities.",
+      "ar": "ترك علاقة متعدد بمتعدد خطاً واحداً بين كيانين."
+     },
+     "cause": {
+      "en": "It looks like a correct description of the real world, which it is.",
+      "ar": "تبدو وصفاً صحيحاً للواقع، وهي كذلك."
+     },
+     "right": {
+      "en": "A table cannot hold a list in one cell. Add a linking entity (Loan) with two foreign keys.",
+      "ar": "الجدول لا يحمل قائمة في خلية واحدة. أضف كياناً رابطاً (Loan) بمفتاحين أجنبيين."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Software architecture and design principles",
+    "ar": "معمارية البرمجيات ومبادئ التصميم"
+   },
+   "idea": [
+    {
+     "en": "Architecture is the big-picture plan of a system: which main parts exist and how they talk, like the floor plan of a house before the furniture. A good design makes each part do one clear job (high cohesion) and depend on other parts as little as possible (low coupling). The picture is not exact here: parts must still cooperate, so some coupling is always needed.",
+     "ar": "المعمارية (architecture) هي الخطة الكبرى للنظام: ما الأجزاء الرئيسية وكيف تتخاطب، مثل مخطط البيت قبل الأثاث. والتصميم الجيد يجعل كل جزء يؤدي مهمة واحدة واضحة (تماسك عالٍ cohesion) ويعتمد على غيره بأقل قدر (اقتران منخفض coupling). ولا يصح التشبيه تماماً هنا: لا بد أن تتعاون الأجزاء، فبعض الاقتران لازم دائماً."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Layered architecture: presentation layer (screens), business layer (rules such as 'no double booking'), data layer (storage). In strict layering a layer uses only the layer directly below it. Client-server: many clients send requests, one server holds the data and replies. MVC: the Model holds data and rules, the View shows them, the Controller receives user input, changes the model and chooses the view.",
+     "ar": "المعمارية الطبقية (layered): طبقة العرض (الشاشات)، وطبقة الأعمال (القواعد مثل 'لا حجز مزدوج')، وطبقة البيانات (التخزين). وفي الطبقية الصارمة تستخدم كل طبقة الطبقة التي تحتها مباشرة فقط. وفي العميل والخادم (client-server) يرسل عملاء كثيرون طلبات ويحمل خادم واحد البيانات ويرد. وفي MVC يحمل النموذج Model البيانات والقواعد، وتعرضها الواجهة View، ويستقبل المتحكم Controller إدخال المستخدم ويغيّر النموذج ويختار الواجهة."
+    },
+    {
+     "en": "High cohesion: the things inside a module belong together. Low coupling: a change in one module rarely forces changes in another. SOLID in one line each: Single responsibility (one reason to change); Open/closed (add behaviour without editing tested code); Liskov substitution (a subclass can stand in for its parent without breaking what the program expects); Interface segregation (small, specific interfaces); Dependency inversion (high-level code depends on abstractions, not on concrete classes).",
+     "ar": "التماسك العالي (high cohesion): ما داخل الوحدة ينتمي بعضه إلى بعض. والاقتران المنخفض (low coupling): تغيير وحدة نادراً يفرض تغيير أخرى. ومبادئ SOLID بجملة لكل منها: المسؤولية الواحدة (سبب واحد للتغيير)؛ والمفتوح/المغلق (تضيف سلوكاً دون تعديل الشيفرة المختبَرة)؛ وإحلال ليسكوف (يمكن للصنف الابن أن يحل محل أبيه دون أن ينكسر ما يتوقعه البرنامج)؛ وفصل الواجهات (واجهات صغيرة محددة)؛ وعكس الاعتماد (تعتمد الشيفرة العليا على التجريدات لا على الأصناف الفعلية)."
+    }
+   ],
+   "why": [
+    {
+     "en": "Software spends most of its life being changed. Low coupling and high cohesion keep a change local, so it costs less and breaks less.",
+     "ar": "تقضي البرمجيات معظم عمرها وهي تتغير. والاقتران المنخفض والتماسك العالي يبقيان التغيير محلياً فيكلّف أقل ويكسر أقل."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Place each item in a layer: (a) the appointment form, (b) the rule that a doctor cannot have two appointments at the same time, (c) the SQL that saves an appointment, (d) the page that lists today's appointments.",
+      "ar": "ضع كل عنصر في طبقته: (أ) نموذج الموعد، (ب) قاعدة أن الطبيب لا يملك موعدين في الوقت نفسه، (ج) استعلام SQL الذي يحفظ الموعد، (د) الصفحة التي تعرض مواعيد اليوم."
+     },
+     "steps": [
+      {
+       "en": "Ask: does it show or collect, decide, or store?",
+       "ar": "اسأل: هل يعرض أو يجمع، أم يقرر، أم يخزّن؟"
+      },
+      {
+       "en": "(a) and (d) show or collect information, so they are the presentation layer.",
+       "ar": "(أ) و(د) تعرضان أو تجمعان المعلومات فهما طبقة العرض."
+      },
+      {
+       "en": "(b) is a business rule, so it is the business layer.",
+       "ar": "(ب) قاعدة عمل فهي طبقة الأعمال."
+      },
+      {
+       "en": "(c) stores data, so it is the data layer. The screen never writes SQL itself; it asks the business layer, which asks the data layer.",
+       "ar": "(ج) تخزّن البيانات فهي طبقة البيانات. والشاشة لا تكتب SQL بنفسها، بل تطلب من طبقة الأعمال التي تطلب من طبقة البيانات."
+      }
+     ],
+     "ans": {
+      "en": "(a) presentation, (b) business, (c) data, (d) presentation.",
+      "ar": "(أ) عرض، (ب) أعمال، (ج) بيانات، (د) عرض."
+     }
+    },
+    {
+     "q": {
+      "en": "A class ReportManager reads appointments from the database, builds an HTML table, and emails it. Which SOLID principle is broken, and how do you repair it?",
+      "ar": "صنف ReportManager يقرأ المواعيد من قاعدة البيانات ويبني جدول HTML ويرسله بالبريد. أي مبدأ من SOLID انكسر وكيف يُصلَح؟"
+     },
+     "steps": [
+      {
+       "en": "Count the reasons to change: the database schema, the report layout, the email server. That is three.",
+       "ar": "نعدّ أسباب التغيير: مخطط القاعدة وتخطيط التقرير وخادم البريد. أي ثلاثة."
+      },
+      {
+       "en": "This breaks Single responsibility, and the class has low cohesion.",
+       "ar": "هذا يكسر المسؤولية الواحدة، وللصنف تماسك منخفض."
+      },
+      {
+       "en": "Split it: AppointmentRepository (reads data), ReportFormatter (builds HTML), ReportMailer (sends mail).",
+       "ar": "نقسمه: AppointmentRepository ‏(يقرأ البيانات) وReportFormatter ‏(يبني HTML) وReportMailer ‏(يرسل البريد)."
+      },
+      {
+       "en": "A small coordinator class calls the three. Now a new email server changes only ReportMailer.",
+       "ar": "ويستدعي صنف منسق صغير الثلاثة. وعندئذ يغيّر خادم البريد الجديد ReportMailer وحده."
+      }
+     ],
+     "ans": {
+      "en": "Single responsibility; split into three classes plus a coordinator.",
+      "ar": "المسؤولية الواحدة؛ يُقسَّم إلى ثلاثة أصناف مع منسق."
+     }
+    },
+    {
+     "q": {
+      "en": "Trace the MVC flow when a receptionist presses Cancel on an appointment.",
+      "ar": "تتبّع مسار MVC عندما تضغط موظفة الاستقبال زر إلغاء على موعد."
+     },
+     "steps": [
+      {
+       "en": "The View (the page) sends the event 'cancel appointment 17' to the Controller.",
+       "ar": "تُرسل الواجهة (الصفحة) الحدث 'إلغاء الموعد 17' إلى المتحكم."
+      },
+      {
+       "en": "The Controller checks the input and asks the Model to cancel appointment 17.",
+       "ar": "يفحص المتحكم المدخل ويطلب من النموذج إلغاء الموعد 17."
+      },
+      {
+       "en": "The Model applies the rule (more than 2 hours away), changes the status to Cancelled and frees the slot.",
+       "ar": "يطبق النموذج القاعدة (قبل الموعد بأكثر من ساعتين) ويغيّر الحالة إلى ملغى ويحرر الموعد."
+      },
+      {
+       "en": "The Controller picks the view to show, and the View reads the model and displays 'Cancelled'.",
+       "ar": "يختار المتحكم الواجهة التي ستُعرض، وتقرأ الواجهة النموذج وتعرض 'ملغى'."
+      }
+     ],
+     "ans": {
+      "en": "View to Controller to Model, then Controller selects the View, which reads the Model.",
+      "ar": "الواجهة إلى المتحكم إلى النموذج، ثم يختار المتحكم الواجهة التي تقرأ النموذج."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Putting business rules inside the screen code.",
+      "ar": "وضع قواعد العمل داخل شيفرة الشاشة."
+     },
+     "cause": {
+      "en": "It is the fastest place to type the check.",
+      "ar": "هو أسرع مكان لكتابة الفحص."
+     },
+     "right": {
+      "en": "The rule is then copied into every screen and every change needs many edits. Keep rules in the business layer.",
+      "ar": "تُنسخ القاعدة عندئذ إلى كل شاشة ويحتاج كل تغيير تعديلات كثيرة. أبقِ القواعد في طبقة الأعمال."
+     }
+    },
+    {
+     "wrong": {
+      "en": "High coupling is fine because everything works.",
+      "ar": "الاقتران العالي مقبول لأن كل شيء يعمل."
+     },
+     "cause": {
+      "en": "Coupling cannot be seen at run time, only when you change something.",
+      "ar": "لا يُرى الاقتران وقت التشغيل بل عند تغيير شيء ما."
+     },
+     "right": {
+      "en": "Judge a design by how many other modules a change touches, not by whether it runs today.",
+      "ar": "احكم على التصميم بعدد الوحدات الأخرى التي يمسها تغيير، لا بكونه يعمل اليوم."
+     }
+    },
+    {
+     "wrong": {
+      "en": "MVC means three files named Model, View and Controller.",
+      "ar": "MVC تعني ثلاثة ملفات اسمها Model وView وController."
+     },
+     "cause": {
+      "en": "The names are taken for the structure itself.",
+      "ar": "تؤخذ الأسماء على أنها البنية نفسها."
+     },
+     "right": {
+      "en": "MVC is a division of responsibility: data and rules, display, and input handling. The number of files is irrelevant.",
+      "ar": "MVC تقسيم للمسؤوليات: البيانات والقواعد، والعرض، ومعالجة الإدخال. وعدد الملفات لا يهم."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Design patterns with Java examples",
+    "ar": "أنماط التصميم مع أمثلة جافا"
+   },
+   "idea": [
+    {
+     "en": "A design pattern is a named, tested way to solve a problem that keeps coming back, like a recipe name: you say 'Observer' and the team knows the structure. A pattern is not a library you import; you write it each time. Four are enough for a first course: Singleton, Factory, Observer and Strategy. All snippets in this pack show only the inside of class Main with java.util.* imported; the output is the real output of the compiled program.",
+     "ar": "نمط التصميم (design pattern) حل مسمّى مجرَّب لمشكلة تتكرر، مثل اسم وصفة: تقول Observer فيعرف الفريق البنية. والنمط ليس مكتبة تستوردها بل تكتبه كل مرة. تكفي أربعة أنماط في مقرر أول: Singleton وFactory وObserver وStrategy. وكل المقاطع في هذه المادة تعرض ما داخل الصنف Main فقط مع استيراد java.util.*، والمخرجات هي المخرجات الفعلية للبرنامج المترجَم."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Singleton: a class that allows only one object, reached through a static method; use it for one shared thing such as the configuration. Factory: a method that creates the right object so the caller does not use new on concrete classes. Observer: one subject keeps a list of listeners and tells all of them when something happens. Strategy: put interchangeable algorithms behind one interface so the caller can swap them.",
+     "ar": "Singleton: صنف لا يسمح إلا بكائن واحد يُوصل إليه بدالة ساكنة؛ يُستخدم لشيء مشترك واحد مثل الإعدادات. Factory: دالة تنشئ الكائن المناسب فلا يستعمل المستدعي new على أصناف فعلية. Observer: موضوع واحد يحتفظ بقائمة مستمعين ويخبرهم جميعاً عند حدوث شيء. Strategy: وضع خوارزميات قابلة للتبديل خلف واجهة واحدة ليستطيع المستدعي استبدالها."
+    },
+    {
+     "en": "Singleton: the constructor is private, so the only object is the one get() makes.\nstatic class Config { static int made = 0; private static Config one;\n  private Config() { made++; }\n  static Config get() { if (one == null) one = new Config(); return one; } }\n// main\nConfig a = Config.get(), b = Config.get();\nSystem.out.println((a == b) + \" \" + Config.made);\nOutput:\ntrue 1",
+     "ar": "Singleton: المُنشئ خاص فالكائن الوحيد هو الذي تنشئه get().\nstatic class Config { static int made = 0; private static Config one;\n  private Config() { made++; }\n  static Config get() { if (one == null) one = new Config(); return one; } }\n// main\nConfig a = Config.get(), b = Config.get();\nSystem.out.println((a == b) + \" \" + Config.made);\nالمخرجات:\ntrue 1"
+    },
+    {
+     "en": "Factory: the caller asks by a text code and never writes new Sq or new Rect.\ninterface Shape { double area(); }\nstatic class Sq implements Shape { double s = 3;\n  public double area() { return s * s; } }\nstatic class Rect implements Shape { double w = 2, h = 5;\n  public double area() { return w * h; } }\nstatic Shape make(String k) { if (k.equals(\"sq\")) return new Sq();\n  if (k.equals(\"rect\")) return new Rect();\n  throw new IllegalArgumentException(k); }\n// main\nSystem.out.println(make(\"sq\").area() + \" \" + make(\"rect\").area());\nOutput:\n9.0 10.0",
+     "ar": "Factory: يطلب المستدعي برمز نصي ولا يكتب new Sq أو new Rect.\ninterface Shape { double area(); }\nstatic class Sq implements Shape { double s = 3;\n  public double area() { return s * s; } }\nstatic class Rect implements Shape { double w = 2, h = 5;\n  public double area() { return w * h; } }\nstatic Shape make(String k) { if (k.equals(\"sq\")) return new Sq();\n  if (k.equals(\"rect\")) return new Rect();\n  throw new IllegalArgumentException(k); }\n// main\nSystem.out.println(make(\"sq\").area() + \" \" + make(\"rect\").area());\nالمخرجات:\n9.0 10.0"
+    },
+    {
+     "en": "Two caveats. This Singleton is not thread-safe: if two threads call get() at the same moment, two objects can be made; real programs guard get() (for example synchronized) or use an enum. In Observer the subject knows its listeners directly; in publish-subscribe a broker sits between publishers and subscribers, who never know each other.",
+     "ar": "تنبيهان. هذا الـ Singleton ليس آمناً مع الخيوط (not thread-safe): إن استدعى خيطان get() في اللحظة نفسها فقد يُنشأ كائنان؛ والبرامج الحقيقية تحمي get() (مثلاً بـ synchronized) أو تستعمل enum. وفي Observer يعرف الموضوع مستمعيه مباشرة؛ أما في النشر والاشتراك (publish-subscribe) فيقف وسيط (broker) بين الناشرين والمشتركين الذين لا يعرف بعضهم بعضاً."
+    }
+   ],
+   "why": [
+    {
+     "en": "Patterns let you reuse the design experience of others and give the team a shared vocabulary. Use one only when its problem is really present; a pattern added for show only adds code.",
+     "ar": "تتيح الأنماط إعادة استخدام خبرة تصميم الآخرين وتعطي الفريق مفردات مشتركة. استخدم النمط فقط عندما توجد مشكلته فعلاً، فالنمط المضاف للاستعراض يزيد الشيفرة فقط."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Use Observer: when a slot is booked, an SMS sender and an email sender must both be told, and the booking code must not know about either.",
+      "ar": "استخدم Observer: عند حجز موعد يجب إخبار مرسل رسائل نصية ومرسل بريد، ويجب ألا تعرف شيفرة الحجز شيئاً عن أي منهما."
+     },
+     "steps": [
+      {
+       "en": "The subject (class Subject) keeps a list of listeners; each listener has one method update(message).",
+       "ar": "يحتفظ الموضوع (الصنف Subject) بقائمة مستمعين، ولكل مستمع دالة واحدة update(message)."
+      },
+      {
+       "en": "post(m) loops over the list and calls update(m) on each one.",
+       "ar": "تمر post(m) على القائمة وتستدعي update(m) على كل مستمع."
+      },
+      {
+       "en": "Here two lambdas are the two listeners; the output order is the order of adding.\ninterface Listener { void update(String m); }\nstatic class Subject { List<Listener> ls = new ArrayList<>();\n  void add(Listener l) { ls.add(l); }\n  void post(String m) { for (Listener l : ls) l.update(m); } }\n// main\nSubject t = new Subject();\nt.add(m -> System.out.println(\"SMS: \" + m));\nt.add(m -> System.out.println(\"Mail: \" + m));\nt.post(\"Booked 10:00\");\nOutput:\nSMS: Booked 10:00\nMail: Booked 10:00",
+       "ar": "هنا تعبيران لامدا هما المستمعان، وترتيب المخرجات هو ترتيب الإضافة.\ninterface Listener { void update(String m); }\nstatic class Subject { List<Listener> ls = new ArrayList<>();\n  void add(Listener l) { ls.add(l); }\n  void post(String m) { for (Listener l : ls) l.update(m); } }\n// main\nSubject t = new Subject();\nt.add(m -> System.out.println(\"SMS: \" + m));\nt.add(m -> System.out.println(\"Mail: \" + m));\nt.post(\"Booked 10:00\");\nالمخرجات:\nSMS: Booked 10:00\nMail: Booked 10:00"
+      },
+      {
+       "en": "Adding a third listener (for example a log) needs no change in Subject or in the booking code.",
+       "ar": "إضافة مستمع ثالث (كسجل مثلاً) لا تحتاج تغييراً في Subject ولا في شيفرة الحجز."
+      }
+     ],
+     "ans": {
+      "en": "Observer: a Subject with a list of listeners; SMS and Mail are both notified.",
+      "ar": "Observer: موضوع بقائمة مستمعين؛ يُخطَر كل من SMS وMail."
+     }
+    },
+    {
+     "q": {
+      "en": "Use Strategy for taxi-like pricing: a standard fare of 5 plus 1.5 per km, or a flat fare of 20. The trip code must not change when a new fare is added.",
+      "ar": "استخدم Strategy لتسعير يشبه التاكسي: أجرة عادية 5 زائد 1.5 لكل كم، أو أجرة ثابتة 20. ولا يجوز أن تتغير شيفرة الرحلة عند إضافة أجرة جديدة."
+     },
+     "steps": [
+      {
+       "en": "The changing part is the fare rule, so put it behind an interface Fee with one method of(km).",
+       "ar": "الجزء المتغير هو قاعدة الأجرة، فنضعها خلف واجهة Fee بدالة واحدة of(km)."
+      },
+      {
+       "en": "Each rule is one implementation (here a lambda).",
+       "ar": "كل قاعدة تنفيذ واحد (هنا تعبير لامدا)."
+      },
+      {
+       "en": "The caller charge() takes any Fee, so rules can be swapped without changing it.\ninterface Fee { double of(double km); }\nstatic double charge(Fee f, double km) { return f.of(km); }\n// main\nFee std = km -> 5 + 1.5 * km;\nFee flat = km -> 20;\nSystem.out.println(charge(std, 3) + \" \" + charge(flat, 3) + \" \" + charge(std, 20));\nOutput:\n9.5 20.0 35.0",
+       "ar": "المستدعي charge() يقبل أي Fee فيمكن تبديل القواعد دون تغييره.\ninterface Fee { double of(double km); }\nstatic double charge(Fee f, double km) { return f.of(km); }\n// main\nFee std = km -> 5 + 1.5 * km;\nFee flat = km -> 20;\nSystem.out.println(charge(std, 3) + \" \" + charge(flat, 3) + \" \" + charge(std, 20));\nالمخرجات:\n9.5 20.0 35.0"
+      },
+      {
+       "en": "Check by hand: 5 + 1.5 x 3 = 9.5; flat = 20; 5 + 1.5 x 20 = 35.",
+       "ar": "نتحقق يدوياً: 5 + 1.5 × 3 = 9.5؛ والثابتة 20؛ و5 + 1.5 × 20 = 35."
+      }
+     ],
+     "ans": {
+      "en": "Strategy: 9.5 20.0 35.0.",
+      "ar": "نمط Strategy: ‏9.5 ‏20.0 ‏35.0."
+     }
+    },
+    {
+     "q": {
+      "en": "Exam style: name the pattern. (1) A shared logger that must never exist twice. (2) A button click must update a chart and a table. (3) createVehicle(\"truck\") returns a Truck object. (4) A route planner can use shortest-path or least-toll rules chosen at run time.",
+      "ar": "بأسلوب الامتحان: سمِّ النمط. (1) مسجّل أحداث مشترك يجب ألا يوجد مرتين. (2) نقرة زر يجب أن تحدّث رسماً وجدولاً. (3) الدالة createVehicle(\"truck\") تعيد كائن Truck. (4) مخطط مسار يستخدم قاعدة أقصر مسار أو أقل رسوم تُختار وقت التشغيل."
+     },
+     "steps": [
+      {
+       "en": "(1) One shared instance: Singleton.",
+       "ar": "(1) نسخة مشتركة واحدة: Singleton."
+      },
+      {
+       "en": "(2) One event, several parties to notify: Observer.",
+       "ar": "(2) حدث واحد وأطراف عدة تُخطَر: Observer."
+      },
+      {
+       "en": "(3) A method that decides which class to create: Factory.",
+       "ar": "(3) دالة تقرر أي صنف تنشئ: Factory."
+      },
+      {
+       "en": "(4) Interchangeable algorithms chosen at run time: Strategy.",
+       "ar": "(4) خوارزميات قابلة للتبديل تُختار وقت التشغيل: Strategy."
+      }
+     ],
+     "ans": {
+      "en": "1 Singleton, 2 Observer, 3 Factory, 4 Strategy.",
+      "ar": "1 Singleton، 2 Observer، 3 Factory، 4 Strategy."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Making every class a Singleton to share data easily.",
+      "ar": "جعل كل صنف Singleton لتسهيل مشاركة البيانات."
+     },
+     "cause": {
+      "en": "A global object is the shortest way to reach data from anywhere.",
+      "ar": "الكائن العام أقصر طريق للوصول إلى البيانات من أي مكان."
+     },
+     "right": {
+      "en": "It hides dependencies and makes testing hard. Use a Singleton only for something that truly must exist once.",
+      "ar": "هذا يخفي الاعتماديات ويصعّب الاختبار. استخدم Singleton فقط لما يجب فعلاً أن يوجد مرة واحدة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Confusing Strategy with Observer because both use interfaces and lambdas.",
+      "ar": "الخلط بين Strategy وObserver لأن كليهما يستخدم الواجهات ولامدا."
+     },
+     "cause": {
+      "en": "The code shapes look alike.",
+      "ar": "شكل الشيفرة متشابه."
+     },
+     "right": {
+      "en": "Look at the intent: Strategy swaps HOW one job is done; Observer broadcasts THAT something happened to many parties.",
+      "ar": "انظر إلى القصد: Strategy يبدّل كيف يُنجَز عمل واحد، وObserver يبثّ حدوث شيء إلى أطراف كثيرة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Believing a pattern is code you copy from a library.",
+      "ar": "الاعتقاد أن النمط شيفرة تنسخها من مكتبة."
+     },
+     "cause": {
+      "en": "Many tutorials show a pattern as a ready template.",
+      "ar": "كثير من الدروس يعرض النمط كقالب جاهز."
+     },
+     "right": {
+      "en": "A pattern is a design idea. You adapt it to your classes, and you must be able to explain the problem it solves.",
+      "ar": "النمط فكرة تصميم تكيّفها مع أصنافك، ويجب أن تشرح المشكلة التي يحلها."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Implementation, version control and code review",
+    "ar": "التنفيذ وإدارة الإصدارات ومراجعة الشيفرة"
+   },
+   "idea": [
+    {
+     "en": "Version control is a history book for your project: every saved change is a commit with a message, and you can go back, compare, or work on two ideas in parallel. A branch is a separate line of work, like writing a draft chapter on its own copy of the book; a merge puts the finished chapter back into the main book. The analogy stops when two people edit the same sentence: then someone must decide which version stays.",
+     "ar": "إدارة الإصدارات (version control) دفتر تاريخ لمشروعك: كل تغيير محفوظ هو commit برسالة، ويمكنك الرجوع والمقارنة والعمل على فكرتين بالتوازي. الفرع (branch) خط عمل منفصل، كأنك تكتب فصلاً مسودة على نسخة خاصة من الكتاب، والدمج (merge) يعيد الفصل المنتهي إلى الكتاب الرئيسي. ويتوقف التشبيه حين يعدّل شخصان الجملة نفسها: عندئذ يجب أن يقرر أحد أي نسخة تبقى."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Basic git commands used here: git add puts a change in the next commit; git commit saves it; git status --short lists changed files; git switch -c name creates and enters a branch; git merge name brings that branch into the current one; git log --format=%s lists commit messages. Each git snippet below starts in a new empty repository on branch main with a name and email already set, and the lines starting with a percent sign are the commands typed.",
+     "ar": "أوامر git الأساسية المستخدمة هنا: git add يضع تغييراً في الالتزام التالي؛ وgit commit يحفظه؛ وgit status --short يسرد الملفات المتغيرة؛ وgit switch -c name ينشئ فرعاً ويدخله؛ وgit merge name يدمج ذلك الفرع في الحالي؛ وgit log --format=%s يسرد رسائل الالتزامات. كل مقطع git أدناه يبدأ في مستودع جديد فارغ على الفرع main وقد ضُبط فيه الاسم والبريد، والأسطر التي تبدأ بعلامة النسبة المئوية هي الأوامر المكتوبة."
+    },
+    {
+     "en": "A merge conflict happens when both branches changed the same lines differently; git cannot choose, so it marks both versions in the file and waits for a person. Code review: someone other than the author reads the change before it joins the main branch, looking for correctness, readability, missing tests and security problems.",
+     "ar": "يحدث تعارض الدمج (merge conflict) حين يغيّر الفرعان الأسطر نفسها بشكل مختلف؛ فلا يستطيع git الاختيار ويضع النسختين معاً في الملف وينتظر إنساناً. ومراجعة الشيفرة (code review): يقرأ شخص غير كاتب التغيير قبل انضمامه إلى الفرع الرئيسي، باحثاً عن الصحة وسهولة القراءة وغياب الاختبارات والمشكلات الأمنية."
+    },
+    {
+     "en": "Clean-code habits: names that say what a thing is, short functions that do one job, no copied code, named constants instead of magic numbers, comments that explain why rather than repeat what, one consistent style, small commits with meaningful messages.",
+     "ar": "عادات الشيفرة النظيفة: أسماء تقول ما الشيء، ودوال قصيرة تؤدي مهمة واحدة، ولا نسخ للشيفرة، وثوابت مسمّاة بدل الأرقام السحرية، وتعليقات تشرح السبب لا تكرر الفعل، وأسلوب موحد، والتزامات صغيرة برسائل مفيدة."
+    }
+   ],
+   "why": [
+    {
+     "en": "Without history, a broken release cannot be traced to the change that broke it, and a team of five cannot edit the same project safely. Reviews catch defects far more cheaply than users do.",
+     "ar": "بلا تاريخ لا يمكن ردّ إصدار معطوب إلى التغيير الذي كسره، ولا يستطيع خمسة أشخاص تعديل المشروع نفسه بأمان. وتكتشف المراجعات العيوب بتكلفة أقل بكثير مما يكتشفها المستخدمون."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Show the basic cycle: create a file, commit it, change it, see its status before and after git add, and read the history.",
+      "ar": "أظهر الدورة الأساسية: أنشئ ملفاً والتزم به وعدّله وانظر حالته قبل git add وبعده واقرأ التاريخ."
+     },
+     "steps": [
+      {
+       "en": "The first three commands create and save version 1.",
+       "ar": "الأوامر الثلاثة الأولى تنشئ النسخة 1 وتحفظها."
+      },
+      {
+       "en": "Then edit, stage and commit again, checking the status after each step.\n% echo v1 > a.txt\n% git add a.txt\n% git commit -q -m \"Add a.txt\"\n% echo v2 >> a.txt\n% git status --short\n M a.txt\n% git add a.txt\n% git status --short\nM  a.txt\n% git commit -q -m \"Update a.txt\"\n% git log --format=%s\nUpdate a.txt\nAdd a.txt",
+       "ar": "ثم نعدّل ونُجهّز ونلتزم مرة أخرى مع فحص الحالة بعد كل خطوة.\n% echo v1 > a.txt\n% git add a.txt\n% git commit -q -m \"Add a.txt\"\n% echo v2 >> a.txt\n% git status --short\n M a.txt\n% git add a.txt\n% git status --short\nM  a.txt\n% git commit -q -m \"Update a.txt\"\n% git log --format=%s\nUpdate a.txt\nAdd a.txt"
+      },
+      {
+       "en": "Read the status marks: ' M' (space then M) means modified but not yet staged; 'M ' (M then space) means staged for the next commit.",
+       "ar": "اقرأ علامات الحالة: ' M' ‏(فراغ ثم M) تعني معدّل غير مجهّز بعد؛ و'M ' ‏(M ثم فراغ) تعني مجهّز للالتزام التالي."
+      },
+      {
+       "en": "The log lists the newest commit first.",
+       "ar": "يسرد السجل أحدث التزام أولاً."
+      }
+     ],
+     "ans": {
+      "en": "Two commits; status moved from ' M' to 'M ' after git add.",
+      "ar": "التزامان؛ وانتقلت الحالة من ' M' إلى 'M ' بعد git add."
+     }
+    },
+    {
+     "q": {
+      "en": "Work on a feature in a branch and merge it back with a visible merge commit.",
+      "ar": "اعمل على ميزة في فرع ثم ادمجها مع التزام دمج ظاهر."
+     },
+     "steps": [
+      {
+       "en": "Make a base commit, then create the branch feature and commit one new file there.",
+       "ar": "ننشئ التزاماً أساسياً ثم الفرع feature ونلتزم فيه بملف جديد."
+      },
+      {
+       "en": "Back on main, merge with --no-ff so a merge commit is always recorded; show first-parent history.\n% echo base > f.txt; git add f.txt; git commit -q -m base\n% git switch -q -c feature\n% echo new > g.txt; git add g.txt; git commit -q -m \"Add g\"\n% git switch -q main\n% git merge --no-ff -m \"Merge feature\" feature\nMerge made by the 'ort' strategy.\n g.txt | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 g.txt\n% git log --first-parent --format=%s\nMerge feature\nbase",
+       "ar": "نعود إلى main وندمج بالخيار --no-ff ليُسجَّل التزام دمج دائماً، ونعرض تاريخ الأب الأول.\n% echo base > f.txt; git add f.txt; git commit -q -m base\n% git switch -q -c feature\n% echo new > g.txt; git add g.txt; git commit -q -m \"Add g\"\n% git switch -q main\n% git merge --no-ff -m \"Merge feature\" feature\nMerge made by the 'ort' strategy.\n g.txt | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 g.txt\n% git log --first-parent --format=%s\nMerge feature\nbase"
+      },
+      {
+       "en": "The first line names the merge strategy; this output is from git 2.43.0 and other git versions may word it differently. The merge output shows g.txt was added to main. The main line now reads: Merge feature, then base.",
+       "ar": "يسمّي السطر الأول استراتيجية الدمج؛ وهذا الناتج من git 2.43.0 وقد تصوغه إصدارات git الأخرى بشكل مختلف. ويبين ناتج الدمج أن g.txt أُضيف إلى main. وخط main يقرأ الآن: Merge feature ثم base."
+      }
+     ],
+     "ans": {
+      "en": "feature merged; main history: Merge feature, base.",
+      "ar": "دُمج feature؛ وتاريخ main: Merge feature ثم base."
+     }
+    },
+    {
+     "q": {
+      "en": "Produce a merge conflict and say how it is resolved.",
+      "ar": "أنتج تعارض دمج واشرح كيف يُحل."
+     },
+     "steps": [
+      {
+       "en": "Both branches change the same line of f.txt: main sets fee=15, feature sets fee=12.",
+       "ar": "كلا الفرعين يغيّر السطر نفسه في f.txt: main يضع fee=15 وfeature يضع fee=12."
+      },
+      {
+       "en": "The merge stops; status shows UU; the file holds both versions between markers.\n% echo \"fee=10\" > f.txt; git add f.txt; git commit -q -m base\n% git switch -q -c feature; echo \"fee=12\" > f.txt; git commit -q -am \"fee 12\"\n% git switch -q main; echo \"fee=15\" > f.txt; git commit -q -am \"fee 15\"\n% git merge feature\nAuto-merging f.txt\nCONFLICT (content): Merge conflict in f.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n% git status --short\nUU f.txt\n% cat f.txt\n<<<<<<< HEAD\nfee=15\n=======\nfee=12\n>>>>>>> feature",
+       "ar": "يتوقف الدمج؛ وتُظهر الحالة UU؛ ويحمل الملف النسختين بين علامات.\n% echo \"fee=10\" > f.txt; git add f.txt; git commit -q -m base\n% git switch -q -c feature; echo \"fee=12\" > f.txt; git commit -q -am \"fee 12\"\n% git switch -q main; echo \"fee=15\" > f.txt; git commit -q -am \"fee 15\"\n% git merge feature\nAuto-merging f.txt\nCONFLICT (content): Merge conflict in f.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n% git status --short\nUU f.txt\n% cat f.txt\n<<<<<<< HEAD\nfee=15\n=======\nfee=12\n>>>>>>> feature"
+      },
+      {
+       "en": "Resolve: a person decides the right value (say 12), deletes the three marker lines, runs git add f.txt and then git commit.",
+       "ar": "الحل: يقرر إنسان القيمة الصحيحة (لنقل 12) ويحذف أسطر العلامات الثلاثة ثم ينفّذ git add f.txt ثم git commit."
+      },
+      {
+       "en": "With git's default conflict style, between HEAD and the equals line is our side; between the equals line and the closing marker is the other branch.",
+       "ar": "بأسلوب التعارض الافتراضي في git، ما بين HEAD وسطر المساواة هو جانبنا؛ وما بين سطر المساواة والعلامة الأخيرة هو الفرع الآخر."
+      }
+     ],
+     "ans": {
+      "en": "Conflict in f.txt; resolve by editing, git add, git commit.",
+      "ar": "تعارض في f.txt؛ يُحل بالتعديل ثم git add ثم git commit."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Committing everything at the end of the week with the message 'update'.",
+      "ar": "الالتزام بكل شيء في نهاية الأسبوع برسالة 'update'."
+     },
+     "cause": {
+      "en": "Committing feels like a chore, so it is postponed.",
+      "ar": "الالتزام يبدو عبئاً فيُؤجَّل."
+     },
+     "right": {
+      "en": "Commit small, finished steps with a message that says what and why. History is only useful if it is readable.",
+      "ar": "التزم بخطوات صغيرة منتهية برسالة تقول ماذا ولماذا. فالتاريخ لا يفيد إلا إن كان مقروءاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A merge conflict means someone made a mistake.",
+      "ar": "تعارض الدمج يعني أن أحداً أخطأ."
+     },
+     "cause": {
+      "en": "The word conflict sounds like an error.",
+      "ar": "كلمة تعارض توحي بخطأ."
+     },
+     "right": {
+      "en": "It is normal when two people edit the same lines. It is solved by a person who knows the intent, not by the tool.",
+      "ar": "هو أمر طبيعي حين يعدّل شخصان الأسطر نفسها. ويحله شخص يعرف القصد لا الأداة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Code review is for finding the careless programmer.",
+      "ar": "مراجعة الشيفرة لاكتشاف المبرمج المهمل."
+     },
+     "cause": {
+      "en": "Review is mistaken for an inspection of people.",
+      "ar": "تُفهم المراجعة كتفتيش على الأشخاص."
+     },
+     "right": {
+      "en": "Review checks the work, not the person: it spreads knowledge and catches defects before users do.",
+      "ar": "المراجعة تفحص العمل لا الشخص: تنشر المعرفة وتكتشف العيوب قبل المستخدمين."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Software testing",
+    "ar": "اختبار البرمجيات"
+   },
+   "idea": [
+    {
+     "en": "Testing means running the software with chosen inputs to look for failures. It can show that bugs exist but never that none exist, so we choose tests carefully instead of trying everything. Testing is done at several levels, from one method up to the whole system.",
+     "ar": "الاختبار هو تشغيل البرنامج بمدخلات مختارة بحثاً عن إخفاقات. يمكنه أن يُظهر وجود أخطاء ولا يثبت غيابها، لذلك نختار الاختبارات بعناية بدل تجربة كل شيء. ويجري على مستويات عدة من دالة واحدة إلى النظام كله."
+    },
+    {
+     "en": "Think of tasting soup: a spoonful tells you something, but you can never taste every drop, so you stir and taste in the right places. Good tests are the right spoonfuls.",
+     "ar": "فكّر في تذوق الشوربة: ملعقة واحدة تخبرك بشيء، لكنك لا تستطيع تذوق كل قطرة، فتحرّك وتتذوق في الأماكن الصحيحة. والاختبارات الجيدة هي الملاعق الصحيحة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Levels: unit (one method or class), integration (parts working together), system (the whole product against the requirements), acceptance (the customer confirms it meets the need). Regression testing reruns old tests after a change. Black-box testing derives tests from the specification without looking at the code; white-box testing derives them from the code structure.",
+     "ar": "المستويات: الوحدة (unit: دالة أو صنف واحد)، والتكامل (integration: أجزاء تعمل معاً)، والنظام (system: المنتج كله مقابل المتطلبات)، والقبول (acceptance: يؤكد العميل أنه يلبي الحاجة). واختبار الانحدار (regression) يعيد الاختبارات القديمة بعد تغيير. والصندوق الأسود (black-box) يشتق الاختبارات من المواصفات دون النظر في الشيفرة؛ والصندوق الأبيض (white-box) يشتقها من بنية الشيفرة."
+    },
+    {
+     "en": "Equivalence classes: split the inputs into groups the program should treat alike and test one value from each group. Boundary values: bugs cluster at the edges, so test the values on and next to each boundary, for example 12 and 13 at the edge between 0-12 and 13-64 (some courses add the value one step further out on each side). Statement coverage = executed statements / all statements. Branch coverage = decision outcomes taken / all decision outcomes (each if has two). 100% statement coverage can still leave branches untested.",
+     "ar": "أصناف التكافؤ (equivalence classes): نقسم المدخلات إلى مجموعات يعاملها البرنامج معاملة واحدة ونختبر قيمة من كل مجموعة. والقيم الحدية (boundary): تتجمع الأخطاء عند الأطراف فنختبر القيم عند كل حد وبجواره، مثل 12 و13 عند الحد بين 0-12 و13-64 (وتضيف بعض المقررات قيمة أبعد بخطوة من كل جانب). وتغطية العبارات = العبارات المنفذة ÷ كل العبارات. وتغطية الفروع = نتائج القرارات المتخذة ÷ كل نتائج القرارات (لكل if نتيجتان). وقد تبقى فروع غير مختبرة مع تغطية عبارات 100%."
+    },
+    {
+     "en": "Test-driven development (TDD) in outline: write a small failing test first (red), write the least code that passes it (green), then clean the code while the tests stay green (refactor); repeat.",
+     "ar": "التطوير الموجَّه بالاختبار (TDD) في ملخص: اكتب اختباراً صغيراً فاشلاً أولاً (أحمر)، واكتب أقل شيفرة تجعله ينجح (أخضر)، ثم نظّف الشيفرة والاختبارات خضراء (إعادة هيكلة)؛ وكرر."
+    }
+   ],
+   "why": [
+    {
+     "en": "Equivalence classes and boundaries give the most bug-finding power from the fewest tests. Coverage tells you which code your tests never touched, not that the tested code is right.",
+     "ar": "تعطي أصناف التكافؤ والحدود أكبر قدرة على كشف الأخطاء بأقل عدد اختبارات. وتخبرك التغطية بالشيفرة التي لم تلمسها اختباراتك، لا بأن الشيفرة المختبَرة صحيحة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A ticket fare depends on age: invalid if below 0 or above 120; 0 to 12 pays 5; 13 to 64 pays 10; 65 to 120 pays 3. List the equivalence classes and the boundary tests, then run them.",
+      "ar": "أجرة تذكرة تعتمد على العمر: غير صالح إن كان أقل من 0 أو أكثر من 120؛ من 0 إلى 12 يدفع 5؛ ومن 13 إلى 64 يدفع 10؛ ومن 65 إلى 120 يدفع 3. اذكر أصناف التكافؤ والاختبارات الحدية ثم نفّذها."
+     },
+     "steps": [
+      {
+       "en": "Classes: below 0 (invalid), 0-12, 13-64, 65-120, above 120 (invalid): five classes, so five equivalence tests such as -5, 8, 30, 80, 150.",
+       "ar": "الأصناف: أقل من 0 (غير صالح)، و0-12، و13-64، و65-120، وأكثر من 120 (غير صالح): خمسة أصناف أي خمسة اختبارات تكافؤ مثل -5 و8 و30 و80 و150."
+      },
+      {
+       "en": "Boundaries: -1, 0 (edge of the first valid class), 12 and 13, 64 and 65, 120 and 121. That is 8 boundary tests.",
+       "ar": "الحدود: ‏-1 و0 (طرف الصنف الصالح الأول)، و12 و13، و64 و65، و120 و121. أي 8 اختبارات حدية."
+      },
+      {
+       "en": "The expected results are -1 5 5 10 10 3 3 -1, in the order of the inputs (-1 means invalid).\nstatic int fare(int a) { if (a < 0 || a > 120) return -1; if (a <= 12) return 5;\n  if (a <= 64) return 10; return 3; }\n// main\nint[] t = {-1, 0, 12, 13, 64, 65, 120, 121};\nfor (int a : t) System.out.print(fare(a) + \" \");\nOutput:\n-1 5 5 10 10 3 3 -1",
+       "ar": "النتائج المتوقعة -1 5 5 10 10 3 3 -1 بترتيب المدخلات (-1 تعني غير صالح).\nstatic int fare(int a) { if (a < 0 || a > 120) return -1; if (a <= 12) return 5;\n  if (a <= 64) return 10; return 3; }\n// main\nint[] t = {-1, 0, 12, 13, 64, 65, 120, 121};\nfor (int a : t) System.out.print(fare(a) + \" \");\nالمخرجات:\n-1 5 5 10 10 3 3 -1"
+      },
+      {
+       "en": "All 8 outputs match the expected list, so these 8 tests found no bug.",
+       "ar": "تطابق المخرجات الثمانية القائمة المتوقعة، فلم تكشف هذه الاختبارات الثمانية أي خطأ."
+      }
+     ],
+     "ans": {
+      "en": "5 equivalence tests and 8 boundary tests; all pass.",
+      "ar": "خمسة اختبارات تكافؤ وثمانية حدية؛ نجحت جميعها."
+     }
+    },
+    {
+     "q": {
+      "en": "Compute statement and branch coverage for the method fee(age, member) with two ifs when the tests run are (10, true) and then (30, false).",
+      "ar": "احسب تغطية العبارات والفروع للدالة fee(age, member) ذات الـ if مرتين عندما تُشغَّل الاختبارات (10, true) ثم (30, false)."
+     },
+     "steps": [
+      {
+       "en": "Statements are numbered 0-5 (assign, if, assign inside, if, assign inside, return); branches are the outcomes b0-b3 of the two ifs.",
+       "ar": "العبارات مرقمة 0-5 (إسناد، وif، وإسناد داخلي، وif، وإسناد داخلي، وreturn)؛ والفروع هي نتائج b0-b3 للـ if مرتين."
+      },
+      {
+       "en": "Probes mark statements (of 6) and outcomes (of 4); the printed counts are cumulative.\nstatic BitSet s = new BitSet(), b = new BitSet();\nstatic String fee(int a, boolean m) { s.set(0, 2); String r = \"full\";\n  b.set(a < 12 ? 0 : 1);\n  if (a < 12) { s.set(2); r = \"child\"; }\n  s.set(3); b.set(m ? 2 : 3);\n  if (m) { s.set(4); r += \"-disc\"; }\n  s.set(5); return r; }\n// main\nSystem.out.println(fee(10, true) + \" \" + s.cardinality() + \" \" + b.cardinality());\nSystem.out.println(fee(30, false) + \" \" + s.cardinality() + \" \" + b.cardinality());\nOutput:\nchild-disc 6 2\nfull 6 4",
+       "ar": "تعلّم المجسّات العبارات (من 6) والنتائج (من 4)؛ والأعداد المطبوعة تراكمية.\nstatic BitSet s = new BitSet(), b = new BitSet();\nstatic String fee(int a, boolean m) { s.set(0, 2); String r = \"full\";\n  b.set(a < 12 ? 0 : 1);\n  if (a < 12) { s.set(2); r = \"child\"; }\n  s.set(3); b.set(m ? 2 : 3);\n  if (m) { s.set(4); r += \"-disc\"; }\n  s.set(5); return r; }\n// main\nSystem.out.println(fee(10, true) + \" \" + s.cardinality() + \" \" + b.cardinality());\nSystem.out.println(fee(30, false) + \" \" + s.cardinality() + \" \" + b.cardinality());\nالمخرجات:\nchild-disc 6 2\nfull 6 4"
+      },
+      {
+       "en": "After (10, true): all 6 statements ran, so statement coverage is 6/6 = 100%, but only the true outcome of each if ran, so branch coverage is 2/4 = 50%.",
+       "ar": "بعد (10, true): نُفّذت العبارات الست فتغطية العبارات 6/6 = 100%، لكن نتيجة true فقط لكل if نُفّذت فتغطية الفروع 2/4 = 50%."
+      },
+      {
+       "en": "After (30, false) too: the two false outcomes ran as well, so branch coverage is 4/4 = 100%.",
+       "ar": "وبعد (30, false) أيضاً: نُفّذت نتيجتا false كذلك فتغطية الفروع 4/4 = 100%."
+      }
+     ],
+     "ans": {
+      "en": "Statement 100% after the first test, branch 50%; both 100% after the second.",
+      "ar": "العبارات 100% بعد الاختبار الأول والفروع 50%؛ وكلاهما 100% بعد الثاني."
+     }
+    },
+    {
+     "q": {
+      "en": "Show TDD in outline for a method square(n): the red step and the green step.",
+      "ar": "اعرض TDD في ملخص لدالة square(n): خطوة الأحمر وخطوة الأخضر."
+     },
+     "steps": [
+      {
+       "en": "Red: write the test first, with a stub that returns 0, so the test must fail.",
+       "ar": "الأحمر: نكتب الاختبار أولاً مع هيكل يعيد 0 فيجب أن يفشل الاختبار."
+      },
+      {
+       "en": "The helper eq prints pass or FAIL; the stub gives a failure.\nstatic int square(int n) { return 0; }\nstatic void eq(int exp, int act) {\n  System.out.println(exp == act ? \"pass\" : \"FAIL expected \" + exp + \" got \" + act); }\n// main\neq(9, square(3));\neq(0, square(0));\nOutput:\nFAIL expected 9 got 0\npass",
+       "ar": "الدالة المساعدة eq تطبع pass أو FAIL؛ والهيكل يعطي فشلاً.\nstatic int square(int n) { return 0; }\nstatic void eq(int exp, int act) {\n  System.out.println(exp == act ? \"pass\" : \"FAIL expected \" + exp + \" got \" + act); }\n// main\neq(9, square(3));\neq(0, square(0));\nالمخرجات:\nFAIL expected 9 got 0\npass"
+      },
+      {
+       "en": "Green: write the least code that passes, here n * n, and rerun the same tests.\nstatic int square(int n) { return n * n; }\nstatic void eq(int exp, int act) {\n  System.out.println(exp == act ? \"pass\" : \"FAIL expected \" + exp + \" got \" + act); }\n// main\neq(9, square(3));\neq(0, square(0));\nOutput:\npass\npass",
+       "ar": "الأخضر: نكتب أقل شيفرة تنجح وهي هنا n * n ونعيد الاختبارات نفسها.\nstatic int square(int n) { return n * n; }\nstatic void eq(int exp, int act) {\n  System.out.println(exp == act ? \"pass\" : \"FAIL expected \" + exp + \" got \" + act); }\n// main\neq(9, square(3));\neq(0, square(0));\nالمخرجات:\npass\npass"
+      },
+      {
+       "en": "Refactor: with both tests green you may rename or tidy the code safely, rerunning the tests after each change.",
+       "ar": "إعادة الهيكلة: والاختباران أخضران يمكنك إعادة التسمية أو التنظيف بأمان مع إعادة الاختبارات بعد كل تغيير."
+      }
+     ],
+     "ans": {
+      "en": "Red: FAIL on the first test; green: pass pass.",
+      "ar": "الأحمر: فشل الاختبار الأول؛ والأخضر: pass pass."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Testing only typical values like 5 or 30.",
+      "ar": "اختبار القيم المعتادة فقط مثل 5 أو 30."
+     },
+     "cause": {
+      "en": "Typical values work, so the programmer feels safe.",
+      "ar": "القيم المعتادة تعمل فيشعر المبرمج بالأمان."
+     },
+     "right": {
+      "en": "Bugs live at the edges: test 0, 12, 13, 64, 65 and the invalid values.",
+      "ar": "تعيش الأخطاء عند الأطراف: اختبر 0 و12 و13 و64 و65 والقيم غير الصالحة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "100% coverage means the program has no bugs.",
+      "ar": "تغطية 100% تعني أن البرنامج بلا أخطاء."
+     },
+     "cause": {
+      "en": "A high number looks like proof.",
+      "ar": "الرقم العالي يبدو كالدليل."
+     },
+     "right": {
+      "en": "Coverage says the code was executed, not that results were checked. A test with no assertion also raises coverage.",
+      "ar": "تقول التغطية إن الشيفرة نُفّذت لا إن النتائج فُحصت. فالاختبار بلا تحقق يرفع التغطية أيضاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing the tests after the code and only for what the code already does.",
+      "ar": "كتابة الاختبارات بعد الشيفرة ولما تفعله الشيفرة فقط."
+     },
+     "cause": {
+      "en": "The author tests his own idea of the answer.",
+      "ar": "يختبر الكاتب فهمه هو للجواب."
+     },
+     "right": {
+      "en": "Derive tests from the requirement (black-box) and add white-box tests for uncovered branches.",
+      "ar": "اشتق الاختبارات من المتطلب (صندوق أسود) وأضف اختبارات صندوق أبيض للفروع غير المغطاة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Maintenance, refactoring and technical debt",
+    "ar": "الصيانة وإعادة الهيكلة والدين التقني"
+   },
+   "idea": [
+    {
+     "en": "A large part of a successful system's life and cost often comes after the first release, because users find faults, the world changes and new wishes appear. Maintenance is all the work done on software after delivery. Technical debt is a loan: a quick, messy solution saves time today, but you pay interest on it every time someone must work around it.",
+     "ar": "كثيراً ما يأتي جزء كبير من حياة النظام الناجح وكلفته بعد الإصدار الأول، لأن المستخدمين يجدون أعطالاً ويتغير العالم وتظهر رغبات جديدة. الصيانة (maintenance) هي كل عمل يُجرى على البرنامج بعد التسليم. والدين التقني (technical debt) كقرض: حل سريع فوضوي يوفّر وقتاً اليوم، لكنك تدفع عليه فائدة كلما اضطر أحد إلى الالتفاف حوله."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Four types of maintenance: corrective (fix a fault), adaptive (adjust to a new environment, such as a new operating system or law), perfective (add or improve features and speed), preventive (restructure to prevent future trouble). Refactoring is changing the internal structure of code without changing what it does, protected by tests that stay green. Typical smells that call for it: duplicated code, long method, magic numbers, a class doing several jobs.",
+     "ar": "أربعة أنواع صيانة: تصحيحية (corrective: إصلاح عطل)، وتكيفية (adaptive: التلاؤم مع بيئة جديدة كنظام تشغيل أو نظام قانوني جديد)، وتحسينية (perfective: إضافة خصائص أو تحسين السرعة)، ووقائية (preventive: إعادة هيكلة لمنع مشكلات مستقبلية). وإعادة الهيكلة (refactoring) هي تغيير البنية الداخلية للشيفرة دون تغيير ما تفعله، بحماية اختبارات تبقى خضراء. ومن علامات سوء الشيفرة (code smells) التي تستدعيها: شيفرة مكررة ودالة طويلة وأرقام سحرية وصنف يؤدي عدة مهام."
+    }
+   ],
+   "why": [
+    {
+     "en": "Because change is the normal state of software, code that is easy to read and change is worth more than code that is merely clever. Refactoring in small safe steps keeps debt from growing.",
+     "ar": "لأن التغيير هو الحال العادية للبرمجيات، فالشيفرة السهلة القراءة والتغيير أغلى من الشيفرة الذكية فقط. وإعادة الهيكلة بخطوات صغيرة آمنة تمنع تراكم الدين."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Classify each request: (1) the invoice total is wrong when the discount is 0; (2) the new tax law needs a new rate; (3) add a Spanish interface; (4) split a 400-line class before adding more features.",
+      "ar": "صنّف كل طلب: (1) إجمالي الفاتورة خاطئ حين يكون الخصم 0؛ (2) النظام الضريبي الجديد يحتاج نسبة جديدة؛ (3) إضافة واجهة بالإسبانية؛ (4) تقسيم صنف من 400 سطر قبل إضافة خصائص أخرى."
+     },
+     "steps": [
+      {
+       "en": "(1) A fault in existing behaviour: corrective.",
+       "ar": "(1) عطل في سلوك قائم: تصحيحية."
+      },
+      {
+       "en": "(2) The environment (the law) changed: adaptive.",
+       "ar": "(2) تغيرت البيئة (القانون): تكيفية."
+      },
+      {
+       "en": "(3) A new feature wanted by users: perfective.",
+       "ar": "(3) خاصية جديدة يريدها المستخدمون: تحسينية."
+      },
+      {
+       "en": "(4) Improves structure to prevent future problems: preventive.",
+       "ar": "(4) تحسين البنية لمنع مشكلات مستقبلية: وقائية."
+      }
+     ],
+     "ans": {
+      "en": "1 corrective, 2 adaptive, 3 perfective, 4 preventive.",
+      "ar": "1 تصحيحية، 2 تكيفية، 3 تحسينية، 4 وقائية."
+     }
+    },
+    {
+     "q": {
+      "en": "Refactor this method: it repeats numbers with no names and mixes summing and discount rules. Show before and after with the same results.",
+      "ar": "أعد هيكلة هذه الدالة: فيها أرقام بلا أسماء وتخلط الجمع مع قواعد الخصم. أظهر قبل وبعد بالنتائج نفسها."
+     },
+     "steps": [
+      {
+       "en": "Before: one method does the sum and the discount, with magic numbers 0.1, 0.05 and 100.\nstatic double total(double[] p, boolean vip) {\n  double s = 0;\n  for (int i = 0; i < p.length; i++) s = s + p[i];\n  if (vip) s = s - s * 0.1;\n  else if (s > 100) s = s - s * 0.05;\n  return s; }\n// main\ndouble[] c = {60, 50};\nSystem.out.println(total(c, false) + \" \" + total(c, true));\nOutput:\n104.5 99.0",
+       "ar": "قبل: دالة واحدة تجمع وتحسب الخصم بأرقام سحرية 0.1 و0.05 و100.\nstatic double total(double[] p, boolean vip) {\n  double s = 0;\n  for (int i = 0; i < p.length; i++) s = s + p[i];\n  if (vip) s = s - s * 0.1;\n  else if (s > 100) s = s - s * 0.05;\n  return s; }\n// main\ndouble[] c = {60, 50};\nSystem.out.println(total(c, false) + \" \" + total(c, true));\nالمخرجات:\n104.5 99.0"
+      },
+      {
+       "en": "After: named constants and two small methods; the same call gives the same result.\nstatic final double VIP = 0.10, BULK = 0.05, BULK_MIN = 100;\nstatic double sum(double[] p) { double s = 0; for (double x : p) s += x; return s; }\nstatic double rate(double s, boolean vip) {\n  return vip ? VIP : (s > BULK_MIN ? BULK : 0); }\nstatic double total(double[] p, boolean vip) {\n  double s = sum(p); return s - s * rate(s, vip); }\n// main\ndouble[] c = {60, 50};\nSystem.out.println(total(c, false) + \" \" + total(c, true));\nOutput:\n104.5 99.0",
+       "ar": "بعد: ثوابت مسمّاة ودالتان صغيرتان؛ والاستدعاء نفسه يعطي النتيجة نفسها.\nstatic final double VIP = 0.10, BULK = 0.05, BULK_MIN = 100;\nstatic double sum(double[] p) { double s = 0; for (double x : p) s += x; return s; }\nstatic double rate(double s, boolean vip) {\n  return vip ? VIP : (s > BULK_MIN ? BULK : 0); }\nstatic double total(double[] p, boolean vip) {\n  double s = sum(p); return s - s * rate(s, vip); }\n// main\ndouble[] c = {60, 50};\nSystem.out.println(total(c, false) + \" \" + total(c, true));\nالمخرجات:\n104.5 99.0"
+      },
+      {
+       "en": "The outputs match, so behaviour is preserved. A changed discount now needs one edit to one constant instead of a hunt through the code.",
+       "ar": "المخرجات متطابقة فالسلوك محفوظ. وتغيير الخصم يحتاج الآن تعديل ثابت واحد بدل البحث في الشيفرة."
+      }
+     ],
+     "ans": {
+      "en": "Same output 104.5 99.0 before and after; structure improved.",
+      "ar": "المخرجات نفسها 104.5 و99.0 قبل وبعد؛ والبنية تحسنت."
+     }
+    },
+    {
+     "q": {
+      "en": "A quick fix saves 2 days now but adds 0.5 day of extra work to every later change. After how many changes does the quick fix cost more than doing it properly?",
+      "ar": "حل سريع يوفّر يومين الآن لكنه يضيف نصف يوم عمل إضافي لكل تغيير لاحق. بعد كم تغييراً يصبح الحل السريع أغلى من فعله بشكل سليم؟"
+     },
+     "steps": [
+      {
+       "en": "Interest after n changes is 0.5 x n days.",
+       "ar": "الفائدة بعد n تغيير هي 0.5 × n يوماً."
+      },
+      {
+       "en": "Break-even when 0.5 n = 2, so n = 4.",
+       "ar": "نقطة التعادل عند 0.5 n = 2 أي n = 4."
+      },
+      {
+       "en": "After 5 changes the interest is 2.5 days, which is more than the 2 days saved.",
+       "ar": "بعد 5 تغييرات تصبح الفائدة 2.5 يوم وهي أكبر من اليومين الموفّرين."
+      },
+      {
+       "en": "If the code is expected to change many times, repay the debt early; if it is throw-away, the quick fix is fine.",
+       "ar": "إن كان متوقعاً أن تتغير الشيفرة مرات كثيرة فسدّد الدين مبكراً؛ وإن كانت مؤقتة فالحل السريع مقبول."
+      }
+     ],
+     "ans": {
+      "en": "Break-even at 4 changes; from the 5th the quick fix costs more.",
+      "ar": "التعادل عند 4 تغييرات؛ ومن الخامس يصبح الحل السريع أغلى."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Refactoring and adding a feature in the same step.",
+      "ar": "إعادة الهيكلة وإضافة خاصية في الخطوة نفسها."
+     },
+     "cause": {
+      "en": "It seems efficient to tidy while you are there.",
+      "ar": "يبدو من الكفاءة أن تنظّف وأنت هناك."
+     },
+     "right": {
+      "en": "If the tests fail you cannot tell which change broke them. Refactor first with tests green, then add the feature.",
+      "ar": "إن فشلت الاختبارات لا تعرف أي تغيير كسرها. أعد الهيكلة أولاً والاختبارات خضراء ثم أضف الخاصية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Refactoring code that has no tests.",
+      "ar": "إعادة هيكلة شيفرة بلا اختبارات."
+     },
+     "cause": {
+      "en": "The change looks harmless.",
+      "ar": "يبدو التغيير غير مؤذٍ."
+     },
+     "right": {
+      "en": "Without tests you cannot show that behaviour is preserved. Write a few tests of current behaviour first.",
+      "ar": "بلا اختبارات لا تثبت أن السلوك محفوظ. اكتب أولاً بعض اختبارات للسلوك الحالي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Maintenance means only fixing bugs.",
+      "ar": "الصيانة تعني إصلاح الأخطاء فقط."
+     },
+     "cause": {
+      "en": "The word suggests repair.",
+      "ar": "الكلمة توحي بالإصلاح."
+     },
+     "right": {
+      "en": "Fixing faults is only one of four types; in many systems the other three take a large share.",
+      "ar": "إصلاح الأعطال نوع واحد من أربعة؛ وفي أنظمة كثيرة تأخذ الأنواع الثلاثة الأخرى حصة كبيرة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Software metrics and estimation",
+    "ar": "مقاييس البرمجيات والتقدير"
+   },
+   "idea": [
+    {
+     "en": "A metric is a number that describes some property of software or of the process, so we can compare, plan and check. Estimation uses such numbers to predict effort before the work is done. Every estimate rests on assumptions, so we always say them out loud.",
+     "ar": "المقياس (metric) رقم يصف خاصية في البرنامج أو العملية لنقارن ونخطط ونتحقق. والتقدير يستخدم هذه الأرقام ليتنبأ بالجهد قبل إنجاز العمل. وكل تقدير يقوم على افتراضات، لذلك نذكرها دائماً بصوت عالٍ."
+    },
+    {
+     "en": "A metric is like the fuel gauge of a car: a number that saves you from guessing. A badly chosen gauge, such as counting lines of code, can point the wrong way.",
+     "ar": "المقياس مثل مؤشر الوقود في السيارة: رقم يغنيك عن التخمين. والمؤشر المختار بشكل سيئ، كعدّ أسطر الشيفرة، قد يدلّك على الاتجاه الخطأ."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Lines of code (LOC) is easy to count but misleading: the same feature takes different lines in different languages and styles, copied code inflates it, and it says nothing about quality or value. Function points measure size by what the user sees. In this made-up scheme the weights are: external input 4, external output 5, inquiry 4, internal file 10, external interface 7. Unadjusted size = sum of (count x weight).",
+     "ar": "عدد أسطر الشيفرة (LOC) سهل العد لكنه مضلل: الخاصية نفسها تأخذ أسطراً مختلفة بحسب اللغة والأسلوب، والنسخ يضخّمه، ولا يقول شيئاً عن الجودة أو القيمة. ونقاط الوظائف (function points) تقيس الحجم بما يراه المستخدم. وفي هذا المخطط المفترض الأوزان: مدخل خارجي 4، ومخرج خارجي 5، واستعلام 4، وملف داخلي 10، وواجهة خارجية 7. الحجم غير المعدّل = مجموع (العدد × الوزن)."
+    },
+    {
+     "en": "Cyclomatic complexity V(G) counts independent paths through a method: $V(G) = E - N + 2$, where E and N are the edges and nodes of its control-flow graph (one entry, one exit). Shortcut: V(G) = number of simple decisions + 1, where each if, loop, case, and each && or || counts one. V(G) is the size of a basis set of independent paths, so it is the number of tests for basis-path testing and an upper bound on the tests branch coverage needs.",
+     "ar": "التعقيد الدوري (cyclomatic complexity) V(G) يعدّ المسارات المستقلة في دالة: $V(G) = E - N + 2$ حيث E وN عدد الحواف والعقد في مخطط تدفق التحكم (مدخل واحد ومخرج واحد). واختصار: V(G) = عدد القرارات البسيطة + 1، ويحسب كل if وحلقة وcase وكل && أو || واحداً. وV(G) هو حجم مجموعة أساس من المسارات المستقلة، فهو عدد اختبارات اختبار مسار الأساس وحدّ أعلى لما تحتاجه تغطية الفروع."
+    },
+    {
+     "en": "Effort = size / productivity, where productivity is an assumed rate in size units per person-month; duration = effort / team size, if the work can be shared.",
+     "ar": "الجهد = الحجم ÷ الإنتاجية حيث الإنتاجية معدل مفترض بوحدات الحجم لكل شخص-شهر؛ والمدة = الجهد ÷ حجم الفريق إن أمكن توزيع العمل."
+    }
+   ],
+   "why": [
+    {
+     "en": "High V(G) means code that is harder to test and understand, so it is a warning sign. Estimates need a size measure and a productivity figure from your own past projects; a bare guess is not an estimate.",
+     "ar": "ارتفاع V(G) يعني شيفرة أصعب اختباراً وفهماً فهو علامة تحذير. وتحتاج التقديرات مقياس حجم ومعدل إنتاجية من مشاريعك السابقة؛ والتخمين المجرد ليس تقديراً."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Count function points (unadjusted) with the weights above for an appointment system with 6 inputs, 4 outputs, 3 inquiries, 3 internal files and 1 external interface. Then find effort at an assumed 8 function points per person-month and the duration for a team of 3.",
+      "ar": "احسب نقاط الوظائف (غير المعدّلة) بالأوزان أعلاه لنظام مواعيد فيه 6 مدخلات و4 مخرجات و3 استعلامات و3 ملفات داخلية وواجهة خارجية واحدة. ثم أوجد الجهد بمعدل مفترض 8 نقاط لكل شخص-شهر والمدة لفريق من 3."
+     },
+     "steps": [
+      {
+       "en": "Inputs: 6 x 4 = 24. Outputs: 4 x 5 = 20. Inquiries: 3 x 4 = 12.",
+       "ar": "المدخلات: 6 × 4 = 24. والمخرجات: 4 × 5 = 20. والاستعلامات: 3 × 4 = 12."
+      },
+      {
+       "en": "Files: 3 x 10 = 30. Interface: 1 x 7 = 7.",
+       "ar": "الملفات: 3 × 10 = 30. والواجهة: 1 × 7 = 7."
+      },
+      {
+       "en": "Total = 24 + 20 + 12 + 30 + 7 = 93 function points.",
+       "ar": "المجموع = 24 + 20 + 12 + 30 + 7 = 93 نقطة وظيفية."
+      },
+      {
+       "en": "Effort = 93 / 8 = 11.625 person-months.",
+       "ar": "الجهد = 93 ÷ 8 = 11.625 شخص-شهر."
+      },
+      {
+       "en": "Duration for 3 people = 11.625 / 3 = 3.875, about 3.9 months. Assumption: the work divides evenly, which is rarely exactly true.",
+       "ar": "المدة لثلاثة أشخاص = 11.625 ÷ 3 = 3.875 أي نحو 3.9 شهر. الافتراض: يتوزع العمل بالتساوي وهذا نادراً ما يتحقق تماماً."
+      }
+     ],
+     "ans": {
+      "en": "93 FP, 11.625 person-months, about 3.9 months.",
+      "ar": "93 نقطة وظيفية و11.625 شخص-شهر ونحو 3.9 شهر."
+     }
+    },
+    {
+     "q": {
+      "en": "Compute V(G) for the method grade below from its graph and by the shortcut, then give a test for each independent path.",
+      "ar": "احسب V(G) للدالة grade أدناه من مخططها وبالاختصار ثم أعطِ اختباراً لكل مسار مستقل."
+     },
+     "steps": [
+      {
+       "en": "The method has three simple conditions: s < 0, s > 100 and s >= 50.\nstatic String grade(int s) {\n  if (s < 0 || s > 100) return \"bad\";\n  if (s >= 50) return \"pass\";\n  return \"fail\"; }\n// main\nfor (int s : new int[]{-1, 101, 70, 20})\n  System.out.print(grade(s) + \" \");\nOutput:\nbad bad pass fail",
+       "ar": "للدالة ثلاثة شروط بسيطة: s < 0 وs > 100 وs >= 50.\nstatic String grade(int s) {\n  if (s < 0 || s > 100) return \"bad\";\n  if (s >= 50) return \"pass\";\n  return \"fail\"; }\n// main\nfor (int s : new int[]{-1, 101, 70, 20})\n  System.out.print(grade(s) + \" \");\nالمخرجات:\nbad bad pass fail"
+      },
+      {
+       "en": "Graph: nodes 1 (s<0), 2 (s>100), 3 (s>=50), 4 return bad, 5 return pass, 6 return fail, 7 exit: N = 7.",
+       "ar": "المخطط: العقد 1 ‏(s<0) و2 ‏(s>100) و3 ‏(s>=50) و4 ‏return bad و5 ‏return pass و6 ‏return fail و7 الخروج: أي N = 7."
+      },
+      {
+       "en": "Edges: 1-2, 1-4, 2-3, 2-4, 3-5, 3-6, 4-7, 5-7, 6-7: E = 9.",
+       "ar": "الحواف: 1-2 و1-4 و2-3 و2-4 و3-5 و3-6 و4-7 و5-7 و6-7: أي E = 9."
+      },
+      {
+       "en": "$V(G) = E - N + 2 = 9 - 7 + 2 = 4$. Shortcut: 3 conditions + 1 = 4. They agree.",
+       "ar": "$V(G) = E - N + 2 = 9 - 7 + 2 = 4$. والاختصار: 3 شروط + 1 = 4. فهما متفقان."
+      },
+      {
+       "en": "Four independent paths need four tests: -1 (bad by the first condition), 101 (bad by the second), 70 (pass), 20 (fail). The run confirms the outputs.",
+       "ar": "أربعة مسارات مستقلة تحتاج أربعة اختبارات: ‏-1 (bad بالشرط الأول) و101 (bad بالثاني) و70 (pass) و20 (fail). والتشغيل يؤكد المخرجات."
+      }
+     ],
+     "ans": {
+      "en": "V(G) = 4; tests -1, 101, 70, 20.",
+      "ar": "V(G) = 4؛ والاختبارات: ‏-1 و101 و70 و20."
+     }
+    },
+    {
+     "q": {
+      "en": "A control-flow graph has 7 nodes and 8 edges: an if with two branches that rejoin, then a while loop. Find V(G) and check it by counting decisions.",
+      "ar": "مخطط تدفق تحكم فيه 7 عقد و8 حواف: if بفرعين يلتقيان ثم حلقة while. أوجد V(G) وتحقق بعدّ القرارات."
+     },
+     "steps": [
+      {
+       "en": "One graph that fits: nodes 1 (if test), 2 (then part), 3 (else part), 4 (while test), 5 (loop body), 6 (statement after the loop), 7 (exit). Edges: 1-2, 1-3, 2-4, 3-4, 4-5, 5-4, 4-6, 6-7, so E = 8.",
+       "ar": "رسم يوافق ذلك: العقد 1 (اختبار if) و2 (جزء then) و3 (جزء else) و4 (اختبار while) و5 (جسم الحلقة) و6 (عبارة بعد الحلقة) و7 (الخروج). الحواف: 1-2 و1-3 و2-4 و3-4 و4-5 و5-4 و4-6 و6-7 أي E = 8."
+      },
+      {
+       "en": "$V(G) = E - N + 2 = 8 - 7 + 2 = 3$.",
+       "ar": "نعوّض في القانون فنجد $V(G) = E - N + 2 = 8 - 7 + 2 = 3$."
+      },
+      {
+       "en": "Decisions: one if and one while, which is 2 conditions.",
+       "ar": "القرارات: if واحدة وwhile واحدة أي شرطان."
+      },
+      {
+       "en": "Shortcut: 2 + 1 = 3, which matches.",
+       "ar": "الاختصار: 2 + 1 = 3 وهو مطابق."
+      },
+      {
+       "en": "So three independent paths need three tests. Branch coverage itself may be reached with fewer, never with more than V(G).",
+       "ar": "إذن ثلاثة مسارات مستقلة تحتاج ثلاثة اختبارات. وقد تتحقق تغطية الفروع بعدد أقل، ولا تحتاج أكثر من V(G)."
+      }
+     ],
+     "ans": {
+      "en": "V(G) = 3: three tests for the basis paths.",
+      "ar": "V(G) = 3 أي ثلاثة اختبارات لمسارات الأساس."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A programmer who writes more lines is more productive.",
+      "ar": "المبرمج الذي يكتب أسطراً أكثر هو الأكثر إنتاجية."
+     },
+     "cause": {
+      "en": "Lines are easy to count so they feel objective.",
+      "ar": "الأسطر سهلة العد فتبدو موضوعية."
+     },
+     "right": {
+      "en": "A good solution is often shorter. Count delivered, tested features, not lines.",
+      "ar": "الحل الجيد غالباً أقصر. عُدّ الخصائص المسلَّمة والمختبرة لا الأسطر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using V(G) = E + N - 2.",
+      "ar": "استخدام V(G) = E + N - 2."
+     },
+     "cause": {
+      "en": "Mixing the sign of the formula.",
+      "ar": "اختلاط إشارة المعادلة."
+     },
+     "right": {
+      "en": "It is E - N + 2. Check with a single if-else: nodes 4, edges 4 gives 2, matching 1 condition + 1.",
+      "ar": "هي E - N + 2. تحقق بحالة if-else واحدة: عقد 4 وحواف 4 تعطي 2 وهو يطابق شرطاً واحداً + 1."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Doubling the team always halves the duration.",
+      "ar": "مضاعفة الفريق تنصّف المدة دائماً."
+     },
+     "cause": {
+      "en": "The arithmetic effort / people suggests it.",
+      "ar": "الحساب جهد ÷ أشخاص يوحي بذلك."
+     },
+     "right": {
+      "en": "Only if the work splits perfectly. New people need time to learn and add communication, so the real reduction is smaller.",
+      "ar": "فقط إن تقسم العمل تماماً. الأشخاص الجدد يحتاجون وقتاً للتعلم ويزيدون التواصل فيكون التقليل الفعلي أقل."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Agile and Scrum in practice",
+    "ar": "المنهج المرن وسكرم في التطبيق"
+   },
+   "idea": [
+    {
+     "en": "Agile is a way of working: deliver a small working piece every one to four weeks, show it to the customer, learn, and adjust the plan. Scrum is one popular agile framework with fixed roles, fixed-length cycles and a few meetings. Think of cooking a meal course by course and asking the guests after each one, instead of cooking everything and hoping they like it.",
+     "ar": "المرن (agile) طريقة عمل: تسلّم قطعة صغيرة تعمل كل أسبوع إلى أربعة أسابيع، وتعرضها على العميل، وتتعلم، وتعدّل الخطة. وسكرم (Scrum) إطار مرن شائع بأدوار ثابتة ودورات بطول ثابت واجتماعات قليلة. تخيل طبخ وجبة طبقاً طبقاً وسؤال الضيوف بعد كل طبق، بدل طبخ كل شيء والأمل أن يعجبهم."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Roles: Product Owner (decides what is most valuable and orders the backlog), Scrum Master (helps the team follow the process and removes obstacles), Developers (build the product). Events: Sprint (fixed cycle, often 2 weeks), Sprint Planning, Daily Scrum (15 minutes), Sprint Review (show the product), Sprint Retrospective (improve the way of working). Artifacts: Product Backlog (ordered list of everything wanted), Sprint Backlog (items chosen for this sprint), Increment (the working result).",
+     "ar": "الأدوار: مالك المنتج (Product Owner: يقرر الأعلى قيمة ويرتب قائمة المنتج)، وسكرم ماستر (Scrum Master: يساعد الفريق على اتباع العملية ويزيل العوائق)، والمطورون (Developers: يبنون المنتج). الأحداث: السبرنت (Sprint: دورة ثابتة غالباً أسبوعان)، وتخطيط السبرنت، والاجتماع اليومي (15 دقيقة)، ومراجعة السبرنت (عرض المنتج)، والاجتماع الاستعادي (Retrospective: تحسين طريقة العمل). والمخرجات: قائمة المنتج (Product Backlog: كل المطلوب مرتباً)، وقائمة السبرنت (Sprint Backlog: العناصر المختارة لهذا السبرنت)، والزيادة (Increment: الناتج العامل)."
+    },
+    {
+     "en": "Story points estimate the relative size of a backlog item. Velocity = story points completed in one sprint. A forecast uses the average of recent velocities: sprints needed = remaining points / average velocity, rounded up. A burndown chart plots remaining work against days; the ideal line falls by (total points / days) each day, and an actual line above it means behind plan.",
+     "ar": "نقاط القصة (story points) تقدّر الحجم النسبي لعنصر في القائمة. والسرعة (velocity) = نقاط القصص المنجزة في سبرنت واحد. ويستخدم التوقع متوسط السرعات الحديثة: عدد السبرنتات = النقاط المتبقية ÷ متوسط السرعة مقرّباً إلى الأعلى. ومخطط الاحتراق (burndown) يرسم العمل المتبقي مقابل الأيام؛ ويهبط الخط المثالي بمقدار (إجمالي النقاط ÷ الأيام) كل يوم، وخط فعلي أعلى منه يعني تأخراً عن الخطة."
+    }
+   ],
+   "why": [
+    {
+     "en": "Short loops with real feedback find misunderstandings in weeks instead of months. Velocity is for planning by the team itself, not for comparing teams or judging people.",
+     "ar": "الدورات القصيرة بتغذية راجعة حقيقية تكشف سوء الفهم خلال أسابيع لا أشهر. والسرعة للتخطيط داخل الفريق نفسه لا لمقارنة الفرق أو الحكم على الأشخاص."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Last three sprints delivered 20, 24 and 22 points. The backlog has 154 points left. Forecast the number of sprints and the calendar time for 2-week sprints, and give the best and worst case.",
+      "ar": "حقق الفريق في آخر ثلاثة سبرنتات 20 و24 و22 نقطة. وتبقى في القائمة 154 نقطة. توقّع عدد السبرنتات والزمن بأسابيع لسبرنتات من أسبوعين، مع أفضل حالة وأسوأ حالة."
+     },
+     "steps": [
+      {
+       "en": "Average velocity = (20 + 24 + 22) / 3 = 66 / 3 = 22 points per sprint.",
+       "ar": "متوسط السرعة = (20 + 24 + 22) ÷ 3 = 66 ÷ 3 = 22 نقطة لكل سبرنت."
+      },
+      {
+       "en": "Sprints = 154 / 22 = 7 exactly. Time = 7 x 2 = 14 weeks.",
+       "ar": "السبرنتات = 154 ÷ 22 = 7 بالضبط. والزمن = 7 × 2 = 14 أسبوعاً."
+      },
+      {
+       "en": "Best case uses the highest velocity 24: 154 / 24 = 6.42, rounded up to 7 sprints.",
+       "ar": "أفضل حالة بأعلى سرعة 24: ‏154 ÷ 24 = 6.42 مقرّبة إلى 7 سبرنتات."
+      },
+      {
+       "en": "Worst case uses the lowest velocity 20: 154 / 20 = 7.7, rounded up to 8 sprints, which is 16 weeks.",
+       "ar": "أسوأ حالة بأدنى سرعة 20: ‏154 ÷ 20 = 7.7 مقرّبة إلى 8 سبرنتات أي 16 أسبوعاً."
+      },
+      {
+       "en": "Report the forecast as a range: 7 to 8 sprints (14 to 16 weeks).",
+       "ar": "نعرض التوقع نطاقاً: من 7 إلى 8 سبرنتات (14 إلى 16 أسبوعاً)."
+      }
+     ],
+     "ans": {
+      "en": "7 sprints (14 weeks) expected; range 7 to 8 sprints.",
+      "ar": "المتوقع 7 سبرنتات (14 أسبوعاً)؛ والنطاق من 7 إلى 8 سبرنتات."
+     }
+    },
+    {
+     "q": {
+      "en": "Sprint planning: average velocity is 22. The top of the backlog is 8, 5, 5, 3, 3, 2 points in order. Choose the items. Then a 10-day sprint starts with 60 points; at the end of day 4, 41 remain. Is the team behind?",
+      "ar": "تخطيط السبرنت: متوسط السرعة 22. وأعلى القائمة بالترتيب 8 و5 و5 و3 و3 و2 نقطة. اختر العناصر. ثم يبدأ سبرنت من 10 أيام بـ 60 نقطة؛ وفي نهاية اليوم 4 بقي 41. هل الفريق متأخر؟"
+     },
+     "steps": [
+      {
+       "en": "Add items in order while the total stays at most 22: 8, 13, 18, 21. The next item would make 24, which is above 22.",
+       "ar": "نضيف العناصر بالترتيب ما دام المجموع لا يتجاوز 22: ‏8 ثم 13 ثم 18 ثم 21. والعنصر التالي يجعله 24 وهو فوق 22."
+      },
+      {
+       "en": "Commit to the first four items, 21 points. The Product Owner keeps the order; the team does not skip items.",
+       "ar": "نلتزم بالعناصر الأربعة الأولى أي 21 نقطة. ويبقى الترتيب لمالك المنتج ولا يتخطى الفريق عناصر."
+      },
+      {
+       "en": "Ideal burn = 60 / 10 = 6 points per day. Ideal remaining after day 4 = 60 - 4 x 6 = 36.",
+       "ar": "الاحتراق المثالي = 60 ÷ 10 = 6 نقاط يومياً. والمتبقي المثالي بعد اليوم 4 = 60 - 4 × 6 = 36."
+      },
+      {
+       "en": "Actual remaining is 41, which is 41 - 36 = 5 points above the ideal line, so the team is behind.",
+       "ar": "المتبقي الفعلي 41 أي أعلى من الخط المثالي بـ 41 - 36 = 5 نقاط، فالفريق متأخر."
+      },
+      {
+       "en": "To finish on day 10 it must now burn 41 / 6 = 6.83 points per day, more than the planned 6.",
+       "ar": "ولينتهي في اليوم 10 يجب أن يحرق الآن 41 ÷ 6 = 6.83 نقطة يومياً أكثر من 6 المخططة."
+      }
+     ],
+     "ans": {
+      "en": "Commit 21 points; behind by 5 points, needing 6.83 points per day.",
+      "ar": "نلتزم بـ 21 نقطة؛ متأخر 5 نقاط ويحتاج 6.83 نقطة يومياً."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "The Scrum Master is the team's boss.",
+      "ar": "سكرم ماستر هو رئيس الفريق."
+     },
+     "cause": {
+      "en": "The word master suggests authority.",
+      "ar": "كلمة master توحي بالسلطة."
+     },
+     "right": {
+      "en": "The Scrum Master serves the team: coaches the process and removes obstacles. The team decides how to do the work.",
+      "ar": "يخدم سكرم ماستر الفريق: يدرّب على العملية ويزيل العوائق. والفريق يقرر كيف ينفذ العمل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Velocity of 30 in team A and 20 in team B means A is better.",
+      "ar": "سرعة 30 في الفريق A و20 في B تعني أن A أفضل."
+     },
+     "cause": {
+      "en": "Higher numbers feel like better results.",
+      "ar": "الأرقام الأعلى تبدو نتائج أفضل."
+     },
+     "right": {
+      "en": "Points are relative to each team's own scale. Compare a team only with its own past velocity.",
+      "ar": "النقاط نسبية لمقياس كل فريق. قارن الفريق بسرعته السابقة فقط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Changing the sprint backlog every day when the customer has new ideas.",
+      "ar": "تغيير قائمة السبرنت كل يوم عند أفكار جديدة من العميل."
+     },
+     "cause": {
+      "en": "Agile means welcoming change.",
+      "ar": "المرن يعني الترحيب بالتغيير."
+     },
+     "right": {
+      "en": "New ideas go into the Product Backlog and enter at the next sprint planning. The running sprint keeps its goal.",
+      "ar": "تدخل الأفكار الجديدة قائمة المنتج وتؤخذ في تخطيط السبرنت التالي. ويحافظ السبرنت الجاري على هدفه."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Quality, security, ethics, documentation and a mini case study",
+    "ar": "الجودة والأمن والأخلاقيات والتوثيق ودراسة حالة مصغّرة"
+   },
+   "idea": [
+    {
+     "en": "Quality means the software does what users need, reliably, and can be changed. Quality is built in by reviews, tests and good habits all the way through, not added at the end. Security means protecting data and functions from people who should not have them. Ethics means the professional duties of an engineer whose work affects other people.",
+     "ar": "الجودة (quality) أن يفعل البرنامج ما يحتاجه المستخدمون بموثوقية وأن يمكن تغييره. وتُبنى الجودة بالمراجعات والاختبارات والعادات الجيدة طوال الطريق لا بإضافتها في النهاية. والأمن (security) حماية البيانات والوظائف ممن لا يحق لهم الوصول. والأخلاقيات (ethics) هي واجبات المهندس المهنية حين يؤثر عمله في الآخرين."
+    },
+    {
+     "en": "Think of a car's seat belt: it is designed in from the start, not added after the crash. Quality and security work the same way.",
+     "ar": "فكّر في حزام الأمان في السيارة: يُصمَّم مع السيارة منذ البداية لا بعد وقوع الحادث. والجودة والأمن يعملان بالطريقة نفسها."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Defect density = defects found / size in KLOC (thousand lines of code). Defect removal efficiency = defects found before release / (defects found before release + defects found after release). Security basics: least privilege (each user and program gets only the access the job needs), validate every input, never store passwords in plain text, and keep secrets out of the code. Privacy by design: collect only the data you need, protect it, and delete it when it is no longer needed.",
+     "ar": "كثافة العيوب (defect density) = العيوب المكتشفة ÷ الحجم بالألف سطر (KLOC). وكفاءة إزالة العيوب = العيوب المكتشفة قبل الإصدار ÷ (العيوب قبل الإصدار + العيوب بعده). أساسيات الأمن: أقل امتياز (least privilege: يحصل كل مستخدم وبرنامج على الوصول الذي يحتاجه عمله فقط)، والتحقق من كل مدخل، وعدم تخزين كلمات المرور نصاً صريحاً، وإبقاء الأسرار خارج الشيفرة. والخصوصية بالتصميم (privacy by design): اجمع البيانات اللازمة فقط واحمها واحذفها حين تنتهي الحاجة."
+    },
+    {
+     "en": "Ethics in practice: be honest about progress and risks, respect confidentiality, work only within your competence and say so otherwise, protect the public from harm, and respect licences and copyright. Documentation: keep just enough, kept current and stored with the code: requirements specification, design notes, test plan, user guide, README, and a change log.",
+     "ar": "الأخلاقيات في الممارسة: كن صادقاً في التقدم والمخاطر، واحترم السرية، واعمل ضمن كفاءتك وصرّح بغير ذلك، واحمِ الجمهور من الضرر، واحترم التراخيص وحقوق النشر. والتوثيق: القدر الكافي فقط محدَّثاً ومحفوظاً مع الشيفرة: مواصفات المتطلبات وملاحظات التصميم وخطة الاختبار ودليل المستخدم وملف README وسجل التغييرات."
+    }
+   ],
+   "why": [
+    {
+     "en": "A defect found in review costs a conversation; the same defect found by users costs trust, data and money. Security and privacy failures harm real people, which is why they are engineering duties, not optional extras.",
+     "ar": "عيب يُكتشف في المراجعة يكلّف حواراً؛ والعيب نفسه حين يكتشفه المستخدمون يكلّف الثقة والبيانات والمال. وإخفاقات الأمن والخصوصية تؤذي أشخاصاً حقيقيين لذلك هي واجبات هندسية لا إضافات اختيارية."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 12 KLOC system had 18 defects found before release and 6 found in the first months after release. Compute the defect density before release, the density after release and the defect removal efficiency. Then apply least privilege to three roles.",
+      "ar": "نظام حجمه 12 KLOC وُجد فيه 18 عيباً قبل الإصدار و6 عيوب في الأشهر الأولى بعده. احسب كثافة العيوب قبل الإصدار وبعده وكفاءة إزالة العيوب. ثم طبّق أقل امتياز على ثلاثة أدوار."
+     },
+     "steps": [
+      {
+       "en": "Before release: 18 / 12 = 1.5 defects per KLOC.",
+       "ar": "قبل الإصدار: ‏18 ÷ 12 = 1.5 عيب لكل KLOC."
+      },
+      {
+       "en": "After release: 6 / 12 = 0.5 defects per KLOC.",
+       "ar": "بعد الإصدار: ‏6 ÷ 12 = 0.5 عيب لكل KLOC."
+      },
+      {
+       "en": "Defect removal efficiency = 18 / (18 + 6) = 18 / 24 = 0.75, which is 75%.",
+       "ar": "كفاءة إزالة العيوب = 18 ÷ (18 + 6) = 18 ÷ 24 = 0.75 أي 75%."
+      },
+      {
+       "en": "Least privilege: the patient reads and cancels only own appointments; the receptionist reads and edits all appointments and phone numbers but cannot open medical notes; the doctor reads medical notes of own patients only.",
+       "ar": "أقل امتياز: يقرأ المريض ويلغي مواعيده فقط؛ وتقرأ موظفة الاستقبال كل المواعيد وأرقام الهواتف وتعدّلها لكنها لا تفتح الملاحظات الطبية؛ ويقرأ الطبيب الملاحظات الطبية لمرضاه فقط."
+      }
+     ],
+     "ans": {
+      "en": "1.5 and 0.5 defects per KLOC; 75% removal efficiency; each role gets only needed access.",
+      "ar": "1.5 و0.5 عيب لكل KLOC؛ وكفاءة إزالة 75%؛ ولكل دور الوصول اللازم فقط."
+     }
+    },
+    {
+     "q": {
+      "en": "Mini case study, part 1: an online appointment system for a small clinic ('ClinicBook'). Write its requirements, a user story with criteria, and the main design decisions.",
+      "ar": "دراسة حالة مصغّرة، الجزء 1: نظام مواعيد عبر الإنترنت لعيادة صغيرة ('ClinicBook'). اكتب متطلباته وقصة مستخدم بمعاييرها وأهم قرارات التصميم."
+     },
+     "steps": [
+      {
+       "en": "Requirements. FR1: a patient books a free slot between 08:00 and 16:00. FR2: a slot holds at most one patient. FR3: a patient cancels at least 2 hours before the slot. FR4: the system sends an SMS confirmation. NFR1: booking answers within 3 seconds. NFR2: only the receptionist sees phone numbers.",
+       "ar": "المتطلبات. FR1: يحجز المريض موعداً شاغراً بين 08:00 و16:00. FR2: لا يحمل الموعد أكثر من مريض واحد. FR3: يلغي المريض قبل الموعد بساعتين على الأقل. FR4: يرسل النظام رسالة تأكيد نصية. NFR1: يستجيب الحجز خلال 3 ثوانٍ. NFR2: لا يرى أرقام الهواتف إلا موظف الاستقبال."
+      },
+      {
+       "en": "Story: As a patient, I want to book a free slot, so that I do not queue at the clinic. Criteria: Given slot 09:00 is free, when I book it, then it is mine and I get an SMS. Given slot 09:00 is taken, when I book it, then I see a message and the slot list.",
+       "ar": "القصة: بصفتي مريضاً أريد حجز موعد شاغر لكي لا أنتظر في العيادة. المعايير: بافتراض أن موعد 09:00 شاغر عندما أحجزه فإنه يصبح لي وتصلني رسالة. وبافتراض أنه مأخوذ عندما أحجزه فتظهر رسالة وقائمة المواعيد."
+      },
+      {
+       "en": "Model: actors Patient and Receptionist; use cases Book, Cancel, View schedule; classes Patient, Appointment, Slot; Patient 1 to 0..* Appointment, Slot 1 to 0..1 Appointment.",
+       "ar": "النموذج: الممثلان المريض وموظف الاستقبال؛ وحالات الاستخدام: حجز وإلغاء وعرض الجدول؛ والأصناف Patient وAppointment وSlot؛ ‏Patient بـ 1 إلى 0..* Appointment، وSlot بـ 1 إلى 0..1 Appointment."
+      },
+      {
+       "en": "Architecture: three layers (web pages, booking rules, storage). The rules FR1 to FR3 live only in the booking layer; the SMS sender is behind an interface so it can be swapped (Strategy).",
+       "ar": "المعمارية: ثلاث طبقات (صفحات الويب، وقواعد الحجز، والتخزين). وتوجد قواعد FR1 إلى FR3 في طبقة الحجز فقط؛ ومرسل الرسائل خلف واجهة ليمكن تبديله (Strategy)."
+      },
+      {
+       "en": "Process: two-week sprints in Scrum, with Book first because it has the highest benefit.",
+       "ar": "العملية: سبرنتات من أسبوعين بسكرم، ويأتي الحجز أولاً لأن فائدته الأعلى."
+      }
+     ],
+     "ans": {
+      "en": "Six requirements (four functional, two non-functional), one story with two criteria, a small model and a layered design.",
+      "ar": "ستة متطلبات (أربعة وظيفية واثنان غير وظيفيين)، وقصة بمعيارين، ونموذج صغير، وتصميم طبقي."
+     }
+    },
+    {
+     "q": {
+      "en": "Mini case study, part 2: code the booking rules and tests from the requirements, run them, and trace each test to a requirement.",
+      "ar": "دراسة الحالة، الجزء 2: اكتب شيفرة قواعد الحجز واختباراتها من المتطلبات ونفّذها واربط كل اختبار بمتطلب."
+     },
+     "steps": [
+      {
+       "en": "FR1 and FR2: book(hour, name) accepts hours 8 to 16 and one patient per hour. Tests: 9 free, 9 again, 7 and 16.\nstatic Map<Integer, String> slots = new HashMap<>();\nstatic boolean book(int h, String p) {\n  if (h < 8 || h > 16 || slots.containsKey(h)) return false;\n  slots.put(h, p); return true; }\n// main\nSystem.out.println(book(9, \"Ali\") + \" \" + book(9, \"Sara\") + \" \"\n  + book(7, \"Omar\") + \" \" + book(16, \"Huda\"));\nOutput:\ntrue false false true",
+       "ar": "FR1 وFR2: الدالة book(hour, name) تقبل الساعات من 8 إلى 16 ومريضاً واحداً للساعة. الاختبارات: 9 شاغرة، و9 ثانية، و7 و16.\nstatic Map<Integer, String> slots = new HashMap<>();\nstatic boolean book(int h, String p) {\n  if (h < 8 || h > 16 || slots.containsKey(h)) return false;\n  slots.put(h, p); return true; }\n// main\nSystem.out.println(book(9, \"Ali\") + \" \" + book(9, \"Sara\") + \" \"\n  + book(7, \"Omar\") + \" \" + book(16, \"Huda\"));\nالمخرجات:\ntrue false false true"
+      },
+      {
+       "en": "FR3: cancel(hour, now) refuses when fewer than 2 hours remain or nothing is booked there.\nstatic Map<Integer, String> slots = new HashMap<>();\nstatic boolean cancel(int h, int now) {\n  if (!slots.containsKey(h) || h - now < 2) return false;\n  slots.remove(h); return true; }\n// main\nslots.put(9, \"Ali\"); slots.put(16, \"Huda\");\nSystem.out.println(cancel(9, 6) + \" \" + cancel(9, 6) + \" \" + cancel(16, 15));\nOutput:\ntrue false false",
+       "ar": "FR3: الدالة cancel(hour, now) ترفض إن بقي أقل من ساعتين أو لم يوجد حجز.\nstatic Map<Integer, String> slots = new HashMap<>();\nstatic boolean cancel(int h, int now) {\n  if (!slots.containsKey(h) || h - now < 2) return false;\n  slots.remove(h); return true; }\n// main\nslots.put(9, \"Ali\"); slots.put(16, \"Huda\");\nSystem.out.println(cancel(9, 6) + \" \" + cancel(9, 6) + \" \" + cancel(16, 15));\nالمخرجات:\ntrue false false"
+      },
+      {
+       "en": "Traceability: tests 1 (9 free, true) and 4 (16, true) trace to FR1; test 2 (9 again, false) to FR2; test 3 (7, false) to FR1 boundary; cancel at 3 hours before (true) to FR3; cancel again (false) to FR3 and FR2 state; cancel 1 hour before (false) to FR3.",
+       "ar": "التتبع: الاختباران 1 ‏(9 شاغرة، true) و4 ‏(16، true) إلى FR1؛ والاختبار 2 ‏(9 ثانية، false) إلى FR2؛ والاختبار 3 ‏(7، false) إلى حد FR1؛ والإلغاء قبل 3 ساعات (true) إلى FR3؛ والإلغاء ثانية (false) إلى FR3 وحالة FR2؛ والإلغاء قبل ساعة (false) إلى FR3."
+      },
+      {
+       "en": "All seven results are as predicted: true false false true, then true false false. NFR1 and NFR2 need other tests, a timing test and a role test, which are not shown here.",
+       "ar": "جاءت النتائج السبع كما هو متوقع: true false false true ثم true false false. ويحتاج NFR1 وNFR2 اختبارات أخرى: اختبار زمن واختبار أدوار، ولم تُعرض هنا."
+      }
+     ],
+     "ans": {
+      "en": "Seven tests, all traced to requirements; outputs match the predictions.",
+      "ar": "سبعة اختبارات مرتبطة بالمتطلبات؛ والمخرجات تطابق المتوقع."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Testing and quality assurance are the same job done at the end.",
+      "ar": "الاختبار وضمان الجودة عمل واحد يؤدى في النهاية."
+     },
+     "cause": {
+      "en": "Both words are linked to finding faults.",
+      "ar": "الكلمتان ترتبطان باكتشاف الأعطال."
+     },
+     "right": {
+      "en": "Quality assurance improves the whole process (reviews, standards, habits); testing is one activity inside it.",
+      "ar": "ضمان الجودة يحسّن العملية كلها (مراجعات ومعايير وعادات)؛ والاختبار نشاط واحد داخله."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Giving every user admin rights to avoid permission problems.",
+      "ar": "منح كل مستخدم صلاحية مدير لتجنب مشكلات الأذونات."
+     },
+     "cause": {
+      "en": "It is the quickest way to stop access errors.",
+      "ar": "هي أسرع طريقة لإيقاف أخطاء الوصول."
+     },
+     "right": {
+      "en": "A mistake or a stolen account then reaches everything. Give the least access the job needs.",
+      "ar": "فيصل الخطأ أو الحساب المسروق إلى كل شيء. أعطِ أقل وصول يحتاجه العمل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing all documents after the project ends.",
+      "ar": "كتابة كل الوثائق بعد انتهاء المشروع."
+     },
+     "cause": {
+      "en": "Documentation feels like a final chore.",
+      "ar": "التوثيق يبدو مهمة أخيرة."
+     },
+     "right": {
+      "en": "By then details are forgotten. Write short documents as you go and keep them with the code.",
+      "ar": "تكون التفاصيل قد نُسيت. اكتب وثائق قصيرة أثناء العمل واحفظها مع الشيفرة."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "A student club wants a small app, but nobody is sure what members will actually use. Which process model fits best, and why?",
+    "ar": "نادٍ طلابي يريد تطبيقاً صغيراً ولا أحد متأكد مما سيستخدمه الأعضاء فعلاً. أي نموذج عملية يناسب أكثر ولماذا؟"
+   },
+   "ans": {
+    "en": "Agile, starting with a quick prototype.",
+    "ar": "المرن، بادئاً بنموذج أولي سريع."
+   },
+   "sol": [
+    {
+     "en": "The main risk is not knowing the need, not technical difficulty.",
+     "ar": "الخطر الرئيسي هو عدم معرفة الحاجة لا صعوبة تقنية."
+    },
+    {
+     "en": "A prototype and short loops let members react early, so wrong ideas are dropped cheaply.",
+     "ar": "النموذج الأولي والدورات القصيرة يتيحان للأعضاء التفاعل مبكراً فتُترك الأفكار الخاطئة بتكلفة قليلة."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "Classify each as functional (F) or non-functional (N): (a) the system lets a user reset a password; (b) pages load in under 2 seconds; (c) the system shall encrypt stored passwords; (d) the doctor can print a day list.",
+    "ar": "صنّف كلاً منها وظيفياً (F) أو غير وظيفي (N): (أ) يتيح النظام للمستخدم إعادة تعيين كلمة المرور؛ (ب) تُحمَّل الصفحات في أقل من ثانيتين؛ (ج) يشفّر النظام كلمات المرور المخزنة؛ (د) يستطيع الطبيب طباعة قائمة اليوم."
+   },
+   "ans": {
+    "en": "a F, b N, c N, d F",
+    "ar": "أ F، ب N، ج N، د F"
+   },
+   "sol": [
+    {
+     "en": "(a) and (d) are things a user does with the system: functional.",
+     "ar": "(أ) و(د) أشياء يفعلها المستخدم بالنظام: وظيفية."
+    },
+    {
+     "en": "(b) is a performance target and (c) is a security constraint: non-functional.",
+     "ar": "(ب) هدف أداء و(ج) قيد أمني: غير وظيفيان."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "A class diagram has Doctor with multiplicity 1 at one end and Appointment with 0..* at the other end. True or false: (a) a doctor may have no appointments; (b) an appointment may belong to two doctors.",
+    "ar": "في مخطط أصناف: Doctor بتعدد 1 عند طرف وAppointment بتعدد 0..* عند الطرف الآخر. صح أم خطأ: (أ) قد لا يكون للطبيب أي موعد؛ (ب) قد يخص الموعد طبيبين."
+   },
+   "ans": {
+    "en": "(a) true, (b) false.",
+    "ar": "(أ) صحيح، (ب) خطأ."
+   },
+   "sol": [
+    {
+     "en": "The number at the Appointment end says how many appointments link to one doctor: 0 or more, so (a) is true.",
+     "ar": "الرقم عند طرف Appointment يبين كم موعداً يرتبط بطبيب واحد: صفر أو أكثر فـ(أ) صحيح."
+    },
+    {
+     "en": "The number at the Doctor end is 1: each appointment has exactly one doctor, so (b) is false.",
+     "ar": "الرقم عند طرف Doctor هو 1: لكل موعد طبيب واحد بالضبط فـ(ب) خطأ."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "A class Utils has the methods sendEmail, calculateTax, drawChart and parseDate. Which design property is weak, and what do you do?",
+    "ar": "للصنف Utils الدوال sendEmail وcalculateTax وdrawChart وparseDate. أي خاصية تصميم ضعيفة وماذا تفعل؟"
+   },
+   "ans": {
+    "en": "Cohesion is low; split it by job.",
+    "ar": "التماسك منخفض؛ يُقسَّم بحسب المهمة."
+   },
+   "sol": [
+    {
+     "en": "The methods have nothing in common, so the class has many reasons to change (low cohesion, breaking Single responsibility).",
+     "ar": "لا شيء مشترك بين الدوال فللصنف أسباب تغيير كثيرة (تماسك منخفض يكسر المسؤولية الواحدة)."
+    },
+    {
+     "en": "Move each method to a class named for its job, such as Mailer, TaxCalculator, ChartPainter and DateParser.",
+     "ar": "ننقل كل دالة إلى صنف باسم مهمتها مثل Mailer وTaxCalculator وChartPainter وDateParser."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 5,
+   "q": {
+    "en": "What does this program print? Which pattern is it?\ninterface Op { int go(int x); }\nstatic int apply(Op o, int x) { return o.go(x); }\n// main\nOp dbl = x -> x * 2;\nOp inc = x -> x + 1;\nSystem.out.println(apply(dbl, 5) + \" \" + apply(inc, 5));",
+    "ar": "ماذا يطبع هذا البرنامج؟ وأي نمط هو؟\ninterface Op { int go(int x); }\nstatic int apply(Op o, int x) { return o.go(x); }\n// main\nOp dbl = x -> x * 2;\nOp inc = x -> x + 1;\nSystem.out.println(apply(dbl, 5) + \" \" + apply(inc, 5));"
+   },
+   "ans": {
+    "en": "It prints 10 6. It is the Strategy pattern.",
+    "ar": "تطبع 10 6. وهو نمط Strategy."
+   },
+   "sol": [
+    {
+     "en": "apply(dbl, 5) doubles 5 giving 10; apply(inc, 5) adds 1 giving 6.",
+     "ar": "الاستدعاء apply(dbl, 5) يضاعف 5 فيعطي 10، والاستدعاء apply(inc, 5) يضيف 1 فيعطي 6."
+    },
+    {
+     "en": "Two interchangeable algorithms sit behind one interface Op, and the caller apply() works with either: that is Strategy.",
+     "ar": "خوارزميتان قابلتان للتبديل خلف واجهة واحدة Op والمستدعي apply() يعمل مع أي منهما: وهذا هو Strategy."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 6,
+   "q": {
+    "en": "A file a.txt is already committed. After the commands below, what does the last command print?\n% echo v1 > a.txt; git add a.txt; git commit -q -m one\n% echo v2 >> a.txt\n% git status --short",
+    "ar": "الملف a.txt ملتزَم به أصلاً. بعد الأوامر أدناه ماذا يطبع الأمر الأخير؟\n% echo v1 > a.txt; git add a.txt; git commit -q -m one\n% echo v2 >> a.txt\n% git status --short"
+   },
+   "ans": {
+    "en": "It prints ' M a.txt' (a space, then M).",
+    "ar": "يطبع ' M a.txt' ‏(فراغ ثم M)."
+   },
+   "sol": [
+    {
+     "en": "The file is tracked and changed, so git marks it modified.",
+     "ar": "الملف متتبَّع ومتغيّر فيعلّمه git معدّلاً."
+    },
+    {
+     "en": "The M is in the second column because the change is not staged yet; after git add it moves to the first column.",
+     "ar": "وحرف M في العمود الثاني لأن التغيير لم يُجهَّز بعد؛ وبعد git add ينتقل إلى العمود الأول."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "A booking accepts hours 8 to 16 inclusive. List the six boundary-value tests and the expected result of each (valid or invalid).",
+    "ar": "يقبل الحجز الساعات من 8 إلى 16 شاملة. اذكر اختبارات القيم الحدية الستة والنتيجة المتوقعة لكل منها (صالح أو غير صالح)."
+   },
+   "ans": {
+    "en": "7 invalid, 8 valid, 9 valid, 15 valid, 16 valid, 17 invalid.",
+    "ar": "7 غير صالح، 8 صالح، 9 صالح، 15 صالح، 16 صالح، 17 غير صالح."
+   },
+   "sol": [
+    {
+     "en": "The lower boundary is 8: test just below (7), on (8) and just above (9).",
+     "ar": "الحد الأدنى 8: نختبر ما دونه (7) وعنده (8) وما فوقه (9)."
+    },
+    {
+     "en": "The upper boundary is 16: test just below (15), on (16) and just above (17).",
+     "ar": "الحد الأعلى 16: نختبر ما دونه (15) وعنده (16) وما فوقه (17)."
+    },
+    {
+     "en": "Only 7 and 17 are outside the valid range.",
+     "ar": "7 و17 فقط خارج المدى الصالح."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "Using the probes (a BitSet records statements 0 to 5 and branch outcomes 0 to 3), what coverage counts are printed when only fee(30, false) is run?\nstatic BitSet s = new BitSet(), b = new BitSet();\nstatic String fee(int a, boolean m) { s.set(0, 2); String r = \"full\";\n  b.set(a < 12 ? 0 : 1);\n  if (a < 12) { s.set(2); r = \"child\"; }\n  s.set(3); b.set(m ? 2 : 3);\n  if (m) { s.set(4); r += \"-disc\"; }\n  s.set(5); return r; }\n// main\nSystem.out.println(fee(30, false) + \" \" + s.cardinality() + \" \" + b.cardinality());",
+    "ar": "باستخدام المجسّات (BitSet يسجل العبارات 0 إلى 5 ونتائج الفروع 0 إلى 3)، ما أعداد التغطية المطبوعة عند تشغيل fee(30, false) فقط؟\nstatic BitSet s = new BitSet(), b = new BitSet();\nstatic String fee(int a, boolean m) { s.set(0, 2); String r = \"full\";\n  b.set(a < 12 ? 0 : 1);\n  if (a < 12) { s.set(2); r = \"child\"; }\n  s.set(3); b.set(m ? 2 : 3);\n  if (m) { s.set(4); r += \"-disc\"; }\n  s.set(5); return r; }\n// main\nSystem.out.println(fee(30, false) + \" \" + s.cardinality() + \" \" + b.cardinality());"
+   },
+   "ans": {
+    "en": "It prints full 4 2: statement coverage 4/6 = 66.7%, branch coverage 2/4 = 50%.",
+    "ar": "تطبع full 4 2: تغطية العبارات 4/6 = 66.7% وتغطية الفروع 2/4 = 50%."
+   },
+   "sol": [
+    {
+     "en": "With age 30 and member false, neither if body runs: statements 0, 1, 3 and 5 are executed, which is 4 of 6.",
+     "ar": "بعمر 30 وعضوية false لا ينفَّذ جسم أي من الـ if: تُنفَّذ العبارات 0 و1 و3 و5 أي 4 من 6."
+    },
+    {
+     "en": "Only the false outcome of each if is taken: 2 of 4 outcomes.",
+     "ar": "تُؤخذ نتيجة false لكل if فقط: أي 2 من 4 نتائج."
+    },
+    {
+     "en": "4/6 = 0.667 and 2/4 = 0.5.",
+     "ar": "‏4÷6 = 0.667 و2÷4 = 0.5."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "Which of these DFD flows are illegal? (1) Librarian to process 1.0 'new member details'. (2) Member directly to store D3 Loans. (3) Store D3 directly to store D1. (4) Process 4.0 has output but no input. (5) Process 2.0 reads store D2.",
+    "ar": "أي تدفقات DFD التالية غير مسموحة؟ (1) من الأمينة إلى العملية 1.0 'بيانات عضو جديد'. (2) من العضو مباشرة إلى المخزن D3. (3) من المخزن D3 مباشرة إلى المخزن D1. (4) العملية 4.0 لها مخرج بلا مدخل. (5) العملية 2.0 تقرأ المخزن D2."
+   },
+   "ans": {
+    "en": "Illegal: 2, 3 and 4. Legal: 1 and 5.",
+    "ar": "غير مسموحة: 2 و3 و4. ومسموحة: 1 و5."
+   },
+   "sol": [
+    {
+     "en": "An external entity must reach a store through a process, so (2) is illegal.",
+     "ar": "يجب أن يصل الكيان الخارجي إلى المخزن عبر عملية فـ(2) غير مسموح."
+    },
+    {
+     "en": "A flow never joins two stores directly, so (3) is illegal.",
+     "ar": "ولا يربط تدفق مخزنين مباشرة فـ(3) غير مسموح."
+    },
+    {
+     "en": "A process with no input cannot create data from nothing, so (4) is illegal. (1) and (5) are normal.",
+     "ar": "والعملية بلا مدخل لا تنتج بيانات من العدم فـ(4) غير مسموح. أما (1) و(5) فعاديان."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "Find V(G) of count by the shortcut (count simple conditions, add 1). The program also runs on a sample array.\nstatic int count(int[] a) { int c = 0;\n  for (int x : a) { if (x > 0 && x < 10) c++; }\n  return c; }\n// main\nSystem.out.println(count(new int[]{5, -1, 20, 7}));",
+    "ar": "أوجد V(G) للدالة count بالاختصار (عدّ الشروط البسيطة ثم أضف 1). ويُشغَّل البرنامج أيضاً على مصفوفة عينة.\nstatic int count(int[] a) { int c = 0;\n  for (int x : a) { if (x > 0 && x < 10) c++; }\n  return c; }\n// main\nSystem.out.println(count(new int[]{5, -1, 20, 7}));"
+   },
+   "ans": {
+    "en": "V(G) = 4. The sample run prints 2.",
+    "ar": "‏V(G) = 4. ويطبع التشغيل على العينة 2."
+   },
+   "sol": [
+    {
+     "en": "Simple conditions: the for loop (1), x > 0 (2), x < 10 (3). The && counts as two conditions.",
+     "ar": "الشروط البسيطة: حلقة for ‏(1) وx > 0 ‏(2) وx < 10 ‏(3). والمعامل && يحسب شرطين."
+    },
+    {
+     "en": "V(G) = 3 + 1 = 4, so four independent paths need four tests; branch coverage alone may need fewer.",
+     "ar": "‏V(G) = 3 + 1 = 4 فأربعة مسارات مستقلة تحتاج أربعة اختبارات، وقد تحتاج تغطية الفروع وحدها أقل."
+    },
+    {
+     "en": "Sample: 5 and 7 are between 0 and 10, so c = 2.",
+     "ar": "في العينة: 5 و7 بين 0 و10 فـ c = 2."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "A team's last three sprints gave 15, 18 and 21 points. 100 points remain. How many 2-week sprints, and how many weeks?",
+    "ar": "حقق فريق في آخر ثلاثة سبرنتات 15 و18 و21 نقطة. وبقيت 100 نقطة. كم سبرنتاً من أسبوعين وكم أسبوعاً؟"
+   },
+   "ans": {
+    "en": "6 sprints, 12 weeks.",
+    "ar": "6 سبرنتات و12 أسبوعاً."
+   },
+   "sol": [
+    {
+     "en": "Average velocity = (15 + 18 + 21) / 3 = 54 / 3 = 18.",
+     "ar": "متوسط السرعة = (15 + 18 + 21) ÷ 3 = 54 ÷ 3 = 18."
+    },
+    {
+     "en": "100 / 18 = 5.56, rounded up to 6 sprints.",
+     "ar": "‏100 ÷ 18 = 5.56 مقرّبة إلى 6 سبرنتات."
+    },
+    {
+     "en": "6 x 2 = 12 weeks.",
+     "ar": "‏6 × 2 = 12 أسبوعاً."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "A shortcut saves 3 days now but costs 0.75 day of extra work in each later change. After how many changes does it cost more than it saved?",
+    "ar": "اختصار يوفّر 3 أيام الآن لكنه يكلّف 0.75 يوم عمل إضافياً في كل تغيير لاحق. بعد كم تغييراً يكلّف أكثر مما وفّر؟"
+   },
+   "ans": {
+    "en": "It breaks even at 4 changes; from the 5th it costs more.",
+    "ar": "يتعادل عند 4 تغييرات؛ ومن الخامس يكلّف أكثر."
+   },
+   "sol": [
+    {
+     "en": "Interest after n changes = 0.75 n days.",
+     "ar": "الفائدة بعد n تغيير = 0.75 n يوماً."
+    },
+    {
+     "en": "0.75 n = 3 gives n = 4. At n = 5 the interest is 3.75 days, more than 3.",
+     "ar": "المعادلة 0.75 n = 3 تعطي n = 4. وعند n = 5 تكون الفائدة 3.75 يوم أي أكثر من 3."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "Unadjusted function points with weights input 4, output 5, inquiry 4, file 10, interface 7: 5 inputs, 3 outputs, 2 inquiries, 2 files, 2 interfaces. At 7 function points per person-month, find effort and the duration for a team of 4.",
+    "ar": "نقاط الوظائف غير المعدّلة بأوزان مدخل 4 ومخرج 5 واستعلام 4 وملف 10 وواجهة 7: فيها 5 مدخلات و3 مخرجات واستعلامان وملفان وواجهتان. بمعدل 7 نقاط لكل شخص-شهر أوجد الجهد والمدة لفريق من 4."
+   },
+   "ans": {
+    "en": "77 FP; 11 person-months; 2.75 months.",
+    "ar": "77 نقطة؛ و11 شخص-شهر؛ و2.75 شهر."
+   },
+   "sol": [
+    {
+     "en": "5 x 4 = 20; 3 x 5 = 15; 2 x 4 = 8; 2 x 10 = 20; 2 x 7 = 14.",
+     "ar": "‏5 × 4 = 20؛ و3 × 5 = 15؛ و2 × 4 = 8؛ و2 × 10 = 20؛ و2 × 7 = 14."
+    },
+    {
+     "en": "Total = 20 + 15 + 8 + 20 + 14 = 77.",
+     "ar": "المجموع = 20 + 15 + 8 + 20 + 14 = 77."
+    },
+    {
+     "en": "Effort = 77 / 7 = 11 person-months; duration = 11 / 4 = 2.75 months, assuming the work divides evenly.",
+     "ar": "الجهد = 77 ÷ 7 = 11 شخص-شهر؛ والمدة = 11 ÷ 4 = 2.75 شهر بافتراض أن العمل يتوزع بالتساوي."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "A university system stores students and courses. A student takes many courses and a course has many students; for each enrolment we need a grade. Give the ER design with keys.",
+    "ar": "نظام جامعي يخزن الطلاب والمقررات. يدرس الطالب مقررات كثيرة وللمقرر طلاب كثيرون؛ ونحتاج درجة لكل تسجيل. أعطِ تصميم ER بالمفاتيح."
+   },
+   "ans": {
+    "en": "Student(StudentID), Course(CourseID), Enrolment(StudentID, CourseID, Grade).",
+    "ar": "‏Student ‏(StudentID) وCourse ‏(CourseID) وEnrolment ‏(StudentID, CourseID, Grade)."
+   },
+   "sol": [
+    {
+     "en": "Student and Course are many-to-many, which a table cannot hold directly.",
+     "ar": "العلاقة بين Student وCourse متعدد بمتعدد ولا يستطيع جدول حملها مباشرة."
+    },
+    {
+     "en": "Add the linking entity Enrolment with the two foreign keys; together they form its key.",
+     "ar": "نضيف الكيان الرابط Enrolment بالمفتاحين الأجنبيين ويشكلان معاً مفتاحه."
+    },
+    {
+     "en": "The grade belongs to the pair, so it is an attribute of Enrolment. Student 1:N Enrolment and Course 1:N Enrolment.",
+     "ar": "الدرجة تخص الزوج فهي خاصية في Enrolment. والعلاقتان Student إلى Enrolment بـ 1:N وCourse إلى Enrolment بـ 1:N."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "Trace this observer-style program and give the value printed.\nstatic int hits = 0;\n// main\nList<Runnable> ls = new ArrayList<>();\nls.add(() -> hits += 1);\nls.add(() -> hits += 10);\nfor (Runnable r : ls) r.run();\nls.add(() -> hits += 100);\nfor (Runnable r : ls) r.run();\nSystem.out.println(hits);",
+    "ar": "تتبّع هذا البرنامج الشبيه بنمط المراقب واذكر القيمة المطبوعة.\nstatic int hits = 0;\n// main\nList<Runnable> ls = new ArrayList<>();\nls.add(() -> hits += 1);\nls.add(() -> hits += 10);\nfor (Runnable r : ls) r.run();\nls.add(() -> hits += 100);\nfor (Runnable r : ls) r.run();\nSystem.out.println(hits);"
+   },
+   "ans": {
+    "en": "It prints 122.",
+    "ar": "يطبع 122."
+   },
+   "sol": [
+    {
+     "en": "The first loop runs two listeners: hits = 0 + 1 + 10 = 11.",
+     "ar": "الحلقة الأولى تشغّل مستمعين: ‏hits = 0 + 1 + 10 = 11."
+    },
+    {
+     "en": "A third listener (+100) is added, and the second loop runs all three: 11 + 1 + 10 + 100 = 122.",
+     "ar": "يُضاف مستمع ثالث (+100) وتشغّل الحلقة الثانية الثلاثة: ‏11 + 1 + 10 + 100 = 122."
+    },
+    {
+     "en": "A listener added later is notified from then on, without changing the earlier code.",
+     "ar": "المستمع المضاف لاحقاً يُخطَر من حينها دون تغيير الشيفرة السابقة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "A password must have 8 to 12 characters. This method is meant to check the length. Which boundary test exposes the bug, and what is the fix?\nstatic boolean ok(int len) { return len > 8 && len <= 12; }\n// main\nfor (int n : new int[]{7, 8, 9, 12, 13})\n  System.out.print(ok(n) + \" \");",
+    "ar": "يجب أن تحتوي كلمة المرور من 8 إلى 12 محرفاً. وهذه الدالة تفحص الطول. أي اختبار حدّي يكشف الخطأ وما الإصلاح؟\nstatic boolean ok(int len) { return len > 8 && len <= 12; }\n// main\nfor (int n : new int[]{7, 8, 9, 12, 13})\n  System.out.print(ok(n) + \" \");"
+   },
+   "ans": {
+    "en": "The test with length 8 exposes it (expected true, got false). Fix: len >= 8.",
+    "ar": "يكشفه الاختبار بطول 8 (المتوقع true والناتج false). الإصلاح: len >= 8."
+   },
+   "sol": [
+    {
+     "en": "Expected results for 7, 8, 9, 12, 13 are false, true, true, true, false.",
+     "ar": "النتائج المتوقعة للأطوال 7 و8 و9 و12 و13 هي false وtrue وtrue وtrue وfalse."
+    },
+    {
+     "en": "The run gives false false true true false, so only the second value, 8, differs.",
+     "ar": "ويعطي التشغيل false false true true false فالقيمة الثانية فقط وهي 8 تختلف."
+    },
+    {
+     "en": "The condition len > 8 wrongly excludes the lower boundary. Change it to len >= 8 and rerun all five tests.",
+     "ar": "الشرط len > 8 يستثني الحد الأدنى خطأً. غيّره إلى len >= 8 وأعد الاختبارات الخمسة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 11,
+   "q": {
+    "en": "A 30 KLOC product had 45 defects found before release and 5 found after. Compute the post-release defect density (two decimals) and the defect removal efficiency.",
+    "ar": "منتج حجمه 30 KLOC وُجد فيه 45 عيباً قبل الإصدار و5 بعده. احسب كثافة العيوب بعد الإصدار (منزلتان عشريتان) وكفاءة إزالة العيوب."
+   },
+   "ans": {
+    "en": "0.17 defects per KLOC; 90%.",
+    "ar": "0.17 عيب لكل KLOC؛ و90%."
+   },
+   "sol": [
+    {
+     "en": "Post-release density = 5 / 30 = 0.1667, which is 0.17 per KLOC.",
+     "ar": "كثافة ما بعد الإصدار = 5 ÷ 30 = 0.1667 أي 0.17 لكل KLOC."
+    },
+    {
+     "en": "Efficiency = 45 / (45 + 5) = 45 / 50 = 0.9.",
+     "ar": "الكفاءة = 45 ÷ (45 + 5) = 45 ÷ 50 = 0.9."
+    },
+    {
+     "en": "So the team removed 90% of all known defects before users saw the product.",
+     "ar": "أي أزال الفريق 90% من كل العيوب المعروفة قبل أن يراها المستخدمون."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "Two branches change the same line of f.txt differently. What does the merge print, and what does git status --short show?\n% echo \"fee=10\" > f.txt; git add f.txt; git commit -q -m base\n% git switch -q -c feature; echo \"fee=12\" > f.txt; git commit -q -am \"fee 12\"\n% git switch -q main; echo \"fee=15\" > f.txt; git commit -q -am \"fee 15\"\n% git merge feature\n% git status --short",
+    "ar": "فرعان يغيّران السطر نفسه في f.txt بشكل مختلف. ماذا يطبع الدمج وماذا يُظهر git status --short؟\n% echo \"fee=10\" > f.txt; git add f.txt; git commit -q -m base\n% git switch -q -c feature; echo \"fee=12\" > f.txt; git commit -q -am \"fee 12\"\n% git switch -q main; echo \"fee=15\" > f.txt; git commit -q -am \"fee 15\"\n% git merge feature\n% git status --short"
+   },
+   "ans": {
+    "en": "The merge prints Auto-merging f.txt, then CONFLICT (content): Merge conflict in f.txt, then Automatic merge failed; fix conflicts and then commit the result. The status shows UU f.txt.",
+    "ar": "يطبع الدمج Auto-merging f.txt ثم CONFLICT (content): Merge conflict in f.txt ثم Automatic merge failed; fix conflicts and then commit the result. وتُظهر الحالة UU f.txt."
+   },
+   "sol": [
+    {
+     "en": "Both sides changed the same line of the same file, so git cannot choose.",
+     "ar": "الجانبان غيّرا السطر نفسه في الملف نفسه فلا يستطيع git الاختيار."
+    },
+    {
+     "en": "UU means unmerged on both sides. A person edits the file, removes the markers, then runs git add f.txt and git commit.",
+     "ar": "‏UU تعني غير مدموج على الجانبين. يعدّل شخص الملف ويزيل العلامات ثم ينفّذ git add f.txt وgit commit."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Programming and Object-Oriented Programming: classes, interfaces, inheritance and methods are the material that patterns and designs are made of (see the Object-Oriented Programming course).",
+    "ar": "البرمجة والبرمجة كائنية التوجه: الأصناف والواجهات والوراثة والدوال هي مادة الأنماط والتصاميم (انظر مقرر البرمجة كائنية التوجه)."
+   },
+   {
+    "en": "Discrete mathematics and basic logic help with conditions, paths and counting test cases.",
+    "ar": "الرياضيات المتقطعة والمنطق الأساسي تساعد في الشروط والمسارات وعدّ حالات الاختبار."
+   }
+  ],
+  "after": [
+   {
+    "en": "Project Management: schedules, costs, risks and teams for the projects whose software you now know how to build (see the Project Management course).",
+    "ar": "إدارة المشاريع: الجداول والتكاليف والمخاطر والفرق للمشاريع التي صرت تعرف كيف تبني برمجياتها (انظر مقرر إدارة المشاريع)."
+   },
+   {
+    "en": "Databases (the ER design here becomes tables) and Management Information Systems (systems analysis for organisations, see the Management Information Systems course); also graduation projects and web or mobile development.",
+    "ar": "قواعد البيانات (يتحول تصميم ER هنا إلى جداول) ونظم المعلومات الإدارية (تحليل النظم للمنظمات، انظر مقرر نظم المعلومات الإدارية)؛ وكذلك مشاريع التخرج وتطوير الويب والجوال."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Pick and justify a process model for a described project (stable contract, unclear needs, high risk). Name one cost of your choice.",
+   "ar": "اختر نموذج عملية لمشروع موصوف (عقد ثابت أو حاجة غامضة أو خطر مرتفع) وبرّر اختيارك واذكر ثمناً واحداً له."
+  },
+  {
+   "en": "Classify requirements as functional or non-functional, rewrite a vague one so it is testable, and write a user story with acceptance criteria.",
+   "ar": "صنّف متطلبات وظيفياً أو غير وظيفي، وأعد كتابة متطلب غامض ليصبح قابلاً للاختبار، واكتب قصة مستخدم بمعايير قبول."
+  },
+  {
+   "en": "Write a use case description (actor, precondition, numbered main flow, alternative flow, postcondition) and name the include and extend relationships.",
+   "ar": "اكتب وصف حالة استخدام (ممثل وشرط مسبق ومسار رئيسي مرقم ومسار بديل وشرط لاحق) وسمِّ علاقتي include وextend."
+  },
+  {
+   "en": "Describe a class diagram from a text, with multiplicities, composition and generalization; read multiplicities correctly.",
+   "ar": "صف مخطط أصناف من نص بالتعدد والتركيب والتعميم، واقرأ التعدد قراءة صحيحة."
+  },
+  {
+   "en": "Draw DFD level 0 and level 1 for a small system, check the rules and balancing; build an ER design and resolve a many-to-many relationship.",
+   "ar": "ارسم DFD في المستويين 0 و1 لنظام صغير وافحص القواعد والموازنة؛ وابنِ تصميم ER وحلّ علاقة متعدد بمتعدد."
+  },
+  {
+   "en": "Name the pattern for a scenario (Singleton, Factory, Observer, Strategy) and trace a short Java program that uses it.",
+   "ar": "سمِّ النمط لسيناريو (Singleton أو Factory أو Observer أو Strategy) وتتبّع برنامج جافا قصيراً يستخدمه."
+  },
+  {
+   "en": "Design tests with equivalence classes and boundary values for a range rule; compute statement and branch coverage for a given set of tests.",
+   "ar": "صمّم اختبارات بأصناف التكافؤ والقيم الحدية لقاعدة مدى؛ واحسب تغطية العبارات والفروع لمجموعة اختبارات معطاة."
+  },
+  {
+   "en": "Compute V(G) from a control-flow graph (E, N) or from conditions, and function points and effort from counts and a productivity.",
+   "ar": "احسب V(G) من مخطط تدفق التحكم (E وN) أو من الشروط، ونقاط الوظائف والجهد من أعداد ومعدل إنتاجية."
+  },
+  {
+   "en": "Scrum arithmetic: average velocity, number of sprints, sprint commitment from the ordered backlog, and burndown ahead or behind.",
+   "ar": "حساب سكرم: متوسط السرعة وعدد السبرنتات والالتزام من القائمة المرتبة وتقدم أو تأخر مخطط الاحتراق."
+  },
+  {
+   "en": "Classify maintenance requests, explain a refactoring and the role of tests, and compute when a quick fix costs more than it saved.",
+   "ar": "صنّف طلبات صيانة، واشرح إعادة هيكلة ودور الاختبارات، واحسب متى يصبح الحل السريع أغلى مما وفّر."
+  },
+  {
+   "en": "Defect density and defect removal efficiency, least privilege for roles, and a traceability table from requirements to tests.",
+   "ar": "كثافة العيوب وكفاءة إزالتها، وأقل امتياز للأدوار، وجدول تتبع من المتطلبات إلى الاختبارات."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Process: specification, design and implementation, validation, evolution. Models: waterfall, incremental, prototype, spiral, agile.",
+   "ar": "العملية: مواصفات وتصميم وتنفيذ وتحقق وتطوير. النماذج: شلال وتزايدي ونموذج أولي وحلزوني ومرن."
+  },
+  {
+   "en": "Fit: stable and fixed means plan-driven; unclear needs means agile and prototype; high technical risk means spiral.",
+   "ar": "المناسبة: الثابت المحدد يناسبه المخطط مسبقاً؛ والحاجة الغامضة يناسبها المرن والنموذج الأولي؛ والخطر التقني العالي يناسبه الحلزوني."
+  },
+  {
+   "en": "Functional = what it does; non-functional = how well (performance, security, usability, reliability).",
+   "ar": "الوظيفي = ماذا يفعل؛ وغير الوظيفي = بأي جودة (أداء وأمن وسهولة استخدام واعتمادية)."
+  },
+  {
+   "en": "User story: As a [role] I want [goal] so that [benefit]; criteria: Given, When, Then.",
+   "ar": "قصة المستخدم: بصفتي [دور] أريد [هدف] لكي [فائدة]؛ والمعايير: بافتراض وعندما وفإن."
+  },
+  {
+   "en": "Requirement quality: unambiguous, testable, complete, consistent, feasible, necessary, traceable. Priority score = benefit / cost.",
+   "ar": "جودة المتطلب: غير ملتبس وقابل للاختبار وكامل ومتسق وممكن وضروري وقابل للتتبع. درجة الأولوية = الفائدة ÷ التكلفة."
+  },
+  {
+   "en": "Use case: actors outside, include = always, extend = sometimes. Multiplicity: 1, 0..1, 0..*, 1..*; read it at the far end for one object at the near end.",
+   "ar": "حالة الاستخدام: الممثلون خارج النظام؛ include دائماً وextend أحياناً. التعدد: 1 و0..1 و0..* و1..*؛ يُقرأ الطرف البعيد لكائن واحد من الطرف القريب."
+  },
+  {
+   "en": "Composition = filled diamond, part dies with whole; aggregation = hollow diamond; generalization = hollow triangle.",
+   "ar": "التركيب = معين مملوء ويموت الجزء بموت الكل؛ والتجميع = معين أجوف؛ والتعميم = مثلث أجوف."
+  },
+  {
+   "en": "Sequence: time runs top to bottom. State: event [guard] / action. Activity: decisions are diamonds, fork and join are bars.",
+   "ar": "التتابع: الزمن من الأعلى إلى الأسفل. الحالات: حدث [شرط] / فعل. النشاط: القرارات معينات والتفرع والالتقاء أشرطة."
+  },
+  {
+   "en": "DFD: entity, process, store, flow; no store-to-store, process needs input and output; level 1 balances with level 0. ER: resolve M:N with a linking entity.",
+   "ar": "‏DFD: كيان وعملية ومخزن وتدفق؛ ولا مخزن إلى مخزن؛ وللعملية مدخل ومخرج؛ والمستوى 1 يوازن المستوى 0. ER: نحل M:N بكيان رابط."
+  },
+  {
+   "en": "Layers: presentation, business, data. MVC: Controller handles input, Model has data and rules, View displays. Aim: high cohesion, low coupling.",
+   "ar": "الطبقات: عرض وأعمال وبيانات. ‏MVC: المتحكم يعالج الإدخال والنموذج يحمل البيانات والقواعد والواجهة تعرض. الهدف: تماسك عالٍ واقتران منخفض."
+  },
+  {
+   "en": "SOLID: single responsibility, open/closed, Liskov substitution, interface segregation, dependency inversion.",
+   "ar": "‏SOLID: مسؤولية واحدة، مفتوح/مغلق، إحلال ليسكوف، فصل الواجهات، عكس الاعتماد."
+  },
+  {
+   "en": "Patterns: Singleton one instance; Factory creates the right object; Observer notifies listeners; Strategy swaps algorithms.",
+   "ar": "الأنماط: ‏Singleton نسخة واحدة؛ وFactory ينشئ الكائن المناسب؛ وObserver يخطر المستمعين؛ وStrategy يبدّل الخوارزميات."
+  },
+  {
+   "en": "Git: add, commit, status --short, switch -c, merge. Conflict: edit, remove markers, add, commit. Small commits, clear messages.",
+   "ar": "‏Git: ‏add وcommit وstatus --short وswitch -c وmerge. التعارض: عدّل وأزل العلامات ثم add وcommit. التزامات صغيرة ورسائل واضحة."
+  },
+  {
+   "en": "Test levels: unit, integration, system, acceptance. Black-box from the spec; white-box from the code. Boundaries: below, on, above.",
+   "ar": "مستويات الاختبار: وحدة وتكامل ونظام وقبول. الصندوق الأسود من المواصفات والأبيض من الشيفرة. الحدود: دون وعند وفوق."
+  },
+  {
+   "en": "Coverage: statements executed / all; branches taken / all outcomes. 100% statements can leave branches untested. TDD: red, green, refactor.",
+   "ar": "التغطية: العبارات المنفذة ÷ الكل؛ والفروع المأخوذة ÷ كل النتائج. قد تبقى فروع غير مختبرة مع 100% عبارات. TDD: أحمر وأخضر وإعادة هيكلة."
+  },
+  {
+   "en": "Maintenance: corrective, adaptive, perfective, preventive. Refactor = same behaviour, better structure, tests green. Debt interest grows each change.",
+   "ar": "الصيانة: تصحيحية وتكيفية وتحسينية ووقائية. إعادة الهيكلة = السلوك نفسه وبنية أفضل واختبارات خضراء. فائدة الدين تنمو مع كل تغيير."
+  },
+  {
+   "en": "V(G) = E - N + 2 = decisions + 1 for a single-entry, single-exit method (each && or || counts one). Function points = sum of count x weight. Effort = size / productivity.",
+   "ar": "‏V(G) = E - N + 2 = القرارات + 1 لدالة بمدخل واحد ومخرج واحد (كل && أو || يحسب واحداً). نقاط الوظائف = مجموع العدد × الوزن. الجهد = الحجم ÷ الإنتاجية."
+  },
+  {
+   "en": "Scrum: Product Owner, Scrum Master, Developers; sprint, planning, daily, review, retrospective. Sprints needed = remaining points / velocity, rounded up.",
+   "ar": "سكرم: مالك المنتج وسكرم ماستر والمطورون؛ سبرنت وتخطيط ويومي ومراجعة واجتماع استعادي. السبرنتات = النقاط المتبقية ÷ السرعة مقرّبة للأعلى."
+  },
+  {
+   "en": "Ideal burn = total points / days; actual above the ideal line means behind.",
+   "ar": "الاحتراق المثالي = إجمالي النقاط ÷ الأيام؛ والفعلي فوق الخط المثالي يعني تأخراً."
+  },
+  {
+   "en": "Defect density = defects / KLOC. Removal efficiency = before / (before + after). Least privilege, validate input, privacy by design, honest reporting.",
+   "ar": "كثافة العيوب = العيوب ÷ KLOC. كفاءة الإزالة = قبل ÷ (قبل + بعد). أقل امتياز والتحقق من المدخلات والخصوصية بالتصميم والصدق في التقارير."
+  }
+ ]
+}

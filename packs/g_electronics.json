@@ -1,0 +1,3096 @@
+{
+ "id": "g_electronics",
+ "v": 1,
+ "title": {
+  "en": "Electronics I",
+  "ar": "الإلكترونيات 1"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Every phone, laptop, car and hospital machine is built from a few tiny devices: diodes, transistors and operational amplifiers. Electronics I teaches how these devices behave and how to combine them with resistors and capacitors to rectify, amplify and switch signals.",
+    "ar": "كل هاتف وحاسب وسيارة وجهاز في المستشفى مبني من أجهزة صغيرة قليلة: الثنائيات والترانزستورات والمضخمات العملياتية. يعلّمك مقرر الإلكترونيات 1 كيف تتصرف هذه الأجهزة وكيف نجمعها مع المقاومات والمكثفات لتقويم الإشارات وتضخيمها وتبديلها."
+   },
+   {
+    "en": "The course has one habit that matters more than any formula: pick a model, assume what the device is doing (on, off, active, saturated), calculate, and then CHECK the assumption. Most lost marks in exams come from skipping the check.",
+    "ar": "في المقرر عادة واحدة أهم من أي قانون: نختار نموذجاً ونفترض ما يفعله الجهاز (موصل أو مطفأ أو نشط أو مشبع) ثم نحسب ثم نتحقق من الافتراض. أغلب الدرجات الضائعة في الامتحان سببها إهمال هذا التحقق."
+   }
+  ],
+  "where": [
+   {
+    "en": "Power supplies and chargers use rectifiers, filters and Zener or transistor regulators. Audio and sensor circuits use transistor and op-amp amplifiers. Logic circuits and motor drivers use transistors as switches. Radios and instruments use amplifiers with a stated bandwidth.",
+    "ar": "تستخدم مصادر القدرة والشواحن المقوّمات والمرشحات ومنظمات زينر أو الترانزستور. وتستخدم دوائر الصوت والحساسات مضخمات الترانزستور والمضخم العملياتي. وتستخدم الدوائر المنطقية ودارات المحركات الترانزستورات كمفاتيح. وتستخدم أجهزة الراديو والقياس مضخمات ذات عرض نطاق محدد."
+   },
+   {
+    "en": "In industrial plants such as refineries, instruments, controllers and drives all rely on these same building blocks, so the ideas apply well beyond the classroom.",
+    "ar": "وفي المنشآت الصناعية مثل المصافي تعتمد أجهزة القياس والتحكم ومشغلات المحركات على اللبنات نفسها، لذلك تنفع هذه الأفكار خارج قاعة الدرس أيضاً."
+   }
+  ],
+  "journey": [
+   {
+    "en": "The order of topics: (1) semiconductors and the pn junction, (2) diode models and load lines, (3) rectifiers and filters, (4) clippers, clamps and Zener, (5) the BJT, (6) BJT dc bias, (7) the BJT as a switch, (8) small-signal BJT amplifiers, (9) the MOSFET, (10) multistage and frequency response, (11) op-amp circuits, (12) feedback and power amplifiers. Each topic uses only what came before it.",
+    "ar": "ترتيب الموضوعات: (1) أشباه الموصلات والوصلة pn، (2) نماذج الثنائي وخط الحمل، (3) المقوّمات والمرشحات، (4) القاطعات والمثبّتات وزينر، (5) الـ BJT، (6) انحياز الـ BJT، (7) الـ BJT كمفتاح، (8) مضخمات BJT للإشارة الصغيرة، (9) الـ MOSFET، (10) تعدد المراحل والاستجابة الترددية، (11) دوائر المضخم العملياتي، (12) التغذية العكسية ومضخمات القدرة. وكل موضوع يستخدم ما قبله فقط."
+   },
+   {
+    "en": "Assumptions used throughout (stated again in each problem): silicon diode drop 0.7 V as a modelling assumption, $V_{BE}=0.7$ V, $V_{CE,sat}=0.2$ V, thermal voltage $V_T=25.9$ mV at T = 300 K, and made-up component values.",
+    "ar": "الافتراضات المستخدمة في كل المقرر (وتُذكر في كل مسألة): هبوط ثنائي السيليكون 0.7 V كافتراض نمذجة و $V_{BE}=0.7$ V و $V_{CE,sat}=0.2$ V والجهد الحراري $V_T=25.9$ mV عند T = 300 K وقيم عناصر مفترضة."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Doped silicon (n and p) → pn junction → diode current $I_S(e^{v/nV_T}-1)$ → one-way valve",
+   "ar": "السيليكون المطعّم (n و p) ← الوصلة pn ← تيار الثنائي $I_S(e^{v/nV_T}-1)$ ← صمام باتجاه واحد"
+  },
+  {
+   "en": "Diode models (ideal, CVD, exponential) → load line → rectifier → capacitor filter → Zener regulator",
+   "ar": "نماذج الثنائي (مثالي و CVD وأسّي) ← خط الحمل ← المقوّم ← مرشح المكثف ← منظّم زينر"
+  },
+  {
+   "en": "Two junctions (npn) → active region $I_C=\\beta I_B$ → bias and Q-point → region check",
+   "ar": "وصلتان (npn) ← المنطقة النشطة $I_C=\\beta I_B$ ← الانحياز ونقطة Q ← فحص المنطقة"
+  },
+  {
+   "en": "BJT cut-off and saturation → switch design (forced beta) → logic and relay drivers",
+   "ar": "القطع والإشباع في BJT ← تصميم المفتاح (بيتا قسرية) ← مشغلات المنطق والمرحّلات"
+  },
+  {
+   "en": "Q-point → $g_m=I_C/V_T$ → hybrid-pi → gain, $R_{in}$, $R_o$ of CE, CC, CB → coupling and bypass capacitors",
+   "ar": "نقطة Q ← $g_m=I_C/V_T$ ← نموذج هجين-باي ← كسب و $R_{in}$ و $R_o$ لـ CE و CC و CB ← مكثفات الربط والتمرير"
+  },
+  {
+   "en": "MOSFET threshold → triode and saturation (square law) → bias quadratic → $g_m$ → common-source amplifier",
+   "ar": "عتبة MOSFET ← الثلاثي والإشباع (القانون التربيعي) ← معادلة الانحياز ← $g_m$ ← مضخم المصدر المشترك"
+  },
+  {
+   "en": "Stages in cascade → loading → decibels → coupling capacitor and $f_L=1/(2\\pi RC)$ → Bode idea",
+   "ar": "المراحل المتتالية ← التحميل ← الديسيبل ← مكثف الربط و $f_L=1/(2\\pi RC)$ ← فكرة بود"
+  },
+  {
+   "en": "Very large gain + negative feedback → virtual short → inverting, non-inverting, summing, difference, integrator",
+   "ar": "كسب كبير جداً مع تغذية سالبة ← القصر الافتراضي ← عاكس وغير عاكس وجامع وفرق ومكامل"
+  },
+  {
+   "en": "Feedback formula $A/(1+A\\beta)$ → stable gain, less distortion, more bandwidth → stability limit → power amplifier efficiency",
+   "ar": "صيغة التغذية $A/(1+A\\beta)$ ← كسب مستقر وتشويه أقل وعرض نطاق أكبر ← حد الاستقرار ← كفاءة مضخمات القدرة"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Semiconductors and the pn junction",
+    "ar": "أشباه الموصلات والوصلة الثنائية (pn)"
+   },
+   "idea": [
+    {
+     "en": "Silicon is a material that conducts only a little. Pure silicon at room temperature has very few free charges, so it behaves almost like an insulator. If we add a tiny amount of another element, its conduction grows a lot, and we can choose which kind of charge carries the current.",
+     "ar": "السيليكون مادة توصّل الكهرباء قليلاً. السيليكون النقي عند درجة حرارة الغرفة فيه شحنات حرة قليلة جداً فيقارب العازل. وإذا أضفنا كمية صغيرة جداً من عنصر آخر ازداد التوصيل كثيراً، ونستطيع أن نحدد نوع الشحنة التي تحمل التيار."
+    },
+    {
+     "en": "Two kinds of carriers exist: electrons (free negative charges) and holes (empty places left by electrons, which move like positive charges). Picture a row of parked cars with one empty space: the cars move one way, the empty space moves the other way. The picture stops being exact because a hole is not a particle, only the absence of an electron.",
+     "ar": "هناك نوعان من حاملات الشحنة: الإلكترونات (شحنات سالبة حرة) والفجوات (holes) وهي أماكن شاغرة تركها إلكترون وتتحرك كأنها شحنة موجبة. تخيّل صفاً من السيارات فيه مكان فارغ واحد: السيارات تتحرك في اتجاه والمكان الفارغ في الاتجاه المعاكس. التشبيه ليس دقيقاً تماماً لأن الفجوة ليست جسيماً بل غياب إلكترون."
+    },
+    {
+     "en": "n-type silicon is doped with donor atoms that give extra free electrons, so electrons are the majority carriers. p-type silicon is doped with acceptor atoms that create holes, so holes are the majority. Both pieces are still electrically neutral as a whole.",
+     "ar": "السيليكون من النوع n يُطعَّم بذرات مانحة (donors) تعطي إلكترونات حرة إضافية، فالإلكترونات هي حاملات الأغلبية. والسيليكون من النوع p يُطعَّم بذرات قابلة (acceptors) تصنع فجوات، فالفجوات هي الأغلبية. وكل قطعة تبقى متعادلة كهربائياً."
+    },
+    {
+     "en": "Join a p piece to an n piece and you get a pn junction, the diode. Near the join, electrons and holes meet and cancel, leaving a thin layer with no free carriers (the depletion region) but with fixed charged atoms. These fixed charges build an electric field that acts like a small hill stopping more carriers from crossing.",
+     "ar": "عند وصل قطعة p بقطعة n نحصل على الوصلة pn وهي الثنائي (diode). قرب مكان الوصل يلتقي الإلكترون بالفجوة فيختفيان، وتبقى طبقة رقيقة بلا حاملات حرة تسمى منطقة النضوب (depletion region) لكن فيها ذرات مشحونة ثابتة. هذه الشحنات الثابتة تصنع مجالاً كهربائياً يشبه مرتفعاً صغيراً يمنع عبور مزيد من الحاملات."
+    }
+   ],
+   "rule": [
+    {
+     "en": "In thermal equilibrium the product of the two carrier densities is fixed: $np=n_i^2$, where $n_i$ is the intrinsic density. We assume for silicon at 300 K the typical value $n_i=1.5\\times10^{10}\\ \\text{cm}^{-3}$. In n-type material with donor density $N_D\\gg n_i$: $n\\approx N_D$ and $p=n_i^2/N_D$ (same idea with $N_A$ in p-type).",
+     "ar": "في الاتزان الحراري يكون حاصل ضرب كثافتي الحاملات ثابتاً: $np=n_i^2$ حيث $n_i$ الكثافة الذاتية. نفرض للسيليكون عند 300 K القيمة النموذجية $n_i=1.5\\times10^{10}\\ \\text{cm}^{-3}$. وفي المادة n حيث $N_D\\gg n_i$ يكون $n\\approx N_D$ و $p=n_i^2/N_D$ (والفكرة نفسها مع $N_A$ في المادة p)."
+    },
+    {
+     "en": "The junction has a built-in potential $V_0=V_T\\ln\\dfrac{N_AN_D}{n_i^2}$, with thermal voltage $V_T=kT/q\\approx25.9\\ \\text{mV}$ (assumed, T = 300 K). Forward bias $v_F$ (p side positive, with $v_F<V_0$) lowers the barrier to $V_0-v_F$ and narrows the depletion region. Reverse bias $v_R$ raises it to $V_0+v_R$ and widens the region.",
+     "ar": "للوصلة جهد داخلي $V_0=V_T\\ln\\dfrac{N_AN_D}{n_i^2}$ حيث الجهد الحراري $V_T=kT/q\\approx25.9\\ \\text{mV}$ (افتراض عند T = 300 K). الانحياز الأمامي $v_F$ (الجانب p موجب و $v_F<V_0$) يخفض الحاجز إلى $V_0-v_F$ ويضيّق منطقة النضوب. والانحياز العكسي $v_R$ يرفعه إلى $V_0+v_R$ ويوسّع المنطقة."
+    },
+    {
+     "en": "Result: forward bias gives a large current; reverse bias gives only a tiny leakage current (the reverse saturation current) until a large reverse voltage causes breakdown. The diode is a one-way valve.",
+     "ar": "النتيجة: الانحياز الأمامي يعطي تياراً كبيراً، والعكسي لا يعطي إلا تيار تسرب صغيراً جداً (تيار الإشباع العكسي) حتى يحدث الانهيار (breakdown) عند جهد عكسي كبير. فالثنائي صمام باتجاه واحد."
+    }
+   ],
+   "why": [
+    {
+     "en": "Every diode and transistor in this course is a pn junction or a pair of them. Forward bias lowers the hill, so an exponentially larger number of carriers can climb it; that is the origin of the exponential diode curve met in the next topic.",
+     "ar": "كل ثنائي وترانزستور في هذا المقرر هو وصلة pn أو زوج منها. الانحياز الأمامي يخفض هذا المرتفع فيستطيع عدد أكبر بكثير (أسّياً) من الحاملات تسلّقه، ومن هنا جاء المنحنى الأسّي للثنائي الذي سنراه في الموضوع التالي."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Silicon is doped with $N_D=10^{16}\\ \\text{cm}^{-3}$ donors. Take $n_i=1.5\\times10^{10}\\ \\text{cm}^{-3}$ at 300 K. Find $n$ and $p$ and name the majority carrier.",
+      "ar": "طُعّم سيليكون بـ $N_D=10^{16}\\ \\text{cm}^{-3}$ من الذرات المانحة. خذ $n_i=1.5\\times10^{10}\\ \\text{cm}^{-3}$ عند 300 K. أوجد $n$ و $p$ وحدّد حاملات الأغلبية."
+     },
+     "steps": [
+      {
+       "en": "Donors are far more numerous than $n_i$, so almost every donor gives one free electron: $n\\approx N_D=10^{16}\\ \\text{cm}^{-3}$.",
+       "ar": "الذرات المانحة أكثر بكثير من $n_i$ فكل ذرة تعطي تقريباً إلكتروناً حراً واحداً: $n\\approx N_D=10^{16}\\ \\text{cm}^{-3}$."
+      },
+      {
+       "en": "Use the mass-action law: $p=n_i^2/n$.",
+       "ar": "نستخدم قانون فعل الكتلة: $p=n_i^2/n$."
+      },
+      {
+       "en": "Square $n_i$: $n_i^2=(1.5\\times10^{10})^2=2.25\\times10^{20}\\ \\text{cm}^{-6}$.",
+       "ar": "نربّع $n_i$: $n_i^2=(1.5\\times10^{10})^2=2.25\\times10^{20}\\ \\text{cm}^{-6}$."
+      },
+      {
+       "en": "Divide: $p=2.25\\times10^{20}/10^{16}=2.25\\times10^{4}\\ \\text{cm}^{-3}$.",
+       "ar": "نقسم: $p=2.25\\times10^{20}/10^{16}=2.25\\times10^{4}\\ \\text{cm}^{-3}$."
+      },
+      {
+       "en": "Electrons are the majority carriers and holes the minority; $n/p$ is about $4\\times10^{11}$.",
+       "ar": "الإلكترونات حاملات الأغلبية والفجوات حاملات الأقلية، والنسبة $n/p$ نحو $4\\times10^{11}$."
+      }
+     ],
+     "ans": {
+      "en": "$n\\approx10^{16}\\ \\text{cm}^{-3}$, $p\\approx2.25\\times10^{4}\\ \\text{cm}^{-3}$; electrons are the majority.",
+      "ar": "$n\\approx10^{16}\\ \\text{cm}^{-3}$ و $p\\approx2.25\\times10^{4}\\ \\text{cm}^{-3}$؛ الإلكترونات هي الأغلبية."
+     }
+    },
+    {
+     "q": {
+      "en": "A pn junction has $N_A=10^{17}\\ \\text{cm}^{-3}$ on the p side and $N_D=10^{16}\\ \\text{cm}^{-3}$ on the n side. Use $n_i=1.5\\times10^{10}\\ \\text{cm}^{-3}$ and $V_T=25.9\\ \\text{mV}$. Find $V_0$.",
+      "ar": "في وصلة pn كانت $N_A=10^{17}\\ \\text{cm}^{-3}$ في الجانب p و $N_D=10^{16}\\ \\text{cm}^{-3}$ في الجانب n. خذ $n_i=1.5\\times10^{10}\\ \\text{cm}^{-3}$ و $V_T=25.9\\ \\text{mV}$. أوجد $V_0$."
+     },
+     "steps": [
+      {
+       "en": "Write the formula: $V_0=V_T\\ln(N_AN_D/n_i^2)$.",
+       "ar": "نكتب القانون: $V_0=V_T\\ln(N_AN_D/n_i^2)$."
+      },
+      {
+       "en": "Multiply the dopings: $N_AN_D=10^{33}\\ \\text{cm}^{-6}$.",
+       "ar": "نضرب التركيزين: $N_AN_D=10^{33}\\ \\text{cm}^{-6}$."
+      },
+      {
+       "en": "Divide by $n_i^2=2.25\\times10^{20}$: the ratio is $4.44\\times10^{12}$.",
+       "ar": "نقسم على $n_i^2=2.25\\times10^{20}$ فتكون النسبة $4.44\\times10^{12}$."
+      },
+      {
+       "en": "Take the natural log: $\\ln(4.44\\times10^{12})=29.12$.",
+       "ar": "نأخذ اللوغاريتم الطبيعي: $\\ln(4.44\\times10^{12})=29.12$."
+      },
+      {
+       "en": "Multiply by $V_T$: $V_0=0.0259\\times29.12=0.754\\ \\text{V}$.",
+       "ar": "نضرب في $V_T$: $V_0=0.0259\\times29.12=0.754\\ \\text{V}$."
+      }
+     ],
+     "ans": {
+      "en": "$V_0\\approx0.754\\ \\text{V}$ (rounded to 3 decimals).",
+      "ar": "$V_0\\approx0.754\\ \\text{V}$ (بتقريب ثلاث خانات عشرية)."
+     }
+    },
+    {
+     "q": {
+      "en": "For the junction of the previous example ($V_0=0.754$ V) state what happens to the barrier height and to the depletion width when (a) $+0.6$ V forward bias is applied and (b) $5$ V reverse bias is applied. Does current flow in each case?",
+      "ar": "للوصلة في المثال السابق ($V_0=0.754$ V) بيّن ما يحدث لارتفاع الحاجز وعرض منطقة النضوب عند (أ) انحياز أمامي $+0.6$ V و(ب) انحياز عكسي $5$ V. وهل يمر تيار في كل حالة؟"
+     },
+     "steps": [
+      {
+       "en": "Forward bias lowers the barrier: $V_0-v_F=0.754-0.6=0.154\\ \\text{V}$.",
+       "ar": "الانحياز الأمامي يخفض الحاجز: $V_0-v_F=0.754-0.6=0.154\\ \\text{V}$."
+      },
+      {
+       "en": "A lower barrier means a narrower depletion region and many carriers can cross: a large forward current flows.",
+       "ar": "الحاجز الأقل يعني منطقة نضوب أضيق وعبور عدد كبير من الحاملات: يمر تيار أمامي كبير."
+      },
+      {
+       "en": "Reverse bias raises the barrier: $V_0+v_R=0.754+5=5.754\\ \\text{V}$.",
+       "ar": "الانحياز العكسي يرفع الحاجز: $V_0+v_R=0.754+5=5.754\\ \\text{V}$."
+      },
+      {
+       "en": "A higher barrier widens the depletion region, so almost no majority carriers cross; only a tiny leakage current flows.",
+       "ar": "الحاجز الأعلى يوسّع منطقة النضوب فلا يعبر تقريباً أي حاملات أغلبية ولا يمر إلا تيار تسرب صغير جداً."
+      }
+     ],
+     "ans": {
+      "en": "(a) barrier $0.154$ V, narrow region, large current; (b) barrier $5.754$ V, wide region, tiny leakage.",
+      "ar": "(أ) الحاجز $0.154$ V والمنطقة ضيقة والتيار كبير؛ (ب) الحاجز $5.754$ V والمنطقة واسعة والتسرب صغير جداً."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "n-type silicon is negatively charged and p-type is positively charged.",
+      "ar": "السيليكون من النوع n مشحون بشحنة سالبة والنوع p موجب."
+     },
+     "cause": {
+      "en": "Because the majority carriers are called negative electrons or positive holes, it feels as if the whole piece carries that sign.",
+      "ar": "لأن حاملات الأغلبية تُسمى إلكترونات سالبة أو فجوات موجبة فيبدو أن القطعة كلها لها هذه الشحنة."
+     },
+     "right": {
+      "en": "Each doped piece is neutral: the free electrons are balanced by the fixed positive donor ions (and holes by fixed negative acceptor ions).",
+      "ar": "كل قطعة مطعّمة متعادلة: الإلكترونات الحرة تعادلها أيونات المانحات الموجبة الثابتة (والفجوات تعادلها أيونات القابلات السالبة الثابتة)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "In n-type material, $p=N_D$.",
+      "ar": "في المادة n يكون $p=N_D$."
+     },
+     "cause": {
+      "en": "Students copy the donor density into the wrong carrier.",
+      "ar": "ينسخ الطلاب كثافة المانحات إلى الحامل الخطأ."
+     },
+     "right": {
+      "en": "In n-type, $n\\approx N_D$ and the minority density is $p=n_i^2/N_D$, which is many orders of magnitude smaller.",
+      "ar": "في المادة n يكون $n\\approx N_D$ وكثافة الأقلية $p=n_i^2/N_D$ وهي أصغر بعدة رتب."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Under reverse bias there is exactly zero current.",
+      "ar": "في الانحياز العكسي لا يوجد تيار إطلاقاً."
+     },
+     "cause": {
+      "en": "The current is so small that circuit problems treat it as zero, and the idea sticks.",
+      "ar": "التيار صغير جداً فتعتبره مسائل الدوائر صفراً فتثبت الفكرة."
+     },
+     "right": {
+      "en": "A small reverse saturation current always flows; we neglect it in simple models, but it exists, and at large reverse voltage breakdown makes the current large again.",
+      "ar": "يمر دائماً تيار إشباع عكسي صغير، نهمله في النماذج البسيطة لكنه موجود، وعند جهد عكسي كبير يسبب الانهيار تياراً كبيراً مرة أخرى."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Diode models, the diode equation and load-line analysis",
+    "ar": "نماذج الثنائي ومعادلته وطريقة خط الحمل"
+   },
+   "idea": [
+    {
+     "en": "A diode is a one-way valve for current, like a check valve in a water pipe. It needs a small push (about 0.7 V for silicon) before it opens fully, and after that it passes current easily.",
+     "ar": "الثنائي صمام باتجاه واحد للتيار، مثل صمام عدم الرجوع في أنبوب الماء. يحتاج إلى دفع صغير (نحو 0.7 V للسيليكون) حتى ينفتح تماماً، وبعدها يمرر التيار بسهولة."
+    },
+    {
+     "en": "We use three models of increasing realism. Ideal diode: a perfect switch, closed with 0 V drop when on, open when off. Constant-voltage-drop (CVD) model: a switch plus a 0.7 V battery when on. Exponential model: the true curve, which needs a numerical or graphical solution.",
+     "ar": "نستخدم ثلاثة نماذج متزايدة في الواقعية. الثنائي المثالي: مفتاح كامل مغلق بجهد 0 عند التوصيل ومفتوح عند الإيقاف. نموذج هبوط الجهد الثابت (CVD): مفتاح مع بطارية 0.7 V عند التوصيل. النموذج الأسّي: المنحنى الحقيقي ويحتاج حلاً عددياً أو بيانياً."
+    },
+    {
+     "en": "In a circuit the diode and the other parts must agree on one current and one voltage. The diode curve and the resistor line cross at a single point, the operating point. Finding it is called load-line analysis.",
+     "ar": "في الدائرة يجب أن يتفق الثنائي والعناصر الأخرى على تيار واحد وجهد واحد. منحنى الثنائي وخط المقاومة يتقاطعان في نقطة واحدة هي نقطة التشغيل، وإيجادها يسمى تحليل خط الحمل."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Shockley equation: $i_D=I_S\\left(e^{v_D/(nV_T)}-1\\right)$. Here $I_S$ is the reverse saturation current (we use $10^{-14}$ A as a made-up value), $n$ is the ideality factor (1 to 2; we use 1) and $V_T=25.9\\ \\text{mV}$ (assumed, T = 300 K). For $v_D\\gg nV_T$: $i_D\\approx I_Se^{v_D/(nV_T)}$.",
+     "ar": "معادلة شوكلي: $i_D=I_S\\left(e^{v_D/(nV_T)}-1\\right)$. هنا $I_S$ تيار الإشباع العكسي (نستخدم $10^{-14}$ A قيمة مفترضة) و $n$ معامل المثالية (من 1 إلى 2 ونستخدم 1) و $V_T=25.9\\ \\text{mV}$ (افتراض عند T = 300 K). وعندما $v_D\\gg nV_T$: $i_D\\approx I_Se^{v_D/(nV_T)}$."
+    },
+    {
+     "en": "Each tenfold rise of current needs only $\\Delta v=nV_T\\ln10\\approx59.6\\ \\text{mV}$ more. This is why a fixed 0.7 V works as an approximation. The small-signal resistance at current $I_D$ is $r_d=nV_T/I_D$.",
+     "ar": "كل ارتفاع بعشرة أضعاف في التيار يحتاج فقط إلى زيادة $\\Delta v=nV_T\\ln10\\approx59.6\\ \\text{mV}$. ولهذا يصلح الجهد الثابت 0.7 V تقريباً. والمقاومة الصغيرة الإشارة عند التيار $I_D$ هي $r_d=nV_T/I_D$."
+    },
+    {
+     "en": "For the ideal and CVD models: ASSUME on or off, compute, then CHECK. On is valid if the current is positive ($i_D>0$). Off is valid if the voltage is below the turn-on value ($v_D<0.7$ V in CVD). If the check fails, assume the other state. Load line for $V_S=iR+v_D$: $i=(V_S-v_D)/R$ meets the diode curve at $(V_D,I_D)$.",
+     "ar": "في النموذجين المثالي و CVD: نفترض التوصيل أو الإيقاف ثم نحسب ثم نتحقق. التوصيل صحيح إذا كان التيار موجباً ($i_D>0$). والإيقاف صحيح إذا كان الجهد أقل من جهد التوصيل ($v_D<0.7$ V في CVD). إذا فشل التحقق نفترض الحالة الأخرى. خط الحمل للمعادلة $V_S=iR+v_D$ هو $i=(V_S-v_D)/R$ ويتقاطع مع منحنى الثنائي في $(V_D,I_D)$."
+    }
+   ],
+   "why": [
+    {
+     "en": "The exponential curve is so steep that the voltage hardly moves when the current changes a lot. That is the physical reason a 0.7 V drop is a good estimate, and the reason we can solve the exact circuit quickly by a few iterations.",
+     "ar": "المنحنى الأسّي شديد الانحدار فلا يتحرك الجهد إلا قليلاً مهما تغير التيار. وهذا هو السبب الفيزيائي لجودة التقدير 0.7 V، ولذلك يمكن حل الدائرة بدقة بعدد قليل من التكرارات."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A silicon diode has $I_S=10^{-14}$ A, $n=1$, $V_T=25.9$ mV. Find the current at $v_D=0.6$ V and at $v_D=0.7$ V, and the ratio of the two.",
+      "ar": "ثنائي سيليكون له $I_S=10^{-14}$ A و $n=1$ و $V_T=25.9$ mV. أوجد التيار عند $v_D=0.6$ V وعند $v_D=0.7$ V والنسبة بينهما."
+     },
+     "steps": [
+      {
+       "en": "At 0.6 V the exponent is $0.6/0.0259=23.17$.",
+       "ar": "عند 0.6 V الأس هو $0.6/0.0259=23.17$."
+      },
+      {
+       "en": "So $i_D=10^{-14}(e^{23.17}-1)=0.115\\ \\text{mA}$.",
+       "ar": "إذن $i_D=10^{-14}(e^{23.17}-1)=0.115\\ \\text{mA}$."
+      },
+      {
+       "en": "At 0.7 V the exponent is $0.7/0.0259=27.03$ and $i_D=5.47\\ \\text{mA}$.",
+       "ar": "عند 0.7 V الأس $0.7/0.0259=27.03$ و $i_D=5.47\\ \\text{mA}$."
+      },
+      {
+       "en": "Ratio: $5.47/0.115\\approx47.5$, because $e^{0.1/0.0259}=e^{3.86}\\approx47.5$.",
+       "ar": "النسبة: $5.47/0.115\\approx47.5$ لأن $e^{0.1/0.0259}=e^{3.86}\\approx47.5$."
+      }
+     ],
+     "ans": {
+      "en": "$0.115$ mA at 0.6 V and $5.47$ mA at 0.7 V; 100 mV more gives about 47.5 times the current.",
+      "ar": "$0.115$ mA عند 0.6 V و $5.47$ mA عند 0.7 V؛ زيادة 100 mV تضرب التيار في نحو 47.5."
+     }
+    },
+    {
+     "q": {
+      "en": "A 5 V source drives a 1 k$\\Omega$ resistor in series with the diode of the previous example. Find the diode current by (a) the ideal model, (b) the CVD model (0.7 V), (c) the exponential model solved numerically.",
+      "ar": "مصدر 5 V يغذي مقاومة $1\\ \\text{k}\\Omega$ على التوالي مع ثنائي المثال السابق. أوجد تيار الثنائي بـ (أ) النموذج المثالي و(ب) نموذج CVD (0.7 V) و(ج) النموذج الأسّي بحل عددي."
+     },
+     "steps": [
+      {
+       "en": "Ideal: the diode drops 0 V, so $I=5/1000=5.00$ mA.",
+       "ar": "المثالي: الثنائي لا يهبط منه جهد فيكون $I=5/1000=5.00$ mA."
+      },
+      {
+       "en": "CVD: $I=(5-0.7)/1000=4.30$ mA; it is positive, so 'on' was a correct assumption.",
+       "ar": "CVD: $I=(5-0.7)/1000=4.30$ mA وهو موجب فافتراض التوصيل صحيح."
+      },
+      {
+       "en": "Exponential: solve $(5-v)/1000=10^{-14}(e^{v/0.0259}-1)$. By hand, iterate: start $v=0.7$, get $i=4.300$ mA, then $v=V_T\\ln(i/I_S)=0.6938$ V, and repeat.",
+       "ar": "الأسّي: نحل $(5-v)/1000=10^{-14}(e^{v/0.0259}-1)$. باليد نكرر: نبدأ بـ $v=0.7$ فنحصل على $i=4.300$ mA ثم $v=V_T\\ln(i/I_S)=0.6938$ V ونعيد."
+      },
+      {
+       "en": "Solve it numerically with python (Brent root finder):\nfrom scipy.optimize import brentq\nfrom math import exp\nIs,VT=1e-14,0.0259\nf=lambda v:(5-v)/1e3-Is*(exp(v/VT)-1)\nv=brentq(f,0,1)\nprint(round(v,4),round((5-v),3))\n# 0.6938 V  4.306 (mA)",
+       "ar": "نحلها برمجياً بخوارزمية إيجاد الجذر:\nfrom scipy.optimize import brentq\nfrom math import exp\nIs,VT=1e-14,0.0259\nf=lambda v:(5-v)/1e3-Is*(exp(v/VT)-1)\nv=brentq(f,0,1)\nprint(round(v,4),round((5-v),3))\n# 0.6938 V  4.306 (mA)"
+      },
+      {
+       "en": "Result: $V_D=0.6938$ V and $I_D=4.306$ mA. The CVD answer is within 0.2% here, because 0.7 V is close to the true drop.",
+       "ar": "النتيجة: $V_D=0.6938$ V و $I_D=4.306$ mA. جواب CVD قريب جداً (خطأ نحو 0.2%) لأن 0.7 V قريب من الهبوط الحقيقي."
+      }
+     ],
+     "ans": {
+      "en": "Ideal 5.00 mA; CVD 4.30 mA; exponential 4.306 mA with $V_D=0.6938$ V.",
+      "ar": "المثالي 5.00 mA؛ CVD يعطي 4.30 mA؛ والأسّي 4.306 mA عند $V_D=0.6938$ V."
+     }
+    },
+    {
+     "q": {
+      "en": "A 12 V source feeds a 4.7 k$\\Omega$ resistor to node X. From X, one branch has a diode (CVD, 0.7 V) in series with 3.3 k$\\Omega$ to ground, and another branch is 6.8 k$\\Omega$ to ground. Find the node voltage and decide whether the diode is on.",
+      "ar": "مصدر 12 V يغذي مقاومة $4.7\\ \\text{k}\\Omega$ إلى العقدة X. من X فرع فيه ثنائي (CVD بجهد 0.7 V) على التوالي مع $3.3\\ \\text{k}\\Omega$ إلى الأرض، وفرع آخر $6.8\\ \\text{k}\\Omega$ إلى الأرض. أوجد جهد العقدة وهل الثنائي موصل."
+     },
+     "steps": [
+      {
+       "en": "Assume the diode is on. The branch voltage across its resistor is then $V_X-0.7$.",
+       "ar": "نفترض أن الثنائي موصل، فيكون الجهد على مقاومة فرعه $V_X-0.7$."
+      },
+      {
+       "en": "KCL at X: $(12-V_X)/4700=(V_X-0.7)/3300+V_X/6800$.",
+       "ar": "قانون كيرشوف للتيار عند X: $(12-V_X)/4700=(V_X-0.7)/3300+V_X/6800$."
+      },
+      {
+       "en": "Collect terms: $V_X(1/4700+1/3300+1/6800)=12/4700+0.7/3300$.",
+       "ar": "نجمع الحدود: $V_X(1/4700+1/3300+1/6800)=12/4700+0.7/3300$."
+      },
+      {
+       "en": "Solve: $V_X=4.172$ V.",
+       "ar": "نحل: $V_X=4.172$ V."
+      },
+      {
+       "en": "Check: diode current $=(4.172-0.7)/3300=1.052$ mA $>0$, so 'on' is valid.",
+       "ar": "التحقق: تيار الثنائي $=(4.172-0.7)/3300=1.052$ mA وهو أكبر من الصفر فافتراض التوصيل صحيح."
+      },
+      {
+       "en": "Source current is $1.666$ mA and equals 1.052 + 0.614 mA, so KCL is satisfied.",
+       "ar": "تيار المصدر $1.666$ mA ويساوي 1.052 + 0.614 mA فقانون كيرشوف محقق."
+      }
+     ],
+     "ans": {
+      "en": "$V_X=4.172$ V; the diode is on with $1.052$ mA.",
+      "ar": "$V_X=4.172$ V والثنائي موصل بتيار $1.052$ mA."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Writing $i=(V_S-0.7)/R$ without checking, even when $V_S$ is 0.4 V (giving a negative current).",
+      "ar": "كتابة $i=(V_S-0.7)/R$ دون تحقق حتى عندما $V_S=0.4$ V (فيخرج تيار سالب)."
+     },
+     "cause": {
+      "en": "The CVD formula is memorised as one line and used blindly.",
+      "ar": "تُحفظ صيغة CVD كسطر واحد وتُستعمل دون تفكير."
+     },
+     "right": {
+      "en": "Assume a state, compute, check. A negative current means the diode is off, so $i=0$ and the whole voltage appears across the diode.",
+      "ar": "نفترض حالة ثم نحسب ثم نتحقق. التيار السالب يعني أن الثنائي مطفأ، فيكون $i=0$ ويظهر الجهد كله على الثنائي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Treating the diode drop as exactly 0.7 V for every current and every diode.",
+      "ar": "اعتبار هبوط الثنائي 0.7 V تماماً لكل تيار ولكل ثنائي."
+     },
+     "cause": {
+      "en": "The number is quoted so often that it looks like a law of nature.",
+      "ar": "يتكرر الرقم كثيراً حتى يبدو قانوناً من قوانين الطبيعة."
+     },
+     "right": {
+      "en": "It is a modelling assumption. The drop grows by about 60 mV per tenfold current; use the exponential model when more accuracy is asked.",
+      "ar": "هو افتراض للنمذجة. الهبوط يزيد نحو 60 mV لكل عشرة أضعاف في التيار؛ استخدم النموذج الأسّي عند طلب دقة أعلى."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $i_D=I_Se^{v/V_T}$ with $v$ in millivolts, or forgetting that $V_T$ is 0.0259 V.",
+      "ar": "استخدام $i_D=I_Se^{v/V_T}$ مع $v$ بالملي فولت أو نسيان أن $V_T$ تساوي 0.0259 V."
+     },
+     "cause": {
+      "en": "Mixing mV and V gives an exponent 1000 times too large.",
+      "ar": "خلط mV مع V يعطي أساً أكبر 1000 مرة."
+     },
+     "right": {
+      "en": "Put $v$ and $V_T$ in the same unit (volts). Check that the exponent is of order 20 to 30 for a conducting silicon diode.",
+      "ar": "اجعل $v$ و $V_T$ بالوحدة نفسها (فولت). والأس الصحيح لثنائي سيليكون موصل يكون من رتبة 20 إلى 30."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Rectifiers and capacitor filters",
+    "ar": "دوائر التقويم ومرشحات المكثف"
+   },
+   "idea": [
+    {
+     "en": "The mains voltage goes up and down, positive then negative. A rectifier uses diodes to keep the current in one direction. A half-wave rectifier throws away the negative half. A full-wave rectifier flips the negative half so that no half-cycle is wasted.",
+     "ar": "جهد الشبكة يرتفع وينخفض: موجب ثم سالب. المقوّم (rectifier) يستخدم الثنائيات ليبقي التيار في اتجاه واحد. المقوّم نصف الموجة يتخلص من النصف السالب، والمقوّم الكامل يقلب النصف السالب فلا يضيع أي نصف دورة."
+    },
+    {
+     "en": "The bridge rectifier uses four diodes: two conduct during the positive half, the other two during the negative half, and the load always receives current in the same direction.",
+     "ar": "مقوّم القنطرة (bridge) يستخدم أربعة ثنائيات: اثنان يوصلان في النصف الموجب والآخران في النصف السالب، ويستلم الحمل التيار دائماً في الاتجاه نفسه."
+    },
+    {
+     "en": "The output still rises and falls to zero. A large capacitor across the load acts like a small water tank: it fills at each peak and empties slowly into the load, so the voltage between peaks sags only a little. That small sag is the ripple.",
+     "ar": "الخرج ما زال يرتفع وينزل إلى الصفر. المكثف الكبير الموصول على الحمل يشبه خزاناً صغيراً: يمتلئ عند كل قمة ويفرغ ببطء في الحمل، فلا ينخفض الجهد بين القمتين إلا قليلاً. هذا الانخفاض الصغير هو التموج (ripple)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For a sine of peak $V_p$ and an ideal diode: half-wave $V_{avg}=V_p/\\pi$, $V_{rms}=V_p/2$; full-wave $V_{avg}=2V_p/\\pi$, $V_{rms}=V_p/\\sqrt2$. Peak from RMS: $V_p=\\sqrt2\\,V_{rms}$. With the CVD model subtract the drop first: one diode in the path gives $V_p-0.7$, a bridge gives $V_p-1.4$ (two diodes in series). This is accurate when $V_p\\gg0.7$ V.",
+     "ar": "لموجة جيبية قيمتها العظمى $V_p$ وثنائي مثالي: نصف موجة $V_{avg}=V_p/\\pi$ و $V_{rms}=V_p/2$؛ موجة كاملة $V_{avg}=2V_p/\\pi$ و $V_{rms}=V_p/\\sqrt2$. والقيمة العظمى من الفعالة: $V_p=\\sqrt2\\,V_{rms}$. وفي نموذج CVD نطرح الهبوط أولاً: ثنائي واحد في المسار يعطي $V_p-0.7$ والقنطرة تعطي $V_p-1.4$ (ثنائيان على التوالي). وهذا دقيق عندما $V_p\\gg0.7$ V."
+    },
+    {
+     "en": "Capacitor filter: the peak-to-peak ripple is $V_r\\approx\\dfrac{V_p}{f_rRC}$ and the dc output is about $V_p-V_r/2$. Here $f_r$ is the ripple frequency: $f$ for half-wave and $2f$ for full-wave. Conditions: $RC\\gg1/f_r$ (small ripple, roughly under 10% of $V_p$), constant load $R$, and the diode conducts only briefly near the peak.",
+     "ar": "مرشح المكثف: التموج من القمة إلى القمة $V_r\\approx\\dfrac{V_p}{f_rRC}$ والجهد المستمر نحو $V_p-V_r/2$. و $f_r$ تردد التموج: $f$ لنصف الموجة و $2f$ للموجة الكاملة. الشروط: $RC\\gg1/f_r$ (تموج صغير يقل تقريباً عن 10% من $V_p$) وحمل ثابت $R$ وأن الثنائي يوصل لحظة قصيرة قرب القمة."
+    },
+    {
+     "en": "Peak inverse voltage (PIV) is the largest reverse voltage a diode must survive: about $V_p$ for an unfiltered half-wave rectifier (about $2V_p$ if a filter capacitor holds the load at $+V_p$), and about $V_p-0.7$ per diode in a bridge. Choose diodes rated above it.",
+     "ar": "جهد الانهيار العكسي الأقصى (PIV) هو أكبر جهد عكسي يجب أن يتحمله الثنائي: نحو $V_p$ لمقوّم نصف الموجة بلا مرشح (ونحو $2V_p$ إذا ثبّت مكثف الترشيح الحمل عند $+V_p$)، ونحو $V_p-0.7$ لكل ثنائي في القنطرة. نختار ثنائيات تتحمل أكثر منه."
+    }
+   ],
+   "why": [
+    {
+     "en": "Every dc power supply for electronics starts this way: transformer, rectifier, filter capacitor, then a regulator. The ripple formula comes from the capacitor discharging at an almost constant current $V_p/R$ for a time $1/f_r$ (the straight-line approximation of an exponential).",
+     "ar": "كل مصدر قدرة مستمر للإلكترونيات يبدأ هكذا: محوّل ثم مقوّم ثم مكثف ترشيح ثم منظّم. وصيغة التموج تأتي من تفريغ المكثف بتيار شبه ثابت $V_p/R$ طوال الزمن $1/f_r$ (تقريب الأسّي بخط مستقيم)."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A half-wave rectifier with an ideal diode is fed by $v_s=10\\sin\\omega t$ V and loaded by $R=1\\ \\text{k}\\Omega$. Find $V_{avg}$, $V_{rms}$ and the average load current. Then estimate the peak output with a 0.7 V diode.",
+      "ar": "مقوّم نصف موجة بثنائي مثالي تغذيه الإشارة $v_s=10\\sin\\omega t$ V ويحمل $R=1\\ \\text{k}\\Omega$. أوجد $V_{avg}$ و $V_{rms}$ ومتوسط تيار الحمل. ثم قدّر القمة عند استخدام ثنائي 0.7 V."
+     },
+     "steps": [
+      {
+       "en": "Only the positive half passes, so use the half-wave formulas with $V_p=10$ V.",
+       "ar": "النصف الموجب فقط يمر فنستخدم صيغ نصف الموجة مع $V_p=10$ V."
+      },
+      {
+       "en": "The average of a half-wave is the peak divided by $\\pi$: $V_{avg}=V_p/\\pi=10/\\pi=3.183\\ \\text{V}$.",
+       "ar": "متوسط الجهد في نصف الموجة هو القمة مقسومة على $\\pi$: $V_{avg}=V_p/\\pi=10/\\pi=3.183\\ \\text{V}$."
+      },
+      {
+       "en": "The RMS value is half of the peak: $V_{rms}=V_p/2=5.00\\ \\text{V}$.",
+       "ar": "أما القيمة الفعالة فتساوي نصف القمة: $V_{rms}=V_p/2=5.00\\ \\text{V}$."
+      },
+      {
+       "en": "Average current: $I_{avg}=V_{avg}/R=3.183\\ \\text{mA}$.",
+       "ar": "متوسط التيار: $I_{avg}=V_{avg}/R=3.183\\ \\text{mA}$."
+      },
+      {
+       "en": "With a 0.7 V diode the output peak is $10-0.7=9.3$ V and the average is about $9.3/\\pi=2.960$ V; the exact average is $2.841$ V because the diode also conducts for a shorter part of the cycle.",
+       "ar": "مع ثنائي 0.7 V تكون قمة الخرج $10-0.7=9.3$ V والمتوسط نحو $9.3/\\pi=2.960$ V؛ والمتوسط الدقيق $2.841$ V لأن الثنائي يوصل جزءاً أقصر من الدورة."
+      }
+     ],
+     "ans": {
+      "en": "$V_{avg}=3.183$ V, $V_{rms}=5.00$ V, $I_{avg}=3.183$ mA; with 0.7 V diode the peak is 9.3 V.",
+      "ar": "$V_{avg}=3.183$ V و $V_{rms}=5.00$ V و $I_{avg}=3.183$ mA؛ ومع ثنائي 0.7 V تكون القمة 9.3 V."
+     }
+    },
+    {
+     "q": {
+      "en": "A bridge rectifier is fed from a transformer secondary of 12 V RMS at 60 Hz. Each diode is CVD (0.7 V). The load is $R=100\\ \\Omega$ with a filter capacitor $C=2200\\ \\mu\\text{F}$. Find the output peak, the ripple, the dc output and the dc load current.",
+      "ar": "مقوّم قنطرة يغذيه ملف ثانوي لمحول جهده 12 V فعّال وتردده 60 Hz. كل ثنائي CVD (0.7 V). الحمل $R=100\\ \\Omega$ ومكثف الترشيح $C=2200\\ \\mu\\text{F}$. أوجد قمة الخرج والتموج والجهد المستمر وتيار الحمل المستمر."
+     },
+     "steps": [
+      {
+       "en": "Peak of the secondary: $V_p=\\sqrt2\\times12=16.97$ V.",
+       "ar": "قمة الثانوي: $V_p=\\sqrt2\\times12=16.97$ V."
+      },
+      {
+       "en": "Two diodes conduct in series, so the output peak is $V_o=16.97-1.4=15.57$ V.",
+       "ar": "يوصل ثنائيان على التوالي فقمة الخرج $V_o=16.97-1.4=15.57$ V."
+      },
+      {
+       "en": "Full-wave: the ripple frequency is $f_r=2\\times60=120$ Hz.",
+       "ar": "موجة كاملة: تردد التموج $f_r=2\\times60=120$ Hz."
+      },
+      {
+       "en": "Ripple: $V_r=V_o/(f_rRC)=15.57/(120\\times100\\times2.2\\times10^{-3})=0.590$ V.",
+       "ar": "التموج: $V_r=V_o/(f_rRC)=15.57/(120\\times100\\times2.2\\times10^{-3})=0.590$ V."
+      },
+      {
+       "en": "Check the condition: $V_r/V_o=3.8\\%$, small, and $RC=0.22$ s is much longer than $1/f_r=8.3$ ms, so the formula applies.",
+       "ar": "نتحقق من الشرط: $V_r/V_o=3.8\\%$ صغيرة، و $RC=0.22$ s أطول بكثير من $1/f_r=8.3$ ms فالصيغة صالحة."
+      },
+      {
+       "en": "DC output: $V_{dc}\\approx V_o-V_r/2=15.28$ V, so $I_{dc}=15.28/100\\approx153$ mA.",
+       "ar": "الجهد المستمر: $V_{dc}\\approx V_o-V_r/2=15.28$ V فيكون $I_{dc}=15.28/100\\approx153$ mA."
+      }
+     ],
+     "ans": {
+      "en": "$V_o=15.57$ V peak, ripple $0.590$ V p-p, $V_{dc}\\approx15.28$ V, $I_{dc}\\approx153$ mA. The exact exponential discharge gives ripple 0.579 V, close to the formula.",
+      "ar": "قمة الخرج $15.57$ V والتموج $0.590$ V والجهد المستمر نحو $15.28$ V والتيار نحو $153$ mA. والتفريغ الأسّي الدقيق يعطي تموجاً 0.579 V قريباً من الصيغة."
+     }
+    },
+    {
+     "q": {
+      "en": "For the same supply and load ($V_o=15.57$ V peak, $R=100\\ \\Omega$, 60 Hz bridge), choose the capacitor so that the peak-to-peak ripple is at most 0.5 V. Check your standard value.",
+      "ar": "للمصدر والحمل نفسيهما ($V_o=15.57$ V قمة، $R=100\\ \\Omega$، قنطرة 60 Hz) اختر المكثف بحيث لا يزيد التموج من القمة إلى القمة على 0.5 V. وتحقق من القيمة القياسية."
+     },
+     "steps": [
+      {
+       "en": "Solve the ripple formula for $C$: $C=V_o/(f_rRV_r)$.",
+       "ar": "نحل صيغة التموج بالنسبة إلى $C$: $C=V_o/(f_rRV_r)$."
+      },
+      {
+       "en": "Substitute: $C=15.57/(120\\times100\\times0.5)=2595\\ \\mu\\text{F}$ at least.",
+       "ar": "نعوّض: $C=15.57/(120\\times100\\times0.5)=2595\\ \\mu\\text{F}$ على الأقل."
+      },
+      {
+       "en": "Choose the next larger common value, $2700\\ \\mu\\text{F}$ (a value used here as an assumption).",
+       "ar": "نختار أقرب قيمة تجارية أكبر وهي $2700\\ \\mu\\text{F}$ (قيمة مفترضة هنا)."
+      },
+      {
+       "en": "Check: $V_r=15.57/(120\\times100\\times2.7\\times10^{-3})=0.481$ V $\\le0.5$ V, so the design meets the target.",
+       "ar": "نتحقق: $V_r=15.57/(120\\times100\\times2.7\\times10^{-3})=0.481$ V وهو أقل من 0.5 V فالتصميم يحقق المطلوب."
+      }
+     ],
+     "ans": {
+      "en": "$C\\ge2595\\ \\mu\\text{F}$; use $2700\\ \\mu\\text{F}$ (ripple $0.481$ V).",
+      "ar": "$C\\ge2595\\ \\mu\\text{F}$؛ نستخدم $2700\\ \\mu\\text{F}$ (التموج $0.481$ V)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the half-wave $V_{avg}=V_p/\\pi$ for a bridge or $V_p/2$ for its RMS.",
+      "ar": "استخدام $V_{avg}=V_p/\\pi$ لنصف الموجة على القنطرة أو $V_p/2$ للقيمة الفعالة."
+     },
+     "cause": {
+      "en": "The half-wave formulas are learnt first and stay in memory.",
+      "ar": "تُتعلّم صيغ نصف الموجة أولاً فتبقى في الذاكرة."
+     },
+     "right": {
+      "en": "Full-wave: $V_{avg}=2V_p/\\pi$ and $V_{rms}=V_p/\\sqrt2$. The full-wave average is twice the half-wave one.",
+      "ar": "الموجة الكاملة: $V_{avg}=2V_p/\\pi$ و $V_{rms}=V_p/\\sqrt2$. ومتوسط الموجة الكاملة ضعف متوسط نصف الموجة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $f=60$ Hz in the ripple formula of a bridge.",
+      "ar": "استخدام $f=60$ Hz في صيغة تموج القنطرة."
+     },
+     "cause": {
+      "en": "The source frequency is the number on the plug, so it is used without thinking.",
+      "ar": "تردد المصدر هو الرقم المكتوب على القابس فيُستخدم دون تفكير."
+     },
+     "right": {
+      "en": "A full-wave circuit refills the capacitor twice per cycle, so $f_r=2f=120$ Hz. Using 60 Hz doubles the computed ripple.",
+      "ar": "الدائرة الكاملة تعيد شحن المكثف مرتين في الدورة فـ $f_r=2f=120$ Hz. استخدام 60 Hz يضاعف التموج المحسوب."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Treating 12 V RMS as the peak, so $V_p=12$ V.",
+      "ar": "اعتبار 12 V الفعالة هي القمة فيكون $V_p=12$ V."
+     },
+     "cause": {
+      "en": "Meters and transformer labels give RMS, but the capacitor charges to the peak.",
+      "ar": "الأجهزة وملصقات المحولات تعطي القيمة الفعالة لكن المكثف يشحن إلى القمة."
+     },
+     "right": {
+      "en": "$V_p=\\sqrt2\\,V_{rms}=16.97$ V, then subtract the diode drops.",
+      "ar": "$V_p=\\sqrt2\\,V_{rms}=16.97$ V ثم نطرح هبوط الثنائيات."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Clippers, clamps and the Zener regulator",
+    "ar": "القاطعات والمثبّتات ومنظّم زينر"
+   },
+   "idea": [
+    {
+     "en": "A clipper is a diode that cuts off the part of a waveform above (or below) a chosen level, like a ceiling that flattens anything taller. A clamp does not cut anything: it slides the whole waveform up or down so that its peak (or bottom) sits at a chosen level.",
+     "ar": "القاطع (clipper) ثنائي يقص الجزء من الموجة الذي يعلو (أو يهبط عن) مستوى محدد، كسقف يسطّح كل ما هو أعلى منه. أما المثبّت (clamp) فلا يقص شيئاً، بل يزحزح الموجة كلها إلى أعلى أو أسفل لتستقر قمتها (أو قاعها) عند مستوى محدد."
+    },
+    {
+     "en": "The clamp works because a capacitor remembers a dc voltage, like a small battery that charges during the first cycle and then stays almost constant.",
+     "ar": "ويعمل المثبّت لأن المكثف يتذكر جهداً مستمراً، كبطارية صغيرة تُشحن في الدورة الأولى ثم تبقى شبه ثابتة."
+    },
+    {
+     "en": "A Zener diode is built to work in reverse breakdown, where its voltage stays almost fixed at $V_Z$ while the current changes a lot. Like an overflow pipe, it keeps the level steady when the supply or the load changes. A series resistor must carry the extra voltage.",
+     "ar": "ثنائي زينر (Zener) مصنوع ليعمل في منطقة الانهيار العكسي حيث يبقى جهده شبه ثابت عند $V_Z$ بينما يتغير التيار كثيراً. وهو كأنبوب الفائض يحافظ على المستوى ثابتاً عندما يتغير المصدر أو الحمل. ويجب أن تحمل مقاومة على التوالي فرق الجهد الزائد."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Clipper with CVD model: a diode in parallel with the output, in series with a battery $E$, conducts when the output tries to exceed $E+0.7$ V (for the orientation where the anode is at the output). Below that level the diode is off and the output follows the input. Use ASSUME, COMPUTE, CHECK for each segment of the waveform.",
+     "ar": "القاطع بنموذج CVD: ثنائي على التوازي مع الخرج ومعه بطارية $E$ على التوالي، يوصل عندما يحاول الخرج تجاوز $E+0.7$ V (في الاتجاه الذي يكون فيه المصعد عند الخرج). تحت هذا المستوى يكون مطفأ ويتبع الخرج الدخل. نستخدم افترض ثم احسب ثم تحقق لكل جزء من الموجة."
+    },
+    {
+     "en": "Clamp: a series capacitor and a shunt diode. The diode charges the capacitor to about $V_p-0.7$ V on the first peak, and then $v_o=v_{in}+(V_p-0.7)$ with the bottom of the wave at $-0.7$ V. Condition: the discharge time constant $RC$ must be much longer than the period.",
+     "ar": "المثبّت: مكثف على التوالي وثنائي على التوازي. يشحن الثنائي المكثف إلى نحو $V_p-0.7$ V عند القمة الأولى ثم $v_o=v_{in}+(V_p-0.7)$ فيكون قاع الموجة عند $-0.7$ V. الشرط: ثابت زمن التفريغ $RC$ أطول بكثير من الدورة."
+    },
+    {
+     "en": "Zener regulator (ideal Zener, $r_z=0$): $I_R=(V_{in}-V_Z)/R=I_Z+I_L$. The Zener must stay in breakdown, $I_Z\\ge I_{Z,min}$, at the worst case $V_{in,min}$ with $I_{L,max}$. So $R\\le(V_{in,min}-V_Z)/(I_{L,max}+I_{Z,min})$. It must not overheat, $I_Z\\le P_Z/V_Z$, at the other extreme $V_{in,max}$ with $I_{L,min}$.",
+     "ar": "منظّم زينر (زينر مثالي $r_z=0$): $I_R=(V_{in}-V_Z)/R=I_Z+I_L$. يجب أن يبقى الزينر في الانهيار $I_Z\\ge I_{Z,min}$ في أسوأ حالة وهي $V_{in,min}$ مع $I_{L,max}$. إذن $R\\le(V_{in,min}-V_Z)/(I_{L,max}+I_{Z,min})$. ويجب ألا يسخن: $I_Z\\le P_Z/V_Z$ في الحالة المعاكسة $V_{in,max}$ مع $I_{L,min}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "Clippers protect inputs from large spikes, clamps restore a dc level to a signal that passed through a capacitor, and the Zener regulator gives a fixed reference voltage from an unsteady supply. Designing at the two worst cases is the habit of every power-supply designer.",
+     "ar": "القاطعات تحمي المداخل من النبضات الكبيرة، والمثبّتات تعيد مستوى مستمراً لإشارة مرت عبر مكثف، ومنظّم زينر يعطي جهداً مرجعياً ثابتاً من مصدر غير ثابت. والتصميم عند أسوأ حالتين عادة كل مصمم لمصادر القدرة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A source $v_{in}=10\\sin\\omega t$ V feeds the output node through $R=1\\ \\text{k}\\Omega$. A diode has its anode at the output node and its cathode on the positive terminal of a 3 V battery (the battery's negative terminal is grounded). The output is unloaded. Sketch the output limits and find where clipping starts. Use the CVD model.",
+      "ar": "مصدر $v_{in}=10\\sin\\omega t$ V يغذي عقدة الخرج عبر $R=1\\ \\text{k}\\Omega$. ثنائي مصعده عند عقدة الخرج ومهبطه عند القطب الموجب لبطارية 3 V (قطبها السالب على الأرض). الخرج بلا حمل. حدّد حدي الخرج ولحظة بدء القص. استخدم نموذج CVD."
+     },
+     "steps": [
+      {
+       "en": "The diode conducts only when $v_o\\ge3+0.7=3.7$ V.",
+       "ar": "الثنائي يوصل فقط عندما $v_o\\ge3+0.7=3.7$ V."
+      },
+      {
+       "en": "When $v_{in}<3.7$ V the diode is off, no current flows in $R$, so $v_o=v_{in}$.",
+       "ar": "عندما $v_{in}<3.7$ V يكون الثنائي مطفأ فلا يمر تيار في $R$ ويكون $v_o=v_{in}$."
+      },
+      {
+       "en": "When $v_{in}>3.7$ V the diode is on and holds $v_o=3.7$ V; the extra voltage drops across $R$. Check the current: at the peak $(10-3.7)/1000=6.3$ mA $>0$.",
+       "ar": "عندما $v_{in}>3.7$ V يوصل الثنائي ويثبّت $v_o=3.7$ V ويسقط الفائض على $R$. تحقق من التيار: عند القمة $(10-3.7)/1000=6.3$ mA وهو موجب."
+      },
+      {
+       "en": "Clipping starts when $10\\sin\\omega t=3.7$, i.e. $\\omega t=\\arcsin0.37=21.7^\\circ$.",
+       "ar": "يبدأ القص عندما $10\\sin\\omega t=3.7$ أي $\\omega t=\\arcsin0.37=21.7^\\circ$."
+      },
+      {
+       "en": "The negative half is not clipped, because the diode stays reverse-biased down to $-10$ V.",
+       "ar": "النصف السالب لا يُقص لأن الثنائي يبقى منحازاً عكسياً حتى $-10$ V."
+      }
+     ],
+     "ans": {
+      "en": "Output goes from $-10$ V up to a flat top of $+3.7$ V; clipping begins at $21.7^\\circ$.",
+      "ar": "يتراوح الخرج من $-10$ V إلى سطح مستوٍ عند $+3.7$ V ويبدأ القص عند $21.7^\\circ$."
+     }
+    },
+    {
+     "q": {
+      "en": "A sine of peak 5 V is applied through a capacitor $C=10\\ \\mu\\text{F}$. The output node has a load $R=100\\ \\text{k}\\Omega$ to ground and a diode with its anode grounded and its cathode at the output node (CVD, 0.7 V). Find the steady-state output limits, and check the time-constant condition at 1 kHz.",
+      "ar": "إشارة جيبية قمتها 5 V تُطبق عبر مكثف $C=10\\ \\mu\\text{F}$. عقدة الخرج عليها حمل $R=100\\ \\text{k}\\Omega$ إلى الأرض وثنائي مصعده على الأرض ومهبطه عند عقدة الخرج (CVD بقيمة 0.7 V). أوجد حدي الخرج في الحالة المستقرة وتحقق من شرط ثابت الزمن عند 1 kHz."
+     },
+     "steps": [
+      {
+       "en": "The diode conducts when the output tries to go below $-0.7$ V, so that is the lowest the output can reach.",
+       "ar": "الثنائي يوصل عندما يحاول الخرج أن ينزل تحت $-0.7$ V، فهذا أدنى ما يصل إليه الخرج."
+      },
+      {
+       "en": "At the input's negative peak ($-5$ V) the capacitor charges to $V_C=5-0.7=4.3$ V (output side positive).",
+       "ar": "عند القمة السالبة للدخل ($-5$ V) يشحن المكثف إلى $V_C=5-0.7=4.3$ V (جانب الخرج موجب)."
+      },
+      {
+       "en": "Afterwards the capacitor keeps this voltage, so $v_o=v_{in}+4.3$ V.",
+       "ar": "بعدها يحتفظ المكثف بهذا الجهد فيكون $v_o=v_{in}+4.3$ V."
+      },
+      {
+       "en": "Limits: lowest $-5+4.3=-0.7$ V, highest $5+4.3=9.3$ V.",
+       "ar": "الحدان: الأدنى $-5+4.3=-0.7$ V والأعلى $5+4.3=9.3$ V."
+      },
+      {
+       "en": "Condition: $RC=100\\ \\text{k}\\Omega\\times10\\ \\mu\\text{F}=1$ s, while the period at 1 kHz is 1 ms, so $RC\\gg T$ and the capacitor barely discharges.",
+       "ar": "الشرط: $RC=100\\ \\text{k}\\Omega\\times10\\ \\mu\\text{F}=1$ s بينما الدورة عند 1 kHz هي 1 ms فـ $RC\\gg T$ والمكثف يكاد لا يفرغ."
+      }
+     ],
+     "ans": {
+      "en": "The output is the input shifted up by 4.3 V: from $-0.7$ V to $+9.3$ V (same 10 V peak-to-peak).",
+      "ar": "الخرج هو الدخل مزاحاً إلى أعلى بمقدار 4.3 V: من $-0.7$ V إلى $+9.3$ V (القيمة من قمة إلى قمة 10 V كما هي)."
+     }
+    },
+    {
+     "q": {
+      "en": "Design a Zener regulator: $V_Z=5.1$ V, input from 10 V to 14 V, load current from 0 to 20 mA. Assume $I_{Z,min}=5$ mA, a power rating $P_Z=1$ W, and an ideal Zener. Find the largest $R$, choose 180 $\\Omega$, and check the Zener and resistor ratings.",
+      "ar": "صمّم منظّم زينر: $V_Z=5.1$ V والدخل من 10 V إلى 14 V وتيار الحمل من 0 إلى 20 mA. افرض $I_{Z,min}=5$ mA وقدرة الزينر $P_Z=1$ W وزينر مثالياً. أوجد أكبر $R$ ثم اختر 180 $\\Omega$ وتحقق من قدرتي الزينر والمقاومة."
+     },
+     "steps": [
+      {
+       "en": "Worst case for keeping the Zener on: $V_{in}=10$ V with $I_L=20$ mA. Then $R\\le(10-5.1)/(0.020+0.005)=196\\ \\Omega$.",
+       "ar": "أسوأ حالة لبقاء الزينر موصلاً: $V_{in}=10$ V مع $I_L=20$ mA. فيكون $R\\le(10-5.1)/(0.020+0.005)=196\\ \\Omega$."
+      },
+      {
+       "en": "Choose $R=180\\ \\Omega$ (smaller than 196). Check: $I_Z=(10-5.1)/180-0.020=7.2$ mA $\\ge5$ mA, so it stays in breakdown.",
+       "ar": "نختار $R=180\\ \\Omega$ (أصغر من 196). تحقق: $I_Z=(10-5.1)/180-0.020=7.2$ mA وهو $\\ge5$ mA فيبقى في الانهيار."
+      },
+      {
+       "en": "Worst case for heating: $V_{in}=14$ V and $I_L=0$. Then $I_Z=(14-5.1)/180=49.4$ mA.",
+       "ar": "أسوأ حالة للتسخين: $V_{in}=14$ V و $I_L=0$. فيكون $I_Z=(14-5.1)/180=49.4$ mA."
+      },
+      {
+       "en": "Zener power $=5.1\\times49.4\\ \\text{mA}=0.252$ W, below the 1 W rating (the limit current is $1/5.1=196$ mA).",
+       "ar": "قدرة الزينر $=5.1\\times49.4\\ \\text{mA}=0.252$ W أقل من 1 W (تيار الحد $1/5.1=196$ mA)."
+      },
+      {
+       "en": "Resistor power $=(14-5.1)^2/180=0.44$ W, so use a resistor rated 1 W or more.",
+       "ar": "قدرة المقاومة $=(14-5.1)^2/180=0.44$ W فنستخدم مقاومة قدرتها 1 W أو أكثر."
+      },
+      {
+       "en": "If the Zener has $r_z=10\\ \\Omega$, a 4 V swing of $V_{in}$ changes $V_o$ by about $4\\times10/190=0.21$ V (no load).",
+       "ar": "وإذا كان للزينر $r_z=10\\ \\Omega$ فإن تغير $V_{in}$ بمقدار 4 V يغير $V_o$ نحو $4\\times10/190=0.21$ V (بلا حمل)."
+      }
+     ],
+     "ans": {
+      "en": "$R_{max}=196\\ \\Omega$; with 180 $\\Omega$: $I_Z$ from 7.2 to 49.4 mA, $P_Z=0.252$ W, $P_R=0.44$ W.",
+      "ar": "أكبر $R$ هو $196\\ \\Omega$؛ ومع 180 $\\Omega$: يتراوح $I_Z$ من 7.2 إلى 49.4 mA و $P_Z=0.252$ W و $P_R=0.44$ W."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "In the clamp, writing $v_o=v_{in}-0.7$ (or just cutting the negative half).",
+      "ar": "في المثبّت كتابة $v_o=v_{in}-0.7$ (أو قص النصف السالب فقط)."
+     },
+     "cause": {
+      "en": "The diode looks like the rectifier diode, so students expect clipping.",
+      "ar": "يشبه الثنائي ثنائي المقوّم فيتوقع الطلاب القص."
+     },
+     "right": {
+      "en": "A clamp does not remove any part of the wave: the capacitor adds a dc level, so $v_o=v_{in}+(V_p-0.7)$ and the peak-to-peak value is unchanged.",
+      "ar": "المثبّت لا يزيل أي جزء من الموجة: المكثف يضيف مستوى مستمراً فيكون $v_o=v_{in}+(V_p-0.7)$ وتبقى القيمة من قمة إلى قمة كما هي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Choosing $R$ from the nominal input only and declaring the design done.",
+      "ar": "اختيار $R$ من الدخل الاسمي فقط واعتبار التصميم منتهياً."
+     },
+     "cause": {
+      "en": "The nominal case is easy, and the worst cases need two more calculations.",
+      "ar": "الحالة الاسمية سهلة والحالتان الأسوأ تحتاجان حسابين إضافيين."
+     },
+     "right": {
+      "en": "Check both extremes: minimum $V_{in}$ with maximum $I_L$ (Zener must still conduct) and maximum $V_{in}$ with minimum $I_L$ (Zener power must stay within its rating).",
+      "ar": "افحص الحدّين: أصغر $V_{in}$ مع أكبر $I_L$ (يجب أن يبقى الزينر موصلاً) وأكبر $V_{in}$ مع أصغر $I_L$ (يجب أن تبقى قدرة الزينر ضمن المسموح)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Connecting the Zener directly across the supply without a series resistor.",
+      "ar": "توصيل الزينر مباشرة على المصدر دون مقاومة على التوالي."
+     },
+     "cause": {
+      "en": "The diagram shows only the Zener and the load, so the resistor seems optional.",
+      "ar": "الرسم يُظهر الزينر والحمل فقط فتبدو المقاومة اختيارية."
+     },
+     "right": {
+      "en": "In breakdown the Zener has almost no resistance of its own, so the series resistor is what sets the current. Without it the current is limited only by the source and the Zener burns out.",
+      "ar": "في الانهيار لا يملك الزينر مقاومة تذكر، فالمقاومة على التوالي هي التي تحدد التيار. وبدونها لا يحدد التيار إلا المصدر ويحترق الزينر."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The bipolar junction transistor: structure and regions",
+    "ar": "الترانزستور ثنائي القطبية (BJT): التركيب ومناطق العمل"
+   },
+   "idea": [
+    {
+     "en": "A bipolar junction transistor (BJT) is a three-layer sandwich with three terminals: emitter, base and collector. In an npn transistor the layers are n, p, n. The thin middle layer is the base.",
+     "ar": "الترانزستور ثنائي القطبية (BJT) شطيرة من ثلاث طبقات وله ثلاثة أطراف: الباعث (emitter) والقاعدة (base) والمجمّع (collector). في الترانزستور npn الطبقات n ثم p ثم n، والطبقة الرقيقة في الوسط هي القاعدة."
+    },
+    {
+     "en": "Think of a tap: a small turn of the handle (base current) controls a big flow of water (collector current). The emitter sends electrons, the thin base lets most of them through, and the collector gathers them. Only a few electrons are lost in the base, and they form the small base current.",
+     "ar": "تخيّل صنبور ماء: لفّة صغيرة للمقبض (تيار القاعدة) تتحكم في تدفق كبير (تيار المجمّع). الباعث يرسل الإلكترونات والقاعدة الرقيقة تمرر معظمها والمجمّع يجمعها. يضيع في القاعدة عدد قليل جداً منها يكوّن تيار القاعدة الصغير."
+    },
+    {
+     "en": "The base-emitter junction is just a diode that must be forward-biased (about 0.7 V for silicon). Once it is, the collector current is set by the base-emitter voltage, and hardly depends on the collector voltage.",
+     "ar": "الوصلة قاعدة-باعث ثنائي عادي يجب أن يكون منحازاً أمامياً (نحو 0.7 V للسيليكون). وإذا حدث ذلك فإن تيار المجمّع يحدده جهد القاعدة-باعث ولا يتأثر كثيراً بجهد المجمّع."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Regions of an npn BJT, by the state of its two junctions. Cut-off: both junctions off or reverse-biased (in our model $V_{BE}$ below about 0.5 V), $I_C\\approx0$. Active: base-emitter forward, base-collector reverse; $V_{BE}\\approx0.7$ V. Saturation: both forward; $V_{CE}\\approx V_{CE,sat}=0.2$ V (assumed). A pnp has all polarities reversed.",
+     "ar": "مناطق عمل الترانزستور npn حسب حالة وصلتيه. القطع (cut-off): كلتا الوصلتين مطفأة أو عكسية (في نموذجنا $V_{BE}$ أقل من نحو 0.5 V) و $I_C\\approx0$. النشطة (active): قاعدة-باعث أمامية وقاعدة-مجمّع عكسية و $V_{BE}\\approx0.7$ V. الإشباع (saturation): كلتاهما أمامية و $V_{CE}\\approx V_{CE,sat}=0.2$ V (افتراض). والترانزستور pnp تنعكس فيه كل الاتجاهات."
+    },
+    {
+     "en": "Current relations: $I_E=I_C+I_B$ always. In the ACTIVE region only: $I_C=\\beta I_B$, $I_E=(\\beta+1)I_B$, $\\alpha=I_C/I_E=\\beta/(\\beta+1)$, $\\beta=\\alpha/(1-\\alpha)$. The common-emitter current gain $\\beta$ is typically tens to a few hundred and varies from one device to another. Also $I_C=I_Se^{V_{BE}/V_T}$ in active.",
+     "ar": "علاقات التيارات: $I_E=I_C+I_B$ دائماً. وفي المنطقة النشطة فقط: $I_C=\\beta I_B$ و $I_E=(\\beta+1)I_B$ و $\\alpha=I_C/I_E=\\beta/(\\beta+1)$ و $\\beta=\\alpha/(1-\\alpha)$. ومعامل الكسب $\\beta$ للباعث المشترك يكون عادة من عشرات إلى بضع مئات ويختلف من قطعة لأخرى. وفي النشطة أيضاً $I_C=I_Se^{V_{BE}/V_T}$."
+    },
+    {
+     "en": "Common-emitter output curves (words): for each fixed $I_B$ there is one curve of $I_C$ against $V_{CE}$. It rises steeply while $V_{CE}$ is small (saturation), then becomes almost flat (active), with a slight upward slope (Early effect). Curves for larger $I_B$ sit higher and are roughly equally spaced. At $I_B=0$ the curve lies on the axis (cut-off).",
+     "ar": "منحنيات الخرج للباعث المشترك (وصفاً): لكل $I_B$ ثابت منحنى واحد لـ $I_C$ مقابل $V_{CE}$. يرتفع بحدة عندما يكون $V_{CE}$ صغيراً (الإشباع) ثم يصبح شبه أفقي (النشطة) مع ميل بسيط إلى أعلى (تأثير إيرلي). والمنحنيات لقيم $I_B$ الأكبر أعلى وتتباعد بمسافات متساوية تقريباً. وعند $I_B=0$ ينطبق المنحنى على المحور (القطع)."
+    }
+   ],
+   "why": [
+    {
+     "en": "The BJT gives current gain: a small base current controls a large collector current, which is the basis of amplification and switching. The proportionality $I_C=\\beta I_B$ holds only while the collector junction is reverse-biased and collects everything the emitter sends.",
+     "ar": "يعطي الترانزستور كسباً في التيار: تيار قاعدة صغير يتحكم بتيار مجمّع كبير، وهذا أساس التضخيم والتبديل. والتناسب $I_C=\\beta I_B$ لا يصح إلا ما دامت وصلة المجمّع عكسية وتجمع كل ما يرسله الباعث."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "An npn transistor in the active region has $\\beta=100$ and $I_B=40\\ \\mu\\text{A}$. Find $I_C$, $I_E$ and $\\alpha$.",
+      "ar": "ترانزستور npn في المنطقة النشطة له $\\beta=100$ و $I_B=40\\ \\mu\\text{A}$. أوجد $I_C$ و $I_E$ و $\\alpha$."
+     },
+     "steps": [
+      {
+       "en": "Active region, so $I_C=\\beta I_B=100\\times40\\ \\mu\\text{A}=4.00$ mA.",
+       "ar": "المنطقة نشطة فـ $I_C=\\beta I_B=100\\times40\\ \\mu\\text{A}=4.00$ mA."
+      },
+      {
+       "en": "The emitter current is the sum of the other two: $I_E=I_C+I_B=4.00+0.04=4.04$ mA.",
+       "ar": "تيار الباعث هو مجموع تيار المجمّع وتيار القاعدة: $I_E=I_C+I_B=4.00+0.04=4.04$ mA."
+      },
+      {
+       "en": "$\\alpha=\\beta/(\\beta+1)=100/101=0.9901$, or $\\alpha=I_C/I_E=4.00/4.04$, the same.",
+       "ar": "$\\alpha=\\beta/(\\beta+1)=100/101=0.9901$ أو $\\alpha=I_C/I_E=4.00/4.04$ وهي النتيجة نفسها."
+      },
+      {
+       "en": "Note that $\\alpha$ is just under 1: almost all emitter current reaches the collector.",
+       "ar": "نلاحظ أن $\\alpha$ أقل من 1 بقليل: أغلب تيار الباعث يصل إلى المجمّع."
+      }
+     ],
+     "ans": {
+      "en": "$I_C=4.00$ mA, $I_E=4.04$ mA, $\\alpha=0.9901$.",
+      "ar": "$I_C=4.00$ mA و $I_E=4.04$ mA و $\\alpha=0.9901$."
+     }
+    },
+    {
+     "q": {
+      "en": "Measurements on a transistor in the active region give $I_B=20\\ \\mu\\text{A}$ and $I_C=1.90$ mA. Find $\\beta$, $I_E$ and $\\alpha$.",
+      "ar": "قياسات على ترانزستور في المنطقة النشطة أعطت $I_B=20\\ \\mu\\text{A}$ و $I_C=1.90$ mA. أوجد $\\beta$ و $I_E$ و $\\alpha$."
+     },
+     "steps": [
+      {
+       "en": "Beta is the ratio of collector current to base current: $\\beta=I_C/I_B=1.90\\ \\text{mA}/20\\ \\mu\\text{A}=95$.",
+       "ar": "بيتا هي نسبة تيار المجمّع إلى تيار القاعدة: $\\beta=I_C/I_B=1.90\\ \\text{mA}/20\\ \\mu\\text{A}=95$."
+      },
+      {
+       "en": "Add the two currents to get the emitter current: $I_E=I_C+I_B=1.90+0.02=1.92$ mA.",
+       "ar": "نجمع التيارين فنجد تيار الباعث: $I_E=I_C+I_B=1.90+0.02=1.92$ mA."
+      },
+      {
+       "en": "Alpha is collector current over emitter current: $\\alpha=I_C/I_E=1.90/1.92=0.9896$.",
+       "ar": "وألفا هي تيار المجمّع مقسوماً على تيار الباعث: $\\alpha=I_C/I_E=1.90/1.92=0.9896$."
+      },
+      {
+       "en": "Consistency check: $\\beta/(\\beta+1)=95/96=0.9896$.",
+       "ar": "تحقق من الاتساق: $\\beta/(\\beta+1)=95/96=0.9896$."
+      }
+     ],
+     "ans": {
+      "en": "$\\beta=95$, $I_E=1.92$ mA, $\\alpha=0.9896$.",
+      "ar": "$\\beta=95$ و $I_E=1.92$ mA و $\\alpha=0.9896$."
+     }
+    },
+    {
+     "q": {
+      "en": "For an npn transistor, decide the region in each case (use the model: on if $V_{BE}\\approx0.7$ V, off below 0.5 V, saturated if $V_{CE}\\approx0.2$ V). Emitter at 0 V. (a) $V_B=0.7$ V, $V_C=5$ V. (b) $V_B=0.7$ V, $V_C=0.2$ V. (c) $V_B=0.3$ V, $V_C=5$ V.",
+      "ar": "لترانزستور npn حدّد المنطقة في كل حالة (النموذج: موصل إذا $V_{BE}\\approx0.7$ V ومطفأ تحت 0.5 V ومشبع إذا $V_{CE}\\approx0.2$ V). الباعث عند 0 V. (أ) $V_B=0.7$ V و $V_C=5$ V. (ب) $V_B=0.7$ V و $V_C=0.2$ V. (ج) $V_B=0.3$ V و $V_C=5$ V."
+     },
+     "steps": [
+      {
+       "en": "(a) $V_{BE}=0.7$ V (forward) and $V_{BC}=0.7-5=-4.3$ V (reverse): active. Here $I_C=\\beta I_B$ is valid.",
+       "ar": "(أ) $V_{BE}=0.7$ V (أمامي) و $V_{BC}=0.7-5=-4.3$ V (عكسي): نشطة. هنا يصح $I_C=\\beta I_B$."
+      },
+      {
+       "en": "(b) $V_{BE}=0.7$ V and $V_{BC}=0.7-0.2=0.5$ V (forward): both junctions forward, so saturation; $I_C=\\beta I_B$ is NOT valid, $I_C<\\beta I_B$.",
+       "ar": "(ب) $V_{BE}=0.7$ V و $V_{BC}=0.7-0.2=0.5$ V (أمامي): الوصلتان أماميتان فهي إشباع؛ ولا يصح $I_C=\\beta I_B$ بل $I_C<\\beta I_B$."
+      },
+      {
+       "en": "(c) $V_{BE}=0.3$ V is below 0.5 V, so the base-emitter junction is effectively off: cut-off, $I_C\\approx0$.",
+       "ar": "(ج) $V_{BE}=0.3$ V أقل من 0.5 V فوصلة القاعدة-باعث مطفأة عملياً: قطع و $I_C\\approx0$."
+      }
+     ],
+     "ans": {
+      "en": "(a) active; (b) saturation; (c) cut-off.",
+      "ar": "(أ) نشطة؛ (ب) إشباع؛ (ج) قطع."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $I_C=\\beta I_B$ in every circuit, including when the transistor is saturated.",
+      "ar": "استخدام $I_C=\\beta I_B$ في كل دائرة حتى عندما يكون الترانزستور مشبعاً."
+     },
+     "cause": {
+      "en": "The relation is the first formula taught, so it feels universal.",
+      "ar": "هذه أول علاقة تُدرَّس فتبدو عامة."
+     },
+     "right": {
+      "en": "It holds only in the active region. In saturation the collector current is limited by the outside circuit, and $I_C/I_B$ (the forced beta) is smaller than $\\beta$.",
+      "ar": "لا تصح إلا في المنطقة النشطة. وفي الإشباع تحدد الدائرة الخارجية تيار المجمّع وتكون النسبة $I_C/I_B$ (البيتا القسرية) أصغر من $\\beta$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Believing the emitter current equals the collector current exactly, or that the base carries the main current.",
+      "ar": "الاعتقاد أن تيار الباعث يساوي تيار المجمّع تماماً أو أن القاعدة تحمل التيار الرئيسي."
+     },
+     "cause": {
+      "en": "Because $\\beta$ is large, $I_B$ is tiny and the three currents look the same size.",
+      "ar": "لأن $\\beta$ كبيرة يكون $I_B$ صغيراً جداً فتبدو التيارات الثلاثة بالحجم نفسه."
+     },
+     "right": {
+      "en": "$I_E=I_C+I_B$ always. The emitter carries the largest current and the base the smallest.",
+      "ar": "$I_E=I_C+I_B$ دائماً. فالباعث يحمل أكبر تيار والقاعدة أصغر تيار."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Saying the collector voltage controls the collector current in the active region.",
+      "ar": "القول إن جهد المجمّع هو الذي يتحكم في تيار المجمّع في المنطقة النشطة."
+     },
+     "cause": {
+      "en": "In an ordinary resistor the voltage sets the current, so the habit carries over.",
+      "ar": "في المقاومة العادية يحدد الجهد التيار فتنتقل العادة إلى هنا."
+     },
+     "right": {
+      "en": "In active mode $I_C$ is set by $V_{BE}$ (or $I_B$); the curves in $I_C$ against $V_{CE}$ are almost flat, with only a small Early-effect slope.",
+      "ar": "في النشطة يحدد $V_{BE}$ (أو $I_B$) تيار المجمّع، ومنحنيات $I_C$ مقابل $V_{CE}$ شبه أفقية مع ميل صغير فقط بسبب تأثير إيرلي."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "BJT dc biasing and the Q-point",
+    "ar": "الانحياز المستمر للـ BJT ونقطة التشغيل Q"
+   },
+   "idea": [
+    {
+     "en": "Before a transistor can amplify, we set its resting dc currents and voltages. This resting point is the Q-point (quiescent point). The signal then makes small wiggles around it. Biasing is like parking a swing at the middle of its path, so it can move both ways without hitting a stop.",
+     "ar": "قبل أن يضخّم الترانزستور نضبط تياراته وجهوده المستمرة الساكنة. هذه النقطة هي نقطة التشغيل Q (quiescent point) وتصنع الإشارة حولها تغيرات صغيرة. الانحياز كإيقاف أرجوحة في منتصف مسارها لتتحرك في الاتجاهين دون أن تصطدم بحد."
+    },
+    {
+     "en": "The method for every bias circuit is the same: assume the active region, write two loop equations, solve, then CHECK that $V_{CE}$ is above the saturation value. If not, the assumption was wrong and we redo the problem as saturated.",
+     "ar": "الطريقة واحدة لكل دوائر الانحياز: نفترض المنطقة النشطة ونكتب معادلتي حلقتين ونحل ثم نتحقق من أن $V_{CE}$ أكبر من قيمة الإشباع. وإن لم يتحقق فالافتراض خاطئ ونعيد المسألة على أنها إشباع."
+    },
+    {
+     "en": "Good bias must not depend on $\\beta$, because $\\beta$ varies between devices and with temperature. The voltage-divider circuit with an emitter resistor is the standard choice because its Q-point hardly moves when $\\beta$ changes.",
+     "ar": "الانحياز الجيد لا يجب أن يعتمد على $\\beta$ لأنها تختلف بين القطع وتتغير مع الحرارة. ودائرة مقسم الجهد مع مقاومة الباعث هي الاختيار المعتاد لأن نقطة Q فيها لا تتحرك تقريباً عند تغير $\\beta$."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Assumptions used here: npn, $V_{BE}=0.7$ V, $V_{CE,sat}=0.2$ V, given $\\beta$. Fixed bias: $I_B=(V_{CC}-V_{BE})/R_B$, $I_C=\\beta I_B$, $V_{CE}=V_{CC}-I_CR_C$. Emitter-stabilised (with $R_E$ and a base resistor $R_B$): $I_B=(V_{CC}-V_{BE})/(R_B+(\\beta+1)R_E)$, $V_{CE}=V_{CC}-I_CR_C-I_ER_E$.",
+     "ar": "الافتراضات هنا: npn و $V_{BE}=0.7$ V و $V_{CE,sat}=0.2$ V مع $\\beta$ معلومة. الانحياز الثابت: $I_B=(V_{CC}-V_{BE})/R_B$ و $I_C=\\beta I_B$ و $V_{CE}=V_{CC}-I_CR_C$. والانحياز المثبّت بالباعث (مقاومة $R_E$ ومقاومة قاعدة $R_B$): $I_B=(V_{CC}-V_{BE})/(R_B+(\\beta+1)R_E)$ و $V_{CE}=V_{CC}-I_CR_C-I_ER_E$."
+    },
+    {
+     "en": "Voltage-divider bias: replace $R_1,R_2$ by Thevenin $V_{TH}=V_{CC}R_2/(R_1+R_2)$, $R_{TH}=R_1\\parallel R_2$. Exact: $I_B=(V_{TH}-V_{BE})/(R_{TH}+(\\beta+1)R_E)$. Approximate: if $(\\beta+1)R_E\\ge10R_{TH}$ then $V_E\\approx V_{TH}-V_{BE}$, $I_E\\approx V_E/R_E$, $I_C\\approx\\alpha I_E$ (no need for $\\beta$ at all).",
+     "ar": "انحياز مقسم الجهد: نستبدل $R_1,R_2$ بمكافئ ثيفنن $V_{TH}=V_{CC}R_2/(R_1+R_2)$ و $R_{TH}=R_1\\parallel R_2$. الحل الدقيق: $I_B=(V_{TH}-V_{BE})/(R_{TH}+(\\beta+1)R_E)$. والتقريبي: إذا كان $(\\beta+1)R_E\\ge10R_{TH}$ فإن $V_E\\approx V_{TH}-V_{BE}$ و $I_E\\approx V_E/R_E$ و $I_C\\approx\\alpha I_E$ (دون حاجة إلى $\\beta$)."
+    },
+    {
+     "en": "DC load line: $V_{CE}=V_{CC}-I_C(R_C+R_E)$ (taking $I_E\\approx I_C$). It meets the axes at $V_{CC}$ (cut-off) and $V_{CC}/(R_C+R_E)$ (saturation). The Q-point lies on this line. SATURATION CHECK: if the active solution gives $V_{CE}<0.2$ V, redo with $V_{CE}=0.2$ V; then $I_C<\\beta I_B$.",
+     "ar": "خط الحمل المستمر: $V_{CE}=V_{CC}-I_C(R_C+R_E)$ (بأخذ $I_E\\approx I_C$). يقطع المحورين عند $V_{CC}$ (القطع) وعند $V_{CC}/(R_C+R_E)$ (الإشباع)، ونقطة Q تقع عليه. فحص الإشباع: إذا أعطى حل المنطقة النشطة $V_{CE}<0.2$ V نعيد الحل بـ $V_{CE}=0.2$ V وعندها $I_C<\\beta I_B$."
+    }
+   ],
+   "why": [
+    {
+     "en": "The $(\\beta+1)R_E$ term shows why the emitter resistor stabilises the circuit: if $\\beta$ grows, the extra current raises $V_E$, which reduces $V_{BE}$ and pulls the current back. This is negative feedback in a very simple form.",
+     "ar": "الحد $(\\beta+1)R_E$ يبيّن سبب استقرار الدائرة بمقاومة الباعث: إذا زادت $\\beta$ فالتيار الزائد يرفع $V_E$ فيقل $V_{BE}$ ويعود التيار إلى قيمته. هذه تغذية عكسية بصورتها البسيطة جداً."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Fixed bias: $V_{CC}=12$ V, $R_B=470\\ \\text{k}\\Omega$, $R_C=2.2\\ \\text{k}\\Omega$, $\\beta=100$, $V_{BE}=0.7$ V. Find the Q-point and check the region. Then find what happens when $\\beta=200$ and when $\\beta=300$.",
+      "ar": "انحياز ثابت: $V_{CC}=12$ V و $R_B=470\\ \\text{k}\\Omega$ و $R_C=2.2\\ \\text{k}\\Omega$ و $\\beta=100$ و $V_{BE}=0.7$ V. أوجد نقطة Q وتحقق من المنطقة. ثم بيّن ما يحدث عند $\\beta=200$ وعند $\\beta=300$."
+     },
+     "steps": [
+      {
+       "en": "Base loop: $I_B=(12-0.7)/470\\ \\text{k}\\Omega=24.04\\ \\mu\\text{A}$.",
+       "ar": "حلقة القاعدة: $I_B=(12-0.7)/470\\ \\text{k}\\Omega=24.04\\ \\mu\\text{A}$."
+      },
+      {
+       "en": "Active: $I_C=\\beta I_B=100\\times24.04\\ \\mu\\text{A}=2.404$ mA.",
+       "ar": "نشطة: $I_C=\\beta I_B=100\\times24.04\\ \\mu\\text{A}=2.404$ mA."
+      },
+      {
+       "en": "Collector loop: $V_{CE}=12-2.404\\times2.2=6.71$ V.",
+       "ar": "حلقة المجمّع: $V_{CE}=12-2.404\\times2.2=6.71$ V."
+      },
+      {
+       "en": "Check: $V_{CE}=6.71$ V $>0.2$ V, so the active assumption holds.",
+       "ar": "تحقق: $V_{CE}=6.71$ V أكبر من 0.2 V فافتراض النشطة صحيح."
+      },
+      {
+       "en": "With $\\beta=200$: $I_C=4.81$ mA (doubled!) and $V_{CE}=1.42$ V, still active.",
+       "ar": "مع $\\beta=200$: $I_C=4.81$ mA (تضاعف!) و $V_{CE}=1.42$ V وما زالت نشطة."
+      },
+      {
+       "en": "With $\\beta=300$: the active formula gives $V_{CE}=-3.87$ V, impossible, so the transistor saturates: $I_C\\approx(12-0.2)/2.2=5.36$ mA.",
+       "ar": "مع $\\beta=300$: تعطي صيغة النشطة $V_{CE}=-3.87$ V وهذا مستحيل، فالترانزستور يُشبع: $I_C\\approx(12-0.2)/2.2=5.36$ mA."
+      }
+     ],
+     "ans": {
+      "en": "Q: $I_C=2.404$ mA, $V_{CE}=6.71$ V (active). Fixed bias follows $\\beta$ completely; it saturates for $\\beta>223$.",
+      "ar": "نقطة Q: $I_C=2.404$ mA و $V_{CE}=6.71$ V (نشطة). الانحياز الثابت يتبع $\\beta$ كلياً ويدخل الإشباع عندما $\\beta>223$."
+     }
+    },
+    {
+     "q": {
+      "en": "Voltage-divider bias: $V_{CC}=12$ V, $R_1=47\\ \\text{k}\\Omega$, $R_2=10\\ \\text{k}\\Omega$, $R_C=2.2\\ \\text{k}\\Omega$, $R_E=1\\ \\text{k}\\Omega$, $\\beta=100$. Find the Q-point exactly and approximately, check the region, and see how $I_C$ changes if $\\beta$ goes to 200.",
+      "ar": "انحياز مقسم الجهد: $V_{CC}=12$ V و $R_1=47\\ \\text{k}\\Omega$ و $R_2=10\\ \\text{k}\\Omega$ و $R_C=2.2\\ \\text{k}\\Omega$ و $R_E=1\\ \\text{k}\\Omega$ و $\\beta=100$. أوجد نقطة Q بالحل الدقيق والتقريبي وتحقق من المنطقة وانظر كيف يتغير $I_C$ إذا صارت $\\beta=200$."
+     },
+     "steps": [
+      {
+       "en": "Thevenin: $V_{TH}=12\\times10/57=2.105$ V and $R_{TH}=47\\parallel10=8.246\\ \\text{k}\\Omega$.",
+       "ar": "ثيفنن: $V_{TH}=12\\times10/57=2.105$ V و $R_{TH}=47\\parallel10=8.246\\ \\text{k}\\Omega$."
+      },
+      {
+       "en": "Exact: $I_B=(2.105-0.7)/(8.246\\text{k}+101\\times1\\text{k})=12.86\\ \\mu\\text{A}$, so $I_C=1.286$ mA and $I_E=1.299$ mA.",
+       "ar": "الدقيق: $I_B=(2.105-0.7)/(8.246\\text{k}+101\\times1\\text{k})=12.86\\ \\mu\\text{A}$ فيكون $I_C=1.286$ mA و $I_E=1.299$ mA."
+      },
+      {
+       "en": "Voltages: $V_E=1.299$ V, $V_C=12-1.286\\times2.2=9.17$ V, so $V_{CE}=7.87$ V $>0.2$ V: active is valid.",
+       "ar": "الجهود: $V_E=1.299$ V و $V_C=12-1.286\\times2.2=9.17$ V فـ $V_{CE}=7.87$ V وهو أكبر من 0.2 V: النشطة صحيحة."
+      },
+      {
+       "en": "Approximate: $(\\beta+1)R_E=101$ k is 12.2 times $R_{TH}$ ($\\ge10$), so use $V_E\\approx1.405$ V, $I_E\\approx1.405$ mA, $I_C\\approx1.391$ mA (about 8.2% above the exact value).",
+       "ar": "التقريبي: $(\\beta+1)R_E=101$ k يساوي 12.2 ضعف $R_{TH}$ ($\\ge10$) فنستخدم $V_E\\approx1.405$ V و $I_E\\approx1.405$ mA و $I_C\\approx1.391$ mA (أعلى من الدقيق بنحو 8.2%)."
+      },
+      {
+       "en": "Change of $\\beta$: with $\\beta=200$ the exact $I_C$ becomes 1.343 mA, only 4.4% above 1.286 mA, while fixed bias doubled.",
+       "ar": "تغير $\\beta$: مع $\\beta=200$ يصبح $I_C$ الدقيق 1.343 mA أي أعلى بنحو 4.4% فقط من 1.286 mA بينما تضاعف في الانحياز الثابت."
+      },
+      {
+       "en": "Solve it with the exponential model in python (assumed $I_S=2\\times10^{-15}$ A):\nfrom scipy.optimize import brentq\nfrom math import exp\nIs,VT,b,RE=2e-15,0.0259,100,1e3\nVTH,RTH=2.1053,8245.6\ndef f(v):\n    ic=Is*exp(v/VT)\n    return VTH-ic/b*RTH-v-ic*(1+1/b)*RE\nv=brentq(f,0.5,0.8)\nprint(round(v,3),round(Is*exp(v/VT)*1e3,3))\n# 0.704 1.283",
+       "ar": "نحلها بالنموذج الأسّي برمجياً (مع افتراض $I_S=2\\times10^{-15}$ A):\nfrom scipy.optimize import brentq\nfrom math import exp\nIs,VT,b,RE=2e-15,0.0259,100,1e3\nVTH,RTH=2.1053,8245.6\ndef f(v):\n    ic=Is*exp(v/VT)\n    return VTH-ic/b*RTH-v-ic*(1+1/b)*RE\nv=brentq(f,0.5,0.8)\nprint(round(v,3),round(Is*exp(v/VT)*1e3,3))\n# 0.704 1.283"
+      }
+     ],
+     "ans": {
+      "en": "Exact Q: $I_C=1.286$ mA, $V_{CE}=7.87$ V (active). The exponential model gives $V_{BE}=0.704$ V, $I_C=1.283$ mA, so $V_{BE}$ stays close to 0.7 V (for the assumed $I_S$).",
+      "ar": "نقطة Q الدقيقة: $I_C=1.286$ mA و $V_{CE}=7.87$ V (نشطة). والنموذج الأسّي يعطي $V_{BE}=0.704$ V و $I_C=1.283$ mA أي أن $V_{BE}$ يبقى قريباً من 0.7 V (مع $I_S$ المفترضة)."
+     }
+    },
+    {
+     "q": {
+      "en": "Emitter-stabilised bias: $V_{CC}=12$ V, $R_B=100\\ \\text{k}\\Omega$ (to the supply), $R_C=4.7\\ \\text{k}\\Omega$, $R_E=1\\ \\text{k}\\Omega$, $\\beta=100$. Check whether the transistor is active; if not, find the true $I_B$, $I_C$ and all node voltages.",
+      "ar": "انحياز مثبّت بالباعث: $V_{CC}=12$ V و $R_B=100\\ \\text{k}\\Omega$ (إلى المصدر) و $R_C=4.7\\ \\text{k}\\Omega$ و $R_E=1\\ \\text{k}\\Omega$ و $\\beta=100$. تحقق هل الترانزستور نشط؛ وإن لم يكن فأوجد $I_B$ و $I_C$ الحقيقيين وكل جهود العقد."
+     },
+     "steps": [
+      {
+       "en": "Assume active: $I_B=(12-0.7)/(100\\text{k}+101\\times1\\text{k})=56.2\\ \\mu\\text{A}$ and $I_C=5.62$ mA.",
+       "ar": "نفترض النشطة: $I_B=(12-0.7)/(100\\text{k}+101\\times1\\text{k})=56.2\\ \\mu\\text{A}$ و $I_C=5.62$ mA."
+      },
+      {
+       "en": "Check: $V_{CE}=12-5.62\\times4.7-5.68\\times1\\approx-20.1$ V, far below 0.2 V. The assumption fails: the transistor is saturated.",
+       "ar": "تحقق: $V_{CE}=12-5.62\\times4.7-5.68\\times1\\approx-20.1$ V وهو أقل بكثير من 0.2 V. الافتراض خاطئ: الترانزستور مشبع."
+      },
+      {
+       "en": "Redo with $V_{BE}=0.7$ V and $V_{CE}=0.2$ V and two unknowns $I_B,I_C$ (with $I_E=I_B+I_C$). Base loop: $12-100\\text{k}\\,I_B-0.7-1\\text{k}(I_B+I_C)=0$.",
+       "ar": "نعيد الحل بـ $V_{BE}=0.7$ V و $V_{CE}=0.2$ V ومجهولين $I_B,I_C$ (مع $I_E=I_B+I_C$). حلقة القاعدة: $12-100\\text{k}\\,I_B-0.7-1\\text{k}(I_B+I_C)=0$."
+      },
+      {
+       "en": "Collector loop: $12-4.7\\text{k}\\,I_C-0.2-1\\text{k}(I_B+I_C)=0$. In kilo-ohm and mA units these are $101I_B+1I_C=11.3$ and $1I_B+5.7I_C=11.8$.",
+       "ar": "حلقة المجمّع: $12-4.7\\text{k}\\,I_C-0.2-1\\text{k}(I_B+I_C)=0$. بوحدات kΩ و mA تصبح $101I_B+1I_C=11.3$ و $1I_B+5.7I_C=11.8$."
+      },
+      {
+       "en": "Solve the 2x2 system (python numpy.linalg.solve): $I_B=91.5\\ \\mu\\text{A}$, $I_C=2.054$ mA.",
+       "ar": "نحل المجموعة 2x2 (بالدالة numpy.linalg.solve في بايثون): $I_B=91.5\\ \\mu\\text{A}$ و $I_C=2.054$ mA."
+      },
+      {
+       "en": "Check saturation: forced beta $=I_C/I_B=22.4<100$ (consistent). Node voltages: $V_E=2.146$ V, $V_C=2.346$ V, $V_B=2.846$ V.",
+       "ar": "تحقق من الإشباع: البيتا القسرية $=I_C/I_B=22.4<100$ (متسق). جهود العقد: $V_E=2.146$ V و $V_C=2.346$ V و $V_B=2.846$ V."
+      }
+     ],
+     "ans": {
+      "en": "Saturated: $I_B=91.5\\ \\mu\\text{A}$, $I_C=2.054$ mA (forced $\\beta=22.4$), $V_{CE}=0.2$ V.",
+      "ar": "مشبع: $I_B=91.5\\ \\mu\\text{A}$ و $I_C=2.054$ mA (البيتا القسرية $22.4$) و $V_{CE}=0.2$ V."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Finishing the problem without checking $V_{CE}$.",
+      "ar": "إنهاء المسألة دون فحص $V_{CE}$."
+     },
+     "cause": {
+      "en": "The numbers came out cleanly, so the assumption seems proven.",
+      "ar": "خرجت الأرقام بسلاسة فيبدو الافتراض مثبتاً."
+     },
+     "right": {
+      "en": "Every bias answer needs the region check. A negative or tiny $V_{CE}$ means saturation and the whole solution must be redone with $V_{CE}=0.2$ V.",
+      "ar": "كل جواب انحياز يحتاج فحص المنطقة. $V_{CE}$ سالب أو صغير جداً يعني إشباعاً ويجب إعادة الحل كله بـ $V_{CE}=0.2$ V."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the approximate divider method ($V_B=V_{TH}$) when $R_{TH}$ is large compared with $(\\beta+1)R_E$.",
+      "ar": "استخدام الطريقة التقريبية ($V_B=V_{TH}$) عندما تكون $R_{TH}$ كبيرة مقارنة بـ $(\\beta+1)R_E$."
+     },
+     "cause": {
+      "en": "The shortcut is fast and the condition is easy to forget.",
+      "ar": "الاختصار سريع ونسيان الشرط سهل."
+     },
+     "right": {
+      "en": "The approximation assumes the base draws a negligible current from the divider. Check $(\\beta+1)R_E\\ge10R_{TH}$ first; otherwise use the exact Thevenin formula.",
+      "ar": "يفترض التقريب أن القاعدة تسحب تياراً مهملاً من المقسم. افحص $(\\beta+1)R_E\\ge10R_{TH}$ أولاً وإلا فاستخدم صيغة ثيفنن الدقيقة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing the emitter term as $\\beta R_E$ or forgetting it in $V_{CE}=V_{CC}-I_CR_C$.",
+      "ar": "كتابة حد الباعث على صورة $\\beta R_E$ أو نسيانه في $V_{CE}=V_{CC}-I_CR_C$."
+     },
+     "cause": {
+      "en": "The emitter current is almost the collector current, so $R_E$ is easily overlooked.",
+      "ar": "تيار الباعث يقارب تيار المجمّع فيسهل إهمال $R_E$."
+     },
+     "right": {
+      "en": "The emitter resistor carries $I_E=(\\beta+1)I_B$, so it appears as $(\\beta+1)R_E$ in the base loop and as $I_ER_E$ in the collector loop: $V_{CE}=V_{CC}-I_CR_C-I_ER_E$.",
+      "ar": "مقاومة الباعث تحمل $I_E=(\\beta+1)I_B$ فتظهر كـ $(\\beta+1)R_E$ في حلقة القاعدة وكـ $I_ER_E$ في حلقة المجمّع: $V_{CE}=V_{CC}-I_CR_C-I_ER_E$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The BJT as a switch",
+    "ar": "الترانزستور BJT كمفتاح"
+   },
+   "idea": [
+    {
+     "en": "A switch has only two states, on and off. A transistor can do this if we push it hard to the two ends of its range: cut-off (like an open switch, no current) and saturation (like a closed switch, with a small leftover drop of about 0.2 V). There is no in-between, so the transistor itself wastes very little power.",
+     "ar": "للمفتاح حالتان فقط: توصيل وإيقاف. ويستطيع الترانزستور ذلك إذا دفعناه إلى طرفي مداه: القطع (كمفتاح مفتوح بلا تيار) والإشباع (كمفتاح مغلق مع هبوط صغير متبقٍ نحو 0.2 V). لا توجد حالة وسطى فلا يضيع في الترانزستور نفسه إلا قدرة صغيرة جداً."
+    },
+    {
+     "en": "A small base current from a logic circuit can turn on a lamp, relay or LED that needs much more current. It is like a light switch that you press with a finger to control a big machine.",
+     "ar": "يستطيع تيار قاعدة صغير من دائرة منطقية أن يشغّل مصباحاً أو مرحّلاً أو LED يحتاج تياراً أكبر بكثير. إنه كمفتاح إضاءة تضغطه بإصبعك فيتحكم في آلة كبيرة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "ON state: the load current is $I_{C,sat}=(V_{CC}-V_{CE,sat})/R_C$ with $V_{CE,sat}=0.2$ V (assumed). Saturation needs $I_B>I_{C,sat}/\\beta_{min}$. To be safe against the spread of $\\beta$, design with a forced beta $\\beta_{forced}=I_{C,sat}/I_B$ of about 10 (a common design rule of thumb): $I_B=I_{C,sat}/10$ and $R_B=(V_{in}-0.7)/I_B$.",
+     "ar": "حالة التوصيل: تيار الحمل $I_{C,sat}=(V_{CC}-V_{CE,sat})/R_C$ مع $V_{CE,sat}=0.2$ V (افتراض). يحتاج الإشباع إلى $I_B>I_{C,sat}/\\beta_{min}$. ولنأمن تفاوت $\\beta$ نصمم ببيتا قسرية $\\beta_{forced}=I_{C,sat}/I_B$ نحو 10 (قاعدة تصميم شائعة): $I_B=I_{C,sat}/10$ و $R_B=(V_{in}-0.7)/I_B$."
+    },
+    {
+     "en": "OFF state: $V_{in}$ below about 0.5 V gives $I_B\\approx0$ and $I_C\\approx0$, so the full $V_{CC}$ appears across the transistor. Check any given circuit: if $\\beta I_B\\gg I_{C,sat}$ the transistor is in saturation and $I_C=I_{C,sat}$ (not $\\beta I_B$).",
+     "ar": "حالة الإيقاف: عندما يكون $V_{in}$ أقل من نحو 0.5 V يكون $I_B\\approx0$ و $I_C\\approx0$ فيظهر $V_{CC}$ كله على الترانزستور. وللتحقق من دائرة معطاة: إذا كان $\\beta I_B\\gg I_{C,sat}$ فالترانزستور في الإشباع و $I_C=I_{C,sat}$ (وليس $\\beta I_B$)."
+    },
+    {
+     "en": "Power in the transistor: ON $\\approx V_{CE,sat}I_{C,sat}$ (small), OFF $\\approx0$. With an inductive load (relay coil) put a diode across the coil, cathode to the supply, to absorb the voltage spike when the current is switched off.",
+     "ar": "القدرة في الترانزستور: عند التوصيل $\\approx V_{CE,sat}I_{C,sat}$ (صغيرة) وعند الإيقاف $\\approx0$. ومع حمل حثي (ملف مرحّل) نضع ثنائياً على الملف مهبطه إلى المصدر ليمتص قفزة الجهد عند قطع التيار."
+    }
+   ],
+   "why": [
+    {
+     "en": "Digital electronics is built on this: an input voltage above a threshold turns the device fully on, below it fully off. The forced beta rule leaves a margin, because the real $\\beta$ may be several times lower than the data-sheet typical value.",
+     "ar": "تقوم الإلكترونيات الرقمية على هذا: جهد دخل فوق عتبة يوصّل الجهاز تماماً وتحتها يوقفه تماماً. وقاعدة البيتا القسرية تترك هامش أمان لأن $\\beta$ الحقيقية قد تقل عدة مرات عن القيمة النموذجية."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 5 V supply feeds a $330\\ \\Omega$ lamp through the collector of an npn transistor with $\\beta_{min}=100$. The input is 5 V (logic high) through $R_B$. Design $R_B$ with forced beta 10 and check with the standard value $2.7\\ \\text{k}\\Omega$ (an assumed available part).",
+      "ar": "مصدر 5 V يغذي مصباحاً $330\\ \\Omega$ عبر مجمّع ترانزستور npn له $\\beta_{min}=100$. الدخل 5 V (منطق عالٍ) عبر $R_B$. صمّم $R_B$ ببيتا قسرية 10 وتحقق باستخدام القيمة القياسية $2.7\\ \\text{k}\\Omega$ (قطعة متاحة مفترضة)."
+     },
+     "steps": [
+      {
+       "en": "Saturation current: $I_{C,sat}=(5-0.2)/330=14.55$ mA.",
+       "ar": "تيار الإشباع: $I_{C,sat}=(5-0.2)/330=14.55$ mA."
+      },
+      {
+       "en": "Minimum base current for saturation: $14.55/100=0.1455$ mA.",
+       "ar": "أقل تيار قاعدة للإشباع: $14.55/100=0.1455$ mA."
+      },
+      {
+       "en": "Design value with forced beta 10: $I_B=14.55/10=1.455$ mA.",
+       "ar": "قيمة التصميم ببيتا قسرية 10: $I_B=14.55/10=1.455$ mA."
+      },
+      {
+       "en": "$R_B=(5-0.7)/1.455\\ \\text{mA}=2956\\ \\Omega$; the nearby standard value is $2.7\\ \\text{k}\\Omega$.",
+       "ar": "$R_B=(5-0.7)/1.455\\ \\text{mA}=2956\\ \\Omega$ والقيمة القياسية القريبة هي $2.7\\ \\text{k}\\Omega$."
+      },
+      {
+       "en": "Check with 2.7 k: $I_B=4.3/2.7\\text{k}=1.593$ mA, which is much larger than 0.1455 mA, so the transistor is saturated (forced beta $9.13$).",
+       "ar": "نتحقق مع 2.7 k: $I_B=4.3/2.7\\text{k}=1.593$ mA وهو أكبر كثيراً من 0.1455 mA فالترانزستور مشبع (البيتا القسرية $9.13$)."
+      }
+     ],
+     "ans": {
+      "en": "$R_B\\approx2956\\ \\Omega$; use 2.7 k$\\Omega$: $I_B=1.593$ mA, lamp current 14.55 mA, saturated.",
+      "ar": "$R_B\\approx2956\\ \\Omega$؛ نستخدم 2.7 k$\\Omega$: $I_B=1.593$ mA وتيار المصباح 14.55 mA والترانزستور مشبع."
+     }
+    },
+    {
+     "q": {
+      "en": "A microcontroller pin gives 3.3 V. It must switch a relay coil of resistance $400\\ \\Omega$ from a 12 V supply using a transistor ($\\beta_{min}=100$). Find $R_B$ (forced beta 10), check the standard value $820\\ \\Omega$, and find the collector-emitter power when on.",
+      "ar": "طرف معالج دقيق يعطي 3.3 V. المطلوب تشغيل ملف مرحّل مقاومته $400\\ \\Omega$ من مصدر 12 V باستخدام ترانزستور ($\\beta_{min}=100$). أوجد $R_B$ (بيتا قسرية 10) وتحقق من القيمة القياسية $820\\ \\Omega$ وأوجد قدرة التبديد بين المجمّع والباعث عند التوصيل."
+     },
+     "steps": [
+      {
+       "en": "Coil current: $I_{C,sat}=(12-0.2)/400=29.5$ mA.",
+       "ar": "تيار الملف: $I_{C,sat}=(12-0.2)/400=29.5$ mA."
+      },
+      {
+       "en": "Base current for forced beta 10: $I_B=29.5/10=2.95$ mA.",
+       "ar": "تيار القاعدة لبيتا قسرية 10: $I_B=29.5/10=2.95$ mA."
+      },
+      {
+       "en": "The base resistor sees the pin voltage minus the 0.7 V drop: $R_B=(3.3-0.7)/2.95\\ \\text{mA}=881\\ \\Omega$.",
+       "ar": "مقاومة القاعدة ترى جهد الطرف ناقص هبوط 0.7 V: $R_B=(3.3-0.7)/2.95\\ \\text{mA}=881\\ \\Omega$."
+      },
+      {
+       "en": "With 820 $\\Omega$: $I_B=2.6/820=3.17$ mA, so $\\beta_{min}I_B=317$ mA, far above $29.5$ mA: saturated.",
+       "ar": "مع 820 $\\Omega$: $I_B=2.6/820=3.17$ mA فـ $\\beta_{min}I_B=317$ mA وهو أعلى بكثير من $29.5$ mA: مشبع."
+      },
+      {
+       "en": "Collector-emitter power when on: $P=V_{CE,sat}I_C=0.2\\times29.5\\ \\text{mA}=5.9$ mW (the base junction adds about $0.7\\times3.17=2.2$ mW). Add a flyback diode across the coil, cathode to +12 V.",
+       "ar": "قدرة التبديد بين المجمّع والباعث عند التوصيل: $P=V_{CE,sat}I_C=0.2\\times29.5\\ \\text{mA}=5.9$ mW (وتضيف وصلة القاعدة نحو $0.7\\times3.17=2.2$ mW). ونضيف ثنائياً عاكساً على الملف مهبطه إلى +12 V."
+      }
+     ],
+     "ans": {
+      "en": "$R_B\\approx881\\ \\Omega$; with 820 $\\Omega$ the switch saturates, with only 5.9 mW between collector and emitter.",
+      "ar": "$R_B\\approx881\\ \\Omega$؛ ومع 820 $\\Omega$ يشبع المفتاح ولا يبدد بين المجمّع والباعث إلا 5.9 mW."
+     }
+    },
+    {
+     "q": {
+      "en": "In the lamp circuit of the first example ($V_{CC}=5$ V, $R_C=330\\ \\Omega$, $\\beta=100$) the base resistor is $R_B=10\\ \\text{k}\\Omega$. Decide the state and find $I_C$ for (a) $V_{in}=5$ V and (b) $V_{in}=0.3$ V.",
+      "ar": "في دائرة المصباح بالمثال الأول ($V_{CC}=5$ V و $R_C=330\\ \\Omega$ و $\\beta=100$) كانت مقاومة القاعدة $R_B=10\\ \\text{k}\\Omega$. حدّد الحالة وأوجد $I_C$ عندما (أ) $V_{in}=5$ V و(ب) $V_{in}=0.3$ V."
+     },
+     "steps": [
+      {
+       "en": "(a) Base current if the junction conducts: $I_B=(5-0.7)/10\\text{k}=0.43$ mA.",
+       "ar": "(أ) تيار القاعدة إذا كانت الوصلة موصلة: $I_B=(5-0.7)/10\\text{k}=0.43$ mA."
+      },
+      {
+       "en": "If active, $\\beta I_B=100\\times0.43=43$ mA, but the circuit can supply only $I_{C,sat}=14.55$ mA.",
+       "ar": "لو كانت نشطة لكان $\\beta I_B=100\\times0.43=43$ mA لكن الدائرة لا تعطي إلا $I_{C,sat}=14.55$ mA."
+      },
+      {
+       "en": "So the transistor is saturated and $I_C=14.55$ mA (forced beta $33.8$).",
+       "ar": "إذن الترانزستور مشبع و $I_C=14.55$ mA (البيتا القسرية $33.8$)."
+      },
+      {
+       "en": "(b) $V_{in}=0.3$ V is below 0.5 V, so the base-emitter junction is off: $I_B\\approx0$, $I_C\\approx0$, and $V_{CE}\\approx5$ V.",
+       "ar": "(ب) $V_{in}=0.3$ V أقل من 0.5 V فالوصلة قاعدة-باعث مطفأة: $I_B\\approx0$ و $I_C\\approx0$ و $V_{CE}\\approx5$ V."
+      }
+     ],
+     "ans": {
+      "en": "(a) saturated, $I_C=14.55$ mA; (b) cut-off, $I_C\\approx0$.",
+      "ar": "(أ) مشبع و $I_C=14.55$ mA؛ (ب) قطع و $I_C\\approx0$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Designing $I_B=I_{C,sat}/\\beta$ exactly.",
+      "ar": "تصميم $I_B=I_{C,sat}/\\beta$ بالضبط."
+     },
+     "cause": {
+      "en": "It is the minimum value that gives saturation on paper.",
+      "ar": "هي أقل قيمة تعطي الإشباع على الورق."
+     },
+     "right": {
+      "en": "With a real transistor of lower $\\beta$ or a higher temperature, the device would leave saturation, $V_{CE}$ would rise and the transistor would heat. Overdrive with a forced beta near 10.",
+      "ar": "مع ترانزستور حقيقي ببيتا أقل أو حرارة أعلى يخرج الجهاز من الإشباع ويرتفع $V_{CE}$ ويسخن الترانزستور. نزيد التيار ببيتا قسرية نحو 10."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $R_B=V_{in}/I_B$.",
+      "ar": "استخدام $R_B=V_{in}/I_B$."
+     },
+     "cause": {
+      "en": "The base-emitter drop is forgotten.",
+      "ar": "يُنسى هبوط القاعدة-باعث."
+     },
+     "right": {
+      "en": "The resistor sees only $V_{in}-V_{BE}$, so $R_B=(V_{in}-0.7)/I_B$. The error is large for a 3.3 V input.",
+      "ar": "المقاومة ترى $V_{in}-V_{BE}$ فقط لذا $R_B=(V_{in}-0.7)/I_B$. والخطأ كبير عندما يكون الدخل 3.3 V."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Leaving out the flyback diode with a relay or motor load.",
+      "ar": "حذف الثنائي العاكس مع حمل مرحّل أو محرك."
+     },
+     "cause": {
+      "en": "It does not appear in the dc calculation, so it seems optional.",
+      "ar": "لا يظهر في الحساب المستمر فيبدو اختيارياً."
+     },
+     "right": {
+      "en": "Switching off the current in a coil makes a large voltage spike $L\\,di/dt$ that can destroy the transistor; the diode gives the current a safe path.",
+      "ar": "قطع التيار في الملف يولّد قفزة جهد كبيرة $L\\,di/dt$ قد تتلف الترانزستور؛ والثنائي يعطي التيار مساراً آمناً."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Small-signal BJT amplifiers: CE, CC and CB",
+    "ar": "مضخمات BJT للإشارة الصغيرة: باعث مشترك ومجمّع مشترك وقاعدة مشتركة"
+   },
+   "idea": [
+    {
+     "en": "An amplifier works on two levels at the same time: the dc bias sets the Q-point, and a small ac signal rides on top of it. If the signal is small, the curved exponential looks like a straight line near the Q-point, so we can replace the transistor by a simple linear model and use ordinary circuit rules.",
+     "ar": "المضخم يعمل على مستويين معاً: الانحياز المستمر يحدد نقطة Q وفوقها تركب إشارة متناوبة صغيرة. وإذا كانت الإشارة صغيرة يبدو المنحنى الأسّي قرب نقطة Q كخط مستقيم، فنستبدل الترانزستور بنموذج خطي بسيط ونستخدم قواعد الدوائر المعتادة."
+    },
+    {
+     "en": "Picture a river that flows steadily (the dc bias) with tiny ripples on its surface (the signal). We study the ripples on their own, as if the steady flow were not there. The picture breaks when the ripples become large, because then the straight-line approximation is no longer good.",
+     "ar": "تخيّل نهراً يجري بثبات (الانحياز المستمر) وعلى سطحه تموجات صغيرة (الإشارة). ندرس التموجات وحدها كأن الجريان الثابت غير موجود. ويتوقف التشبيه عن الصحة إذا كبرت التموجات، لأن تقريب الخط المستقيم لا يبقى جيداً عندها."
+    },
+    {
+     "en": "The hybrid-pi model has a resistor $r_\\pi$ between base and emitter and a current source $g_mv_\\pi$ from collector to emitter, where $v_\\pi$ is the signal voltage across $r_\\pi$. Strength of the source is $g_m$, the transconductance.",
+     "ar": "نموذج هجين-باي فيه مقاومة $r_\\pi$ بين القاعدة والباعث ومصدر تيار $g_mv_\\pi$ من المجمّع إلى الباعث حيث $v_\\pi$ جهد الإشارة على $r_\\pi$. وقوة المصدر هي $g_m$ وتسمى الموصلية التبادلية (transconductance)."
+    },
+    {
+     "en": "For the signal, a large coupling capacitor is a short circuit (it passes ac and blocks dc), the dc supply is a ground, and a bypass capacitor across $R_E$ makes the emitter an ac ground, which keeps the gain high.",
+     "ar": "بالنسبة إلى الإشارة يكون مكثف الربط الكبير دائرة قصر (يمرر المتناوب ويمنع المستمر) ويصبح مصدر التيار المستمر أرضاً، ومكثف التمرير على $R_E$ يجعل الباعث أرضاً للمتناوب فيبقى الكسب عالياً."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Parameters at the Q-point: $g_m=I_C/V_T$, $r_\\pi=\\beta/g_m$, $r_e=V_T/I_E\\approx1/g_m$, $r_o=V_A/I_C$ ($V_A$ is the Early voltage; we ignore $r_o$ when $V_A$ is large). Valid only for a small signal, $v_{be}$ of at most a few millivolts (rule of thumb: below about 10 mV), mid-frequency (capacitors ideal), and an active Q-point.",
+     "ar": "المعاملات عند نقطة Q: $g_m=I_C/V_T$ و $r_\\pi=\\beta/g_m$ و $r_e=V_T/I_E\\approx1/g_m$ و $r_o=V_A/I_C$ (حيث $V_A$ جهد إيرلي ونهمل $r_o$ إذا كان $V_A$ كبيراً). تصح فقط للإشارة الصغيرة بحيث $v_{be}$ بضعة ملي فولت على الأكثر (قاعدة تقريبية: أقل من نحو 10 mV) وعند الترددات المتوسطة (مكثفات مثالية) ونقطة Q نشطة."
+    },
+    {
+     "en": "Common emitter (CE), $R_E$ bypassed: $A_v=-g_m(R_C\\parallel R_L)$, $R_{in}=R_B\\parallel r_\\pi$ with $R_B=R_1\\parallel R_2$, $R_o=R_C$. CE with unbypassed $R_E$: $A_v=-\\beta(R_C\\parallel R_L)/(r_\\pi+(\\beta+1)R_E)\\approx-(R_C\\parallel R_L)/(r_e+R_E)$, base-side resistance $r_\\pi+(\\beta+1)R_E$.",
+     "ar": "الباعث المشترك (CE) مع تمرير $R_E$: $A_v=-g_m(R_C\\parallel R_L)$ و $R_{in}=R_B\\parallel r_\\pi$ حيث $R_B=R_1\\parallel R_2$ و $R_o=R_C$. وعند عدم تمرير $R_E$: $A_v=-\\beta(R_C\\parallel R_L)/(r_\\pi+(\\beta+1)R_E)\\approx-(R_C\\parallel R_L)/(r_e+R_E)$ ومقاومة جهة القاعدة $r_\\pi+(\\beta+1)R_E$."
+    },
+    {
+     "en": "Common collector (CC, emitter follower), with $R'=R_E\\parallel R_L$: $A_v=(\\beta+1)R'/(r_\\pi+(\\beta+1)R')\\approx1$, base-side resistance $r_\\pi+(\\beta+1)R'$ (large), $R_o=R_E\\parallel[(r_\\pi+R_s')/(\\beta+1)]$ (small), $R_s'$ the source resistance seen at the base. Common base (CB): $A_v=g_m(R_C\\parallel R_L)$ (positive), $R_{in}\\approx r_e$ (small), $R_o=R_C$.",
+     "ar": "المجمّع المشترك (CC أو تابع الباعث) مع $R'=R_E\\parallel R_L$: $A_v=(\\beta+1)R'/(r_\\pi+(\\beta+1)R')\\approx1$ ومقاومة جهة القاعدة $r_\\pi+(\\beta+1)R'$ (كبيرة) و $R_o=R_E\\parallel[(r_\\pi+R_s')/(\\beta+1)]$ (صغيرة) حيث $R_s'$ مقاومة المصدر كما تُرى عند القاعدة. والقاعدة المشتركة (CB): $A_v=g_m(R_C\\parallel R_L)$ (موجب) و $R_{in}\\approx r_e$ (صغيرة) و $R_o=R_C$."
+    },
+    {
+     "en": "Overall gain from the source: $A_{vs}=A_v\\,R_{in}/(R_{in}+R_s)$ because the source resistance $R_s$ and $R_{in}$ form a voltage divider.",
+     "ar": "الكسب الكلي من المصدر: $A_{vs}=A_v\\,R_{in}/(R_{in}+R_s)$ لأن مقاومة المصدر $R_s$ و $R_{in}$ تكوّنان مقسم جهد."
+    }
+   ],
+   "why": [
+    {
+     "en": "The gain is the product of a conversion and a load: $g_m$ converts input voltage to current, and the collector resistance converts the current back to voltage; the minus sign says CE inverts. CC is the buffer (high input, low output resistance) and CB is useful at high frequency because of its low input resistance.",
+     "ar": "الكسب حاصل ضرب تحويل وحمل: $g_m$ يحوّل جهد الدخل إلى تيار ومقاومة المجمّع تعيد تحويله إلى جهد، وإشارة السالب تعني أن CE يعكس الإشارة. و CC عازل (دخل مرتفع وخرج منخفض المقاومة) و CB مفيد عند الترددات العالية لانخفاض مقاومة دخله."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A transistor is biased at $I_C=1.00$ mA with $\\beta=100$ ($V_T=25.9$ mV). Find $g_m$, $r_\\pi$ and $r_e$.",
+      "ar": "ترانزستور منحاز عند $I_C=1.00$ mA مع $\\beta=100$ ($V_T=25.9$ mV). أوجد $g_m$ و $r_\\pi$ و $r_e$."
+     },
+     "steps": [
+      {
+       "en": "The transconductance is the collector current divided by the thermal voltage: $g_m=I_C/V_T=1.00\\ \\text{mA}/25.9\\ \\text{mV}=38.6\\ \\text{mS}$.",
+       "ar": "الموصلية التبادلية هي تيار المجمّع مقسوماً على الجهد الحراري: $g_m=I_C/V_T=1.00\\ \\text{mA}/25.9\\ \\text{mV}=38.6\\ \\text{mS}$."
+      },
+      {
+       "en": "The input resistance of the base is beta divided by $g_m$: $r_\\pi=\\beta/g_m=100/38.6\\ \\text{mS}=2.59\\ \\text{k}\\Omega$.",
+       "ar": "مقاومة القاعدة للإشارة الصغيرة هي بيتا مقسومة على $g_m$: $r_\\pi=\\beta/g_m=100/38.6\\ \\text{mS}=2.59\\ \\text{k}\\Omega$."
+      },
+      {
+       "en": "The emitter current is $I_E=I_C(\\beta+1)/\\beta=1.01$ mA, so $r_e=V_T/I_E=25.9/1.01=25.6\\ \\Omega$.",
+       "ar": "تيار الباعث $I_E=I_C(\\beta+1)/\\beta=1.01$ mA فيكون $r_e=V_T/I_E=25.9/1.01=25.6\\ \\Omega$."
+      },
+      {
+       "en": "Check: $r_e$ is close to $1/g_m=25.9\\ \\Omega$; they differ only by the factor $\\alpha=\\beta/(\\beta+1)$.",
+       "ar": "تحقق: $r_e$ قريبة من $1/g_m=25.9\\ \\Omega$ ولا يفرق بينهما إلا العامل $\\alpha=\\beta/(\\beta+1)$."
+      },
+      {
+       "en": "Meaning: if the signal across the base-emitter junction is 1 mV, the collector current changes by $g_m\\times1\\ \\text{mV}=38.6\\ \\mu\\text{A}$.",
+       "ar": "المعنى: إذا كانت الإشارة على وصلة القاعدة-الباعث 1 mV فإن تيار المجمّع يتغير بمقدار $g_m\\times1\\ \\text{mV}=38.6\\ \\mu\\text{A}$."
+      }
+     ],
+     "ans": {
+      "en": "$g_m=38.6$ mS, $r_\\pi=2.59$ k$\\Omega$, $r_e=25.6\\ \\Omega$.",
+      "ar": "$g_m=38.6$ mS و $r_\\pi=2.59$ k$\\Omega$ و $r_e=25.6\\ \\Omega$."
+     }
+    },
+    {
+     "q": {
+      "en": "Use the Q-point of the voltage-divider example ($I_C=1.286$ mA, $\\beta=100$, $V_T=25.9$ mV, $R_1\\parallel R_2=8.246\\ \\text{k}\\Omega$, $R_C=2.2\\ \\text{k}\\Omega$). The emitter resistor is fully bypassed. A load $R_L=4.7\\ \\text{k}\\Omega$ is coupled, source resistance $R_s=1\\ \\text{k}\\Omega$, and $r_o$ is ignored. Find $g_m$, $r_\\pi$, $A_v$, $R_{in}$, $R_o$, $A_{vs}$.",
+      "ar": "استخدم نقطة Q في مثال مقسم الجهد ($I_C=1.286$ mA و $\\beta=100$ و $V_T=25.9$ mV و $R_1\\parallel R_2=8.246\\ \\text{k}\\Omega$ و $R_C=2.2\\ \\text{k}\\Omega$). مقاومة الباعث ممررة بالكامل. حمل $R_L=4.7\\ \\text{k}\\Omega$ مربوط بمكثف ومقاومة المصدر $R_s=1\\ \\text{k}\\Omega$ ونهمل $r_o$. أوجد $g_m$ و $r_\\pi$ و $A_v$ و $R_{in}$ و $R_o$ و $A_{vs}$."
+     },
+     "steps": [
+      {
+       "en": "First the transconductance from the Q-point current: $g_m=I_C/V_T=1.286\\ \\text{mA}/25.9\\ \\text{mV}=49.7\\ \\text{mS}$.",
+       "ar": "نبدأ بالموصلية التبادلية من تيار نقطة Q: $g_m=I_C/V_T=1.286\\ \\text{mA}/25.9\\ \\text{mV}=49.7\\ \\text{mS}$."
+      },
+      {
+       "en": "Then the small-signal input resistance of the base: $r_\\pi=\\beta/g_m=100/49.7\\ \\text{mS}=2.013\\ \\text{k}\\Omega$.",
+       "ar": "ثم مقاومة القاعدة للإشارة الصغيرة: $r_\\pi=\\beta/g_m=100/49.7\\ \\text{mS}=2.013\\ \\text{k}\\Omega$."
+      },
+      {
+       "en": "Load seen by the collector: $R_C\\parallel R_L=2.2\\parallel4.7=1.499\\ \\text{k}\\Omega$.",
+       "ar": "الحمل الذي يراه المجمّع: $R_C\\parallel R_L=2.2\\parallel4.7=1.499\\ \\text{k}\\Omega$."
+      },
+      {
+       "en": "The gain is minus $g_m$ times the ac collector load (minus because CE inverts): $A_v=-g_m(R_C\\parallel R_L)=-49.7\\ \\text{mS}\\times1.499\\ \\text{k}\\Omega=-74.4$ V/V.",
+       "ar": "الكسب هو سالب $g_m$ مضروباً في حمل المجمّع المتناوب (والسالب لأن المرحلة تعكس الإشارة): $A_v=-g_m(R_C\\parallel R_L)=-49.7\\ \\text{mS}\\times1.499\\ \\text{k}\\Omega=-74.4$ V/V."
+      },
+      {
+       "en": "Input and output resistance: $R_{in}=(R_1\\parallel R_2)\\parallel r_\\pi=8.246\\parallel2.013=1.618\\ \\text{k}\\Omega$ and $R_o=R_C=2.2\\ \\text{k}\\Omega$.",
+       "ar": "ثم مقاومتا الدخل والخرج: $R_{in}=(R_1\\parallel R_2)\\parallel r_\\pi=8.246\\parallel2.013=1.618\\ \\text{k}\\Omega$ و $R_o=R_C=2.2\\ \\text{k}\\Omega$."
+      },
+      {
+       "en": "Source divider: $R_{in}/(R_{in}+R_s)=0.618$, so $A_{vs}=-74.4\\times0.618=-46.0$.",
+       "ar": "مقسم المصدر: $R_{in}/(R_{in}+R_s)=0.618$ فـ $A_{vs}=-74.4\\times0.618=-46.0$."
+      }
+     ],
+     "ans": {
+      "en": "$g_m=49.7$ mS, $r_\\pi=2.013$ k$\\Omega$, $A_v=-74.4$, $R_{in}=1.618$ k$\\Omega$, $R_o=2.2$ k$\\Omega$, $A_{vs}=-46.0$.",
+      "ar": "$g_m=49.7$ mS و $r_\\pi=2.013$ k$\\Omega$ و $A_v=-74.4$ و $R_{in}=1.618$ k$\\Omega$ و $R_o=2.2$ k$\\Omega$ و $A_{vs}=-46.0$."
+     }
+    },
+    {
+     "q": {
+      "en": "Same amplifier, but now $220\\ \\Omega$ of the emitter resistance is NOT bypassed. Find $A_v$ (exact and approximate), the base-side resistance, $R_{in}$ and $A_{vs}$ ($R_s=1\\ \\text{k}\\Omega$).",
+      "ar": "المضخم نفسه لكن $220\\ \\Omega$ من مقاومة الباعث غير ممررة. أوجد $A_v$ (دقيقاً وتقريباً) ومقاومة جهة القاعدة و $R_{in}$ و $A_{vs}$ ($R_s=1\\ \\text{k}\\Omega$)."
+     },
+     "steps": [
+      {
+       "en": "Resistance looking into the base: $R_{ib}=r_\\pi+(\\beta+1)R_E=2.013\\text{k}+101\\times0.22\\text{k}=24.23\\ \\text{k}\\Omega$.",
+       "ar": "المقاومة المنظورة عند القاعدة: $R_{ib}=r_\\pi+(\\beta+1)R_E=2.013\\text{k}+101\\times0.22\\text{k}=24.23\\ \\text{k}\\Omega$."
+      },
+      {
+       "en": "Exact gain: $A_v=-\\beta(R_C\\parallel R_L)/R_{ib}=-100\\times1.499/24.23=-6.18$.",
+       "ar": "الكسب الدقيق: $A_v=-\\beta(R_C\\parallel R_L)/R_{ib}=-100\\times1.499/24.23=-6.18$."
+      },
+      {
+       "en": "Approximate: $r_e=V_T/I_E\\approx V_T/I_C=20.1\\ \\Omega$ (since $I_E\\approx I_C$) so $A_v\\approx-1.499\\text{k}/(20.1+220)=-6.24$, within 1% of exact.",
+       "ar": "التقريبي: $r_e=V_T/I_E\\approx V_T/I_C=20.1\\ \\Omega$ (لأن $I_E\\approx I_C$) فـ $A_v\\approx-1.499\\text{k}/(20.1+220)=-6.24$ وهو ضمن 1% من الدقيق."
+      },
+      {
+       "en": "$R_{in}=8.246\\text{k}\\parallel24.23\\text{k}=6.152\\ \\text{k}\\Omega$, divider $=0.860$, and $A_{vs}=-6.18\\times0.860=-5.32$.",
+       "ar": "$R_{in}=8.246\\text{k}\\parallel24.23\\text{k}=6.152\\ \\text{k}\\Omega$ والمقسم $=0.860$ فـ $A_{vs}=-6.18\\times0.860=-5.32$."
+      },
+      {
+       "en": "Compare with the bypassed case: gain dropped from $-74.4$ to $-6.18$, but the gain now depends on resistors, not on $g_m$, and $R_{in}$ is higher.",
+       "ar": "مقارنة بحالة التمرير: انخفض الكسب من $-74.4$ إلى $-6.18$ لكنه الآن يعتمد على المقاومات لا على $g_m$ وارتفعت $R_{in}$."
+      }
+     ],
+     "ans": {
+      "en": "$A_v=-6.18$ ($\\approx-6.24$), $R_{in}=6.152$ k$\\Omega$, $A_{vs}=-5.32$.",
+      "ar": "$A_v=-6.18$ (تقريباً $-6.24$) و $R_{in}=6.152$ k$\\Omega$ و $A_{vs}=-5.32$."
+     }
+    },
+    {
+     "q": {
+      "en": "An emitter follower has $I_C=2.00$ mA, $\\beta=100$, $R_E=2\\ \\text{k}\\Omega$, load $R_L=2\\ \\text{k}\\Omega$, bias resistor $R_B=470\\ \\text{k}\\Omega$ (seen in parallel at the base for ac), source $R_s=5\\ \\text{k}\\Omega$. Find $A_v$, $R_{in}$, $R_o$ and $A_{vs}$ ($r_o$ ignored).",
+      "ar": "تابع الباعث له $I_C=2.00$ mA و $\\beta=100$ و $R_E=2\\ \\text{k}\\Omega$ والحمل $R_L=2\\ \\text{k}\\Omega$ ومقاومة الانحياز $R_B=470\\ \\text{k}\\Omega$ (تُرى على التوازي عند القاعدة للمتناوب) ومقاومة المصدر $R_s=5\\ \\text{k}\\Omega$. أوجد $A_v$ و $R_{in}$ و $R_o$ و $A_{vs}$ (نهمل $r_o$)."
+     },
+     "steps": [
+      {
+       "en": "Model parameters at this Q-point: $g_m=2.00\\ \\text{mA}/25.9\\ \\text{mV}=77.2\\ \\text{mS}$, $r_\\pi=100/g_m=1.295\\ \\text{k}\\Omega$.",
+       "ar": "معاملات النموذج عند هذه النقطة: $g_m=2.00\\ \\text{mA}/25.9\\ \\text{mV}=77.2\\ \\text{mS}$ و $r_\\pi=100/g_m=1.295\\ \\text{k}\\Omega$."
+      },
+      {
+       "en": "Emitter load: $R'=R_E\\parallel R_L=1\\ \\text{k}\\Omega$, so $(\\beta+1)R'=101\\ \\text{k}\\Omega$.",
+       "ar": "حمل الباعث: $R'=R_E\\parallel R_L=1\\ \\text{k}\\Omega$ فيكون $(\\beta+1)R'=101\\ \\text{k}\\Omega$."
+      },
+      {
+       "en": "$A_v=101/(1.295+101)=0.9873$, nearly 1.",
+       "ar": "$A_v=101/(1.295+101)=0.9873$ أي قريب من 1."
+      },
+      {
+       "en": "Base-side resistance $102.30\\ \\text{k}\\Omega$ in parallel with $470\\ \\text{k}\\Omega$: $R_{in}=84.0\\ \\text{k}\\Omega$.",
+       "ar": "مقاومة جهة القاعدة $102.30\\ \\text{k}\\Omega$ على التوازي مع $470\\ \\text{k}\\Omega$: $R_{in}=84.0\\ \\text{k}\\Omega$."
+      },
+      {
+       "en": "Source seen at the base: $R_s'=5\\text{k}\\parallel470\\text{k}=4.947\\ \\text{k}\\Omega$; looking into the emitter: $(r_\\pi+R_s')/(\\beta+1)=61.8\\ \\Omega$; $R_o=2\\text{k}\\parallel61.8=60.0\\ \\Omega$.",
+       "ar": "المصدر كما يُرى عند القاعدة: $R_s'=5\\text{k}\\parallel470\\text{k}=4.947\\ \\text{k}\\Omega$؛ والمنظور من الباعث: $(r_\\pi+R_s')/(\\beta+1)=61.8\\ \\Omega$؛ فـ $R_o=2\\text{k}\\parallel61.8=60.0\\ \\Omega$."
+      },
+      {
+       "en": "Overall: $A_{vs}=0.9873\\times84.0/(84.0+5)=0.932$.",
+       "ar": "الكلي: $A_{vs}=0.9873\\times84.0/(84.0+5)=0.932$."
+      }
+     ],
+     "ans": {
+      "en": "$A_v=0.9873$, $R_{in}=84.0$ k$\\Omega$, $R_o=60.0\\ \\Omega$, $A_{vs}=0.932$: a good buffer, no voltage gain.",
+      "ar": "$A_v=0.9873$ و $R_{in}=84.0$ k$\\Omega$ و $R_o=60.0\\ \\Omega$ و $A_{vs}=0.932$: عازل جيد بلا كسب في الجهد."
+     }
+    },
+    {
+     "q": {
+      "en": "A common-base stage has $I_C=2.00$ mA, $\\beta=100$, $R_C=2.2\\ \\text{k}\\Omega$ and $R_L=4.7\\ \\text{k}\\Omega$. Find its voltage gain and input resistance.",
+      "ar": "مرحلة قاعدة مشتركة فيها $I_C=2.00$ mA و $\\beta=100$ و $R_C=2.2\\ \\text{k}\\Omega$ و $R_L=4.7\\ \\text{k}\\Omega$. أوجد كسب الجهد ومقاومة الدخل."
+     },
+     "steps": [
+      {
+       "en": "$g_m=77.2$ mS and $R_C\\parallel R_L=1.499$ k$\\Omega$.",
+       "ar": "$g_m=77.2$ mS و $R_C\\parallel R_L=1.499$ k$\\Omega$."
+      },
+      {
+       "en": "$A_v=g_m(R_C\\parallel R_L)=115.7$, positive: CB does not invert.",
+       "ar": "$A_v=g_m(R_C\\parallel R_L)=115.7$ وهو موجب: CB لا يعكس الإشارة."
+      },
+      {
+       "en": "$I_E=I_C(\\beta+1)/\\beta=2.02$ mA, so $R_{in}\\approx r_e=V_T/I_E=12.82\\ \\Omega$.",
+       "ar": "$I_E=I_C(\\beta+1)/\\beta=2.02$ mA فـ $R_{in}\\approx r_e=V_T/I_E=12.82\\ \\Omega$."
+      }
+     ],
+     "ans": {
+      "en": "$A_v=115.7$ and $R_{in}\\approx12.82\\ \\Omega$ (very low).",
+      "ar": "$A_v=115.7$ و $R_{in}\\approx12.82\\ \\Omega$ (منخفضة جداً)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Keeping $V_{CC}$ as a source in the ac circuit, or leaving the bias resistors out of $R_{in}$.",
+      "ar": "إبقاء $V_{CC}$ كمصدر في الدائرة المتناوبة أو إهمال مقاومات الانحياز من $R_{in}$."
+     },
+     "cause": {
+      "en": "The dc and ac circuits are drawn together, so they get mixed.",
+      "ar": "تُرسم الدائرتان المستمرة والمتناوبة معاً فتختلطان."
+     },
+     "right": {
+      "en": "For ac, set dc sources to zero (ground) and short the big capacitors; then $R_1$ and $R_2$ are in parallel with the base, so $R_{in}$ includes $R_1\\parallel R_2$.",
+      "ar": "للمتناوب نصفّر المصادر المستمرة (أرض) ونقصر المكثفات الكبيرة؛ فتصبح $R_1$ و $R_2$ على التوازي مع القاعدة وتدخل $R_1\\parallel R_2$ في $R_{in}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Computing $g_m=I_B/V_T$, or using $I_C$ from the wrong circuit.",
+      "ar": "حساب $g_m=I_B/V_T$ أو استخدام $I_C$ من دائرة خاطئة."
+     },
+     "cause": {
+      "en": "The formula is remembered as 'current over $V_T$' without noting which current.",
+      "ar": "تُحفظ الصيغة كـ \"تيار على $V_T$\" دون الانتباه إلى أي تيار."
+     },
+     "right": {
+      "en": "$g_m=I_C/V_T$ uses the dc collector current at the Q-point found by the bias analysis; then $r_\\pi=\\beta/g_m$ (which equals $V_T/I_B$).",
+      "ar": "$g_m=I_C/V_T$ تستخدم تيار المجمّع المستمر عند نقطة Q من تحليل الانحياز؛ ثم $r_\\pi=\\beta/g_m$ (وتساوي $V_T/I_B$)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $A_v=-g_mR_C$ when a load $R_L$ is connected or when $R_E$ is not bypassed.",
+      "ar": "استخدام $A_v=-g_mR_C$ عند ربط حمل $R_L$ أو عند عدم تمرير $R_E$."
+     },
+     "cause": {
+      "en": "The simplest formula is applied without checking what the signal really sees.",
+      "ar": "تُطبق أبسط صيغة دون النظر إلى ما تراه الإشارة فعلاً."
+     },
+     "right": {
+      "en": "The collector load for ac is $R_C\\parallel R_L$; an unbypassed emitter resistance adds $R_E$ to $r_e$ in the denominator.",
+      "ar": "حمل المجمّع للمتناوب هو $R_C\\parallel R_L$ ومقاومة الباعث غير الممررة تضاف $R_E$ إلى $r_e$ في المقام."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The MOSFET: regions, bias and the common-source amplifier",
+    "ar": "الترانزستور MOSFET: مناطق العمل والانحياز ومضخم المصدر المشترك"
+   },
+   "idea": [
+    {
+     "en": "An enhancement NMOS transistor has a source, a drain and a gate on a p-type body (substrate). The gate is separated from the body by a very thin insulating oxide, so no dc current enters the gate. A positive gate voltage pulls electrons to the surface and builds a thin n-channel that joins the drain and the source.",
+     "ar": "ترانزستور NMOS التحسيني فيه مصدر (source) ومصرف (drain) وبوابة (gate) على ركيزة (substrate) من النوع p. تفصل البوابة عن الركيزة طبقة أكسيد عازلة رقيقة جداً فلا يدخل البوابة تيار مستمر. والجهد الموجب على البوابة يسحب الإلكترونات إلى السطح ويبني قناة n رقيقة تصل المصرف بالمصدر."
+    },
+    {
+     "en": "Picture a canal with a gate: below a threshold voltage $V_t$ the canal does not exist and no water flows; above it, the higher the gate voltage, the wider the canal and the more current. The gate controls the current by voltage alone, which is why the MOSFET has an almost infinite dc input resistance.",
+     "ar": "تخيّل قناة مياه عليها بوابة: تحت جهد العتبة $V_t$ لا توجد قناة فلا يجري ماء، وفوقه كلما ارتفع جهد البوابة اتسعت القناة وزاد التيار. تتحكم البوابة بالتيار بالجهد وحده ولذلك تكاد مقاومة دخل الترانزستور المستمرة تكون لانهائية."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Define $V_{OV}=V_{GS}-V_t$ and $k_n=\\mu_nC_{ox}(W/L)$ (units A/V$^2$, our convention). Cut-off: $V_{GS}<V_t$, $I_D=0$. Triode: $V_{GS}\\ge V_t$ and $V_{DS}<V_{OV}$, $I_D=k_n\\left[V_{OV}V_{DS}-V_{DS}^2/2\\right]$. Saturation: $V_{GS}\\ge V_t$ and $V_{DS}\\ge V_{OV}$, $I_D=\\tfrac12k_nV_{OV}^2(1+\\lambda V_{DS})$; we take $\\lambda=0$ for dc unless stated.",
+     "ar": "نعرّف $V_{OV}=V_{GS}-V_t$ و $k_n=\\mu_nC_{ox}(W/L)$ (بوحدة A/V$^2$ وهذا اصطلاحنا). القطع: $V_{GS}<V_t$ و $I_D=0$. الثلاثي (triode): $V_{GS}\\ge V_t$ و $V_{DS}<V_{OV}$ و $I_D=k_n\\left[V_{OV}V_{DS}-V_{DS}^2/2\\right]$. الإشباع: $V_{GS}\\ge V_t$ و $V_{DS}\\ge V_{OV}$ و $I_D=\\tfrac12k_nV_{OV}^2(1+\\lambda V_{DS})$؛ ونأخذ $\\lambda=0$ في الحل المستمر ما لم يُذكر غير ذلك."
+    },
+    {
+     "en": "Bias procedure: $I_G=0$, so a gate divider gives $V_G=V_{DD}R_2/(R_1+R_2)$ exactly. ASSUME saturation, write $V_{GS}=V_G-I_DR_S$ and $I_D=\\tfrac12k_n(V_{GS}-V_t)^2$, solve the quadratic, REJECT a root with $V_{GS}<V_t$, then CHECK $V_{DS}\\ge V_{OV}$. If it fails, solve again with the triode equation.",
+     "ar": "طريقة الانحياز: $I_G=0$ فيعطي مقسم البوابة $V_G=V_{DD}R_2/(R_1+R_2)$ بدقة. نفترض الإشباع ونكتب $V_{GS}=V_G-I_DR_S$ و $I_D=\\tfrac12k_n(V_{GS}-V_t)^2$ ونحل المعادلة التربيعية ونرفض الجذر الذي فيه $V_{GS}<V_t$ ثم نتحقق من $V_{DS}\\ge V_{OV}$. فإن فشل نحل من جديد بمعادلة المنطقة الثلاثية."
+    },
+    {
+     "en": "Small signal (saturation): $g_m=k_nV_{OV}=2I_D/V_{OV}=\\sqrt{2k_nI_D}$, $r_o=1/(\\lambda I_D)$. Common source with bypassed source resistor: $A_v=-g_m(R_D\\parallel R_L\\parallel r_o)$, $R_{in}=R_1\\parallel R_2$ (very large), $R_o=R_D\\parallel r_o$. Unbypassed $R_S$: $A_v=-g_m(R_D\\parallel R_L)/(1+g_mR_S)$.",
+     "ar": "الإشارة الصغيرة (إشباع): $g_m=k_nV_{OV}=2I_D/V_{OV}=\\sqrt{2k_nI_D}$ و $r_o=1/(\\lambda I_D)$. المصدر المشترك مع تمرير مقاومة المصدر: $A_v=-g_m(R_D\\parallel R_L\\parallel r_o)$ و $R_{in}=R_1\\parallel R_2$ (كبيرة جداً) و $R_o=R_D\\parallel r_o$. وعند عدم التمرير: $A_v=-g_m(R_D\\parallel R_L)/(1+g_mR_S)$."
+    }
+   ],
+   "why": [
+    {
+     "en": "Almost all modern integrated circuits use MOSFETs. The square law explains why gain depends on the bias current and why the input draws no dc current, which makes the CS stage easy to cascade.",
+     "ar": "تعتمد أغلب الدوائر المتكاملة الحديثة على MOSFET. ويفسر القانون التربيعي سبب اعتماد الكسب على تيار الانحياز وسبب عدم سحب الدخل تياراً مستمراً، مما يسهّل توصيل المراحل على التتالي."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "An NMOS transistor has $V_t=1$ V and $k_n=2\\ \\text{mA/V}^2$ ($\\lambda=0$). Find the region and $I_D$ for (a) $V_{GS}=0.5$ V, $V_{DS}=5$ V; (b) $V_{GS}=3$ V, $V_{DS}=5$ V; (c) $V_{GS}=3$ V, $V_{DS}=1$ V.",
+      "ar": "لترانزستور NMOS الجهد $V_t=1$ V و $k_n=2\\ \\text{mA/V}^2$ ($\\lambda=0$). أوجد المنطقة و $I_D$ في الحالات: (أ) $V_{GS}=0.5$ V و $V_{DS}=5$ V؛ (ب) $V_{GS}=3$ V و $V_{DS}=5$ V؛ (ج) $V_{GS}=3$ V و $V_{DS}=1$ V."
+     },
+     "steps": [
+      {
+       "en": "(a) $V_{GS}=0.5<V_t=1$, so cut-off: $I_D=0$.",
+       "ar": "(أ) $V_{GS}=0.5<V_t=1$ فهو في القطع: $I_D=0$."
+      },
+      {
+       "en": "(b) $V_{OV}=3-1=2$ V and $V_{DS}=5\\ge2$, so saturation.",
+       "ar": "(ب) $V_{OV}=3-1=2$ V و $V_{DS}=5\\ge2$ فهو في الإشباع."
+      },
+      {
+       "en": "In saturation use the square law: $I_D=\\tfrac12\\times2\\ \\text{mA/V}^2\\times(2\\ \\text{V})^2=4.0$ mA.",
+       "ar": "في الإشباع نستخدم القانون التربيعي: $I_D=\\tfrac12\\times2\\ \\text{mA/V}^2\\times(2\\ \\text{V})^2=4.0$ mA."
+      },
+      {
+       "en": "(c) $V_{OV}=2$ V but $V_{DS}=1<2$, so triode.",
+       "ar": "(ج) $V_{OV}=2$ V لكن $V_{DS}=1<2$ فهو في المنطقة الثلاثية."
+      },
+      {
+       "en": "In triode use the triode equation: $I_D=2[2\\times1-1^2/2]=3.0$ mA.",
+       "ar": "وفي المنطقة الثلاثية نستخدم معادلتها: $I_D=2[2\\times1-1^2/2]=3.0$ mA."
+      }
+     ],
+     "ans": {
+      "en": "(a) cut-off, 0; (b) saturation, 4.0 mA; (c) triode, 3.0 mA.",
+      "ar": "(أ) قطع و 0؛ (ب) إشباع و 4.0 mA؛ (ج) ثلاثي و 3.0 mA."
+     }
+    },
+    {
+     "q": {
+      "en": "Bias circuit: $V_{DD}=10$ V, $R_1=1.5\\ \\text{M}\\Omega$, $R_2=1\\ \\text{M}\\Omega$ (gate divider), $R_S=2\\ \\text{k}\\Omega$, $R_D=3\\ \\text{k}\\Omega$, $V_t=1$ V, $k_n=2\\ \\text{mA/V}^2$. Find $I_D$, $V_{GS}$, $V_{DS}$ and check the region.",
+      "ar": "دائرة انحياز: $V_{DD}=10$ V و $R_1=1.5\\ \\text{M}\\Omega$ و $R_2=1\\ \\text{M}\\Omega$ (مقسم البوابة) و $R_S=2\\ \\text{k}\\Omega$ و $R_D=3\\ \\text{k}\\Omega$ و $V_t=1$ V و $k_n=2\\ \\text{mA/V}^2$. أوجد $I_D$ و $V_{GS}$ و $V_{DS}$ وتحقق من المنطقة."
+     },
+     "steps": [
+      {
+       "en": "No gate current, so $V_G=10\\times1/(1.5+1)=4.0$ V.",
+       "ar": "لا يوجد تيار بوابة فـ $V_G=10\\times1/(1.5+1)=4.0$ V."
+      },
+      {
+       "en": "Source: $V_S=I_DR_S=2I_D$ (V, with $I_D$ in mA), so $V_{GS}=4-2I_D$.",
+       "ar": "المصدر: $V_S=I_DR_S=2I_D$ (بالفولت و $I_D$ بالمللي أمبير) فـ $V_{GS}=4-2I_D$."
+      },
+      {
+       "en": "Assume saturation: $I_D=\\tfrac12(2)(V_{GS}-1)^2=(3-2I_D)^2$.",
+       "ar": "نفترض الإشباع: $I_D=\\tfrac12(2)(V_{GS}-1)^2=(3-2I_D)^2$."
+      },
+      {
+       "en": "Expand: $4I_D^2-13I_D+9=0$. Roots: $I_D=2.25$ mA or $1.00$ mA.",
+       "ar": "نفك: $4I_D^2-13I_D+9=0$ فالجذران $I_D=2.25$ mA أو $1.00$ mA."
+      },
+      {
+       "en": "For $I_D=2.25$: $V_{GS}=4-4.5=-0.5$ V $<V_t$, impossible (the transistor would be off). Reject it.",
+       "ar": "عند $I_D=2.25$: $V_{GS}=4-4.5=-0.5$ V وهو أقل من $V_t$ وهذا مستحيل (سيكون مطفأ). نرفضه."
+      },
+      {
+       "en": "For $I_D=1.00$ mA: $V_{GS}=2$ V, $V_{OV}=1$ V. Then $V_D=10-1\\times3=7$ V, $V_S=2$ V, $V_{DS}=5$ V $\\ge1$ V: saturation is valid.",
+       "ar": "عند $I_D=1.00$ mA: $V_{GS}=2$ V و $V_{OV}=1$ V. ثم $V_D=10-1\\times3=7$ V و $V_S=2$ V و $V_{DS}=5$ V وهو $\\ge1$ V: الإشباع صحيح."
+      }
+     ],
+     "ans": {
+      "en": "$I_D=1.00$ mA, $V_{GS}=2$ V, $V_{DS}=5$ V (saturation).",
+      "ar": "$I_D=1.00$ mA و $V_{GS}=2$ V و $V_{DS}=5$ V (إشباع)."
+     }
+    },
+    {
+     "q": {
+      "en": "A transistor with $V_t=1$ V, $k_n=2\\ \\text{mA/V}^2$ has its source grounded, $V_{GS}=3$ V fixed, and a drain resistor $R_D=4.5\\ \\text{k}\\Omega$ from $V_{DD}=10$ V. Find $I_D$ and $V_{DS}$.",
+      "ar": "ترانزستور $V_t=1$ V و $k_n=2\\ \\text{mA/V}^2$ مصدره على الأرض و $V_{GS}=3$ V ثابت ومقاومة مصرف $R_D=4.5\\ \\text{k}\\Omega$ من $V_{DD}=10$ V. أوجد $I_D$ و $V_{DS}$."
+     },
+     "steps": [
+      {
+       "en": "Assume saturation: $I_D=\\tfrac12(2)(2)^2=4.0$ mA.",
+       "ar": "نفترض الإشباع: $I_D=\\tfrac12(2)(2)^2=4.0$ mA."
+      },
+      {
+       "en": "Then $V_{DS}=10-4\\times4.5=-8.0$ V, impossible (negative, below $V_{OV}=2$ V). The assumption fails: the transistor is in triode.",
+       "ar": "فيكون $V_{DS}=10-4\\times4.5=-8.0$ V وهذا مستحيل (سالب وأقل من $V_{OV}=2$ V). الافتراض خاطئ: الترانزستور في المنطقة الثلاثية."
+      },
+      {
+       "en": "Triode: $I_D=2[2V_{DS}-V_{DS}^2/2]=4V_{DS}-V_{DS}^2$ and $I_D=(10-V_{DS})/4.5$ (mA, V, k$\\Omega$).",
+       "ar": "الثلاثي: $I_D=2[2V_{DS}-V_{DS}^2/2]=4V_{DS}-V_{DS}^2$ و $I_D=(10-V_{DS})/4.5$ (mA وV وkΩ)."
+      },
+      {
+       "en": "Equate: $4.5V_{DS}^2-19V_{DS}+10=0$, roots $V_{DS}=3.606$ V and $0.616$ V.",
+       "ar": "نساوي: $4.5V_{DS}^2-19V_{DS}+10=0$ فالجذران $V_{DS}=3.606$ V و $0.616$ V."
+      },
+      {
+       "en": "Triode needs $V_{DS}<V_{OV}=2$ V, so keep $0.616$ V and reject $3.606$ V.",
+       "ar": "الثلاثي يحتاج $V_{DS}<V_{OV}=2$ V فنبقي $0.616$ V ونرفض $3.606$ V."
+      },
+      {
+       "en": "Then $I_D=(10-0.616)/4.5=2.085$ mA.",
+       "ar": "ثم $I_D=(10-0.616)/4.5=2.085$ mA."
+      }
+     ],
+     "ans": {
+      "en": "Triode: $V_{DS}=0.616$ V, $I_D=2.085$ mA.",
+      "ar": "منطقة ثلاثية: $V_{DS}=0.616$ V و $I_D=2.085$ mA."
+     }
+    },
+    {
+     "q": {
+      "en": "Using the Q-point of the bias example ($I_D=1.00$ mA, $V_{OV}=1$ V), with $\\lambda=0.02\\ \\text{V}^{-1}$, $R_D=3\\ \\text{k}\\Omega$ and load $R_L=6\\ \\text{k}\\Omega$ (source bypassed), find $g_m$, $r_o$ and the gain of the common-source stage.",
+      "ar": "باستخدام نقطة Q في مثال الانحياز ($I_D=1.00$ mA و $V_{OV}=1$ V) مع $\\lambda=0.02\\ \\text{V}^{-1}$ و $R_D=3\\ \\text{k}\\Omega$ وحمل $R_L=6\\ \\text{k}\\Omega$ (المصدر ممرر) أوجد $g_m$ و $r_o$ وكسب مرحلة المصدر المشترك."
+     },
+     "steps": [
+      {
+       "en": "Transconductance from the bias current and the overdrive: $g_m=2I_D/V_{OV}=2\\times1/1=2.00$ mS.",
+       "ar": "الموصلية التبادلية من تيار الانحياز وجهد التجاوز: $g_m=2I_D/V_{OV}=2\\times1/1=2.00$ mS."
+      },
+      {
+       "en": "The output resistance of the transistor itself: $r_o=1/(\\lambda I_D)=1/(0.02\\times1\\ \\text{mA})=50.0\\ \\text{k}\\Omega$.",
+       "ar": "ثم مقاومة الخرج الداخلية للترانزستور: $r_o=1/(\\lambda I_D)=1/(0.02\\times1\\ \\text{mA})=50.0\\ \\text{k}\\Omega$."
+      },
+      {
+       "en": "Total load: $R_D\\parallel R_L=2\\ \\text{k}\\Omega$; with $r_o$: $2\\parallel50.0=1.923\\ \\text{k}\\Omega$.",
+       "ar": "الحمل الكلي: $R_D\\parallel R_L=2\\ \\text{k}\\Omega$ ومع $r_o$: $2\\parallel50.0=1.923\\ \\text{k}\\Omega$."
+      },
+      {
+       "en": "$A_v=-g_m\\times1.923\\ \\text{k}\\Omega=-3.85$ (ignoring $r_o$ it would be $-4.00$).",
+       "ar": "$A_v=-g_m\\times1.923\\ \\text{k}\\Omega=-3.85$ (وإهمال $r_o$ يعطي $-4.00$)."
+      },
+      {
+       "en": "The input resistance is $R_1\\parallel R_2=0.6\\ \\text{M}\\Omega$: the stage loads its source very little.",
+       "ar": "مقاومة الدخل $R_1\\parallel R_2=0.6\\ \\text{M}\\Omega$: فالمرحلة لا تحمّل مصدرها إلا قليلاً."
+      }
+     ],
+     "ans": {
+      "en": "$g_m=2$ mS, $r_o=50.0$ k$\\Omega$, $A_v=-3.85$, $R_{in}=0.6$ M$\\Omega$.",
+      "ar": "$g_m=2$ mS و $r_o=50.0$ k$\\Omega$ و $A_v=-3.85$ و $R_{in}=0.6$ M$\\Omega$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Keeping both roots of the bias quadratic, or choosing the larger $I_D$.",
+      "ar": "الاحتفاظ بجذري المعادلة التربيعية أو اختيار $I_D$ الأكبر."
+     },
+     "cause": {
+      "en": "Both roots solve the algebra, and one of them looks 'more current, more gain'.",
+      "ar": "كلا الجذرين يحل المعادلة والأكبر يبدو \"تياراً أكثر وكسباً أكثر\"."
+     },
+     "right": {
+      "en": "One root usually gives $V_{GS}<V_t$, which means the transistor is off, a contradiction. Always check $V_{GS}>V_t$ for each root.",
+      "ar": "غالباً يعطي أحد الجذرين $V_{GS}<V_t$ أي أن الترانزستور مطفأ وهذا تناقض. افحص دائماً $V_{GS}>V_t$ لكل جذر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the saturation formula without checking $V_{DS}\\ge V_{OV}$.",
+      "ar": "استخدام صيغة الإشباع دون التحقق من $V_{DS}\\ge V_{OV}$."
+     },
+     "cause": {
+      "en": "The saturation formula is simpler, so it is applied automatically.",
+      "ar": "صيغة الإشباع أبسط فتُطبق تلقائياً."
+     },
+     "right": {
+      "en": "State the assumption, compute, then verify the condition. If $V_{DS}<V_{OV}$, redo the problem with the triode equation.",
+      "ar": "نذكر الافتراض ثم نحسب ثم نتحقق من الشرط. وإذا كان $V_{DS}<V_{OV}$ نعيد الحل بمعادلة المنطقة الثلاثية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Assuming the gate draws current, writing $I_S=I_D+I_G$ with $I_G\\ne0$ or loading the divider with the gate.",
+      "ar": "افتراض أن البوابة تسحب تياراً وكتابة $I_S=I_D+I_G$ مع $I_G\\ne0$ أو تحميل المقسم بالبوابة."
+     },
+     "cause": {
+      "en": "In a BJT the base current is not zero, and the habit carries over.",
+      "ar": "في الـ BJT تيار القاعدة ليس صفراً فتنتقل العادة."
+     },
+     "right": {
+      "en": "The oxide insulates the gate, so $I_G=0$ in dc and the divider voltage is exactly $V_{DD}R_2/(R_1+R_2)$.",
+      "ar": "الأكسيد يعزل البوابة فـ $I_G=0$ في الحل المستمر وجهد المقسم هو $V_{DD}R_2/(R_1+R_2)$ تماماً."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Multistage amplifiers, decibels and frequency response",
+    "ar": "المضخمات متعددة المراحل والديسيبل والاستجابة الترددية"
+   },
+   "idea": [
+    {
+     "en": "One transistor stage rarely gives enough gain or the right input and output resistances, so we connect stages one after another. The output of one stage drives the input of the next. But the second stage is also a load on the first: its input resistance and the first stage's output resistance form a voltage divider that loses part of the signal.",
+     "ar": "نادراً ما تعطي مرحلة ترانزستور واحدة الكسب الكافي أو مقاومتي الدخل والخرج المناسبتين، فنوصل المراحل واحدة بعد الأخرى. خرج مرحلة يغذي دخل التالية. لكن المرحلة الثانية حمل على الأولى أيضاً: مقاومة دخلها ومقاومة خرج الأولى تكوّنان مقسم جهد يضيّع جزءاً من الإشارة."
+    },
+    {
+     "en": "Picture a small tank feeding a pipe. If the next pipe is wide (a low input resistance) it drains the tank and the water level, which stands for the signal voltage, falls. A narrow pipe (a high input resistance) hardly drains it. The picture shows only the voltage loss, not the effect of frequency.",
+     "ar": "تخيّل خزاناً صغيراً يغذي أنبوباً. إن كان الأنبوب التالي واسعاً (مقاومة دخل منخفضة) أفرغ الخزان وهبط مستوى الماء الذي يمثل جهد الإشارة. والأنبوب الضيق (مقاومة دخل عالية) لا يفرغه إلا قليلاً. يبيّن التشبيه ضياع الجهد فقط ولا يبيّن أثر التردد."
+    },
+    {
+     "en": "Gains are multiplied, so numbers get big quickly. The decibel (dB) is a logarithmic way to write a gain: multiplying gains becomes adding decibels. A gain of 10 is 20 dB and a gain of 100 is 40 dB.",
+     "ar": "الكسب يُضرب فتكبر الأرقام بسرعة. الديسيبل (dB) طريقة لوغاريتمية لكتابة الكسب: ضرب الكسوب يصبح جمعاً للديسيبل. فالكسب 10 يساوي 20 dB والكسب 100 يساوي 40 dB."
+    },
+    {
+     "en": "Gain also depends on frequency. Coupling capacitors block very low frequencies (they are almost open circuits), and internal capacitances of the transistors short very high frequencies. In between there is a flat middle band. The frequencies where the gain falls to 0.707 of the middle value (-3 dB) are the cut-off frequencies.",
+     "ar": "ويعتمد الكسب على التردد أيضاً. مكثفات الربط تمنع الترددات المنخفضة جداً (كأنها دوائر مفتوحة) والسعات الداخلية للترانزستور تقصر الترددات العالية جداً. وبينهما نطاق أوسط مستوٍ. والترددات التي ينخفض عندها الكسب إلى 0.707 من قيمته الوسطى (-3 dB) هي ترددات القطع."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Decibels: voltage gain $A_{dB}=20\\log_{10}|A_v|$; power gain $10\\log_{10}A_p$. $-3$ dB corresponds to $1/\\sqrt2=0.707$ and $+20$ dB to $\\times10$. For cascaded stages add the dB values, but each stage gain must be the LOADED gain.",
+     "ar": "الديسيبل: كسب الجهد $A_{dB}=20\\log_{10}|A_v|$ وكسب القدرة $10\\log_{10}A_p$. و $-3$ dB يقابل $1/\\sqrt2=0.707$ و $+20$ dB يقابل الضرب في 10. وفي المراحل المتتالية نجمع قيم dB لكن يجب أن يكون كسب كل مرحلة هو الكسب المحمّل."
+    },
+    {
+     "en": "Loading: $A_{total}=\\dfrac{R_{in1}}{R_{in1}+R_s}\\,A_{vo1}\\,\\dfrac{R_{in2}}{R_{in2}+R_{o1}}\\,A_{vo2}\\,\\dfrac{R_L}{R_L+R_{o2}}$, where $A_{vo}$ is the open-circuit (unloaded) gain of each stage, $R_{in}$ its input resistance and $R_o$ its output resistance.",
+     "ar": "التحميل: $A_{total}=\\dfrac{R_{in1}}{R_{in1}+R_s}\\,A_{vo1}\\,\\dfrac{R_{in2}}{R_{in2}+R_{o1}}\\,A_{vo2}\\,\\dfrac{R_L}{R_L+R_{o2}}$ حيث $A_{vo}$ كسب الدائرة المفتوحة (غير المحمّل) لكل مرحلة و $R_{in}$ مقاومة دخلها و $R_o$ مقاومة خرجها."
+    },
+    {
+     "en": "Low-frequency cut-off from one coupling capacitor: $f_L=\\dfrac{1}{2\\pi RC}$, with $R$ the total resistance the capacitor sees (source side plus load side). Then $|H|=1/\\sqrt{1+(f_L/f)^2}$: gain is 0.707 (-3 dB) at $f_L$, falls 20 dB per decade as $f$ goes further below $f_L$, and the phase lead is $\\arctan(f_L/f)$, equal to $45^\\circ$ at $f_L$. High-frequency cut-off from one shunt capacitance has the same form $f_H=1/(2\\pi RC)$. Bandwidth $\\approx f_H-f_L$.",
+     "ar": "قطع التردد المنخفض بسبب مكثف ربط واحد: $f_L=\\dfrac{1}{2\\pi RC}$ حيث $R$ المقاومة الكلية التي يراها المكثف (جهة المصدر وجهة الحمل). ثم $|H|=1/\\sqrt{1+(f_L/f)^2}$: الكسب 0.707 (-3 dB) عند $f_L$ وينخفض 20 dB لكل عقد (decade) كلما نزل $f$ تحت $f_L$، وتقدّم الطور $\\arctan(f_L/f)$ ويساوي $45^\\circ$ عند $f_L$. وقطع التردد العالي بسبب سعة تفرعية واحدة له الصيغة نفسها $f_H=1/(2\\pi RC)$. عرض النطاق $\\approx f_H-f_L$."
+    }
+   ],
+   "why": [
+    {
+     "en": "Real amplifiers are cascades, and loading is the most common reason a cascade has less gain than the product of its data-sheet gains. The cut-off formula tells you how big the coupling capacitor must be to pass the lowest frequency you care about, such as the bass of a speaker.",
+     "ar": "المضخمات الحقيقية مراحل متتالية والتحميل هو أكثر الأسباب شيوعاً لأن يكون الكسب أقل من حاصل ضرب الكسوب المكتوبة. وصيغة القطع تبين مدى كبر مكثف الربط اللازم لتمرير أخفض تردد يهمنا مثل جهير السماعة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Convert to decibels: (a) a voltage gain of 200; (b) a gain of 0.7071; (c) a power gain of 100. Then find the total gain in dB of three stages with gains 10, 20 and 5.",
+      "ar": "حوّل إلى ديسيبل: (أ) كسب جهد 200؛ (ب) كسب 0.7071؛ (ج) كسب قدرة 100. ثم أوجد الكسب الكلي بالديسيبل لثلاث مراحل كسوبها 10 و20 و5."
+     },
+     "steps": [
+      {
+       "en": "(a) $20\\log_{10}200=46.02$ dB.",
+       "ar": "(أ) $20\\log_{10}200=46.02$ dB."
+      },
+      {
+       "en": "(b) $20\\log_{10}0.7071=-3.01$ dB, the half-power ($-3$ dB) point.",
+       "ar": "(ب) $20\\log_{10}0.7071=-3.01$ dB وهي نقطة نصف القدرة ($-3$ dB)."
+      },
+      {
+       "en": "(c) Power gain uses 10: $10\\log_{10}100=20$ dB.",
+       "ar": "(ج) كسب القدرة يستخدم 10: $10\\log_{10}100=20$ dB."
+      },
+      {
+       "en": "Stages: $20\\log10=20$ dB, $20\\log20=26.02$ dB, $20\\log5=13.98$ dB. Sum $=60.0$ dB, equal to the gain $10\\times20\\times5=1000$.",
+       "ar": "المراحل: $20\\log10=20$ dB و $20\\log20=26.02$ dB و $20\\log5=13.98$ dB. المجموع $=60.0$ dB ويساوي الكسب $10\\times20\\times5=1000$."
+      }
+     ],
+     "ans": {
+      "en": "(a) 46.02 dB; (b) -3.01 dB; (c) 20 dB; total 60.0 dB.",
+      "ar": "(أ) 46.02 dB؛ (ب) -3.01 dB؛ (ج) 20 dB؛ والكلي 60.0 dB."
+     }
+    },
+    {
+     "q": {
+      "en": "A source with $R_s=1\\ \\text{k}\\Omega$ drives stage 1 ($R_{in1}=5\\ \\text{k}\\Omega$, $A_{vo1}=-40$, $R_{o1}=2\\ \\text{k}\\Omega$). Stage 2 has $R_{in2}=3\\ \\text{k}\\Omega$, $A_{vo2}=-25$, $R_{o2}=1\\ \\text{k}\\Omega$ and drives $R_L=4\\ \\text{k}\\Omega$. Find the overall gain $v_L/v_s$ in V/V and dB, and compare with the naive product.",
+      "ar": "مصدر $R_s=1\\ \\text{k}\\Omega$ يغذي المرحلة 1 ($R_{in1}=5\\ \\text{k}\\Omega$ و $A_{vo1}=-40$ و $R_{o1}=2\\ \\text{k}\\Omega$). المرحلة 2 لها $R_{in2}=3\\ \\text{k}\\Omega$ و $A_{vo2}=-25$ و $R_{o2}=1\\ \\text{k}\\Omega$ وتغذي $R_L=4\\ \\text{k}\\Omega$. أوجد الكسب الكلي $v_L/v_s$ بـ V/V وdB وقارنه بحاصل الضرب الساذج."
+     },
+     "steps": [
+      {
+       "en": "Source divider: $5/(5+1)=0.833$.",
+       "ar": "مقسم المصدر: $5/(5+1)=0.833$."
+      },
+      {
+       "en": "Stage 1 including the load that stage 2 puts on it: $-40\\times3/(3+2)=-24$.",
+       "ar": "المرحلة 1 مع الحمل الذي تضعه عليها المرحلة 2: $-40\\times3/(3+2)=-24$."
+      },
+      {
+       "en": "Stage 2 with its load: $-25\\times4/(4+1)=-20$.",
+       "ar": "المرحلة 2 مع حملها: $-25\\times4/(4+1)=-20$."
+      },
+      {
+       "en": "Total: $0.833\\times(-24)\\times(-20)=400$ V/V, i.e. $20\\log400=52.04$ dB (positive because two inversions).",
+       "ar": "الكلي: $0.833\\times(-24)\\times(-20)=400$ V/V أي $20\\log400=52.04$ dB (موجب لوجود انعكاسين)."
+      },
+      {
+       "en": "Naive product of unloaded gains: $40\\times25=1000$ (60 dB), 2.5 times too high.",
+       "ar": "حاصل الضرب الساذج للكسوب غير المحمّلة: $40\\times25=1000$ (60 dB) وهو أكبر بـ 2.5 مرة."
+      }
+     ],
+     "ans": {
+      "en": "$A=+400$ V/V ($52.04$ dB), not 1000.",
+      "ar": "$A=+400$ V/V ($52.04$ dB) وليس 1000."
+     }
+    },
+    {
+     "q": {
+      "en": "A coupling capacitor $C=1\\ \\mu\\text{F}$ sees a total series resistance $R=10\\ \\text{k}\\Omega$. The mid-band gain is 40 dB. Find $f_L$, the gain at 10 Hz in V/V and dB, the overall gain in dB at 10 Hz and the phase lead there. Then find $C$ for $f_L=20$ Hz with $R=8\\ \\text{k}\\Omega$.",
+      "ar": "مكثف ربط $C=1\\ \\mu\\text{F}$ يرى مقاومة كلية على التوالي $R=10\\ \\text{k}\\Omega$. الكسب في النطاق الأوسط 40 dB. أوجد $f_L$ والكسب النسبي عند 10 Hz بـ V/V وdB والكسب الكلي بالديسيبل عند 10 Hz وتقدم الطور هناك. ثم أوجد $C$ لتحقيق $f_L=20$ Hz مع $R=8\\ \\text{k}\\Omega$."
+     },
+     "steps": [
+      {
+       "en": "The cut-off frequency set by the capacitor and its resistance: $f_L=1/(2\\pi RC)=1/(2\\pi\\times10^4\\times10^{-6})=15.92$ Hz.",
+       "ar": "تردد القطع الذي يحدده المكثف مع مقاومته: $f_L=1/(2\\pi RC)=1/(2\\pi\\times10^4\\times10^{-6})=15.92$ Hz."
+      },
+      {
+       "en": "At 10 Hz: $|H|=1/\\sqrt{1+(15.92/10)^2}=0.532$.",
+       "ar": "عند 10 Hz: $|H|=1/\\sqrt{1+(15.92/10)^2}=0.532$."
+      },
+      {
+       "en": "In decibels: $20\\log_{10}0.532=-5.48$ dB.",
+       "ar": "بالديسيبل: $20\\log_{10}0.532=-5.48$ dB."
+      },
+      {
+       "en": "Overall gain at 10 Hz: $40-5.48=34.5$ dB.",
+       "ar": "الكسب الكلي عند 10 Hz: $40-5.48=34.5$ dB."
+      },
+      {
+       "en": "Phase lead: $\\arctan(15.92/10)=57.9^\\circ$.",
+       "ar": "تقدم الطور: $\\arctan(15.92/10)=57.9^\\circ$."
+      },
+      {
+       "en": "Design: $C=1/(2\\pi Rf_L)=1/(2\\pi\\times8000\\times20)=0.995\\ \\mu\\text{F}$, so choose 1 $\\mu$F or larger.",
+       "ar": "التصميم: $C=1/(2\\pi Rf_L)=1/(2\\pi\\times8000\\times20)=0.995\\ \\mu\\text{F}$ فنختار 1 $\\mu$F أو أكبر."
+      }
+     ],
+     "ans": {
+      "en": "$f_L=15.92$ Hz; at 10 Hz $|H|=0.532$ ($-5.48$ dB), total $34.5$ dB, phase lead $57.9^\\circ$; $C\\ge0.995\\ \\mu\\text{F}$.",
+      "ar": "$f_L=15.92$ Hz؛ وعند 10 Hz يكون $|H|=0.532$ ($-5.48$ dB) والكلي $34.5$ dB وتقدم الطور $57.9^\\circ$؛ و $C\\ge0.995\\ \\mu\\text{F}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Multiplying the unloaded gains of the stages to get the total.",
+      "ar": "ضرب الكسوب غير المحمّلة للمراحل للحصول على الكلي."
+     },
+     "cause": {
+      "en": "Each stage was analysed alone and the connection is forgotten.",
+      "ar": "حُللت كل مرحلة وحدها ونُسي أثر التوصيل."
+     },
+     "right": {
+      "en": "The next stage's $R_{in}$ loads the previous stage's output: include a divider $R_{in2}/(R_{in2}+R_{o1})$ at each connection, and at the source and load.",
+      "ar": "مقاومة دخل المرحلة التالية تحمّل خرج السابقة: نضيف مقسماً $R_{in2}/(R_{in2}+R_{o1})$ عند كل توصيل وعند المصدر والحمل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing a voltage gain in dB as $10\\log_{10}A_v$.",
+      "ar": "كتابة كسب الجهد بالديسيبل على صورة $10\\log_{10}A_v$."
+     },
+     "cause": {
+      "en": "The power-gain formula (with 10) is the first one learned.",
+      "ar": "صيغة كسب القدرة (بالعدد 10) هي أول ما يُتعلم."
+     },
+     "right": {
+      "en": "For the same resistance, power goes as the square of voltage, so for voltage (or current) ratios use $20\\log_{10}$. A voltage gain of 100 is 40 dB, not 20 dB.",
+      "ar": "عند المقاومة نفسها تتناسب القدرة مع مربع الجهد لذلك نستخدم $20\\log_{10}$ لنسب الجهد (أو التيار). كسب جهد 100 يساوي 40 dB وليس 20 dB."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $f_L=1/(RC)$ or taking the wrong resistance.",
+      "ar": "استخدام $f_L=1/(RC)$ أو أخذ مقاومة خاطئة."
+     },
+     "cause": {
+      "en": "$1/RC$ is the angular frequency in rad/s, and the capacitor's resistance is easy to misidentify.",
+      "ar": "القيمة $1/RC$ هي التردد الزاوي بـ rad/s ومن السهل أن تُحدد المقاومة التي يراها المكثف خطأً."
+     },
+     "right": {
+      "en": "$f_L=1/(2\\pi RC)$ in Hz, with $R$ the total resistance in the loop of that capacitor (for a coupling capacitor, the source-side resistance plus the input resistance of the next stage).",
+      "ar": "$f_L=1/(2\\pi RC)$ بالهرتز و $R$ المقاومة الكلية في حلقة ذلك المكثف (لمكثف الربط: مقاومة جهة المصدر مع مقاومة دخل المرحلة التالية)."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Operational amplifier circuits",
+    "ar": "دوائر المضخم العملياتي"
+   },
+   "idea": [
+    {
+     "en": "An operational amplifier (op-amp) is a very high gain amplifier with two inputs and one output. The output is the gain times the difference $v_+-v_-$. With such a huge gain, the op-amp alone is useless: a tiny difference makes the output hit its limit.",
+     "ar": "المضخم العملياتي (op-amp) مضخم عالي الكسب جداً له مدخلان ومخرج واحد. الخرج هو الكسب مضروباً في الفرق $v_+-v_-$. ومع كسب بهذا الحجم لا يصلح المضخم وحده: فرق صغير جداً يوصل الخرج إلى حده الأقصى."
+    },
+    {
+     "en": "The trick is negative feedback: connect part of the output back to the inverting (-) input. The output then adjusts itself until the two inputs are almost equal. Like a thermostat, it keeps correcting until the error vanishes.",
+     "ar": "الحيلة هي التغذية العكسية السالبة: نعيد جزءاً من الخرج إلى المدخل العاكس (-). فيعدّل الخرج نفسه حتى يتساوى المدخلان تقريباً. وهو كمنظّم الحرارة (thermostat) يواصل التصحيح حتى يختفي الخطأ."
+    },
+    {
+     "en": "With this feedback we need only two rules to analyse any circuit, and the gain depends only on resistors we choose.",
+     "ar": "ومع هذه التغذية نحتاج إلى قاعدتين فقط لتحليل أي دائرة ويعتمد الكسب على المقاومات التي نختارها فقط."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Ideal op-amp rules: (1) no current flows into either input; (2) $v_+=v_-$ (the virtual short; if $v_+$ is grounded, $v_-$ is a virtual ground). Conditions: there must be NEGATIVE feedback from the output to the $-$ input, and the output must stay inside its limits $\\pm V_{sat}$ (we assume $\\pm13$ V for $\\pm15$ V supplies). Outside the limits the output is stuck at $\\pm V_{sat}$.",
+     "ar": "قواعد المضخم العملياتي المثالي: (1) لا يمر تيار في أي من المدخلين؛ (2) $v_+=v_-$ (القصر الافتراضي، وإذا كان $v_+$ على الأرض فـ $v_-$ أرض افتراضية). الشروط: يجب وجود تغذية عكسية سالبة من الخرج إلى المدخل $-$، وأن يبقى الخرج ضمن الحدين $\\pm V_{sat}$ (نفرض $\\pm13$ V لمصدرين $\\pm15$ V). وخارج الحدين يثبت الخرج عند $\\pm V_{sat}$."
+    },
+    {
+     "en": "Inverting: $v_o=-(R_f/R_1)v_i$, input resistance $R_1$. Non-inverting: $v_o=(1+R_f/R_1)v_i$, input resistance very large. Summing (inverting): $v_o=-R_f\\left(\\dfrac{v_1}{R_1}+\\dfrac{v_2}{R_2}\\right)$. Difference with $R_1=R_3$, $R_2=R_4$ ($R_1$, $R_3$ in the inputs): $v_o=\\dfrac{R_2}{R_1}(v_2-v_1)$.",
+     "ar": "العاكس: $v_o=-(R_f/R_1)v_i$ ومقاومة الدخل $R_1$. غير العاكس: $v_o=(1+R_f/R_1)v_i$ ومقاومة الدخل كبيرة جداً. الجامع (عاكس): $v_o=-R_f\\left(\\dfrac{v_1}{R_1}+\\dfrac{v_2}{R_2}\\right)$. الفرق مع $R_1=R_3$ و $R_2=R_4$ ($R_1$ و $R_3$ في المدخلين): $v_o=\\dfrac{R_2}{R_1}(v_2-v_1)$."
+    },
+    {
+     "en": "Integrator (capacitor $C$ in the feedback, resistor $R$ at the input): $v_o(t)=-\\dfrac{1}{RC}\\int v_i\\,dt+v_o(0)$. Differentiator (swap $R$ and $C$): $v_o=-RC\\,\\dfrac{dv_i}{dt}$. Real op-amp: the finite gain $A$ gives, for the inverting circuit, $A_{cl}=-\\dfrac{R_f/R_1}{1+(1+R_f/R_1)/A}$, nearly the ideal value when $A$ is large.",
+     "ar": "المكامل (مكثف $C$ في التغذية ومقاومة $R$ عند الدخل): $v_o(t)=-\\dfrac{1}{RC}\\int v_i\\,dt+v_o(0)$. المفاضل (نبدل $R$ و $C$): $v_o=-RC\\,\\dfrac{dv_i}{dt}$. المضخم الحقيقي: الكسب المحدود $A$ يعطي للدائرة العاكسة $A_{cl}=-\\dfrac{R_f/R_1}{1+(1+R_f/R_1)/A}$ وهي قريبة من القيمة المثالية عندما تكون $A$ كبيرة."
+    }
+   ],
+   "why": [
+    {
+     "en": "Why the virtual short is true: the output equals $A(v_+-v_-)$ with $A$ around $10^5$, so for an output of a few volts, $v_+-v_-$ is only tens of microvolts. That is zero for practical purposes, and it is only possible because feedback keeps the output in the linear range.",
+     "ar": "لماذا يصح القصر الافتراضي: الخرج $A(v_+-v_-)$ مع $A$ نحو $10^5$ فمن أجل خرج بضعة فولتات يكون $v_+-v_-$ عشرات الميكروفولت فقط. هذا صفر عملياً، ولا يتحقق إلا لأن التغذية العكسية تُبقي الخرج في المجال الخطي."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "An inverting amplifier has $R_1=10\\ \\text{k}\\Omega$ and $R_f=47\\ \\text{k}\\Omega$. Find the gain, the output for $v_i=0.5$ V and the input resistance.",
+      "ar": "مضخم عاكس فيه $R_1=10\\ \\text{k}\\Omega$ و $R_f=47\\ \\text{k}\\Omega$. أوجد الكسب والخرج عندما $v_i=0.5$ V ومقاومة الدخل."
+     },
+     "steps": [
+      {
+       "en": "The $+$ input is grounded, so $v_-=0$ (virtual ground).",
+       "ar": "المدخل $+$ مؤرض فـ $v_-=0$ (أرض افتراضية)."
+      },
+      {
+       "en": "Input current: $i=v_i/R_1=0.5/10\\text{k}=50\\ \\mu\\text{A}$, and it all flows through $R_f$ (no current enters the input).",
+       "ar": "تيار الدخل: $i=v_i/R_1=0.5/10\\text{k}=50\\ \\mu\\text{A}$ ويمر كله في $R_f$ (لا يدخل المضخم تيار)."
+      },
+      {
+       "en": "The output is the node voltage (zero) minus the drop across $R_f$: $v_o=0-iR_f=-50\\ \\mu\\text{A}\\times47\\ \\text{k}\\Omega=-2.35$ V.",
+       "ar": "الخرج يساوي جهد العقدة (صفراً) ناقص هبوط الجهد على $R_f$: $v_o=0-iR_f=-50\\ \\mu\\text{A}\\times47\\ \\text{k}\\Omega=-2.35$ V."
+      },
+      {
+       "en": "Gain $=-R_f/R_1=-4.7$, and the input resistance seen by the source is $R_1=10\\ \\text{k}\\Omega$.",
+       "ar": "الكسب $=-R_f/R_1=-4.7$ ومقاومة الدخل التي يراها المصدر هي $R_1=10\\ \\text{k}\\Omega$."
+      },
+      {
+       "en": "Finite gain check: with $A=10^5$ the gain is $-4.6997$, i.e. 0.006% below $-4.7$.",
+       "ar": "فحص الكسب المحدود: مع $A=10^5$ يكون الكسب $-4.6997$ أي أقل من $-4.7$ بنحو 0.006%."
+      }
+     ],
+     "ans": {
+      "en": "Gain $-4.7$, $v_o=-2.35$ V, $R_{in}=10$ k$\\Omega$.",
+      "ar": "الكسب $-4.7$ و $v_o=-2.35$ V و $R_{in}=10$ k$\\Omega$."
+     }
+    },
+    {
+     "q": {
+      "en": "A non-inverting amplifier has $R_1=2\\ \\text{k}\\Omega$ (to ground) and $R_f=18\\ \\text{k}\\Omega$, with supplies $\\pm15$ V ($V_{sat}=\\pm13$ V assumed). Find the output for $v_i=0.5$ V and for $v_i=1.5$ V.",
+      "ar": "مضخم غير عاكس فيه $R_1=2\\ \\text{k}\\Omega$ (إلى الأرض) و $R_f=18\\ \\text{k}\\Omega$ ومصدرا $\\pm15$ V (نفرض $V_{sat}=\\pm13$ V). أوجد الخرج عندما $v_i=0.5$ V وعندما $v_i=1.5$ V."
+     },
+     "steps": [
+      {
+       "en": "Gain $=1+R_f/R_1=1+18/2=10$.",
+       "ar": "الكسب $=1+R_f/R_1=1+18/2=10$."
+      },
+      {
+       "en": "For $v_i=0.5$ V: $v_o=10\\times0.5=5.0$ V, inside $\\pm13$ V, so the linear formula holds.",
+       "ar": "عندما $v_i=0.5$ V: $v_o=10\\times0.5=5.0$ V داخل $\\pm13$ V فالصيغة الخطية صحيحة."
+      },
+      {
+       "en": "For $v_i=1.5$ V the formula would give 15 V, beyond the limit.",
+       "ar": "وعندما $v_i=1.5$ V تعطي الصيغة 15 V وهو خارج الحد."
+      },
+      {
+       "en": "The op-amp saturates, the virtual short no longer holds, and $v_o=+13$ V (clipped).",
+       "ar": "يشبع المضخم ولا يصح القصر الافتراضي ويكون $v_o=+13$ V (مقصوصاً)."
+      },
+      {
+       "en": "Largest undistorted input: $13/10=1.3$ V.",
+       "ar": "أكبر دخل بلا تشويه: $13/10=1.3$ V."
+      }
+     ],
+     "ans": {
+      "en": "5.0 V for 0.5 V input; clipped at +13 V for 1.5 V input.",
+      "ar": "5.0 V للدخل 0.5 V؛ ومقصوص عند +13 V للدخل 1.5 V."
+     }
+    },
+    {
+     "q": {
+      "en": "A summing amplifier has $R_1=10\\ \\text{k}\\Omega$ for $v_1=0.3$ V, $R_2=20\\ \\text{k}\\Omega$ for $v_2=-0.5$ V and $R_f=50\\ \\text{k}\\Omega$. Find $v_o$.",
+      "ar": "مضخم جامع فيه $R_1=10\\ \\text{k}\\Omega$ للدخل $v_1=0.3$ V و $R_2=20\\ \\text{k}\\Omega$ للدخل $v_2=-0.5$ V و $R_f=50\\ \\text{k}\\Omega$. أوجد $v_o$."
+     },
+     "steps": [
+      {
+       "en": "The summing node is a virtual ground, so each input current is separate: $i_1=0.3/10\\text{k}=30\\ \\mu\\text{A}$.",
+       "ar": "عقدة الجمع أرض افتراضية فكل تيار دخل مستقل: $i_1=0.3/10\\text{k}=30\\ \\mu\\text{A}$."
+      },
+      {
+       "en": "The second input is negative, so its current flows the other way: $i_2=-0.5/20\\text{k}=-25\\ \\mu\\text{A}$.",
+       "ar": "الدخل الثاني سالب فيجري تياره في الاتجاه المعاكس: $i_2=-0.5/20\\text{k}=-25\\ \\mu\\text{A}$."
+      },
+      {
+       "en": "Total current into the node: $i_1+i_2=5\\ \\mu\\text{A}$, all flowing through $R_f$.",
+       "ar": "التيار الكلي نحو العقدة: $i_1+i_2=5\\ \\mu\\text{A}$ ويمر كله في $R_f$."
+      },
+      {
+       "en": "The output is minus $R_f$ times the total current: $v_o=-R_f(i_1+i_2)=-50\\text{k}\\times5\\ \\mu\\text{A}=-0.25$ V.",
+       "ar": "الخرج يساوي سالب $R_f$ مضروباً في مجموع التيارين: $v_o=-R_f(i_1+i_2)=-50\\text{k}\\times5\\ \\mu\\text{A}=-0.25$ V."
+      }
+     ],
+     "ans": {
+      "en": "The output voltage is $v_o=-0.25$ V.",
+      "ar": "يكون جهد الخرج $v_o=-0.25$ V."
+     }
+    },
+    {
+     "q": {
+      "en": "An integrator has $R=10\\ \\text{k}\\Omega$, $C=0.1\\ \\mu\\text{F}$ and starts with $v_o(0)=0$. A constant input $v_i=+2$ V is applied at $t=0$. Find $v_o$ at $t=3$ ms and the time when the output reaches the limit $-13$ V.",
+      "ar": "مكامل فيه $R=10\\ \\text{k}\\Omega$ و $C=0.1\\ \\mu\\text{F}$ ويبدأ بـ $v_o(0)=0$. يُطبق دخل ثابت $v_i=+2$ V عند $t=0$. أوجد $v_o$ عند $t=3$ ms والزمن الذي يصل فيه الخرج إلى الحد $-13$ V."
+     },
+     "steps": [
+      {
+       "en": "First the time constant of the integrator: $RC=10^4\\times10^{-7}=1$ ms.",
+       "ar": "أولاً ثابت الزمن للمكامل: $RC=10^4\\times10^{-7}=1$ ms."
+      },
+      {
+       "en": "For constant $v_i$: $v_o(t)=-(v_i/RC)\\,t=-2\\ \\text{V}\\times t/1\\ \\text{ms}$.",
+       "ar": "من أجل $v_i$ ثابت: $v_o(t)=-(v_i/RC)\\,t=-2\\ \\text{V}\\times t/1\\ \\text{ms}$."
+      },
+      {
+       "en": "At $t=3$ ms: $v_o=-6.0$ V.",
+       "ar": "عند $t=3$ ms: $v_o=-6.0$ V."
+      },
+      {
+       "en": "It reaches $-13$ V when $2t/1\\ \\text{ms}=13$, i.e. $t=6.5$ ms.",
+       "ar": "يصل إلى $-13$ V عندما $2t/1\\ \\text{ms}=13$ أي $t=6.5$ ms."
+      },
+      {
+       "en": "After that the op-amp is saturated: the output stays at $-13$ V and the integral formula no longer applies.",
+       "ar": "بعد ذلك يكون المضخم مشبعاً: يبقى الخرج عند $-13$ V ولا تصح صيغة التكامل."
+      }
+     ],
+     "ans": {
+      "en": "$v_o(3\\ \\text{ms})=-6$ V; saturates at $t=6.5$ ms.",
+      "ar": "$v_o(3\\ \\text{ms})=-6$ V؛ ويشبع عند $t=6.5$ ms."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Applying $v_+=v_-$ to a circuit with no feedback or with feedback to the $+$ input.",
+      "ar": "تطبيق $v_+=v_-$ على دائرة بلا تغذية عكسية أو بتغذية إلى المدخل $+$."
+     },
+     "cause": {
+      "en": "The rule is remembered without its condition.",
+      "ar": "تُحفظ القاعدة دون شرطها."
+     },
+     "right": {
+      "en": "The virtual short needs negative feedback to the $-$ input. Without feedback (a comparator) or with positive feedback, the output goes to $\\pm V_{sat}$ and $v_+\\ne v_-$.",
+      "ar": "القصر الافتراضي يحتاج تغذية عكسية سالبة إلى المدخل $-$. بدونها (مقارن) أو مع تغذية موجبة يذهب الخرج إلى $\\pm V_{sat}$ ويكون $v_+\\ne v_-$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting the minus sign in the inverting amplifier, or using $R_f/R_1$ for the non-inverting one.",
+      "ar": "نسيان إشارة السالب في المضخم العاكس أو استخدام $R_f/R_1$ لغير العاكس."
+     },
+     "cause": {
+      "en": "Both circuits look alike and the formulas differ by a small term.",
+      "ar": "الدائرتان متشابهتان والصيغتان تختلفان بحد صغير."
+     },
+     "right": {
+      "en": "Inverting: $-R_f/R_1$. Non-inverting: $1+R_f/R_1$ (never below 1 and positive).",
+      "ar": "العاكس: $-R_f/R_1$. غير العاكس: $1+R_f/R_1$ (لا يقل عن 1 وهو موجب)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Reporting an output larger than the supply (for example 15 V from $\\pm15$ V supplies).",
+      "ar": "ذكر خرج أكبر من المصدر (مثلاً 15 V من مصدرين $\\pm15$ V)."
+     },
+     "cause": {
+      "en": "The gain formula is trusted without checking the output limit.",
+      "ar": "يُوثق بصيغة الكسب دون فحص حد الخرج."
+     },
+     "right": {
+      "en": "Always compare $v_o$ with $\\pm V_{sat}$. If it exceeds it, the real output is clipped at the limit.",
+      "ar": "قارن $v_o$ دائماً مع $\\pm V_{sat}$. وإن تجاوزه فالخرج الحقيقي مقصوص عند الحد."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Negative feedback, stability and power-amplifier efficiency (outline)",
+    "ar": "التغذية العكسية والاستقرار وكفاءة مضخمات القدرة (مخطط)"
+   },
+   "idea": [
+    {
+     "en": "Feedback means taking a fraction of the output and combining it with the input. With negative feedback the fraction is subtracted. It is like cruise control in a car: if the speed is too high, the system reduces the power; if too low, it adds power.",
+     "ar": "التغذية العكسية تعني أخذ جزء من الخرج ودمجه مع الدخل. وفي التغذية السالبة يُطرح هذا الجزء. هي مثل مثبّت السرعة (cruise control) في السيارة: إذا زادت السرعة خفّض القدرة وإذا قلّت زادها."
+    },
+    {
+     "en": "The price is a lower gain. The rewards: the gain becomes stable and set by resistors, distortion made inside the amplifier shrinks, and the bandwidth grows. A trade of raw gain for quality.",
+     "ar": "الثمن هو انخفاض الكسب. والمكاسب: يصبح الكسب مستقراً وتحدده المقاومات، ويقل التشويه الذي يولّده المضخم داخلياً، ويتسع عرض النطاق. مقايضة كسب خام بجودة."
+    },
+    {
+     "en": "Danger: at high frequency, extra phase shift can turn the negative feedback into positive feedback. If the loop still has gain there, the amplifier oscillates.",
+     "ar": "الخطر: عند الترددات العالية قد يحوّل الانزياح الإضافي في الطور التغذية السالبة إلى موجبة. وإذا كان للحلقة كسب هناك يتذبذب المضخم."
+    },
+    {
+     "en": "A power amplifier is the last stage that drives a speaker or motor. The key question is efficiency: how much of the power taken from the supply reaches the load, because the rest becomes heat.",
+     "ar": "مضخم القدرة هو المرحلة الأخيرة التي تشغّل السماعة أو المحرك. والسؤال الأساسي هو الكفاءة: كم من القدرة المسحوبة من المصدر يصل إلى الحمل، لأن الباقي يتحول إلى حرارة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Closed-loop gain: $A_f=\\dfrac{A}{1+A\\beta}$, with open-loop gain $A$ and feedback factor $\\beta$ (here $\\beta$ is the fed-back fraction, not the transistor beta). The loop gain is $T=A\\beta$. If $A\\beta\\gg1$ then $A_f\\approx1/\\beta$. For the non-inverting op-amp, $\\beta=R_1/(R_1+R_f)$.",
+     "ar": "الكسب مع التغذية: $A_f=\\dfrac{A}{1+A\\beta}$ حيث $A$ الكسب بلا تغذية و $\\beta$ معامل التغذية (هنا $\\beta$ الجزء المعاد من الخرج وليس بيتا الترانزستور). كسب الحلقة $T=A\\beta$. وإذا كان $A\\beta\\gg1$ فإن $A_f\\approx1/\\beta$. وللمضخم العملياتي غير العاكس $\\beta=R_1/(R_1+R_f)$."
+    },
+    {
+     "en": "Desensitivity: $\\dfrac{dA_f}{A_f}=\\dfrac{1}{1+A\\beta}\\dfrac{dA}{A}$. Distortion and noise generated INSIDE the loop are reduced by the factor $1+A\\beta$ (for the same output level). For a single-pole amplifier the bandwidth grows by $1+A_0\\beta$, so the gain-bandwidth product $A_f\\cdot f_{H,f}=A_0f_H$ stays constant.",
+     "ar": "حساسية الكسب: $\\dfrac{dA_f}{A_f}=\\dfrac{1}{1+A\\beta}\\dfrac{dA}{A}$. والتشويه والضجيج المتولدان داخل الحلقة يقلان بالعامل $1+A\\beta$ (عند مستوى الخرج نفسه). ولمضخم بقطب واحد يزداد عرض النطاق بالعامل $1+A_0\\beta$ فيبقى حاصل ضرب الكسب في عرض النطاق $A_f\\cdot f_{H,f}=A_0f_H$ ثابتاً."
+    },
+    {
+     "en": "Stability in words: the loop oscillates if, at the frequency where the loop phase shift reaches $180^\\circ$ (feedback becomes positive), the loop gain magnitude is still 1 or more. Designers keep a safety margin, the phase margin (a common rule of thumb is 45 to 60 degrees).",
+     "ar": "الاستقرار بالكلمات: تتذبذب الحلقة إذا كان مقدار كسب الحلقة ما زال 1 أو أكثر عند التردد الذي يصل فيه انزياح الطور إلى $180^\\circ$ (فتصير التغذية موجبة). ويترك المصممون هامش أمان هو هامش الطور (قاعدة تقريبية شائعة: من 45 إلى 60 درجة)."
+    },
+    {
+     "en": "Efficiency $\\eta=P_L/P_{dc}$. Class A (conducts all cycle, Q-point at the middle) wastes bias power: the maximum is 25% with the collector resistor as the load, 50% with an ideal transformer or inductor coupling. Class B push-pull (each transistor conducts half a cycle) with supplies $\\pm V_{CC}$, sine output of peak $V_p$, load $R_L$: $P_L=V_p^2/(2R_L)$, $P_{dc}=2V_{CC}V_p/(\\pi R_L)$, $\\eta=\\dfrac{\\pi}{4}\\dfrac{V_p}{V_{CC}}$, maximum $78.5\\%$ at $V_p=V_{CC}$ (ideal devices). It has crossover distortion near zero.",
+     "ar": "الكفاءة $\\eta=P_L/P_{dc}$. الفئة A (Class A) يوصل فيها الترانزستور طوال الدورة ونقطة Q في المنتصف، وهي تهدر قدرة الانحياز: الحد الأقصى 25% مع مقاومة المجمّع كحمل و 50% مع محول أو ملف مثالي. والفئة B (Class B) دفع-سحب (كل ترانزستور يوصل نصف دورة) بمصدرين $\\pm V_{CC}$ وخرج جيبي قمته $V_p$ وحمل $R_L$: $P_L=V_p^2/(2R_L)$ و $P_{dc}=2V_{CC}V_p/(\\pi R_L)$ و $\\eta=\\dfrac{\\pi}{4}\\dfrac{V_p}{V_{CC}}$ والحد الأقصى $78.5\\%$ عند $V_p=V_{CC}$ (عناصر مثالية). وفيه تشويه عند العبور بالصفر."
+    }
+   ],
+   "why": [
+    {
+     "en": "The formula $A/(1+A\\beta)$ comes from two equations: $x_o=A(x_i-\\beta x_o)$, where the error signal is the input minus the fed-back output. Solve for $x_o/x_i$. When $A$ is huge, $x_i-\\beta x_o\\approx0$, so $x_o/x_i\\approx1/\\beta$: the amplifier forces the fed-back signal to copy the input.",
+     "ar": "تأتي الصيغة $A/(1+A\\beta)$ من المعادلة $x_o=A(x_i-\\beta x_o)$ حيث إشارة الخطأ هي الدخل ناقص الخرج المعاد. نحل لإيجاد $x_o/x_i$. وعندما تكون $A$ ضخمة يكون $x_i-\\beta x_o\\approx0$ فـ $x_o/x_i\\approx1/\\beta$: المضخم يجبر الإشارة المعادة على نسخ الدخل."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A non-inverting op-amp stage has $R_1=1\\ \\text{k}\\Omega$, $R_f=10\\ \\text{k}\\Omega$ and open-loop gain $A=10^5$. Find $\\beta$, the exact closed-loop gain and the error against the ideal gain $1+R_f/R_1$.",
+      "ar": "مضخم عملياتي غير عاكس فيه $R_1=1\\ \\text{k}\\Omega$ و $R_f=10\\ \\text{k}\\Omega$ وكسب الحلقة المفتوحة $A=10^5$. أوجد $\\beta$ والكسب المغلق الدقيق والخطأ بالنسبة إلى الكسب المثالي $1+R_f/R_1$."
+     },
+     "steps": [
+      {
+       "en": "The fraction of the output fed back: $\\beta=R_1/(R_1+R_f)=1/11$.",
+       "ar": "الجزء المعاد من الخرج إلى المدخل العاكس: $\\beta=R_1/(R_1+R_f)=1/11$."
+      },
+      {
+       "en": "Loop gain $A\\beta=10^5/11=9091$, much larger than 1.",
+       "ar": "كسب الحلقة $A\\beta=10^5/11=9091$ وهو أكبر بكثير من 1."
+      },
+      {
+       "en": "Put the numbers into the closed-loop formula: $A_f=A/(1+A\\beta)=10^5/9092=10.9988$.",
+       "ar": "نعوّض في صيغة الكسب مع التغذية: $A_f=A/(1+A\\beta)=10^5/9092=10.9988$."
+      },
+      {
+       "en": "Ideal: $1/\\beta=11$. Error $=(11-10.9988)/11=0.0110\\%$.",
+       "ar": "المثالي: $1/\\beta=11$. الخطأ $=(11-10.9988)/11=0.0110\\%$."
+      }
+     ],
+     "ans": {
+      "en": "$A_f=10.9988$, only 0.0110% below the ideal 11.",
+      "ar": "$A_f=10.9988$ أي أقل من المثالي 11 بنسبة 0.0110% فقط."
+     }
+    },
+    {
+     "q": {
+      "en": "An amplifier has $A=10^4$ and feedback factor $\\beta=0.05$. Because of temperature, $A$ falls by 20% to $8000$. Compare the closed-loop gain before and after, and find the distortion if the open-loop amplifier gives 5% distortion at the same output level (assume the distortion is generated inside the loop).",
+      "ar": "مضخم كسبه $A=10^4$ ومعامل التغذية $\\beta=0.05$. بسبب الحرارة انخفضت $A$ بنسبة 20% إلى $8000$. قارن الكسب المغلق قبل التغير وبعده، وأوجد التشويه إذا كان المضخم بلا تغذية يعطي تشويهاً 5% عند مستوى الخرج نفسه (نفترض أن التشويه يتولد داخل الحلقة)."
+     },
+     "steps": [
+      {
+       "en": "Before: $A_f=10^4/(1+10^4\\times0.05)=10^4/501=19.960$.",
+       "ar": "قبل: $A_f=10^4/(1+10^4\\times0.05)=10^4/501=19.960$."
+      },
+      {
+       "en": "After: $A_f=8000/(1+8000\\times0.05)=8000/401=19.950$.",
+       "ar": "بعد: $A_f=8000/(1+8000\\times0.05)=8000/401=19.950$."
+      },
+      {
+       "en": "Change: $(19.950-19.960)/19.960=-0.050\\%$, while $A$ itself changed by $-20\\%$.",
+       "ar": "التغير: $(19.950-19.960)/19.960=-0.050\\%$ بينما تغيرت $A$ نفسها بنسبة $-20\\%$."
+      },
+      {
+       "en": "The reduction factor is $1+A\\beta=501$, so the distortion becomes $5\\%/501=0.010\\%$.",
+       "ar": "عامل التخفيض $1+A\\beta=501$ فيصبح التشويه $5\\%/501=0.010\\%$."
+      }
+     ],
+     "ans": {
+      "en": "$A_f$ moves from 19.960 to 19.950 ($-0.050\\%$); distortion falls to $0.010\\%$.",
+      "ar": "يتحرك $A_f$ من 19.960 إلى 19.950 ($-0.050\\%$)؛ ويهبط التشويه إلى $0.010\\%$."
+     }
+    },
+    {
+     "q": {
+      "en": "A single-pole op-amp has $A_0=10^5$ and open-loop bandwidth $f_H=10$ Hz. It is used in a non-inverting circuit with $\\beta=0.1$. Find the closed-loop gain and bandwidth, and the gain-bandwidth product.",
+      "ar": "مضخم عملياتي بقطب واحد كسبه $A_0=10^5$ وعرض نطاقه المفتوح $f_H=10$ Hz. استُخدم في دائرة غير عاكسة بمعامل $\\beta=0.1$. أوجد الكسب والنطاق مع التغذية وحاصل ضرب الكسب في عرض النطاق."
+     },
+     "steps": [
+      {
+       "en": "Gain-bandwidth product: $A_0f_H=10^5\\times10\\ \\text{Hz}=1\\ \\text{MHz}$.",
+       "ar": "حاصل ضرب الكسب في عرض النطاق: $A_0f_H=10^5\\times10\\ \\text{Hz}=1\\ \\text{MHz}$."
+      },
+      {
+       "en": "Closed-loop gain: $A_f\\approx1/\\beta=10$ (exactly $10^5/(1+10^4)=9.999$).",
+       "ar": "الكسب المغلق: $A_f\\approx1/\\beta=10$ (وبالضبط $10^5/(1+10^4)=9.999$)."
+      },
+      {
+       "en": "Closed-loop bandwidth: $f_{H,f}=f_H(1+A_0\\beta)=10\\times10001\\approx100\\ \\text{kHz}$.",
+       "ar": "عرض النطاق مع التغذية: $f_{H,f}=f_H(1+A_0\\beta)=10\\times10001\\approx100\\ \\text{kHz}$."
+      },
+      {
+       "en": "Check: $A_f\\times f_{H,f}\\approx10\\times100\\ \\text{kHz}=1\\ \\text{MHz}$, the same product.",
+       "ar": "تحقق: $A_f\\times f_{H,f}\\approx10\\times100\\ \\text{kHz}=1\\ \\text{MHz}$ وهو الحاصل نفسه."
+      }
+     ],
+     "ans": {
+      "en": "Gain 10, bandwidth about 100 kHz, product 1 MHz (single-pole assumption).",
+      "ar": "الكسب 10 وعرض النطاق نحو 100 kHz والحاصل 1 MHz (بافتراض قطب واحد)."
+     }
+    },
+    {
+     "q": {
+      "en": "A class B push-pull stage uses $\\pm15$ V supplies and an $8\\ \\Omega$ load. The output is a sine of peak 12 V. Find $P_L$, the supply power, the efficiency, the maximum efficiency, and the total transistor dissipation at that output.",
+      "ar": "مرحلة دفع-سحب من الفئة B بمصدرين $\\pm15$ V وحمل $8\\ \\Omega$. الخرج موجة جيبية قمتها 12 V. أوجد $P_L$ وقدرة المصدر والكفاءة والكفاءة العظمى وقدرة التبديد الكلية في الترانزستورين عند هذا الخرج."
+     },
+     "steps": [
+      {
+       "en": "Load power from the peak voltage and the load: $P_L=V_p^2/(2R_L)=12^2/16=9.00$ W.",
+       "ar": "قدرة الحمل من قمة الجهد ومقاومة الحمل: $P_L=V_p^2/(2R_L)=12^2/16=9.00$ W."
+      },
+      {
+       "en": "Power drawn from the two supplies: $P_{dc}=2V_{CC}V_p/(\\pi R_L)=2\\times15\\times12/(8\\pi)=14.32$ W.",
+       "ar": "القدرة التي يسحبها المصدران: $P_{dc}=2V_{CC}V_p/(\\pi R_L)=2\\times15\\times12/(8\\pi)=14.32$ W."
+      },
+      {
+       "en": "$\\eta=P_L/P_{dc}=62.8\\%$; check: $(\\pi/4)(12/15)=62.8\\%$.",
+       "ar": "$\\eta=P_L/P_{dc}=62.8\\%$؛ تحقق: $(\\pi/4)(12/15)=62.8\\%$."
+      },
+      {
+       "en": "Maximum at $V_p=V_{CC}$: $\\pi/4=78.5\\%$ (ideal transistors, no crossover loss).",
+       "ar": "الأعظم عند $V_p=V_{CC}$: $\\pi/4=78.5\\%$ (عناصر مثالية دون فقد عبور)."
+      },
+      {
+       "en": "Dissipation in the two transistors: $P_{dc}-P_L=14.32-9.00=5.32$ W.",
+       "ar": "التبديد في الترانزستورين: $P_{dc}-P_L=14.32-9.00=5.32$ W."
+      }
+     ],
+     "ans": {
+      "en": "$P_L=9.00$ W, $P_{dc}=14.32$ W, $\\eta=62.8\\%$ (max 78.5%), dissipation 5.32 W.",
+      "ar": "$P_L=9.00$ W و $P_{dc}=14.32$ W و $\\eta=62.8\\%$ (الأعظم 78.5%) والتبديد 5.32 W."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Believing negative feedback increases the gain, or writing $A_f=A(1+A\\beta)$.",
+      "ar": "الاعتقاد أن التغذية السالبة تزيد الكسب أو كتابة $A_f=A(1+A\\beta)$."
+     },
+     "cause": {
+      "en": "The word 'feedback' sounds like boosting, and the fraction is upside down.",
+      "ar": "كلمة \"تغذية\" توحي بالتعزيز والكسر مقلوب."
+     },
+     "right": {
+      "en": "Negative feedback divides the gain: $A_f=A/(1+A\\beta)$, always smaller than $A$. What it gives is stability, not more gain.",
+      "ar": "التغذية السالبة تقسم الكسب: $A_f=A/(1+A\\beta)$ وهو دائماً أقل من $A$. وما تعطيه هو الاستقرار لا كسباً أكبر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Saying feedback removes all distortion, including the distortion already in the input signal.",
+      "ar": "القول إن التغذية تزيل كل التشويه حتى المشوّه الموجود في إشارة الدخل."
+     },
+     "cause": {
+      "en": "The rule 'feedback reduces distortion' is remembered without its condition.",
+      "ar": "تُحفظ القاعدة \"التغذية تقلل التشويه\" دون شرطها."
+     },
+     "right": {
+      "en": "It reduces only distortion and noise generated inside the loop (by $1+A\\beta$). Distortion present in the input source passes through unchanged.",
+      "ar": "تقلل فقط التشويه والضجيج المتولدين داخل الحلقة (بالعامل $1+A\\beta$). أما التشويه الموجود في مصدر الدخل فيمر دون تغيير."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using 78.5% (or 50%) as the efficiency at any output level.",
+      "ar": "استخدام 78.5% (أو 50%) كفاءةً عند أي مستوى خرج."
+     },
+     "cause": {
+      "en": "The maximum efficiency is memorised as if it were a property of the class.",
+      "ar": "تُحفظ الكفاءة العظمى كأنها خاصية للفئة."
+     },
+     "right": {
+      "en": "It is the maximum, reached only at full swing $V_p=V_{CC}$ with ideal devices. Class B efficiency is $\\eta=(\\pi/4)V_p/V_{CC}$, so it falls in proportion at lower output.",
+      "ar": "هي القيمة العظمى ولا تتحقق إلا عند التأرجح الكامل $V_p=V_{CC}$ مع عناصر مثالية. وكفاءة الفئة B هي $\\eta=(\\pi/4)V_p/V_{CC}$ فتنخفض تناسبياً عند الخرج الأقل."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "Silicon is doped with $N_D=4\\times10^{15}\\ \\text{cm}^{-3}$ donors. Take $n_i=1.5\\times10^{10}\\ \\text{cm}^{-3}$. Find the hole density $p$ and the ratio $n/p$.",
+    "ar": "طُعّم سيليكون بـ $N_D=4\\times10^{15}\\ \\text{cm}^{-3}$ من الذرات المانحة. خذ $n_i=1.5\\times10^{10}\\ \\text{cm}^{-3}$. أوجد كثافة الفجوات $p$ والنسبة $n/p$."
+   },
+   "ans": {
+    "en": "$p\\approx5.625\\times10^{4}\\ \\text{cm}^{-3}$, $n/p\\approx7.11\\times10^{10}$.",
+    "ar": "$p\\approx5.625\\times10^{4}\\ \\text{cm}^{-3}$ و $n/p\\approx7.11\\times10^{10}$."
+   },
+   "sol": [
+    {
+     "en": "The donors set the electron density: $n\\approx N_D=4\\times10^{15}\\ \\text{cm}^{-3}$.",
+     "ar": "المانحات تحدد كثافة الإلكترونات: $n\\approx N_D=4\\times10^{15}\\ \\text{cm}^{-3}$."
+    },
+    {
+     "en": "Mass action: $p=n_i^2/n=2.25\\times10^{20}/(4\\times10^{15})=5.625\\times10^{4}\\ \\text{cm}^{-3}$.",
+     "ar": "فعل الكتلة: $p=n_i^2/n=2.25\\times10^{20}/(4\\times10^{15})=5.625\\times10^{4}\\ \\text{cm}^{-3}$."
+    },
+    {
+     "en": "Ratio: $n/p=4\\times10^{15}/5.625\\times10^{4}=7.11\\times10^{10}$.",
+     "ar": "النسبة: $n/p=4\\times10^{15}/5.625\\times10^{4}=7.11\\times10^{10}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "A 9 V source, a $2.2\\ \\text{k}\\Omega$ resistor and a silicon diode are in series (diode forward). Find the current with the ideal and with the CVD (0.7 V) models.",
+    "ar": "مصدر 9 V ومقاومة $2.2\\ \\text{k}\\Omega$ وثنائي سيليكون على التوالي (الثنائي أمامي). أوجد التيار بالنموذج المثالي ونموذج CVD (0.7 V)."
+   },
+   "ans": {
+    "en": "Ideal: 4.091 mA; CVD: 3.773 mA.",
+    "ar": "المثالي: 4.091 mA؛ CVD: 3.773 mA."
+   },
+   "sol": [
+    {
+     "en": "Ideal diode, zero drop: $I=9/2200=4.091$ mA.",
+     "ar": "ثنائي مثالي بلا هبوط: $I=9/2200=4.091$ mA."
+    },
+    {
+     "en": "CVD: $I=(9-0.7)/2200=3.773$ mA, positive, so the 'on' assumption holds.",
+     "ar": "CVD: $I=(9-0.7)/2200=3.773$ mA وهو موجب فافتراض التوصيل صحيح."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "A half-wave rectifier with an ideal diode has an input $v_s=24\\sin\\omega t$ V. Find $V_{avg}$ and $V_{rms}$ of the output.",
+    "ar": "مقوّم نصف موجة بثنائي مثالي دخله $v_s=24\\sin\\omega t$ V. أوجد $V_{avg}$ و $V_{rms}$ للخرج."
+   },
+   "ans": {
+    "en": "$V_{avg}=7.639$ V, $V_{rms}=12$ V.",
+    "ar": "$V_{avg}=7.639$ V و $V_{rms}=12$ V."
+   },
+   "sol": [
+    {
+     "en": "Peak $V_p=24$ V and only the positive half passes.",
+     "ar": "القمة $V_p=24$ V ولا يمر إلا النصف الموجب."
+    },
+    {
+     "en": "The average is the peak over $\\pi$: $V_{avg}=V_p/\\pi=24/\\pi=7.639$ V.",
+     "ar": "المتوسط يساوي القمة على $\\pi$: $V_{avg}=V_p/\\pi=24/\\pi=7.639$ V."
+    },
+    {
+     "en": "The RMS is half the peak: $V_{rms}=V_p/2=12$ V.",
+     "ar": "والقيمة الفعالة نصف القمة: $V_{rms}=V_p/2=12$ V."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "An npn transistor in the active region has $\\beta=150$ and $I_B=20\\ \\mu\\text{A}$. Find $I_C$, $I_E$ and $\\alpha$.",
+    "ar": "ترانزستور npn في المنطقة النشطة له $\\beta=150$ و $I_B=20\\ \\mu\\text{A}$. أوجد $I_C$ و $I_E$ و $\\alpha$."
+   },
+   "ans": {
+    "en": "$I_C=3.00$ mA, $I_E=3.02$ mA, $\\alpha=0.9934$.",
+    "ar": "$I_C=3.00$ mA و $I_E=3.02$ mA و $\\alpha=0.9934$."
+   },
+   "sol": [
+    {
+     "en": "In the active region the collector current is beta times the base current: $I_C=\\beta I_B=150\\times20\\ \\mu\\text{A}=3.00$ mA.",
+     "ar": "في المنطقة النشطة يساوي تيار المجمّع بيتا مضروبة في تيار القاعدة: $I_C=\\beta I_B=150\\times20\\ \\mu\\text{A}=3.00$ mA."
+    },
+    {
+     "en": "The emitter current is the sum of the two: $I_E=I_C+I_B=3.00+0.02=3.02$ mA.",
+     "ar": "وتيار الباعث مجموع التيارين: $I_E=I_C+I_B=3.00+0.02=3.02$ mA."
+    },
+    {
+     "en": "Alpha follows from beta: $\\alpha=150/151=0.9934$.",
+     "ar": "وألفا تأتي من بيتا: $\\alpha=150/151=0.9934$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 7,
+   "q": {
+    "en": "A transistor is biased at $I_C=0.5$ mA with $\\beta=100$ and $V_T=25.9$ mV. Find $g_m$ and $r_\\pi$.",
+    "ar": "ترانزستور منحاز عند $I_C=0.5$ mA مع $\\beta=100$ و $V_T=25.9$ mV. أوجد $g_m$ و $r_\\pi$."
+   },
+   "ans": {
+    "en": "$g_m=19.3$ mS, $r_\\pi=5.18$ k$\\Omega$.",
+    "ar": "$g_m=19.3$ mS و $r_\\pi=5.18$ k$\\Omega$."
+   },
+   "sol": [
+    {
+     "en": "Transconductance from the bias current: $g_m=I_C/V_T=0.5\\ \\text{mA}/25.9\\ \\text{mV}=19.3$ mS.",
+     "ar": "نحسب الموصلية التبادلية من تيار الانحياز: $g_m=I_C/V_T=0.5\\ \\text{mA}/25.9\\ \\text{mV}=19.3$ mS."
+    },
+    {
+     "en": "Divide beta by it to get the base resistance: $r_\\pi=\\beta/g_m=100/19.3\\ \\text{mS}=5.18$ k$\\Omega$.",
+     "ar": "ثم نقسم بيتا عليها لنجد مقاومة القاعدة: $r_\\pi=\\beta/g_m=100/19.3\\ \\text{mS}=5.18$ k$\\Omega$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 10,
+   "q": {
+    "en": "An ideal inverting op-amp amplifier has $R_1=4.7\\ \\text{k}\\Omega$ and $R_f=47\\ \\text{k}\\Omega$. Find the gain, the output for $v_i=0.4$ V and the input resistance.",
+    "ar": "مضخم عملياتي مثالي عاكس فيه $R_1=4.7\\ \\text{k}\\Omega$ و $R_f=47\\ \\text{k}\\Omega$. أوجد الكسب والخرج عندما $v_i=0.4$ V ومقاومة الدخل."
+   },
+   "ans": {
+    "en": "Gain $-10$, $v_o=-4.0$ V, $R_{in}=4.7$ k$\\Omega$.",
+    "ar": "الكسب $-10$ و $v_o=-4.0$ V و $R_{in}=4.7$ k$\\Omega$."
+   },
+   "sol": [
+    {
+     "en": "Gain $=-R_f/R_1=-47/4.7=-10$.",
+     "ar": "الكسب $=-R_f/R_1=-47/4.7=-10$."
+    },
+    {
+     "en": "$v_o=-10\\times0.4=-4.0$ V, inside $\\pm13$ V.",
+     "ar": "$v_o=-10\\times0.4=-4.0$ V داخل $\\pm13$ V."
+    },
+    {
+     "en": "The inverting input is a virtual ground, so the source sees $R_1=4.7$ k$\\Omega$.",
+     "ar": "المدخل العاكس أرض افتراضية فيرى المصدر $R_1=4.7$ k$\\Omega$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 1,
+   "q": {
+    "en": "Two identical silicon diodes ($I_S=10^{-14}$ A, $n=1$, $V_T=25.9$ mV) are in series with a $470\\ \\Omega$ resistor across a 3 V source. Solve for the current numerically and compare with the CVD result.",
+    "ar": "ثنائيان متطابقان من السيليكون ($I_S=10^{-14}$ A و $n=1$ و $V_T=25.9$ mV) على التوالي مع مقاومة $470\\ \\Omega$ على مصدر 3 V. أوجد التيار عددياً وقارنه بنتيجة CVD."
+   },
+   "ans": {
+    "en": "Each diode $0.6881$ V, $I=3.455$ mA; CVD gives 3.404 mA (about 1.5% lower).",
+    "ar": "كل ثنائي $0.6881$ V و $I=3.455$ mA؛ وCVD يعطي 3.404 mA (أقل بنحو 1.5%)."
+   },
+   "sol": [
+    {
+     "en": "Loop: $3=470\\,I+2v$, with $I=I_S(e^{v/V_T}-1)$, so solve $f(v)=(3-2v)/470-I_S(e^{v/V_T}-1)=0$.",
+     "ar": "الحلقة: $3=470\\,I+2v$ مع $I=I_S(e^{v/V_T}-1)$ فنحل $f(v)=(3-2v)/470-I_S(e^{v/V_T}-1)=0$."
+    },
+    {
+     "en": "A root finder on $0<v<1$ gives $v=0.6881$ V per diode.",
+     "ar": "طريقة إيجاد الجذر على $0<v<1$ تعطي $v=0.6881$ V لكل ثنائي."
+    },
+    {
+     "en": "Put $v$ back into the loop equation to get the current: $I=(3-2\\times0.6881)/470=3.455$ mA.",
+     "ar": "نعوّض $v$ في معادلة الحلقة فنجد التيار: $I=(3-2\\times0.6881)/470=3.455$ mA."
+    },
+    {
+     "en": "CVD: $I=(3-1.4)/470=3.404$ mA, close to the exact value because each drop is near 0.7 V.",
+     "ar": "CVD: $I=(3-1.4)/470=3.404$ mA وهو قريب من الدقيق لأن كل هبوط قريب من 0.7 V."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "A Zener regulator has $V_{in}=15$ V, $V_Z=6.8$ V, $R=220\\ \\Omega$ and a load $R_L=1\\ \\text{k}\\Omega$. Find $I_R$, $I_L$, $I_Z$ and the Zener power. Then find what happens if $R_L$ falls to $200\\ \\Omega$ (take $I_{Z,min}=5$ mA).",
+    "ar": "منظّم زينر فيه $V_{in}=15$ V و $V_Z=6.8$ V و $R=220\\ \\Omega$ وحمل $R_L=1\\ \\text{k}\\Omega$. أوجد $I_R$ و $I_L$ و $I_Z$ وقدرة الزينر. ثم بيّن ما يحدث إذا نزل $R_L$ إلى $200\\ \\Omega$ (خذ $I_{Z,min}=5$ mA)."
+   },
+   "ans": {
+    "en": "$I_R=37.27$ mA, $I_L=6.8$ mA, $I_Z=30.47$ mA, $P_Z=0.207$ W; with 200 $\\Omega$: $I_Z=3.27$ mA, below the 5 mA minimum, so regulation is no longer guaranteed.",
+    "ar": "$I_R=37.27$ mA و $I_L=6.8$ mA و $I_Z=30.47$ mA و $P_Z=0.207$ W؛ ومع 200 $\\Omega$: $I_Z=3.27$ mA أقل من الحد الأدنى 5 mA فلم يعد التنظيم مضموناً."
+   },
+   "sol": [
+    {
+     "en": "The current in the series resistor follows from the voltage across it: $I_R=(15-6.8)/220=37.27$ mA.",
+     "ar": "تيار المقاومة التسلسلية يحدده الجهد عليها: $I_R=(15-6.8)/220=37.27$ mA."
+    },
+    {
+     "en": "$I_L=6.8/1000=6.8$ mA, so $I_Z=I_R-I_L=30.47$ mA.",
+     "ar": "$I_L=6.8/1000=6.8$ mA فـ $I_Z=I_R-I_L=30.47$ mA."
+    },
+    {
+     "en": "Zener power is its voltage times its current: $P_Z=6.8\\times30.47\\ \\text{mA}=0.207$ W.",
+     "ar": "قدرة الزينر هي جهده مضروباً في تياره: $P_Z=6.8\\times30.47\\ \\text{mA}=0.207$ W."
+    },
+    {
+     "en": "With 200 $\\Omega$: $I_L=6.8/200=34$ mA and $I_Z=37.27-34=3.27$ mA, below 5 mA: the Zener works near the knee of its curve, where a real Zener no longer holds 6.8 V well (the ideal model would still say 6.8 V).",
+     "ar": "مع 200 $\\Omega$: $I_L=6.8/200=34$ mA و $I_Z=37.27-34=3.27$ mA أقل من 5 mA: يعمل الزينر قرب ركبة منحناه حيث لا يثبّت الزينر الحقيقي الجهد 6.8 V جيداً (والنموذج المثالي ما زال يعطي 6.8 V)."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "A 9 V supply feeds a $150\\ \\Omega$ lamp through the collector of an npn transistor ($\\beta_{min}=80$). The base is driven from 5 V through $R_B$. Design $R_B$ for forced beta 10 and check the standard value $680\\ \\Omega$.",
+    "ar": "مصدر 9 V يغذي مصباحاً $150\\ \\Omega$ عبر مجمّع ترانزستور npn ($\\beta_{min}=80$). تُشغَّل القاعدة من 5 V عبر $R_B$. صمّم $R_B$ ببيتا قسرية 10 وتحقق من القيمة القياسية $680\\ \\Omega$."
+   },
+   "ans": {
+    "en": "$I_{C,sat}=58.67$ mA, $R_B\\approx733\\ \\Omega$; with 680 $\\Omega$, $I_B=6.32$ mA, saturated (forced $\\beta=9.3$).",
+    "ar": "$I_{C,sat}=58.67$ mA و $R_B\\approx733\\ \\Omega$؛ ومع 680 $\\Omega$ يكون $I_B=6.32$ mA والترانزستور مشبع (البيتا القسرية $9.3$)."
+   },
+   "sol": [
+    {
+     "en": "Largest lamp current, when saturated: $I_{C,sat}=(9-0.2)/150=58.67$ mA.",
+     "ar": "أكبر تيار للمصباح عند الإشباع: $I_{C,sat}=(9-0.2)/150=58.67$ mA."
+    },
+    {
+     "en": "Forced beta 10: $I_B=58.67/10=5.867$ mA.",
+     "ar": "بيتا قسرية 10: $I_B=58.67/10=5.867$ mA."
+    },
+    {
+     "en": "The base resistor sees only the input minus 0.7 V: $R_B=(5-0.7)/5.867\\ \\text{mA}=733\\ \\Omega$.",
+     "ar": "مقاومة القاعدة ترى جهد الدخل ناقص 0.7 V فقط: $R_B=(5-0.7)/5.867\\ \\text{mA}=733\\ \\Omega$."
+    },
+    {
+     "en": "With 680 $\\Omega$: $I_B=4.3/680=6.32$ mA; $\\beta_{min}I_B=506$ mA $\\gg58.67$ mA, so it is saturated.",
+     "ar": "مع 680 $\\Omega$: $I_B=4.3/680=6.32$ mA و $\\beta_{min}I_B=506$ mA وهو أكبر بكثير من 58.67 mA فالترانزستور مشبع."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "An NMOS has $V_t=1$ V and $k_n=2\\ \\text{mA/V}^2$ ($\\lambda=0$). The gate divider is $R_1=9\\ \\text{M}\\Omega$, $R_2=3\\ \\text{M}\\Omega$ from $V_{DD}=12$ V; $R_S=1\\ \\text{k}\\Omega$, $R_D=4\\ \\text{k}\\Omega$. Find $I_D$, $V_{GS}$, $V_{DS}$ and check the region.",
+    "ar": "لترانزستور NMOS الجهد $V_t=1$ V و $k_n=2\\ \\text{mA/V}^2$ ($\\lambda=0$). مقسم البوابة $R_1=9\\ \\text{M}\\Omega$ و $R_2=3\\ \\text{M}\\Omega$ من $V_{DD}=12$ V؛ و $R_S=1\\ \\text{k}\\Omega$ و $R_D=4\\ \\text{k}\\Omega$. أوجد $I_D$ و $V_{GS}$ و $V_{DS}$ وتحقق من المنطقة."
+   },
+   "ans": {
+    "en": "$I_D=1$ mA, $V_{GS}=2$ V, $V_{DS}=7.0$ V, saturation.",
+    "ar": "$I_D=1$ mA و $V_{GS}=2$ V و $V_{DS}=7.0$ V وهو في الإشباع."
+   },
+   "sol": [
+    {
+     "en": "$V_G=12\\times3/12=3$ V and $V_{GS}=3-1\\times I_D$ (mA).",
+     "ar": "$V_G=12\\times3/12=3$ V و $V_{GS}=3-1\\times I_D$ (mA)."
+    },
+    {
+     "en": "Saturation: $I_D=(V_{GS}-1)^2=(2-I_D)^2$, so $I_D^2-5I_D+4=0$, roots $4$ and $1$ mA.",
+     "ar": "الإشباع: $I_D=(V_{GS}-1)^2=(2-I_D)^2$ فـ $I_D^2-5I_D+4=0$ والجذران 4 و 1 mA."
+    },
+    {
+     "en": "$I_D=4$ mA gives $V_{GS}=-1$ V $<V_t$: reject. So $I_D=1$ mA, $V_{GS}=2$ V, $V_{OV}=1$ V.",
+     "ar": "$I_D=4$ mA يعطي $V_{GS}=-1$ V وهو أقل من $V_t$: نرفضه. فيكون $I_D=1$ mA و $V_{GS}=2$ V و $V_{OV}=1$ V."
+    },
+    {
+     "en": "$V_D=12-1\\times4=8$ V, $V_S=1$ V, $V_{DS}=7$ V $\\ge1$ V: saturation is valid.",
+     "ar": "$V_D=12-1\\times4=8$ V و $V_S=1$ V و $V_{DS}=7$ V وهو $\\ge1$ V: الإشباع صحيح."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "A coupling capacitor $C=4.7\\ \\mu\\text{F}$ sees a total resistance $R=6\\ \\text{k}\\Omega$. Find $f_L$ and the change of gain, in dB, at 3 Hz relative to mid-band.",
+    "ar": "مكثف ربط $C=4.7\\ \\mu\\text{F}$ يرى مقاومة كلية $R=6\\ \\text{k}\\Omega$. أوجد $f_L$ وتغير الكسب بالديسيبل عند 3 Hz بالنسبة إلى النطاق الأوسط."
+   },
+   "ans": {
+    "en": "$f_L=5.644$ Hz; at 3 Hz $|H|=0.469$, i.e. $-6.57$ dB.",
+    "ar": "$f_L=5.644$ Hz؛ وعند 3 Hz يكون $|H|=0.469$ أي $-6.57$ dB."
+   },
+   "sol": [
+    {
+     "en": "First the cut-off frequency: $f_L=1/(2\\pi RC)=1/(2\\pi\\times6000\\times4.7\\times10^{-6})=5.644$ Hz.",
+     "ar": "نبدأ بتردد القطع: $f_L=1/(2\\pi RC)=1/(2\\pi\\times6000\\times4.7\\times10^{-6})=5.644$ Hz."
+    },
+    {
+     "en": "Then the gain ratio at 3 Hz: $|H|=1/\\sqrt{1+(5.644/3)^2}=0.469$.",
+     "ar": "ثم نسبة الكسب عند 3 Hz: $|H|=1/\\sqrt{1+(5.644/3)^2}=0.469$."
+    },
+    {
+     "en": "$20\\log_{10}0.469=-6.57$ dB below the mid-band gain.",
+     "ar": "$20\\log_{10}0.469=-6.57$ dB تحت كسب النطاق الأوسط."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "An amplifier has open-loop gain $A=2000$ and uses feedback $\\beta=0.02$. Find the closed-loop gain. If $A$ falls by 25% to 1500, find the new closed-loop gain and its percentage change.",
+    "ar": "مضخم كسبه المفتوح $A=2000$ ويستخدم تغذية $\\beta=0.02$. أوجد الكسب المغلق. وإذا انخفضت $A$ بنسبة 25% إلى 1500 فأوجد الكسب المغلق الجديد ونسبة تغيره."
+   },
+   "ans": {
+    "en": "$A_f=48.78$; after the drop $48.39$, a change of $-0.81\\%$ (the ideal $1/\\beta$ is 50).",
+    "ar": "$A_f=48.78$؛ وبعد الانخفاض $48.39$ أي تغير $-0.81\\%$ (والمثالي $1/\\beta$ يساوي 50)."
+   },
+   "sol": [
+    {
+     "en": "Loop gain $A\\beta=2000\\times0.02=40$.",
+     "ar": "كسب الحلقة $A\\beta=2000\\times0.02=40$."
+    },
+    {
+     "en": "Put the numbers into the feedback formula: $A_f=2000/(1+40)=48.78$.",
+     "ar": "نعوّض في صيغة التغذية: $A_f=2000/(1+40)=48.78$."
+    },
+    {
+     "en": "After the fall in $A$: New: $1500/(1+30)=48.39$.",
+     "ar": "بعد انخفاض $A$: $1500/(1+30)=48.39$."
+    },
+    {
+     "en": "Change: $(48.39-48.78)/48.78=-0.81\\%$, much smaller than the 25% change in $A$.",
+     "ar": "التغير: $(48.39-48.78)/48.78=-0.81\\%$ وهو أصغر كثيراً من تغير $A$ البالغ 25%."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 2,
+   "q": {
+    "en": "A bridge rectifier (diodes 0.7 V) is fed from 15 V RMS at 60 Hz and supplies a $47\\ \\Omega$ load. Choose the smallest capacitor that keeps the ripple at or below 5% of the output peak. Give the peak output, the ripple, $V_{dc}$ and $I_{dc}$ at that limit, and the ripple with a common $3900\\ \\mu\\text{F}$ capacitor.",
+    "ar": "مقوّم قنطرة (ثنائيات 0.7 V) يغذيه 15 V فعّالة عند 60 Hz ويغذي حملاً $47\\ \\Omega$. اختر أصغر مكثف يبقي التموج عند 5% أو أقل من قمة الخرج. أعط قمة الخرج والتموج و $V_{dc}$ و $I_{dc}$ عند هذا الحد، والتموج مع مكثف شائع $3900\\ \\mu\\text{F}$."
+   },
+   "ans": {
+    "en": "$V_o=19.81$ V, $V_r=0.991$ V, $C\\ge3546\\ \\mu\\text{F}$, $V_{dc}\\approx19.32$ V, $I_{dc}\\approx411$ mA; with 3900 $\\mu$F the ripple is $0.901$ V.",
+    "ar": "$V_o=19.81$ V و $V_r=0.991$ V و $C\\ge3546\\ \\mu\\text{F}$ و $V_{dc}\\approx19.32$ V و $I_{dc}\\approx411$ mA؛ ومع 3900 $\\mu$F يكون التموج $0.901$ V."
+   },
+   "sol": [
+    {
+     "en": "$V_p=\\sqrt2\\times15=21.21$ V; two diodes: $V_o=21.21-1.4=19.81$ V.",
+     "ar": "$V_p=\\sqrt2\\times15=21.21$ V؛ ثنائيان: $V_o=21.21-1.4=19.81$ V."
+    },
+    {
+     "en": "Ripple limit: $V_r=0.05\\times19.81=0.991$ V; the ripple frequency is $2\\times60=120$ Hz.",
+     "ar": "حد التموج: $V_r=0.05\\times19.81=0.991$ V وتردد التموج $2\\times60=120$ Hz."
+    },
+    {
+     "en": "$C=V_o/(f_rRV_r)=19.81/(120\\times47\\times0.991)=3546\\ \\mu\\text{F}$ at least.",
+     "ar": "$C=V_o/(f_rRV_r)=19.81/(120\\times47\\times0.991)=3546\\ \\mu\\text{F}$ على الأقل."
+    },
+    {
+     "en": "$V_{dc}\\approx V_o-V_r/2=19.32$ V and $I_{dc}=19.32/47=411$ mA.",
+     "ar": "$V_{dc}\\approx V_o-V_r/2=19.32$ V و $I_{dc}=19.32/47=411$ mA."
+    },
+    {
+     "en": "With 3900 $\\mu$F: $V_r=19.81/(120\\times47\\times3.9\\times10^{-3})=0.901$ V, within the limit.",
+     "ar": "مع 3900 $\\mu$F: $V_r=19.81/(120\\times47\\times3.9\\times10^{-3})=0.901$ V وهو ضمن الحد."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "Voltage-divider bias: $V_{CC}=15$ V, $R_1=22\\ \\text{k}\\Omega$, $R_2=10\\ \\text{k}\\Omega$, $R_C=3.3\\ \\text{k}\\Omega$, $R_E=470\\ \\Omega$, $\\beta=100$. Check whether the transistor is active; if not, find $I_B$, $I_C$, the forced beta and $V_B$, $V_E$, $V_C$.",
+    "ar": "انحياز مقسم الجهد: $V_{CC}=15$ V و $R_1=22\\ \\text{k}\\Omega$ و $R_2=10\\ \\text{k}\\Omega$ و $R_C=3.3\\ \\text{k}\\Omega$ و $R_E=470\\ \\Omega$ و $\\beta=100$. تحقق هل الترانزستور نشط؛ وإن لم يكن فأوجد $I_B$ و $I_C$ والبيتا القسرية و $V_B$ و $V_E$ و $V_C$."
+   },
+   "ans": {
+    "en": "Active fails ($V_{CE}=-12.7$ V). Saturated: $I_B=294.0\\ \\mu\\text{A}$, $I_C=3.889$ mA, forced $\\beta=13.2$, $V_B=2.666$ V, $V_E=1.966$ V, $V_C=2.166$ V.",
+    "ar": "الافتراض النشط يفشل ($V_{CE}=-12.7$ V). في الإشباع: $I_B=294.0\\ \\mu\\text{A}$ و $I_C=3.889$ mA والبيتا القسرية $13.2$ و $V_B=2.666$ V و $V_E=1.966$ V و $V_C=2.166$ V."
+   },
+   "sol": [
+    {
+     "en": "Thevenin equivalent of the divider: $V_{TH}=15\\times10/32=4.688$ V, $R_{TH}=22\\parallel10=6.875\\ \\text{k}\\Omega$.",
+     "ar": "نبدأ بمكافئ ثيفنن للمقسم: $V_{TH}=15\\times10/32=4.688$ V و $R_{TH}=22\\parallel10=6.875\\ \\text{k}\\Omega$."
+    },
+    {
+     "en": "Active guess: $I_B=(4.688-0.7)/(6.875\\text{k}+101\\times0.47\\text{k})=73.4\\ \\mu\\text{A}$, $I_C=7.34$ mA, giving $V_{CE}=-12.7$ V: impossible, so it is saturated.",
+     "ar": "التخمين النشط: $I_B=(4.688-0.7)/(6.875\\text{k}+101\\times0.47\\text{k})=73.4\\ \\mu\\text{A}$ و $I_C=7.34$ mA فيعطي $V_{CE}=-12.7$ V وهذا مستحيل فالترانزستور مشبع."
+    },
+    {
+     "en": "Saturated: base loop $(6.875+0.47)I_B+0.47I_C=4.688-0.7$ and collector loop $0.47I_B+(3.3+0.47)I_C=15-0.2$ (kΩ, mA, V).",
+     "ar": "الإشباع: حلقة القاعدة $(6.875+0.47)I_B+0.47I_C=4.688-0.7$ وحلقة المجمّع $0.47I_B+(3.3+0.47)I_C=15-0.2$ (kΩ وmA وV)."
+    },
+    {
+     "en": "Solving the 2x2 system gives $I_B=294.0\\ \\mu\\text{A}$ and $I_C=3.889$ mA; forced beta $=13.2<100$ (consistent).",
+     "ar": "حل المجموعة 2x2 يعطي $I_B=294.0\\ \\mu\\text{A}$ و $I_C=3.889$ mA؛ والبيتا القسرية $=13.2<100$ (متسق)."
+    },
+    {
+     "en": "Node voltages: $V_E=(I_B+I_C)\\times0.47=1.966$ V, $V_B=V_E+0.7=2.666$ V, $V_C=V_E+0.2=2.166$ V.",
+     "ar": "جهود العقد: $V_E=(I_B+I_C)\\times0.47=1.966$ V و $V_B=V_E+0.7=2.666$ V و $V_C=V_E+0.2=2.166$ V."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "A CE amplifier has $I_C=1.00$ mA, $\\beta=120$, $R_C=4.7\\ \\text{k}\\Omega$, load $R_L=10\\ \\text{k}\\Omega$, $R_1\\parallel R_2=12\\ \\text{k}\\Omega$, an UNBYPASSED $R_E=220\\ \\Omega$, source $R_s=2\\ \\text{k}\\Omega$ ($V_T=25.9$ mV, $r_o$ ignored). Find $g_m$, $r_\\pi$, $A_v$, $R_{in}$ and $A_{vs}$.",
+    "ar": "مضخم CE فيه $I_C=1.00$ mA و $\\beta=120$ و $R_C=4.7\\ \\text{k}\\Omega$ وحمل $R_L=10\\ \\text{k}\\Omega$ و $R_1\\parallel R_2=12\\ \\text{k}\\Omega$ ومقاومة باعث $R_E=220\\ \\Omega$ غير ممررة ومصدر $R_s=2\\ \\text{k}\\Omega$ ($V_T=25.9$ mV ونهمل $r_o$). أوجد $g_m$ و $r_\\pi$ و $A_v$ و $R_{in}$ و $A_{vs}$."
+   },
+   "ans": {
+    "en": "$g_m=38.61$ mS, $r_\\pi=3.108$ k$\\Omega$, $A_v=-12.91$, $R_{in}=8.549$ k$\\Omega$, $A_{vs}=-10.46$.",
+    "ar": "$g_m=38.61$ mS و $r_\\pi=3.108$ k$\\Omega$ و $A_v=-12.91$ و $R_{in}=8.549$ k$\\Omega$ و $A_{vs}=-10.46$."
+   },
+   "sol": [
+    {
+     "en": "$g_m=1/25.9=38.61$ mS and $r_\\pi=120/g_m=3.108$ k$\\Omega$.",
+     "ar": "$g_m=1/25.9=38.61$ mS و $r_\\pi=120/g_m=3.108$ k$\\Omega$."
+    },
+    {
+     "en": "The load the signal sees at the collector: $R_C\\parallel R_L=4.7\\parallel10=3.197$ k$\\Omega$.",
+     "ar": "الحمل الذي تراه الإشارة عند المجمّع: $R_C\\parallel R_L=4.7\\parallel10=3.197$ k$\\Omega$."
+    },
+    {
+     "en": "Base-side resistance: $r_\\pi+121\\times0.22\\text{k}=29.73$ k$\\Omega$.",
+     "ar": "مقاومة جهة القاعدة: $r_\\pi+121\\times0.22\\text{k}=29.73$ k$\\Omega$."
+    },
+    {
+     "en": "Gain formula with an unbypassed emitter resistor: $A_v=-\\beta(R_C\\parallel R_L)/R_{ib}=-120\\times3.197/29.73=-12.91$.",
+     "ar": "صيغة الكسب مع مقاومة باعث غير ممررة: $A_v=-\\beta(R_C\\parallel R_L)/R_{ib}=-120\\times3.197/29.73=-12.91$."
+    },
+    {
+     "en": "$R_{in}=12\\parallel29.73=8.549$ k$\\Omega$; divider $=0.810$; $A_{vs}=-12.91\\times0.810=-10.46$.",
+     "ar": "$R_{in}=12\\parallel29.73=8.549$ k$\\Omega$؛ والمقسم $=0.810$؛ و $A_{vs}=-12.91\\times0.810=-10.46$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 8,
+   "q": {
+    "en": "The NMOS of the MOSFET bias problem has $I_D=1.00$ mA, $V_{OV}=1$ V, $\\lambda=0.02\\ \\text{V}^{-1}$. It is used as a common-source amplifier with a bypassed source, $R_D=4\\ \\text{k}\\Omega$, $R_L=12\\ \\text{k}\\Omega$ and gate divider $9\\ \\text{M}\\Omega$ and $3\\ \\text{M}\\Omega$. Find $g_m$, $r_o$, $A_v$, $R_{in}$ and $R_o$.",
+    "ar": "ترانزستور NMOS في مسألة انحياز MOSFET له $I_D=1.00$ mA و $V_{OV}=1$ V و $\\lambda=0.02\\ \\text{V}^{-1}$. يُستخدم كمضخم مصدر مشترك بمصدر ممرر و $R_D=4\\ \\text{k}\\Omega$ و $R_L=12\\ \\text{k}\\Omega$ ومقسم بوابة $9\\ \\text{M}\\Omega$ و $3\\ \\text{M}\\Omega$. أوجد $g_m$ و $r_o$ و $A_v$ و $R_{in}$ و $R_o$."
+   },
+   "ans": {
+    "en": "$g_m=2$ mS, $r_o=50$ k$\\Omega$, $A_v=-5.66$, $R_{in}=2.25$ M$\\Omega$, $R_o=3.70$ k$\\Omega$.",
+    "ar": "$g_m=2$ mS و $r_o=50$ k$\\Omega$ و $A_v=-5.66$ و $R_{in}=2.25$ M$\\Omega$ و $R_o=3.70$ k$\\Omega$."
+   },
+   "sol": [
+    {
+     "en": "$g_m=2I_D/V_{OV}=2$ mS and $r_o=1/(0.02\\times1\\ \\text{mA})=50$ k$\\Omega$.",
+     "ar": "$g_m=2I_D/V_{OV}=2$ mS و $r_o=1/(0.02\\times1\\ \\text{mA})=50$ k$\\Omega$."
+    },
+    {
+     "en": "$R_D\\parallel R_L=4\\parallel12=3.00$ k$\\Omega$; with $r_o$: $4\\parallel12\\parallel50=2.830$ k$\\Omega$.",
+     "ar": "$R_D\\parallel R_L=4\\parallel12=3.00$ k$\\Omega$؛ ومع $r_o$: $4\\parallel12\\parallel50=2.830$ k$\\Omega$."
+    },
+    {
+     "en": "$A_v=-2\\ \\text{mS}\\times2.830\\ \\text{k}\\Omega=-5.66$ (without $r_o$: $-6.00$).",
+     "ar": "$A_v=-2\\ \\text{mS}\\times2.830\\ \\text{k}\\Omega=-5.66$ (بدون $r_o$: $-6.00$)."
+    },
+    {
+     "en": "Input and output resistance: $R_{in}=9\\text{M}\\parallel3\\text{M}=2.25$ M$\\Omega$; $R_o=R_D\\parallel r_o=4\\parallel50=3.70$ k$\\Omega$.",
+     "ar": "ثم مقاومتا الدخل والخرج: $R_{in}=9\\text{M}\\parallel3\\text{M}=2.25$ M$\\Omega$؛ و $R_o=R_D\\parallel r_o=4\\parallel50=3.70$ k$\\Omega$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 10,
+   "q": {
+    "en": "An ideal op-amp difference amplifier has $R_1=R_3=10\\ \\text{k}\\Omega$ and $R_2=R_4=100\\ \\text{k}\\Omega$, with supplies giving $V_{sat}=\\pm13$ V. (a) Find $v_o$ for $v_1=1.20$ V, $v_2=1.25$ V. (b) Find the largest $|v_2-v_1|$ before the output saturates. (c) What is $v_o$ if $v_1=v_2=5$ V?",
+    "ar": "مضخم فرق عملياتي مثالي فيه $R_1=R_3=10\\ \\text{k}\\Omega$ و $R_2=R_4=100\\ \\text{k}\\Omega$ ومصدران يعطيان $V_{sat}=\\pm13$ V. (أ) أوجد $v_o$ عندما $v_1=1.20$ V و $v_2=1.25$ V. (ب) أوجد أكبر $|v_2-v_1|$ قبل أن يشبع الخرج. (ج) ما قيمة $v_o$ إذا كان $v_1=v_2=5$ V؟"
+   },
+   "ans": {
+    "en": "(a) $0.50$ V; (b) $1.30$ V; (c) 0 V.",
+    "ar": "(أ) $0.50$ V؛ (ب) $1.30$ V؛ (ج) 0 V."
+   },
+   "sol": [
+    {
+     "en": "The difference gain is $R_2/R_1=10$, so $v_o=10(v_2-v_1)$.",
+     "ar": "كسب الفرق $R_2/R_1=10$ فـ $v_o=10(v_2-v_1)$."
+    },
+    {
+     "en": "(a) $v_o=10\\times0.05=0.50$ V.",
+     "ar": "(أ) $v_o=10\\times0.05=0.50$ V."
+    },
+    {
+     "en": "(b) $10|v_2-v_1|\\le13$ gives $|v_2-v_1|\\le1.30$ V.",
+     "ar": "(ب) $10|v_2-v_1|\\le13$ يعطي $|v_2-v_1|\\le1.30$ V."
+    },
+    {
+     "en": "(c) A common input of 5 V gives $v_2-v_1=0$, so $v_o=0$ when the resistors are matched.",
+     "ar": "(ج) دخل مشترك 5 V يعطي $v_2-v_1=0$ فـ $v_o=0$ عندما تكون المقاومات متطابقة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 11,
+   "q": {
+    "en": "A class B push-pull stage has $\\pm12$ V supplies and an $8\\ \\Omega$ load, with a 9 V peak sine output. Find $P_L$, the supply power, the efficiency, the dissipation in the transistors, and the largest load power.",
+    "ar": "مرحلة دفع-سحب فئة B بمصدرين $\\pm12$ V وحمل $8\\ \\Omega$ وخرج جيبي قمته 9 V. أوجد $P_L$ وقدرة المصدر والكفاءة والتبديد في الترانزستورين وأكبر قدرة للحمل."
+   },
+   "ans": {
+    "en": "$P_L=5.06$ W, $P_{dc}=8.59$ W, $\\eta=58.9\\%$, dissipation $3.53$ W, maximum $P_L=9.0$ W.",
+    "ar": "$P_L=5.06$ W و $P_{dc}=8.59$ W و $\\eta=58.9\\%$ والتبديد $3.53$ W وأكبر $P_L=9.0$ W."
+   },
+   "sol": [
+    {
+     "en": "Load power first: $P_L=V_p^2/(2R_L)=81/16=5.06$ W.",
+     "ar": "قدرة الحمل أولاً: $P_L=V_p^2/(2R_L)=81/16=5.06$ W."
+    },
+    {
+     "en": "Then the power taken from the two supplies: $P_{dc}=2V_{CC}V_p/(\\pi R_L)=2\\times12\\times9/(8\\pi)=8.59$ W.",
+     "ar": "ثم القدرة المسحوبة من المصدرين: $P_{dc}=2V_{CC}V_p/(\\pi R_L)=2\\times12\\times9/(8\\pi)=8.59$ W."
+    },
+    {
+     "en": "$\\eta=5.06/8.59=58.9\\%$; dissipation $=8.59-5.06=3.53$ W.",
+     "ar": "$\\eta=5.06/8.59=58.9\\%$ والتبديد $=8.59-5.06=3.53$ W."
+    },
+    {
+     "en": "Largest output at $V_p=V_{CC}=12$ V: $P_L=144/16=9.0$ W.",
+     "ar": "أكبر خرج عند $V_p=V_{CC}=12$ V: $P_L=144/16=9.0$ W."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "General Physics 2 (Electricity, Magnetism and Waves): charge, current, resistors, capacitors, DC circuits and Kirchhoff's rules, and the introduction to AC circuits.",
+    "ar": "الفيزياء العامة 2 (الكهرباء والمغناطيسية والموجات): الشحنة والتيار والمقاومات والمكثفات والدوائر المستمرة وقواعد كيرشوف ومقدمة الدوائر المتناوبة."
+   },
+   {
+    "en": "Electric circuits (analysis), the course that follows General Physics 2: nodal and mesh analysis, Thevenin and Norton equivalents, sinusoids and phasors.",
+    "ar": "الدوائر الكهربائية (تحليل) وهو المقرر الذي يلي الفيزياء العامة 2: تحليل العقد والحلقات ومكافئا ثيفنن ونورتن والموجات الجيبية والمتجهات الطورية."
+   },
+   {
+    "en": "Algebra and calculus: solving quadratics, logarithms and exponentials, and basic integration (for the integrator).",
+    "ar": "الجبر والتفاضل والتكامل: حل المعادلات التربيعية واللوغاريتمات والدوال الأسّية والتكامل الأساسي (للمكامل)."
+   }
+  ],
+  "after": [
+   {
+    "en": "Electronics II: differential amplifiers, current mirrors, high-frequency models, feedback topologies and oscillators.",
+    "ar": "الإلكترونيات 2: المضخمات التفاضلية ومرايا التيار (current mirrors) ونماذج الترددات العالية وأنواع التغذية والمذبذبات."
+   },
+   {
+    "en": "Digital electronics and VLSI: the MOSFET and BJT as switches in logic gates.",
+    "ar": "الإلكترونيات الرقمية والتكامل واسع النطاق: الـ MOSFET والـ BJT كمفاتيح في البوابات المنطقية."
+   },
+   {
+    "en": "Control systems and signals: feedback, stability, transfer functions and Bode plots in depth.",
+    "ar": "أنظمة التحكم والإشارات: التغذية العكسية والاستقرار ودوال التحويل ومخططات بود بعمق."
+   },
+   {
+    "en": "Power electronics and instrumentation: rectifiers, regulators, drives and sensor interfaces.",
+    "ar": "إلكترونيات القدرة والقياسات: المقوّمات والمنظّمات والمشغّلات وواجهات الحساسات."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Diode circuit with several diodes: assume the on/off state of each, solve with the CVD model, check every current is positive for 'on' and every voltage below 0.7 V for 'off'.",
+   "ar": "دائرة ثنائيات متعددة: افترض حالة كل ثنائي (موصل أو مطفأ) وحل بنموذج CVD وتحقق من أن كل تيار موجب للموصل وكل جهد أقل من 0.7 V للمطفأ."
+  },
+  {
+   "en": "Rectifier: find $V_p$ from RMS, subtract diode drops, give average and RMS, PIV, and size the filter capacitor for a given ripple (with $f_r=2f$ for full-wave).",
+   "ar": "مقوّم: أوجد $V_p$ من القيمة الفعالة واطرح هبوط الثنائيات وأعط المتوسط والفعّال وPIV واحسب مكثف الترشيح لتموج معطى (مع $f_r=2f$ للموجة الكاملة)."
+  },
+  {
+   "en": "Clipper or clamp: draw the output waveform with its numerical limits, showing where the diode turns on and the dc shift added by the capacitor.",
+   "ar": "قاطع أو مثبّت: ارسم موجة الخرج مع حديها الرقميين مبيّناً أين يبدأ توصيل الثنائي وما المستوى المستمر الذي يضيفه المكثف."
+  },
+  {
+   "en": "Zener regulator design: find the maximum series resistor from the minimum input and maximum load, then check Zener power at maximum input and zero load.",
+   "ar": "تصميم منظّم زينر: أوجد أكبر مقاومة على التوالي من أصغر دخل وأكبر حمل ثم تحقق من قدرة الزينر عند أكبر دخل وحمل صفر."
+  },
+  {
+   "en": "BJT bias: solve (assume active), check $V_{CE}$; if below 0.2 V redo as saturated. Often also asked: the load line and the effect of changing $\\beta$.",
+   "ar": "انحياز BJT: احسب (بافتراض النشطة) وتحقق من $V_{CE}$ وإن كان أقل من 0.2 V أعد الحل كمشبع. ويُسأل غالباً عن خط الحمل وأثر تغير $\\beta$."
+  },
+  {
+   "en": "BJT switch: find $R_B$ for a given load with forced beta 10, check saturation of a given circuit by comparing $\\beta I_B$ with $I_{C,sat}$.",
+   "ar": "مفتاح BJT: أوجد $R_B$ لحمل معطى ببيتا قسرية 10 وتحقق من إشباع دائرة معطاة بمقارنة $\\beta I_B$ مع $I_{C,sat}$."
+  },
+  {
+   "en": "Small-signal amplifier: bias first, then $g_m$, $r_\\pi$, $A_v$, $R_{in}$, $R_o$ and the overall gain with source and load; say what changes if $C_E$ is removed.",
+   "ar": "مضخم إشارة صغيرة: انحياز أولاً ثم $g_m$ و $r_\\pi$ و $A_v$ و $R_{in}$ و $R_o$ والكسب الكلي مع المصدر والحمل؛ وبيّن ما يتغير إذا أُزيل $C_E$."
+  },
+  {
+   "en": "MOSFET bias: write the quadratic in $I_D$, discard the root with $V_{GS}<V_t$, check $V_{DS}\\ge V_{OV}$, then give $g_m$ and the CS gain.",
+   "ar": "انحياز MOSFET: اكتب المعادلة التربيعية في $I_D$ وأهمل الجذر الذي فيه $V_{GS}<V_t$ وتحقق من $V_{DS}\\ge V_{OV}$ ثم أعط $g_m$ وكسب CS."
+  },
+  {
+   "en": "Two-stage amplifier: compute each stage with its loading, multiply, convert to dB, and find the low-frequency cut-off of a coupling capacitor.",
+   "ar": "مضخم من مرحلتين: احسب كل مرحلة مع تحميلها واضرب وحوّل إلى dB وأوجد قطع التردد المنخفض لمكثف ربط."
+  },
+  {
+   "en": "Op-amp circuit: use the virtual short, write the node equation at the inverting input, give $v_o$, and check against $\\pm V_{sat}$. Integrator questions ask for the output at a given time.",
+   "ar": "دائرة مضخم عملياتي: استخدم القصر الافتراضي واكتب معادلة العقدة عند المدخل العاكس وأعط $v_o$ وقارن بـ $\\pm V_{sat}$. وأسئلة المكامل تطلب الخرج عند زمن معين."
+  },
+  {
+   "en": "Feedback and power: closed-loop gain and percentage change, bandwidth from the gain-bandwidth product, class B efficiency at a given output.",
+   "ar": "التغذية والقدرة: الكسب المغلق ونسبة التغير وعرض النطاق من حاصل الكسب في العرض وكفاءة الفئة B عند خرج معين."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Mass action: $np=n_i^2$; $V_0=V_T\\ln(N_AN_D/n_i^2)$; $V_T=25.9$ mV at 300 K (assumed).",
+   "ar": "فعل الكتلة: $np=n_i^2$؛ $V_0=V_T\\ln(N_AN_D/n_i^2)$؛ $V_T=25.9$ mV عند 300 K (افتراض)."
+  },
+  {
+   "en": "Diode: $i=I_S(e^{v/nV_T}-1)$; 60 mV per decade; $r_d=nV_T/I_D$; CVD: 0.7 V when on.",
+   "ar": "الثنائي: $i=I_S(e^{v/nV_T}-1)$؛ 60 mV لكل عقد؛ $r_d=nV_T/I_D$؛ CVD: 0.7 V عند التوصيل."
+  },
+  {
+   "en": "Half-wave: $V_{avg}=V_p/\\pi$, $V_{rms}=V_p/2$. Full-wave: $V_{avg}=2V_p/\\pi$, $V_{rms}=V_p/\\sqrt2$. $V_p=\\sqrt2V_{rms}$.",
+   "ar": "نصف الموجة: $V_{avg}=V_p/\\pi$ و $V_{rms}=V_p/2$. الموجة الكاملة: $V_{avg}=2V_p/\\pi$ و $V_{rms}=V_p/\\sqrt2$. و $V_p=\\sqrt2V_{rms}$."
+  },
+  {
+   "en": "Filter ripple: $V_r\\approx V_p/(f_rRC)$, $f_r=f$ (half) or $2f$ (full); needs $RC\\gg1/f_r$; $V_{dc}\\approx V_p-V_r/2$.",
+   "ar": "تموج المرشح: $V_r\\approx V_p/(f_rRC)$ و $f_r=f$ (نصف) أو $2f$ (كامل)؛ يشترط $RC\\gg1/f_r$؛ و $V_{dc}\\approx V_p-V_r/2$."
+  },
+  {
+   "en": "Zener: $R\\le(V_{in,min}-V_Z)/(I_{L,max}+I_{Z,min})$; check $P_Z=V_ZI_{Z,max}$ at $V_{in,max}$, $I_{L,min}$.",
+   "ar": "زينر: $R\\le(V_{in,min}-V_Z)/(I_{L,max}+I_{Z,min})$؛ وتحقق من $P_Z=V_ZI_{Z,max}$ عند $V_{in,max}$ و $I_{L,min}$."
+  },
+  {
+   "en": "BJT: $I_E=I_C+I_B$; active: $I_C=\\beta I_B$, $\\alpha=\\beta/(\\beta+1)$; saturation: $V_{CE}=0.2$ V, $I_C<\\beta I_B$.",
+   "ar": "BJT: $I_E=I_C+I_B$؛ النشطة: $I_C=\\beta I_B$ و $\\alpha=\\beta/(\\beta+1)$؛ الإشباع: $V_{CE}=0.2$ V و $I_C<\\beta I_B$."
+  },
+  {
+   "en": "Voltage-divider bias: $V_{TH}=V_{CC}R_2/(R_1+R_2)$; $I_B=(V_{TH}-0.7)/(R_{TH}+(\\beta+1)R_E)$; approx $I_E\\approx(V_{TH}-0.7)/R_E$ if $(\\beta+1)R_E\\ge10R_{TH}$.",
+   "ar": "انحياز المقسم: $V_{TH}=V_{CC}R_2/(R_1+R_2)$؛ $I_B=(V_{TH}-0.7)/(R_{TH}+(\\beta+1)R_E)$؛ تقريباً $I_E\\approx(V_{TH}-0.7)/R_E$ إذا $(\\beta+1)R_E\\ge10R_{TH}$."
+  },
+  {
+   "en": "Switch: $I_{C,sat}=(V_{CC}-0.2)/R_C$; $I_B=I_{C,sat}/10$; $R_B=(V_{in}-0.7)/I_B$.",
+   "ar": "المفتاح: $I_{C,sat}=(V_{CC}-0.2)/R_C$؛ $I_B=I_{C,sat}/10$؛ $R_B=(V_{in}-0.7)/I_B$."
+  },
+  {
+   "en": "Hybrid-pi: $g_m=I_C/V_T$, $r_\\pi=\\beta/g_m$, $r_e\\approx V_T/I_E$, $r_o=V_A/I_C$.",
+   "ar": "هجين-باي: $g_m=I_C/V_T$ و $r_\\pi=\\beta/g_m$ و $r_e\\approx V_T/I_E$ و $r_o=V_A/I_C$."
+  },
+  {
+   "en": "CE: $A_v=-g_m(R_C\\parallel R_L)$ (bypassed), $-(R_C\\parallel R_L)/(r_e+R_E)$ (unbypassed). CC: $A_v\\approx1$. CB: $A_v=g_m(R_C\\parallel R_L)$, $R_{in}\\approx r_e$.",
+   "ar": "CE: $A_v=-g_m(R_C\\parallel R_L)$ (ممرر) و $-(R_C\\parallel R_L)/(r_e+R_E)$ (غير ممرر). CC: $A_v\\approx1$. CB: $A_v=g_m(R_C\\parallel R_L)$ و $R_{in}\\approx r_e$."
+  },
+  {
+   "en": "NMOS: cut-off $V_{GS}<V_t$; triode $V_{DS}<V_{OV}$: $I_D=k_n[V_{OV}V_{DS}-V_{DS}^2/2]$; saturation: $I_D=\\tfrac12k_nV_{OV}^2$.",
+   "ar": "NMOS: قطع $V_{GS}<V_t$؛ ثلاثي $V_{DS}<V_{OV}$: $I_D=k_n[V_{OV}V_{DS}-V_{DS}^2/2]$؛ إشباع: $I_D=\\tfrac12k_nV_{OV}^2$."
+  },
+  {
+   "en": "MOSFET small signal: $g_m=2I_D/V_{OV}$, $r_o=1/(\\lambda I_D)$, CS: $A_v=-g_m(R_D\\parallel R_L\\parallel r_o)$.",
+   "ar": "MOSFET للإشارة الصغيرة: $g_m=2I_D/V_{OV}$ و $r_o=1/(\\lambda I_D)$ و CS: $A_v=-g_m(R_D\\parallel R_L\\parallel r_o)$."
+  },
+  {
+   "en": "dB: $20\\log_{10}|A_v|$ (voltage), $10\\log_{10}A_p$ (power); $-3$ dB = 0.707. Cascade: add dB of LOADED gains.",
+   "ar": "dB: $20\\log_{10}|A_v|$ (جهد) و $10\\log_{10}A_p$ (قدرة)؛ و $-3$ dB = 0.707. المراحل المتتالية: نجمع dB للكسوب المحمّلة."
+  },
+  {
+   "en": "Cut-off: $f_L=1/(2\\pi RC)$; $|H|=1/\\sqrt{1+(f_L/f)^2}$; 20 dB per decade; $45^\\circ$ at $f_L$.",
+   "ar": "القطع: $f_L=1/(2\\pi RC)$؛ $|H|=1/\\sqrt{1+(f_L/f)^2}$؛ 20 dB لكل عقد؛ و $45^\\circ$ عند $f_L$."
+  },
+  {
+   "en": "Op-amp: no input current, $v_+=v_-$ (needs negative feedback, output inside $\\pm V_{sat}$). Inverting $-R_f/R_1$; non-inverting $1+R_f/R_1$.",
+   "ar": "المضخم العملياتي: لا تيار دخل و $v_+=v_-$ (يلزم تغذية سالبة وخرج داخل $\\pm V_{sat}$). العاكس $-R_f/R_1$؛ غير العاكس $1+R_f/R_1$."
+  },
+  {
+   "en": "Summing: $v_o=-R_f\\sum v_k/R_k$; difference: $(R_2/R_1)(v_2-v_1)$; integrator: $-\\frac{1}{RC}\\int v_i\\,dt$; differentiator: $-RC\\,dv_i/dt$.",
+   "ar": "الجامع: $v_o=-R_f\\sum v_k/R_k$؛ الفرق: $(R_2/R_1)(v_2-v_1)$؛ المكامل: $-\\frac{1}{RC}\\int v_i\\,dt$؛ المفاضل: $-RC\\,dv_i/dt$."
+  },
+  {
+   "en": "Feedback: $A_f=A/(1+A\\beta)\\approx1/\\beta$; $dA_f/A_f=(dA/A)/(1+A\\beta)$; bandwidth $\\times(1+A_0\\beta)$, gain times bandwidth constant.",
+   "ar": "التغذية: $A_f=A/(1+A\\beta)\\approx1/\\beta$؛ $dA_f/A_f=(dA/A)/(1+A\\beta)$؛ عرض النطاق $\\times(1+A_0\\beta)$ وحاصل الكسب في العرض ثابت."
+  },
+  {
+   "en": "Efficiency: class A max 25% (resistive) or 50% (transformer); class B $\\eta=(\\pi/4)V_p/V_{CC}$, max 78.5%.",
+   "ar": "الكفاءة: الفئة A الأقصى 25% (مقاوم) أو 50% (محول)؛ والفئة B $\\eta=(\\pi/4)V_p/V_{CC}$ والأقصى 78.5%."
+  }
+ ]
+}
