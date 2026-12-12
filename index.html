@@ -2582,7 +2582,7 @@ const STR = {
     otherMajorPh:"اكتب اسم تخصصك",
     pickCollegeFirst:"اختر الكلية أولاً",
 
-    tabToday:"اليوم", tabSemester:"الفصل", tabSkills:"مهارات", tabJourney:"المسار", tabLibrary:"المكتبة",
+    tabToday:"اليوم", tabSemester:"الفصل", tabSkills:"مهارات", tabJourney:"المسار", tabLibrary:"المكتبة", tabMore:"المزيد", moreTitle:"المزيد", moreSub:"كل ما تحتاجه خارج دروسك", moreAccount:"حسابي والاشتراك", moreAccountDesc:"الاشتراك والرسائل والنسخة السحابية والإعدادات", moreToolsDesc:"الدفتر والمصطلحات والمترجم والآلة الحاسبة", moreLibDesc:"كل مواد تخصصك حسب المستوى", moreSkillsDesc:"حلول لمواقف الدراسة اليومية",
     settingsBtn:"الإعدادات",
     installTitle:"ثبّت StudyMate على جهازك",
     installTextAndroid:"استخدمه كتطبيق حقيقي بأيقونة خاصة، بدون فتح المتصفح كل مرة.",
@@ -3639,7 +3639,7 @@ const STR = {
     otherMajorPh:"Type your major",
     pickCollegeFirst:"Select a college first",
 
-    tabToday:"Today", tabSemester:"Semester", tabSkills:"Skills", tabJourney:"Journey", tabLibrary:"Library",
+    tabToday:"Today", tabSemester:"Semester", tabSkills:"Skills", tabJourney:"Journey", tabLibrary:"Library", tabMore:"More", moreTitle:"More", moreSub:"Everything outside your lessons", moreAccount:"My account & subscription", moreAccountDesc:"Subscription, messages, cloud backup and settings", moreToolsDesc:"Notebook, terms, translator and calculators", moreLibDesc:"All your major's courses by level", moreSkillsDesc:"Answers for everyday study problems",
     settingsBtn:"Settings",
     installTitle:"Install StudyMate on your device",
     installTextAndroid:"Use it like a real app with its own icon, without opening the browser every time.",
@@ -9420,14 +9420,15 @@ function openTool(id, course){
 
 function renderTabBar(active){
   const s = t();
+  /* Three places only. Skills, Library and Tools live one tap away under More,
+     and More stays highlighted while the student is inside any of them. */
+  const on = (["skills","library","tools"].includes(active)) ? "more" : active;
   return `
     <div class="tab-bar" id="tabBar">
       <div class="tab-indicator" id="tabIndicator"></div>
-      <button type="button" class="tab-item ${active==='today'?'active':''}" data-tab="today"><span class="tab-item-icon">${ICON.today}</span><span class="tab-label">${s.tabToday}</span></button>
-      <button type="button" class="tab-item ${active==='semester'?'active':''}" data-tab="semester"><span class="tab-item-icon">${ICON.semester}</span><span class="tab-label">${s.tabSemester}</span></button>
-      <button type="button" class="tab-item ${active==='skills'?'active':''}" data-tab="skills"><span class="tab-item-icon">${ICON.spark}</span><span class="tab-label">${s.tabSkills}</span></button>
-      <button type="button" class="tab-item ${active==='library'?'active':''}" data-tab="library"><span class="tab-item-icon">${ICON.openBook}</span><span class="tab-label">${s.tabLibrary}</span></button>
-      <button type="button" class="tab-item ${active==='tools'?'active':''}" data-tab="tools"><span class="tab-item-icon">${ICON.tools}</span><span class="tab-label">${s.tabTools}</span></button>
+      <button type="button" class="tab-item ${on==='today'?'active':''}" data-tab="today"><span class="tab-item-icon">${ICON.today}</span><span class="tab-label">${s.tabToday}</span></button>
+      <button type="button" class="tab-item ${on==='semester'?'active':''}" data-tab="semester"><span class="tab-item-icon">${ICON.semester}</span><span class="tab-label">${s.tabSemester}</span></button>
+      <button type="button" class="tab-item ${on==='more'?'active':''}" data-tab="more"><span class="tab-item-icon">${ICON.tools}</span><span class="tab-label">${s.tabMore}</span></button>
     </div>`;
 }
 function positionTabIndicator(){
@@ -9453,9 +9454,51 @@ function wireTabBar(){
       activeTab = tab;
       if(tab==="today"){ todayTab = "now"; renderToday(); }
       else if(tab==="semester") renderSemester();
-      else if(tab==="skills") renderSkillsHub();
-      else if(tab==="library") renderCourseLibrary();
-      else if(tab==="tools") renderTools();
+      else if(tab==="more") renderMore();
+    });
+  });
+}
+/* More: one plain list. Each row opens a screen that already exists. */
+function renderMore(){
+  applyDir();
+  const s = t();
+  const row = (id, icon, title, desc)=>`
+    <button type="button" class="card" data-more="${id}">
+      <span class="card-icon">${icon}</span>
+      <span class="card-body">
+        <span class="card-title">${title}</span>
+        <span class="card-meta">${desc}</span>
+      </span>
+      <span class="card-chevron">${chevronFwd()}</span>
+    </button>`;
+  app.innerHTML = `
+    <section class="screen">
+      <div class="screen-header">
+        <div>
+          <div class="screen-header-title">${s.moreTitle}</div>
+          <div class="screen-header-sub">${s.moreSub}</div>
+        </div>
+      </div>
+      <div class="screen-content">
+        <div class="stack">
+          ${row("tools", ICON.tools, s.toolsTitle, s.moreToolsDesc)}
+          ${row("library", ICON.openBook, s.libraryTitle, s.moreLibDesc)}
+          ${row("skills", ICON.spark, s.tabSkills, s.moreSkillsDesc)}
+          ${row("account", ICON.settings, s.moreAccount, s.moreAccountDesc)}
+        </div>
+      </div>
+      ${renderTabBar("more")}
+    </section>`;
+  wireTabBar();
+  document.querySelectorAll("[data-more]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const id = btn.dataset.more;
+      pulse("tap");
+      if(id==="account"){ settingsTab = "account"; navPush(renderMore); renderSettings(); return; }
+      activeTab = id;
+      if(id==="tools") renderTools();
+      else if(id==="library") renderCourseLibrary();
+      else renderSkillsHub();
     });
   });
 }
