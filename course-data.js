@@ -49894,5 +49894,22 @@ const PACK_INDEX = {
    "IT232"
   ],
   "ready": true
+ },
+ "g_dstruct": {
+  "title": {
+   "en": "Data Structures and Algorithm Basics (Java)",
+   "ar": "هياكل البيانات وأساسيات الخوارزميات (جافا)"
+  },
+  "keys": [
+   "0911211",
+   "COMP 321",
+   "CS 241",
+   "تام 245",
+   "CSC 212",
+   "CS240",
+   "DS240",
+   "IT245"
+  ],
+  "ready": true
  }
 };
