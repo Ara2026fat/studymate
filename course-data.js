@@ -50041,5 +50041,18 @@ const PACK_INDEX = {
    "CHE 112"
   ],
   "ready": true
+ },
+ "g_algo": {
+  "title": {
+   "en": "Design and Analysis of Algorithms",
+   "ar": "تصميم وتحليل الخوارزميات"
+  },
+  "keys": [
+   "COMP 322",
+   "CS 351",
+   "CS353",
+   "DS352"
+  ],
+  "ready": true
  }
 };
