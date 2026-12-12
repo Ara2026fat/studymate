@@ -11020,6 +11020,11 @@ function packSettingsHtml(){
     const st = StudentModule.current(), jr = st ? JourneyModule.forStudent(st.id) : null, sem = jr ? SemesterModule.current(jr.id) : null;
     (sem ? (CourseModule.listForSemester(sem.id) || []) : []).forEach(c=>{ const p = PackModule.idFor(c.name); if(p) mine.add(p); });
   }catch(e){}
+  /* The student's whole major plan, not only this semester: a computer-science student never meets the engineering list. */
+  try{
+    const cat = COURSE_CATALOG[catalogKeyFor(StudentModule.current())];
+    if(cat) Object.keys(cat).forEach(lv=> (cat[lv]||[]).forEach(c=>{ const p = PackModule.idFor(c); if(p) mine.add(p); }));
+  }catch(e){}
   all.forEach(id=>{ if(PackModule.has(id)) mine.add(id); });
   const first = all.filter(id=>mine.has(id)), rest = all.filter(id=>!mine.has(id));
   const row = id=>{ const m = PackModule.meta(id), on = PackModule.has(id); return `
@@ -11038,7 +11043,7 @@ function packSettingsHtml(){
             </div>
             ${rest.length ? `
             <details style="margin-top:var(--sp-3);">
-              <summary class="type-body" style="font-weight:600; cursor:pointer;">${ar ? `كل الشروحات الأخرى (${rest.length})` : `All other explanations (${rest.length})`}</summary>
+              <summary class="type-body" style="font-weight:600; cursor:pointer;">${ar ? `شروحات تخصصات أخرى (${rest.length})` : `Other majors\' explanations (${rest.length})`}</summary>
               <div class="stack" style="margin-top:var(--sp-3);">
                 ${rest.map(row).join("")}
               </div>
