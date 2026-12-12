@@ -11007,9 +11007,26 @@ function studyCardHtml(courses){
           <span class="card-chevron">${chevronFwd()}</span>
         </button>`;
 }
+/* English in parentheses inside an Arabic title must keep its own brackets. */
+function packTitleHtml(t){
+  return escapeHtml(t).replace(/\([^)]*\)/g, m=>`<bdi>${m}</bdi>`);
+}
 function packSettingsHtml(){
-  const ar = lang()==="ar", ids = PackModule.list();
-  if(!ids.length) return "";
+  const ar = lang()==="ar", all = PackModule.list();
+  if(!all.length) return "";
+  /* Show what this student needs first: packs already on the device and packs of the current semester's courses. */
+  const mine = new Set();
+  try{
+    const st = StudentModule.current(), jr = st ? JourneyModule.forStudent(st.id) : null, sem = jr ? SemesterModule.current(jr.id) : null;
+    (sem ? (CourseModule.listForSemester(sem.id) || []) : []).forEach(c=>{ const p = PackModule.idFor(c.name); if(p) mine.add(p); });
+  }catch(e){}
+  all.forEach(id=>{ if(PackModule.has(id)) mine.add(id); });
+  const first = all.filter(id=>mine.has(id)), rest = all.filter(id=>!mine.has(id));
+  const row = id=>{ const m = PackModule.meta(id), on = PackModule.has(id); return `
+              <div style="display:flex; align-items:center; gap:var(--sp-3); justify-content:space-between;">
+                <span class="type-body" style="font-weight:600;">${packTitleHtml(m.title[lang()])}</span>
+                <button type="button" class="btn ${on ? "btn-secondary" : "btn-primary"}" data-pack-${on ? "rm" : "dl"}="${id}" style="padding:8px 14px;">${on ? (ar ? "حذف" : "Remove") : (ar ? "تحميل" : "Download")}</button>
+              </div>`; };
   return `
         <div class="card" style="cursor:default; align-items:flex-start; margin-bottom:var(--sp-4);">
           <span class="card-icon">${ICON.book}</span>
@@ -11017,12 +11034,15 @@ function packSettingsHtml(){
             <span class="card-title">${ar ? "الشرح العميق للمواد الصعبة" : "Deep explanations for hard subjects"}</span>
             <span class="card-meta" style="white-space:normal;">${ar ? "حمّل المادة التي تحتاجها مرة واحدة، ثم تعمل على جهازك بدون إنترنت. لا تدخل في النسخة الاحتياطية." : "Download the subject you need once; it then works on your device offline. It is not part of the backup file."}</span>
             <div class="stack" style="margin-top:var(--sp-3);">
-              ${ids.map(id=>{ const m = PackModule.meta(id), on = PackModule.has(id); return `
-              <div style="display:flex; align-items:center; gap:var(--sp-3); justify-content:space-between;">
-                <span class="type-body" style="font-weight:600;">${escapeHtml(m.title[lang()])}</span>
-                <button type="button" class="btn ${on ? "btn-secondary" : "btn-primary"}" data-pack-${on ? "rm" : "dl"}="${id}" style="padding:8px 14px;">${on ? (ar ? "حذف" : "Remove") : (ar ? "تحميل" : "Download")}</button>
-              </div>`; }).join("")}
+              ${first.map(row).join("")}
             </div>
+            ${rest.length ? `
+            <details style="margin-top:var(--sp-3);">
+              <summary class="type-body" style="font-weight:600; cursor:pointer;">${ar ? `كل الشروحات الأخرى (${rest.length})` : `All other explanations (${rest.length})`}</summary>
+              <div class="stack" style="margin-top:var(--sp-3);">
+                ${rest.map(row).join("")}
+              </div>
+            </details>` : ""}
           </span>
         </div>`;
 }
