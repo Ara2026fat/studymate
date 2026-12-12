@@ -1,0 +1,2424 @@
+{
+ "id": "g_oop",
+ "v": 1,
+ "title": {
+  "en": "Object-Oriented Programming (Java)",
+  "ar": "البرمجة الكائنية (جافا)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Large programs are built from many parts that must be able to change independently. Object-oriented programming (OOP) models the things of the problem, such as accounts, students and shapes, as objects that carry their own data and their own rules, so a change stays local instead of spreading everywhere.",
+    "ar": "تتكوّن البرامج الكبيرة من أجزاء كثيرة يجب أن تتغيّر باستقلال. تنمذج البرمجة الكائنية (OOP) عناصر المسألة، مثل الحسابات والطلاب والأشكال، على هيئة كائنات (objects) تحمل بياناتها وقواعدها، فيبقى أثر التغيير محليًا ولا ينتشر في كل البرنامج."
+   },
+   {
+    "en": "Almost every modern language, framework and software job uses these ideas. Programming 2 is the base for data structures, software engineering, mobile and web development.",
+    "ar": "تستخدم معظم اللغات والأطر ووظائف البرمجيات الحديثة هذه الأفكار. ومقرر البرمجة 2 هو الأساس لهياكل البيانات وهندسة البرمجيات وتطوير تطبيقات الجوال والويب."
+   }
+  ],
+  "where": [
+   {
+    "en": "The examples use Java, but the concepts (class, encapsulation, inheritance, polymorphism) apply to other OOP languages such as C++ and C#. Read each example for the idea, not for the Java syntax.",
+    "ar": "الأمثلة بلغة جافا، لكن المفاهيم (الصنف والتغليف والوراثة وتعدد الأشكال) تنطبق على لغات كائنية أخرى مثل C++ وC#. اقرأ كل مثال لفهم الفكرة لا لحفظ صياغة جافا."
+   },
+   {
+    "en": "Two real differences from classic C++: C++ has destructors, and an object made with new must be released with delete unless a smart pointer manages it, while Java has a garbage collector. Also, C++ lets a class inherit from several classes, while a Java class extends one class and implements many interfaces.",
+    "ar": "فرقان حقيقيان مع C++ التقليدية: في C++ توجد دوال هدم (destructors) ويجب تحرير الكائن المنشأ بـ new عبر delete ما لم يُدِره مؤشر ذكي (smart pointer)، بينما في جافا يوجد جامع نفايات (garbage collector). كذلك تسمح C++ بأن يرث الصنف من عدة أصناف، أما صنف جافا فيرث من صنف واحد وينفّذ واجهات كثيرة."
+   },
+   {
+    "en": "In C++ a method is dispatched dynamically only if it is declared virtual. In Java, instance methods are dispatched dynamically by default.",
+    "ar": "في C++ لا يُختار تنفيذ الدالة وقت التشغيل إلا إذا أُعلنت virtual. أما في جافا فدوال الكائن (instance methods) تُختار وقت التشغيل افتراضيًا."
+   },
+   {
+    "en": "How to read the snippets: lines after the comment // main are the body of the main method, the classes above it sit in the same file, and java.util is imported. Every snippet was compiled and run, and the output shown is the real output.",
+    "ar": "طريقة قراءة الأمثلة: الأسطر بعد التعليق // main هي جسم الدالة main، والأصناف التي فوقه في الملف نفسه، ومكتبة java.util مستوردة. جُمّع كل مثال وشُغّل فعلًا، والمخرجات المعروضة هي المخرجات الحقيقية."
+   }
+  ],
+  "journey": [
+   {
+    "en": "The course starts with one object (class, constructor, reference), then protects its data (encapsulation), then studies relations between classes: inheritance, polymorphism, abstract classes, interfaces and composition.",
+    "ar": "يبدأ المقرر بكائن واحد (الصنف والمُنشئ والمرجع)، ثم حماية بياناته (التغليف)، ثم العلاقات بين الأصناف: الوراثة وتعدد الأشكال والأصناف المجردة والواجهات والتركيب."
+   },
+   {
+    "en": "After that come the tools of real programs: exceptions, collections and generics, immutability, and finally design with UML and testing a class by hand. Each topic uses the previous one, so do not skip.",
+    "ar": "ثم أدوات البرامج الحقيقية: الاستثناءات والمجموعات والأنواع العامة وعدم القابلية للتغيير، وأخيرًا التصميم بمخططات UML واختبار الصنف يدويًا. كل موضوع يعتمد على سابقه فلا تقفز."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Class (blueprint) → needs fields, methods and a constructor → leads to objects held by references",
+   "ar": "الصنف (المخطط) → يحتاج حقولًا ودوال ومُنشئًا → يقود إلى كائنات تُمسك بمراجع"
+  },
+  {
+   "en": "Objects and references → need protected data → lead to encapsulation (private fields, getters, setters)",
+   "ar": "الكائنات والمراجع → تحتاج بيانات محمية → تقود إلى التغليف (حقول خاصة ودوال وصول وتعديل)"
+  },
+  {
+   "en": "Static members → belong to the class, not to one object → lead to counters and utility methods",
+   "ar": "الأعضاء الساكنة → تخص الصنف لا كائنًا واحدًا → تقود إلى العدّادات والدوال المساعدة"
+  },
+  {
+   "en": "Inheritance (extends, super) → needs overriding and the Object class → leads to polymorphism",
+   "ar": "الوراثة (extends وsuper) → تحتاج إلى إعادة التعريف وصنف Object → تقود إلى تعدد الأشكال"
+  },
+  {
+   "en": "Polymorphism → is made safe by abstract classes and interfaces → leads to flexible designs",
+   "ar": "تعدد الأشكال → تجعله آمنًا الأصناف المجردة والواجهات → يقود إلى تصاميم مرنة"
+  },
+  {
+   "en": "Composition (has-a) → is often better than inheritance (is-a) → leads to small cooperating classes",
+   "ar": "التركيب (has-a) → غالبًا أفضل من الوراثة (is-a) → يقود إلى أصناف صغيرة متعاونة"
+  },
+  {
+   "en": "Exceptions → separate error handling from normal logic → lead to robust classes",
+   "ar": "الاستثناءات → تفصل معالجة الأخطاء عن المنطق العادي → تقود إلى أصناف متينة"
+  },
+  {
+   "en": "Generics and collections → store many objects safely → lead to sorting with Comparable and Comparator",
+   "ar": "الأنواع العامة والمجموعات → تخزّن كائنات كثيرة بأمان → تقود إلى الفرز بـ Comparable وComparator"
+  },
+  {
+   "en": "Immutability and defensive copies → protect state from outside changes → lead to safer designs",
+   "ar": "عدم القابلية للتغيير والنسخ الدفاعي → يحميان الحالة من التغيير الخارجي → يقودان إلى تصاميم أكثر أمانًا"
+  },
+  {
+   "en": "Design and UML → show classes and relations → lead to testing by hand with trace tables",
+   "ar": "التصميم وUML → يعرضان الأصناف والعلاقات → يقودان إلى الاختبار اليدوي بجداول التتبع"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "From procedures to objects",
+    "ar": "من الإجراءات إلى الكائنات"
+   },
+   "idea": [
+    {
+     "en": "In procedural programming you keep data in variables and write functions that act on it. As a program grows, the data and the functions that use it drift apart, and it becomes hard to know who may change what. OOP puts data and the operations on it in one unit.",
+     "ar": "في البرمجة الإجرائية تحفظ البيانات في متغيرات وتكتب دوالًا تعمل عليها. ومع كبر البرنامج تبتعد البيانات عن الدوال التي تستخدمها ويصعب معرفة من يحق له تغيير ماذا. تجمع البرمجة الكائنية البيانات والعمليات عليها في وحدة واحدة."
+    },
+    {
+     "en": "A class is a blueprint: it lists the fields (data) and methods (operations) that every object will have. An object is one real instance built from the class with new. A constructor is a special method that runs at creation and gives the first values.",
+     "ar": "الصنف (class) مخطط يحدد الحقول (fields) والدوال (methods) التي سيملكها كل كائن. والكائن (object) نسخة فعلية واحدة تُبنى من الصنف بالكلمة new. والمُنشئ (constructor) دالة خاصة تعمل عند الإنشاء وتعطي القيم الأولى."
+    },
+    {
+     "en": "A Dog class with two fields, a constructor and a method. The word new builds one object, and the dot reaches its members.\nclass Dog { String name; int age;\n  Dog(String name, int age) { this.name = name; this.age = age; }\n  void bark() { System.out.println(name + \" says woof\"); } }\n// main\nDog d = new Dog(\"Rex\", 3);\nd.bark();\nSystem.out.println(d.age);\nOutput:\nRex says woof\n3",
+     "ar": "صنف Dog فيه حقلان ومُنشئ ودالة. الكلمة new تبني كائنًا واحدًا، والنقطة تصل إلى أعضائه.\nclass Dog { String name; int age;\n  Dog(String name, int age) { this.name = name; this.age = age; }\n  void bark() { System.out.println(name + \" says woof\"); } }\n// main\nDog d = new Dog(\"Rex\", 3);\nd.bark();\nSystem.out.println(d.age);\nالمخرجات:\nRex says woof\n3"
+    }
+   ],
+   "rule": [
+    {
+     "en": "A variable of a class type does not hold the object itself. It holds a reference, a way to find the object. Two variables can refer to the same object. Assignment copies the reference, not the object, and == on references asks whether both point to the same object.",
+     "ar": "المتغير من نوع صنف لا يحمل الكائن نفسه بل مرجعًا (reference) يدل عليه. ويمكن لمتغيرين أن يشيرا إلى الكائن نفسه. الإسناد ينسخ المرجع لا الكائن، والمعامل == على المراجع يسأل: هل يشيران إلى الكائن نفسه؟"
+    },
+    {
+     "en": "Here q = p copies the reference, so p and q reach one object. The object r is a second object with equal content, but it is a different object.\nclass P { int x; }\n// main\nP p = new P();\nP q = p;\nq.x = 5;\nP r = new P();\nr.x = 5;\nSystem.out.println(p.x + \" \" + (p == q) + \" \" + (p == r));\nOutput:\n5 true false",
+     "ar": "هنا q = p ينسخ المرجع فيصل p وq إلى كائن واحد. والكائن r كائن ثانٍ بمحتوى مساوٍ لكنه كائن مختلف.\nclass P { int x; }\n// main\nP p = new P();\nP q = p;\nq.x = 5;\nP r = new P();\nr.x = 5;\nSystem.out.println(p.x + \" \" + (p == q) + \" \" + (p == r));\nالمخرجات:\n5 true false"
+    },
+    {
+     "en": "The value null means the reference points to no object. Reading a field or calling a method through null throws NullPointerException. Fields get default values (0, false, 0.0, null) when you set nothing, but local variables get none.",
+     "ar": "القيمة null تعني أن المرجع لا يشير إلى كائن. قراءة حقل أو استدعاء دالة عبر null يرمي NullPointerException. تأخذ الحقول قيمًا افتراضية (0 وfalse و0.0 وnull) إن لم تضبطها، أما المتغيرات المحلية فلا قيمة افتراضية لها."
+    },
+    {
+     "en": "The first print shows the default of a String field, and the second access fails because p is null.\nclass P { String name; }\n// main\nP p = new P();\nSystem.out.println(p.name);\np = null;\ntry { System.out.println(p.name); }\ncatch (NullPointerException e) { System.out.println(\"NPE\"); }\nOutput:\nnull\nNPE",
+     "ar": "الطباعة الأولى تُظهر القيمة الافتراضية لحقل String، والوصول الثاني يفشل لأن p تساوي null.\nclass P { String name; }\n// main\nP p = new P();\nSystem.out.println(p.name);\np = null;\ntry { System.out.println(p.name); }\ncatch (NullPointerException e) { System.out.println(\"NPE\"); }\nالمخرجات:\nnull\nNPE"
+    },
+    {
+     "en": "The word this means the current object. this(...) calls another constructor of the same class and must be the first statement.\nclass R { int w, h;\n  R() { this(1, 1); }\n  R(int w, int h) { this.w = w; this.h = h; }\n  int area() { return w * h; } }\n// main\nSystem.out.println(new R().area() + \" \" + new R(3, 4).area());\nOutput:\n1 12",
+     "ar": "الكلمة this تعني الكائن الحالي. وthis(...) تستدعي مُنشئًا آخر في الصنف نفسه ويجب أن تكون أول عبارة.\nclass R { int w, h;\n  R() { this(1, 1); }\n  R(int w, int h) { this.w = w; this.h = h; }\n  int area() { return w * h; } }\n// main\nSystem.out.println(new R().area() + \" \" + new R(3, 4).area());\nالمخرجات:\n1 12"
+    }
+   ],
+   "why": [
+    {
+     "en": "A common memory picture has two areas. Local variables, including references, live in a small area for each method call (the stack). Objects made with new live in a larger area (the heap). A reference variable is a slot that lets you reach an object in the heap.",
+     "ar": "صورة الذاكرة الشائعة فيها منطقتان. المتغيرات المحلية، ومنها المراجع، تعيش في منطقة صغيرة لكل استدعاء دالة (المكدس stack). والكائنات المنشأة بـ new تعيش في منطقة أكبر (الكومة heap). والمتغير المرجعي خانة تتيح الوصول إلى كائن في الكومة."
+    },
+    {
+     "en": "So q = p creates no second object, only a second slot pointing at the same one. This also explains method calls: Java passes a copy of the reference, so a method can change the fields of the caller's object, but it cannot make the caller's variable point to another object.",
+     "ar": "لذلك لا ينشئ q = p كائنًا ثانيًا بل خانة ثانية تشير إلى الكائن نفسه. وهذا يفسّر استدعاء الدوال: تمرّر جافا نسخة من المرجع، فتستطيع الدالة تغيير حقول كائن المستدعي، لكنها لا تستطيع جعل متغير المستدعي يشير إلى كائن آخر."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Three references and two objects. What is printed? Follow where each reference points.\nclass Pt { int x; Pt(int x) { this.x = x; } }\n// main\nPt a = new Pt(1);\nPt b = a;\nb = new Pt(2);\nPt c = b;\nc.x = 7;\nSystem.out.println(a.x + \" \" + b.x + \" \" + c.x);\nOutput:\n1 7 7",
+      "ar": "ثلاثة مراجع وكائنان. ماذا يُطبع؟ تتبّع إلى أين يشير كل مرجع.\nclass Pt { int x; Pt(int x) { this.x = x; } }\n// main\nPt a = new Pt(1);\nPt b = a;\nb = new Pt(2);\nPt c = b;\nc.x = 7;\nSystem.out.println(a.x + \" \" + b.x + \" \" + c.x);\nالمخرجات:\n1 7 7"
+     },
+     "steps": [
+      {
+       "en": "The first line makes object 1 with x equal to 1, and a points to it.",
+       "ar": "السطر الأول يبني الكائن 1 وقيمة x فيه 1، ويشير إليه a."
+      },
+      {
+       "en": "b = a makes b point to the same object 1.",
+       "ar": "الإسناد b = a يجعل b يشير إلى الكائن 1 نفسه."
+      },
+      {
+       "en": "b = new Pt(2) builds object 2 and b now points to it. Variable a still points to object 1.",
+       "ar": "الإسناد b = new Pt(2) يبني الكائن 2 ويصبح b يشير إليه، بينما يبقى a على الكائن 1."
+      },
+      {
+       "en": "c = b makes c point to object 2, so c.x = 7 changes object 2 only.",
+       "ar": "الإسناد c = b يجعل c يشير إلى الكائن 2، فالأمر c.x = 7 يغيّر الكائن 2 فقط."
+      }
+     ],
+     "ans": {
+      "en": "It prints 1 7 7: a sees object 1, while b and c both see object 2.",
+      "ar": "يطبع 1 7 7: يرى a الكائن 1، ويرى b وc الكائن 2."
+     }
+    },
+    {
+     "q": {
+      "en": "A method changes its parameters. What does the caller see afterwards?\nclass Box { int v; }\nclass H { static void change(Box b, int n) {\n  b.v = 9; n = 9; b = new Box(); b.v = 1; } }\n// main\nBox b = new Box(); int n = 0;\nH.change(b, n);\nSystem.out.println(b.v + \" \" + n);\nOutput:\n9 0",
+      "ar": "دالة تغيّر معاملاتها. ماذا يرى المستدعي بعدها؟\nclass Box { int v; }\nclass H { static void change(Box b, int n) {\n  b.v = 9; n = 9; b = new Box(); b.v = 1; } }\n// main\nBox b = new Box(); int n = 0;\nH.change(b, n);\nSystem.out.println(b.v + \" \" + n);\nالمخرجات:\n9 0"
+     },
+     "steps": [
+      {
+       "en": "The caller's b and the parameter b refer to the same Box, so b.v = 9 changes the caller's object.",
+       "ar": "المتغير b عند المستدعي والمعامل b يشيران إلى الصندوق نفسه، فـ b.v = 9 يغيّر كائن المستدعي."
+      },
+      {
+       "en": "n = 9 changes only the method's own copy of the int, so the caller's n stays 0.",
+       "ar": "الأمر n = 9 يغيّر نسخة الدالة من العدد فقط، فيبقى n عند المستدعي 0."
+      },
+      {
+       "en": "b = new Box() makes the parameter point to a new object. The caller's variable is not affected, so b.v = 1 changes the new object.",
+       "ar": "الأمر b = new Box() يجعل المعامل يشير إلى كائن جديد. لا يتأثر متغير المستدعي، فـ b.v = 1 يغيّر الكائن الجديد."
+      }
+     ],
+     "ans": {
+      "en": "It prints 9 0: the object was changed, the int and the caller's reference were not.",
+      "ar": "يطبع 9 0: تغيّر الكائن، ولم يتغيّر العدد ولا مرجع المستدعي."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Writing Dog d2 = d1 to make a copy of a dog.",
+      "ar": "كتابة Dog d2 = d1 لعمل نسخة من الكلب."
+     },
+     "cause": {
+      "en": "With int, assignment copies the value, so students expect the same for objects.",
+      "ar": "مع int ينسخ الإسناد القيمة، فيتوقع الطلاب الشيء نفسه مع الكائنات."
+     },
+     "right": {
+      "en": "It copies only the reference. For a second object call new and copy the fields.",
+      "ar": "ينسخ المرجع فقط. لإنشاء كائن ثانٍ استدعِ new وانسخ الحقول."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Declaring Dog d; and then calling d.bark().",
+      "ar": "التصريح Dog d; ثم استدعاء d.bark()."
+     },
+     "cause": {
+      "en": "Students think declaring a variable also creates the object.",
+      "ar": "يظن الطلاب أن التصريح بالمتغير ينشئ الكائن أيضًا."
+     },
+     "right": {
+      "en": "A declaration makes only an empty reference. Create the object with new before using it.",
+      "ar": "التصريح ينشئ مرجعًا فارغًا فقط. أنشئ الكائن بـ new قبل استخدامه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Expecting a method to make the caller's variable point to a new object.",
+      "ar": "توقع أن تجعل الدالة متغير المستدعي يشير إلى كائن جديد."
+     },
+     "cause": {
+      "en": "Mixing up changing an object with changing a reference.",
+      "ar": "الخلط بين تغيير الكائن وتغيير المرجع."
+     },
+     "right": {
+      "en": "A method can change the fields of the object it receives, but assigning to its parameter changes only its own copy of the reference.",
+      "ar": "تستطيع الدالة تغيير حقول الكائن الذي تستلمه، لكن الإسناد إلى معاملها يغيّر نسختها من المرجع فقط."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Encapsulation and access modifiers",
+    "ar": "التغليف ومحددات الوصول"
+   },
+   "idea": [
+    {
+     "en": "Encapsulation means hiding the fields of a class and letting outside code use the object only through its methods. The class then controls how its data changes, like a bank that lets you deposit through a window but not walk into the vault.",
+     "ar": "التغليف (encapsulation) يعني إخفاء حقول الصنف ولا يستخدم الكود الخارجي الكائن إلا عبر دواله. فيتحكم الصنف في كيفية تغيّر بياناته، كالبنك الذي تودع عبر شباكه ولا تدخل إلى خزنته."
+    },
+    {
+     "en": "A class invariant is a condition that must be true for every object whenever outside code can see it, for example a balance is never negative or an age is between 0 and 120. Private fields plus checks in the methods are how a class keeps its invariant.",
+     "ar": "ثابت الصنف (class invariant) شرط يجب أن يتحقق لكل كائن كلما أمكن للكود الخارجي رؤيته، مثل ألا يكون الرصيد سالبًا أو أن يكون العمر بين 0 و120. الحقول الخاصة مع فحوص في الدوال هي طريقة الصنف لحفظ ثابته."
+    },
+    {
+     "en": "A private field changed only through deposit. The method rejects a bad amount, so the balance stays valid.\nclass Account { private double balance;\n  void deposit(double x) {\n    if (x <= 0) throw new IllegalArgumentException(\"bad amount\");\n    balance += x; }\n  double getBalance() { return balance; } }\n// main\nAccount c = new Account(); c.deposit(50);\ntry { c.deposit(-5); } catch (IllegalArgumentException e) { System.out.println(e.getMessage()); }\nSystem.out.println(c.getBalance());\nOutput:\nbad amount\n50.0",
+     "ar": "حقل خاص لا يتغير إلا عبر deposit. ترفض الدالة المبلغ الخاطئ فيبقى الرصيد سليمًا.\nclass Account { private double balance;\n  void deposit(double x) {\n    if (x <= 0) throw new IllegalArgumentException(\"bad amount\");\n    balance += x; }\n  double getBalance() { return balance; } }\n// main\nAccount c = new Account(); c.deposit(50);\ntry { c.deposit(-5); } catch (IllegalArgumentException e) { System.out.println(e.getMessage()); }\nSystem.out.println(c.getBalance());\nالمخرجات:\nbad amount\n50.0"
+    }
+   ],
+   "rule": [
+    {
+     "en": "Access modifiers: private means visible only inside the same class. No modifier (package-private) means visible inside the same package. protected means package plus subclasses. public means visible everywhere.",
+     "ar": "محددات الوصول: private تعني مرئيًا داخل الصنف نفسه فقط. وبلا محدد (package-private) مرئيًا داخل الحزمة نفسها. وprotected الحزمة مع الأصناف الفرعية. وpublic مرئيًا في كل مكان."
+    },
+    {
+     "en": "A getter returns a field and a setter changes it, by convention named getX and setX. Provide a setter only when outsiders really need to change the field, and let it validate the new value. Code outside the class that writes a private field does not compile.",
+     "ar": "دالة الوصول (getter) تعيد قيمة حقل، ودالة التعديل (setter) تغيّرها، وتسمّيان عادةً getX وsetX. وفّر دالة تعديل فقط إذا احتاج الخارج فعلًا إلى تغيير الحقل، واجعلها تتحقق من القيمة الجديدة. والكود الخارجي الذي يكتب في حقل خاص لا يُترجم."
+    },
+    {
+     "en": "Private is per class, not per object: a method may read the private field of another object of the same class.\nclass A { private int v; A(int v) { this.v = v; }\n  boolean bigger(A o) { return v > o.v; } }\n// main\nSystem.out.println(new A(5).bigger(new A(3)) + \" \" + new A(1).bigger(new A(3)));\nOutput:\ntrue false",
+     "ar": "الخصوصية على مستوى الصنف لا الكائن: يمكن للدالة قراءة الحقل الخاص لكائن آخر من الصنف نفسه.\nclass A { private int v; A(int v) { this.v = v; }\n  boolean bigger(A o) { return v > o.v; } }\n// main\nSystem.out.println(new A(5).bigger(new A(3)) + \" \" + new A(1).bigger(new A(3)));\nالمخرجات:\ntrue false"
+    }
+   ],
+   "why": [
+    {
+     "en": "If every field is public, any code anywhere can break the invariant, and to find a bug you must read the whole program. With private fields only the class's own methods can change the state, so a bug in the state is searched in one place.",
+     "ar": "إذا كانت كل الحقول عامة فبإمكان أي كود في أي مكان كسر الثابت، ولإيجاد خطأ عليك قراءة البرنامج كله. أما مع الحقول الخاصة فلا يغيّر الحالة إلا دوال الصنف نفسه، فيُبحث عن خطأ الحالة في مكان واحد."
+    },
+    {
+     "en": "Hiding also frees you to change the inside later, for example to store the balance in another form, without touching the code that uses the class.",
+     "ar": "والإخفاء يتيح لك تغيير الداخل لاحقًا، كتخزين الرصيد بصيغة أخرى، دون لمس الكود الذي يستخدم الصنف."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "What does this setter do with an invalid value? What is printed?\nclass Student { private int age;\n  void setAge(int a) { if (a >= 0 && a <= 120) age = a; }\n  int getAge() { return age; } }\n// main\nStudent s = new Student();\ns.setAge(20);\ns.setAge(-3);\nSystem.out.println(s.getAge());\nOutput:\n20",
+      "ar": "ماذا تفعل دالة التعديل هذه بالقيمة غير الصالحة؟ ماذا يُطبع؟\nclass Student { private int age;\n  void setAge(int a) { if (a >= 0 && a <= 120) age = a; }\n  int getAge() { return age; } }\n// main\nStudent s = new Student();\ns.setAge(20);\ns.setAge(-3);\nSystem.out.println(s.getAge());\nالمخرجات:\n20"
+     },
+     "steps": [
+      {
+       "en": "setAge(20) passes the check 0 to 120, so age becomes 20.",
+       "ar": "الاستدعاء setAge(20) يجتاز الفحص من 0 إلى 120 فيصبح العمر 20."
+      },
+      {
+       "en": "setAge(-3) fails the check, so the assignment is skipped and age stays 20.",
+       "ar": "الاستدعاء setAge(-3) يفشل في الفحص فيُتجاوز الإسناد ويبقى العمر 20."
+      },
+      {
+       "en": "getAge() returns 20. The invariant 0 to 120 was kept.",
+       "ar": "الدالة getAge() تعيد 20. وبقي الثابت من 0 إلى 120 محفوظًا."
+      }
+     ],
+     "ans": {
+      "en": "It prints 20.",
+      "ar": "يطبع 20."
+     }
+    },
+    {
+     "q": {
+      "en": "The constructor reuses the setter. What is printed?\nclass Box { private int w;\n  Box(int w) { setW(w); }\n  void setW(int w) { this.w = w > 0 ? w : 1; }\n  int getW() { return w; } }\n// main\nBox b = new Box(-4);\nSystem.out.print(b.getW() + \" \");\nb.setW(8);\nSystem.out.println(b.getW());\nOutput:\n1 8",
+      "ar": "المُنشئ يعيد استخدام دالة التعديل. ماذا يُطبع؟\nclass Box { private int w;\n  Box(int w) { setW(w); }\n  void setW(int w) { this.w = w > 0 ? w : 1; }\n  int getW() { return w; } }\n// main\nBox b = new Box(-4);\nSystem.out.print(b.getW() + \" \");\nb.setW(8);\nSystem.out.println(b.getW());\nالمخرجات:\n1 8"
+     },
+     "steps": [
+      {
+       "en": "new Box(-4) calls setW(-4) inside the constructor.",
+       "ar": "الاستدعاء new Box(-4) ينادي setW(-4) داخل المُنشئ."
+      },
+      {
+       "en": "The setter sees -4 is not positive and stores 1, so the first value is 1.",
+       "ar": "ترى دالة التعديل أن -4 ليست موجبة فتخزّن 1، فتكون القيمة الأولى 1."
+      },
+      {
+       "en": "setW(8) stores 8, so the second value is 8.",
+       "ar": "الاستدعاء setW(8) يخزّن 8 فتكون القيمة الثانية 8."
+      },
+      {
+       "en": "Putting the check in one setter means the constructor and later changes obey the same rule.",
+       "ar": "وضع الفحص في دالة تعديل واحدة يجعل المُنشئ والتغييرات اللاحقة تخضع للقاعدة نفسها."
+      }
+     ],
+     "ans": {
+      "en": "It prints 1 8.",
+      "ar": "يطبع 1 8."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Making fields public because getters and setters look like extra work.",
+      "ar": "جعل الحقول عامة لأن دوال الوصول والتعديل تبدو عملًا زائدًا."
+     },
+     "cause": {
+      "en": "Short programs work either way, so the benefit is not visible yet.",
+      "ar": "تعمل البرامج القصيرة بالطريقتين فلا تظهر الفائدة بعد."
+     },
+     "right": {
+      "en": "Keep fields private. Add a method only for each operation the outside really needs.",
+      "ar": "اجعل الحقول خاصة. وأضف دالة فقط لكل عملية يحتاجها الخارج فعلًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing a setter that stores any value, as in void setAge(int a) { age = a; }.",
+      "ar": "كتابة دالة تعديل تخزّن أي قيمة مثل void setAge(int a) { age = a; }."
+     },
+     "cause": {
+      "en": "Students think a setter is only a way to write a field.",
+      "ar": "يظن الطلاب أن دالة التعديل مجرد طريقة لكتابة الحقل."
+     },
+     "right": {
+      "en": "A setter is the gate of the class. Check the value there, and reject or fix a bad one.",
+      "ar": "دالة التعديل بوابة الصنف. افحص القيمة فيه، وارفض القيمة الخاطئة أو أصلحها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Validating in the setter but assigning directly in the constructor.",
+      "ar": "التحقق في دالة التعديل والإسناد المباشر في المُنشئ."
+     },
+     "cause": {
+      "en": "The constructor is forgotten as a way of entering bad data.",
+      "ar": "يُنسى المُنشئ كطريق لإدخال بيانات خاطئة."
+     },
+     "right": {
+      "en": "Call the setter from the constructor, as the example does, so there is one rule.",
+      "ar": "استدعِ دالة التعديل من المُنشئ كما في المثال ليكون هناك قاعدة واحدة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Static members and the object lifecycle",
+    "ar": "الأعضاء الساكنة ودورة حياة الكائن"
+   },
+   "idea": [
+    {
+     "en": "A normal (instance) field belongs to each object: every object has its own copy. A static field belongs to the class: there is exactly one copy shared by all objects, and it exists even when no object has been created.",
+     "ar": "الحقل العادي (instance field) يخص كل كائن: لكل كائن نسخته. أما الحقل الساكن (static) فيخص الصنف: توجد نسخة واحدة يشترك فيها كل الكائنات وتوجد حتى قبل إنشاء أي كائن."
+    },
+    {
+     "en": "A static counter is a classic use: each constructor adds one, and each object keeps its own id.\nclass C { static int count = 0; int id;\n  C() { count++; id = count; }\n  static int total() { return count; } }\n// main\nnew C(); new C();\nC c = new C();\nSystem.out.println(c.id + \" \" + C.total());\nOutput:\n3 3",
+     "ar": "العدّاد الساكن استخدام كلاسيكي: كل مُنشئ يزيد واحدًا، ويحتفظ كل كائن برقمه الخاص.\nclass C { static int count = 0; int id;\n  C() { count++; id = count; }\n  static int total() { return count; } }\n// main\nnew C(); new C();\nC c = new C();\nSystem.out.println(c.id + \" \" + C.total());\nالمخرجات:\n3 3"
+    }
+   ],
+   "rule": [
+    {
+     "en": "A static method belongs to the class and is called as ClassName.method(). It has no current object, so it cannot use this or the instance fields directly. An instance method can use both static and instance members.",
+     "ar": "الدالة الساكنة تخص الصنف وتُستدعى بالشكل ClassName.method(). ليس لها كائن حالي، فلا تستطيع استخدام this ولا الحقول العادية مباشرةً. أما الدالة العادية فتستطيع استخدام الأعضاء الساكنة والعادية."
+    },
+    {
+     "en": "There is one n for the class, so setting it once is seen through every object, while m is separate in each object. Use the class name to reach static members.\nclass S { static int n; int m; }\n// main\nS a = new S(); S b = new S();\nS.n = 4; a.m = 4;\nSystem.out.println(b.n + \" \" + b.m);\nOutput:\n4 0",
+     "ar": "يوجد n واحد للصنف، فتغييره مرة يظهر عبر كل الكائنات، بينما m منفصل في كل كائن. استخدم اسم الصنف للوصول إلى الأعضاء الساكنة.\nclass S { static int n; int m; }\n// main\nS a = new S(); S b = new S();\nS.n = 4; a.m = 4;\nSystem.out.println(b.n + \" \" + b.m);\nالمخرجات:\n4 0"
+    },
+    {
+     "en": "Initialization order for one class: static fields and static blocks run once, when the class is first used. For each new object, instance fields and instance blocks run, then the constructor body. With inheritance the parent part always runs before the child part.",
+     "ar": "ترتيب التهيئة في صنف واحد: الحقول وكتل static تعمل مرة واحدة عند أول استخدام للصنف. ولكل كائن جديد تعمل الحقول وكتل الكائن ثم جسم المُنشئ. ومع الوراثة يسبق جزء الأب دائمًا جزء الابن."
+    },
+    {
+     "en": "The static block runs once, at the first new, not at start. The instance block and the constructor run for each object.\nclass Z { static { System.out.println(\"static\"); }\n  { System.out.println(\"init\"); }\n  Z() { System.out.println(\"ctor\"); } }\n// main\nSystem.out.println(\"start\");\nnew Z();\nnew Z();\nOutput:\nstart\nstatic\ninit\nctor\ninit\nctor",
+     "ar": "كتلة static تعمل مرة واحدة عند أول new لا عند البداية. وكتلة الكائن والمُنشئ يعملان لكل كائن.\nclass Z { static { System.out.println(\"static\"); }\n  { System.out.println(\"init\"); }\n  Z() { System.out.println(\"ctor\"); } }\n// main\nSystem.out.println(\"start\");\nnew Z();\nnew Z();\nالمخرجات:\nstart\nstatic\ninit\nctor\ninit\nctor"
+    }
+   ],
+   "why": [
+    {
+     "en": "A static member exists once because it describes the class as a whole, such as how many objects exist or a shared constant. A single object cannot own such a fact. It cannot be used from a static method through this because this means one particular object, and a static method is not called on one.",
+     "ar": "العضو الساكن يوجد مرة واحدة لأنه يصف الصنف كله، مثل عدد الكائنات أو ثابت مشترك، ولا يصلح أن يملكه كائن واحد. ولا يمكن استخدام this في دالة ساكنة لأن this تعني كائنًا محددًا والدالة الساكنة لا تُستدعى على كائن."
+    },
+    {
+     "en": "Class initialization happens once because the class is loaded once. That is why a static block prints once, even when many objects are created.",
+     "ar": "تهيئة الصنف تحدث مرة واحدة لأن الصنف يُحمَّل مرة واحدة. ولهذا تطبع كتلة static مرة واحدة مهما أُنشئ من كائنات."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A static field supplies ids. What is printed?\nclass Id { private static int next = 100;\n  static int take() { return next++; } }\n// main\nSystem.out.println(Id.take() + \" \" + Id.take() + \" \" + Id.take());\nOutput:\n100 101 102",
+      "ar": "حقل ساكن يوزّع الأرقام. ماذا يُطبع؟\nclass Id { private static int next = 100;\n  static int take() { return next++; } }\n// main\nSystem.out.println(Id.take() + \" \" + Id.take() + \" \" + Id.take());\nالمخرجات:\n100 101 102"
+     },
+     "steps": [
+      {
+       "en": "next is static, so there is one counter for the whole class, starting at 100.",
+       "ar": "الحقل next ساكن فهناك عدّاد واحد للصنف يبدأ من 100."
+      },
+      {
+       "en": "next++ returns the old value and then adds one, so the first call returns 100.",
+       "ar": "التعبير next++ يعيد القيمة القديمة ثم يزيد واحدًا، فالنداء الأول يعيد 100."
+      },
+      {
+       "en": "The second call returns 101 and the third returns 102.",
+       "ar": "النداء الثاني يعيد 101 والثالث يعيد 102."
+      },
+      {
+       "en": "No object was created: take() is static and next is static.",
+       "ar": "لم يُنشأ أي كائن: take() ساكنة وnext ساكن."
+      }
+     ],
+     "ans": {
+      "en": "It prints 100 101 102.",
+      "ar": "يطبع 100 101 102."
+     }
+    },
+    {
+     "q": {
+      "en": "Per-object id and shared counter. What is printed?\nclass T { static int n; int id; T() { id = ++n; } }\n// main\nT a = new T(); T b = new T(); T c = new T();\nSystem.out.println(a.id + \" \" + c.id + \" \" + T.n);\nOutput:\n1 3 3",
+      "ar": "رقم لكل كائن وعدّاد مشترك. ماذا يُطبع؟\nclass T { static int n; int id; T() { id = ++n; } }\n// main\nT a = new T(); T b = new T(); T c = new T();\nSystem.out.println(a.id + \" \" + c.id + \" \" + T.n);\nالمخرجات:\n1 3 3"
+     },
+     "steps": [
+      {
+       "en": "Before any object, n is 0 (a static int default).",
+       "ar": "قبل أي كائن تكون n تساوي 0 (قيمة int الساكنة الافتراضية)."
+      },
+      {
+       "en": "Each constructor does ++n first, so a gets id 1, b gets 2, c gets 3.",
+       "ar": "كل مُنشئ ينفّذ ++n أولًا، فيأخذ a الرقم 1 وb الرقم 2 وc الرقم 3."
+      },
+      {
+       "en": "a.id stays 1 because id is an instance field. c.id is 3.",
+       "ar": "يبقى a.id يساوي 1 لأن id حقل كائن. وc.id تساوي 3."
+      },
+      {
+       "en": "T.n is shared, so it is 3.",
+       "ar": "الحقل T.n مشترك فيساوي 3."
+      }
+     ],
+     "ans": {
+      "en": "It prints 1 3 3.",
+      "ar": "يطبع 1 3 3."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Calling an instance method or using an instance field from main without an object.",
+      "ar": "استدعاء دالة عادية أو استخدام حقل عادي من main دون كائن."
+     },
+     "cause": {
+      "en": "main is static, but students forget that it has no current object.",
+      "ar": "الدالة main ساكنة لكن الطلاب ينسون أنه لا يوجد لها كائن حالي."
+     },
+     "right": {
+      "en": "Create an object first (Dog d = new Dog(...)) and call d.method().",
+      "ar": "أنشئ كائنًا أولًا (Dog d = new Dog(...)) ثم استدعِ d.method()."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Making a field static just to make an error message go away.",
+      "ar": "جعل الحقل ساكنًا فقط لتزول رسالة الخطأ."
+     },
+     "cause": {
+      "en": "It silently makes all objects share one value.",
+      "ar": "فيصبح الجميع يشتركون في قيمة واحدة دون أي تنبيه."
+     },
+     "right": {
+      "en": "Make a field static only when it truly belongs to the whole class, such as a counter.",
+      "ar": "اجعل الحقل ساكنًا فقط إذا كان يخص الصنف كله حقًا، كالعدّاد."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Expecting the static block to run each time an object is created.",
+      "ar": "توقع أن تعمل كتلة static مع كل إنشاء كائن."
+     },
+     "cause": {
+      "en": "It looks like the constructor, so it seems to run like it.",
+      "ar": "تشبه المُنشئ فيُظن أنها تعمل مثله."
+     },
+     "right": {
+      "en": "The static block runs once for the class. The instance block and the constructor run for each object.",
+      "ar": "كتلة static تعمل مرة للصنف، أما كتلة الكائن والمُنشئ فيعملان لكل كائن."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Inheritance",
+    "ar": "الوراثة"
+   },
+   "idea": [
+    {
+     "en": "Inheritance lets a new class (subclass or child) reuse and extend an existing class (superclass or parent). The word extends says that the child is a kind of the parent, and the child gets the parent's fields and methods.",
+     "ar": "تتيح الوراثة (inheritance) لصنف جديد (فرعي أو ابن) إعادة استخدام صنف قائم (أعلى أو أب) وتوسيعه. الكلمة extends تعني أن الابن نوع من الأب، فيحصل الابن على حقول الأب ودواله."
+    },
+    {
+     "en": "Every object of the child is also an object of the parent, so it must be built as one: the parent part is built first. That is constructor chaining. Each constructor starts by calling a parent constructor, using super(...) or, if you write nothing, a call to super() with no arguments.",
+     "ar": "كل كائن من الابن هو أيضًا كائن من الأب، فيجب أن يُبنى كذلك: يُبنى جزء الأب أولًا. وهذا تسلسل المُنشئات (constructor chaining). يبدأ كل مُنشئ باستدعاء مُنشئ الأب بـ super(...) أو، إن لم تكتب شيئًا، باستدعاء super() بلا معاملات."
+    },
+    {
+     "en": "The chain runs from the top parent down to the child, so the messages come in the order A, B, C.\nclass A { A() { System.out.println(\"A\"); } }\nclass B extends A { B() { System.out.println(\"B\"); } }\nclass C extends B { C() { super(); System.out.println(\"C\"); } }\n// main\nnew C();\nOutput:\nA\nB\nC",
+     "ar": "يعمل التسلسل من الأب الأعلى نزولًا إلى الابن، فتأتي الرسائل بالترتيب A ثم B ثم C.\nclass A { A() { System.out.println(\"A\"); } }\nclass B extends A { B() { System.out.println(\"B\"); } }\nclass C extends B { C() { super(); System.out.println(\"C\"); } }\n// main\nnew C();\nالمخرجات:\nA\nB\nC"
+    }
+   ],
+   "rule": [
+    {
+     "en": "Overriding means the child gives a new body to an inherited method with the same name and parameters. Use @Override so the compiler checks it. Overloading means several methods with the same name but different parameter lists in one class; the compiler chooses by the argument types.",
+     "ar": "إعادة التعريف (overriding) أن يعطي الابن جسمًا جديدًا لدالة موروثة بالاسم والمعاملات نفسها. استخدم @Override ليفحصها المترجم. أما التحميل الزائد (overloading) فعدة دوال بالاسم نفسه وقوائم معاملات مختلفة في الصنف؛ ويختار المترجم حسب أنواع الوسائط."
+    },
+    {
+     "en": "The child calls super(n) to build the parent part, and super.speak() to reuse the parent's version of an overridden method.\nclass Animal { String name;\n  Animal(String n) { name = n; }\n  String speak() { return name + \" makes a sound\"; } }\nclass Cat extends Animal { Cat(String n) { super(n); }\n  @Override String speak() { return super.speak() + \": meow\"; } }\n// main\nSystem.out.println(new Cat(\"Tom\").speak());\nOutput:\nTom makes a sound: meow",
+     "ar": "يستدعي الابن super(n) لبناء جزء الأب، وsuper.speak() لإعادة استخدام نسخة الأب من الدالة المعاد تعريفها.\nclass Animal { String name;\n  Animal(String n) { name = n; }\n  String speak() { return name + \" makes a sound\"; } }\nclass Cat extends Animal { Cat(String n) { super(n); }\n  @Override String speak() { return super.speak() + \": meow\"; } }\n// main\nSystem.out.println(new Cat(\"Tom\").speak());\nالمخرجات:\nTom makes a sound: meow"
+    },
+    {
+     "en": "A parent without a no-argument constructor forces every child constructor to call super(...) with arguments explicitly, otherwise the code does not compile. A private member of the parent still exists inside the child object, but the child code cannot use it by name.",
+     "ar": "إذا لم يكن للأب مُنشئ بلا معاملات وجب على كل مُنشئ ابن أن يستدعي super(...) بمعاملات صراحةً وإلا لم يُترجم الكود. والعضو الخاص في الأب يبقى موجودًا داخل كائن الابن، لكن كود الابن لا يستطيع استخدامه بالاسم."
+    }
+   ],
+   "why": [
+    {
+     "en": "Inheritance removes duplication: common fields and methods are written once in the parent. The chain is needed because a child method may use inherited fields, so they must be ready before the child's constructor body runs.",
+     "ar": "تزيل الوراثة التكرار: تُكتب الحقول والدوال المشتركة مرة واحدة في الأب. وتسلسل المُنشئات ضروري لأن دوال الابن قد تستخدم حقولًا موروثة فيجب أن تكون جاهزة قبل تنفيذ جسم مُنشئ الابن."
+    },
+    {
+     "en": "Use inheritance only for a real is-a relation. A Cat is an Animal, but a Car is not an Engine.",
+     "ar": "استخدم الوراثة فقط لعلاقة is-a حقيقية. القطة حيوان، لكن السيارة ليست محركًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "The parent has only a constructor with a parameter. What is printed?\nclass V { V(int n) { System.out.println(\"V\" + n); } }\nclass W extends V { W() { super(2); System.out.println(\"W\"); } }\n// main\nnew W();\nOutput:\nV2\nW",
+      "ar": "الأب ليس له إلا مُنشئ بمعامل. ماذا يُطبع؟\nclass V { V(int n) { System.out.println(\"V\" + n); } }\nclass W extends V { W() { super(2); System.out.println(\"W\"); } }\n// main\nnew W();\nالمخرجات:\nV2\nW"
+     },
+     "steps": [
+      {
+       "en": "new W() starts the W constructor, whose first statement is super(2).",
+       "ar": "الأمر new W() يبدأ مُنشئ W وأول عبارة فيه super(2)."
+      },
+      {
+       "en": "The V constructor runs with n equal to 2 and prints V2.",
+       "ar": "يعمل مُنشئ V بقيمة n تساوي 2 ويطبع V2."
+      },
+      {
+       "en": "Control returns to W, which prints W.",
+       "ar": "يعود التحكم إلى W فيطبع W."
+      },
+      {
+       "en": "If super(2) were missing, the code would not compile, since V has no constructor without parameters.",
+       "ar": "لو غاب super(2) لما تُرجم الكود لأن V ليس له مُنشئ بلا معاملات."
+      }
+     ],
+     "ans": {
+      "en": "It prints V2 then W.",
+      "ar": "يطبع V2 ثم W."
+     }
+    },
+    {
+     "q": {
+      "en": "Overriding versus overloading. What is printed by the three calls?\nclass P { void f(int x) { System.out.println(\"P int\"); }\n  void f(double x) { System.out.println(\"P double\"); } }\nclass Q extends P {\n  @Override void f(int x) { System.out.println(\"Q int\"); } }\n// main\nP p = new Q();\np.f(1);\np.f(1.0);\np.f('a');\nOutput:\nQ int\nP double\nQ int",
+      "ar": "إعادة التعريف مقابل التحميل الزائد. ماذا تطبع النداءات الثلاثة؟\nclass P { void f(int x) { System.out.println(\"P int\"); }\n  void f(double x) { System.out.println(\"P double\"); } }\nclass Q extends P {\n  @Override void f(int x) { System.out.println(\"Q int\"); } }\n// main\nP p = new Q();\np.f(1);\np.f(1.0);\np.f('a');\nالمخرجات:\nQ int\nP double\nQ int"
+     },
+     "steps": [
+      {
+       "en": "P has two overloads, f(int) and f(double). Q overrides only f(int).",
+       "ar": "في P تحميلان زائدان f(int) وf(double). والصنف Q يعيد تعريف f(int) فقط."
+      },
+      {
+       "en": "p.f(1): the argument is an int, so f(int) is chosen, and the object is a Q, so Q's body runs: Q int.",
+       "ar": "الاستدعاء p.f(1): الوسيط int فتُختار f(int) والكائن من Q فيعمل جسم Q: Q int."
+      },
+      {
+       "en": "p.f(1.0): the argument is a double, so f(double) is chosen, which Q did not override: P double.",
+       "ar": "الاستدعاء p.f(1.0): الوسيط double فتُختار f(double) التي لم يعد Q تعريفها: P double."
+      },
+      {
+       "en": "p.f('a'): a char widens to int, so f(int) is chosen: Q int.",
+       "ar": "الاستدعاء p.f('a'): يتسع char إلى int فتُختار f(int): Q int."
+      }
+     ],
+     "ans": {
+      "en": "It prints Q int, P double, Q int.",
+      "ar": "يطبع Q int ثم P double ثم Q int."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using extends only to reuse a few methods, such as writing your own class Stack that extends ArrayList.",
+      "ar": "استخدام extends لمجرد إعادة استخدام بعض الدوال، مثل أن تكتب صنفك Stack ليرث من ArrayList."
+     },
+     "cause": {
+      "en": "It saves typing, so the is-a test is skipped.",
+      "ar": "يوفّر الكتابة فيُهمل اختبار is-a."
+     },
+     "right": {
+      "en": "Ask: is every Child truly a Parent? If not, use composition.",
+      "ar": "اسأل: هل كل ابن هو فعلًا أب؟ وإن لم يكن فاستخدم التركيب."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing a method in the child with a slightly different parameter type and believing it overrides.",
+      "ar": "كتابة دالة في الابن بنوع معامل مختلف قليلًا واعتقاد أنها تعيد التعريف."
+     },
+     "cause": {
+      "en": "Overloading and overriding look the same by name.",
+      "ar": "التحميل الزائد وإعادة التعريف متشابهان في الاسم."
+     },
+     "right": {
+      "en": "Overriding needs the same name and parameter types. Add @Override so the compiler reports the mistake.",
+      "ar": "إعادة التعريف تحتاج الاسم وأنواع المعاملات نفسها. أضف @Override ليبلغ المترجم عن الخطأ."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Expecting the child constructor body to run before the parent's.",
+      "ar": "توقع أن يعمل جسم مُنشئ الابن قبل الأب."
+     },
+     "cause": {
+      "en": "Reading the code top to bottom, the child comes first.",
+      "ar": "قراءة الكود من الأعلى تضع الابن أولًا."
+     },
+     "right": {
+      "en": "The parent constructor always finishes first, because the first thing a constructor does is call super.",
+      "ar": "يكتمل مُنشئ الأب دائمًا أولًا لأن أول ما يفعله المُنشئ هو استدعاء super."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The Object class: toString, equals, hashCode",
+    "ar": "الصنف Object: الدوال toString وequals وhashCode"
+   },
+   "idea": [
+    {
+     "en": "Every class extends Object, directly or through its parents, so every object has toString, equals and hashCode. The inherited versions are rarely what you want: toString shows only the class name with a code, and equals behaves like ==.",
+     "ar": "كل صنف يرث من Object مباشرةً أو عبر آبائه، فلكل كائن الدوال toString وequals وhashCode. والنسخ الموروثة نادرًا ما تناسبك: toString تُظهر اسم الصنف مع رمز فقط، وequals تعمل مثل ==."
+    },
+    {
+     "en": "Override toString to describe the object. println and string concatenation call it automatically.\nclass Pt { int x, y;\n  Pt(int x, int y) { this.x = x; this.y = y; }\n  public String toString() { return \"(\" + x + \",\" + y + \")\"; } }\n// main\nPt p = new Pt(1, 2);\nSystem.out.println(p);\nSystem.out.println(\"P = \" + new Pt(3, 4));\nOutput:\n(1,2)\nP = (3,4)",
+     "ar": "أعد تعريف toString لوصف الكائن. وتستدعيها println والدمج مع النصوص تلقائيًا.\nclass Pt { int x, y;\n  Pt(int x, int y) { this.x = x; this.y = y; }\n  public String toString() { return \"(\" + x + \",\" + y + \")\"; } }\n// main\nPt p = new Pt(1, 2);\nSystem.out.println(p);\nSystem.out.println(\"P = \" + new Pt(3, 4));\nالمخرجات:\n(1,2)\nP = (3,4)"
+    }
+   ],
+   "rule": [
+    {
+     "en": "== on references tests identity: are they the same object? equals tests logical equality, but only after the class overrides it. Contract of equals: reflexive, symmetric, transitive, consistent, and x.equals(null) is false.",
+     "ar": "المعامل == على المراجع يختبر الهوية: هل هما الكائن نفسه؟ أما equals فتختبر التساوي المنطقي لكن بعد أن يعيد الصنف تعريفها. عقد equals: انعكاسية (reflexive) وتناظرية (symmetric) وتعدّية (transitive) واتساق (consistent)، وx.equals(null) تعطي false."
+    },
+    {
+     "en": "Contract of hashCode: if a.equals(b) is true, then a and b must have the same hashCode. Two unequal objects may share a hash code. The value must stay the same between calls while the fields used by equals are unchanged. So whenever you override equals, override hashCode using the same fields.",
+     "ar": "عقد hashCode: إذا كانت a.equals(b) صحيحة فيجب أن يكون لـ a وb رمز التجزئة نفسه. ويجوز لكائنين غير متساويين أن يشتركا في رمز التجزئة. ويجب أن يبقى الرمز نفسه بين الاستدعاءات ما دامت حقول equals لم تتغير. لذلك متى أعدت تعريف equals فأعد تعريف hashCode بالحقول نفسها."
+    },
+    {
+     "en": "The signature must be equals(Object o). Two different objects with the same content are equal by equals, but not by ==.\nclass Pt { int x; Pt(int x) { this.x = x; }\n  @Override public boolean equals(Object o) {\n    if (!(o instanceof Pt)) return false;\n    return x == ((Pt) o).x; }\n  @Override public int hashCode() { return x; } }\n// main\nPt a = new Pt(1); Pt b = new Pt(1);\nSystem.out.println((a == b) + \" \" + a.equals(b) + \" \"\n  + (a.hashCode() == b.hashCode()) + \" \" + a.equals(null));\nOutput:\nfalse true true false",
+     "ar": "يجب أن يكون التوقيع equals(Object o). كائنان مختلفان بالمحتوى نفسه متساويان بـ equals لا بـ ==.\nclass Pt { int x; Pt(int x) { this.x = x; }\n  @Override public boolean equals(Object o) {\n    if (!(o instanceof Pt)) return false;\n    return x == ((Pt) o).x; }\n  @Override public int hashCode() { return x; } }\n// main\nPt a = new Pt(1); Pt b = new Pt(1);\nSystem.out.println((a == b) + \" \" + a.equals(b) + \" \"\n  + (a.hashCode() == b.hashCode()) + \" \" + a.equals(null));\nالمخرجات:\nfalse true true false"
+    }
+   ],
+   "why": [
+    {
+     "en": "HashSet and HashMap place an object in a bucket chosen by hashCode and then compare with equals only inside that bucket. If two equal objects had different hash codes, they would go to different buckets and never be compared, so duplicates would appear. That is the reason for the contract.",
+     "ar": "تضع HashSet وHashMap الكائن في سلة يحددها hashCode ثم تقارن بـ equals داخل تلك السلة فقط. فلو كان لكائنين متساويين رمزا تجزئة مختلفان لذهبا إلى سلتين مختلفتين ولم يُقارنا أبدًا فتظهر نسخ مكررة. هذا سبب العقد."
+    },
+    {
+     "en": "Use instanceof at the start of equals to return false for objects of another type, so the cast that follows cannot fail.",
+     "ar": "استخدم instanceof في بداية equals لإرجاع false للكائنات من نوع آخر، فلا يفشل التحويل الذي بعده."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A set of objects that override both methods. What is printed?\nclass K { int v; K(int v) { this.v = v; }\n  public boolean equals(Object o) { return o instanceof K && ((K) o).v == v; }\n  public int hashCode() { return v; } }\n// main\nSet<K> s = new HashSet<>();\ns.add(new K(1)); s.add(new K(1)); s.add(new K(2));\nSystem.out.println(s.size() + \" \" + s.contains(new K(2)));\nOutput:\n2 true",
+      "ar": "مجموعة كائنات أعادت تعريف الدالتين. ماذا يُطبع؟\nclass K { int v; K(int v) { this.v = v; }\n  public boolean equals(Object o) { return o instanceof K && ((K) o).v == v; }\n  public int hashCode() { return v; } }\n// main\nSet<K> s = new HashSet<>();\ns.add(new K(1)); s.add(new K(1)); s.add(new K(2));\nSystem.out.println(s.size() + \" \" + s.contains(new K(2)));\nالمخرجات:\n2 true"
+     },
+     "steps": [
+      {
+       "en": "The first K(1) is added to the set.",
+       "ar": "يُضاف أول K(1) إلى المجموعة."
+      },
+      {
+       "en": "The second K(1) has the same hash code and equals the first, so the set treats it as a duplicate and does not add it.",
+       "ar": "للثاني رمز التجزئة نفسه ويساوي الأول بـ equals، فتعدّه المجموعة مكررًا ولا تضيفه."
+      },
+      {
+       "en": "K(2) is different, so the size is 2.",
+       "ar": "الكائن K(2) مختلف فيصبح الحجم 2."
+      },
+      {
+       "en": "contains(new K(2)) is true, because a different object with equal content is found by hashCode and equals.",
+       "ar": "الدالة contains(new K(2)) تعطي true لأن كائنًا مختلفًا بمحتوى مساوٍ يُوجد بـ hashCode وequals."
+      }
+     ],
+     "ans": {
+      "en": "It prints 2 true.",
+      "ar": "يطبع 2 true."
+     }
+    },
+    {
+     "q": {
+      "en": "Identity against equality on strings. What is printed?\n// main\nString a = new String(\"hi\");\nString b = new String(\"hi\");\nSystem.out.println((a == b) + \" \" + a.equals(b));\nOutput:\nfalse true",
+      "ar": "الهوية مقابل التساوي في النصوص. ماذا يُطبع؟\n// main\nString a = new String(\"hi\");\nString b = new String(\"hi\");\nSystem.out.println((a == b) + \" \" + a.equals(b));\nالمخرجات:\nfalse true"
+     },
+     "steps": [
+      {
+       "en": "new String twice makes two separate objects.",
+       "ar": "الأمر new String مرتين ينشئ كائنين منفصلين."
+      },
+      {
+       "en": "a == b compares the references, which point to different objects, so it is false.",
+       "ar": "المقارنة a == b تقارن المراجع وهي تشير إلى كائنين مختلفين فتعطي false."
+      },
+      {
+       "en": "String overrides equals to compare the characters, so a.equals(b) is true.",
+       "ar": "الصنف String يعيد تعريف equals لمقارنة الحروف، فتعطي a.equals(b) القيمة true."
+      },
+      {
+       "en": "So compare text with equals, never with ==.",
+       "ar": "فقارن النصوص بـ equals لا بـ ==."
+      }
+     ],
+     "ans": {
+      "en": "It prints false true.",
+      "ar": "يطبع false true."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Writing public boolean equals(Pt p) instead of equals(Object o).",
+      "ar": "كتابة public boolean equals(Pt p) بدل equals(Object o)."
+     },
+     "cause": {
+      "en": "It looks right, but it is an overload, not an override.",
+      "ar": "تبدو صحيحة لكنها تحميل زائد لا إعادة تعريف."
+     },
+     "right": {
+      "en": "Use the exact signature with Object and add @Override so the compiler checks it.",
+      "ar": "استخدم التوقيع الدقيق بـ Object وأضف @Override ليفحصه المترجم."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Overriding equals but not hashCode.",
+      "ar": "إعادة تعريف equals دون hashCode."
+     },
+     "cause": {
+      "en": "The program seems to work until the object is put in a HashSet or HashMap.",
+      "ar": "يبدو البرنامج سليمًا حتى يوضع الكائن في HashSet أو HashMap."
+     },
+     "right": {
+      "en": "Always override both, using the same fields.",
+      "ar": "أعد تعريف الاثنتين دائمًا بالحقول نفسها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Comparing strings with ==.",
+      "ar": "مقارنة النصوص بـ ==."
+     },
+     "cause": {
+      "en": "It sometimes works on literals, which hides the problem.",
+      "ar": "تنجح أحيانًا مع القيم الحرفية فتخفي المشكلة."
+     },
+     "right": {
+      "en": "Use equals for content and == only for identity or for primitives.",
+      "ar": "استخدم equals للمحتوى و== للهوية أو للأنواع الأولية فقط."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Polymorphism",
+    "ar": "تعدد الأشكال"
+   },
+   "idea": [
+    {
+     "en": "Polymorphism means one name with many forms: code written for the parent type works with every child, and each object responds in its own way. A variable has a static type, the declared type known to the compiler, and the object it refers to has a dynamic type, its real class at run time.",
+     "ar": "تعدد الأشكال (polymorphism) يعني اسمًا واحدًا بصور كثيرة: الكود المكتوب لنوع الأب يعمل مع كل الأبناء ويستجيب كل كائن بطريقته. للمتغير نوع ساكن (static type) هو النوع المعلن الذي يعرفه المترجم، وللكائن الذي يشير إليه نوع ديناميكي (dynamic type) هو صنفه الحقيقي وقت التشغيل."
+    },
+    {
+     "en": "An array of the base type holds objects of different derived classes. One loop works for all, and each object computes its own area.\nclass Shape { double area() { return 0; } }\nclass Rect extends Shape { double w = 2, h = 3;\n  double area() { return w * h; } }\nclass Tri extends Shape { double b = 4, h = 5;\n  double area() { return 0.5 * b * h; } }\n// main\nShape[] v = { new Rect(), new Tri(), new Shape() };\nfor (Shape s : v) System.out.println(s.area());\nOutput:\n6.0\n10.0\n0.0",
+     "ar": "مصفوفة من النوع الأساسي تحمل كائنات من أصناف مشتقة مختلفة. حلقة واحدة تعمل للجميع وكل كائن يحسب مساحته.\nclass Shape { double area() { return 0; } }\nclass Rect extends Shape { double w = 2, h = 3;\n  double area() { return w * h; } }\nclass Tri extends Shape { double b = 4, h = 5;\n  double area() { return 0.5 * b * h; } }\n// main\nShape[] v = { new Rect(), new Tri(), new Shape() };\nfor (Shape s : v) System.out.println(s.area());\nالمخرجات:\n6.0\n10.0\n0.0"
+    }
+   ],
+   "rule": [
+    {
+     "en": "The compiler checks every call against the static type, so you may call only members that the static type has. At run time an overridden instance method is chosen by the dynamic type (dynamic dispatch, also called dynamic binding). Fields, static methods and the choice among overloads use the static type.",
+     "ar": "يفحص المترجم كل استدعاء مقابل النوع الساكن، فلا تستدعي إلا ما يملكه ذلك النوع. وقت التشغيل تُختار الدالة المعاد تعريفها حسب النوع الديناميكي (الإرسال أو الربط الديناميكي dynamic dispatch). أما الحقول والدوال الساكنة واختيار التحميل الزائد فتعتمد النوع الساكن."
+    },
+    {
+     "en": "Upcasting, from child to parent, is automatic and always safe. Downcasting, from parent to child, needs an explicit cast and is checked at run time: a wrong cast throws ClassCastException. Test with instanceof first.",
+     "ar": "الرفع (upcasting) من الابن إلى الأب تلقائي وآمن دائمًا. أما الخفض (downcasting) من الأب إلى الابن فيحتاج تحويلًا صريحًا ويُفحص وقت التشغيل: التحويل الخاطئ يرمي ClassCastException. اختبر بـ instanceof أولًا."
+    },
+    {
+     "en": "The variable x has static type A but holds a B. who() runs B's body. only() exists only in B, so a cast is needed.\nclass A { String who() { return \"A\"; } }\nclass B extends A { String who() { return \"B\"; }\n  String only() { return \"onlyB\"; } }\n// main\nA x = new B();\nSystem.out.println(x.who());\nSystem.out.println(((B) x).only());\nSystem.out.println(x instanceof B);\nOutput:\nB\nonlyB\ntrue",
+     "ar": "للمتغير x النوع الساكن A لكنه يحمل كائن B. تعمل who() بجسم B. أما only() فموجودة في B فقط فيلزم التحويل.\nclass A { String who() { return \"A\"; } }\nclass B extends A { String who() { return \"B\"; }\n  String only() { return \"onlyB\"; } }\n// main\nA x = new B();\nSystem.out.println(x.who());\nSystem.out.println(((B) x).only());\nSystem.out.println(x instanceof B);\nالمخرجات:\nB\nonlyB\ntrue"
+    }
+   ],
+   "why": [
+    {
+     "en": "Dynamic dispatch lets you add a new child class without changing the code that uses the parent type. The loop over shapes needs no edit when a new shape class is written. The compiler cannot know the real class of each element, so the decision must wait until run time.",
+     "ar": "يتيح الإرسال الديناميكي إضافة صنف ابن جديد دون تغيير الكود الذي يستخدم نوع الأب. فلا تحتاج حلقة الأشكال إلى تعديل عند كتابة شكل جديد. ولا يعرف المترجم الصنف الحقيقي لكل عنصر فيتأخر القرار إلى وقت التشغيل."
+    },
+    {
+     "en": "The cast check exists because the compiler cannot prove that a parent variable holds a particular child, so Java checks at run time and stops with an exception instead of using the wrong object.",
+     "ar": "فحص التحويل موجود لأن المترجم لا يثبت أن متغير الأب يحمل ابنًا معينًا، فتفحص جافا وقت التشغيل وتتوقف باستثناء بدل استخدام كائن خاطئ."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A cast that fails. What is printed?\n// main\nObject o = \"text\";\nSystem.out.println(o instanceof String);\ntry { Integer i = (Integer) o; }\ncatch (ClassCastException e) { System.out.println(\"CCE\"); }\nOutput:\ntrue\nCCE",
+      "ar": "تحويل يفشل. ماذا يُطبع؟\n// main\nObject o = \"text\";\nSystem.out.println(o instanceof String);\ntry { Integer i = (Integer) o; }\ncatch (ClassCastException e) { System.out.println(\"CCE\"); }\nالمخرجات:\ntrue\nCCE"
+     },
+     "steps": [
+      {
+       "en": "o has static type Object and holds a String, so o instanceof String is true.",
+       "ar": "للمتغير o النوع الساكن Object ويحمل String، فتكون o instanceof String صحيحة."
+      },
+      {
+       "en": "The cast (Integer) o compiles, because an Object might be an Integer.",
+       "ar": "التحويل (Integer) o يُترجم لأن Object قد يكون Integer."
+      },
+      {
+       "en": "At run time the real class is String, so the cast throws ClassCastException.",
+       "ar": "وقت التشغيل الصنف الحقيقي String فيرمي التحويل ClassCastException."
+      },
+      {
+       "en": "The catch block prints CCE. Testing with instanceof before the cast avoids this.",
+       "ar": "تطبع كتلة catch القيمة CCE. والاختبار بـ instanceof قبل التحويل يتجنب هذا."
+      }
+     ],
+     "ans": {
+      "en": "It prints true then CCE.",
+      "ar": "يطبع true ثم CCE."
+     }
+    },
+    {
+     "q": {
+      "en": "Fields are not dispatched dynamically. What is printed?\nclass A { String n = \"A\"; }\nclass B extends A { String n = \"B\"; }\n// main\nA x = new B();\nSystem.out.println(x.n + \" \" + ((B) x).n);\nOutput:\nA B",
+      "ar": "الحقول لا تُرسل ديناميكيًا. ماذا يُطبع؟\nclass A { String n = \"A\"; }\nclass B extends A { String n = \"B\"; }\n// main\nA x = new B();\nSystem.out.println(x.n + \" \" + ((B) x).n);\nالمخرجات:\nA B"
+     },
+     "steps": [
+      {
+       "en": "B declares its own field n that hides the field n of A. The object has both.",
+       "ar": "يعلن B حقله n الذي يخفي حقل n في A، ويحتوي الكائن على الاثنين."
+      },
+      {
+       "en": "x.n uses the static type A, so it reads A's field: A.",
+       "ar": "العبارة x.n تستخدم النوع الساكن A فتقرأ حقل A: القيمة A."
+      },
+      {
+       "en": "((B) x).n has static type B, so it reads B's field: B.",
+       "ar": "العبارة ((B) x).n نوعها الساكن B فتقرأ حقل B: القيمة B."
+      },
+      {
+       "en": "Methods would have used the dynamic type. This is another reason to keep fields private.",
+       "ar": "أما الدوال فتستخدم النوع الديناميكي. وهذا سبب آخر لإبقاء الحقول خاصة."
+      }
+     ],
+     "ans": {
+      "en": "It prints A B.",
+      "ar": "يطبع A B."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Calling a child-only method through a parent variable, as x.only().",
+      "ar": "استدعاء دالة خاصة بالابن عبر متغير أب مثل x.only()."
+     },
+     "cause": {
+      "en": "The object really is a child, so students expect it to work.",
+      "ar": "الكائن فعلًا ابن فيتوقع الطلاب أن تنجح."
+     },
+     "right": {
+      "en": "The compiler checks the static type. Cast to the child, after an instanceof test, then call it.",
+      "ar": "يفحص المترجم النوع الساكن. حوّل إلى الابن بعد اختبار instanceof ثم استدعِ."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Casting down without testing with instanceof.",
+      "ar": "الخفض دون اختبار instanceof."
+     },
+     "cause": {
+      "en": "The cast compiles, so it seems safe.",
+      "ar": "التحويل يُترجم فيبدو آمنًا."
+     },
+     "right": {
+      "en": "Test with instanceof, or better, redesign so an overridden method does the job and no cast is needed.",
+      "ar": "اختبر بـ instanceof، والأفضل إعادة التصميم ليؤدي الدالة المعاد تعريفها المهمة دون تحويل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Believing a hidden field behaves like an overridden method.",
+      "ar": "الظن أن الحقل المخفي يعمل مثل الدالة المعاد تعريفها."
+     },
+     "cause": {
+      "en": "Both look like redeclaring the name in the child.",
+      "ar": "كلاهما يبدو كإعادة إعلان الاسم في الابن."
+     },
+     "right": {
+      "en": "Only instance methods use dynamic dispatch. Fields use the static type.",
+      "ar": "دوال الكائن فقط تستخدم الإرسال الديناميكي. أما الحقول فتستخدم النوع الساكن."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Abstract classes and interfaces",
+    "ar": "الأصناف المجردة والواجهات"
+   },
+   "idea": [
+    {
+     "en": "An abstract class is a class you cannot instantiate. It may declare abstract methods, which have no body, and each concrete child must implement them. It can also hold fields, constructors and ordinary methods that the children share.",
+     "ar": "الصنف المجرد (abstract class) صنف لا يمكن إنشاء كائن منه. وقد يعلن دوال مجردة بلا جسم يجب على كل ابن غير مجرد أن ينفّذها. ويمكن أن يحمل حقولًا ومُنشئات ودوالًا عادية يشترك فيها الأبناء."
+    },
+    {
+     "en": "The ordinary method show() uses the abstract method pay(). Each child decides how to pay, and the shared code is written once.\nabstract class Emp { String name;\n  Emp(String n) { name = n; }\n  abstract double pay();\n  String show() { return name + \" \" + pay(); } }\nclass Sal extends Emp { Sal(String n) { super(n); }\n  double pay() { return 3000; } }\n// main\nSystem.out.println(new Sal(\"Ali\").show());\nOutput:\nAli 3000.0",
+     "ar": "الدالة العادية show() تستخدم الدالة المجردة pay(). كل ابن يقرر كيف يدفع، ويُكتب الكود المشترك مرة واحدة.\nabstract class Emp { String name;\n  Emp(String n) { name = n; }\n  abstract double pay();\n  String show() { return name + \" \" + pay(); } }\nclass Sal extends Emp { Sal(String n) { super(n); }\n  double pay() { return 3000; } }\n// main\nSystem.out.println(new Sal(\"Ali\").show());\nالمخرجات:\nAli 3000.0"
+    }
+   ],
+   "rule": [
+    {
+     "en": "An interface is a contract: it lists methods that a class promises to provide, and a class says implements. An interface has no instance fields (only constants), its abstract and default methods are public, and a class can implement many interfaces. A default method has a body, so old implementers keep working.",
+     "ar": "الواجهة (interface) عقد: تسرد دوالًا يعد الصنف بتوفيرها، ويقول الصنف implements. ليس للواجهة حقول كائن (بل ثوابت فقط) ودوالها المجردة والافتراضية عامة، ويستطيع الصنف تنفيذ واجهات كثيرة. والدالة الافتراضية (default) لها جسم فتبقى التنفيذات القديمة صالحة."
+    },
+    {
+     "en": "Duck implements two interfaces. It must implement fly, and it gets swim from the default method. It can be used as a Duck or as a Fly.\ninterface Fly { void fly(); }\ninterface Swim { default String swim() { return \"swims\"; } }\nclass Duck implements Fly, Swim {\n  public void fly() { System.out.println(\"flies\"); } }\n// main\nDuck d = new Duck();\nd.fly();\nSystem.out.println(d.swim());\nFly f = d;\nf.fly();\nOutput:\nflies\nswims\nflies",
+     "ar": "الصنف Duck ينفّذ واجهتين. عليه تنفيذ fly وهو يأخذ swim من الدالة الافتراضية. ويمكن استخدامه كـ Duck أو كـ Fly.\ninterface Fly { void fly(); }\ninterface Swim { default String swim() { return \"swims\"; } }\nclass Duck implements Fly, Swim {\n  public void fly() { System.out.println(\"flies\"); } }\n// main\nDuck d = new Duck();\nd.fly();\nSystem.out.println(d.swim());\nFly f = d;\nf.fly();\nالمخرجات:\nflies\nswims\nflies"
+    },
+    {
+     "en": "How to choose: use an abstract class when closely related classes share state and code (is-a with shared implementation). Use an interface when unrelated classes share only a capability, such as Comparable. A concrete class must implement every abstract method, otherwise it must be abstract itself.",
+     "ar": "كيف تختار: استخدم صنفًا مجردًا عندما تشترك أصناف وثيقة الصلة في حالة وكود (is-a مع تنفيذ مشترك). واستخدم واجهة عندما تشترك أصناف غير مرتبطة في قدرة فقط مثل Comparable. والصنف غير المجرد يجب أن ينفّذ كل دالة مجردة وإلا وجب أن يكون مجردًا."
+    }
+   ],
+   "why": [
+    {
+     "en": "The caller depends on the contract, not on a class, so you can replace one implementation with another without changing the caller. This is called programming to an interface.",
+     "ar": "يعتمد المستدعي على العقد لا على صنف بعينه، فيمكن استبدال تنفيذ بآخر دون تغيير المستدعي. وهذا ما يسمى البرمجة نحو الواجهة."
+    },
+    {
+     "en": "Java gives a class only one parent class, so the fields of an object come from one chain. Interfaces carry no instance fields, so implementing several of them is safe. When two interfaces give the same default method, the class must say which to use.",
+     "ar": "تعطي جافا الصنف أبًا واحدًا فقط، فتأتي حقول الكائن من سلسلة واحدة. والواجهات لا تحمل حقول كائن فتنفيذ عدة واجهات آمن. وعندما تعطي واجهتان الدالة الافتراضية نفسها يجب أن يحدد الصنف أيهما يستخدم."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "One interface, two implementations in one array. What is printed?\ninterface Greet { String hi(String n); }\nclass En implements Greet { public String hi(String n) { return \"Hello \" + n; } }\nclass Ar implements Greet { public String hi(String n) { return \"Marhaba \" + n; } }\n// main\nGreet[] g = { new En(), new Ar() };\nfor (Greet x : g) System.out.println(x.hi(\"Sara\"));\nOutput:\nHello Sara\nMarhaba Sara",
+      "ar": "واجهة واحدة وتنفيذان في مصفوفة واحدة. ماذا يُطبع؟\ninterface Greet { String hi(String n); }\nclass En implements Greet { public String hi(String n) { return \"Hello \" + n; } }\nclass Ar implements Greet { public String hi(String n) { return \"Marhaba \" + n; } }\n// main\nGreet[] g = { new En(), new Ar() };\nfor (Greet x : g) System.out.println(x.hi(\"Sara\"));\nالمخرجات:\nHello Sara\nMarhaba Sara"
+     },
+     "steps": [
+      {
+       "en": "The array type is the interface Greet, so it may hold any class that implements it.",
+       "ar": "نوع المصفوفة هو الواجهة Greet فتحمل أي صنف ينفّذها."
+      },
+      {
+       "en": "The loop calls x.hi on each element. The first element is an En, so its hi runs.",
+       "ar": "تستدعي الحلقة x.hi على كل عنصر. العنصر الأول من En فتعمل hi الخاصة به."
+      },
+      {
+       "en": "The second element is an Ar, so its hi runs.",
+       "ar": "العنصر الثاني من Ar فتعمل hi الخاصة به."
+      },
+      {
+       "en": "A new language needs only a new class, and the loop does not change.",
+       "ar": "اللغة الجديدة تحتاج صنفًا جديدًا فقط ولا تتغير الحلقة."
+      }
+     ],
+     "ans": {
+      "en": "It prints Hello Sara then Marhaba Sara.",
+      "ar": "يطبع Hello Sara ثم Marhaba Sara."
+     }
+    },
+    {
+     "q": {
+      "en": "Two defaults with the same name. What is printed?\ninterface A { default String f() { return \"A\"; } }\ninterface B { default String f() { return \"B\"; } }\nclass C implements A, B {\n  public String f() { return A.super.f() + B.super.f(); } }\n// main\nSystem.out.println(new C().f());\nOutput:\nAB",
+      "ar": "دالتان افتراضيتان بالاسم نفسه. ماذا يُطبع؟\ninterface A { default String f() { return \"A\"; } }\ninterface B { default String f() { return \"B\"; } }\nclass C implements A, B {\n  public String f() { return A.super.f() + B.super.f(); } }\n// main\nSystem.out.println(new C().f());\nالمخرجات:\nAB"
+     },
+     "steps": [
+      {
+       "en": "A and B both give a default f(). C implements both, so the compiler cannot choose.",
+       "ar": "تعطي A وB الدالة f() الافتراضية. والصنف C ينفّذ الاثنتين فلا يستطيع المترجم الاختيار."
+      },
+      {
+       "en": "C must override f() itself, otherwise the code does not compile.",
+       "ar": "على C إعادة تعريف f() بنفسه وإلا لم يُترجم الكود."
+      },
+      {
+       "en": "A.super.f() calls the default from A and B.super.f() calls the one from B.",
+       "ar": "الاستدعاء A.super.f() ينادي افتراضية A والاستدعاء B.super.f() ينادي افتراضية B."
+      },
+      {
+       "en": "Joining the two strings gives AB.",
+       "ar": "دمج النصين يعطي AB."
+      }
+     ],
+     "ans": {
+      "en": "It prints AB.",
+      "ar": "يطبع AB."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Writing new Emp(\"Ali\") for an abstract class Emp.",
+      "ar": "كتابة new Emp(\"Ali\") لصنف مجرد Emp."
+     },
+     "cause": {
+      "en": "The class has a constructor, so it looks creatable.",
+      "ar": "للصنف مُنشئ فيبدو قابلًا للإنشاء."
+     },
+     "right": {
+      "en": "Create a concrete child, or keep a variable of type Emp that refers to a child object. The constructor runs only through super.",
+      "ar": "أنشئ ابنًا غير مجرد، أو احتفظ بمتغير من النوع Emp يشير إلى كائن ابن. ويعمل مُنشئ الأب عبر super فقط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Implementing an interface method without public.",
+      "ar": "تنفيذ دالة واجهة دون public."
+     },
+     "cause": {
+      "en": "In an ordinary class, the default access is package, which is weaker.",
+      "ar": "في الصنف العادي يكون الوصول الافتراضي للحزمة وهو أضعف."
+     },
+     "right": {
+      "en": "Interface methods are public, so the implementation must be public too.",
+      "ar": "دوال الواجهة عامة فيجب أن يكون تنفيذها عامًا أيضًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Choosing an abstract class when an interface is enough, which blocks other parents.",
+      "ar": "اختيار صنف مجرد حيث تكفي واجهة فيمنع أبًا آخر."
+     },
+     "cause": {
+      "en": "The abstract class feels familiar because it looks like a normal class.",
+      "ar": "الصنف المجرد مألوف لأنه يشبه الصنف العادي."
+     },
+     "right": {
+      "en": "If there is no shared state or code, use an interface; a class can then also extend one parent.",
+      "ar": "إن لم توجد حالة أو كود مشترك فاستخدم واجهة؛ فيبقى للصنف أب واحد يرث منه."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Composition versus inheritance",
+    "ar": "التركيب مقابل الوراثة"
+   },
+   "idea": [
+    {
+     "en": "Inheritance models is-a (a Cat is an Animal). Composition models has-a (a Car has an Engine): a class keeps a field that refers to another object and asks it to do part of the work. Asking the part is called delegation.",
+     "ar": "تنمذج الوراثة علاقة is-a (القطة حيوان). وينمذج التركيب (composition) علاقة has-a (السيارة لها محرك): يحتفظ الصنف بحقل يشير إلى كائن آخر ويطلب منه جزءًا من العمل. وطلب العمل من الجزء يسمى التفويض (delegation)."
+    },
+    {
+     "en": "Car creates its Engine and forwards start to it. Outside code sees only Car's methods.\nclass Engine { boolean on; void start() { on = true; } }\nclass Car { private Engine e = new Engine();\n  void start() { e.start(); }\n  boolean running() { return e.on; } }\n// main\nCar c = new Car();\nSystem.out.print(c.running() + \" \");\nc.start();\nSystem.out.println(c.running());\nOutput:\nfalse true",
+     "ar": "تنشئ Car محركها وتمرّر إليه start. ولا يرى الكود الخارجي إلا دوال Car.\nclass Engine { boolean on; void start() { on = true; } }\nclass Car { private Engine e = new Engine();\n  void start() { e.start(); }\n  boolean running() { return e.on; } }\n// main\nCar c = new Car();\nSystem.out.print(c.running() + \" \");\nc.start();\nSystem.out.println(c.running());\nالمخرجات:\nfalse true"
+    }
+   ],
+   "rule": [
+    {
+     "en": "Test for inheritance: say child is a parent, and check that every operation of the parent makes sense for the child, so the child can be used wherever the parent is expected. If not, use composition.",
+     "ar": "اختبار الوراثة: قل إن الابن هو الأب، وتأكد أن كل عملية في الأب لها معنى للابن، فيصلح الابن حيث يُنتظر الأب. وإن لم يصح فاستخدم التركيب."
+    },
+    {
+     "en": "Design rules: prefer composition when unsure. Keep the part in a private field. Do not hand out the part through a getter if that lets outsiders break the invariant. Let the class decide which operations to expose.",
+     "ar": "قواعد التصميم: فضّل التركيب عند الشك. أبقِ الجزء في حقل خاص. لا تعطِ الجزء عبر دالة وصول إن كان ذلك يتيح للخارج كسر الثابت. ودع الصنف يقرر أي العمليات يعرض."
+    },
+    {
+     "en": "Order has-a Disc, an interface. The discount can be replaced without a new subclass of Order. The lambdas p -> ... are short implementations of Disc.\ninterface Disc { double apply(double p); }\nclass Order { private Disc d;\n  Order(Disc d) { this.d = d; }\n  double total(double p) { return d.apply(p); } }\n// main\nOrder a = new Order(p -> p / 2);\nOrder b = new Order(p -> p - 15);\nSystem.out.println(a.total(100) + \" \" + b.total(100));\nOutput:\n50.0 85.0",
+     "ar": "الصنف Order يملك Disc وهي واجهة. يمكن تبديل الخصم دون صنف فرعي جديد من Order. والتعبيران p -> ... تنفيذان قصيران للواجهة Disc.\ninterface Disc { double apply(double p); }\nclass Order { private Disc d;\n  Order(Disc d) { this.d = d; }\n  double total(double p) { return d.apply(p); } }\n// main\nOrder a = new Order(p -> p / 2);\nOrder b = new Order(p -> p - 15);\nSystem.out.println(a.total(100) + \" \" + b.total(100));\nالمخرجات:\n50.0 85.0"
+    }
+   ],
+   "why": [
+    {
+     "en": "A child inherits every public method of the parent, even those that break its own rules. A class Stack that you write by extending ArrayList would also offer add at any position, which a stack must not allow. A stack that holds a list inside offers only push and pop.",
+     "ar": "يرث الابن كل دوال الأب العامة حتى التي تكسر قواعده. فصنف Stack تكتبه ليرث من ArrayList سيوفّر أيضًا الإضافة في أي موضع وهذا لا يجوز في المكدس. أما مكدس يحمل قائمة في داخله فيوفّر push وpop فقط."
+    },
+    {
+     "en": "Inheritance ties the child to the parent's internals, so a change in the parent can break the child. Composition ties it only to the public methods of the part.",
+     "ar": "تربط الوراثة الابن بتفاصيل الأب الداخلية فقد يكسر تغيير الأب الابن. أما التركيب فيربطه بالدوال العامة للجزء فقط."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A stack built by composition. What is printed?\nclass Stk { private List<Integer> d = new ArrayList<>();\n  void push(int x) { d.add(x); }\n  int pop() { return d.remove(d.size() - 1); }\n  int size() { return d.size(); } }\n// main\nStk s = new Stk();\ns.push(1); s.push(2);\nSystem.out.println(s.pop() + \" \" + s.size());\nOutput:\n2 1",
+      "ar": "مكدس مبني بالتركيب. ماذا يُطبع؟\nclass Stk { private List<Integer> d = new ArrayList<>();\n  void push(int x) { d.add(x); }\n  int pop() { return d.remove(d.size() - 1); }\n  int size() { return d.size(); } }\n// main\nStk s = new Stk();\ns.push(1); s.push(2);\nSystem.out.println(s.pop() + \" \" + s.size());\nالمخرجات:\n2 1"
+     },
+     "steps": [
+      {
+       "en": "Stk keeps an ArrayList in a private field d. Outside code cannot reach d.",
+       "ar": "يحتفظ Stk بقائمة ArrayList في حقل خاص d ولا يصل إليه الخارج."
+      },
+      {
+       "en": "push(1) and push(2) add to the end, so d holds 1 then 2.",
+       "ar": "الاستدعاءان push(1) وpush(2) يضيفان في النهاية فتحمل d القيمتين 1 ثم 2."
+      },
+      {
+       "en": "pop() removes and returns the last element, 2, so the size becomes 1.",
+       "ar": "الدالة pop() تزيل آخر عنصر وتعيده وهو 2 فيصبح الحجم 1."
+      },
+      {
+       "en": "The class offers only push, pop and size, so no one can insert in the middle.",
+       "ar": "يوفّر الصنف push وpop وsize فقط فلا يستطيع أحد الإدراج في الوسط."
+      }
+     ],
+     "ans": {
+      "en": "It prints 2 1.",
+      "ar": "يطبع 2 1."
+     }
+    },
+    {
+     "q": {
+      "en": "Replacing behaviour by replacing a part. What is printed?\ninterface Disc { double apply(double p); }\nclass Order { private Disc d;\n  Order(Disc d) { this.d = d; }\n  double total(double p) { return d.apply(p); } }\n// main\nOrder a = new Order(p -> p / 2);\nOrder b = new Order(p -> p - 15);\nSystem.out.println(a.total(100) + \" \" + b.total(100));\nOutput:\n50.0 85.0",
+      "ar": "تبديل السلوك بتبديل الجزء. ماذا يُطبع؟\ninterface Disc { double apply(double p); }\nclass Order { private Disc d;\n  Order(Disc d) { this.d = d; }\n  double total(double p) { return d.apply(p); } }\n// main\nOrder a = new Order(p -> p / 2);\nOrder b = new Order(p -> p - 15);\nSystem.out.println(a.total(100) + \" \" + b.total(100));\nالمخرجات:\n50.0 85.0"
+     },
+     "steps": [
+      {
+       "en": "Order a gets the part p -> p / 2, so total(100) returns 100 / 2, which is 50.0.",
+       "ar": "يأخذ Order a الجزء p -> p / 2 فتعيد total(100) القيمة 100 / 2 أي 50.0."
+      },
+      {
+       "en": "Order b gets p -> p - 15, so total(100) returns 85.0.",
+       "ar": "يأخذ Order b الجزء p -> p - 15 فتعيد total(100) القيمة 85.0."
+      },
+      {
+       "en": "Both orders are objects of the same class, with different behaviour. No inheritance was needed.",
+       "ar": "الطلبان كائنان من الصنف نفسه بسلوكين مختلفين، ولم نحتج إلى وراثة."
+      }
+     ],
+     "ans": {
+      "en": "It prints 50.0 85.0.",
+      "ar": "يطبع 50.0 85.0."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Extending a class only to reuse its code.",
+      "ar": "الوراثة من صنف لمجرد إعادة استخدام كوده."
+     },
+     "cause": {
+      "en": "It is the shortest way to get the methods.",
+      "ar": "هي أقصر طريق للحصول على الدوال."
+     },
+     "right": {
+      "en": "Hold an object of that class in a field and call it. Inherit only when the is-a test passes.",
+      "ar": "احتفظ بكائن من ذلك الصنف في حقل واستدعِه. ولا ترث إلا عند نجاح اختبار is-a."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Reversing the direction: making Engine extend Car, or giving Engine a Car field for no reason.",
+      "ar": "عكس الاتجاه: جعل Engine يرث من Car، أو إعطاء Engine حقل Car بلا سبب."
+     },
+     "cause": {
+      "en": "The words has-a and is-a are mixed up.",
+      "ar": "اختلاط عبارتي has-a وis-a."
+     },
+     "right": {
+      "en": "Say the sentence aloud: a Car has an Engine, so Car holds the field.",
+      "ar": "انطق الجملة: السيارة لها محرك، فالحقل في Car."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Returning the internal part from a getter, such as getEngine().",
+      "ar": "إرجاع الجزء الداخلي من دالة وصول مثل getEngine()."
+     },
+     "cause": {
+      "en": "It looks like normal encapsulation.",
+      "ar": "يبدو كتغليف عادي."
+     },
+     "right": {
+      "en": "The caller then holds the part and can change it freely. Offer the needed operations instead.",
+      "ar": "فيحمل المستدعي الجزء ويغيّره كما يشاء. وفّر العمليات المطلوبة بدلًا من ذلك."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Exceptions",
+    "ar": "الاستثناءات"
+   },
+   "idea": [
+    {
+     "en": "An exception is an object that signals a problem at run time. When one is thrown, the normal flow stops, and Java searches up the chain of method calls for a matching catch block. If none exists, the program ends with an error message.",
+     "ar": "الاستثناء (exception) كائن يشير إلى مشكلة وقت التشغيل. عندما يُرمى يتوقف التدفق العادي وتبحث جافا صعودًا في سلسلة استدعاء الدوال عن كتلة catch مناسبة. فإن لم توجد انتهى البرنامج برسالة خطأ."
+    },
+    {
+     "en": "Checked exceptions (subclasses of Exception other than RuntimeException, such as IOException) must be caught or declared with throws, and the compiler enforces this. Unchecked exceptions (RuntimeException and its subclasses, such as NullPointerException and ArithmeticException), and also Error, need no declaration.",
+     "ar": "الاستثناءات المفحوصة (checked)، وهي الأصناف الفرعية من Exception غير RuntimeException مثل IOException، يجب التقاطها أو التصريح بها بـ throws ويفرض المترجم ذلك. أما غير المفحوصة (unchecked)، وهي RuntimeException وأبناؤها مثل NullPointerException وArithmeticException، ومعها Error، فلا تحتاج تصريحًا."
+    },
+    {
+     "en": "Two unchecked exceptions, each caught by its own catch block. The program then continues.\n// main\nint[] v = new int[2];\ntry { v[2] = 1; }\ncatch (ArrayIndexOutOfBoundsException e) { System.out.println(\"index\"); }\ntry { System.out.println(5 / (v[0])); }\ncatch (ArithmeticException e) { System.out.println(\"zero\"); }\nSystem.out.println(\"after\");\nOutput:\nindex\nzero\nafter",
+     "ar": "استثناءان غير مفحوصين يلتقط كل منهما بكتلة catch خاصة به. ثم يتابع البرنامج.\n// main\nint[] v = new int[2];\ntry { v[2] = 1; }\ncatch (ArrayIndexOutOfBoundsException e) { System.out.println(\"index\"); }\ntry { System.out.println(5 / (v[0])); }\ncatch (ArithmeticException e) { System.out.println(\"zero\"); }\nSystem.out.println(\"after\");\nالمخرجات:\nindex\nzero\nafter"
+    }
+   ],
+   "rule": [
+    {
+     "en": "try holds the risky code. catch (Type e) handles that type and its subclasses, so put specific types before general ones. finally runs whether or not an exception happened, even after a return (unless the program is stopped, for example by System.exit). throw raises an exception object. throws in a method header announces the checked exceptions that may leave the method.",
+     "ar": "الكتلة try تحوي الكود الخطِر. وcatch (Type e) تعالج ذلك النوع وأبناءه، فضع الأنواع الخاصة قبل العامة. وfinally تعمل سواء حدث استثناء أم لا حتى بعد return (إلا إذا أُوقف البرنامج، مثل System.exit). والكلمة throw ترمي كائن استثناء. وthrows في رأس الدالة تعلن الاستثناءات المفحوصة التي قد تخرج منها."
+    },
+    {
+     "en": "finally prints on both paths. A bad number is caught and the method returns -1.\nclass H { static int f(String s) {\n  try { return Integer.parseInt(s); }\n  catch (NumberFormatException e) { return -1; }\n  finally { System.out.println(\"done \" + s); } } }\n// main\nSystem.out.println(H.f(\"12\"));\nSystem.out.println(H.f(\"x\"));\nOutput:\ndone 12\n12\ndone x\n-1",
+     "ar": "تطبع finally في المسارين. الرقم الخاطئ يُلتقط وتعيد الدالة -1.\nclass H { static int f(String s) {\n  try { return Integer.parseInt(s); }\n  catch (NumberFormatException e) { return -1; }\n  finally { System.out.println(\"done \" + s); } } }\n// main\nSystem.out.println(H.f(\"12\"));\nSystem.out.println(H.f(\"x\"));\nالمخرجات:\ndone 12\n12\ndone x\n-1"
+    },
+    {
+     "en": "A custom checked exception extends Exception. take declares it with throws and raises it with throw. The first call succeeds, so the balance is changed before the second call fails.\nclass Low extends Exception { Low(String m) { super(m); } }\nclass Acc { int b = 10;\n  void take(int x) throws Low {\n    if (x > b) throw new Low(\"need \" + (x - b));\n    b -= x; } }\n// main\nAcc c = new Acc();\ntry { c.take(4); c.take(9); }\ncatch (Low e) { System.out.println(e.getMessage()); }\nSystem.out.println(c.b);\nOutput:\nneed 3\n6",
+     "ar": "الاستثناء المخصص المفحوص يرث من Exception. تصرّح به take بـ throws وترميه بـ throw. ينجح الاستدعاء الأول فيتغير الرصيد قبل أن يفشل الثاني.\nclass Low extends Exception { Low(String m) { super(m); } }\nclass Acc { int b = 10;\n  void take(int x) throws Low {\n    if (x > b) throw new Low(\"need \" + (x - b));\n    b -= x; } }\n// main\nAcc c = new Acc();\ntry { c.take(4); c.take(9); }\ncatch (Low e) { System.out.println(e.getMessage()); }\nSystem.out.println(c.b);\nالمخرجات:\nneed 3\n6"
+    },
+    {
+     "en": "A resource such as a file implements AutoCloseable. try-with-resources closes it automatically when the block ends, in the reverse order of opening, even if an exception occurs.",
+     "ar": "المورد مثل الملف ينفّذ AutoCloseable. وtry-with-resources تغلقه تلقائيًا عند انتهاء الكتلة بعكس ترتيب الفتح حتى لو حدث استثناء."
+    }
+   ],
+   "why": [
+    {
+     "en": "Exceptions separate the normal logic from the error handling. Without them, every method would return error codes that each caller must test and pass up. With them, the code that detects the problem throws, and the code that knows what to do catches.",
+     "ar": "تفصل الاستثناءات المنطق العادي عن معالجة الأخطاء. وبدونها تعيد كل دالة رموز أخطاء يجب على كل مستدعٍ فحصها وتمريرها. معها يرمي الكود الذي يكتشف المشكلة ويلتقطها الكود الذي يعرف ماذا يفعل."
+    },
+    {
+     "en": "Checked exceptions make the caller think about failures that can really happen, such as a missing file. Unchecked exceptions usually show a bug in the program, such as a null reference or a wrong index.",
+     "ar": "تجبر المفحوصة المستدعي على التفكير في فشل ممكن فعلًا مثل غياب ملف. وغير المفحوصة تدل عادةً على خطأ في البرنامج مثل مرجع null أو فهرس خاطئ."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Two resources and a body. What is the order of the output?\nclass R implements AutoCloseable { String n;\n  R(String n) { this.n = n; System.out.println(\"open \" + n); }\n  public void close() { System.out.println(\"close \" + n); } }\n// main\ntry (R a = new R(\"a\"); R b = new R(\"b\")) {\n  System.out.println(\"body\");\n}\nOutput:\nopen a\nopen b\nbody\nclose b\nclose a",
+      "ar": "موردان وجسم. ما ترتيب المخرجات؟\nclass R implements AutoCloseable { String n;\n  R(String n) { this.n = n; System.out.println(\"open \" + n); }\n  public void close() { System.out.println(\"close \" + n); } }\n// main\ntry (R a = new R(\"a\"); R b = new R(\"b\")) {\n  System.out.println(\"body\");\n}\nالمخرجات:\nopen a\nopen b\nbody\nclose b\nclose a"
+     },
+     "steps": [
+      {
+       "en": "Resources are opened in the order written: a first, then b.",
+       "ar": "تُفتح الموارد بالترتيب المكتوب: a ثم b."
+      },
+      {
+       "en": "The body runs and prints body.",
+       "ar": "يعمل الجسم ويطبع body."
+      },
+      {
+       "en": "At the end of the block, close is called automatically in reverse order: b first, then a.",
+       "ar": "عند نهاية الكتلة تُستدعى close تلقائيًا بالعكس: b أولًا ثم a."
+      },
+      {
+       "en": "No finally block is needed.",
+       "ar": "لا حاجة إلى كتلة finally."
+      }
+     ],
+     "ans": {
+      "en": "It prints open a, open b, body, close b, close a, one per line.",
+      "ar": "يطبع open a ثم open b ثم body ثم close b ثم close a، كل واحدة في سطر."
+     }
+    },
+    {
+     "q": {
+      "en": "An exception travels up two methods. What is printed?\nclass Bad extends Exception { Bad(String m) { super(m); } }\nclass H { static void a() throws Bad { b(); System.out.println(\"not here\"); }\n  static void b() throws Bad { throw new Bad(\"from b\"); } }\n// main\ntry { H.a(); }\ncatch (Bad e) { System.out.println(e.getMessage()); }\nfinally { System.out.println(\"end\"); }\nOutput:\nfrom b\nend",
+      "ar": "استثناء يصعد عبر دالتين. ماذا يُطبع؟\nclass Bad extends Exception { Bad(String m) { super(m); } }\nclass H { static void a() throws Bad { b(); System.out.println(\"not here\"); }\n  static void b() throws Bad { throw new Bad(\"from b\"); } }\n// main\ntry { H.a(); }\ncatch (Bad e) { System.out.println(e.getMessage()); }\nfinally { System.out.println(\"end\"); }\nالمخرجات:\nfrom b\nend"
+     },
+     "steps": [
+      {
+       "en": "a() calls b(), and b() throws Bad with the message from b.",
+       "ar": "تستدعي a() الدالة b() وترمي b() الاستثناء Bad برسالة from b."
+      },
+      {
+       "en": "The rest of b and the print statement in a are skipped: not here is never printed.",
+       "ar": "يُتجاوز بقية b وعبارة الطباعة في a فلا تُطبع not here أبدًا."
+      },
+      {
+       "en": "The exception reaches main, where the catch block prints the message.",
+       "ar": "يصل الاستثناء إلى main فتطبع كتلة catch الرسالة."
+      },
+      {
+       "en": "finally runs after the catch and prints end.",
+       "ar": "تعمل finally بعد catch وتطبع end."
+      }
+     ],
+     "ans": {
+      "en": "It prints from b then end.",
+      "ar": "يطبع from b ثم end."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Writing an empty catch block, catch (Exception e) { }.",
+      "ar": "كتابة كتلة catch فارغة catch (Exception e) { }."
+     },
+     "cause": {
+      "en": "It silences the error message quickly.",
+      "ar": "تُسكت رسالة الخطأ بسرعة."
+     },
+     "right": {
+      "en": "Handle the problem, or report it, or let it propagate. A hidden failure is harder to find later.",
+      "ar": "عالج المشكلة أو أبلغ عنها أو دعها تنتقل. الفشل المخفي أصعب اكتشافًا لاحقًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Putting catch (Exception e) before catch (NumberFormatException e).",
+      "ar": "وضع catch (Exception e) قبل catch (NumberFormatException e)."
+     },
+     "cause": {
+      "en": "Students think the general one is safer to put first.",
+      "ar": "يظن الطلاب أن العامة أسلم إن وُضعت أولًا."
+     },
+     "right": {
+      "en": "The compiler rejects it, since the specific block can never be reached. Put specific types first.",
+      "ar": "يرفضها المترجم لأن الكتلة الخاصة لا تُبلَغ أبدًا. ضع الأنواع الخاصة أولًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Expecting statements after the throwing line inside try to run.",
+      "ar": "توقع تنفيذ العبارات التي تلي سطر الرمي داخل try."
+     },
+     "cause": {
+      "en": "Reading the code as if nothing can go wrong.",
+      "ar": "قراءة الكود كأنه لا يمكن أن يحدث خطأ."
+     },
+     "right": {
+      "en": "When an exception is thrown, the rest of the try block is skipped and control jumps to the matching catch.",
+      "ar": "عند رمي استثناء يُتجاوز بقية try وينتقل التحكم إلى catch المناسبة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Generics and collections basics",
+    "ar": "أساسيات الأنواع العامة والمجموعات"
+   },
+   "idea": [
+    {
+     "en": "A collection holds many objects. An ArrayList is a resizable list that keeps order and gives index access from 0. A HashMap stores pairs of key and value and finds a value quickly by its key. Generics put the element type in angle brackets, so the compiler knows what the collection holds.",
+     "ar": "المجموعة (collection) تحمل كائنات كثيرة. القائمة ArrayList مصفوفة قابلة لتغيير الحجم تحفظ الترتيب وتتيح الوصول بالفهرس من 0. والخريطة HashMap تخزّن أزواجًا من مفتاح وقيمة وتجد القيمة بسرعة بمفتاحها. وتضع الأنواع العامة (generics) نوع العنصر بين قوسين زاويّين فيعرف المترجم ما تحمله المجموعة."
+    },
+    {
+     "en": "The type argument must be a class, so use Integer, not int, as an element type. Java converts between int and Integer automatically (autoboxing). The empty angle brackets (the diamond) on the right side let the compiler infer the type.",
+     "ar": "نوع العنصر يجب أن يكون صنفًا، فاستخدم Integer لا int. وتحوّل جافا بين int وInteger تلقائيًا (autoboxing). والقوسان الزاويّان الفارغان (الماسة diamond) في الطرف الأيمن يتيحان للمترجم استنتاج النوع."
+    },
+    {
+     "en": "A list keeps duplicates and order. contains tests for an element, indexOf gives the first position, and the for-each loop visits every element.\n// main\nList<String> l = new ArrayList<>();\nl.add(\"b\"); l.add(\"a\"); l.add(\"b\");\nSystem.out.println(l + \" \" + l.size());\nSystem.out.println(l.get(0) + \" \" + l.contains(\"a\") + \" \" + l.indexOf(\"b\"));\nfor (String x : l) System.out.print(x.toUpperCase());\nOutput:\n[b, a, b] 3\nb true 0\nBAB",
+     "ar": "القائمة تحفظ المكرر والترتيب. تختبر contains وجود عنصر، وتعطي indexOf أول موضع، وتزور حلقة for-each كل العناصر.\n// main\nList<String> l = new ArrayList<>();\nl.add(\"b\"); l.add(\"a\"); l.add(\"b\");\nSystem.out.println(l + \" \" + l.size());\nSystem.out.println(l.get(0) + \" \" + l.contains(\"a\") + \" \" + l.indexOf(\"b\"));\nfor (String x : l) System.out.print(x.toUpperCase());\nالمخرجات:\n[b, a, b] 3\nb true 0\nBAB"
+    }
+   ],
+   "rule": [
+    {
+     "en": "A map has unique keys: put with an existing key replaces the value. get returns null for a missing key. HashMap gives no guarantee about the order of its entries, so never rely on it. TreeMap keeps the keys sorted.",
+     "ar": "مفاتيح الخريطة فريدة: put بمفتاح موجود تستبدل القيمة. وget تعيد null للمفتاح الغائب. ولا تضمن HashMap ترتيب عناصرها فلا تعتمد عليه. أما TreeMap فتبقي المفاتيح مرتبة."
+    },
+    {
+     "en": "Counting words with a TreeMap of String to Integer. getOrDefault gives 0 for a new word.\n// main\nMap<String, Integer> m = new TreeMap<>();\nfor (String w : \"a b a c a\".split(\" \"))\n  m.put(w, m.getOrDefault(w, 0) + 1);\nSystem.out.println(m);\nSystem.out.println(m.get(\"a\") + \" \" + m.containsKey(\"z\") + \" \" + m.get(\"z\"));\nOutput:\n{a=3, b=1, c=1}\n3 false null",
+     "ar": "عدّ الكلمات بـ TreeMap من String إلى Integer. تعطي getOrDefault القيمة 0 للكلمة الجديدة.\n// main\nMap<String, Integer> m = new TreeMap<>();\nfor (String w : \"a b a c a\".split(\" \"))\n  m.put(w, m.getOrDefault(w, 0) + 1);\nSystem.out.println(m);\nSystem.out.println(m.get(\"a\") + \" \" + m.containsKey(\"z\") + \" \" + m.get(\"z\"));\nالمخرجات:\n{a=3, b=1, c=1}\n3 false null"
+    },
+    {
+     "en": "To sort your own class, implement Comparable so it has a natural order: compareTo returns a negative number, zero or a positive number. To sort in another order, pass a Comparator, which is a separate object that compares two elements.",
+     "ar": "لفرز صنفك نفّذ Comparable ليكون له ترتيب طبيعي: تعيد compareTo عددًا سالبًا أو صفرًا أو موجبًا. ولفرز بترتيب آخر مرّر Comparator وهو كائن منفصل يقارن عنصرين."
+    },
+    {
+     "en": "The class S has a natural order by grade. The Comparator sorts by name instead, without changing S.\nclass S implements Comparable<S> { String n; int g;\n  S(String n, int g) { this.n = n; this.g = g; }\n  public int compareTo(S o) { return Integer.compare(g, o.g); }\n  public String toString() { return n + g; } }\n// main\nList<S> l = new ArrayList<>(List.of(new S(\"a\", 7), new S(\"b\", 3), new S(\"c\", 5)));\nCollections.sort(l);\nSystem.out.println(l);\nl.sort(Comparator.comparing(x -> x.n));\nSystem.out.println(l);\nOutput:\n[b3, c5, a7]\n[a7, b3, c5]",
+     "ar": "للصنف S ترتيب طبيعي بالدرجة. والمقارِن (Comparator) يفرز بالاسم دون تغيير S.\nclass S implements Comparable<S> { String n; int g;\n  S(String n, int g) { this.n = n; this.g = g; }\n  public int compareTo(S o) { return Integer.compare(g, o.g); }\n  public String toString() { return n + g; } }\n// main\nList<S> l = new ArrayList<>(List.of(new S(\"a\", 7), new S(\"b\", 3), new S(\"c\", 5)));\nCollections.sort(l);\nSystem.out.println(l);\nl.sort(Comparator.comparing(x -> x.n));\nSystem.out.println(l);\nالمخرجات:\n[b3, c5, a7]\n[a7, b3, c5]"
+    }
+   ],
+   "why": [
+    {
+     "en": "Generics let the compiler reject a wrong element at compile time, for example an Integer added to an ArrayList of String. Without them, the error would appear later as a ClassCastException, far from its cause.",
+     "ar": "تتيح الأنواع العامة للمترجم رفض العنصر الخاطئ وقت الترجمة، مثل إضافة Integer إلى ArrayList of String. وبدونها يظهر الخطأ لاحقًا كـ ClassCastException بعيدًا عن سببه."
+    },
+    {
+     "en": "A class has only one compareTo, so one natural order. Real programs need many orders (by name, by grade), which is why Comparator exists as a separate object.",
+     "ar": "للصنف compareTo واحدة فقط أي ترتيب طبيعي واحد. وتحتاج البرامج الحقيقية ترتيبات كثيرة (بالاسم، بالدرجة)، ولهذا وُجد Comparator كائنًا منفصلًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Two remove methods. What does each call remove?\n// main\nList<Integer> l = new ArrayList<>(List.of(10, 20, 30));\nl.remove(1);\nSystem.out.println(l);\nl.remove(Integer.valueOf(10));\nSystem.out.println(l);\nOutput:\n[10, 30]\n[30]",
+      "ar": "دالتا إزالة. ماذا تزيل كل استدعاء؟\n// main\nList<Integer> l = new ArrayList<>(List.of(10, 20, 30));\nl.remove(1);\nSystem.out.println(l);\nl.remove(Integer.valueOf(10));\nSystem.out.println(l);\nالمخرجات:\n[10, 30]\n[30]"
+     },
+     "steps": [
+      {
+       "en": "The list is 10, 20, 30.",
+       "ar": "القائمة هي 10 و20 و30."
+      },
+      {
+       "en": "l.remove(1): the argument is an int, so it is an index. It removes the element at index 1, which is 20.",
+       "ar": "الاستدعاء l.remove(1): الوسيط int فهو فهرس. يزيل العنصر في الفهرس 1 وهو 20."
+      },
+      {
+       "en": "Integer.valueOf(10) is an object, so remove(Object) is chosen. It removes the element equal to 10.",
+       "ar": "القيمة Integer.valueOf(10) كائن فتُختار remove(Object). تزيل العنصر المساوي لـ 10."
+      },
+      {
+       "en": "Only 30 remains.",
+       "ar": "يبقى 30 فقط."
+      }
+     ],
+     "ans": {
+      "en": "It prints [10, 30] then [30].",
+      "ar": "يطبع [10, 30] ثم [30]."
+     }
+    },
+    {
+     "q": {
+      "en": "Replacing a value and reading all values. What is printed?\n// main\nMap<String, Integer> m = new HashMap<>();\nm.put(\"x\", 1); m.put(\"y\", 2); m.put(\"x\", 5);\nint sum = 0;\nfor (int v : m.values()) sum += v;\nSystem.out.println(m.size() + \" \" + m.get(\"x\") + \" \" + sum);\nOutput:\n2 5 7",
+      "ar": "استبدال قيمة وقراءة كل القيم. ماذا يُطبع؟\n// main\nMap<String, Integer> m = new HashMap<>();\nm.put(\"x\", 1); m.put(\"y\", 2); m.put(\"x\", 5);\nint sum = 0;\nfor (int v : m.values()) sum += v;\nSystem.out.println(m.size() + \" \" + m.get(\"x\") + \" \" + sum);\nالمخرجات:\n2 5 7"
+     },
+     "steps": [
+      {
+       "en": "put x as 1 and y as 2 makes two entries.",
+       "ar": "الإضافة x بـ 1 وy بـ 2 تنشئ إدخالين."
+      },
+      {
+       "en": "put x as 5 uses an existing key, so it replaces 1 with 5. The size stays 2.",
+       "ar": "الإضافة x بـ 5 بمفتاح موجود فتستبدل 1 بـ 5. ويبقى الحجم 2."
+      },
+      {
+       "en": "values() gives 5 and 2, whatever the order, so the sum is 7.",
+       "ar": "تعطي values() القيمتين 5 و2 مهما كان الترتيب فالمجموع 7."
+      }
+     ],
+     "ans": {
+      "en": "It prints 2 5 7.",
+      "ar": "يطبع 2 5 7."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Calling remove(1) on a list of Integer and expecting it to delete the value 1.",
+      "ar": "استدعاء remove(1) على قائمة Integer وتوقع حذف القيمة 1."
+     },
+     "cause": {
+      "en": "The argument looks like a value, but an int argument means an index.",
+      "ar": "يبدو الوسيط قيمة لكن الوسيط int يعني فهرسًا."
+     },
+     "right": {
+      "en": "Use remove(Integer.valueOf(1)) to remove by value.",
+      "ar": "استخدم remove(Integer.valueOf(1)) للحذف بالقيمة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Removing elements from a list inside a for-each loop over the same list.",
+      "ar": "إزالة عناصر من قائمة داخل حلقة for-each على القائمة نفسها."
+     },
+     "cause": {
+      "en": "The loop and the list are changed at the same time.",
+      "ar": "تتغير الحلقة والقائمة في الوقت نفسه."
+     },
+     "right": {
+      "en": "It usually fails with ConcurrentModificationException. Use an Iterator remove, or removeIf, or loop over a copy.",
+      "ar": "وتفشل عادةً بـ ConcurrentModificationException. استخدم remove الخاصة بـ Iterator أو removeIf أو كرّر على نسخة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Printing a HashMap and expecting the order of insertion.",
+      "ar": "طباعة HashMap وتوقع ترتيب الإدخال."
+     },
+     "cause": {
+      "en": "It seems to keep order in small tests.",
+      "ar": "تبدو محافظة على الترتيب في الاختبارات الصغيرة."
+     },
+     "right": {
+      "en": "HashMap has no order guarantee. Use TreeMap for sorted keys.",
+      "ar": "لا تضمن HashMap ترتيبًا. استخدم TreeMap للمفاتيح المرتبة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Immutability and defensive copying",
+    "ar": "عدم القابلية للتغيير والنسخ الدفاعي"
+   },
+   "idea": [
+    {
+     "en": "An immutable object never changes after it is built. Make the class final, make all fields private and final, provide no setters, and let operations return a new object. String is immutable.",
+     "ar": "الكائن غير القابل للتغيير (immutable) لا يتغير بعد بنائه. اجعل الصنف final وكل الحقول خاصة وfinal ولا تضع دوال تعديل، ودع العمليات تعيد كائنًا جديدًا. والصنف String كائناته غير قابلة للتغيير."
+    },
+    {
+     "en": "plus does not change a. It builds and returns a new Money, so a keeps 5.\nfinal class Money { private final int c;\n  Money(int c) { this.c = c; }\n  Money plus(int d) { return new Money(c + d); }\n  int get() { return c; } }\n// main\nMoney a = new Money(5);\nMoney b = a.plus(3);\nSystem.out.println(a.get() + \" \" + b.get());\nOutput:\n5 8",
+     "ar": "plus لا تغيّر a. بل تبني وتعيد كائن Money جديدًا فيبقى a على 5.\nfinal class Money { private final int c;\n  Money(int c) { this.c = c; }\n  Money plus(int d) { return new Money(c + d); }\n  int get() { return c; } }\n// main\nMoney a = new Money(5);\nMoney b = a.plus(3);\nSystem.out.println(a.get() + \" \" + b.get());\nالمخرجات:\n5 8"
+    }
+   ],
+   "rule": [
+    {
+     "en": "final on a field means the variable cannot be assigned again. It does not make the object it refers to unchangeable. A final list can still receive new elements.",
+     "ar": "الكلمة final على حقل تعني أن المتغير لا يُسند ثانية. ولا تجعل الكائن الذي يشير إليه ثابتًا. فالقائمة final يمكن أن تستقبل عناصر جديدة."
+    },
+    {
+     "en": "Defensive copying: when a class holds a mutable object, such as an array or list, copy it when it comes in through the constructor and copy it when it goes out through a getter. Then outsiders never hold a reference to your internal state.",
+     "ar": "النسخ الدفاعي (defensive copying): عندما يحمل الصنف كائنًا قابلًا للتغيير مثل مصفوفة أو قائمة، انسخه عند دخوله من المُنشئ وانسخه عند خروجه من دالة الوصول. فلا يحمل الخارج أبدًا مرجعًا إلى حالتك الداخلية."
+    },
+    {
+     "en": "leak returns the internal list itself, so the caller changes it. safe returns a copy, so the change goes to the copy only.\nclass Team { private final List<String> m = new ArrayList<>();\n  List<String> leak() { return m; }\n  List<String> safe() { return new ArrayList<>(m); } }\n// main\nTeam t = new Team();\nt.leak().add(\"x\");\nt.safe().add(\"y\");\nSystem.out.println(t.leak().size() + \" \" + t.safe());\nOutput:\n1 [x]",
+     "ar": "تعيد leak القائمة الداخلية نفسها فيغيّرها المستدعي. وتعيد safe نسخة فيذهب التغيير إلى النسخة فقط.\nclass Team { private final List<String> m = new ArrayList<>();\n  List<String> leak() { return m; }\n  List<String> safe() { return new ArrayList<>(m); } }\n// main\nTeam t = new Team();\nt.leak().add(\"x\");\nt.safe().add(\"y\");\nSystem.out.println(t.leak().size() + \" \" + t.safe());\nالمخرجات:\n1 [x]"
+    }
+   ],
+   "why": [
+    {
+     "en": "A private field is not enough. If the constructor stores the array that the caller passed, the caller still holds a reference to the same array and can change your state later, bypassing every check you wrote. A copy cuts that link.",
+     "ar": "الحقل الخاص لا يكفي. فإذا خزّن المُنشئ المصفوفة التي مرّرها المستدعي بقي المستدعي يحمل مرجعًا إلى المصفوفة نفسها ويستطيع تغيير حالتك لاحقًا متجاوزًا كل فحوصك. والنسخة تقطع هذه الصلة."
+    },
+    {
+     "en": "Immutable objects are easy to reason about: their state is the same for their whole life, so they can be shared without fear.",
+     "ar": "الكائنات غير القابلة للتغيير سهلة الفهم: حالتها واحدة طوال حياتها فيمكن مشاركتها دون خوف."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "The constructor copies the array. What is printed?\nclass H { private final int[] d;\n  H(int[] d) { this.d = d.clone(); }\n  int first() { return d[0]; } }\n// main\nint[] arr = { 1, 2 };\nH h = new H(arr);\narr[0] = 99;\nSystem.out.println(h.first() + \" \" + arr[0]);\nOutput:\n1 99",
+      "ar": "المُنشئ ينسخ المصفوفة. ماذا يُطبع؟\nclass H { private final int[] d;\n  H(int[] d) { this.d = d.clone(); }\n  int first() { return d[0]; } }\n// main\nint[] arr = { 1, 2 };\nH h = new H(arr);\narr[0] = 99;\nSystem.out.println(h.first() + \" \" + arr[0]);\nالمخرجات:\n1 99"
+     },
+     "steps": [
+      {
+       "en": "arr holds 1 and 2. The constructor stores d.clone(), a separate array with the same content.",
+       "ar": "تحمل arr القيمتين 1 و2. يخزّن المُنشئ d.clone() وهي مصفوفة منفصلة بالمحتوى نفسه."
+      },
+      {
+       "en": "arr[0] = 99 changes only the caller's array.",
+       "ar": "الأمر arr[0] = 99 يغيّر مصفوفة المستدعي فقط."
+      },
+      {
+       "en": "h.first() reads the private copy, which is still 1.",
+       "ar": "تقرأ h.first() النسخة الخاصة وما زالت 1."
+      },
+      {
+       "en": "Without clone, both would print 99.",
+       "ar": "ولولا clone لطبعت كلتاهما 99."
+      }
+     ],
+     "ans": {
+      "en": "It prints 1 99.",
+      "ar": "يطبع 1 99."
+     }
+    },
+    {
+     "q": {
+      "en": "Calling a method on an immutable String. What is printed?\n// main\nString s = \"abc\";\nString t = s.toUpperCase();\ns.concat(\"x\");\nSystem.out.println(s + \" \" + t);\nOutput:\nabc ABC",
+      "ar": "استدعاء دالة على String غير قابل للتغيير. ماذا يُطبع؟\n// main\nString s = \"abc\";\nString t = s.toUpperCase();\ns.concat(\"x\");\nSystem.out.println(s + \" \" + t);\nالمخرجات:\nabc ABC"
+     },
+     "steps": [
+      {
+       "en": "s.toUpperCase() builds a new string ABC and t refers to it.",
+       "ar": "تبني s.toUpperCase() نصًا جديدًا ABC ويشير إليه t."
+      },
+      {
+       "en": "s.concat(\"x\") also builds a new string, but nobody stores it, so it is lost.",
+       "ar": "وتبني s.concat(\"x\") نصًا جديدًا أيضًا لكن لا أحد يخزّنه فيضيع."
+      },
+      {
+       "en": "The original s is unchanged: abc.",
+       "ar": "يبقى s الأصلي دون تغيير: abc."
+      }
+     ],
+     "ans": {
+      "en": "It prints abc ABC.",
+      "ar": "يطبع abc ABC."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Believing that a final reference makes the object constant.",
+      "ar": "الاعتقاد أن المرجع final يجعل الكائن ثابتًا."
+     },
+     "cause": {
+      "en": "The word final sounds like \"cannot change\".",
+      "ar": "كلمة final توحي بأنه لا يتغير."
+     },
+     "right": {
+      "en": "final fixes the variable only. Make the object immutable or return copies.",
+      "ar": "final يثبّت المتغير فقط. اجعل الكائن غير قابل للتغيير أو أعد نسخًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Returning an internal array or list directly from a getter.",
+      "ar": "إرجاع مصفوفة أو قائمة داخلية مباشرةً من دالة وصول."
+     },
+     "cause": {
+      "en": "A getter normally returns the field, and that seems enough.",
+      "ar": "تعيد دالة الوصول عادةً الحقل ويبدو هذا كافيًا."
+     },
+     "right": {
+      "en": "Return a copy, such as clone() for arrays or new ArrayList(list) for lists.",
+      "ar": "أعد نسخة مثل clone() للمصفوفات أو ArrayList جديدة من القائمة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Calling s.toUpperCase() on a String and ignoring the result.",
+      "ar": "استدعاء s.toUpperCase() على String وتجاهل الناتج."
+     },
+     "cause": {
+      "en": "Students think the method changes s as in a setter.",
+      "ar": "يظن الطلاب أن الدالة تغيّر s مثل دالة التعديل."
+     },
+     "right": {
+      "en": "Store the result: s = s.toUpperCase().",
+      "ar": "خزّن الناتج: s = s.toUpperCase()."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Basic design, UML and testing by hand",
+    "ar": "التصميم الأساسي وUML والاختبار اليدوي"
+   },
+   "idea": [
+    {
+     "en": "To design, read the problem text. Nouns suggest classes, facts about them suggest fields, verbs suggest methods, and rules suggest invariants. For example, from a library text come Book and Member, and a rule that a member may borrow at most two books.",
+     "ar": "للتصميم اقرأ نص المسألة. الأسماء توحي بالأصناف، والمعلومات عنها توحي بالحقول، والأفعال توحي بالدوال، والقواعد توحي بالثوابت. فمن نص مكتبة تأتي Book وMember وقاعدة أن العضو يستعير كتابين كحد أقصى."
+    },
+    {
+     "en": "A UML class diagram shows classes as boxes with three parts: the name at the top, the attributes in the middle and the operations at the bottom. A minus sign before a name means private, a plus sign means public, and a hash sign means protected.",
+     "ar": "يعرض مخطط الأصناف في UML الأصناف صناديق من ثلاثة أجزاء: الاسم في الأعلى والخصائص في الوسط والعمليات في الأسفل. وتعني الإشارة - قبل الاسم private، والإشارة + تعني public، والإشارة # تعني protected."
+    },
+    {
+     "en": "Relations: a plain line is an association, with multiplicities such as 1 and 0..* at the ends. Inheritance is a solid line with a hollow triangle at the parent. Implementing an interface is a dashed line with a hollow triangle. Composition has a filled diamond at the owner's end.",
+     "ar": "العلاقات: الخط البسيط ارتباط (association) مع أعداد مثل 1 و0..* عند الطرفين. والوراثة خط متصل برأس مثلث مفرغ عند الأب. وتنفيذ الواجهة خط متقطع برأس مثلث مفرغ. والتركيب معيّن (diamond) مملوء عند طرف المالك."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Cohesion measures how strongly the parts of one class belong together. Aim for high cohesion: one clear purpose. Coupling measures how much a class depends on others. Aim for low coupling: depend on the public methods or interfaces of others, not on their internals.",
+     "ar": "التماسك (cohesion) يقيس مدى انتماء أجزاء الصنف الواحد لبعضها. اسعَ إلى تماسك عالٍ: غرض واضح واحد. والاقتران (coupling) يقيس مقدار اعتماد الصنف على غيره. اسعَ إلى اقتران منخفض: اعتمد على الدوال العامة أو الواجهات لا على التفاصيل الداخلية."
+    },
+    {
+     "en": "Testing by hand uses a trace table. Write a column for each field and a row for each statement, and fill in the state after the statement. Then compare with what the class should do, including the edge cases.",
+     "ar": "الاختبار اليدوي يستخدم جدول تتبع. اكتب عمودًا لكل حقل وصفًا لكل عبارة، واملأ الحالة بعد العبارة. ثم قارن بما يجب أن يفعله الصنف مع الحالات الحدية."
+    },
+    {
+     "en": "A tiny check method prints PASS or FAIL for each expected value. The last check is wrong on purpose, to show a failure.\nclass Cnt { int v; void inc() { v++; } }\nclass H { static void check(String n, boolean ok) {\n  System.out.println(n + (ok ? \" PASS\" : \" FAIL\")); } }\n// main\nCnt c = new Cnt();\nH.check(\"start\", c.v == 0);\nc.inc(); c.inc();\nH.check(\"two\", c.v == 2);\nH.check(\"wrong\", c.v == 3);\nOutput:\nstart PASS\ntwo PASS\nwrong FAIL",
+     "ar": "دالة فحص صغيرة تطبع PASS أو FAIL لكل قيمة متوقعة. الفحص الأخير خاطئ عمدًا لإظهار حالة فشل.\nclass Cnt { int v; void inc() { v++; } }\nclass H { static void check(String n, boolean ok) {\n  System.out.println(n + (ok ? \" PASS\" : \" FAIL\")); } }\n// main\nCnt c = new Cnt();\nH.check(\"start\", c.v == 0);\nc.inc(); c.inc();\nH.check(\"two\", c.v == 2);\nH.check(\"wrong\", c.v == 3);\nالمخرجات:\nstart PASS\ntwo PASS\nwrong FAIL"
+    }
+   ],
+   "why": [
+    {
+     "en": "A model made before coding is cheap to change. Cohesion and coupling matter because a class with one purpose and few dependencies can be understood, tested and replaced alone.",
+     "ar": "النموذج المرسوم قبل البرمجة رخيص التعديل. والتماسك والاقتران مهمان لأن الصنف ذا الغرض الواحد والاعتماديات القليلة يمكن فهمه واختباره واستبداله وحده."
+    },
+    {
+     "en": "A trace table shows bugs that a quick reading hides, because it forces you to follow the state exactly as the computer does.",
+     "ar": "يكشف جدول التتبع أخطاء تخفيها القراءة السريعة لأنه يلزمك بمتابعة الحالة كما يفعل الحاسوب تمامًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Library modelling: a member may borrow at most two books, and a book is borrowed by one member at a time. Does the code keep the rules? What is printed?\nclass Book { String t; boolean out; Book(String t) { this.t = t; } }\nclass Member { int count;\n  boolean borrow(Book b) {\n    if (b.out || count >= 2) return false;\n    b.out = true; count++; return true; } }\n// main\nBook x = new Book(\"A\"), y = new Book(\"B\"), z = new Book(\"C\");\nMember m = new Member();\nSystem.out.println(m.borrow(x) + \" \" + m.borrow(x) + \" \"\n  + m.borrow(y) + \" \" + m.borrow(z));\nOutput:\ntrue false true false",
+      "ar": "نمذجة مكتبة: يستعير العضو كتابين كحد أقصى، والكتاب يستعيره عضو واحد في الوقت. هل يحفظ الكود القواعد؟ ماذا يُطبع؟\nclass Book { String t; boolean out; Book(String t) { this.t = t; } }\nclass Member { int count;\n  boolean borrow(Book b) {\n    if (b.out || count >= 2) return false;\n    b.out = true; count++; return true; } }\n// main\nBook x = new Book(\"A\"), y = new Book(\"B\"), z = new Book(\"C\");\nMember m = new Member();\nSystem.out.println(m.borrow(x) + \" \" + m.borrow(x) + \" \"\n  + m.borrow(y) + \" \" + m.borrow(z));\nالمخرجات:\ntrue false true false"
+     },
+     "steps": [
+      {
+       "en": "Classes: Book with t (the title) and out, Member with count. In UML: Book has - t and - out; Member has - count and a plus borrow(b).",
+       "ar": "الأصناف: Book فيه t (العنوان) وout، وMember فيه count. في UML: Book فيه - t و- out، وMember فيه - count والدالة + borrow(b)."
+      },
+      {
+       "en": "borrow(x): the book is free and count is 0, so it succeeds: true. Now x.out is true and count is 1.",
+       "ar": "الاستعارة borrow(x): الكتاب حر وcount تساوي 0 فتنجح: true. صار x.out صحيحًا وcount تساوي 1."
+      },
+      {
+       "en": "borrow(x) again: x.out is true, so false.",
+       "ar": "الاستعارة borrow(x) ثانية: x.out صحيحة فالنتيجة false."
+      },
+      {
+       "en": "borrow(y) succeeds: true, count becomes 2. borrow(z) fails because count is 2: false.",
+       "ar": "الاستعارة borrow(y) تنجح: true وتصبح count تساوي 2. واستعارة borrow(z) تفشل لأن count تساوي 2: false."
+      }
+     ],
+     "ans": {
+      "en": "It prints true false true false.",
+      "ar": "يطبع true false true false."
+     }
+    },
+    {
+     "q": {
+      "en": "Trace the state of the object after each statement. What is printed?\nclass Cnt { int v, step = 1;\n  void inc() { v += step; }\n  void setStep(int s) { step = s; } }\n// main\nCnt c = new Cnt();\nc.inc();\nc.setStep(5);\nc.inc();\nc.inc();\nSystem.out.println(c.v + \" \" + c.step);\nOutput:\n11 5",
+      "ar": "تتبّع حالة الكائن بعد كل عبارة. ماذا يُطبع؟\nclass Cnt { int v, step = 1;\n  void inc() { v += step; }\n  void setStep(int s) { step = s; } }\n// main\nCnt c = new Cnt();\nc.inc();\nc.setStep(5);\nc.inc();\nc.inc();\nSystem.out.println(c.v + \" \" + c.step);\nالمخرجات:\n11 5"
+     },
+     "steps": [
+      {
+       "en": "After new Cnt(): v is 0, step is 1.",
+       "ar": "بعد new Cnt(): تكون v تساوي 0 وstep تساوي 1."
+      },
+      {
+       "en": "After c.inc(): v = 0 + 1 = 1, step is 1.",
+       "ar": "بعد c.inc(): تصبح v = 0 + 1 = 1 وstep تساوي 1."
+      },
+      {
+       "en": "After c.setStep(5): v is 1, step is 5.",
+       "ar": "بعد c.setStep(5): تبقى v تساوي 1 وstep تساوي 5."
+      },
+      {
+       "en": "After the first later c.inc(): v = 1 + 5 = 6. After the second: v = 6 + 5 = 11.",
+       "ar": "بعد أول c.inc() لاحقة: v = 1 + 5 = 6. وبعد الثانية: v = 6 + 5 = 11."
+      }
+     ],
+     "ans": {
+      "en": "It prints 11 5.",
+      "ar": "يطبع 11 5."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "One huge class that does everything: reads input, stores data and prints reports.",
+      "ar": "صنف ضخم واحد يفعل كل شيء: يقرأ المدخلات ويخزن البيانات ويطبع التقارير."
+     },
+     "cause": {
+      "en": "It is easy to keep adding to the class that already works.",
+      "ar": "من السهل الإضافة إلى الصنف الذي يعمل أصلًا."
+     },
+     "right": {
+      "en": "Split by purpose: each class has one clear job, which raises cohesion.",
+      "ar": "قسّم حسب الغرض: لكل صنف مهمة واحدة واضحة فيرتفع التماسك."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Drawing the inheritance arrow toward the child.",
+      "ar": "رسم سهم الوراثة نحو الابن."
+     },
+     "cause": {
+      "en": "The arrow seems to show who gives and who receives.",
+      "ar": "يبدو السهم كأنه يبين من يعطي ومن يستقبل."
+     },
+     "right": {
+      "en": "The hollow triangle sits at the parent: the child points to the class it extends.",
+      "ar": "المثلث المفرغ عند الأب: يشير الابن إلى الصنف الذي يرث منه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Tracing only the final answer, or testing only normal values.",
+      "ar": "تتبع الناتج النهائي فقط أو اختبار القيم العادية فقط."
+     },
+     "cause": {
+      "en": "The final value looks right, so the steps are skipped.",
+      "ar": "تبدو القيمة النهائية صحيحة فتُهمل الخطوات."
+     },
+     "right": {
+      "en": "Write the state after every statement and test edge cases such as zero, the limit and one over the limit.",
+      "ar": "اكتب الحالة بعد كل عبارة واختبر الحالات الحدية مثل الصفر والحد وما يزيد عنه بواحد."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "Predict the output. Fields were never set.\nclass T { int i; boolean b; double d; String s; char c; }\n// main\nT t = new T();\nSystem.out.println(t.i + \" \" + t.b + \" \" + t.d + \" \" + t.s + \" \" + (int) t.c);\nOutput:\n0 false 0.0 null 0",
+    "ar": "توقّع المخرجات. لم تُضبط الحقول.\nclass T { int i; boolean b; double d; String s; char c; }\n// main\nT t = new T();\nSystem.out.println(t.i + \" \" + t.b + \" \" + t.d + \" \" + t.s + \" \" + (int) t.c);\nالمخرجات:\n0 false 0.0 null 0"
+   },
+   "ans": {
+    "en": "Output: 0 false 0.0 null 0",
+    "ar": "المخرجات: 0 false 0.0 null 0"
+   },
+   "sol": [
+    {
+     "en": "Fields get default values: int is 0, boolean is false, double is 0.0, and a reference such as String is null.",
+     "ar": "تأخذ الحقول قيمًا افتراضية: int تساوي 0 وboolean تساوي false وdouble تساوي 0.0 والمرجع مثل String يساوي null."
+    },
+    {
+     "en": "The char default is the character with code 0, so the cast (int) t.c prints 0.",
+     "ar": "القيمة الافتراضية لـ char هي المحرف ذو الرمز 0، فيطبع التحويل (int) t.c القيمة 0."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "What is printed? Explain what the setter did with 150 and -1.\nclass Sc { private int s;\n  void set(int v) { if (v >= 0 && v <= 100) s = v; }\n  int get() { return s; } }\n// main\nSc x = new Sc();\nx.set(70); x.set(150); x.set(-1);\nSystem.out.println(x.get());\nOutput:\n70",
+    "ar": "ماذا يُطبع؟ اشرح ما فعلته دالة التعديل بالقيمتين 150 و-1.\nclass Sc { private int s;\n  void set(int v) { if (v >= 0 && v <= 100) s = v; }\n  int get() { return s; } }\n// main\nSc x = new Sc();\nx.set(70); x.set(150); x.set(-1);\nSystem.out.println(x.get());\nالمخرجات:\n70"
+   },
+   "ans": {
+    "en": "Output: 70",
+    "ar": "المخرجات: 70"
+   },
+   "sol": [
+    {
+     "en": "set(70) passes the check from 0 to 100, so s becomes 70.",
+     "ar": "الاستدعاء set(70) يجتاز الفحص من 0 إلى 100 فتصبح s تساوي 70."
+    },
+    {
+     "en": "set(150) and set(-1) fail the check, so the assignment is skipped and s stays 70.",
+     "ar": "الاستدعاءان set(150) وset(-1) يفشلان في الفحص فيُتجاوز الإسناد وتبقى s تساوي 70."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "What is printed? Which fields are shared?\nclass Lamp { static int on; boolean lit;\n  void turn() { lit = !lit; if (lit) on++; else on--; } }\n// main\nLamp a = new Lamp(), b = new Lamp();\na.turn(); b.turn(); a.turn();\nSystem.out.println(Lamp.on + \" \" + a.lit + \" \" + b.lit);\nOutput:\n1 false true",
+    "ar": "ماذا يُطبع؟ وأي الحقول مشترك؟\nclass Lamp { static int on; boolean lit;\n  void turn() { lit = !lit; if (lit) on++; else on--; } }\n// main\nLamp a = new Lamp(), b = new Lamp();\na.turn(); b.turn(); a.turn();\nSystem.out.println(Lamp.on + \" \" + a.lit + \" \" + b.lit);\nالمخرجات:\n1 false true"
+   },
+   "ans": {
+    "en": "Output: 1 false true",
+    "ar": "المخرجات: 1 false true"
+   },
+   "sol": [
+    {
+     "en": "on is static, so one counter is shared. lit belongs to each lamp.",
+     "ar": "الحقل on ساكن فهناك عدّاد واحد مشترك. والحقل lit يخص كل مصباح."
+    },
+    {
+     "en": "a.turn(): a is lit, on is 1. b.turn(): b is lit, on is 2. a.turn() again: a is off, on is 1.",
+     "ar": "الاستدعاء a.turn(): يضيء a وon تساوي 1. والاستدعاء b.turn(): يضيء b وon تساوي 2. ثم a.turn() ثانية: ينطفئ a وon تساوي 1."
+    },
+    {
+     "en": "So the output is 1 false true.",
+     "ar": "فالمخرجات 1 false true."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "What is printed? Note the chain of constructors.\nclass A { A() { this(\"x\"); System.out.println(\"A()\"); }\n  A(String s) { System.out.println(\"A \" + s); } }\nclass B extends A { B() { System.out.println(\"B()\"); } }\n// main\nnew B();\nOutput:\nA x\nA()\nB()",
+    "ar": "ماذا يُطبع؟ لاحظ سلسلة المُنشئات.\nclass A { A() { this(\"x\"); System.out.println(\"A()\"); }\n  A(String s) { System.out.println(\"A \" + s); } }\nclass B extends A { B() { System.out.println(\"B()\"); } }\n// main\nnew B();\nالمخرجات:\nA x\nA()\nB()"
+   },
+   "ans": {
+    "en": "A x, then A(), then B(), one per line.",
+    "ar": "A x ثم A() ثم B()، كل واحدة في سطر."
+   },
+   "sol": [
+    {
+     "en": "new B() runs the B constructor, which first calls super(), the no-argument A constructor.",
+     "ar": "الأمر new B() يشغّل مُنشئ B الذي يستدعي أولًا super() أي مُنشئ A بلا معاملات."
+    },
+    {
+     "en": "The first statement of A() is this(\"x\"), which runs A(String) and prints A x.",
+     "ar": "أول عبارة في A() هي this(\"x\") التي تشغّل A(String) وتطبع A x."
+    },
+    {
+     "en": "Then the body of A() prints A(), and finally the body of B() prints B().",
+     "ar": "ثم يطبع جسم A() القيمة A() وأخيرًا يطبع جسم B() القيمة B()."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 4,
+   "q": {
+    "en": "How many elements does the set hold? Explain.\nclass Pt { int x, y; Pt(int x, int y) { this.x = x; this.y = y; }\n  public boolean equals(Object o) {\n    if (!(o instanceof Pt)) return false;\n    Pt p = (Pt) o; return x == p.x && y == p.y; }\n  public int hashCode() { return 31 * x + y; } }\n// main\nSet<Pt> s = new HashSet<>();\ns.add(new Pt(1, 2)); s.add(new Pt(2, 1)); s.add(new Pt(1, 2));\nSystem.out.println(s.size());\nOutput:\n2",
+    "ar": "كم عنصرًا في المجموعة؟ اشرح.\nclass Pt { int x, y; Pt(int x, int y) { this.x = x; this.y = y; }\n  public boolean equals(Object o) {\n    if (!(o instanceof Pt)) return false;\n    Pt p = (Pt) o; return x == p.x && y == p.y; }\n  public int hashCode() { return 31 * x + y; } }\n// main\nSet<Pt> s = new HashSet<>();\ns.add(new Pt(1, 2)); s.add(new Pt(2, 1)); s.add(new Pt(1, 2));\nSystem.out.println(s.size());\nالمخرجات:\n2"
+   },
+   "ans": {
+    "en": "Output: 2",
+    "ar": "المخرجات: 2"
+   },
+   "sol": [
+    {
+     "en": "The first and third points are equal by equals (same x and y) and have the same hash code 31 * 1 + 2 = 33.",
+     "ar": "النقطتان الأولى والثالثة متساويتان بـ equals (x وy نفسهما) ولهما رمز التجزئة نفسه 31 * 1 + 2 = 33."
+    },
+    {
+     "en": "The point (2, 1) has hash code 63 and is not equal to the others, so it is a new element.",
+     "ar": "النقطة (2, 1) رمزها 63 وهي لا تساوي الأخريين فهي عنصر جديد."
+    },
+    {
+     "en": "The third add is a duplicate, so the size is 2.",
+     "ar": "الإضافة الثالثة مكررة فيكون الحجم 2."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 5,
+   "q": {
+    "en": "Which version of f runs in each call? What is printed?\nclass A {} class B extends A {}\nclass P { void f(A a) { System.out.println(\"A\"); }\n  void f(B b) { System.out.println(\"B\"); } }\n// main\nA x = new B();\nnew P().f(x);\nnew P().f(new B());\nOutput:\nA\nB",
+    "ar": "أي نسخة من f تعمل في كل استدعاء؟ ماذا يُطبع؟\nclass A {} class B extends A {}\nclass P { void f(A a) { System.out.println(\"A\"); }\n  void f(B b) { System.out.println(\"B\"); } }\n// main\nA x = new B();\nnew P().f(x);\nnew P().f(new B());\nالمخرجات:\nA\nB"
+   },
+   "ans": {
+    "en": "A then B",
+    "ar": "A ثم B"
+   },
+   "sol": [
+    {
+     "en": "Overloads are chosen by the static types of the arguments, at compile time.",
+     "ar": "تُختار الدوال المحمّلة تحميلًا زائدًا بالأنواع الساكنة للوسائط وقت الترجمة."
+    },
+    {
+     "en": "The variable x has static type A although it holds a B, so f(A) is chosen and prints A.",
+     "ar": "للمتغير x النوع الساكن A رغم أنه يحمل B فتُختار f(A) وتطبع A."
+    },
+    {
+     "en": "new B() has static type B, so the more specific f(B) is chosen and prints B.",
+     "ar": "للتعبير new B() النوع الساكن B فتُختار f(B) الأخص وتطبع B."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 6,
+   "q": {
+    "en": "What is printed? Where does hello come from?\ninterface Sp { String name();\n  default String hello() { return \"Hi \" + name(); } }\nclass Bo implements Sp { public String name() { return \"Bo\"; } }\n// main\nSp s = new Bo();\nSystem.out.println(s.hello());\nOutput:\nHi Bo",
+    "ar": "ماذا يُطبع؟ ومن أين تأتي hello؟\ninterface Sp { String name();\n  default String hello() { return \"Hi \" + name(); } }\nclass Bo implements Sp { public String name() { return \"Bo\"; } }\n// main\nSp s = new Bo();\nSystem.out.println(s.hello());\nالمخرجات:\nHi Bo"
+   },
+   "ans": {
+    "en": "Output: Hi Bo",
+    "ar": "المخرجات: Hi Bo"
+   },
+   "sol": [
+    {
+     "en": "Bo implements only name(). hello() is a default method of the interface, so Bo inherits it.",
+     "ar": "الصنف Bo ينفّذ name() فقط. والدالة hello() افتراضية في الواجهة فيرثها Bo."
+    },
+    {
+     "en": "hello() calls name(), and the object is a Bo, so its name() returns Bo: Hi Bo.",
+     "ar": "تستدعي hello() الدالة name() والكائن من Bo فتعيد name() القيمة Bo: Hi Bo."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "For each pair decide is-a (inheritance) or has-a (composition): Circle and Shape, Library and Book, Student and Person, Phone and Battery.",
+    "ar": "لكل زوج حدّد is-a (وراثة) أو has-a (تركيب): Circle وShape، وLibrary وBook، وStudent وPerson، وPhone وBattery."
+   },
+   "ans": {
+    "en": "Circle is-a Shape, Library has Books, Student is-a Person, Phone has a Battery.",
+    "ar": "Circle هي Shape، وLibrary تملك Books، وStudent هو Person، وPhone لها Battery."
+   },
+   "sol": [
+    {
+     "en": "Say the sentence aloud. A circle is a shape, and every operation of Shape makes sense for it, so Circle extends Shape.",
+     "ar": "انطق الجملة. الدائرة شكل وكل عملية في Shape لها معنى للدائرة، فـ Circle ترث من Shape."
+    },
+    {
+     "en": "A library is not a book, it contains books, so it keeps a collection of Book objects. A phone is not a battery, it has one, so Phone holds a Battery field.",
+     "ar": "المكتبة ليست كتابًا بل تحتوي كتبًا، فتحتفظ بمجموعة من كائنات Book. والهاتف ليس بطارية بل يملك واحدة، فيحمل Phone حقل Battery."
+    },
+    {
+     "en": "A student is a person, so inheritance fits.",
+     "ar": "الطالب شخص فتناسبه الوراثة."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "What is printed? Does finally change the returned value?\nclass H { static int f() { int x = 1;\n  try { return x; }\n  finally { x = 2; System.out.println(\"fin \" + x); } } }\n// main\nSystem.out.println(H.f());\nOutput:\nfin 2\n1",
+    "ar": "ماذا يُطبع؟ وهل تغيّر finally القيمة المعادة؟\nclass H { static int f() { int x = 1;\n  try { return x; }\n  finally { x = 2; System.out.println(\"fin \" + x); } } }\n// main\nSystem.out.println(H.f());\nالمخرجات:\nfin 2\n1"
+   },
+   "ans": {
+    "en": "fin 2, then 1, one per line.",
+    "ar": "fin 2 ثم 1، كل واحدة في سطر."
+   },
+   "sol": [
+    {
+     "en": "return x evaluates x, which is 1, and prepares to return that value.",
+     "ar": "الأمر return x يحسب x وهي 1 ويهيئ إرجاع هذه القيمة."
+    },
+    {
+     "en": "finally still runs before the method ends: x becomes 2 and fin 2 is printed.",
+     "ar": "تعمل finally قبل انتهاء الدالة: تصبح x تساوي 2 ويُطبع fin 2."
+    },
+    {
+     "en": "The value already prepared is returned, so the caller prints 1.",
+     "ar": "تُعاد القيمة التي جُهّزت فيطبع المستدعي 1."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 8,
+   "q": {
+    "en": "Trace both calls. What is printed, in order?\nclass H { static int div(int a, int b) {\n  try { return a / b; }\n  catch (ArithmeticException e) { System.out.println(\"zero\"); return 0; }\n  finally { System.out.println(\"f\"); } } }\n// main\nSystem.out.println(H.div(6, 3));\nSystem.out.println(H.div(1, 0));\nOutput:\nf\n2\nzero\nf\n0",
+    "ar": "تتبّع الاستدعاءين. ماذا يُطبع بالترتيب؟\nclass H { static int div(int a, int b) {\n  try { return a / b; }\n  catch (ArithmeticException e) { System.out.println(\"zero\"); return 0; }\n  finally { System.out.println(\"f\"); } } }\n// main\nSystem.out.println(H.div(6, 3));\nSystem.out.println(H.div(1, 0));\nالمخرجات:\nf\n2\nzero\nf\n0"
+   },
+   "ans": {
+    "en": "f, 2, zero, f, 0, one per line.",
+    "ar": "f ثم 2 ثم zero ثم f ثم 0، كل واحدة في سطر."
+   },
+   "sol": [
+    {
+     "en": "div(6, 3): the division gives 2 and return is prepared. finally prints f. Then main prints 2.",
+     "ar": "الاستدعاء div(6, 3): القسمة تعطي 2 ويُجهّز return. تطبع finally القيمة f. ثم تطبع main القيمة 2."
+    },
+    {
+     "en": "div(1, 0): the division throws ArithmeticException, and the catch block prints zero and prepares to return 0.",
+     "ar": "الاستدعاء div(1, 0): القسمة ترمي ArithmeticException وتطبع كتلة catch القيمة zero وتجهّز إرجاع 0."
+    },
+    {
+     "en": "finally prints f before the method ends, and then main prints 0.",
+     "ar": "تطبع finally القيمة f قبل انتهاء الدالة ثم تطبع main القيمة 0."
+    },
+    {
+     "en": "The order is f, 2, zero, f, 0. Note that f comes before the number, because the value is printed after the method returns.",
+     "ar": "الترتيب f ثم 2 ثم zero ثم f ثم 0. لاحظ أن f تسبق العدد لأن القيمة تُطبع بعد عودة الدالة."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 9,
+   "q": {
+    "en": "What is printed? Which index does remove(0) use?\n// main\nList<Integer> l = new ArrayList<>();\nfor (int i = 1; i <= 5; i++) l.add(i * i);\nl.remove(0);\nSystem.out.println(l + \" \" + l.size());\nOutput:\n[4, 9, 16, 25] 4",
+    "ar": "ماذا يُطبع؟ وأي فهرس تستخدمه remove(0)؟\n// main\nList<Integer> l = new ArrayList<>();\nfor (int i = 1; i <= 5; i++) l.add(i * i);\nl.remove(0);\nSystem.out.println(l + \" \" + l.size());\nالمخرجات:\n[4, 9, 16, 25] 4"
+   },
+   "ans": {
+    "en": "Output: [4, 9, 16, 25] 4",
+    "ar": "المخرجات: [4, 9, 16, 25] 4"
+   },
+   "sol": [
+    {
+     "en": "The loop adds the squares 1, 4, 9, 16, 25.",
+     "ar": "تضيف الحلقة المربعات 1 و4 و9 و16 و25."
+    },
+    {
+     "en": "remove(0): the argument is an int, so it removes the element at index 0, which is 1.",
+     "ar": "الاستدعاء remove(0): الوسيط int فيزيل العنصر في الفهرس 0 وهو 1."
+    },
+    {
+     "en": "The list has 4 elements, so the output is [4, 9, 16, 25] 4.",
+     "ar": "في القائمة 4 عناصر فالمخرجات [4, 9, 16, 25] 4."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "What does each sort produce? Explain the comparators.\n// main\nList<String> l = new ArrayList<>(List.of(\"ccc\", \"a\", \"bb\"));\nl.sort(Comparator.comparing(String::length));\nSystem.out.println(l);\nl.sort(Comparator.reverseOrder());\nSystem.out.println(l);\nOutput:\n[a, bb, ccc]\n[ccc, bb, a]",
+    "ar": "ماذا ينتج عن كل فرز؟ اشرح المقارِنين.\n// main\nList<String> l = new ArrayList<>(List.of(\"ccc\", \"a\", \"bb\"));\nl.sort(Comparator.comparing(String::length));\nSystem.out.println(l);\nl.sort(Comparator.reverseOrder());\nSystem.out.println(l);\nالمخرجات:\n[a, bb, ccc]\n[ccc, bb, a]"
+   },
+   "ans": {
+    "en": "[a, bb, ccc] then [ccc, bb, a]",
+    "ar": "[a, bb, ccc] ثم [ccc, bb, a]"
+   },
+   "sol": [
+    {
+     "en": "Comparator.comparing(String::length) orders strings by their length: 1, 2, 3.",
+     "ar": "المقارن Comparator.comparing(String::length) يرتب النصوص بطولها: 1 ثم 2 ثم 3."
+    },
+    {
+     "en": "Comparator.reverseOrder() uses the natural alphabetical order backwards: ccc, then bb, then a.",
+     "ar": "المقارن Comparator.reverseOrder() يستخدم الترتيب الأبجدي الطبيعي معكوسًا: ccc ثم bb ثم a."
+    },
+    {
+     "en": "Here the reverse alphabetical order happens to match the reverse length order.",
+     "ar": "هنا يتطابق عكس الترتيب الأبجدي مع عكس ترتيب الطول بالمصادفة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 10,
+   "q": {
+    "en": "What is printed? Which method leaks the state?\nclass Sch { private final int[] d = { 1, 2, 3 };\n  int[] get() { return d; }\n  int[] copy() { return d.clone(); } }\n// main\nSch s = new Sch();\ns.get()[0] = 9;\ns.copy()[1] = 8;\nSystem.out.println(s.get()[0] + \" \" + s.get()[1]);\nOutput:\n9 2",
+    "ar": "ماذا يُطبع؟ وأي دالة تسرّب الحالة؟\nclass Sch { private final int[] d = { 1, 2, 3 };\n  int[] get() { return d; }\n  int[] copy() { return d.clone(); } }\n// main\nSch s = new Sch();\ns.get()[0] = 9;\ns.copy()[1] = 8;\nSystem.out.println(s.get()[0] + \" \" + s.get()[1]);\nالمخرجات:\n9 2"
+   },
+   "ans": {
+    "en": "Output: 9 2",
+    "ar": "المخرجات: 9 2"
+   },
+   "sol": [
+    {
+     "en": "get() returns the internal array itself, so s.get()[0] = 9 changes the field.",
+     "ar": "تعيد get() المصفوفة الداخلية نفسها فالأمر s.get()[0] = 9 يغيّر الحقل."
+    },
+    {
+     "en": "copy() returns a clone, so s.copy()[1] = 8 changes only the copy.",
+     "ar": "تعيد copy() نسخة فالأمر s.copy()[1] = 8 يغيّر النسخة فقط."
+    },
+    {
+     "en": "The field is 9, 2, 3. The final on the field did not prevent the leak. Fix: make get() return d.clone().",
+     "ar": "الحقل 9 و2 و3. لم يمنع final على الحقل التسريب. الإصلاح: اجعل get() تعيد d.clone()."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "Trace the object. What is printed?\nclass St { int q = 10;\n  boolean sell(int n) { if (n > q) return false; q -= n; return true; } }\n// main\nSt s = new St();\nSystem.out.print(s.sell(4) + \" \");\nSystem.out.print(s.sell(7) + \" \");\nSystem.out.print(s.sell(6) + \" \");\nSystem.out.println(s.q);\nOutput:\ntrue false true 0",
+    "ar": "تتبّع الكائن. ماذا يُطبع؟\nclass St { int q = 10;\n  boolean sell(int n) { if (n > q) return false; q -= n; return true; } }\n// main\nSt s = new St();\nSystem.out.print(s.sell(4) + \" \");\nSystem.out.print(s.sell(7) + \" \");\nSystem.out.print(s.sell(6) + \" \");\nSystem.out.println(s.q);\nالمخرجات:\ntrue false true 0"
+   },
+   "ans": {
+    "en": "Output: true false true 0",
+    "ar": "المخرجات: true false true 0"
+   },
+   "sol": [
+    {
+     "en": "Start: q is 10. sell(4): 4 is not more than 10, so q becomes 6 and the result is true.",
+     "ar": "البداية: q تساوي 10. الاستدعاء sell(4): العدد 4 لا يزيد على 10 فتصبح q تساوي 6 والنتيجة true."
+    },
+    {
+     "en": "sell(7): 7 is more than 6, so false and q stays 6.",
+     "ar": "الاستدعاء sell(7): العدد 7 يزيد على 6 فالنتيجة false وتبقى q تساوي 6."
+    },
+    {
+     "en": "sell(6): 6 is not more than 6, so q becomes 0 and true. The last print is q, 0.",
+     "ar": "الاستدعاء sell(6): العدد 6 لا يزيد على 6 فتصبح q تساوي 0 والنتيجة true. وآخر طباعة هي q أي 0."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "How many objects are instances of B, and what is the array length? Explain.\nclass A {} class B extends A {} class C extends A {}\n// main\nA[] v = { new B(), new C(), new B(), new A() };\nint n = 0;\nfor (A x : v) if (x instanceof B) n++;\nSystem.out.println(n + \" \" + v.length);\nOutput:\n2 4",
+    "ar": "كم كائنًا من النوع B وما طول المصفوفة؟ اشرح.\nclass A {} class B extends A {} class C extends A {}\n// main\nA[] v = { new B(), new C(), new B(), new A() };\nint n = 0;\nfor (A x : v) if (x instanceof B) n++;\nSystem.out.println(n + \" \" + v.length);\nالمخرجات:\n2 4"
+   },
+   "ans": {
+    "en": "Output: 2 4",
+    "ar": "المخرجات: 2 4"
+   },
+   "sol": [
+    {
+     "en": "The array has four elements of static type A: two B objects, one C and one plain A.",
+     "ar": "في المصفوفة أربعة عناصر نوعها الساكن A: كائنا B وكائن C وكائن A عادي."
+    },
+    {
+     "en": "x instanceof B tests the dynamic type, so it is true for the two B objects and false for C and A.",
+     "ar": "الاختبار x instanceof B يفحص النوع الديناميكي فيصح لكائني B ولا يصح لـ C وA."
+    },
+    {
+     "en": "So n is 2 and the length is 4.",
+     "ar": "فـ n تساوي 2 والطول 4."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "What is printed? Explain how super.f() builds the string.\nclass A { String f() { return \"A\"; } }\nclass B extends A { String f() { return super.f() + \"B\"; } }\nclass C extends B { String f() { return super.f() + \"C\"; } }\n// main\nA x = new C();\nSystem.out.println(x.f());\nOutput:\nABC",
+    "ar": "ماذا يُطبع؟ اشرح كيف يبني super.f() النص.\nclass A { String f() { return \"A\"; } }\nclass B extends A { String f() { return super.f() + \"B\"; } }\nclass C extends B { String f() { return super.f() + \"C\"; } }\n// main\nA x = new C();\nSystem.out.println(x.f());\nالمخرجات:\nABC"
+   },
+   "ans": {
+    "en": "Output: ABC",
+    "ar": "المخرجات: ABC"
+   },
+   "sol": [
+    {
+     "en": "x has static type A, but the object is a C, so C's f runs.",
+     "ar": "للمتغير x النوع الساكن A لكن الكائن من C فتعمل f الخاصة بـ C."
+    },
+    {
+     "en": "C's f calls super.f(), which is B's f. That calls super.f(), which is A's f and returns A.",
+     "ar": "تستدعي f في C الدالة super.f() أي f في B التي تستدعي super.f() أي f في A وتعيد A."
+    },
+    {
+     "en": "B adds B to get AB, and C adds C to get ABC.",
+     "ar": "تضيف B الحرف B فيصير AB وتضيف C الحرف C فيصير ABC."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 11,
+   "q": {
+    "en": "Write the UML class box for a class Account with a private double balance, a public method deposit that takes a double x and returns nothing, and a public method getBalance that returns a double.",
+    "ar": "اكتب صندوق الصنف في UML للصنف Account الذي فيه رصيد balance خاص من النوع double، ودالة عامة deposit تأخذ x من النوع double ولا تعيد شيئًا، ودالة عامة getBalance تعيد double."
+   },
+   "ans": {
+    "en": "Name Account; attribute - balance: double; operations + deposit(x: double): void and + getBalance(): double.",
+    "ar": "الاسم Account؛ الخاصية - balance: double؛ العمليات + deposit(x: double): void و+ getBalance(): double."
+   },
+   "sol": [
+    {
+     "en": "The box has three parts. The top part holds the name Account.",
+     "ar": "للصندوق ثلاثة أجزاء. الجزء العلوي فيه الاسم Account."
+    },
+    {
+     "en": "The middle part holds the attribute with a minus sign for private: - balance: double.",
+     "ar": "الجزء الأوسط فيه الخاصية بإشارة ناقص للخاص: - balance: double."
+    },
+    {
+     "en": "The bottom part holds the operations with a plus sign for public: + deposit(x: double): void and + getBalance(): double.",
+     "ar": "الجزء السفلي فيه العمليات بإشارة زائد للعام: + deposit(x: double): void و+ getBalance(): double."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 2,
+   "q": {
+    "en": "Predict the output. When does each static block run?\nclass P { static { System.out.println(\"Ps\"); }\n  P() { System.out.println(\"Pc\"); } }\nclass Q extends P { static { System.out.println(\"Qs\"); }\n  Q() { System.out.println(\"Qc\"); } }\n// main\nnew Q();\nnew Q();\nOutput:\nPs\nQs\nPc\nQc\nPc\nQc",
+    "ar": "توقّع المخرجات. متى تعمل كل كتلة static؟\nclass P { static { System.out.println(\"Ps\"); }\n  P() { System.out.println(\"Pc\"); } }\nclass Q extends P { static { System.out.println(\"Qs\"); }\n  Q() { System.out.println(\"Qc\"); } }\n// main\nnew Q();\nnew Q();\nالمخرجات:\nPs\nQs\nPc\nQc\nPc\nQc"
+   },
+   "ans": {
+    "en": "Ps, Qs, Pc, Qc, Pc, Qc, one per line.",
+    "ar": "Ps ثم Qs ثم Pc ثم Qc ثم Pc ثم Qc، كل واحدة في سطر."
+   },
+   "sol": [
+    {
+     "en": "The first new Q() needs class Q, which needs its parent P. The parent's static block runs first (Ps), then the child's (Qs).",
+     "ar": "أول new Q() يحتاج الصنف Q الذي يحتاج أباه P. تعمل كتلة static للأب أولًا (Ps) ثم كتلة الابن (Qs)."
+    },
+    {
+     "en": "Then the object is built: the parent constructor (Pc), then the child constructor (Qc).",
+     "ar": "ثم يُبنى الكائن: مُنشئ الأب (Pc) ثم مُنشئ الابن (Qc)."
+    },
+    {
+     "en": "The second new Q() prints only Pc and Qc, because the classes are already initialized.",
+     "ar": "ويطبع new Q() الثاني Pc وQc فقط لأن الصنفين مهيأان أصلًا."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Programming 1: variables, types, conditions, loops, arrays and methods. Objects are built from these.",
+    "ar": "البرمجة 1: المتغيرات والأنواع والشروط والحلقات والمصفوفات والدوال. فالكائنات تُبنى منها."
+   },
+   {
+    "en": "Tracing code by hand: following the value of each variable line by line.",
+    "ar": "تتبع الكود يدويًا: متابعة قيمة كل متغير سطرًا سطرًا."
+   }
+  ],
+  "after": [
+   {
+    "en": "Data structures and algorithms: lists, stacks, queues and trees are written as classes.",
+    "ar": "هياكل البيانات والخوارزميات: القوائم والمكدسات والطوابير والأشجار تُكتب أصنافًا."
+   },
+   {
+    "en": "Software engineering, databases and mobile or web development, which use these ideas daily.",
+    "ar": "هندسة البرمجيات وقواعد البيانات وتطوير تطبيقات الجوال والويب التي تستخدم هذه الأفكار يوميًا."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Predict the output with references: draw a box for each object and an arrow for each variable, then follow every assignment. Watch for aliases and null.",
+   "ar": "توقّع المخرجات مع المراجع: ارسم صندوقًا لكل كائن وسهمًا لكل متغير ثم تابع كل إسناد. انتبه للأسماء المستعارة (aliases) وnull."
+  },
+  {
+   "en": "Constructor and initialization order with inheritance: static blocks of parent then child, then for each object parent constructor then child constructor.",
+   "ar": "ترتيب المُنشئات والتهيئة مع الوراثة: كتل static للأب ثم الابن، ثم لكل كائن مُنشئ الأب ثم الابن."
+  },
+  {
+   "en": "Overriding against overloading and static against dynamic type: which method runs, and which line does not compile?",
+   "ar": "إعادة التعريف مقابل التحميل الزائد والنوع الساكن مقابل الديناميكي: أي دالة تعمل وأي سطر لا يُترجم؟"
+  },
+  {
+   "en": "Write a class from a description: private fields, a constructor, getters, a validating setter, toString and sometimes equals and hashCode.",
+   "ar": "كتابة صنف من وصف: حقول خاصة ومُنشئ ودوال وصول ودالة تعديل تتحقق وtoString وأحيانًا equals وhashCode."
+  },
+  {
+   "en": "Find the compile errors: private access from outside, new on an abstract class or interface, a missing cast, an unhandled checked exception, a missing super call.",
+   "ar": "اكتشاف أخطاء الترجمة: وصول لحقل خاص من الخارج، أو new على صنف مجرد أو واجهة، أو تحويل ناقص، أو استثناء مفحوص غير معالج، أو غياب استدعاء super."
+  },
+  {
+   "en": "Exceptions: predict output with try, catch and finally, including a return inside try, and the order of nested calls.",
+   "ar": "الاستثناءات: توقع المخرجات مع try وcatch وfinally بما فيها return داخل try وترتيب الاستدعاءات المتداخلة."
+  },
+  {
+   "en": "Collections: manipulate an ArrayList or a HashMap, then sort with Comparable or a Comparator and print the result.",
+   "ar": "المجموعات: التعامل مع ArrayList أو HashMap ثم الفرز بـ Comparable أو Comparator وطباعة الناتج."
+  },
+  {
+   "en": "Design questions: abstract class or interface, inheritance or composition, with a one-line justification; sometimes a class diagram in words.",
+   "ar": "أسئلة التصميم: صنف مجرد أم واجهة، وراثة أم تركيب، مع تبرير بسطر؛ وأحيانًا مخطط أصناف بالكلمات."
+  },
+  {
+   "en": "Trace table of object state after each call, including edge cases.",
+   "ar": "جدول تتبع لحالة الكائن بعد كل استدعاء مع الحالات الحدية."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Class = blueprint, object = instance made with new, constructor = runs at creation. this = the current object.",
+   "ar": "الصنف مخطط والكائن نسخة تُنشأ بـ new والمُنشئ يعمل عند الإنشاء. وthis هي الكائن الحالي."
+  },
+  {
+   "en": "A variable holds a reference. b = a copies the reference, not the object. == compares references.",
+   "ar": "المتغير يحمل مرجعًا. وb = a ينسخ المرجع لا الكائن. والمعامل == يقارن المراجع."
+  },
+  {
+   "en": "Defaults: 0, 0.0, false for numbers and boolean, null for references. Locals have no default.",
+   "ar": "القيم الافتراضية: 0 و0.0 وfalse للأرقام وboolean، وnull للمراجع. والمتغيرات المحلية بلا قيمة افتراضية."
+  },
+  {
+   "en": "Encapsulation: private fields, public methods, validate in setters, constructor reuses the setter.",
+   "ar": "التغليف: حقول خاصة ودوال عامة وتحقق في دوال التعديل والمُنشئ يعيد استخدام دالة التعديل."
+  },
+  {
+   "en": "Access: private, package (no modifier), protected, public, from narrow to wide.",
+   "ar": "الوصول: private ثم package (بلا محدد) ثم protected ثم public من الأضيق إلى الأوسع."
+  },
+  {
+   "en": "static = one copy for the class. A static method has no this. Static blocks run once per class.",
+   "ar": "static نسخة واحدة للصنف. والدالة الساكنة بلا this. وكتل static تعمل مرة لكل صنف."
+  },
+  {
+   "en": "Constructor chain: the parent part is built first. super(...) must be the first statement.",
+   "ar": "تسلسل المُنشئات: يُبنى جزء الأب أولًا. ويجب أن تكون super(...) أول عبارة."
+  },
+  {
+   "en": "Override: same signature in the child, add @Override. Overload: same name, different parameters.",
+   "ar": "إعادة التعريف: التوقيع نفسه في الابن مع @Override. والتحميل الزائد: الاسم نفسه ومعاملات مختلفة."
+  },
+  {
+   "en": "equals(Object o) for content, == for identity. Override hashCode with equals, using the same fields.",
+   "ar": "equals(Object o) للمحتوى و== للهوية. أعد تعريف hashCode مع equals بالحقول نفسها."
+  },
+  {
+   "en": "Dispatch: the dynamic type picks the overridden method. Fields, static methods and overloads use the static type.",
+   "ar": "الإرسال: النوع الديناميكي يختار الدالة المعاد تعريفها. والحقول والدوال الساكنة والتحميل الزائد تستخدم النوع الساكن."
+  },
+  {
+   "en": "Upcast is automatic. Downcast needs a cast and an instanceof test, else ClassCastException.",
+   "ar": "الرفع تلقائي. والخفض يحتاج تحويلًا واختبار instanceof وإلا ClassCastException."
+  },
+  {
+   "en": "Abstract class: shared state and code, one parent only. Interface: a capability, many allowed, default methods possible.",
+   "ar": "الصنف المجرد: حالة وكود مشتركان وأب واحد فقط. والواجهة: قدرة ويُسمح بكثير منها وقد تحوي دوالًا افتراضية."
+  },
+  {
+   "en": "is-a: inheritance, only if every parent operation fits. has-a: composition with delegation. Prefer composition when unsure.",
+   "ar": "is-a: وراثة بشرط أن تناسب كل عمليات الأب. وhas-a: تركيب مع تفويض. فضّل التركيب عند الشك."
+  },
+  {
+   "en": "Exceptions: checked must be caught or declared with throws. Unchecked are RuntimeException, its children and Error. finally runs even after a return, unless System.exit stops the program.",
+   "ar": "الاستثناءات: المفحوصة تُلتقط أو تُعلن بـ throws. وغير المفحوصة هي RuntimeException وأبناؤها وError. وfinally تعمل حتى بعد return ما لم يوقف System.exit البرنامج."
+  },
+  {
+   "en": "catch specific types before general ones. try-with-resources closes in reverse order.",
+   "ar": "ضع catch الخاصة قبل العامة. وtry-with-resources تغلق بعكس الترتيب."
+  },
+  {
+   "en": "ArrayList: index from 0, remove(int) by index, remove(Object) by value. HashMap: unique keys, no order guarantee.",
+   "ar": "ArrayList: فهرس من 0 وremove(int) بالفهرس وremove(Object) بالقيمة. وHashMap: مفاتيح فريدة بلا ضمان ترتيب."
+  },
+  {
+   "en": "Comparable gives one natural order with compareTo. Comparator gives any other order.",
+   "ar": "Comparable يعطي ترتيبًا طبيعيًا واحدًا بـ compareTo. وComparator يعطي أي ترتيب آخر."
+  },
+  {
+   "en": "Immutable: final class, private final fields, no setters. Copy mutable inputs and outputs. final does not freeze the object.",
+   "ar": "غير قابل للتغيير: صنف final وحقول خاصة final بلا دوال تعديل. انسخ المدخلات والمخرجات القابلة للتغيير. وfinal لا يجمّد الكائن."
+  },
+  {
+   "en": "UML box: name, attributes, operations. Signs: minus private, plus public, hash protected. Hollow triangle at the parent.",
+   "ar": "صندوق UML: الاسم والخصائص والعمليات. الإشارات: ناقص خاص وزائد عام وعلامة # محمي. والمثلث المفرغ عند الأب."
+  },
+  {
+   "en": "High cohesion, low coupling. Test by hand with a trace table and edge cases.",
+   "ar": "تماسك عالٍ واقتران منخفض. واختبر يدويًا بجدول تتبع وحالات حدية."
+  }
+ ]
+}

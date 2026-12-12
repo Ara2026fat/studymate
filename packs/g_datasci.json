@@ -1,0 +1,2442 @@
+{
+ "id": "g_datasci",
+ "v": 1,
+ "title": {
+  "en": "Introduction to Data Science",
+  "ar": "مقدمة في علم البيانات"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Almost every organisation now records what it does: sales, sensor readings, student results, maintenance logs. Data science is the skill of turning those records into a decision you can defend. It teaches you to ask a precise question, to check whether the data can answer it, and to say how sure you are.",
+    "ar": "أصبحت معظم المنظمات تسجّل ما تفعله: المبيعات وقراءات الحسّاسات ونتائج الطلاب وسجلات الصيانة. وعلم البيانات (data science) هو مهارة تحويل هذه السجلات إلى قرار يمكن الدفاع عنه. فهو يعلّمك أن تطرح سؤالًا دقيقًا، وأن تتحقق من قدرة البيانات على الإجابة عنه، وأن تذكر مدى ثقتك بالنتيجة."
+   },
+   {
+    "en": "The course is also a safe way to learn honest thinking with numbers. A chart can mislead, a model can look perfect and fail on new data, and a correlation can hide a third cause. Learning these traps early protects you for the rest of your career.",
+    "ar": "والمقرر أيضًا طريقة آمنة لتعلّم التفكير الأمين بالأرقام. فالرسم قد يضلّل، والنموذج قد يبدو مثاليًا ثم يفشل على بيانات جديدة، والارتباط قد يخفي سببًا ثالثًا. وتعلّم هذه الفخاخ مبكرًا يحميك في بقية مسيرتك."
+   }
+  ],
+  "where": [
+   {
+    "en": "Engineers study equipment readings to predict failures. Hospitals look for patterns in patient records. Banks flag unusual transactions. Universities follow student progress. Retailers decide stock levels. In every case the same workflow appears: question, data, cleaning, exploration, model, communication.",
+    "ar": "يدرس المهندسون قراءات المعدات للتنبؤ بالأعطال. وتبحث المستشفيات عن أنماط في سجلات المرضى. وتكشف البنوك المعاملات غير المعتادة. وتتابع الجامعات تقدّم الطلاب. ويقرّر تجار التجزئة مستويات المخزون. وفي كل حالة يظهر سير العمل نفسه: سؤال، فبيانات، فتنظيف، فاستكشاف، فنموذج، فتواصل."
+   },
+   {
+    "en": "This course feeds machine learning, databases, big data, business intelligence and research methods. Python with pandas and SQL are the two everyday tools, so the course practises both.",
+    "ar": "ويغذّي هذا المقرر تعلّم الآلة وقواعد البيانات والبيانات الضخمة وذكاء الأعمال ومناهج البحث. وأداتا العمل اليومية هما بايثون مع مكتبة pandas ولغة SQL، لذلك يتدرّب المقرر عليهما معًا."
+   }
+  ],
+  "journey": [
+   {
+    "en": "Start with the workflow and the kinds of data. Then learn to clean a table, because messy data comes first in real life. Next explore it with summaries and honest charts.",
+    "ar": "ابدأ بسير العمل وأنواع البيانات. ثم تعلّم تنظيف الجدول لأن البيانات غير المرتبة هي الواقع الأول. بعد ذلك استكشفها بالملخصات والرسوم الأمينة."
+   },
+   {
+    "en": "After that comes inference, regression, classification and evaluation, the core of prediction. Clustering shows learning without labels. SQL lets you ask questions of stored tables. The last topic, communication and ethics, applies to everything before it.",
+    "ar": "ثم يأتي الاستدلال والانحدار والتصنيف والتقييم وهي نواة التنبؤ. ويعرض التجميع التعلّم دون تسميات. وتتيح SQL توجيه الأسئلة إلى الجداول المخزّنة. أما الموضوع الأخير، التواصل والأخلاقيات، فيخصّ كل ما قبله."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Question → needs data → leads to cleaning",
+   "ar": "السؤال → يحتاج بيانات → يقود إلى التنظيف"
+  },
+  {
+   "en": "Data types and sampling → decide what conclusions are fair → lead to tidy, cleaned tables",
+   "ar": "أنواع البيانات والعينات → تحدد الاستنتاجات العادلة → تقود إلى جداول مرتبة ونظيفة"
+  },
+  {
+   "en": "Clean table → needs summaries and charts → leads to exploratory analysis",
+   "ar": "جدول نظيف → يحتاج ملخصات ورسومًا → يقود إلى التحليل الاستكشافي"
+  },
+  {
+   "en": "Inference (sampling, confidence interval, p-value) → measures uncertainty → supports regression and model comparison",
+   "ar": "الاستدلال (العينات وفترة الثقة وقيمة p) → يقيس عدم اليقين → يدعم الانحدار ومقارنة النماذج"
+  },
+  {
+   "en": "Regression and classification → need a train/test split → lead to evaluation and cross-validation",
+   "ar": "الانحدار والتصنيف → يحتاجان تقسيمًا إلى تدريب واختبار → يقودان إلى التقييم والتحقق المتقاطع"
+  },
+  {
+   "en": "Evaluation → warns about overfitting and leakage → leads to trustworthy models",
+   "ar": "التقييم → ينبّه إلى فرط التخصيص وتسرّب البيانات → يقود إلى نماذج موثوقة"
+  },
+  {
+   "en": "Clustering → finds groups without labels → needs scaling and a choice of k",
+   "ar": "التجميع → يجد مجموعات دون تسميات → يحتاج تحجيمًا واختيارًا لـ k"
+  },
+  {
+   "en": "SQL → asks questions of stored tables → feeds the same analysis in Python",
+   "ar": "SQL → تسأل الجداول المخزّنة → تغذّي التحليل نفسه في بايثون"
+  },
+  {
+   "en": "Communication, reproducibility and ethics → wrap every step → decide whether results can be trusted and used",
+   "ar": "التواصل وقابلية إعادة الإنتاج والأخلاقيات → تحيط بكل خطوة → تحدد هل يمكن الوثوق بالنتائج واستخدامها"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "What data science is and the workflow",
+    "ar": "ما هو علم البيانات وسير العمل"
+   },
+   "idea": [
+    {
+     "en": "Data science turns raw data into evidence for a decision. It mixes three skills: statistics to reason about uncertainty, programming to handle data, and domain knowledge to ask a question that matters.",
+     "ar": "علم البيانات يحوّل البيانات الخام إلى دليل يدعم قرارًا. وهو يجمع ثلاث مهارات: الإحصاء للتفكير في عدم اليقين، والبرمجة للتعامل مع البيانات، ومعرفة المجال لطرح سؤال ذي قيمة."
+    },
+    {
+     "en": "Work follows a loop: question, data, clean, explore, model, communicate, deploy. You often go back. For example, exploring may reveal a data error, so you return to cleaning.",
+     "ar": "يسير العمل في حلقة: سؤال، بيانات، تنظيف، استكشاف، نموذج، تواصل، نشر. وكثيرًا ما تعود إلى الخلف، فمثلًا قد يكشف الاستكشاف خطأً في البيانات فتعود إلى التنظيف."
+    },
+    {
+     "en": "A whole mini-project in a few lines: build a table, derive a column, summarise.\nimport pandas as pd\ndf = pd.DataFrame({\"hours\": [2, 4, 6, 8], \"score\": [55, 65, 70, 85]})\ndf[\"passed\"] = df[\"score\"] >= 60\nprint(df[\"passed\"].mean())\nprint(df[\"score\"].mean())\nOutput:\n0.75\n68.75",
+     "ar": "مشروع صغير كامل في أسطر قليلة: جدول ثم عمود مشتق ثم ملخص.\nimport pandas as pd\ndf = pd.DataFrame({\"hours\": [2, 4, 6, 8], \"score\": [55, 65, 70, 85]})\ndf[\"passed\"] = df[\"score\"] >= 60\nprint(df[\"passed\"].mean())\nprint(df[\"score\"].mean())\nالمخرجات:\n0.75\n68.75"
+    }
+   ],
+   "rule": [
+    {
+     "en": "Each stage has an output. Question: a written, measurable question. Data: a table with a known source. Clean: a table you trust. Explore: summaries, charts and hypotheses. Model: predictions with a measured error. Communicate: a short report built around a decision. Deploy: the model running and monitored.",
+     "ar": "لكل مرحلة ناتج. السؤال: سؤال مكتوب قابل للقياس. البيانات: جدول معروف المصدر. التنظيف: جدول موثوق. الاستكشاف: ملخصات ورسوم وفرضيات. النموذج: تنبؤات بخطأ مقيس. التواصل: تقرير قصير يدور حول قرار. النشر: نموذج يعمل ويُراقَب."
+    },
+    {
+     "en": "A good question names a target to measure, a population, and a comparison. Typical roles: data analyst (summaries and dashboards), data scientist (models and experiments), data engineer (pipelines and storage), machine-learning engineer (deployment).",
+     "ar": "السؤال الجيد يحدد المقياس المستهدف والمجتمع والمقارنة. ومن الأدوار المعتادة: محلل البيانات (ملخصات ولوحات)، وعالم البيانات (نماذج وتجارب)، ومهندس البيانات (خطوط المعالجة والتخزين)، ومهندس تعلّم الآلة (النشر)."
+    }
+   ],
+   "why": [
+    {
+     "en": "A model can only answer the question it was given, so a vague question gives a useless answer however clever the method. Also, most projects spend more effort on getting and cleaning data than on modelling, which is why the early stages matter so much.",
+     "ar": "النموذج لا يجيب إلا عن السؤال الذي أُعطيه، فالسؤال الغامض يعطي جوابًا عديم الفائدة مهما كانت الطريقة ذكية. ومعظم المشاريع تبذل جهدًا في جمع البيانات وتنظيفها أكبر مما تبذله في النمذجة، ولهذا تهم المراحل الأولى كثيرًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Name the workflow stage of each action: (a) removing duplicate rows, (b) drawing a histogram of ages, (c) fitting a model on the training rows, (d) emailing a one-page summary to the manager, (e) writing down 'Does the late shift raise revenue?'.",
+      "ar": "سمِّ مرحلة سير العمل لكل إجراء: (أ) حذف الصفوف المكررة، (ب) رسم مدرج تكراري للأعمار، (ج) تدريب نموذج على صفوف التدريب، (د) إرسال ملخص من صفحة إلى المدير، (هـ) كتابة السؤال: هل ترفع الوردية المتأخرة الإيرادات؟"
+     },
+     "steps": [
+      {
+       "en": "Duplicates are a data-quality problem, so (a) is cleaning.",
+       "ar": "التكرارات مشكلة في جودة البيانات، فـ(أ) تنظيف."
+      },
+      {
+       "en": "A histogram shows the shape of a variable before modelling, so (b) is exploration.",
+       "ar": "المدرج التكراري يعرض شكل المتغير قبل النمذجة، فـ(ب) استكشاف."
+      },
+      {
+       "en": "Fitting on training rows is (c) modelling.",
+       "ar": "التدريب على صفوف التدريب هو (ج) نمذجة."
+      },
+      {
+       "en": "A summary for a manager is (d) communication.",
+       "ar": "الملخص للمدير هو (د) تواصل."
+      },
+      {
+       "en": "Writing the measurable question is (e) the question stage, the first step.",
+       "ar": "كتابة السؤال القابل للقياس هي (هـ) مرحلة السؤال، وهي الخطوة الأولى."
+      }
+     ],
+     "ans": {
+      "en": "(a) clean, (b) explore, (c) model, (d) communicate, (e) question.",
+      "ar": "(أ) تنظيف، (ب) استكشاف، (ج) نمذجة، (د) تواصل، (هـ) سؤال."
+     }
+    },
+    {
+     "q": {
+      "en": "A manager says 'Sales are bad.' Rewrite this as a question a data scientist can answer.",
+      "ar": "قال مدير: المبيعات سيئة. أعد صياغة ذلك سؤالًا يستطيع عالم البيانات الإجابة عنه."
+     },
+     "steps": [
+      {
+       "en": "Choose the target: weekly sales of one store, in SAR.",
+       "ar": "حدد المقياس: المبيعات الأسبوعية لمتجر واحد بالريال."
+      },
+      {
+       "en": "Choose the comparison: the 8 weeks after the price rise against the 8 weeks before it.",
+       "ar": "حدد المقارنة: الأسابيع الثمانية بعد رفع السعر مقابل الأسابيع الثمانية قبله."
+      },
+      {
+       "en": "Say what would count as an answer: the difference in average weekly sales and how uncertain it is.",
+       "ar": "حدد ما يُعدّ جوابًا: الفرق في متوسط المبيعات الأسبوعية ومقدار عدم اليقين فيه."
+      },
+      {
+       "en": "Check the data exists: weekly sales for those 16 weeks. If not, the question must change.",
+       "ar": "تحقق من وجود البيانات: المبيعات الأسبوعية لتلك الأسابيع الستة عشر. وإن لم توجد وجب تغيير السؤال."
+      }
+     ],
+     "ans": {
+      "en": "Did average weekly sales of store X, in SAR, change in the 8 weeks after the price rise compared with the 8 weeks before?",
+      "ar": "هل تغيّر متوسط المبيعات الأسبوعية للمتجر X بالريال في الأسابيع الثمانية بعد رفع السعر مقارنة بالأسابيع الثمانية قبله؟"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Start fitting models on day one, before looking at the data.",
+      "ar": "البدء بتدريب النماذج من اليوم الأول قبل النظر إلى البيانات."
+     },
+     "cause": {
+      "en": "Modelling feels like the real work and looks impressive.",
+      "ar": "النمذجة تبدو العمل الحقيقي وتبدو مبهرة."
+     },
+     "right": {
+      "en": "Explore and clean first. A model on faulty data returns confident but wrong answers.",
+      "ar": "استكشف ونظّف أولًا. فالنموذج على بيانات معيبة يعطي إجابات واثقة لكنها خاطئة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Ask a broad question such as 'What does the data say?'.",
+      "ar": "طرح سؤال عام مثل: ماذا تقول البيانات؟"
+     },
+     "cause": {
+      "en": "Students hope the data will suggest its own question.",
+      "ar": "يأمل الطلاب أن تقترح البيانات سؤالها بنفسها."
+     },
+     "right": {
+      "en": "Write a target, a population and a comparison before touching the data.",
+      "ar": "اكتب المقياس والمجتمع والمقارنة قبل لمس البيانات."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Treat the workflow as a straight line that never goes back.",
+      "ar": "اعتبار سير العمل خطًا مستقيمًا لا رجوع فيه."
+     },
+     "cause": {
+      "en": "Lists of stages look like a one-way recipe.",
+      "ar": "قوائم المراحل تبدو كوصفة باتجاه واحد."
+     },
+     "right": {
+      "en": "Expect loops: a surprise in exploration sends you back to cleaning or even to the question.",
+      "ar": "توقّع الحلقات: فمفاجأة في الاستكشاف تعيدك إلى التنظيف أو حتى إلى السؤال."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Data types, sources, sampling and tidy data",
+    "ar": "أنواع البيانات ومصادرها والعينات والبيانات المرتبة"
+   },
+   "idea": [
+    {
+     "en": "Structured data fits a table of rows and columns. Semi-structured data such as JSON has labelled but flexible fields. Unstructured data such as text, images and audio has no fixed columns. Variables are numerical (discrete counts or continuous measurements) or categorical (nominal names, ordinal ranked levels).",
+     "ar": "البيانات المهيكلة (structured) تناسب جدول صفوف وأعمدة. وشبه المهيكلة مثل JSON لها حقول مسمّاة مرنة. وغير المهيكلة مثل النصوص والصور والصوت لا أعمدة ثابتة لها. والمتغيرات إما عددية (عدد منفصل أو قياس متصل) وإما فئوية (اسمية أو ترتيبية مرتبة المستويات)."
+    },
+    {
+     "en": "Data comes from your own measurements, sensors, surveys, administrative records, programs that serve data (APIs), the web, and open data sets. Each source has its own biases and its own permission rules.",
+     "ar": "تأتي البيانات من قياساتك الخاصة والحسّاسات والاستبانات والسجلات الإدارية وواجهات برمجة التطبيقات (APIs) والويب ومجموعات البيانات المفتوحة. ولكل مصدر تحيزاته وقواعد الإذن الخاصة به."
+    },
+    {
+     "en": "We rarely see the whole population, so we study a sample. A simple random sample gives every unit the same chance. A stratified sample keeps the group proportions. A systematic sample takes every k-th unit.",
+     "ar": "نادرًا ما نرى المجتمع كله فندرس عينة (sample). العينة العشوائية البسيطة تمنح كل وحدة الفرصة نفسها. والعينة الطبقية (stratified) تحفظ نسب المجموعات. والعينة المنتظمة (systematic) تأخذ وحدة واحدة من كل k وحدة بترتيبها في الجدول."
+    },
+    {
+     "en": "Tidy data: one variable per column, one observation per row. melt turns year columns into rows.\nimport pandas as pd\nwide = pd.DataFrame({\"city\": [\"Jubail\", \"Dammam\"], \"y2022\": [10, 20], \"y2023\": [12, 23]})\nlong = wide.melt(id_vars=\"city\", var_name=\"year\", value_name=\"n\")\nprint(long)\nOutput:\n     city   year   n\n0  Jubail  y2022  10\n1  Dammam  y2022  20\n2  Jubail  y2023  12\n3  Dammam  y2023  23",
+     "ar": "البيانات المرتبة (tidy): متغير واحد في كل عمود وملاحظة واحدة في كل صف. الدالة melt تحوّل أعمدة السنوات إلى صفوف.\nimport pandas as pd\nwide = pd.DataFrame({\"city\": [\"Jubail\", \"Dammam\"], \"y2022\": [10, 20], \"y2023\": [12, 23]})\nlong = wide.melt(id_vars=\"city\", var_name=\"year\", value_name=\"n\")\nprint(long)\nالمخرجات:\n     city   year   n\n0  Jubail  y2022  10\n1  Dammam  y2022  20\n2  Jubail  y2023  12\n3  Dammam  y2023  23"
+    }
+   ],
+   "rule": [
+    {
+     "en": "Tidy rules: each variable is a column, each observation is a row, each kind of unit has its own table. Stratified sample size for a group is $n \\times (\\text{group size}/N)$, where $n$ is the sample size and $N$ the population size.",
+     "ar": "قواعد الترتيب: كل متغير عمود، وكل ملاحظة صف، ولكل نوع من الوحدات جدوله. وحجم العينة الطبقية لمجموعة هو $n \\times (\\text{group size}/N)$ حيث $n$ حجم العينة و$N$ حجم المجتمع."
+    },
+    {
+     "en": "Sampling bias means the sample differs from the population in a systematic way, for example asking only the students who come to the library. A larger sample does not repair it.",
+     "ar": "تحيز العينة (sampling bias) يعني أن العينة تختلف عن المجتمع بطريقة منتظمة، كأن تسأل الطلاب الذين يأتون إلى المكتبة فقط. وزيادة حجم العينة لا تصلح ذلك."
+    }
+   ],
+   "why": [
+    {
+     "en": "Random error shrinks as the sample grows, roughly like $1/\\sqrt{n}$. Bias does not shrink at all, so a huge biased sample gives a very precise wrong answer. Tidy tables matter because tools such as groupby and plotting expect one variable per column.",
+     "ar": "الخطأ العشوائي يتناقص بزيادة حجم العينة تقريبًا بمعدل $1/\\sqrt{n}$. أما التحيز فلا يتناقص، فالعينة الضخمة المتحيزة تعطي جوابًا خاطئًا شديد الدقة. والجداول المرتبة مهمة لأن الأدوات مثل groupby والرسم تتوقع متغيرًا واحدًا في كل عمود."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A table has 6 students with GPAs 3.0, 3.4, 2.8, 3.9, 3.1, 3.5 (rows 1 to 6). Take a systematic sample of every 2nd row starting at row 1 and compare its mean with the full mean.",
+      "ar": "في جدول 6 طلاب معدلاتهم 3.0 و3.4 و2.8 و3.9 و3.1 و3.5 (الصفوف 1 إلى 6). خذ عينة منتظمة من كل صف ثانٍ بدءًا بالصف 1 وقارن متوسطها بمتوسط الجدول كله."
+     },
+     "steps": [
+      {
+       "en": "The sampled rows are 1, 3 and 5, with GPAs 3.0, 2.8 and 3.1.",
+       "ar": "الصفوف المختارة هي 1 و3 و5 ومعدلاتها 3.0 و2.8 و3.1."
+      },
+      {
+       "en": "Their mean is $(3.0 + 2.8 + 3.1)/3 = 2.9667$.",
+       "ar": "متوسطها $(3.0 + 2.8 + 3.1)/3 = 2.9667$."
+      },
+      {
+       "en": "The full mean is $19.7/6 = 3.2833$.",
+       "ar": "متوسط الجدول كله $19.7/6 = 3.2833$."
+      },
+      {
+       "en": "The sample underestimates by about 0.32, which is ordinary chance with only 3 rows.",
+       "ar": "تقل العينة عن المتوسط بنحو 0.32 وهذا فرق عادي بسبب الصدفة مع 3 صفوف فقط."
+      },
+      {
+       "en": "Check in pandas: iloc[::2] takes every second row; the last line prints the full mean and the sample mean.\nimport pandas as pd\ndf = pd.DataFrame({\"id\": [1, 2, 3, 4, 5, 6], \"gpa\": [3.0, 3.4, 2.8, 3.9, 3.1, 3.5]})\nprint(df.iloc[::2])\nprint(df[\"gpa\"].mean(), df.iloc[::2][\"gpa\"].mean())\nOutput:\n   id  gpa\n0   1  3.0\n2   3  2.8\n4   5  3.1\n3.283333333333333 2.966666666666667",
+       "ar": "تحقق في pandas: iloc[::2] تأخذ كل صف ثانٍ؛ والسطر الأخير يطبع متوسط الجدول كله ومتوسط العينة.\nimport pandas as pd\ndf = pd.DataFrame({\"id\": [1, 2, 3, 4, 5, 6], \"gpa\": [3.0, 3.4, 2.8, 3.9, 3.1, 3.5]})\nprint(df.iloc[::2])\nprint(df[\"gpa\"].mean(), df.iloc[::2][\"gpa\"].mean())\nالمخرجات:\n   id  gpa\n0   1  3.0\n2   3  2.8\n4   5  3.1\n3.283333333333333 2.966666666666667"
+      }
+     ],
+     "ans": {
+      "en": "Sample mean 2.9667 against full mean 3.2833.",
+      "ar": "متوسط العينة 2.9667 مقابل متوسط الجدول 3.2833."
+     }
+    },
+    {
+     "q": {
+      "en": "A college has 800 students: 560 undergraduates and 240 postgraduates. Design a stratified sample of 50 students.",
+      "ar": "في كلية 800 طالب: 560 في البكالوريوس و240 في الدراسات العليا. صمّم عينة طبقية من 50 طالبًا."
+     },
+     "steps": [
+      {
+       "en": "Undergraduates are $560/800 = 70\\%$ of the college.",
+       "ar": "طلاب البكالوريوس $560/800 = 70\\%$ من الكلية."
+      },
+      {
+       "en": "Their share of the sample is $50 \\times 0.70 = 35$.",
+       "ar": "حصتهم من العينة $50 \\times 0.70 = 35$."
+      },
+      {
+       "en": "Postgraduates get $50 \\times 0.30 = 15$.",
+       "ar": "وطلاب الدراسات العليا $50 \\times 0.30 = 15$."
+      },
+      {
+       "en": "Inside each group choose the students at random.",
+       "ar": "ثم يُختار الطلاب عشوائيًا داخل كل مجموعة."
+      }
+     ],
+     "ans": {
+      "en": "35 undergraduates and 15 postgraduates, chosen at random inside each group.",
+      "ar": "35 من البكالوريوس و15 من الدراسات العليا، يُختارون عشوائيًا داخل كل مجموعة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Collect 10 times more responses to cure a biased sample.",
+      "ar": "جمع عدد أكبر بعشر مرات من الردود لعلاج العينة المتحيزة."
+     },
+     "cause": {
+      "en": "We trust big numbers.",
+      "ar": "نثق بالأعداد الكبيرة."
+     },
+     "right": {
+      "en": "Fix how the sample is selected. Size reduces random error only.",
+      "ar": "أصلح طريقة اختيار العينة. فالحجم يقلل الخطأ العشوائي فقط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Keep one column per year (y2022, y2023) and call the table tidy.",
+      "ar": "إبقاء عمود لكل سنة (y2022 وy2023) واعتبار الجدول مرتبًا."
+     },
+     "cause": {
+      "en": "Wide tables read nicely in a spreadsheet.",
+      "ar": "الجداول العريضة مريحة في القراءة على جدول البيانات."
+     },
+     "right": {
+      "en": "Reshape to long form with year as one column so groupby and plots work.",
+      "ar": "حوّله إلى الشكل الطويل بعمود واحد للسنة لتعمل groupby والرسوم."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Average a column of codes such as 1 = male, 2 = female, or a student ID.",
+      "ar": "حساب متوسط عمود رموز مثل 1 = ذكر و2 = أنثى أو رقم الطالب."
+     },
+     "cause": {
+      "en": "The column holds digits, so it looks numeric.",
+      "ar": "العمود يحوي أرقامًا فيبدو عدديًا."
+     },
+     "right": {
+      "en": "Codes and IDs are categorical labels. Count them, never average them.",
+      "ar": "الرموز وأرقام التعريف تسميات فئوية. عُدّها ولا تحسب متوسطها."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Data cleaning with pandas",
+    "ar": "تنظيف البيانات باستخدام pandas"
+   },
+   "idea": [
+    {
+     "en": "Real tables contain missing values, duplicate rows, numbers stored as text, impossible values, outliers and inconsistent labels. Cleaning means finding each problem, choosing a fix, and writing the choice down.",
+     "ar": "تحوي الجداول الحقيقية قيمًا مفقودة وصفوفًا مكررة وأرقامًا مخزّنة كنص وقيمًا مستحيلة وقيمًا شاذة وتسميات غير متسقة. وتنظيف البيانات (data cleaning) يعني اكتشاف كل مشكلة واختيار علاجها وتدوين الاختيار."
+    },
+    {
+     "en": "Remove a duplicate row, convert age from text to numbers, then count missing values.\nimport pandas as pd\ndf = pd.DataFrame({\"id\": [1, 2, 2, 3, 4], \"age\": [\"25\", \"31\", \"31\", \"40\", None], \"pay\": [5000, 6200, 6200, 5800, None]})\ndf = df.drop_duplicates()\ndf[\"age\"] = pd.to_numeric(df[\"age\"])\nprint(df.shape)\nprint(df.isna().sum().to_dict())\nOutput:\n(4, 3)\n{'id': 0, 'age': 1, 'pay': 1}",
+     "ar": "حذف صف مكرر وتحويل العمر من نص إلى أرقام ثم عدّ القيم المفقودة.\nimport pandas as pd\ndf = pd.DataFrame({\"id\": [1, 2, 2, 3, 4], \"age\": [\"25\", \"31\", \"31\", \"40\", None], \"pay\": [5000, 6200, 6200, 5800, None]})\ndf = df.drop_duplicates()\ndf[\"age\"] = pd.to_numeric(df[\"age\"])\nprint(df.shape)\nprint(df.isna().sum().to_dict())\nالمخرجات:\n(4, 3)\n{'id': 0, 'age': 1, 'pay': 1}"
+    }
+   ],
+   "rule": [
+    {
+     "en": "Missing values: drop the rows if they are few and random; fill numbers with the median and categories with the most common value; or keep a flag column. Duplicates: decide which columns define a repeat before calling drop_duplicates.",
+     "ar": "القيم المفقودة: احذف الصفوف إن كانت قليلة وعشوائية، أو املأ الأعداد بالوسيط والفئات بالقيمة الأشيع، أو أبقِ عمود إشارة. التكرارات: حدد الأعمدة التي تعرّف التكرار قبل استخدام drop_duplicates."
+    },
+    {
+     "en": "IQR rule for outliers: $IQR = Q_3 - Q_1$. A value is flagged if it is below $Q_1 - 1.5\\,IQR$ or above $Q_3 + 1.5\\,IQR$. Flagged values are checked, not deleted automatically.",
+     "ar": "قاعدة المدى الربعي للقيم الشاذة: $IQR = Q_3 - Q_1$. تُعلَّم القيمة إذا كانت أقل من $Q_1 - 1.5\\,IQR$ أو أكبر من $Q_3 + 1.5\\,IQR$. وتُفحص القيم المعلَّمة ولا تُحذف تلقائيًا."
+    },
+    {
+     "en": "Joining: an inner join keeps only keys found in both tables; a left join keeps every row of the left table and puts NaN where no match exists. Always compare row counts before and after a merge.",
+     "ar": "الربط: الربط الداخلي (inner) يبقي المفاتيح الموجودة في الجدولين فقط، والربط اليساري (left) يبقي كل صفوف الجدول الأيسر ويضع NaN حيث لا يوجد تطابق. قارن دائمًا عدد الصفوف قبل الدمج وبعده."
+    }
+   ],
+   "why": [
+    {
+     "en": "The mean is dragged by the extreme 40000 but the median is not, so the median is the safer fill value.\nimport pandas as pd\ns = pd.Series([5000, 6200, None, 5800, 40000])\nprint(s.mean(), s.median())\nprint(s.fillna(s.median()).tolist())\nOutput:\n14250.0 6000.0\n[5000.0, 6200.0, 6000.0, 5800.0, 40000.0]",
+     "ar": "المتوسط ينجرّ نحو القيمة المتطرفة 40000 أما الوسيط فلا، لذلك الوسيط قيمة ملء أكثر أمانًا.\nimport pandas as pd\ns = pd.Series([5000, 6200, None, 5800, 40000])\nprint(s.mean(), s.median())\nprint(s.fillna(s.median()).tolist())\nالمخرجات:\n14250.0 6000.0\n[5000.0, 6200.0, 6000.0, 5800.0, 40000.0]"
+    },
+    {
+     "en": "The IQR uses only the middle half of the data, so extreme values cannot move the fences much. The factor 1.5 is a convention, not a law of nature.",
+     "ar": "المدى الربعي يستخدم النصف الأوسط من البيانات فقط، فلا تحرّك القيم المتطرفة الحدود كثيرًا. والعامل 1.5 اصطلاح وليس قانونًا طبيعيًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Use the IQR rule on the values 12, 14, 15, 15, 16, 17, 18, 95 with pandas-style (linear) quartiles. Which values are outliers?",
+      "ar": "طبّق قاعدة المدى الربعي على القيم 12 و14 و15 و15 و16 و17 و18 و95 بحساب الأرباع الخطي كما في pandas. ما القيم الشاذة؟"
+     },
+     "steps": [
+      {
+       "en": "There are 8 sorted values. $Q_1$ sits at 0-based position $0.25 \\times 7 = 1.75$, between 14 and 15: $14 + 0.75 \\times 1 = 14.75$.",
+       "ar": "القيم مرتبة وعددها 8. الربع الأول $Q_1$ عند الموضع $0.25 \\times 7 = 1.75$ (من الصفر) بين 14 و15: $14 + 0.75 \\times 1 = 14.75$."
+      },
+      {
+       "en": "$Q_3$ sits at position $0.75 \\times 7 = 5.25$, between 17 and 18: $17 + 0.25 = 17.25$.",
+       "ar": "الربع الثالث $Q_3$ عند الموضع $0.75 \\times 7 = 5.25$ بين 17 و18: $17 + 0.25 = 17.25$."
+      },
+      {
+       "en": "$IQR = 17.25 - 14.75 = 2.5$, so $1.5\\,IQR = 3.75$.",
+       "ar": "$IQR = 17.25 - 14.75 = 2.5$ فيكون $1.5\\,IQR = 3.75$."
+      },
+      {
+       "en": "Fences: lower $14.75 - 3.75 = 11$, upper $17.25 + 3.75 = 21$.",
+       "ar": "الحدّان: الأدنى $14.75 - 3.75 = 11$ والأعلى $17.25 + 3.75 = 21$."
+      },
+      {
+       "en": "Check with pandas. Only 95 lies outside 11 to 21; the value 12 is inside.\nimport pandas as pd\ns = pd.Series([12, 14, 15, 15, 16, 17, 18, 95])\nq1, q3 = s.quantile(0.25), s.quantile(0.75)\niqr = q3 - q1\nlo, hi = q1 - 1.5 * iqr, q3 + 1.5 * iqr\nprint(q1, q3, iqr, lo, hi)\nprint(s[(s < lo) | (s > hi)].tolist())\nOutput:\n14.75 17.25 2.5 11.0 21.0\n[95]",
+       "ar": "تحقق بـ pandas. القيمة 95 وحدها خارج المجال من 11 إلى 21، والقيمة 12 داخله.\nimport pandas as pd\ns = pd.Series([12, 14, 15, 15, 16, 17, 18, 95])\nq1, q3 = s.quantile(0.25), s.quantile(0.75)\niqr = q3 - q1\nlo, hi = q1 - 1.5 * iqr, q3 + 1.5 * iqr\nprint(q1, q3, iqr, lo, hi)\nprint(s[(s < lo) | (s > hi)].tolist())\nالمخرجات:\n14.75 17.25 2.5 11.0 21.0\n[95]"
+      }
+     ],
+     "ans": {
+      "en": "Only 95 is an outlier (fences 11 and 21).",
+      "ar": "القيمة الشاذة 95 فقط (الحدّان 11 و21)."
+     }
+    },
+    {
+     "q": {
+      "en": "Customers have cid 1, 2, 3 and orders have cid 1, 1, 3, 9. How many rows does a left join of customers with orders give? How many does an inner join give?",
+      "ar": "للعملاء المعرّفات cid: 1 و2 و3، وللطلبات cid: 1 و1 و3 و9. كم صفًا يعطي الربط اليساري للعملاء مع الطلبات؟ وكم صفًا يعطي الربط الداخلي؟"
+     },
+     "steps": [
+      {
+       "en": "Customer 1 matches two orders, so it appears twice.",
+       "ar": "العميل 1 يطابق طلبين فيظهر مرتين."
+      },
+      {
+       "en": "Customer 2 has no order, so a left join keeps it once with NaN in amount.",
+       "ar": "العميل 2 بلا طلب، فيبقيه الربط اليساري مرة واحدة مع NaN في المبلغ."
+      },
+      {
+       "en": "Customer 3 matches one order, so it appears once.",
+       "ar": "العميل 3 يطابق طلبًا واحدًا فيظهر مرة واحدة."
+      },
+      {
+       "en": "Order with cid 9 has no customer, and a left join drops it. Left join total: 2 + 1 + 1 = 4 rows; an inner join drops customer 2, giving 3.",
+       "ar": "الطلب ذو cid = 9 بلا عميل ويحذفه الربط اليساري. مجموع اليساري 2 + 1 + 1 = 4 صفوف، أما الداخلي فيحذف العميل 2 فيعطي 3."
+      },
+      {
+       "en": "The left join in pandas shows the NaN for customer 2.\nimport pandas as pd\nc = pd.DataFrame({\"cid\": [1, 2, 3], \"name\": [\"Sara\", \"Omar\", \"Huda\"]})\no = pd.DataFrame({\"cid\": [1, 1, 3, 9], \"amount\": [50, 70, 20, 99]})\nprint(c.merge(o, on=\"cid\", how=\"left\"))\nOutput:\n   cid  name  amount\n0    1  Sara    50.0\n1    1  Sara    70.0\n2    2  Omar     NaN\n3    3  Huda    20.0",
+       "ar": "الربط اليساري في pandas يعرض NaN للعميل 2.\nimport pandas as pd\nc = pd.DataFrame({\"cid\": [1, 2, 3], \"name\": [\"Sara\", \"Omar\", \"Huda\"]})\no = pd.DataFrame({\"cid\": [1, 1, 3, 9], \"amount\": [50, 70, 20, 99]})\nprint(c.merge(o, on=\"cid\", how=\"left\"))\nالمخرجات:\n   cid  name  amount\n0    1  Sara    50.0\n1    1  Sara    70.0\n2    2  Omar     NaN\n3    3  Huda    20.0"
+      }
+     ],
+     "ans": {
+      "en": "Left join: 4 rows. Inner join: 3 rows.",
+      "ar": "الربط اليساري: 4 صفوف. الربط الداخلي: 3 صفوف."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Fill missing salaries with the mean when a few huge salaries exist.",
+      "ar": "ملء الرواتب المفقودة بالمتوسط مع وجود رواتب ضخمة قليلة."
+     },
+     "cause": {
+      "en": "The mean is the first average we learn.",
+      "ar": "المتوسط أول معدل نتعلمه."
+     },
+     "right": {
+      "en": "Use the median for skewed numbers. It is not dragged by extremes.",
+      "ar": "استخدم الوسيط للأعداد الملتوية فهو لا ينجرّ بالقيم المتطرفة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Delete every value flagged by the IQR rule.",
+      "ar": "حذف كل قيمة تعلّمها قاعدة المدى الربعي."
+     },
+     "cause": {
+      "en": "The rule feels like a verdict.",
+      "ar": "القاعدة تبدو كأنها حكم نهائي."
+     },
+     "right": {
+      "en": "Investigate each one. It may be a typing error to fix, or a real and important case to keep.",
+      "ar": "افحص كل قيمة. فقد تكون خطأ طباعة يُصلح، وقد تكون حالة حقيقية مهمة تُبقى."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Merge two tables and trust the result without checking the row count.",
+      "ar": "دمج جدولين والوثوق بالنتيجة دون فحص عدد الصفوف."
+     },
+     "cause": {
+      "en": "The code ran without an error.",
+      "ar": "الشيفرة عملت دون خطأ."
+     },
+     "right": {
+      "en": "Duplicate keys multiply rows. Compare row counts and check that the key is unique where you expect.",
+      "ar": "المفاتيح المكررة تضاعف الصفوف. قارن عدد الصفوف وتأكد أن المفتاح فريد حيث تتوقع."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Exploratory data analysis",
+    "ar": "التحليل الاستكشافي للبيانات"
+   },
+   "idea": [
+    {
+     "en": "Exploratory data analysis (EDA) is looking at the data before modelling. You summarise the centre (mean, median), the spread (standard deviation, IQR, range) and the shape (symmetric or skewed), then compare groups and look for relations between variables.",
+     "ar": "التحليل الاستكشافي للبيانات (EDA) هو النظر إلى البيانات قبل النمذجة. تلخّص المركز (المتوسط والوسيط) والتشتت (الانحراف المعياري والمدى الربعي والمدى) والشكل (متماثل أو ملتوٍ) ثم تقارن المجموعات وتبحث عن علاقات بين المتغيرات."
+    },
+    {
+     "en": "One huge value pulls the mean far above the median.\nimport pandas as pd\ns = pd.Series([20, 22, 25, 26, 27, 200])\nprint(s.mean(), s.median())\nprint(s.std().round(2))\nOutput:\n53.333333333333336 25.5\n71.9",
+     "ar": "قيمة واحدة ضخمة ترفع المتوسط كثيرًا فوق الوسيط.\nimport pandas as pd\ns = pd.Series([20, 22, 25, 26, 27, 200])\nprint(s.mean(), s.median())\nprint(s.std().round(2))\nالمخرجات:\n53.333333333333336 25.5\n71.9"
+    }
+   ],
+   "rule": [
+    {
+     "en": "In a right-skewed variable the mean is usually above the median, and the median describes a typical value better. Grouping follows split-apply-combine: split rows by a category, apply a summary, combine the results. A pivot table puts two categories on rows and columns.",
+     "ar": "في المتغير الملتوي إلى اليمين يكون المتوسط عادةً فوق الوسيط، ويصف الوسيط القيمة النموذجية أفضل. والتجميع يتبع نمط التقسيم والتطبيق والدمج: قسّم الصفوف حسب فئة، وطبّق ملخصًا، ثم اجمع النتائج. وجدول المحور (pivot) يضع فئتين على الصفوف والأعمدة."
+    },
+    {
+     "en": "A group summary and a pivot table of the same small table.\nimport pandas as pd\ndf = pd.DataFrame({\"dept\": [\"A\", \"A\", \"B\", \"B\", \"B\"], \"sex\": [\"F\", \"M\", \"F\", \"M\", \"F\"], \"pay\": [6, 8, 5, 7, 9]})\nprint(df.groupby(\"dept\")[\"pay\"].agg([\"count\", \"mean\"]))\nprint(df.pivot_table(index=\"dept\", columns=\"sex\", values=\"pay\", aggfunc=\"mean\"))\nOutput:\n      count  mean\ndept             \nA         2   7.0\nB         3   7.0\nsex     F    M\ndept          \nA     6.0  8.0\nB     7.0  7.0",
+     "ar": "ملخص مجموعات وجدول محوري للجدول الصغير نفسه.\nimport pandas as pd\ndf = pd.DataFrame({\"dept\": [\"A\", \"A\", \"B\", \"B\", \"B\"], \"sex\": [\"F\", \"M\", \"F\", \"M\", \"F\"], \"pay\": [6, 8, 5, 7, 9]})\nprint(df.groupby(\"dept\")[\"pay\"].agg([\"count\", \"mean\"]))\nprint(df.pivot_table(index=\"dept\", columns=\"sex\", values=\"pay\", aggfunc=\"mean\"))\nالمخرجات:\n      count  mean\ndept             \nA         2   7.0\nB         3   7.0\nsex     F    M\ndept          \nA     6.0  8.0\nB     7.0  7.0"
+    },
+    {
+     "en": "Pearson correlation: $r = \\dfrac{\\sum (x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum (x_i-\\bar x)^2 \\sum (y_i-\\bar y)^2}}$. It lies between -1 and 1 and measures only straight-line association. Correlation does not prove causation.",
+     "ar": "معامل ارتباط بيرسون: $r = \\dfrac{\\sum (x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum (x_i-\\bar x)^2 \\sum (y_i-\\bar y)^2}}$. قيمته بين -1 و1 ويقيس الارتباط الخطي فقط. والارتباط لا يثبت السببية."
+    },
+    {
+     "en": "Careful with the standard deviation: pandas std() divides by n-1 (the sample version), but NumPy np.std divides by n unless you pass ddof=1. Say which one you use.",
+     "ar": "احذر في الانحراف المعياري: الدالة std() في pandas تقسم على n-1 (صيغة العينة)، أما np.std في NumPy فتقسم على n ما لم تمرّر ddof=1. وبيّن أيهما تستخدم."
+    }
+   ],
+   "why": [
+    {
+     "en": "The mean uses every value so it follows extremes; the median depends only on order. The correlation is positive when the two variables tend to be above their means together. A third variable, a confounder, can drive both: hot weather raises ice-cream sales and also the number of swimmers, so sales and swimming accidents correlate without one causing the other.",
+     "ar": "المتوسط يستخدم كل القيم فيتبع المتطرفات، أما الوسيط فيعتمد على الترتيب فقط. ويكون الارتباط موجبًا حين يميل المتغيران إلى الارتفاع فوق متوسطيهما معًا. وقد يقود متغير ثالث (عامل مُربِك) كليهما: الطقس الحار يرفع مبيعات المثلجات وعدد السبّاحين معًا، فترتبط مبيعات المثلجات بحوادث السباحة دون أن يسبب أحدهما الآخر."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Compute Pearson's $r$ by hand for $x = 1,2,3,4,5$ and $y = 2,4,5,4,5$.",
+      "ar": "احسب معامل ارتباط بيرسون $r$ يدويًا للقيم $x = 1,2,3,4,5$ و$y = 2,4,5,4,5$."
+     },
+     "steps": [
+      {
+       "en": "The means are $\\bar x = 3$ and $\\bar y = 4$.",
+       "ar": "المتوسطان $\\bar x = 3$ و$\\bar y = 4$."
+      },
+      {
+       "en": "Deviations of x: -2, -1, 0, 1, 2. Deviations of y: -2, 0, 1, 0, 1.",
+       "ar": "انحرافات x: -2 و-1 و0 و1 و2. انحرافات y: -2 و0 و1 و0 و1."
+      },
+      {
+       "en": "Products: 4, 0, 0, 0, 2, so the sum is 6.",
+       "ar": "حاصل الضرب: 4 و0 و0 و0 و2 ومجموعها 6."
+      },
+      {
+       "en": "Sums of squares: $\\sum(x-\\bar x)^2 = 10$ and $\\sum(y-\\bar y)^2 = 6$.",
+       "ar": "مجموعا المربعات: $\\sum(x-\\bar x)^2 = 10$ و$\\sum(y-\\bar y)^2 = 6$."
+      },
+      {
+       "en": "$r = 6/\\sqrt{10 \\times 6} = 6/\\sqrt{60} = 0.7746$.",
+       "ar": "إذن $r = 6/\\sqrt{10 \\times 6} = 6/\\sqrt{60} = 0.7746$."
+      },
+      {
+       "en": "NumPy gives the same value.\nimport numpy as np\nx = [1, 2, 3, 4, 5]\ny = [2, 4, 5, 4, 5]\nprint(np.corrcoef(x, y)[0, 1].round(4))\nOutput:\n0.7746",
+       "ar": "تعطي NumPy القيمة نفسها.\nimport numpy as np\nx = [1, 2, 3, 4, 5]\ny = [2, 4, 5, 4, 5]\nprint(np.corrcoef(x, y)[0, 1].round(4))\nالمخرجات:\n0.7746"
+      }
+     ],
+     "ans": {
+      "en": "$r = 0.7746$, a fairly strong positive linear association.",
+      "ar": "$r = 0.7746$، ارتباط خطي موجب قوي نسبيًا."
+     }
+    },
+    {
+     "q": {
+      "en": "A table has departments A (pay 6, 8) and B (pay 5, 7, 9) with sexes F, M for A and F, M, F for B. Compare the department means, then the means by sex inside each department.",
+      "ar": "جدول فيه القسم A (الراتب 6 و8) والقسم B (الراتب 5 و7 و9) والجنس F وM للقسم A وF وM وF للقسم B. قارن متوسطي القسمين ثم المتوسطات حسب الجنس داخل كل قسم."
+     },
+     "steps": [
+      {
+       "en": "Department A mean: $(6+8)/2 = 7$. Department B mean: $(5+7+9)/3 = 7$. The department means are equal.",
+       "ar": "متوسط القسم A: $(6+8)/2 = 7$. ومتوسط القسم B: $(5+7+9)/3 = 7$. المتوسطان متساويان."
+      },
+      {
+       "en": "In A, women average 6 and men 8, a gap of 2.",
+       "ar": "في القسم A متوسط النساء 6 والرجال 8 والفرق 2."
+      },
+      {
+       "en": "In B, women average $(5+9)/2 = 7$ and men 7, no gap.",
+       "ar": "في القسم B متوسط النساء $(5+9)/2 = 7$ والرجال 7 ولا فرق."
+      },
+      {
+       "en": "The pivot table confirms it.\nimport pandas as pd\ndf = pd.DataFrame({\"dept\": [\"A\", \"A\", \"B\", \"B\", \"B\"], \"sex\": [\"F\", \"M\", \"F\", \"M\", \"F\"], \"pay\": [6, 8, 5, 7, 9]})\nprint(df.groupby(\"dept\")[\"pay\"].agg([\"count\", \"mean\"]))\nprint(df.pivot_table(index=\"dept\", columns=\"sex\", values=\"pay\", aggfunc=\"mean\"))\nOutput:\n      count  mean\ndept             \nA         2   7.0\nB         3   7.0\nsex     F    M\ndept          \nA     6.0  8.0\nB     7.0  7.0",
+       "ar": "جدول المحور يؤكد ذلك.\nimport pandas as pd\ndf = pd.DataFrame({\"dept\": [\"A\", \"A\", \"B\", \"B\", \"B\"], \"sex\": [\"F\", \"M\", \"F\", \"M\", \"F\"], \"pay\": [6, 8, 5, 7, 9]})\nprint(df.groupby(\"dept\")[\"pay\"].agg([\"count\", \"mean\"]))\nprint(df.pivot_table(index=\"dept\", columns=\"sex\", values=\"pay\", aggfunc=\"mean\"))\nالمخرجات:\n      count  mean\ndept             \nA         2   7.0\nB         3   7.0\nsex     F    M\ndept          \nA     6.0  8.0\nB     7.0  7.0"
+      }
+     ],
+     "ans": {
+      "en": "Equal department means hide a gap of 2 inside department A. Always look inside groups too.",
+      "ar": "تساوي متوسطي القسمين يخفي فرقًا مقداره 2 داخل القسم A. انظر دائمًا داخل المجموعات أيضًا."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Report the mean income of a skewed sample as 'the typical person'.",
+      "ar": "عرض متوسط الدخل في عينة ملتوية على أنه الشخص النموذجي."
+     },
+     "cause": {
+      "en": "The mean is the default average.",
+      "ar": "المتوسط هو المعدل الافتراضي."
+     },
+     "right": {
+      "en": "Report the median and the quartiles. Show the mean only with an explanation.",
+      "ar": "اعرض الوسيط والأرباع. ولا تعرض المتوسط إلا مع تفسير."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Conclude that $r = 0$ means no relation.",
+      "ar": "استنتاج أن $r = 0$ يعني عدم وجود علاقة."
+     },
+     "cause": {
+      "en": "r measures only straight-line association.",
+      "ar": "المعامل r يقيس الارتباط الخطي فقط."
+     },
+     "right": {
+      "en": "For $x = -2,-1,0,1,2$ and $y = x^2$ the pairs follow a perfect curve, yet $r = 0$. Always plot the data.",
+      "ar": "للقيم $x = -2,-1,0,1,2$ و$y = x^2$ تقع الأزواج على منحنى تام ومع ذلك $r = 0$. ارسم البيانات دائمًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Say 'ice-cream sales cause drowning' because they correlate.",
+      "ar": "القول إن مبيعات المثلجات تسبب الغرق لأنهما مرتبطان."
+     },
+     "cause": {
+      "en": "A pattern looks like a cause.",
+      "ar": "النمط يشبه السبب."
+     },
+     "right": {
+      "en": "Look for a confounder such as temperature. Only a designed experiment supports a causal claim.",
+      "ar": "ابحث عن عامل مُربِك مثل الحرارة. والتجربة المصمّمة وحدها تدعم ادعاء السببية."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Visualization principles",
+    "ar": "مبادئ التمثيل البصري للبيانات"
+   },
+   "idea": [
+    {
+     "en": "A chart should answer one question for one reader. Choose the chart from the question: compare categories with a bar chart, show change over time with a line chart, show the shape of one number with a histogram or box plot, show the relation of two numbers with a scatter plot, show parts of a whole with a stacked bar (a pie only for very few parts).",
+     "ar": "يجب أن يجيب الرسم عن سؤال واحد لقارئ واحد. اختر الرسم من السؤال: مقارنة الفئات بالأعمدة، والتغير عبر الزمن بالخط، وشكل متغير واحد بالمدرج التكراري أو الصندوقي، والعلاقة بين عددين بالانتشار، والأجزاء من كل بعمود مكدّس (والدائري لأجزاء قليلة جدًا)."
+    },
+    {
+     "en": "Since no picture is shown, describe a histogram in words from its counts.\nimport numpy as np\nd = [3, 5, 8, 12, 14, 15, 17, 22, 24, 38]\ncounts, edges = np.histogram(d, bins=[0, 10, 20, 30, 40])\nprint(counts.tolist(), edges.tolist())\nOutput:\n[3, 4, 2, 1] [0, 10, 20, 30, 40]",
+     "ar": "بما أننا لا نعرض صورة، نصف المدرج بالكلمات انطلاقًا من أعداد الفئات.\nimport numpy as np\nd = [3, 5, 8, 12, 14, 15, 17, 22, 24, 38]\ncounts, edges = np.histogram(d, bins=[0, 10, 20, 30, 40])\nprint(counts.tolist(), edges.tolist())\nالمخرجات:\n[3, 4, 2, 1] [0, 10, 20, 30, 40]"
+    }
+   ],
+   "rule": [
+    {
+     "en": "Honest charts: bars start at zero because their length encodes the value; label axes with units; write a title that states the finding; use the same scale when panels are compared; avoid 3D effects and decoration. Describe a chart in words: type, axes, main pattern, one exception.",
+     "ar": "رسوم أمينة: تبدأ الأعمدة من الصفر لأن طولها يمثل القيمة؛ سمِّ المحاور بوحداتها؛ اكتب عنوانًا يذكر النتيجة؛ استخدم المقياس نفسه عند مقارنة اللوحات؛ تجنّب المؤثرات ثلاثية الأبعاد والزخرفة. وصف الرسم بالكلمات: النوع والمحاور والنمط الرئيس واستثناء واحد."
+    }
+   ],
+   "why": [
+    {
+     "en": "People compare lengths and positions accurately but areas and angles poorly, which is why bars beat pies. A truncated axis changes the apparent ratio between bars, so the picture says something the numbers do not.",
+     "ar": "يقارن الناس الأطوال والمواضع بدقة، أما المساحات والزوايا فبدقة أقل، ولهذا تتفوق الأعمدة على الدائري. والمحور المبتور يغيّر النسبة الظاهرة بين الأعمدة فيقول الرسم ما لا تقوله الأرقام."
+    },
+    {
+     "en": "Two bars of 98 and 100: the true ratio against the ratio when the axis starts at 97.\na, b, base = 98, 100, 97\nprint(a / b)\nprint((a - base) / (b - base))\nOutput:\n0.98\n0.3333333333333333",
+     "ar": "عمودان قيمتاهما 98 و100: النسبة الحقيقية مقابل النسبة حين يبدأ المحور من 97.\na, b, base = 98, 100, 97\nprint(a / b)\nprint((a - base) / (b - base))\nالمخرجات:\n0.98\n0.3333333333333333"
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Choose a chart type for each question: (a) which of four branches sold most this month, (b) how daily temperature changed over a week, (c) how exam scores are spread, (d) whether study hours relate to scores.",
+      "ar": "اختر نوع الرسم لكل سؤال: (أ) أي فروع الأربعة باع أكثر هذا الشهر، (ب) كيف تغيرت الحرارة اليومية خلال أسبوع، (ج) كيف تتوزع درجات الاختبار، (د) هل ترتبط ساعات الدراسة بالدرجات."
+     },
+     "steps": [
+      {
+       "en": "(a) compares categories: a bar chart, one bar per branch, starting at zero, sorted by height.",
+       "ar": "(أ) مقارنة فئات: رسم أعمدة بعمود لكل فرع يبدأ من الصفر ومرتب حسب الارتفاع."
+      },
+      {
+       "en": "(b) is change over time: a line chart with days on the horizontal axis.",
+       "ar": "(ب) تغير عبر الزمن: رسم خطي تكون الأيام على محوره الأفقي."
+      },
+      {
+       "en": "(c) is the shape of one number: a histogram, or a box plot for comparing several groups.",
+       "ar": "(ج) شكل متغير واحد: مدرج تكراري، أو صندوقي لمقارنة عدة مجموعات."
+      },
+      {
+       "en": "(d) is the relation of two numbers: a scatter plot with one point per student.",
+       "ar": "(د) علاقة بين عددين: رسم انتشار بنقطة لكل طالب."
+      }
+     ],
+     "ans": {
+      "en": "(a) bar, (b) line, (c) histogram, (d) scatter plot.",
+      "ar": "(أ) أعمدة، (ب) خطي، (ج) مدرج تكراري، (د) انتشار."
+     }
+    },
+    {
+     "q": {
+      "en": "A bar chart shows two products with sales 98 and 100 and an axis that starts at 97. Describe what the reader sees and what is true.",
+      "ar": "رسم أعمدة يعرض منتجين مبيعاتهما 98 و100 ومحوره يبدأ من 97. صف ما يراه القارئ وما هو الصحيح."
+     },
+     "steps": [
+      {
+       "en": "The visible bar heights are $98-97 = 1$ and $100-97 = 3$.",
+       "ar": "ارتفاعا العمودين الظاهران $98-97 = 1$ و$100-97 = 3$."
+      },
+      {
+       "en": "So the second bar looks three times as tall as the first.",
+       "ar": "فيبدو العمود الثاني أطول بثلاث مرات من الأول."
+      },
+      {
+       "en": "The true ratio is $98/100 = 0.98$: the products are almost equal.",
+       "ar": "النسبة الحقيقية $98/100 = 0.98$: المنتجان متقاربان جدًا."
+      },
+      {
+       "en": "Fix: start the axis at zero, or use a dot plot if you must zoom in and say so on the axis.",
+       "ar": "العلاج: ابدأ المحور من الصفر، أو استخدم رسم النقاط إن لزم التقريب ونبّه إلى ذلك على المحور."
+      }
+     ],
+     "ans": {
+      "en": "The reader sees a 3 to 1 gap while the real ratio is 0.98.",
+      "ar": "يرى القارئ فرقًا 3 إلى 1 بينما النسبة الحقيقية 0.98."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Use a pie chart with eight slices of similar size.",
+      "ar": "استخدام رسم دائري بثماني شرائح متقاربة الحجم."
+     },
+     "cause": {
+      "en": "Pies look friendly.",
+      "ar": "الرسوم الدائرية تبدو ودودة."
+     },
+     "right": {
+      "en": "Use a sorted bar chart. Lengths are easier to compare than angles.",
+      "ar": "استخدم رسم أعمدة مرتبًا. فالأطوال أسهل مقارنة من الزوايا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Start a bar axis at 97 to make a small difference visible.",
+      "ar": "بدء محور الأعمدة من 97 لإظهار فرق صغير."
+     },
+     "cause": {
+      "en": "We want the chart to look interesting.",
+      "ar": "نريد أن يبدو الرسم مثيرًا."
+     },
+     "right": {
+      "en": "Bars start at zero. If the difference is tiny, say so in words.",
+      "ar": "الأعمدة تبدأ من الصفر. وإن كان الفرق صغيرًا فاذكر ذلك بالكلمات."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Hand over a chart without saying what to notice.",
+      "ar": "تسليم رسم دون بيان ما يجب ملاحظته."
+     },
+     "cause": {
+      "en": "The author already knows the message.",
+      "ar": "المؤلف يعرف الرسالة مسبقًا."
+     },
+     "right": {
+      "en": "Put the finding in the title and describe the main pattern in one sentence.",
+      "ar": "ضع النتيجة في العنوان وصف النمط الرئيس بجملة واحدة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Probability and inference refresher",
+    "ar": "مراجعة الاحتمال والاستدلال"
+   },
+   "idea": [
+    {
+     "en": "A sample mean changes from sample to sample. The sampling distribution describes that variation, and its standard deviation is the standard error. This topic is a short refresher; the Statistics pack explains the theory in full.",
+     "ar": "يتغير متوسط العينة من عينة إلى أخرى. ويصف توزيع المعاينة (sampling distribution) هذا التغير، وانحرافه المعياري هو الخطأ المعياري (standard error). هذا الموضوع مراجعة سريعة، وتشرح حزمة الإحصاء النظرية كاملة."
+    },
+    {
+     "en": "All 25 samples of size 2 (with replacement) from the values 1 to 5. Printed: number of samples, mean of the sample means, their spread, and the population spread.\nimport itertools, numpy as np\npop = [1, 2, 3, 4, 5]\nm = [np.mean(p) for p in itertools.product(pop, repeat=2)]\nprint(len(m), np.mean(m), np.std(m), np.std(pop))\nOutput:\n25 3.0 1.0 1.4142135623730951",
+     "ar": "كل العينات الخمس والعشرين بحجم 2 (مع الإرجاع) من القيم 1 إلى 5. المطبوع: عدد العينات ومتوسط متوسطاتها وتشتتها وتشتت المجتمع.\nimport itertools, numpy as np\npop = [1, 2, 3, 4, 5]\nm = [np.mean(p) for p in itertools.product(pop, repeat=2)]\nprint(len(m), np.mean(m), np.std(m), np.std(pop))\nالمخرجات:\n25 3.0 1.0 1.4142135623730951"
+    }
+   ],
+   "rule": [
+    {
+     "en": "Standard error of the mean: $SE = s/\\sqrt{n}$. A 95% confidence interval for a mean is $\\bar x \\pm t^* \\cdot SE$ with $n-1$ degrees of freedom. The t procedures assume a random sample from a roughly normal population, or a large sample. One-sample test of $H_0: \\mu = \\mu_0$: $t = (\\bar x - \\mu_0)/SE$.",
+     "ar": "الخطأ المعياري للمتوسط: $SE = s/\\sqrt{n}$. وفترة الثقة 95% للمتوسط هي $\\bar x \\pm t^* \\cdot SE$ بدرجات حرية $n-1$. وتفترض إجراءات t عينة عشوائية من مجتمع قريب من التوزيع الطبيعي أو عينة كبيرة. واختبار العينة الواحدة للفرضية $H_0: \\mu = \\mu_0$ هو $t = (\\bar x - \\mu_0)/SE$."
+    },
+    {
+     "en": "The p-value is the probability, if $H_0$ is true, of a result at least as extreme as the one observed. Compare it with a level $\\alpha$ chosen before looking at the data. A small p-value says the data are surprising under $H_0$; it does not say how large or important the effect is.",
+     "ar": "قيمة p هي احتمال الحصول على نتيجة متطرفة بقدر النتيجة المرصودة على الأقل إذا كانت $H_0$ صحيحة. تُقارن بمستوى $\\alpha$ يُحدَّد قبل النظر إلى البيانات. وقيمة p الصغيرة تعني أن البيانات مفاجئة في ظل $H_0$ ولا تعني أن الأثر كبير أو مهم."
+    }
+   ],
+   "why": [
+    {
+     "en": "In the printed example the spread of the sample means is 1.0, which equals the population spread 1.4142 divided by $\\sqrt{2}$. That is the rule $SE = \\sigma/\\sqrt{n}$: to halve the standard error you need four times the data. A confidence interval is made by a procedure that captures the true mean in 95% of repeated samples.",
+     "ar": "في المثال المطبوع تشتت متوسطات العينات 1.0 وهو يساوي تشتت المجتمع 1.4142 مقسومًا على $\\sqrt{2}$. وهذه هي القاعدة $SE = \\sigma/\\sqrt{n}$: لتنصيف الخطأ المعياري تحتاج أربعة أضعاف البيانات. وفترة الثقة ينتجها إجراء يلتقط المتوسط الحقيقي في 95% من العينات المتكررة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Eight students scored 64, 70, 58, 72, 66, 69, 61, 74 after a workshop. Find a 95% confidence interval for the mean score. Use $s = 5.5227$.",
+      "ar": "حصل ثمانية طلاب على 64 و70 و58 و72 و66 و69 و61 و74 بعد ورشة. جد فترة ثقة 95% لمتوسط الدرجة. استخدم $s = 5.5227$."
+     },
+     "steps": [
+      {
+       "en": "The mean is $534/8 = 66.75$.",
+       "ar": "المتوسط $534/8 = 66.75$."
+      },
+      {
+       "en": "$SE = 5.5227/\\sqrt{8} = 1.9526$.",
+       "ar": "الخطأ المعياري $SE = 5.5227/\\sqrt{8} = 1.9526$."
+      },
+      {
+       "en": "With $df = 7$ the table value is $t^* = 2.3646$.",
+       "ar": "عند $df = 7$ تكون قيمة الجدول $t^* = 2.3646$."
+      },
+      {
+       "en": "Margin of error: $2.3646 \\times 1.9526 = 4.617$.",
+       "ar": "هامش الخطأ: $2.3646 \\times 1.9526 = 4.617$."
+      },
+      {
+       "en": "Interval: $66.75 \\pm 4.617$, that is 62.13 to 71.37.",
+       "ar": "الفترة: $66.75 \\pm 4.617$ أي من 62.13 إلى 71.37."
+      },
+      {
+       "en": "SciPy returns the same interval.\nimport numpy as np\nfrom scipy import stats\nx = [64, 70, 58, 72, 66, 69, 61, 74]\nm, se = np.mean(x), stats.sem(x)\nprint(round(m, 3), round(se, 3))\nprint(np.round(stats.t.interval(0.95, len(x) - 1, loc=m, scale=se), 2))\nOutput:\n66.75 1.953\n[62.13 71.37]",
+       "ar": "تعطي SciPy الفترة نفسها.\nimport numpy as np\nfrom scipy import stats\nx = [64, 70, 58, 72, 66, 69, 61, 74]\nm, se = np.mean(x), stats.sem(x)\nprint(round(m, 3), round(se, 3))\nprint(np.round(stats.t.interval(0.95, len(x) - 1, loc=m, scale=se), 2))\nالمخرجات:\n66.75 1.953\n[62.13 71.37]"
+      }
+     ],
+     "ans": {
+      "en": "About (62.13, 71.37).",
+      "ar": "نحو (62.13، 71.37)."
+     }
+    },
+    {
+     "q": {
+      "en": "Test whether the workshop mean differs from the usual mean of 60, using the same eight scores, at $\\alpha = 0.05$.",
+      "ar": "اختبر هل يختلف متوسط الورشة عن المتوسط المعتاد 60 باستخدام الدرجات الثماني نفسها عند $\\alpha = 0.05$."
+     },
+     "steps": [
+      {
+       "en": "State $H_0: \\mu = 60$ against $H_1: \\mu \\ne 60$.",
+       "ar": "الفرضية الصفرية $H_0: \\mu = 60$ مقابل $H_1: \\mu \\ne 60$."
+      },
+      {
+       "en": "$t = (66.75 - 60)/1.9526 = 3.457$ with 7 degrees of freedom.",
+       "ar": "$t = (66.75 - 60)/1.9526 = 3.457$ بسبع درجات حرية."
+      },
+      {
+       "en": "The two-sided p-value from SciPy.\nfrom scipy import stats\nx = [64, 70, 58, 72, 66, 69, 61, 74]\nr = stats.ttest_1samp(x, popmean=60)\nprint(round(r.statistic, 3), round(r.pvalue, 4))\nOutput:\n3.457 0.0106",
+       "ar": "قيمة p ثنائية الطرف من SciPy.\nfrom scipy import stats\nx = [64, 70, 58, 72, 66, 69, 61, 74]\nr = stats.ttest_1samp(x, popmean=60)\nprint(round(r.statistic, 3), round(r.pvalue, 4))\nالمخرجات:\n3.457 0.0106"
+      },
+      {
+       "en": "Since $0.0106 < 0.05$ we reject $H_0$.",
+       "ar": "بما أن $0.0106 < 0.05$ نرفض $H_0$."
+      },
+      {
+       "en": "Note that 60 is outside the interval (62.13, 71.37), so the interval agrees with the test.",
+       "ar": "لاحظ أن 60 خارج الفترة (62.13، 71.37) فتتفق الفترة مع الاختبار."
+      }
+     ],
+     "ans": {
+      "en": "$t = 3.457$, $p = 0.0106$: reject $H_0$ at the 5% level.",
+      "ar": "$t = 3.457$ و$p = 0.0106$: نرفض $H_0$ عند مستوى 5%."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Say 'p = 0.03 means a 3% chance that the null hypothesis is true'.",
+      "ar": "القول إن p = 0.03 تعني أن احتمال صحة الفرضية الصفرية 3%."
+     },
+     "cause": {
+      "en": "The wording of p sounds like a probability of the hypothesis.",
+      "ar": "صياغة p تبدو كاحتمال للفرضية."
+     },
+     "right": {
+      "en": "p is computed assuming $H_0$ is true. It is the chance of data this extreme, not the chance of the hypothesis.",
+      "ar": "تُحسب p بافتراض صحة $H_0$. فهي احتمال بيانات بهذا التطرف وليست احتمال الفرضية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Treat 'not significant' as proof of no effect.",
+      "ar": "اعتبار عدم الدلالة دليلًا على عدم وجود أثر."
+     },
+     "cause": {
+      "en": "Failing to reject sounds like accepting.",
+      "ar": "عدم الرفض يبدو كالقبول."
+     },
+     "right": {
+      "en": "A small sample may simply lack power. Report the interval and say the data are inconclusive.",
+      "ar": "قد تفتقر العينة الصغيرة إلى القوة ببساطة. اعرض الفترة وقل إن البيانات غير حاسمة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Run many tests and report the one with $p < 0.05$.",
+      "ar": "إجراء اختبارات كثيرة وعرض الذي فيه $p < 0.05$."
+     },
+     "cause": {
+      "en": "Each test seems separate.",
+      "ar": "كل اختبار يبدو منفصلًا."
+     },
+     "right": {
+      "en": "With 20 independent true-null tests the chance of at least one false alarm is 1 - 0.95^20, about 64%.\nprint(round(1 - pow(0.95, 20), 4))\nOutput:\n0.6415",
+      "ar": "مع 20 اختبارًا مستقلًا فرضيتها الصفرية صحيحة، احتمال إنذار كاذب واحد على الأقل هو 1 - 0.95^20 أي نحو 64%.\nprint(round(1 - pow(0.95, 20), 4))\nالمخرجات:\n0.6415"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Linear regression",
+    "ar": "الانحدار الخطي"
+   },
+   "idea": [
+    {
+     "en": "Simple linear regression describes $y$ by a straight line $\\hat y = a + bx$. The line is chosen by least squares: it minimises the sum of squared residuals, where a residual is $e_i = y_i - \\hat y_i$, the vertical miss for one point.",
+     "ar": "الانحدار الخطي البسيط (linear regression) يصف $y$ بخط مستقيم $\\hat y = a + bx$. ويُختار الخط بطريقة المربعات الصغرى (least squares) فيصغّر مجموع مربعات البواقي، والباقي $e_i = y_i - \\hat y_i$ هو الخطأ الرأسي لنقطة واحدة."
+    },
+    {
+     "en": "A fit to a small data set: slope, intercept, fitted values, residuals.\nimport numpy as np\nx = np.array([1, 2, 3, 4, 5])\ny = np.array([2, 4, 5, 4, 5])\nb, a = np.polyfit(x, y, 1)\nprint(round(b, 3), round(a, 3))\nprint((a + b * x).round(2).tolist())\nprint((y - (a + b * x)).round(2).tolist())\nOutput:\n0.6 2.2\n[2.8, 3.4, 4.0, 4.6, 5.2]\n[-0.8, 0.6, 1.0, -0.6, -0.2]",
+     "ar": "ملاءمة لبيانات صغيرة: الميل والمقطع والقيم المقدّرة والبواقي.\nimport numpy as np\nx = np.array([1, 2, 3, 4, 5])\ny = np.array([2, 4, 5, 4, 5])\nb, a = np.polyfit(x, y, 1)\nprint(round(b, 3), round(a, 3))\nprint((a + b * x).round(2).tolist())\nprint((y - (a + b * x)).round(2).tolist())\nالمخرجات:\n0.6 2.2\n[2.8, 3.4, 4.0, 4.6, 5.2]\n[-0.8, 0.6, 1.0, -0.6, -0.2]"
+    }
+   ],
+   "rule": [
+    {
+     "en": "Slope $b = S_{xy}/S_{xx}$ and intercept $a = \\bar y - b\\bar x$, where $S_{xy} = \\sum (x-\\bar x)(y-\\bar y)$ and $S_{xx} = \\sum (x-\\bar x)^2$. The coefficient of determination is $R^2 = 1 - SSE/SST$, the share of the variation in $y$ that the line explains.",
+     "ar": "الميل $b = S_{xy}/S_{xx}$ والمقطع $a = \\bar y - b\\bar x$ حيث $S_{xy} = \\sum (x-\\bar x)(y-\\bar y)$ و$S_{xx} = \\sum (x-\\bar x)^2$. ومعامل التحديد $R^2 = 1 - SSE/SST$ هو نسبة تغيّر $y$ التي يفسرها الخط."
+    },
+    {
+     "en": "Reading the result: the slope is the average change in $y$ for one more unit of $x$; the intercept is the prediction at $x=0$, which may be meaningless. Assumptions: a straight-line pattern, independent errors, similar spread of residuals everywhere, roughly bell-shaped residuals (needed for the intervals and tests, not for the fit itself). Check them on a residual plot, and do not predict far outside the data.",
+     "ar": "قراءة النتيجة: الميل هو متوسط التغير في $y$ لكل وحدة إضافية في $x$؛ والمقطع هو التنبؤ عند $x=0$ وقد لا يكون له معنى. الافتراضات: نمط خطي واستقلال الأخطاء وتشتت متقارب للبواقي في كل مكان وبواقٍ قريبة من الشكل الجرسي (يلزم ذلك للفترات والاختبارات لا للملاءمة نفسها). افحصها على رسم البواقي ولا تتنبأ بعيدًا خارج البيانات."
+    }
+   ],
+   "why": [
+    {
+     "en": "Squaring makes large misses cost more and gives closed formulas. Because the line passes through $(\\bar x, \\bar y)$, the residuals add up to zero whenever there is an intercept. For one predictor, $R^2$ equals $r^2$, the squared correlation.",
+     "ar": "التربيع يجعل الأخطاء الكبيرة أغلى ويعطي صيغًا مغلقة. ولأن الخط يمرّ بالنقطة $(\\bar x, \\bar y)$ فإن مجموع البواقي صفر ما دام هناك مقطع. ومع متغير مستقل واحد يساوي $R^2$ مربع معامل الارتباط $r^2$."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Fit a line to $x = 1,2,3,4,5$ and $y = 2,4,5,4,5$ by hand. Give $R^2$.",
+      "ar": "لائم خطًا للقيم $x = 1,2,3,4,5$ و$y = 2,4,5,4,5$ يدويًا. أوجد $R^2$."
+     },
+     "steps": [
+      {
+       "en": "$\\bar x = 3$, $\\bar y = 4$, $S_{xy} = 6$, $S_{xx} = 10$.",
+       "ar": "$\\bar x = 3$ و$\\bar y = 4$ و$S_{xy} = 6$ و$S_{xx} = 10$."
+      },
+      {
+       "en": "Slope $b = 6/10 = 0.6$ and intercept $a = 4 - 0.6 \\times 3 = 2.2$.",
+       "ar": "الميل $b = 6/10 = 0.6$ والمقطع $a = 4 - 0.6 \\times 3 = 2.2$."
+      },
+      {
+       "en": "Fitted values: 2.8, 3.4, 4.0, 4.6, 5.2. Residuals: -0.8, 0.6, 1.0, -0.6, -0.2, which sum to 0.",
+       "ar": "القيم المقدّرة: 2.8 و3.4 و4.0 و4.6 و5.2. البواقي: -0.8 و0.6 و1.0 و-0.6 و-0.2 ومجموعها 0."
+      },
+      {
+       "en": "$SSE = 0.64 + 0.36 + 1.00 + 0.36 + 0.04 = 2.4$.",
+       "ar": "مجموع مربعات البواقي $SSE = 0.64 + 0.36 + 1.00 + 0.36 + 0.04 = 2.4$."
+      },
+      {
+       "en": "$SST = \\sum (y-\\bar y)^2 = 6$, so $R^2 = 1 - 2.4/6 = 0.6$, which equals $0.7746^2$.",
+       "ar": "$SST = \\sum (y-\\bar y)^2 = 6$ فيكون $R^2 = 1 - 2.4/6 = 0.6$ وهو يساوي $0.7746^2$."
+      }
+     ],
+     "ans": {
+      "en": "$\\hat y = 2.2 + 0.6x$ with $R^2 = 0.6$.",
+      "ar": "$\\hat y = 2.2 + 0.6x$ و$R^2 = 0.6$."
+     }
+    },
+    {
+     "q": {
+      "en": "Advertising spend $x$ (thousand SAR) is 10, 20, 30, 40, 50 and sales $y$ (thousand SAR) are 25, 41, 52, 68, 79. Fit the line, interpret it, and predict sales for spend 35.",
+      "ar": "إنفاق الإعلان $x$ (بآلاف الريالات) هو 10 و20 و30 و40 و50 والمبيعات $y$ (بآلاف الريالات) 25 و41 و52 و68 و79. لائم الخط وفسّره وتنبأ بالمبيعات عند إنفاق 35."
+     },
+     "steps": [
+      {
+       "en": "$\\bar x = 30$, $\\bar y = 53$, $S_{xy} = 1350$, $S_{xx} = 1000$, so $b = 1.35$ and $a = 53 - 1.35 \\times 30 = 12.5$.",
+       "ar": "$\\bar x = 30$ و$\\bar y = 53$ و$S_{xy} = 1350$ و$S_{xx} = 1000$ فيكون $b = 1.35$ و$a = 53 - 1.35 \\times 30 = 12.5$."
+      },
+      {
+       "en": "scikit-learn fits the line and reports the slope, intercept, R squared, then a prediction at 35.\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nx = np.array([[10], [20], [30], [40], [50]])\ny = np.array([25, 41, 52, 68, 79])\nm = LinearRegression().fit(x, y)\nprint(m.coef_.round(3), round(m.intercept_, 3), round(m.score(x, y), 4))\nprint(m.predict([[35]]).round(2))\nOutput:\n[1.35] 12.5 0.9959\n[59.75]",
+       "ar": "تلائم scikit-learn الخط وتطبع الميل والمقطع و R تربيع ثم التنبؤ عند 35.\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nx = np.array([[10], [20], [30], [40], [50]])\ny = np.array([25, 41, 52, 68, 79])\nm = LinearRegression().fit(x, y)\nprint(m.coef_.round(3), round(m.intercept_, 3), round(m.score(x, y), 4))\nprint(m.predict([[35]]).round(2))\nالمخرجات:\n[1.35] 12.5 0.9959\n[59.75]"
+      },
+      {
+       "en": "Slope 1.35: each extra thousand SAR of advertising goes with 1.35 thousand SAR more sales on average, in this data.",
+       "ar": "الميل 1.35: كل ألف ريال إضافية من الإعلان تصاحبها 1.35 ألف ريال مبيعات إضافية في المتوسط في هذه البيانات."
+      },
+      {
+       "en": "Prediction at 35: $12.5 + 1.35 \\times 35 = 59.75$ thousand SAR.",
+       "ar": "التنبؤ عند 35: $12.5 + 1.35 \\times 35 = 59.75$ ألف ريال."
+      },
+      {
+       "en": "$R^2 = 0.9959$: the line explains almost all the variation here. Spend 35 lies inside the data range 10 to 50, so the prediction is an interpolation.",
+       "ar": "$R^2 = 0.9959$: يفسر الخط تقريبًا كل التغير هنا. والإنفاق 35 داخل مدى البيانات من 10 إلى 50 فالتنبؤ استيفاء."
+      }
+     ],
+     "ans": {
+      "en": "$\\hat y = 12.5 + 1.35x$; prediction 59.75 thousand SAR.",
+      "ar": "$\\hat y = 12.5 + 1.35x$؛ التنبؤ 59.75 ألف ريال."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Say 'the slope proves that advertising causes sales'.",
+      "ar": "القول إن الميل يثبت أن الإعلان يسبب المبيعات."
+     },
+     "cause": {
+      "en": "The line looks like a rule.",
+      "ar": "الخط يبدو كقاعدة."
+     },
+     "right": {
+      "en": "The slope describes association in this data. Causation needs a designed experiment or strong outside reasoning.",
+      "ar": "الميل يصف الارتباط في هذه البيانات. أما السببية فتحتاج تجربة مصمّمة أو حجة خارجية قوية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A high $R^2$ means the model is correct.",
+      "ar": "ارتفاع $R^2$ يعني أن النموذج صحيح."
+     },
+     "cause": {
+      "en": "The number looks like a grade.",
+      "ar": "الرقم يبدو كدرجة."
+     },
+     "right": {
+      "en": "Look at the residual plot too. A curve can have a high $R^2$ with a clear pattern in the residuals.",
+      "ar": "انظر إلى رسم البواقي أيضًا. فالمنحنى قد يعطي $R^2$ مرتفعًا مع نمط واضح في البواقي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Predict sales for an advertising spend of 500 thousand SAR from data between 10 and 50.",
+      "ar": "التنبؤ بالمبيعات لإنفاق إعلاني 500 ألف ريال من بيانات بين 10 و50."
+     },
+     "cause": {
+      "en": "The formula gives a number for any x.",
+      "ar": "الصيغة تعطي رقمًا لأي x."
+     },
+     "right": {
+      "en": "Outside the data range the straight-line pattern is unchecked. Stay inside the range or warn clearly.",
+      "ar": "خارج مدى البيانات لم يُفحص النمط الخطي. ابقَ داخل المدى أو نبّه بوضوح."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Classification: logistic regression, k-nearest neighbours, decision trees",
+    "ar": "التصنيف: الانحدار اللوجستي وأقرب الجيران وأشجار القرار"
+   },
+   "idea": [
+    {
+     "en": "Classification predicts a category, such as pass or fail, from features. We split the data into a training set to fit the model and a test set that stays untouched until the final score. Three simple models are logistic regression, k-nearest neighbours (kNN) and a decision tree.",
+     "ar": "التصنيف (classification) يتنبأ بفئة مثل ناجح أو راسب من الخصائص. نقسم البيانات إلى مجموعة تدريب لملاءمة النموذج ومجموعة اختبار لا تُمسّ حتى الدرجة النهائية. ومن النماذج البسيطة الانحدار اللوجستي (logistic regression) وأقرب k جيران (kNN) وشجرة القرار."
+    },
+    {
+     "en": "A split of 10 rows with test_size 0.2. Printed: train size, test size, positives in train, positives in test.\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nX = np.arange(20).reshape(10, 2)\ny = [0, 1] * 5\na, b, c, d = train_test_split(X, y, test_size=0.2, random_state=0, stratify=y)\nprint(len(a), len(b), sum(c), sum(d))\nOutput:\n8 2 4 1",
+     "ar": "تقسيم 10 صفوف بنسبة اختبار 0.2. المطبوع: حجم التدريب وحجم الاختبار وعدد الموجبات في التدريب وفي الاختبار.\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nX = np.arange(20).reshape(10, 2)\ny = [0, 1] * 5\na, b, c, d = train_test_split(X, y, test_size=0.2, random_state=0, stratify=y)\nprint(len(a), len(b), sum(c), sum(d))\nالمخرجات:\n8 2 4 1"
+    }
+   ],
+   "rule": [
+    {
+     "en": "Logistic regression turns a score into a probability: $p = 1/(1 + e^{-z})$ with $z = b_0 + b_1 x$. Predict class 1 when $p \\ge 0.5$ (the threshold can be changed). kNN gives a new point the majority label of its $k$ nearest training points; scale the features first.",
+     "ar": "الانحدار اللوجستي يحوّل درجة إلى احتمال: $p = 1/(1 + e^{-z})$ مع $z = b_0 + b_1 x$. نتنبأ بالفئة 1 عندما $p \\ge 0.5$ (ويمكن تغيير العتبة). وkNN يعطي النقطة الجديدة تسمية أغلبية أقرب $k$ نقاط تدريب؛ وتُحجَّم الخصائص أولًا."
+    },
+    {
+     "en": "A decision tree splits on the question that makes the groups purest. The Gini impurity of a group is $G = 1 - \\sum_k p_k^2$, and a split is scored by the size-weighted average of the two child impurities. Lower is better.",
+     "ar": "شجرة القرار تقسم عند السؤال الذي يجعل المجموعتين أنقى. وعدم نقاء جيني لمجموعة هو $G = 1 - \\sum_k p_k^2$، وتُقيَّم القسمة بالمتوسط الموزون بالحجم لعدم نقاء الفرعين. وكلما قلّ كان أفضل."
+    },
+    {
+     "en": "Logistic regression on 8 points: the fitted probability of class 1 at x = 2 and x = 7.\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nX = np.arange(1, 9).reshape(-1, 1)\ny = [0, 0, 0, 1, 0, 1, 1, 1]\nm = LogisticRegression().fit(X, y)\nprint(m.predict_proba([[2], [7]])[:, 1].round(3))\nOutput:\n[0.103 0.897]",
+     "ar": "الانحدار اللوجستي على 8 نقاط: احتمال الفئة 1 المقدَّر عند x = 2 وx = 7.\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nX = np.arange(1, 9).reshape(-1, 1)\ny = [0, 0, 0, 1, 0, 1, 1, 1]\nm = LogisticRegression().fit(X, y)\nprint(m.predict_proba([[2], [7]])[:, 1].round(3))\nالمخرجات:\n[0.103 0.897]"
+    },
+    {
+     "en": "The scikit-learn logistic regression adds a mild penalty by default, which pulls probabilities toward 0.5. Without the penalty the same data give about 0.04 at x = 2 and 0.96 at x = 7.",
+     "ar": "ينفّذ الانحدار اللوجستي في scikit-learn عقوبة خفيفة افتراضيًا تسحب الاحتمالات نحو 0.5. وبدون العقوبة تعطي البيانات نفسها نحو 0.04 عند x = 2 ونحو 0.96 عند x = 7."
+    }
+   ],
+   "why": [
+    {
+     "en": "Linear regression can output values below 0 or above 1, which are not probabilities; the S-shaped curve keeps $p$ between 0 and 1. kNN assumes that near points share labels. A tree is built greedily, one best split at a time, so letting it grow deep lets it memorise the training rows.",
+     "ar": "الانحدار الخطي قد يعطي قيمًا دون 0 أو فوق 1 وهي ليست احتمالات، أما المنحنى على شكل S فيبقي $p$ بين 0 و1. وkNN يفترض أن النقاط القريبة تتشارك التسمية. والشجرة تُبنى بطمع، أفضل قسمة في كل مرة، فإن تُركت تنمو عميقة حفظت صفوف التدريب."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Training points (x1, x2) with label: (1,1) 0, (2,1) 0, (2,2) 0, (6,5) 1, (7,7) 1, (6,6) 1. Classify the new point (4,4) with $k = 3$.",
+      "ar": "نقاط التدريب (x1, x2) مع التسمية: (1,1) 0 و(2,1) 0 و(2,2) 0 و(6,5) 1 و(7,7) 1 و(6,6) 1. صنّف النقطة الجديدة (4,4) بـ $k = 3$."
+     },
+     "steps": [
+      {
+       "en": "Distances to (4,4): (1,1) 4.24; (2,1) 3.61; (2,2) 2.83; (6,5) 2.24; (7,7) 4.24; (6,6) 2.83.",
+       "ar": "المسافات إلى (4,4): (1,1) 4.24؛ (2,1) 3.61؛ (2,2) 2.83؛ (6,5) 2.24؛ (7,7) 4.24؛ (6,6) 2.83."
+      },
+      {
+       "en": "The three smallest are 2.24 (label 1), 2.83 (label 0) and 2.83 (label 1).",
+       "ar": "أصغر ثلاث مسافات: 2.24 (تسمية 1) و2.83 (تسمية 0) و2.83 (تسمية 1)."
+      },
+      {
+       "en": "Votes: two for class 1 and one for class 0.",
+       "ar": "الأصوات: اثنان للفئة 1 وواحد للفئة 0."
+      },
+      {
+       "en": "scikit-learn agrees and prints the three distances.\nimport numpy as np\nfrom sklearn.neighbors import KNeighborsClassifier\nX = np.array([[1, 1], [2, 1], [2, 2], [6, 5], [7, 7], [6, 6]])\ny = [0, 0, 0, 1, 1, 1]\nk = KNeighborsClassifier(n_neighbors=3).fit(X, y)\nprint(k.predict([[4, 4]]))\nprint(k.kneighbors([[4, 4]])[0].round(2))\nOutput:\n[1]\n[[2.24 2.83 2.83]]",
+       "ar": "تتفق scikit-learn وتطبع المسافات الثلاث.\nimport numpy as np\nfrom sklearn.neighbors import KNeighborsClassifier\nX = np.array([[1, 1], [2, 1], [2, 2], [6, 5], [7, 7], [6, 6]])\ny = [0, 0, 0, 1, 1, 1]\nk = KNeighborsClassifier(n_neighbors=3).fit(X, y)\nprint(k.predict([[4, 4]]))\nprint(k.kneighbors([[4, 4]])[0].round(2))\nالمخرجات:\n[1]\n[[2.24 2.83 2.83]]"
+      }
+     ],
+     "ans": {
+      "en": "Class 1.",
+      "ar": "الفئة 1."
+     }
+    },
+    {
+     "q": {
+      "en": "Study hours 1 to 8 with pass labels 0, 0, 1, 0, 1, 1, 1, 1. Find the best single split by Gini.",
+      "ar": "ساعات الدراسة من 1 إلى 8 وتسميات النجاح 0 و0 و1 و0 و1 و1 و1 و1. جد أفضل قسمة واحدة بمعيار جيني."
+     },
+     "steps": [
+      {
+       "en": "Split at 2.5: left (0,0) has $G = 0$; right (1,0,1,1,1,1) has $G = 1 - (5/6)^2 - (1/6)^2 = 0.2778$; weighted $= (6/8)(0.2778) = 0.2083$.",
+       "ar": "القسمة عند 2.5: اليسار (0,0) فيه $G = 0$؛ واليمين (1,0,1,1,1,1) فيه $G = 1 - (5/6)^2 - (1/6)^2 = 0.2778$؛ الموزون $= (6/8)(0.2778) = 0.2083$."
+      },
+      {
+       "en": "Split at 3.5: left (0,0,1) has $G = 0.4444$, right (0,1,1,1,1) has $G = 0.32$; weighted $= 0.1667 + 0.2 = 0.3667$.",
+       "ar": "القسمة عند 3.5: اليسار (0,0,1) فيه $G = 0.4444$ واليمين (0,1,1,1,1) فيه $G = 0.32$؛ الموزون $= 0.1667 + 0.2 = 0.3667$."
+      },
+      {
+       "en": "Split at 4.5: left (0,0,1,0) has $G = 0.375$, right (1,1,1,1) has $G = 0$; weighted $= (4/8)(0.375) = 0.1875$.",
+       "ar": "القسمة عند 4.5: اليسار (0,0,1,0) فيه $G = 0.375$ واليمين (1,1,1,1) فيه $G = 0$؛ الموزون $= (4/8)(0.375) = 0.1875$."
+      },
+      {
+       "en": "The smallest weighted impurity is 0.1875, at 4.5 (splits at 5.5 and above give larger values).",
+       "ar": "أصغر عدم نقاء موزون هو 0.1875 عند 4.5 (والقسمات عند 5.5 فما فوق تعطي قيمًا أكبر)."
+      },
+      {
+       "en": "A depth-1 tree in scikit-learn chooses the same threshold.\nimport numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\nX = np.arange(1, 9).reshape(-1, 1)\ny = [0, 0, 1, 0, 1, 1, 1, 1]\nt = DecisionTreeClassifier(max_depth=1, random_state=0).fit(X, y)\nprint(t.tree_.threshold[0], t.predict([[3], [5]]))\nOutput:\n4.5 [0 1]",
+       "ar": "شجرة بعمق 1 في scikit-learn تختار العتبة نفسها.\nimport numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\nX = np.arange(1, 9).reshape(-1, 1)\ny = [0, 0, 1, 0, 1, 1, 1, 1]\nt = DecisionTreeClassifier(max_depth=1, random_state=0).fit(X, y)\nprint(t.tree_.threshold[0], t.predict([[3], [5]]))\nالمخرجات:\n4.5 [0 1]"
+      }
+     ],
+     "ans": {
+      "en": "Split at hours $\\le 4.5$; weighted Gini 0.1875.",
+      "ar": "القسمة عند الساعات $\\le 4.5$؛ جيني الموزون 0.1875."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Use kNN on salary (in riyals) and age (in years) without scaling.",
+      "ar": "استخدام kNN على الراتب (بالريال) والعمر (بالسنوات) دون تحجيم."
+     },
+     "cause": {
+      "en": "Both columns look like ordinary numbers.",
+      "ar": "العمودان يبدوان أعدادًا عادية."
+     },
+     "right": {
+      "en": "Salary differences of thousands swamp age differences of tens. Standardise features so each counts fairly.",
+      "ar": "فروق الرواتب بالآلاف تطغى على فروق العمر بالعشرات. وحّد مقياس الخصائص ليُحسب كل منها بإنصاف."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Report the accuracy measured on the training rows.",
+      "ar": "عرض الدقة المقيسة على صفوف التدريب."
+     },
+     "cause": {
+      "en": "The model has already seen those rows.",
+      "ar": "النموذج رأى هذه الصفوف من قبل."
+     },
+     "right": {
+      "en": "Score on the held-out test set. Training accuracy only shows how well the model memorised.",
+      "ar": "قس على مجموعة الاختبار المحجوزة. فدقة التدريب تبيّن فقط مدى الحفظ."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Always predict class 1 when $p > 0.5$ without thinking.",
+      "ar": "التنبؤ بالفئة 1 دائمًا عند $p > 0.5$ دون تفكير."
+     },
+     "cause": {
+      "en": "0.5 is the default setting.",
+      "ar": "0.5 هو الإعداد الافتراضي."
+     },
+     "right": {
+      "en": "Choose the threshold from the costs of the two errors, for example lower it when missing a case is costly.",
+      "ar": "اختر العتبة من تكلفة الخطأين، فمثلًا اخفضها إذا كان تفويت حالة مكلفًا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Model evaluation: metrics, cross-validation, overfitting, leakage",
+    "ar": "تقييم النماذج: المقاييس والتحقق المتقاطع وفرط التخصيص والتسرّب"
+   },
+   "idea": [
+    {
+     "en": "A confusion matrix counts four outcomes for a yes/no model: true positives (TP), false positives (FP), false negatives (FN) and true negatives (TN). Every metric is built from these counts.",
+     "ar": "مصفوفة الارتباك (confusion matrix) تعدّ أربع نتائج لنموذج نعم/لا: موجب صحيح (TP) وموجب خاطئ (FP) وسالب خاطئ (FN) وسالب صحيح (TN). وكل المقاييس تُبنى من هذه الأعداد."
+    },
+    {
+     "en": "200 cases, 50 truly positive. Printed: [[TN, FP], [FN, TP]], then precision, recall and F1.\nfrom sklearn.metrics import confusion_matrix, precision_score, recall_score, f1_score\nt = [1] * 50 + [0] * 150\np = [1] * 30 + [0] * 20 + [1] * 10 + [0] * 140\nprint(confusion_matrix(t, p).tolist())\nprint(precision_score(t, p), recall_score(t, p), round(f1_score(t, p), 4))\nOutput:\n[[140, 10], [20, 30]]\n0.75 0.6 0.6667",
+     "ar": "200 حالة منها 50 موجبة فعلًا. المطبوع: [[TN, FP], [FN, TP]] ثم الدقة الموجبة (precision) والاستدعاء (recall) وF1.\nfrom sklearn.metrics import confusion_matrix, precision_score, recall_score, f1_score\nt = [1] * 50 + [0] * 150\np = [1] * 30 + [0] * 20 + [1] * 10 + [0] * 140\nprint(confusion_matrix(t, p).tolist())\nprint(precision_score(t, p), recall_score(t, p), round(f1_score(t, p), 4))\nالمخرجات:\n[[140, 10], [20, 30]]\n0.75 0.6 0.6667"
+    }
+   ],
+   "rule": [
+    {
+     "en": "Accuracy $= (TP+TN)/N$, where $N$ is the number of cases. Precision $= TP/(TP+FP)$: of the cases flagged, how many were real. Recall $= TP/(TP+FN)$: of the real cases, how many were found. $F1 = 2PR/(P+R)$. Specificity $= TN/(TN+FP)$.",
+     "ar": "الدقة الكلية (accuracy) $= (TP+TN)/N$ حيث $N$ عدد الحالات. والدقة الموجبة (precision) $= TP/(TP+FP)$: من الحالات المعلَّمة كم كان حقيقيًا. والاستدعاء $= TP/(TP+FN)$: من الحالات الحقيقية كم وُجد. و$F1 = 2PR/(P+R)$. والنوعية (specificity) $= TN/(TN+FP)$."
+    },
+    {
+     "en": "k-fold cross-validation with 3 folds on 6 rows: each row is in the test fold exactly once.\nimport numpy as np\nfrom sklearn.model_selection import KFold\nfor tr, te in KFold(n_splits=3).split(np.arange(6)):\n    print(\"train\", tr.tolist(), \"test\", te.tolist())\nOutput:\ntrain [2, 3, 4, 5] test [0, 1]\ntrain [0, 1, 4, 5] test [2, 3]\ntrain [0, 1, 2, 3] test [4, 5]",
+     "ar": "التحقق المتقاطع (cross-validation) بثلاث طيّات على 6 صفوف: كل صف يقع في طيّة الاختبار مرة واحدة بالضبط.\nimport numpy as np\nfrom sklearn.model_selection import KFold\nfor tr, te in KFold(n_splits=3).split(np.arange(6)):\n    print(\"train\", tr.tolist(), \"test\", te.tolist())\nالمخرجات:\ntrain [2, 3, 4, 5] test [0, 1]\ntrain [0, 1, 4, 5] test [2, 3]\ntrain [0, 1, 2, 3] test [4, 5]"
+    },
+    {
+     "en": "Overfitting: the model fits noise, so training score is high and test score is low. Data leakage: information that would not exist at prediction time reaches the model, through a feature that records the outcome or through preprocessing done before the split.",
+     "ar": "فرط التخصيص (overfitting): يلائم النموذج الضوضاء فتكون درجة التدريب عالية ودرجة الاختبار منخفضة. وتسرّب البيانات (data leakage): تصل إلى النموذج معلومات لن تتوافر وقت التنبؤ، عبر خاصية تسجّل النتيجة أو عبر معالجة تمت قبل التقسيم."
+    }
+   ],
+   "why": [
+    {
+     "en": "Accuracy hides which errors happen. If 75% of cases are negative, a model that always says no scores 75% and finds nothing. Cross-validation uses every row for testing once, so its average is steadier than one lucky or unlucky split. Computing statistics on all rows before splitting lets the test rows influence the training:",
+     "ar": "الدقة الكلية تخفي أي الأخطاء تقع. فإذا كان 75% من الحالات سالبة فنموذج يقول لا دائمًا يحقق 75% ولا يجد شيئًا. والتحقق المتقاطع يستخدم كل صف للاختبار مرة، فمتوسطه أثبت من تقسيم واحد محظوظ أو سيئ الحظ. وحساب إحصاءات على كل الصفوف قبل التقسيم يجعل صفوف الاختبار تؤثر في التدريب:"
+    },
+    {
+     "en": "The mean of all 5 values against the mean of the first 4 (the training part), then the training spread.\nimport numpy as np\nx = np.array([1, 2, 3, 4, 100])\nprint(x.mean(), x[:4].mean())\nprint(x[:4].std().round(3))\nOutput:\n22.0 2.5\n1.118",
+     "ar": "متوسط القيم الخمس كلها مقابل متوسط الأربع الأولى (جزء التدريب) ثم تشتت التدريب.\nimport numpy as np\nx = np.array([1, 2, 3, 4, 100])\nprint(x.mean(), x[:4].mean())\nprint(x[:4].std().round(3))\nالمخرجات:\n22.0 2.5\n1.118"
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A classifier on 200 cases gives TP = 30, FN = 20, FP = 10, TN = 140. Compute accuracy, precision, recall, F1 and specificity, and compare accuracy with always answering no.",
+      "ar": "مصنّف على 200 حالة أعطى TP = 30 وFN = 20 وFP = 10 وTN = 140. احسب الدقة الكلية والدقة الموجبة والاستدعاء وF1 والنوعية وقارن الدقة الكلية بالإجابة بلا دائمًا."
+     },
+     "steps": [
+      {
+       "en": "Accuracy $= (30+140)/200 = 0.85$.",
+       "ar": "الدقة الكلية $= (30+140)/200 = 0.85$."
+      },
+      {
+       "en": "Precision $= 30/(30+10) = 0.75$ and recall $= 30/(30+20) = 0.60$.",
+       "ar": "الدقة الموجبة $= 30/(30+10) = 0.75$ والاستدعاء $= 30/(30+20) = 0.60$."
+      },
+      {
+       "en": "$F1 = 2 \\times 0.75 \\times 0.60/(0.75+0.60) = 0.6667$.",
+       "ar": "قيمة $F1 = 2 \\times 0.75 \\times 0.60/(0.75+0.60) = 0.6667$."
+      },
+      {
+       "en": "Specificity $= 140/(140+10) = 0.9333$.",
+       "ar": "النوعية $= 140/(140+10) = 0.9333$."
+      },
+      {
+       "en": "Always answering no is right for the 150 negatives: accuracy $0.75$, with recall 0. So the model beats it, but its recall of 0.60 shows 40% of real cases are missed.",
+       "ar": "الإجابة بلا دائمًا صحيحة للسالبات الـ150: دقة $0.75$ واستدعاء 0. فالنموذج أفضل منها، لكن استدعاءه 0.60 يبيّن أن 40% من الحالات الحقيقية تفوته."
+      }
+     ],
+     "ans": {
+      "en": "Accuracy 0.85, precision 0.75, recall 0.60, F1 0.6667, specificity 0.9333; baseline accuracy 0.75.",
+      "ar": "الدقة الكلية 0.85 والدقة الموجبة 0.75 والاستدعاء 0.60 وF1 يساوي 0.6667 والنوعية 0.9333؛ ودقة خط الأساس 0.75."
+     }
+    },
+    {
+     "q": {
+      "en": "Train on hours 1 to 8 with labels 0, 0, 0, 1, 0, 1, 1, 1 (the hour-5 student is a noisy case). Test on hours 2.5, 3.8, 5.2, 7.5 with labels 0, 1, 1, 1. Compare a depth-1 tree with an unlimited tree.",
+      "ar": "درّب على الساعات من 1 إلى 8 بالتسميات 0 و0 و0 و1 و0 و1 و1 و1 (طالب الساعة 5 حالة ضوضاء). واختبر على الساعات 2.5 و3.8 و5.2 و7.5 بالتسميات 0 و1 و1 و1. قارن شجرة بعمق 1 بشجرة غير محدودة."
+     },
+     "steps": [
+      {
+       "en": "Printed: depth, training accuracy, test accuracy.\nimport numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\nX = np.arange(1, 9).reshape(-1, 1); y = [0, 0, 0, 1, 0, 1, 1, 1]\nXe = np.array([[2.5], [3.8], [5.2], [7.5]]); ye = [0, 1, 1, 1]\nfor d in (1, None):\n    t = DecisionTreeClassifier(max_depth=d, random_state=0).fit(X, y)\n    print(d, t.score(X, y), t.score(Xe, ye))\nOutput:\n1 0.875 1.0\nNone 1.0 0.75",
+       "ar": "المطبوع: العمق ودقة التدريب ودقة الاختبار.\nimport numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\nX = np.arange(1, 9).reshape(-1, 1); y = [0, 0, 0, 1, 0, 1, 1, 1]\nXe = np.array([[2.5], [3.8], [5.2], [7.5]]); ye = [0, 1, 1, 1]\nfor d in (1, None):\n    t = DecisionTreeClassifier(max_depth=d, random_state=0).fit(X, y)\n    print(d, t.score(X, y), t.score(Xe, ye))\nالمخرجات:\n1 0.875 1.0\nNone 1.0 0.75"
+      },
+      {
+       "en": "The unlimited tree scores 1.0 on training because it carves out a special region for the noisy hour-5 student.",
+       "ar": "الشجرة غير المحدودة تحقق 1.0 على التدريب لأنها تقتطع منطقة خاصة لطالب الساعة 5 ذي الضوضاء."
+      },
+      {
+       "en": "On new data that region misclassifies hour 5.2, so the test accuracy falls to 0.75.",
+       "ar": "وعلى البيانات الجديدة تخطئ هذه المنطقة في الساعة 5.2 فتهبط دقة الاختبار إلى 0.75."
+      },
+      {
+       "en": "The simple tree is wrong on one training row (0.875) but gets all four test rows right.",
+       "ar": "والشجرة البسيطة تخطئ في صف تدريب واحد (0.875) لكنها تصيب صفوف الاختبار الأربعة."
+      },
+      {
+       "en": "Caution: four test rows are far too few for a real decision. The example only shows the pattern: high training score, lower test score.",
+       "ar": "تنبيه: أربعة صفوف اختبار قليلة جدًا لقرار حقيقي. والمثال يبيّن النمط فقط: درجة تدريب عالية ودرجة اختبار أقل."
+      }
+     ],
+     "ans": {
+      "en": "Unlimited tree: train 1.0, test 0.75 (overfit). Depth-1 tree: train 0.875, test 1.0.",
+      "ar": "الشجرة غير المحدودة: تدريب 1.0 واختبار 0.75 (فرط تخصيص). الشجرة بعمق 1: تدريب 0.875 واختبار 1.0."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Judge a fraud detector by accuracy when only 2% of cases are fraud.",
+      "ar": "الحكم على كاشف احتيال بالدقة الكلية بينما 2% فقط من الحالات احتيال."
+     },
+     "cause": {
+      "en": "Accuracy is the metric everyone knows.",
+      "ar": "الدقة الكلية هي المقياس الذي يعرفه الجميع."
+     },
+     "right": {
+      "en": "Use recall, precision and the confusion matrix, since the rare class matters most.",
+      "ar": "استخدم الاستدعاء والدقة الموجبة ومصفوفة الارتباك لأن الفئة النادرة هي الأهم."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Try many models and settings on the test set until one looks best.",
+      "ar": "تجربة نماذج وإعدادات كثيرة على مجموعة الاختبار حتى يبدو أحدها الأفضل."
+     },
+     "cause": {
+      "en": "The test set is the only score we trust.",
+      "ar": "مجموعة الاختبار هي الدرجة الوحيدة التي نثق بها."
+     },
+     "right": {
+      "en": "Tune with cross-validation on the training part and open the test set once at the end.",
+      "ar": "اضبط بالتحقق المتقاطع على جزء التدريب وافتح مجموعة الاختبار مرة واحدة في النهاية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Standardise the whole table first and split afterwards.",
+      "ar": "توحيد مقياس الجدول كله أولًا ثم التقسيم بعد ذلك."
+     },
+     "cause": {
+      "en": "It seems tidier to clean everything at once.",
+      "ar": "يبدو أرتب أن ننظف كل شيء دفعة واحدة."
+     },
+     "right": {
+      "en": "Split first, compute means and spreads on the training part only, then apply them to the test part.",
+      "ar": "قسّم أولًا واحسب المتوسطات والتشتت على جزء التدريب فقط ثم طبّقها على جزء الاختبار."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Clustering with k-means",
+    "ar": "التجميع باستخدام k-means"
+   },
+   "idea": [
+    {
+     "en": "Clustering finds groups of similar rows when there are no labels. In k-means you choose $k$, place $k$ starting centroids, assign each point to its nearest centroid, move each centroid to the mean of its points, and repeat until nothing changes.",
+     "ar": "التجميع (clustering) يجد مجموعات من الصفوف المتشابهة حين لا توجد تسميات. في k-means تختار $k$ وتضع $k$ مراكز ابتدائية وتُسند كل نقطة إلى أقرب مركز وتنقل كل مركز إلى متوسط نقاطه وتكرر حتى لا يتغير شيء."
+    },
+    {
+     "en": "k-means with k = 2 on the values 1, 2, 4, 9, 11, 12, starting centroids 1 and 2. Printed: labels, final centroids, inertia.\nimport numpy as np\nfrom sklearn.cluster import KMeans\nx = np.array([[1], [2], [4], [9], [11], [12]])\nk = KMeans(2, init=np.array([[1.0], [2.0]]), n_init=1).fit(x)\nprint(k.labels_.tolist(), k.cluster_centers_.round(3).ravel().tolist())\nprint(round(k.inertia_, 3))\nOutput:\n[0, 0, 0, 1, 1, 1] [2.333, 10.667]\n9.333",
+     "ar": "k-means بـ k = 2 على القيم 1 و2 و4 و9 و11 و12 بمركزين ابتدائيين 1 و2. المطبوع: التسميات والمراكز النهائية والتشتت الداخلي (inertia).\nimport numpy as np\nfrom sklearn.cluster import KMeans\nx = np.array([[1], [2], [4], [9], [11], [12]])\nk = KMeans(2, init=np.array([[1.0], [2.0]]), n_init=1).fit(x)\nprint(k.labels_.tolist(), k.cluster_centers_.round(3).ravel().tolist())\nprint(round(k.inertia_, 3))\nالمخرجات:\n[0, 0, 0, 1, 1, 1] [2.333, 10.667]\n9.333"
+    }
+   ],
+   "rule": [
+    {
+     "en": "The objective is inertia, the sum of squared distances from each point to its centroid. Results depend on the starting centroids, so run several starts and keep the lowest inertia. Inertia always falls as $k$ grows, so choose $k$ at the elbow, where the drop becomes small. Scale the features first.",
+     "ar": "الهدف هو التشتت الداخلي (inertia) أي مجموع مربعات المسافات من كل نقطة إلى مركز عنقودها. تعتمد النتيجة على المراكز الابتدائية فشغّل عدة بدايات واحتفظ بأقل تشتت داخلي. والتشتت الداخلي يتناقص دائمًا بزيادة $k$ فاختر $k$ عند المرفق (elbow) حيث يصبح الانخفاض صغيرًا. وحجّم الخصائص أولًا."
+    }
+   ],
+   "why": [
+    {
+     "en": "Moving a centroid to the mean of its points cannot raise the sum of squares, because the mean is the point that minimises it. Reassigning a point to a nearer centroid cannot raise it either. Inertia therefore never rises, and since there are finitely many assignments the process stops.",
+     "ar": "نقل المركز إلى متوسط نقاطه لا يرفع مجموع المربعات لأن المتوسط هو النقطة التي تصغّره. وإعادة إسناد نقطة إلى مركز أقرب لا ترفعه أيضًا. فلا يرتفع التشتت الداخلي أبدًا، ولأن عدد الإسنادات محدود تتوقف العملية."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Run two iterations of k-means by hand on 1, 2, 4, 9, 11, 12 with starting centroids $c_1 = 1$ and $c_2 = 2$.",
+      "ar": "نفّذ تكرارين من k-means يدويًا على 1 و2 و4 و9 و11 و12 بمركزين ابتدائيين $c_1 = 1$ و$c_2 = 2$."
+     },
+     "steps": [
+      {
+       "en": "Iteration 1, assign: 1 goes to $c_1$ (distance 0). 2 goes to $c_2$ (0). 4 is 3 from $c_1$ and 2 from $c_2$, so $c_2$. 9, 11, 12 go to $c_2$.",
+       "ar": "التكرار 1، الإسناد: 1 إلى $c_1$ (المسافة 0). و2 إلى $c_2$ (0). و4 تبعد 3 عن $c_1$ و2 عن $c_2$ فتذهب إلى $c_2$. و9 و11 و12 إلى $c_2$."
+      },
+      {
+       "en": "Iteration 1, update: $c_1 = 1$ and $c_2 = (2+4+9+11+12)/5 = 7.6$.",
+       "ar": "التكرار 1، التحديث: $c_1 = 1$ و$c_2 = (2+4+9+11+12)/5 = 7.6$."
+      },
+      {
+       "en": "Iteration 2, assign: 2 (distance 1 against 5.6) and 4 (3 against 3.6) now go to $c_1$. 9, 11, 12 stay with $c_2$.",
+       "ar": "التكرار 2، الإسناد: 2 (المسافة 1 مقابل 5.6) و4 (3 مقابل 3.6) تذهبان الآن إلى $c_1$. وتبقى 9 و11 و12 مع $c_2$."
+      },
+      {
+       "en": "Iteration 2, update: $c_1 = (1+2+4)/3 = 2.3333$ and $c_2 = (9+11+12)/3 = 10.6667$.",
+       "ar": "التكرار 2، التحديث: $c_1 = (1+2+4)/3 = 2.3333$ و$c_2 = (9+11+12)/3 = 10.6667$."
+      },
+      {
+       "en": "A third pass changes nothing (4 is 1.667 from $c_1$ and 6.667 from $c_2$). Inertia $= 4.6667 + 4.6667 = 9.3333$, matching the code output.",
+       "ar": "التمرير الثالث لا يغيّر شيئًا (4 تبعد 1.667 عن $c_1$ و6.667 عن $c_2$). التشتت الداخلي $= 4.6667 + 4.6667 = 9.3333$ ويطابق مخرجات الشيفرة."
+      }
+     ],
+     "ans": {
+      "en": "Clusters {1, 2, 4} and {9, 11, 12}; centroids 2.3333 and 10.6667.",
+      "ar": "العنقودان {1، 2، 4} و{9، 11، 12}؛ مركزاهما 2.3333 و10.6667."
+     }
+    },
+    {
+     "q": {
+      "en": "For the same six values, choose $k$ from the inertia for $k = 1, 2, 3, 4$.",
+      "ar": "للقيم الست نفسها اختر $k$ من التشتت الداخلي عند $k = 1, 2, 3, 4$."
+     },
+     "steps": [
+      {
+       "en": "Inertia for each k (ten random starts, fixed seed).\nimport numpy as np\nfrom sklearn.cluster import KMeans\nx = np.array([[1], [2], [4], [9], [11], [12]])\nfor k in (1, 2, 3, 4):\n    m = KMeans(k, n_init=10, random_state=0).fit(x)\n    print(k, round(m.inertia_, 2))\nOutput:\n1 113.5\n2 9.33\n3 5.17\n4 1.0",
+       "ar": "التشتت الداخلي لكل k (عشر بدايات عشوائية ببذرة عشوائية ثابتة).\nimport numpy as np\nfrom sklearn.cluster import KMeans\nx = np.array([[1], [2], [4], [9], [11], [12]])\nfor k in (1, 2, 3, 4):\n    m = KMeans(k, n_init=10, random_state=0).fit(x)\n    print(k, round(m.inertia_, 2))\nالمخرجات:\n1 113.5\n2 9.33\n3 5.17\n4 1.0"
+      },
+      {
+       "en": "From $k=1$ to $k=2$ the inertia falls by 104.17, a huge drop.",
+       "ar": "من $k=1$ إلى $k=2$ ينخفض التشتت الداخلي بمقدار 104.17 وهو انخفاض كبير."
+      },
+      {
+       "en": "From $k=2$ to $k=3$ it falls only by 4.17, and further drops are small too.",
+       "ar": "ومن $k=2$ إلى $k=3$ ينخفض بمقدار 4.17 فقط، والانخفاضات التالية صغيرة أيضًا."
+      },
+      {
+       "en": "The elbow is at $k = 2$. Choosing $k=4$ for its low inertia would split natural groups for no reason.",
+       "ar": "المرفق عند $k = 2$. واختيار $k=4$ لتشتته الداخلي المنخفض يقسم مجموعات طبيعية بلا سبب."
+      }
+     ],
+     "ans": {
+      "en": "$k = 2$.",
+      "ar": "قيمة $k = 2$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Pick the $k$ with the smallest inertia.",
+      "ar": "اختيار $k$ ذي أصغر تشتت داخلي."
+     },
+     "cause": {
+      "en": "Lower looks better.",
+      "ar": "الأقل يبدو أفضل."
+     },
+     "right": {
+      "en": "Inertia is zero when $k$ equals the number of points. Look for the elbow and ask whether the groups make sense.",
+      "ar": "التشتت الداخلي صفر حين يساوي $k$ عدد النقاط. ابحث عن المرفق واسأل هل المجموعات معقولة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Cluster income in riyals together with age in years without scaling.",
+      "ar": "تجميع الدخل بالريال مع العمر بالسنوات دون تحجيم."
+     },
+     "cause": {
+      "en": "The distance is computed on raw numbers.",
+      "ar": "المسافة تُحسب على الأرقام الخام."
+     },
+     "right": {
+      "en": "Standardise each feature first so none dominates the distance.",
+      "ar": "وحّد مقياس كل خاصية أولًا حتى لا تهيمن واحدة على المسافة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Treat cluster number 0 or 1 as a real, named category.",
+      "ar": "اعتبار رقم العنقود 0 أو 1 فئة حقيقية مسمّاة."
+     },
+     "cause": {
+      "en": "Labels look like classes.",
+      "ar": "التسميات تبدو كفئات."
+     },
+     "right": {
+      "en": "Numbers are arbitrary and can swap between runs. Describe each cluster by its typical values before naming it.",
+      "ar": "الأرقام اعتباطية وقد تتبدل بين التشغيلات. صف كل عنقود بقيمه النموذجية قبل تسميته."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "SQL for analysis",
+    "ar": "لغة SQL للتحليل"
+   },
+   "idea": [
+    {
+     "en": "SQL asks questions of tables stored in a relational database. Python's built-in sqlite3 module runs SQL on a small database with no server. All the queries here use two tables. students(id, name, dept_id, gpa): (1, Sara, 1, 3.6), (2, Omar, 1, 3.2), (3, Huda, 2, 3.9), (4, Khalid, 2, 2.8), (5, Noor, NULL, 3.4), (6, Ali, 1, 2.5). depts(dept_id, dept_name): (1, CS), (2, IT), (3, DS).",
+     "ar": "تسأل SQL جداول مخزّنة في قاعدة بيانات علائقية. والوحدة المدمجة sqlite3 في بايثون تشغّل SQL على قاعدة صغيرة بلا خادم. كل الاستعلامات هنا تستخدم جدولين. students(id, name, dept_id, gpa): (1, Sara, 1, 3.6) و(2, Omar, 1, 3.2) و(3, Huda, 2, 3.9) و(4, Khalid, 2, 2.8) و(5, Noor, NULL, 3.4) و(6, Ali, 1, 2.5). وdepts(dept_id, dept_name): (1, CS) و(2, IT) و(3, DS)."
+    },
+    {
+     "en": "SELECT chooses columns, WHERE filters rows, ORDER BY sorts. Each output tuple is one row.\nSELECT name, gpa FROM students WHERE gpa >= 3.4 ORDER BY gpa DESC;\nOutput:\n('Huda', 3.9)\n('Sara', 3.6)\n('Noor', 3.4)",
+     "ar": "SELECT تختار الأعمدة وWHERE ترشّح الصفوف وORDER BY ترتّب. وكل صف مطبوع يمثل سجلًا واحدًا.\nSELECT name, gpa FROM students WHERE gpa >= 3.4 ORDER BY gpa DESC;\nالمخرجات:\n('Huda', 3.9)\n('Sara', 3.6)\n('Noor', 3.4)"
+    }
+   ],
+   "rule": [
+    {
+     "en": "Write the clauses in this order: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY. Aggregates are COUNT, SUM, AVG, MIN and MAX. WHERE filters rows before grouping; HAVING filters groups after it.",
+     "ar": "اكتب الجمل بهذا الترتيب: SELECT ثم FROM ثم WHERE ثم GROUP BY ثم HAVING ثم ORDER BY. والدوال التجميعية هي COUNT وSUM وAVG وMIN وMAX. وWHERE ترشّح الصفوف قبل التجميع، وHAVING ترشّح المجموعات بعده."
+    },
+    {
+     "en": "Departments with at least two students: dept_id, number of students, average GPA.\nSELECT dept_id, COUNT(*), ROUND(AVG(gpa), 2) FROM students GROUP BY dept_id HAVING COUNT(*) >= 2;\nOutput:\n(1, 3, 3.1)\n(2, 2, 3.35)",
+     "ar": "الأقسام التي فيها طالبان على الأقل: dept_id وعدد الطلاب ومتوسط المعدل.\nSELECT dept_id, COUNT(*), ROUND(AVG(gpa), 2) FROM students GROUP BY dept_id HAVING COUNT(*) >= 2;\nالمخرجات:\n(1, 3, 3.1)\n(2, 2, 3.35)"
+    },
+    {
+     "en": "JOIN ... ON matches rows by a key. A plain (inner) JOIN keeps only matches; LEFT JOIN keeps every left row and fills NULL when nothing matches. A comparison with NULL is never true, so write IS NULL. COUNT(*) counts rows; COUNT(column) skips NULLs.",
+     "ar": "JOIN ... ON تطابق الصفوف بمفتاح. والربط العادي (inner) يبقي المتطابقات فقط، وLEFT JOIN يبقي كل الصفوف اليسرى ويملأ NULL حين لا يوجد تطابق. والمقارنة مع NULL لا تكون صحيحة أبدًا فاكتب IS NULL. وCOUNT(*) تعدّ الصفوف وCOUNT(عمود) تتخطى NULL."
+    },
+    {
+     "en": "COUNT(*) counts all 6 rows, COUNT(dept_id) skips Noor's NULL, and the last column counts students in department 1.\nSELECT COUNT(*), COUNT(dept_id), SUM(dept_id = 1) FROM students;\nOutput:\n(6, 5, 3)",
+     "ar": "COUNT(*) تعدّ الصفوف الستة، وCOUNT(dept_id) تتخطى NULL عند نور، والعمود الأخير يعدّ طلاب القسم 1.\nSELECT COUNT(*), COUNT(dept_id), SUM(dept_id = 1) FROM students;\nالمخرجات:\n(6, 5, 3)"
+    }
+   ],
+   "why": [
+    {
+     "en": "SQL describes what result you want, and the database decides how to compute it. It evaluates in this order: FROM and JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. That explains why an aggregate such as AVG cannot appear in WHERE: the groups do not exist yet when WHERE runs.",
+     "ar": "تصف SQL النتيجة المطلوبة وتقرر قاعدة البيانات طريقة حسابها. وتنفّذ بهذا الترتيب: FROM وJOIN ثم WHERE ثم GROUP BY ثم HAVING ثم SELECT ثم ORDER BY. وهذا يفسر لماذا لا تظهر دالة تجميعية مثل AVG في WHERE: فالمجموعات لم تتكوّن بعد حين تعمل WHERE."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Join students with depts to list each student with the department name. How many rows come back, and who is missing?",
+      "ar": "اربط students مع depts لعرض كل طالب مع اسم قسمه. كم صفًا يعود ومن الغائب؟"
+     },
+     "steps": [
+      {
+       "en": "The join matches students.dept_id with depts.dept_id.",
+       "ar": "الربط يطابق students.dept_id مع depts.dept_id."
+      },
+      {
+       "en": "Noor has dept_id NULL, which equals nothing, so her row has no match and is dropped.",
+       "ar": "نور لها dept_id بقيمة NULL لا تساوي شيئًا، فلا يوجد تطابق لصفها ويُحذف."
+      },
+      {
+       "en": "The join returns the five matched students.\nSELECT s.name, d.dept_name FROM students s JOIN depts d ON s.dept_id = d.dept_id ORDER BY s.id;\nOutput:\n('Sara', 'CS')\n('Omar', 'CS')\n('Huda', 'IT')\n('Khalid', 'IT')\n('Ali', 'CS')",
+       "ar": "يعيد الربط الطلاب الخمسة المتطابقين.\nSELECT s.name, d.dept_name FROM students s JOIN depts d ON s.dept_id = d.dept_id ORDER BY s.id;\nالمخرجات:\n('Sara', 'CS')\n('Omar', 'CS')\n('Huda', 'IT')\n('Khalid', 'IT')\n('Ali', 'CS')"
+      },
+      {
+       "en": "Department DS is absent because it has no students, which is normal for an inner join.",
+       "ar": "والقسم DS غائب لأنه بلا طلاب وهذا طبيعي في الربط الداخلي."
+      }
+     ],
+     "ans": {
+      "en": "5 rows; Noor is missing (NULL department).",
+      "ar": "5 صفوف؛ نور غائبة (قسم NULL)."
+     }
+    },
+    {
+     "q": {
+      "en": "Count the students in each department, including departments with none.",
+      "ar": "عُدّ الطلاب في كل قسم بما في ذلك الأقسام الخالية."
+     },
+     "steps": [
+      {
+       "en": "Start from depts, because every department must appear: that is the left table of a LEFT JOIN.",
+       "ar": "ابدأ من depts لأن كل قسم يجب أن يظهر: فهو الجدول الأيسر في LEFT JOIN."
+      },
+      {
+       "en": "Count a column from the right table, COUNT(s.id), so unmatched rows give 0.",
+       "ar": "عُدّ عمودًا من الجدول الأيمن COUNT(s.id) فتعطي الصفوف غير المتطابقة 0."
+      },
+      {
+       "en": "DS has no students and shows 0.\nSELECT d.dept_name, COUNT(s.id) FROM depts d LEFT JOIN students s ON s.dept_id = d.dept_id GROUP BY d.dept_name ORDER BY d.dept_name;\nOutput:\n('CS', 3)\n('DS', 0)\n('IT', 2)",
+       "ar": "القسم DS بلا طلاب ويظهر 0.\nSELECT d.dept_name, COUNT(s.id) FROM depts d LEFT JOIN students s ON s.dept_id = d.dept_id GROUP BY d.dept_name ORDER BY d.dept_name;\nالمخرجات:\n('CS', 3)\n('DS', 0)\n('IT', 2)"
+      },
+      {
+       "en": "Using COUNT(*) instead would count the NULL-filled row and report 1 for DS.",
+       "ar": "ولو استُخدمت COUNT(*) لعدّت الصف المملوء بـ NULL وأعطت 1 للقسم DS."
+      }
+     ],
+     "ans": {
+      "en": "CS 3, DS 0, IT 2.",
+      "ar": "CS: 3، DS: 0، IT: 2."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Write WHERE AVG(gpa) > 3 to keep high-average departments.",
+      "ar": "كتابة WHERE AVG(gpa) > 3 للإبقاء على الأقسام ذات المتوسط المرتفع."
+     },
+     "cause": {
+      "en": "The condition reads naturally as a filter.",
+      "ar": "الشرط يُقرأ طبيعيًا كمرشّح."
+     },
+     "right": {
+      "en": "Use GROUP BY with HAVING AVG(gpa) > 3, because the average exists only after grouping.",
+      "ar": "استخدم GROUP BY مع HAVING AVG(gpa) > 3 لأن المتوسط لا يوجد إلا بعد التجميع."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Write WHERE dept_id = NULL to find students without a department.",
+      "ar": "كتابة WHERE dept_id = NULL لإيجاد الطلاب بلا قسم."
+     },
+     "cause": {
+      "en": "Equals feels like the test for any value.",
+      "ar": "علامة التساوي تبدو اختبارًا لأي قيمة."
+     },
+     "right": {
+      "en": "Write WHERE dept_id IS NULL. A comparison with NULL is never true.",
+      "ar": "اكتب WHERE dept_id IS NULL. فالمقارنة مع NULL لا تصح أبدًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Use COUNT(*) after a LEFT JOIN and read 1 as one student.",
+      "ar": "استخدام COUNT(*) بعد LEFT JOIN وقراءة 1 على أنها طالب واحد."
+     },
+     "cause": {
+      "en": "COUNT(*) counts rows, and the unmatched row still exists.",
+      "ar": "COUNT(*) تعدّ الصفوف والصف غير المتطابق ما زال موجودًا."
+     },
+     "right": {
+      "en": "Count a column from the right table so NULL rows give 0.",
+      "ar": "عُدّ عمودًا من الجدول الأيمن لتعطي صفوف NULL القيمة 0."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Communication, reproducibility, ethics, privacy and bias",
+    "ar": "التواصل وقابلية إعادة الإنتاج والأخلاقيات والخصوصية والتحيز"
+   },
+   "idea": [
+    {
+     "en": "A result matters only if the reader understands it and can trust it. Communicate with the audience in mind: the answer first, one to three charts as evidence, the limits, and a recommended next step. Reproducibility means another person can rerun your work and get the same result.",
+     "ar": "لا تهم النتيجة إلا إذا فهمها القارئ ووثق بها. تواصل مع الجمهور في ذهنك: الجواب أولًا ثم رسم إلى ثلاثة رسوم دليلًا ثم الحدود ثم خطوة مقترحة تالية. وقابلية إعادة الإنتاج (reproducibility) تعني أن يستطيع شخص آخر إعادة تشغيل عملك والحصول على النتيجة نفسها."
+    },
+    {
+     "en": "A fixed random seed gives the same random numbers every time. Printed: whether two runs agree.\nimport numpy as np\na = np.random.default_rng(42).integers(0, 100, 3)\nb = np.random.default_rng(42).integers(0, 100, 3)\nprint((a == b).all())\nOutput:\nTrue",
+     "ar": "البذرة العشوائية الثابتة تعطي الأرقام العشوائية نفسها كل مرة. المطبوع: هل يتفق التشغيلان.\nimport numpy as np\na = np.random.default_rng(42).integers(0, 100, 3)\nb = np.random.default_rng(42).integers(0, 100, 3)\nprint((a == b).all())\nالمخرجات:\nTrue"
+    }
+   ],
+   "rule": [
+    {
+     "en": "For reproducibility: keep the code in a script or notebook, fix random seeds, record where the data came from, write each cleaning decision down, and list the tools used. For privacy: remove direct identifiers (name, national ID, phone number), then check that combinations of quasi-identifiers such as age band and area do not single anyone out.",
+     "ar": "لإعادة الإنتاج: احفظ الشيفرة في سكربت أو دفتر، وثبّت البذور العشوائية، وسجّل مصدر البيانات، ودوّن كل قرار تنظيف، واذكر الأدوات. وللخصوصية: أزل المعرّفات المباشرة (الاسم ورقم الهوية والهاتف) ثم تحقق أن تركيبات المعرّفات شبه المباشرة مثل فئة العمر والمنطقة لا تحدد شخصًا بعينه."
+    },
+    {
+     "en": "The smallest group size over (age band, area). A value of 1 means someone can be singled out.\nimport pandas as pd\ndf = pd.DataFrame({\"age_band\": [\"20-29\", \"20-29\", \"30-39\", \"30-39\", \"40-49\"], \"area\": [\"N\", \"N\", \"S\", \"S\", \"S\"]})\nprint(df.groupby([\"age_band\", \"area\"]).size().min())\nOutput:\n1",
+     "ar": "أصغر حجم مجموعة على (فئة العمر، المنطقة). والقيمة 1 تعني أن شخصًا يمكن تمييزه.\nimport pandas as pd\ndf = pd.DataFrame({\"age_band\": [\"20-29\", \"20-29\", \"30-39\", \"30-39\", \"40-49\"], \"area\": [\"N\", \"N\", \"S\", \"S\", \"S\"]})\nprint(df.groupby([\"age_band\", \"area\"]).size().min())\nالمخرجات:\n1"
+    },
+    {
+     "en": "Bias can enter through unrepresentative data, labels that record past human decisions, or proxy features that stand in for a protected group. Check model quality separately for each group, and follow your institution's rules and the law, with permission to use the data.",
+     "ar": "قد يدخل التحيز عبر بيانات غير ممثِّلة أو تسميات تسجّل قرارات بشرية سابقة أو خصائص بديلة تحلّ محل مجموعة محمية. افحص جودة النموذج لكل مجموعة على حدة والتزم بقواعد مؤسستك وبالنظام مع الحصول على إذن استخدام البيانات."
+    }
+   ],
+   "why": [
+    {
+     "en": "A model learns patterns in past data, including unfair ones. Overall accuracy can hide poor performance on a small group, so a single average is not enough evidence of fairness. Writing the cleaning steps down and fixing seeds turns a one-off result into a result others can check.",
+     "ar": "يتعلم النموذج الأنماط في بيانات الماضي بما فيها غير العادلة. والدقة الكلية قد تخفي أداءً ضعيفًا لمجموعة صغيرة، فالمتوسط الواحد لا يكفي دليلًا على العدالة. وتدوين خطوات التنظيف وتثبيت البذور يحوّل نتيجة لمرة واحدة إلى نتيجة يستطيع الآخرون فحصها."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A loan model approves 60 of 100 applicants in group A and 30 of 100 in group B. Compute the approval rates and their ratio, and say what to do next.",
+      "ar": "نموذج قروض يوافق على 60 من 100 متقدم في المجموعة A وعلى 30 من 100 في المجموعة B. احسب معدلي الموافقة ونسبتهما وقل ما الخطوة التالية."
+     },
+     "steps": [
+      {
+       "en": "Rate A $= 60/100 = 0.60$ and rate B $= 30/100 = 0.30$.",
+       "ar": "معدل A $= 60/100 = 0.60$ ومعدل B $= 30/100 = 0.30$."
+      },
+      {
+       "en": "Ratio B to A $= 0.30/0.60 = 0.5$: group B is approved half as often.",
+       "ar": "نسبة B إلى A $= 0.30/0.60 = 0.5$: توافق النموذج على B نصف مرات A."
+      },
+      {
+       "en": "The gap alone does not prove unfairness, since the groups may differ in real repayment ability, so investigate.",
+       "ar": "الفرق وحده لا يثبت الظلم لأن المجموعتين قد تختلفان في القدرة الفعلية على السداد، لذلك يجب التحقق."
+      },
+      {
+       "en": "Check which features drive the gap and whether one is a proxy for the group, compare error rates by group, and report the findings.",
+       "ar": "افحص أي الخصائص تقود الفرق وهل إحداها بديل عن المجموعة، وقارن معدلات الخطأ بين المجموعتين، واعرض النتائج."
+      }
+     ],
+     "ans": {
+      "en": "Rates 0.60 and 0.30, ratio 0.5: investigate features, proxies and per-group errors.",
+      "ar": "المعدلان 0.60 و0.30 والنسبة 0.5: افحص الخصائص والبدائل وأخطاء كل مجموعة."
+     }
+    },
+    {
+     "q": {
+      "en": "A published table has five records with (age band, area): (20-29, N), (20-29, N), (30-39, S), (30-39, S), (40-49, S). Is it safe to release? How can it be improved?",
+      "ar": "جدول منشور فيه خمسة سجلات (فئة العمر، المنطقة): (20-29, N) و(20-29, N) و(30-39, S) و(30-39, S) و(40-49, S). هل نشره آمن؟ وكيف يُحسَّن؟"
+     },
+     "steps": [
+      {
+       "en": "Group sizes: (20-29, N) has 2, (30-39, S) has 2, (40-49, S) has 1.",
+       "ar": "أحجام المجموعات: (20-29, N) فيها 2 و(30-39, S) فيها 2 و(40-49, S) فيها 1."
+      },
+      {
+       "en": "The smallest group size is 1.\nimport pandas as pd\ndf = pd.DataFrame({\"age_band\": [\"20-29\", \"20-29\", \"30-39\", \"30-39\", \"40-49\"], \"area\": [\"N\", \"N\", \"S\", \"S\", \"S\"]})\nprint(df.groupby([\"age_band\", \"area\"]).size().min())\nOutput:\n1",
+       "ar": "أصغر حجم مجموعة هو 1.\nimport pandas as pd\ndf = pd.DataFrame({\"age_band\": [\"20-29\", \"20-29\", \"30-39\", \"30-39\", \"40-49\"], \"area\": [\"N\", \"N\", \"S\", \"S\", \"S\"]})\nprint(df.groupby([\"age_band\", \"area\"]).size().min())\nالمخرجات:\n1"
+      },
+      {
+       "en": "Anyone who knows a person aged 40 to 49 living in S can find that record, so the table is not safe.",
+       "ar": "من يعرف شخصًا عمره بين 40 و49 يسكن في S يستطيع إيجاد سجله، فالجدول غير آمن."
+      },
+      {
+       "en": "Merge the bands 30-39 and 40-49 into 30-49. Then (30-49, S) has 3 records and the smallest group is 2. A larger minimum is safer; 2 is only a first improvement.",
+       "ar": "ادمج الفئتين 30-39 و40-49 في 30-49. فتصبح (30-49, S) ذات 3 سجلات ويصير أصغر حجم 2. وكلما كبر الحد الأدنى كان أأمن؛ والرقم 2 تحسين أولي فقط."
+      }
+     ],
+     "ans": {
+      "en": "Not safe (smallest group 1); merging the two older bands raises the smallest group to 2.",
+      "ar": "غير آمن (أصغر مجموعة 1)؛ ودمج الفئتين الأكبر سنًا يرفع أصغر مجموعة إلى 2."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Delete the name column and call the data anonymous.",
+      "ar": "حذف عمود الاسم واعتبار البيانات مجهولة الهوية."
+     },
+     "cause": {
+      "en": "The name is the most obvious identifier.",
+      "ar": "الاسم هو أوضح معرّف."
+     },
+     "right": {
+      "en": "Age, area, job and dates together can still identify a person. Check the smallest group size.",
+      "ar": "العمر والمنطقة والوظيفة والتواريخ معًا قد تحدد شخصًا. افحص أصغر حجم مجموعة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Declare a model fair because its overall accuracy is high.",
+      "ar": "إعلان أن النموذج عادل لأن دقته الكلية عالية."
+     },
+     "cause": {
+      "en": "One average number is easy to report.",
+      "ar": "رقم متوسط واحد سهل العرض."
+     },
+     "right": {
+      "en": "Compute the metrics for each group. A small group can have a much worse error rate without moving the overall number.",
+      "ar": "احسب المقاييس لكل مجموعة. فقد تكون نسبة الخطأ أسوأ بكثير في مجموعة صغيرة دون أن يتحرك الرقم الكلي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Run the analysis once on a laptop, with no seed and no notes, and send only the final figure.",
+      "ar": "تشغيل التحليل مرة واحدة على حاسوب محمول بلا بذرة ولا ملاحظات وإرسال الرقم النهائي فقط."
+     },
+     "cause": {
+      "en": "The result looked right at the time.",
+      "ar": "بدت النتيجة صحيحة وقتها."
+     },
+     "right": {
+      "en": "Save the script, fix the seed, record the data version and cleaning decisions, so you and others can repeat it.",
+      "ar": "احفظ السكربت وثبّت البذرة وسجّل نسخة البيانات وقرارات التنظيف لتستطيع أنت والآخرون إعادة التشغيل."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "Name the workflow stage: (a) a nightly job reruns the model and warns if its accuracy drops, (b) computing mean sales per branch to compare them, (c) writing 'Which customers will cancel next month?', (d) joining two tables by customer number, (e) running a survey to collect answers.",
+    "ar": "سمِّ مرحلة سير العمل: (أ) مهمة ليلية تعيد تشغيل النموذج وتنبّه إذا انخفضت دقته، (ب) حساب متوسط المبيعات لكل فرع للمقارنة، (ج) كتابة السؤال: أي العملاء سيلغون اشتراكهم الشهر القادم؟، (د) ربط جدولين برقم العميل، (هـ) إجراء استبانة لجمع الإجابات."
+   },
+   "ans": {
+    "en": "(a) deploy, (b) explore, (c) question, (d) clean (data preparation), (e) data collection.",
+    "ar": "(أ) نشر، (ب) استكشاف، (ج) سؤال، (د) تنظيف (تجهيز البيانات)، (هـ) جمع البيانات."
+   },
+   "sol": [
+    {
+     "en": "A job that keeps the model running and watches it is deployment and monitoring.",
+     "ar": "المهمة التي تُبقي النموذج يعمل وتراقبه هي نشر ومراقبة."
+    },
+    {
+     "en": "Group means are summaries used to look at the data, which is exploration.",
+     "ar": "متوسطات المجموعات ملخصات للنظر في البيانات، وهذا استكشاف."
+    },
+    {
+     "en": "The written, measurable question is the first stage.",
+     "ar": "السؤال المكتوب القابل للقياس هو المرحلة الأولى."
+    },
+    {
+     "en": "Joining tables prepares the data, so it belongs to cleaning. Running a survey is how the data is obtained.",
+     "ar": "ربط الجداول يجهّز البيانات فيدخل في التنظيف. وإجراء الاستبانة هو طريقة الحصول على البيانات."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "Classify each variable as discrete numerical, continuous numerical, nominal or ordinal: shoe size 42, blood group, rating poor/fair/good, number of children, height in cm.",
+    "ar": "صنّف كل متغير إلى عددي منفصل أو عددي متصل أو اسمي أو ترتيبي: مقاس الحذاء 42، فصيلة الدم، التقييم ضعيف/مقبول/جيد، عدد الأطفال، الطول بالسنتيمتر."
+   },
+   "ans": {
+    "en": "Shoe size: discrete; blood group: nominal; rating: ordinal; number of children: discrete; height: continuous.",
+    "ar": "مقاس الحذاء: منفصل؛ فصيلة الدم: اسمي؛ التقييم: ترتيبي؛ عدد الأطفال: منفصل؛ الطول: متصل."
+   },
+   "sol": [
+    {
+     "en": "Shoe sizes and counts take separate values, so they are discrete.",
+     "ar": "مقاسات الحذاء والأعداد تأخذ قيمًا منفصلة فهي منفصلة."
+    },
+    {
+     "en": "Blood group has names with no order: nominal. Poor/fair/good has a natural order: ordinal.",
+     "ar": "فصيلة الدم أسماء بلا ترتيب: اسمي. وضعيف/مقبول/جيد له ترتيب طبيعي: ترتيبي."
+    },
+    {
+     "en": "Height can take any value in a range, so it is continuous.",
+     "ar": "الطول يأخذ أي قيمة في مجال فهو متصل."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "Use the IQR rule with linear quartiles on 3, 5, 6, 7, 8, 9, 30. Which value is an outlier?",
+    "ar": "طبّق قاعدة المدى الربعي بأرباع خطية على 3 و5 و6 و7 و8 و9 و30. أي قيمة شاذة؟"
+   },
+   "ans": {
+    "en": "30 is the outlier (fences 1 and 13).",
+    "ar": "القيمة الشاذة 30 (الحدّان 1 و13)."
+   },
+   "sol": [
+    {
+     "en": "There are 7 values. $Q_1$ is at position $0.25 \\times 6 = 1.5$, halfway between 5 and 6: $5.5$.",
+     "ar": "عدد القيم 7. الربع الأول عند الموضع $0.25 \\times 6 = 1.5$ في منتصف 5 و6: $5.5$."
+    },
+    {
+     "en": "$Q_3$ is at position $0.75 \\times 6 = 4.5$, between 8 and 9: $8.5$.",
+     "ar": "الربع الثالث عند الموضع $0.75 \\times 6 = 4.5$ بين 8 و9: $8.5$."
+    },
+    {
+     "en": "$IQR = 3$, so the fences are $5.5 - 4.5 = 1$ and $8.5 + 4.5 = 13$.",
+     "ar": "$IQR = 3$ فالحدّان $5.5 - 4.5 = 1$ و$8.5 + 4.5 = 13$."
+    },
+    {
+     "en": "Only 30 is above 13.",
+     "ar": "القيمة 30 وحدها فوق 13."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "For the values 4, 5, 6, 7, 100 find the mean and the median. Which one describes a typical value?",
+    "ar": "للقيم 4 و5 و6 و7 و100 أوجد المتوسط والوسيط. أيهما يصف القيمة النموذجية؟"
+   },
+   "ans": {
+    "en": "Mean 24.4, median 6; the median is typical.",
+    "ar": "المتوسط 24.4 والوسيط 6؛ والوسيط هو النموذجي."
+   },
+   "sol": [
+    {
+     "en": "Mean $= 122/5 = 24.4$.",
+     "ar": "المتوسط $= 122/5 = 24.4$."
+    },
+    {
+     "en": "The middle of the ordered list is 6.",
+     "ar": "منتصف القائمة المرتبة هو 6."
+    },
+    {
+     "en": "Four of the five values are near 6, so the median is typical; the 100 drags the mean up.",
+     "ar": "أربع من القيم الخمس قريبة من 6 فالوسيط نموذجي، والقيمة 100 ترفع المتوسط."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 8,
+   "q": {
+    "en": "A model gives TP = 8, FP = 2, FN = 4, TN = 86. Find accuracy, precision and recall.",
+    "ar": "نموذج أعطى TP = 8 وFP = 2 وFN = 4 وTN = 86. أوجد الدقة الكلية والدقة الموجبة والاستدعاء."
+   },
+   "ans": {
+    "en": "Accuracy 0.94, precision 0.80, recall 0.6667.",
+    "ar": "الدقة الكلية 0.94 والدقة الموجبة 0.80 والاستدعاء 0.6667."
+   },
+   "sol": [
+    {
+     "en": "$N = 8+2+4+86 = 100$, so accuracy $= (8+86)/100 = 0.94$.",
+     "ar": "$N = 8+2+4+86 = 100$ فالدقة الكلية $= (8+86)/100 = 0.94$."
+    },
+    {
+     "en": "Precision $= 8/(8+2) = 0.80$.",
+     "ar": "الدقة الموجبة $= 8/(8+2) = 0.80$."
+    },
+    {
+     "en": "Recall $= 8/(8+4) = 0.6667$, so one real case in three is missed.",
+     "ar": "الاستدعاء $= 8/(8+4) = 0.6667$ أي تفوت حالة حقيقية من كل ثلاث."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 4,
+   "q": {
+    "en": "A bar chart compares two classes with averages 45 and 50, and the vertical axis starts at 40. By what factor does the second bar look taller, and what is the true ratio?",
+    "ar": "رسم أعمدة يقارن صفين متوسطاهما 45 و50 ومحوره الرأسي يبدأ من 40. بأي عامل يبدو العمود الثاني أطول وما النسبة الحقيقية؟"
+   },
+   "ans": {
+    "en": "It looks 2 times taller; the true ratio is 50/45 = 1.111 (or 45/50 = 0.9).",
+    "ar": "يبدو أطول مرتين؛ والنسبة الحقيقية 50/45 = 1.111 (أو 45/50 = 0.9)."
+   },
+   "sol": [
+    {
+     "en": "Visible heights: $45-40 = 5$ and $50-40 = 10$.",
+     "ar": "الارتفاعان الظاهران: $45-40 = 5$ و$50-40 = 10$."
+    },
+    {
+     "en": "Apparent ratio $10/5 = 2$.",
+     "ar": "النسبة الظاهرة $10/5 = 2$."
+    },
+    {
+     "en": "True ratio $50/45 = 1.111$, only 11% larger. Start the axis at zero.",
+     "ar": "النسبة الحقيقية $50/45 = 1.111$ أي أكبر بنحو 11% فقط. ابدأ المحور من الصفر."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 5,
+   "q": {
+    "en": "A sample of $n = 36$ has mean 20 and standard deviation 6. Give a 95% confidence interval for the population mean (use $t^* = 2.0301$ for 35 degrees of freedom).",
+    "ar": "عينة حجمها $n = 36$ متوسطها 20 وانحرافها المعياري 6. أعطِ فترة ثقة 95% لمتوسط المجتمع (استخدم $t^* = 2.0301$ لـ 35 درجة حرية)."
+   },
+   "ans": {
+    "en": "About (17.97, 22.03).",
+    "ar": "نحو (17.97، 22.03)."
+   },
+   "sol": [
+    {
+     "en": "$SE = 6/\\sqrt{36} = 1$.",
+     "ar": "الخطأ المعياري $SE = 6/\\sqrt{36} = 1$."
+    },
+    {
+     "en": "Margin $= 2.0301 \\times 1 = 2.03$.",
+     "ar": "الهامش $= 2.0301 \\times 1 = 2.03$."
+    },
+    {
+     "en": "Interval $20 \\pm 2.03$, that is 17.97 to 22.03.",
+     "ar": "الفترة $20 \\pm 2.03$ أي من 17.97 إلى 22.03."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "Fit $\\hat y = a + bx$ by least squares to $x = 1,2,3,4$ and $y = 3,5,4,8$. Predict $y$ at $x = 5$ and find $R^2$.",
+    "ar": "لائم $\\hat y = a + bx$ بالمربعات الصغرى للقيم $x = 1,2,3,4$ و$y = 3,5,4,8$. تنبأ بـ $y$ عند $x = 5$ وأوجد $R^2$."
+   },
+   "ans": {
+    "en": "$\\hat y = 1.5 + 1.4x$; prediction 8.5; $R^2 = 0.7$.",
+    "ar": "$\\hat y = 1.5 + 1.4x$؛ التنبؤ 8.5؛ و$R^2 = 0.7$."
+   },
+   "sol": [
+    {
+     "en": "$\\bar x = 2.5$, $\\bar y = 5$, $S_{xy} = (-1.5)(-2) + (-0.5)(0) + (0.5)(-1) + (1.5)(3) = 7$, $S_{xx} = 5$.",
+     "ar": "$\\bar x = 2.5$ و$\\bar y = 5$ و$S_{xy} = (-1.5)(-2) + (-0.5)(0) + (0.5)(-1) + (1.5)(3) = 7$ و$S_{xx} = 5$."
+    },
+    {
+     "en": "$b = 7/5 = 1.4$ and $a = 5 - 1.4 \\times 2.5 = 1.5$.",
+     "ar": "$b = 7/5 = 1.4$ و$a = 5 - 1.4 \\times 2.5 = 1.5$."
+    },
+    {
+     "en": "At $x = 5$: $1.5 + 7 = 8.5$ (a small extrapolation).",
+     "ar": "عند $x = 5$: $1.5 + 7 = 8.5$ (استقراء صغير)."
+    },
+    {
+     "en": "Fitted: 2.9, 4.3, 5.7, 7.1; residuals 0.1, 0.7, -1.7, 0.9; $SSE = 4.2$; $SST = 14$; $R^2 = 1 - 4.2/14 = 0.7$.",
+     "ar": "المقدّرة: 2.9 و4.3 و5.7 و7.1؛ البواقي 0.1 و0.7 و-1.7 و0.9؛ $SSE = 4.2$؛ $SST = 14$؛ $R^2 = 1 - 4.2/14 = 0.7$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "A logistic model has $z = -4 + x$, with $x$ the study hours. Find $p$ for $x = 3$ and $x = 5$, and the hours at which $p = 0.5$.",
+    "ar": "نموذج لوجستي فيه $z = -4 + x$ حيث $x$ ساعات الدراسة. أوجد $p$ عند $x = 3$ و$x = 5$ والساعات التي يكون عندها $p = 0.5$."
+   },
+   "ans": {
+    "en": "$p(3) = 0.2689$, $p(5) = 0.7311$, and $p = 0.5$ at $x = 4$.",
+    "ar": "$p(3) = 0.2689$ و$p(5) = 0.7311$ و$p = 0.5$ عند $x = 4$."
+   },
+   "sol": [
+    {
+     "en": "At $x = 3$, $z = -1$ and $p = 1/(1 + e^{1}) = 0.2689$.",
+     "ar": "عند $x = 3$ يكون $z = -1$ و$p = 1/(1 + e^{1}) = 0.2689$."
+    },
+    {
+     "en": "At $x = 5$, $z = 1$ and $p = 1/(1 + e^{-1}) = 0.7311$.",
+     "ar": "عند $x = 5$ يكون $z = 1$ و$p = 1/(1 + e^{-1}) = 0.7311$."
+    },
+    {
+     "en": "$p = 0.5$ exactly when $z = 0$, that is $x = 4$.",
+     "ar": "$p = 0.5$ تمامًا عندما $z = 0$ أي $x = 4$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "A node holds 8 cases, 3 of them positive. A split sends 3 cases (2 positive) left and 5 cases (1 positive) right. Compute the Gini of the node, of the split, and the reduction.",
+    "ar": "عقدة فيها 8 حالات منها 3 موجبة. قسمة ترسل 3 حالات (2 موجبة) إلى اليسار و5 حالات (1 موجبة) إلى اليمين. احسب جيني للعقدة وللقسمة والانخفاض."
+   },
+   "ans": {
+    "en": "Node 0.46875, split 0.3667, reduction 0.1021.",
+    "ar": "العقدة 0.46875 والقسمة 0.3667 والانخفاض 0.1021."
+   },
+   "sol": [
+    {
+     "en": "Node: $1 - (3/8)^2 - (5/8)^2 = 1 - 34/64 = 0.46875$.",
+     "ar": "العقدة: $1 - (3/8)^2 - (5/8)^2 = 1 - 34/64 = 0.46875$."
+    },
+    {
+     "en": "Left: $1 - (2/3)^2 - (1/3)^2 = 0.4444$. Right: $1 - (1/5)^2 - (4/5)^2 = 0.32$.",
+     "ar": "اليسار: $1 - (2/3)^2 - (1/3)^2 = 0.4444$. اليمين: $1 - (1/5)^2 - (4/5)^2 = 0.32$."
+    },
+    {
+     "en": "Weighted: $(3/8)(0.4444) + (5/8)(0.32) = 0.1667 + 0.2 = 0.3667$.",
+     "ar": "الموزون: $(3/8)(0.4444) + (5/8)(0.32) = 0.1667 + 0.2 = 0.3667$."
+    },
+    {
+     "en": "Reduction: $0.46875 - 0.3667 = 0.1021$.",
+     "ar": "الانخفاض: $0.46875 - 0.3667 = 0.1021$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "Using the students table, write a query for the names of students with GPA below 3.0, lowest GPA first.",
+    "ar": "باستخدام جدول students اكتب استعلامًا لأسماء الطلاب ذوي المعدل الأقل من 3.0 مرتبين من الأدنى."
+   },
+   "ans": {
+    "en": "Query and result:\nSELECT name FROM students WHERE gpa < 3.0 ORDER BY gpa;\nOutput:\n('Ali',)\n('Khalid',)",
+    "ar": "الاستعلام والنتيجة:\nSELECT name FROM students WHERE gpa < 3.0 ORDER BY gpa;\nالمخرجات:\n('Ali',)\n('Khalid',)"
+   },
+   "sol": [
+    {
+     "en": "Filter with WHERE gpa < 3.0.",
+     "ar": "رشّح بـ WHERE gpa < 3.0."
+    },
+    {
+     "en": "Sort ascending with ORDER BY gpa (ascending is the default).",
+     "ar": "رتّب تصاعديًا بـ ORDER BY gpa (التصاعدي هو الافتراضي)."
+    },
+    {
+     "en": "Ali (2.5) comes before Khalid (2.8).",
+     "ar": "علي (2.5) قبل خالد (2.8)."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "Run k-means by hand on 1, 2, 6, 7, 15 with starting centroids 1 and 7. Give the centroids after the first update and say whether a second pass changes anything.",
+    "ar": "نفّذ k-means يدويًا على 1 و2 و6 و7 و15 بمركزين ابتدائيين 1 و7. أعطِ المركزين بعد أول تحديث وقل هل يغيّر التمرير الثاني شيئًا."
+   },
+   "ans": {
+    "en": "Centroids 1.5 and 9.3333; the second pass changes nothing.",
+    "ar": "المركزان 1.5 و9.3333؛ والتمرير الثاني لا يغيّر شيئًا."
+   },
+   "sol": [
+    {
+     "en": "Assign: 1 and 2 are nearer to 1; 6, 7 and 15 are nearer to 7 (6 is 5 from 1 and 1 from 7).",
+     "ar": "الإسناد: 1 و2 أقرب إلى 1؛ و6 و7 و15 أقرب إلى 7 (6 تبعد 5 عن 1 وواحدة عن 7)."
+    },
+    {
+     "en": "Update: $(1+2)/2 = 1.5$ and $(6+7+15)/3 = 9.3333$.",
+     "ar": "التحديث: $(1+2)/2 = 1.5$ و$(6+7+15)/3 = 9.3333$."
+    },
+    {
+     "en": "Second assign: 6 is 4.5 from 1.5 and 3.3333 from 9.3333, so it stays with the second centroid. Nothing changes.",
+     "ar": "الإسناد الثاني: 6 تبعد 4.5 عن 1.5 و3.3333 عن 9.3333 فتبقى مع المركز الثاني. لا شيء يتغير."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "Sixteen students have mean 52.5 and standard deviation 8. Test $H_0: \\mu = 50$ against a two-sided alternative at 5%, and give the 95% interval ($t^* = 2.1314$ for 15 degrees of freedom). The two-sided p-value for the test statistic is 0.2305.",
+    "ar": "ستة عشر طالبًا متوسطهم 52.5 وانحرافهم المعياري 8. اختبر $H_0: \\mu = 50$ مقابل بديل ثنائي الطرف عند 5% وأعطِ فترة الثقة 95% ($t^* = 2.1314$ لـ 15 درجة حرية). وقيمة p الثنائية لإحصاءة الاختبار هي 0.2305."
+   },
+   "ans": {
+    "en": "$t = 1.25$, $p = 0.2305$: do not reject. Interval (48.24, 56.76) contains 50.",
+    "ar": "$t = 1.25$ و$p = 0.2305$: لا نرفض. الفترة (48.24، 56.76) تحوي 50."
+   },
+   "sol": [
+    {
+     "en": "$SE = 8/\\sqrt{16} = 2$ and $t = (52.5 - 50)/2 = 1.25$.",
+     "ar": "$SE = 8/\\sqrt{16} = 2$ و$t = (52.5 - 50)/2 = 1.25$."
+    },
+    {
+     "en": "$p = 0.2305 > 0.05$, so we do not reject $H_0$.",
+     "ar": "$p = 0.2305 > 0.05$ فلا نرفض $H_0$."
+    },
+    {
+     "en": "Margin $= 2.1314 \\times 2 = 4.263$, interval $52.5 \\pm 4.263 = (48.24, 56.76)$.",
+     "ar": "الهامش $= 2.1314 \\times 2 = 4.263$ والفترة $52.5 \\pm 4.263 = (48.24, 56.76)$."
+    },
+    {
+     "en": "This is not proof the mean equals 50. The data are simply compatible with it.",
+     "ar": "هذا ليس دليلًا على أن المتوسط يساوي 50. فالبيانات متوافقة معه فقط."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 8,
+   "q": {
+    "en": "A 5-fold cross-validation gives accuracies 0.80, 0.70, 0.90, 0.75, 0.85. Report the mean and the sample standard deviation. Separately, a model has training accuracy 0.99 and test accuracy 0.70: diagnose and suggest two remedies.",
+    "ar": "تحقق متقاطع بخمس طيّات أعطى الدقات 0.80 و0.70 و0.90 و0.75 و0.85. أعطِ المتوسط والانحراف المعياري للعينة. وبشكل منفصل، نموذج دقة تدريبه 0.99 ودقة اختباره 0.70: شخّص الحالة واقترح علاجين."
+   },
+   "ans": {
+    "en": "Mean 0.80, standard deviation 0.0791. The second model overfits.",
+    "ar": "المتوسط 0.80 والانحراف المعياري 0.0791. والنموذج الثاني يعاني فرط تخصيص."
+   },
+   "sol": [
+    {
+     "en": "Mean $= 4.00/5 = 0.80$.",
+     "ar": "المتوسط $= 4.00/5 = 0.80$."
+    },
+    {
+     "en": "Squared deviations: 0, 0.01, 0.01, 0.0025, 0.0025, total 0.025. Divide by 4: 0.00625, square root 0.0791.",
+     "ar": "مربعات الانحرافات: 0 و0.01 و0.01 و0.0025 و0.0025 ومجموعها 0.025. نقسم على 4: 0.00625 والجذر 0.0791."
+    },
+    {
+     "en": "A gap of 0.29 between training and test accuracy is the typical sign of overfitting. Leakage would do the opposite and make the test score unrealistically high.",
+     "ar": "فرق 0.29 بين دقتي التدريب والاختبار علامة نموذجية على فرط التخصيص. أما التسرّب فيفعل العكس إذ يجعل درجة الاختبار عالية بصورة غير واقعية."
+    },
+    {
+     "en": "Remedies: simplify the model (shallower tree, fewer features) and collect more data; also report cross-validation scores instead of one split.",
+     "ar": "العلاجان: تبسيط النموذج (شجرة أقل عمقًا وخصائص أقل) وجمع بيانات أكثر؛ واعرض درجات التحقق المتقاطع بدل تقسيم واحد."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 10,
+   "q": {
+    "en": "Write a query that gives, for each department name, the average GPA of its students, keeping only departments whose average is at least 3.3. Run it on the tables.",
+    "ar": "اكتب استعلامًا يعطي لكل اسم قسم متوسط معدل طلابه ويُبقي الأقسام التي متوسطها 3.3 على الأقل. شغّله على الجدولين."
+   },
+   "ans": {
+    "en": "Query and result:\nSELECT d.dept_name, ROUND(AVG(s.gpa), 2) FROM students s JOIN depts d ON s.dept_id = d.dept_id GROUP BY d.dept_name HAVING AVG(s.gpa) >= 3.3;\nOutput:\n('IT', 3.35)",
+    "ar": "الاستعلام والنتيجة:\nSELECT d.dept_name, ROUND(AVG(s.gpa), 2) FROM students s JOIN depts d ON s.dept_id = d.dept_id GROUP BY d.dept_name HAVING AVG(s.gpa) >= 3.3;\nالمخرجات:\n('IT', 3.35)"
+   },
+   "sol": [
+    {
+     "en": "Join students to depts on dept_id so each student carries a department name.",
+     "ar": "اربط students مع depts بـ dept_id ليحمل كل طالب اسم قسمه."
+    },
+    {
+     "en": "Group by the name and take AVG(s.gpa).",
+     "ar": "اجمع حسب الاسم وخذ AVG(s.gpa)."
+    },
+    {
+     "en": "Filter the groups with HAVING (CS averages 3.1, IT averages 3.35). Only IT passes.",
+     "ar": "رشّح المجموعات بـ HAVING (متوسط CS يساوي 3.1 ومتوسط IT يساوي 3.35). فيمرّ IT وحده."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "A simple linear regression fit has $SSE = 18$ and $SST = 90$. Find $R^2$ and $|r|$. If the slope is negative, what is $r$? If the residual plot shows a U-shape, what does that mean?",
+    "ar": "ملاءمة انحدار خطي بسيط فيها $SSE = 18$ و$SST = 90$. أوجد $R^2$ و$|r|$. وإذا كان الميل سالبًا فما قيمة $r$؟ وإذا أظهر رسم البواقي شكل U فماذا يعني؟"
+   },
+   "ans": {
+    "en": "$R^2 = 0.8$, $|r| = 0.8944$, $r = -0.8944$ for a negative slope; a U-shape means the relation is curved.",
+    "ar": "$R^2 = 0.8$ و$|r| = 0.8944$ و$r = -0.8944$ عند الميل السالب؛ وشكل U يعني أن العلاقة منحنية."
+   },
+   "sol": [
+    {
+     "en": "$R^2 = 1 - 18/90 = 0.8$.",
+     "ar": "قيمة $R^2 = 1 - 18/90 = 0.8$."
+    },
+    {
+     "en": "$|r| = \\sqrt{0.8} = 0.8944$, and $r$ takes the sign of the slope.",
+     "ar": "$|r| = \\sqrt{0.8} = 0.8944$ ويأخذ $r$ إشارة الميل."
+    },
+    {
+     "en": "A U-shaped residual plot breaks the straight-line assumption, so add a curved term or transform the data, whatever the $R^2$.",
+     "ar": "رسم البواقي على شكل U يخرق افتراض الخط المستقيم فأضف حدًّا منحنيًا أو حوّل البيانات مهما كان $R^2$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 11,
+   "q": {
+    "en": "A screening model is tested on two groups. Group A: 40 truly positive cases found, 10 missed. Group B: 15 found, 15 missed. Find the recall in each group and overall, and say what the overall figure hides.",
+    "ar": "اختُبر نموذج فحص على مجموعتين. المجموعة A: 40 حالة موجبة وُجدت و10 فاتت. المجموعة B: 15 وُجدت و15 فاتت. أوجد الاستدعاء في كل مجموعة وعمومًا وقل ما الذي يخفيه الرقم العام."
+   },
+   "ans": {
+    "en": "Recall A 0.80, B 0.50, overall 0.6875; the overall figure hides that B is served much worse.",
+    "ar": "استدعاء A يساوي 0.80 وB يساوي 0.50 والعام 0.6875؛ والرقم العام يخفي أن B تُخدم بأسوأ بكثير."
+   },
+   "sol": [
+    {
+     "en": "Recall A $= 40/(40+10) = 0.80$.",
+     "ar": "استدعاء A $= 40/(40+10) = 0.80$."
+    },
+    {
+     "en": "Recall B $= 15/(15+15) = 0.50$.",
+     "ar": "استدعاء B $= 15/(15+15) = 0.50$."
+    },
+    {
+     "en": "Overall $= (40+15)/(50+30) = 55/80 = 0.6875$.",
+     "ar": "العام $= (40+15)/(50+30) = 55/80 = 0.6875$."
+    },
+    {
+     "en": "Half of group B's real cases are missed, a gap of 0.30. Report per-group metrics and investigate the cause.",
+     "ar": "نصف حالات B الحقيقية تفوت بفارق 0.30. اعرض المقاييس لكل مجموعة وابحث عن السبب."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Introduction to programming in Python: variables, lists, loops, functions and files, as in the Programming pack.",
+    "ar": "مقدمة في البرمجة بلغة بايثون: المتغيرات والقوائم والحلقات والدوال والملفات كما في حزمة البرمجة."
+   },
+   {
+    "en": "Statistics: mean, standard deviation, probability, sampling distributions, confidence intervals and hypothesis tests, explained fully in the Statistics pack. This pack only revisits them.",
+    "ar": "الإحصاء: المتوسط والانحراف المعياري والاحتمال وتوزيعات المعاينة وفترات الثقة واختبارات الفرضيات، وتشرحها حزمة الإحصاء كاملة. وهذه الحزمة تراجعها فقط."
+   },
+   {
+    "en": "Basic algebra and a little linear algebra help with regression and distance.",
+    "ar": "الجبر الأساسي وقليل من الجبر الخطي يفيدان في الانحدار والمسافة."
+   }
+  ],
+  "after": [
+   {
+    "en": "Machine learning: more models, regularisation, tuning and deep learning build on topics 6 to 9.",
+    "ar": "تعلّم الآلة: نماذج أكثر وتنظيم وضبط وتعلّم عميق تبني على المواضيع من 6 إلى 9."
+   },
+   {
+    "en": "Databases: design, normalisation and advanced SQL extend topic 10.",
+    "ar": "قواعد البيانات: التصميم والتطبيع وSQL المتقدمة تمتد من الموضوع 10."
+   },
+   {
+    "en": "Artificial intelligence: search, logic and agents are in the AI pack; data science supplies its learning side.",
+    "ar": "الذكاء الاصطناعي: البحث والمنطق والوكلاء في حزمة الذكاء الاصطناعي، وعلم البيانات يمدّه بجانب التعلّم."
+   },
+   {
+    "en": "Big data, visualisation and research methods, with ethics and privacy as a thread through all of them.",
+    "ar": "البيانات الضخمة والتمثيل البصري ومناهج البحث، مع الأخلاقيات والخصوصية خيطًا يمرّ بها كلها."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Classify a list of actions into workflow stages and rewrite a vague request as a measurable question (target, population, comparison).",
+   "ar": "صنّف قائمة إجراءات في مراحل سير العمل وأعد كتابة طلب غامض سؤالًا قابلًا للقياس (مقياس ومجتمع ومقارنة)."
+  },
+  {
+   "en": "Given a small table, find missing values, duplicates and outliers by the IQR rule, then say which fix you choose and why.",
+   "ar": "في جدول صغير جد القيم المفقودة والتكرارات والقيم الشاذة بقاعدة المدى الربعي ثم بيّن العلاج الذي تختاره ولماذا."
+  },
+  {
+   "en": "Predict the number of rows after an inner join and a left join when keys repeat or are missing.",
+   "ar": "توقّع عدد الصفوف بعد ربط داخلي وربط يساري حين تتكرر المفاتيح أو تُفقد."
+  },
+  {
+   "en": "Compute mean, median, standard deviation and Pearson's r by hand for 5 points, and comment on skew and on causation.",
+   "ar": "احسب المتوسط والوسيط والانحراف المعياري ومعامل بيرسون يدويًا لخمس نقاط وعلّق على الالتواء والسببية."
+  },
+  {
+   "en": "Choose a chart type for a stated question and explain in words how a bar axis that does not start at zero misleads the reader.",
+   "ar": "اختر نوع الرسم لسؤال معطى واشرح بالكلمات كيف يضلّل محور الأعمدة الذي لا يبدأ من الصفر القارئ."
+  },
+  {
+   "en": "Build a confidence interval and carry out a one-sample t test from summary numbers, then state the conclusion in words and avoid the usual p-value misreadings.",
+   "ar": "ابنِ فترة ثقة ونفّذ اختبار t لعينة واحدة من أرقام ملخصة ثم اذكر الاستنتاج بالكلمات وتجنب سوء فهم قيمة p المعتاد."
+  },
+  {
+   "en": "Fit a least-squares line by hand, interpret slope and intercept, compute R squared and a residual, and name the assumptions.",
+   "ar": "لائم خط المربعات الصغرى يدويًا وفسّر الميل والمقطع واحسب R تربيع وباقيًا واذكر الافتراضات."
+  },
+  {
+   "en": "Classify a new point with kNN, compute Gini for candidate splits, or evaluate a logistic probability from given coefficients.",
+   "ar": "صنّف نقطة جديدة بـ kNN أو احسب جيني لقسمات مرشحة أو احسب احتمالًا لوجستيًا من معاملات معطاة."
+  },
+  {
+   "en": "From a confusion matrix compute accuracy, precision, recall and F1, and explain why accuracy misleads on imbalanced data.",
+   "ar": "من مصفوفة الارتباك احسب الدقة الكلية والدقة الموجبة والاستدعاء وF1 واشرح لماذا تضلّل الدقة الكلية في البيانات غير المتوازنة."
+  },
+  {
+   "en": "Diagnose overfitting or data leakage from a described experiment and propose the fix.",
+   "ar": "شخّص فرط التخصيص أو تسرّب البيانات من تجربة موصوفة واقترح العلاج."
+  },
+  {
+   "en": "Do two iterations of k-means by hand and choose k from an inertia table.",
+   "ar": "نفّذ تكرارين من k-means يدويًا واختر k من جدول التشتت الداخلي."
+  },
+  {
+   "en": "Write or read a SELECT query with WHERE, GROUP BY, HAVING and a JOIN, and state its result on a small table.",
+   "ar": "اكتب أو اقرأ استعلام SELECT فيه WHERE وGROUP BY وHAVING وJOIN وبيّن نتيجته على جدول صغير."
+  },
+  {
+   "en": "Short answers on reproducibility, privacy (identifiers and small groups) and fairness checks by group.",
+   "ar": "إجابات قصيرة عن قابلية إعادة الإنتاج والخصوصية (المعرّفات والمجموعات الصغيرة) وفحوص العدالة حسب المجموعة."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Workflow: question, data, clean, explore, model, communicate, deploy, and loop back when needed.",
+   "ar": "سير العمل: سؤال، بيانات، تنظيف، استكشاف، نموذج، تواصل، نشر، مع العودة عند الحاجة."
+  },
+  {
+   "en": "Good question: a target, a population, a comparison, and data that can answer it.",
+   "ar": "السؤال الجيد: مقياس ومجتمع ومقارنة وبيانات تستطيع الإجابة."
+  },
+  {
+   "en": "Bigger sample cuts random error (about 1 over root n) but never bias.",
+   "ar": "العينة الأكبر تقلل الخطأ العشوائي (نحو 1 على جذر n) ولا تقلل التحيز أبدًا."
+  },
+  {
+   "en": "Tidy data: one variable per column, one observation per row, one table per kind of unit.",
+   "ar": "البيانات المرتبة: متغير لكل عمود وملاحظة لكل صف وجدول لكل نوع وحدات."
+  },
+  {
+   "en": "Missing: drop, fill with median or mode, or flag. Duplicates: decide the key first.",
+   "ar": "المفقود: احذف أو املأ بالوسيط أو المنوال أو علّم. التكرار: حدد المفتاح أولًا."
+  },
+  {
+   "en": "IQR rule: flag values below Q1 - 1.5 IQR or above Q3 + 1.5 IQR, then investigate.",
+   "ar": "قاعدة المدى الربعي: علّم القيم دون Q1 - 1.5 IQR أو فوق Q3 + 1.5 IQR ثم افحصها."
+  },
+  {
+   "en": "Always compare row counts around a merge. Left join keeps all left rows.",
+   "ar": "قارن عدد الصفوف حول كل دمج. الربط اليساري يبقي كل الصفوف اليسرى."
+  },
+  {
+   "en": "Skewed data: report median and quartiles. Mean well above median usually means a right skew.",
+   "ar": "البيانات الملتوية: اعرض الوسيط والأرباع. المتوسط فوق الوسيط بكثير يدل عادةً على التواء يميني."
+  },
+  {
+   "en": "r is between -1 and 1, measures straight-line association only, and never proves causation.",
+   "ar": "r بين -1 و1 ويقيس الارتباط الخطي فقط ولا يثبت السببية أبدًا."
+  },
+  {
+   "en": "Charts: bars for categories, lines for time, histogram for one number, scatter for two numbers. Bars start at zero.",
+   "ar": "الرسوم: أعمدة للفئات وخط للزمن ومدرج لعدد واحد وانتشار لعددين. والأعمدة تبدأ من الصفر."
+  },
+  {
+   "en": "SE = s / root n. CI = mean plus or minus t* times SE. t = (mean - mu0) / SE.",
+   "ar": "SE = s / جذر n. فترة الثقة = المتوسط زائد أو ناقص t* ضرب SE. وt = (المتوسط - mu0) / SE."
+  },
+  {
+   "en": "p-value: chance of data this extreme if H0 is true. It is not the chance H0 is true.",
+   "ar": "قيمة p: احتمال بيانات بهذا التطرف إذا كانت H0 صحيحة. وليست احتمال صحة H0."
+  },
+  {
+   "en": "Regression: b = Sxy / Sxx, a = ybar - b xbar, R squared = 1 - SSE / SST. Do not extrapolate.",
+   "ar": "الانحدار: b = Sxy / Sxx وa = ybar - b xbar وR تربيع = 1 - SSE / SST. لا تستقرئ بعيدًا."
+  },
+  {
+   "en": "Logistic: p = 1 / (1 + e^-z); predict 1 when p is at least the threshold. Gini = 1 - sum of p squared.",
+   "ar": "اللوجستي: p = 1 / (1 + e^-z)؛ تنبأ بـ 1 عندما تبلغ p العتبة. وجيني = 1 - مجموع p تربيع."
+  },
+  {
+   "en": "Precision = TP / (TP + FP). Recall = TP / (TP + FN). F1 is their harmonic mean.",
+   "ar": "الدقة الموجبة = TP / (TP + FP). الاستدعاء = TP / (TP + FN). وF1 هو وسطهما التوافقي."
+  },
+  {
+   "en": "Split first, then preprocess on training only. Never tune on the test set. High train, low test means overfitting.",
+   "ar": "قسّم أولًا ثم عالج على التدريب فقط. لا تضبط على مجموعة الاختبار. تدريب عالٍ واختبار منخفض يعني فرط تخصيص."
+  },
+  {
+   "en": "k-means: assign to nearest centroid, move centroid to the mean, repeat. Choose k at the elbow and scale features.",
+   "ar": "k-means: أسند إلى أقرب مركز وانقل المركز إلى المتوسط وكرر. اختر k عند المرفق وحجّم الخصائص."
+  },
+  {
+   "en": "SQL order: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY. Use IS NULL. COUNT(*) counts rows.",
+   "ar": "ترتيب SQL: SELECT ثم FROM ثم WHERE ثم GROUP BY ثم HAVING ثم ORDER BY. استخدم IS NULL. وCOUNT(*) تعدّ الصفوف."
+  },
+  {
+   "en": "Reproducible: save code, fix seeds, record data version and cleaning choices.",
+   "ar": "إعادة الإنتاج: احفظ الشيفرة وثبّت البذور وسجّل نسخة البيانات وقرارات التنظيف."
+  },
+  {
+   "en": "Privacy and fairness: remove identifiers, check the smallest group size, evaluate metrics for every group.",
+   "ar": "الخصوصية والعدالة: أزل المعرّفات وافحص أصغر حجم مجموعة وقيّم المقاييس لكل مجموعة."
+  }
+ ]
+}

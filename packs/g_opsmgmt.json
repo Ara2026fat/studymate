@@ -1,0 +1,2668 @@
+{
+ "id": "g_opsmgmt",
+ "v": 1,
+ "title": {
+  "en": "Operations Management",
+  "ar": "إدارة العمليات"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Operations management is the study of how an organisation turns inputs into goods and services that customers want, at a cost, quality and speed that keep it in business. Every organisation has operations: a refinery, a bakery, a hospital, a bank branch, a university registration office.",
+    "ar": "إدارة العمليات (Operations Management) هي دراسة كيف تحوّل المنشأة المدخلات إلى سلع وخدمات يريدها العملاء، بتكلفة وجودة وسرعة تُبقيها في السوق. ولكل منشأة عمليات: مصفاة، أو مخبز، أو مستشفى، أو فرع مصرف، أو مكتب تسجيل في جامعة."
+   },
+   {
+    "en": "The subject gives you numbers for decisions that otherwise rest on feeling: how many machines, where to build, how much to order, how long customers will wait. For engineering students it is the bridge between a good technical design and a system that actually runs well every day.",
+    "ar": "وتعطيك المادة أرقاماً لقرارات كانت تُبنى على الانطباع: كم آلة نحتاج، وأين نبني، وكم نطلب، وكم سينتظر العميل. وهي لطالب الهندسة جسر بين التصميم الفني الجيد ونظام يعمل بكفاءة كل يوم."
+   }
+  ],
+  "where": [
+   {
+    "en": "Saudi manufacturers, refineries, logistics firms, hospitals, banks and retailers all face the same questions. Forecasting and inventory decide stock levels in a warehouse. Line balancing and capacity analysis shape a factory floor. Queuing theory sizes the counters in a clinic or a bank.",
+    "ar": "تواجه المصانع والمصافي وشركات الخدمات اللوجستية والمستشفيات والمصارف ومتاجر التجزئة في المملكة الأسئلة نفسها. فالتنبؤ وإدارة المخزون يحددان مستوى المخزون في المستودع، وموازنة خط الإنتاج وتحليل الطاقة الإنتاجية يرسمان أرضية المصنع، ونظرية خطوط الانتظار تحدد عدد المنافذ في عيادة أو مصرف."
+   },
+   {
+    "en": "All companies, names and figures in this pack are invented examples, with money in Saudi riyals (SAR). They show the method, not real data.",
+    "ar": "جميع الشركات والأرقام في هذه الحزمة أمثلة مختلقة، والمبالغ بالريال السعودي (SAR). وهي تبيّن الطريقة ولا تمثل بيانات حقيقية."
+   }
+  ],
+  "journey": [
+   {
+    "en": "The pack follows the flow of a typical course. First the operations function and productivity, then process and product design, process analysis, capacity and location, and layout with line balancing. Next the planning tools: forecasting, inventory, aggregate planning and MRP. Finally quality, lean, supply chain and waiting lines.",
+    "ar": "تتبع الحزمة مسار مقرر معتاد. نبدأ بوظيفة العمليات والإنتاجية، ثم تصميم المنتج والعملية، وتحليل العملية، والطاقة الإنتاجية والموقع، والتخطيط الداخلي وموازنة الخط. بعد ذلك أدوات التخطيط: التنبؤ والمخزون والتخطيط الإجمالي وتخطيط احتياجات المواد. وأخيراً الجودة والإنتاج الرشيق وسلسلة الإمداد وخطوط الانتظار."
+   },
+   {
+    "en": "Work each example with a calculator before reading the solution. State your assumptions and your rounding rule in every answer, because in this subject they often change the final number.",
+    "ar": "حلّ كل مثال بالآلة الحاسبة قبل أن تقرأ الحل. واذكر افتراضاتك وطريقة التقريب في كل جواب، لأنها في هذه المادة كثيراً ما تغيّر الرقم النهائي."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Operations strategy (cost, quality, delivery, flexibility) → decides process type and capacity → sets the system everything else manages",
+   "ar": "استراتيجية العمليات (التكلفة والجودة والتسليم والمرونة) → تحدد نوع العملية والطاقة الإنتاجية → تضع النظام الذي تديره بقية الموضوعات"
+  },
+  {
+   "en": "Process analysis (cycle time, bottleneck, utilisation) → shows what limits output → guides capacity, layout and line balancing",
+   "ar": "تحليل العملية (زمن الدورة والاختناق ونسبة الاستغلال) → يبيّن ما يحدّ الإنتاج → يوجّه الطاقة الإنتاجية والتخطيط الداخلي وموازنة الخط"
+  },
+  {
+   "en": "Forecasting → gives demand → feeds capacity, aggregate planning, inventory and MRP",
+   "ar": "التنبؤ → يعطي الطلب → يغذّي الطاقة الإنتاجية والتخطيط الإجمالي والمخزون وتخطيط احتياجات المواد"
+  },
+  {
+   "en": "Aggregate plan → master schedule → MRP netting → purchase and production orders",
+   "ar": "الخطة الإجمالية → الجدول الرئيسي للإنتاج → حساب الاحتياجات الصافية → أوامر الشراء والإنتاج"
+  },
+  {
+   "en": "Inventory (EOQ, reorder point, safety stock) → balances ordering and holding cost → depends on demand variability and lead time",
+   "ar": "المخزون (كمية الطلب الاقتصادية ونقطة إعادة الطلب ومخزون الأمان) → يوازن بين تكلفة الطلب وتكلفة الاحتفاظ → يتأثر بتذبذب الطلب وزمن التوريد"
+  },
+  {
+   "en": "Quality (SPC, capability) → keeps variation inside specification → supports lean, which removes waste and inventory",
+   "ar": "الجودة (ضبط الجودة الإحصائي وقدرة العملية) → تُبقي التذبذب داخل المواصفات → وتدعم الإنتاج الرشيق الذي يزيل الهدر والمخزون"
+  },
+  {
+   "en": "Supply chain → links suppliers, plants and customers → demand distortion (bullwhip) harms inventory and capacity",
+   "ar": "سلسلة الإمداد → تربط الموردين بالمصانع والعملاء → وتشويه الطلب (تأثير السوط) يضر بالمخزون والطاقة"
+  },
+  {
+   "en": "Queuing → arrival rate and service rate → average line length and waiting time → decides number of servers",
+   "ar": "خطوط الانتظار → معدل الوصول ومعدل الخدمة → متوسط طول الطابور وزمن الانتظار → يحدد عدد مقدّمي الخدمة"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "The operations function and productivity",
+    "ar": "وظيفة العمليات والإنتاجية"
+   },
+   "idea": [
+    {
+     "en": "Operations is the transformation process: inputs such as materials, labour, energy, machines and information go in, and goods or services come out. Goods are tangible and can be stored. Services are intangible, are produced and consumed together, and cannot be stored, so the customer is often part of the process.",
+     "ar": "العمليات هي عملية التحويل: تدخل المدخلات مثل المواد والعمالة والطاقة والآلات والمعلومات، وتخرج سلع أو خدمات. السلع ملموسة ويمكن تخزينها. أما الخدمات فغير ملموسة، وتُنتج وتُستهلك معاً ولا تُخزَّن، ولذلك يكون العميل جزءاً من العملية غالباً."
+    },
+    {
+     "en": "Operations strategy chooses competitive priorities: low cost, high quality, fast and dependable delivery, and flexibility. A firm cannot be best at everything, so the process design must support the one or two priorities that win customers.",
+     "ar": "تختار استراتيجية العمليات أولويات تنافسية: التكلفة المنخفضة، والجودة العالية، والتسليم السريع الموثوق، والمرونة. ولا تستطيع المنشأة أن تتفوق في كل شيء، فيجب أن يخدم تصميم العملية أولوية أو اثنتين تكسبان العملاء."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Productivity = output / input. Single-factor productivity uses one input, for example units per labour hour. Multifactor productivity = value of output / total value of all inputs, with both in the same money units.",
+     "ar": "الإنتاجية (Productivity) = المخرجات ÷ المدخلات. الإنتاجية أحادية العامل تستخدم مدخلاً واحداً، مثل الوحدات لكل ساعة عمل. أما متعددة العوامل فهي قيمة المخرجات ÷ القيمة الكلية لكل المدخلات، وكلاهما بالوحدة النقدية نفسها."
+    },
+    {
+     "en": "Percentage change = (new - old) / old x 100. Conditions: the same output definition, the same period, and constant prices when money is used, so that inflation does not look like improvement.",
+     "ar": "نسبة التغير = (الجديد - القديم) ÷ القديم × 100. الشروط: تعريف المخرجات نفسه، والفترة نفسها، وأسعار ثابتة عند استخدام النقود حتى لا يظهر التضخم كأنه تحسّن."
+    }
+   ],
+   "why": [
+    {
+     "en": "Productivity is a ratio, so it improves only if output grows faster than input. That is why it matters: with the same wages, land and machines, higher productivity means lower cost per unit or higher capacity without new investment.",
+     "ar": "الإنتاجية نسبة، فلا تتحسن إلا إذا نما الناتج أسرع من المدخلات. ولهذا تهم: فمع الأجور والأرض والآلات نفسها تعني الإنتاجية الأعلى تكلفة أقل للوحدة أو طاقة أكبر دون استثمار جديد."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Example data: a bakery makes 4800 loaves in a week. Labour is 320 hours at SAR 20 per hour. Ingredients cost SAR 2900 and energy SAR 700. Each loaf sells at SAR 2.50. Find labour productivity and multifactor productivity.",
+      "ar": "بيانات مثال: مخبز ينتج 4800 رغيف في الأسبوع. العمالة 320 ساعة بسعر 20 ريالاً للساعة، والمكونات 2900 ريال، والطاقة 700 ريال، وسعر الرغيف 2.50 ريال. أوجد إنتاجية العمل والإنتاجية متعددة العوامل."
+     },
+     "steps": [
+      {
+       "en": "Labour productivity = output / labour hours = $4800/320 = 15$ loaves per hour.",
+       "ar": "إنتاجية العمل = المخرجات ÷ ساعات العمل = $4800/320 = 15$ رغيفاً في الساعة."
+      },
+      {
+       "en": "Value of output = $4800 \\times 2.50 = 12000$ SAR.",
+       "ar": "قيمة المخرجات = $4800 \\times 2.50 = 12000$ ريال."
+      },
+      {
+       "en": "Labour cost = $320 \\times 20 = 6400$ SAR.",
+       "ar": "تكلفة العمالة = $320 \\times 20 = 6400$ ريال."
+      },
+      {
+       "en": "Total input = $6400 + 2900 + 700 = 10000$ SAR.",
+       "ar": "إجمالي المدخلات = $6400 + 2900 + 700 = 10000$ ريال."
+      },
+      {
+       "en": "Multifactor productivity = $12000/10000 = 1.2$ SAR of output per SAR of input.",
+       "ar": "الإنتاجية متعددة العوامل = $12000/10000 = 1.2$ ريال مخرجات لكل ريال مدخلات."
+      }
+     ],
+     "ans": {
+      "en": "15 loaves per labour hour; multifactor productivity 1.2.",
+      "ar": "15 رغيفاً لكل ساعة عمل؛ والإنتاجية متعددة العوامل 1.2."
+     }
+    },
+    {
+     "q": {
+      "en": "The bakery adopts a new oven loading method. Next week it makes 5400 loaves with 300 labour hours. What is the percentage change in labour productivity?",
+      "ar": "اعتمد المخبز طريقة جديدة لتحميل الفرن. في الأسبوع التالي أنتج 5400 رغيف بـ 300 ساعة عمل. ما نسبة التغير في إنتاجية العمل؟"
+     },
+     "steps": [
+      {
+       "en": "New productivity = $5400/300 = 18$ loaves per hour.",
+       "ar": "الإنتاجية الجديدة = $5400/300 = 18$ رغيفاً في الساعة."
+      },
+      {
+       "en": "Old productivity = 15 loaves per hour from the first example.",
+       "ar": "الإنتاجية القديمة = 15 رغيفاً في الساعة من المثال الأول."
+      },
+      {
+       "en": "Change = $(18-15)/15 = 0.20$.",
+       "ar": "التغير = $(18-15)/15 = 0.20$."
+      },
+      {
+       "en": "Output rose by only 12.5 percent ($5400/4800 = 1.125$), yet productivity rose by 20 percent because hours also fell.",
+       "ar": "ارتفع الناتج 12.5% فقط ($5400/4800 = 1.125$)، لكن الإنتاجية ارتفعت 20% لأن الساعات انخفضت أيضاً."
+      }
+     ],
+     "ans": {
+      "en": "Labour productivity rose by 20 percent.",
+      "ar": "ارتفعت إنتاجية العمل بنسبة 20%."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "\"Production went up, so productivity went up.\"",
+      "ar": "\"الإنتاج زاد إذن الإنتاجية زادت.\""
+     },
+     "cause": {
+      "en": "Students confuse volume with a ratio and forget the inputs.",
+      "ar": "يخلط الطلاب بين الحجم والنسبة وينسون المدخلات."
+     },
+     "right": {
+      "en": "Always divide by the input used. More output with even more input lowers productivity.",
+      "ar": "اقسم دائماً على المدخلات المستخدمة. فزيادة الناتج مع زيادة أكبر في المدخلات تخفض الإنتاجية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Dividing output value in this year's prices by input cost in last year's prices.",
+      "ar": "قسمة قيمة المخرجات بأسعار هذه السنة على تكلفة المدخلات بأسعار السنة الماضية."
+     },
+     "cause": {
+      "en": "The data come from different reports.",
+      "ar": "لأن البيانات تأتي من تقارير مختلفة."
+     },
+     "right": {
+      "en": "Convert both to the same base-year prices before comparing.",
+      "ar": "حوّل الاثنين إلى أسعار سنة أساس واحدة قبل المقارنة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Treating a service like a stored product and planning stock to meet demand.",
+      "ar": "التعامل مع الخدمة كمنتج مخزَّن والتخطيط لتغطية الطلب بمخزون."
+     },
+     "cause": {
+      "en": "The goods-based formulas feel familiar.",
+      "ar": "لأن قوانين السلع مألوفة."
+     },
+     "right": {
+      "en": "A service cannot be stored, so manage it with capacity, scheduling and appointments.",
+      "ar": "الخدمة لا تُخزَّن، فتُدار بالطاقة والجدولة والمواعيد."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Product and process design",
+    "ar": "تصميم المنتج والعملية"
+   },
+   "idea": [
+    {
+     "en": "The process type should match volume and variety. A project is a one-off job, such as building a plant. A job shop makes many different items in small numbers on general machines. A batch process makes groups of similar items. A line makes standard items in high volume. A continuous process runs without stopping, as in refining or water treatment.",
+     "ar": "يجب أن يناسب نوع العملية الحجم والتنوع. المشروع عمل لمرة واحدة مثل بناء مصنع. ورشة الطلبيات (Job Shop) تصنع أصنافاً متنوعة بكميات صغيرة على آلات عامة. الإنتاج الدفعي (Batch) يصنع مجموعات من أصناف متشابهة. خط الإنتاج (Line) يصنع أصنافاً نمطية بحجم كبير. والعملية المستمرة (Continuous) تعمل دون توقف كما في التكرير ومعالجة المياه."
+    },
+    {
+     "en": "The product-process matrix places these types on a diagonal from low volume and high variety to high volume and low variety. Services follow the same logic: a clinic with unique cases is like a job shop, a fast-food counter is like a line. In service design we also decide the degree of customer contact, the use of self-service and the front-office and back-office split.",
+     "ar": "تضع مصفوفة المنتج والعملية هذه الأنواع على قطر يمتد من حجم صغير وتنوع كبير إلى حجم كبير وتنوع قليل. وتتبع الخدمات المنطق نفسه: عيادة بحالات فريدة تشبه ورشة الطلبيات، ومنفذ وجبات سريعة يشبه الخط. وفي تصميم الخدمة نقرر درجة تماس العميل، والخدمة الذاتية، والفصل بين الواجهة الأمامية والخلفية."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Process cost is roughly linear: total cost = fixed cost F + variable cost v per unit x quantity Q. Compare processes by total cost at the expected volume. Two processes have equal cost at $Q^* = (F_2 - F_1)/(v_1 - v_2)$, where process 2 has the higher fixed cost and lower variable cost.",
+     "ar": "تكلفة العملية خطية تقريباً: التكلفة الكلية = التكلفة الثابتة F + التكلفة المتغيرة v للوحدة × الكمية Q. قارن العمليات بالتكلفة الكلية عند الحجم المتوقع. وتتساوى تكلفة عمليتين عند $Q^* = (F_2 - F_1)/(v_1 - v_2)$ حيث للعملية 2 تكلفة ثابتة أعلى وتكلفة متغيرة أقل."
+    },
+    {
+     "en": "Conditions: costs are linear, quality and service level are equal, and the volume forecast is reliable. Below $Q^*$ the lower-fixed-cost process wins; above it the higher-fixed-cost process wins.",
+     "ar": "الشروط: التكاليف خطية، والجودة ومستوى الخدمة متساويان، وتوقع الحجم موثوق. وتحت $Q^*$ تفوز العملية الأقل تكلفة ثابتة، وفوقها تفوز الأكثر تكلفة ثابتة."
+    }
+   ],
+   "why": [
+    {
+     "en": "Automation and special equipment replace variable cost (labour, set-ups) with fixed cost (machines). The fixed cost is spread over more units as volume grows, so unit cost falls. At low volume the spreading is too thin, and flexible general equipment is cheaper.",
+     "ar": "الأتمتة والمعدات المتخصصة تستبدل التكلفة المتغيرة (العمالة والتجهيزات) بتكلفة ثابتة (الآلات). ومع زيادة الحجم تتوزع التكلفة الثابتة على وحدات أكثر فتنخفض تكلفة الوحدة. وعند الحجم الصغير يكون التوزيع ضعيفاً فتكون المعدات العامة المرنة أرخص."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Example data: a job shop has F = SAR 200000 and v = SAR 90 per unit. A batch process has F = SAR 500000 and v = SAR 40 per unit. At what quantity are they equal, and which is cheaper at 6000 units and at 10000 units?",
+      "ar": "بيانات مثال: ورشة طلبيات تكلفتها الثابتة 200000 ريال والمتغيرة 90 ريالاً للوحدة. وعملية دفعية تكلفتها الثابتة 500000 ريال والمتغيرة 40 ريالاً للوحدة. عند أي كمية يتساويان، وأيهما أرخص عند 6000 وحدة وعند 10000 وحدة؟"
+     },
+     "steps": [
+      {
+       "en": "Set the totals equal: $200000 + 90Q = 500000 + 40Q$.",
+       "ar": "نساوي التكلفتين: $200000 + 90Q = 500000 + 40Q$."
+      },
+      {
+       "en": "Then $50Q = 300000$, so $Q^* = 6000$ units.",
+       "ar": "فيكون $50Q = 300000$ ومنه $Q^* = 6000$ وحدة."
+      },
+      {
+       "en": "Check at 6000: job shop $200000 + 540000 = 740000$ SAR; batch $500000 + 240000 = 740000$ SAR.",
+       "ar": "تحقق عند 6000: ورشة الطلبيات $200000 + 540000 = 740000$ ريال؛ والدفعي $500000 + 240000 = 740000$ ريال."
+      },
+      {
+       "en": "At 10000 units: job shop $1100000$ SAR, batch $900000$ SAR.",
+       "ar": "عند 10000 وحدة: ورشة الطلبيات 1100000 ريال، والدفعي 900000 ريال."
+      },
+      {
+       "en": "So below 6000 units choose the job shop; above 6000 choose batch.",
+       "ar": "إذن تحت 6000 وحدة نختار ورشة الطلبيات، وفوقها نختار الدفعي."
+      }
+     ],
+     "ans": {
+      "en": "Equal at 6000 units (SAR 740000); batch is cheaper at 10000 units (900000 against 1100000).",
+      "ar": "يتساويان عند 6000 وحدة (740000 ريال)؛ والدفعي أرخص عند 10000 وحدة (900000 مقابل 1100000)."
+     }
+    },
+    {
+     "q": {
+      "en": "Add a line process with F = SAR 1300000 and v = SAR 15 per unit to the example above. Which of the three processes is cheapest at 10000 units and at 40000 units, and where does the line overtake batch?",
+      "ar": "أضف عملية خط إنتاج تكلفتها الثابتة 1300000 ريال والمتغيرة 15 ريالاً للوحدة إلى المثال السابق. أي العمليات الثلاث أرخص عند 10000 وعند 40000 وحدة، وأين يتفوق الخط على الدفعي؟"
+     },
+     "steps": [
+      {
+       "en": "At 10000 units: job shop 1100000, batch 900000, line $1300000 + 150000 = 1450000$ SAR.",
+       "ar": "عند 10000 وحدة: الورشة 1100000، والدفعي 900000، والخط $1300000 + 150000 = 1450000$ ريال."
+      },
+      {
+       "en": "At 40000 units: job shop $200000 + 3600000 = 3800000$; batch $500000 + 1600000 = 2100000$; line $1300000 + 600000 = 1900000$ SAR.",
+       "ar": "عند 40000 وحدة: الورشة $200000 + 3600000 = 3800000$؛ والدفعي $500000 + 1600000 = 2100000$؛ والخط $1300000 + 600000 = 1900000$ ريال."
+      },
+      {
+       "en": "Batch against line: $500000 + 40Q = 1300000 + 15Q$, so $25Q = 800000$ and $Q = 32000$ units.",
+       "ar": "الدفعي مقابل الخط: $500000 + 40Q = 1300000 + 15Q$ فيكون $25Q = 800000$ و $Q = 32000$ وحدة."
+      },
+      {
+       "en": "Both cost SAR 1780000 at 32000 units; above that the line is cheaper.",
+       "ar": "يكلف كل منهما 1780000 ريال عند 32000 وحدة؛ وفوق ذلك يكون الخط أرخص."
+      }
+     ],
+     "ans": {
+      "en": "Batch is cheapest at 10000 units, the line at 40000; the line overtakes batch at 32000 units.",
+      "ar": "الدفعي أرخص عند 10000 وحدة، والخط أرخص عند 40000؛ ويتفوق الخط على الدفعي عند 32000 وحدة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "\"Choose the line, it is the most modern.\"",
+      "ar": "\"نختار الخط لأنه الأحدث.\""
+     },
+     "cause": {
+      "en": "Technology is mistaken for fit.",
+      "ar": "يُظنّ أن التقنية الأحدث هي الأنسب."
+     },
+     "right": {
+      "en": "Choose the process whose total cost is lowest at the real expected volume and variety.",
+      "ar": "اختر العملية الأقل تكلفة كلية عند الحجم والتنوع المتوقعين فعلاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $Q^* = (F_2 - F_1)/(v_2 - v_1)$ and getting a negative quantity.",
+      "ar": "استعمال $Q^* = (F_2 - F_1)/(v_2 - v_1)$ والحصول على كمية سالبة."
+     },
+     "cause": {
+      "en": "The order of subtraction is swapped in one of the two brackets.",
+      "ar": "يُعكس ترتيب الطرح في أحد القوسين."
+     },
+     "right": {
+      "en": "Put the higher-fixed-cost process second in both brackets, or just equate the two cost lines and solve.",
+      "ar": "ضع العملية الأعلى تكلفة ثابتة ثانية في القوسين، أو ساوِ خطّي التكلفة وحلّ المعادلة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Ignoring quality and flexibility when only cost is compared.",
+      "ar": "إهمال الجودة والمرونة عند مقارنة التكلفة فقط."
+     },
+     "cause": {
+      "en": "The break-even formula looks complete.",
+      "ar": "تبدو صيغة التعادل كاملة."
+     },
+     "right": {
+      "en": "The formula assumes equal quality and service; check the competitive priorities as well.",
+      "ar": "الصيغة تفترض جودة وخدمة متساويتين؛ فافحص الأولويات التنافسية أيضاً."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Process analysis: cycle time, bottleneck, utilisation and Little's law",
+    "ar": "تحليل العملية: زمن الدورة والاختناق والاستغلال وقانون ليتل"
+   },
+   "idea": [
+    {
+     "en": "Draw the process as a flow diagram: boxes for activities, arrows for the flow, and triangles or queues for waiting. Then ask which step limits the output. That step is the bottleneck: it has the lowest capacity, so the whole process cannot produce faster than it.",
+     "ar": "ارسم العملية كمخطط انسياب: مستطيلات للأنشطة وأسهم للتدفق ورموز للانتظار. ثم اسأل أي خطوة تحدّ الإنتاج. هذه الخطوة هي الاختناق (Bottleneck)، أي الأقل طاقة، ولا تستطيع العملية كلها أن تنتج أسرع منها."
+    },
+    {
+     "en": "Three times must not be confused: the processing time of one step, the cycle time of the whole process (time between two finished units), and the throughput time (how long one unit spends inside, from entry to exit).",
+     "ar": "ثلاثة أزمنة يجب ألا تختلط: زمن المعالجة لخطوة واحدة، وزمن دورة العملية كلها (الزمن بين خروج وحدتين مكتملتين)، وزمن التدفق (Throughput Time) أي المدة التي تقضيها الوحدة داخل العملية من الدخول إلى الخروج."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Capacity of a step = number of workers or machines / time per unit. Process capacity = the smallest step capacity, in a serial flow. Output rate = min(demand rate, process capacity). Cycle time = 1 / output rate.",
+     "ar": "طاقة الخطوة = عدد العمال أو الآلات ÷ زمن الوحدة. وطاقة العملية في التدفق المتسلسل = أصغر طاقة بين الخطوات. ومعدل الإخراج = الأقل بين معدل الطلب وطاقة العملية. وزمن الدورة = 1 ÷ معدل الإخراج."
+    },
+    {
+     "en": "Utilisation of a step = output rate / step capacity. Efficiency = actual output / effective capacity, where effective capacity allows for planned stops. Little's law: average inventory in the system L = arrival rate $\\lambda$ x average time in the system W. Conditions: a stable system in the long run, and the same time unit on both sides.",
+     "ar": "نسبة استغلال الخطوة = معدل الإخراج ÷ طاقة الخطوة. والكفاءة (Efficiency) = الإنتاج الفعلي ÷ الطاقة الفعالة التي تراعي التوقفات المخططة. وقانون ليتل (Little's law): متوسط عدد الوحدات في النظام L = معدل الوصول $\\lambda$ × متوسط الزمن في النظام W. الشروط: نظام مستقر على المدى الطويل، ووحدة زمن واحدة في الطرفين."
+    }
+   ],
+   "why": [
+    {
+     "en": "In a chain, the slowest link sets the pace; speeding up any other step only builds a pile of waiting work in front of the bottleneck. Little's law is a counting argument: if units arrive at rate $\\lambda$ and each stays W, then at any moment about $\\lambda W$ units are inside.",
+     "ar": "في السلسلة تحدد الحلقة الأبطأ الإيقاع؛ وتسريع أي خطوة أخرى لا يصنع إلا كومة عمل منتظر أمام الاختناق. وقانون ليتل حجة عدّ بسيطة: إذا وصلت الوحدات بمعدل $\\lambda$ وبقيت كل منها W، فهناك لحظياً نحو $\\lambda W$ وحدة داخل النظام."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Example data: a workshop makes a part in three serial steps with one worker each: cutting 4 min, assembly 6 min, packing 5 min per part. Demand is higher than capacity. Find the bottleneck, process capacity, utilisation of each step and the throughput time without waiting.",
+      "ar": "بيانات مثال: ورشة تصنع قطعة في ثلاث خطوات متسلسلة بعامل واحد لكل خطوة: القص 4 دقائق، والتجميع 6 دقائق، والتعبئة 5 دقائق للقطعة. والطلب أعلى من الطاقة. أوجد الاختناق وطاقة العملية ونسبة استغلال كل خطوة وزمن التدفق دون انتظار."
+     },
+     "steps": [
+      {
+       "en": "Step capacities: cutting $60/4 = 15$, assembly $60/6 = 10$, packing $60/5 = 12$ parts per hour.",
+       "ar": "طاقات الخطوات: القص $60/4 = 15$، والتجميع $60/6 = 10$، والتعبئة $60/5 = 12$ قطعة في الساعة."
+      },
+      {
+       "en": "The smallest is assembly, so it is the bottleneck and process capacity is 10 parts per hour.",
+       "ar": "الأصغر هي التجميع، فهو الاختناق وطاقة العملية 10 قطع في الساعة."
+      },
+      {
+       "en": "Output is 10 per hour, so cycle time is $60/10 = 6$ minutes.",
+       "ar": "الإخراج 10 في الساعة، فزمن الدورة $60/10 = 6$ دقائق."
+      },
+      {
+       "en": "Utilisation: cutting $10/15 = 66.7\\%$, assembly $100\\%$, packing $10/12 = 83.3\\%$.",
+       "ar": "نسب الاستغلال: القص $10/15 = 66.7\\%$، والتجميع $100\\%$، والتعبئة $10/12 = 83.3\\%$."
+      },
+      {
+       "en": "Throughput time with no waiting = $4 + 6 + 5 = 15$ minutes.",
+       "ar": "زمن التدفق دون انتظار = $4 + 6 + 5 = 15$ دقيقة."
+      }
+     ],
+     "ans": {
+      "en": "Bottleneck: assembly; capacity 10 parts/h; utilisation 66.7%, 100%, 83.3%; throughput time 15 min.",
+      "ar": "الاختناق: التجميع؛ الطاقة 10 قطع/ساعة؛ الاستغلال 66.7% و100% و83.3%؛ زمن التدفق 15 دقيقة."
+     }
+    },
+    {
+     "q": {
+      "en": "The workshop adds a second assembly worker working in parallel on the same task. What is the new process capacity, the new bottleneck and the percentage gain?",
+      "ar": "أضافت الورشة عاملاً ثانياً للتجميع يعمل بالتوازي في المهمة نفسها. ما الطاقة الجديدة والاختناق الجديد ونسبة الزيادة؟"
+     },
+     "steps": [
+      {
+       "en": "Assembly capacity doubles: $2 \\times 10 = 20$ parts per hour.",
+       "ar": "تتضاعف طاقة التجميع: $2 \\times 10 = 20$ قطعة في الساعة."
+      },
+      {
+       "en": "Capacities are now cutting 15, assembly 20, packing 12 per hour.",
+       "ar": "الطاقات الآن: القص 15 والتجميع 20 والتعبئة 12 في الساعة."
+      },
+      {
+       "en": "The minimum is packing, so it becomes the bottleneck at 12 parts per hour.",
+       "ar": "الأصغر هي التعبئة، فتصبح الاختناق بطاقة 12 قطعة في الساعة."
+      },
+      {
+       "en": "Gain = $(12 - 10)/10 = 20\\%$, not 100 percent.",
+       "ar": "الزيادة = $(12 - 10)/10 = 20\\%$ وليست 100%."
+      },
+      {
+       "en": "The bottleneck moved; the next improvement must target packing.",
+       "ar": "انتقل الاختناق؛ فالتحسين التالي يجب أن يستهدف التعبئة."
+      }
+     ],
+     "ans": {
+      "en": "New capacity 12 parts/h; new bottleneck packing; gain 20%.",
+      "ar": "الطاقة الجديدة 12 قطعة/ساعة؛ الاختناق الجديد التعبئة؛ الزيادة 20%."
+     }
+    },
+    {
+     "q": {
+      "en": "Example data: a service centre receives 30 cars per hour on average, and a car stays 0.4 hour in the centre. How many cars are inside on average? Separately: a line holds 90 units of work in process and ships 15 units per hour. How long does a unit stay?",
+      "ar": "بيانات مثال: مركز خدمة يستقبل في المتوسط 30 سيارة في الساعة، وتبقى السيارة 0.4 ساعة داخله. كم سيارة داخله في المتوسط؟ وفي حالة أخرى: خط يحمل 90 وحدة تحت التشغيل ويشحن 15 وحدة في الساعة. كم تبقى الوحدة؟"
+     },
+     "steps": [
+      {
+       "en": "Little's law gives $L = \\lambda W = 30 \\times 0.4 = 12$ cars.",
+       "ar": "قانون ليتل يعطي $L = \\lambda W = 30 \\times 0.4 = 12$ سيارة."
+      },
+      {
+       "en": "For the line, throughput 15 per hour is the rate through the system.",
+       "ar": "في الخط معدل التدفق 15 في الساعة هو المعدل عبر النظام."
+      },
+      {
+       "en": "$W = L/\\lambda = 90/15 = 6$ hours.",
+       "ar": "$W = L/\\lambda = 90/15 = 6$ ساعات."
+      },
+      {
+       "en": "Check units: cars per hour times hours gives cars; units divided by units per hour gives hours.",
+       "ar": "تحقق من الوحدات: سيارات/ساعة × ساعات = سيارات؛ ووحدات ÷ وحدات/ساعة = ساعات."
+      }
+     ],
+     "ans": {
+      "en": "12 cars inside on average; a unit stays 6 hours.",
+      "ar": "12 سيارة داخل المركز في المتوسط؛ وتبقى الوحدة 6 ساعات."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Adding the step capacities of a serial process (15 + 10 + 12).",
+      "ar": "جمع طاقات خطوات العملية المتسلسلة (15 + 10 + 12)."
+     },
+     "cause": {
+      "en": "Parallel and serial arrangements are mixed up.",
+      "ar": "يُخلط بين الترتيب المتوازي والمتسلسل."
+     },
+     "right": {
+      "en": "In series take the minimum; add capacities only for identical stations working in parallel.",
+      "ar": "في التسلسل نأخذ الأصغر؛ ونجمع الطاقات فقط لمحطات متماثلة تعمل بالتوازي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Saying utilisation and efficiency are the same number.",
+      "ar": "القول إن الاستغلال والكفاءة رقم واحد."
+     },
+     "cause": {
+      "en": "Both are percentages of a capacity.",
+      "ar": "كلاهما نسبة من طاقة."
+     },
+     "right": {
+      "en": "Utilisation divides by design or step capacity; efficiency divides by effective capacity. State which one you use, because textbooks differ.",
+      "ar": "الاستغلال يقسم على الطاقة التصميمية أو طاقة الخطوة، والكفاءة تقسم على الطاقة الفعالة. اذكر أيهما تستخدم لأن الكتب تختلف."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using Little's law with minutes on one side and hours on the other.",
+      "ar": "استعمال قانون ليتل بدقائق في طرف وساعات في الآخر."
+     },
+     "cause": {
+      "en": "The units are not written beside the numbers.",
+      "ar": "لا تُكتب الوحدات بجانب الأرقام."
+     },
+     "right": {
+      "en": "Convert first so that rate and time use the same unit.",
+      "ar": "حوّل أولاً بحيث يستعمل المعدل والزمن وحدة واحدة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Capacity planning and facility location",
+    "ar": "تخطيط الطاقة الإنتاجية واختيار الموقع"
+   },
+   "idea": [
+    {
+     "en": "Capacity is the most output a system can produce in a period. Plans keep a capacity cushion: planned capacity above expected demand, to absorb surprises. Too small a cushion means lost sales; too large means idle, costly equipment.",
+     "ar": "الطاقة الإنتاجية (Capacity) هي أكبر ناتج يستطيع النظام تحقيقه في فترة معينة. وتحتفظ الخطط بهامش طاقة (Capacity Cushion) أي طاقة مخططة فوق الطلب المتوقع لاستيعاب المفاجآت. والهامش الصغير جداً يعني مبيعات ضائعة، والكبير جداً يعني معدات معطلة مكلفة."
+    },
+    {
+     "en": "Location decisions weigh costs and other factors. Three standard tools: break-even analysis for measurable costs, the weighted factor rating for mixed qualitative and quantitative factors, and the centre of gravity method for a single facility serving several points with known coordinates and loads.",
+     "ar": "تزن قرارات الموقع التكاليف وعوامل أخرى. وهناك ثلاث أدوات معيارية: تحليل التعادل للتكاليف القابلة للقياس، وتقييم العوامل المرجّحة للعوامل الكمية والنوعية معاً، وطريقة مركز الثقل لمنشأة واحدة تخدم نقاطاً عدة معلومة الإحداثيات والأحمال."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Machines needed = required hours / (hours per machine x target utilisation), rounded up. Capacity cushion = 100% - average utilisation. Location break-even: for each site, total cost = F + vQ; the best site is the lowest line at the expected volume, and sites tie where their lines cross.",
+     "ar": "عدد الآلات = الساعات المطلوبة ÷ (ساعات الآلة × نسبة الاستغلال المستهدفة) مع التقريب للأعلى. وهامش الطاقة = 100% - متوسط الاستغلال. وفي تعادل المواقع: التكلفة الكلية لكل موقع = F + vQ، وأفضل موقع هو الأدنى عند الحجم المتوقع، وتتساوى المواقع عند تقاطع خطوطها."
+    },
+    {
+     "en": "Weighted factor score = sum of (weight x score), with weights adding to 1. Centre of gravity: $\\bar{x} = \\sum x_i w_i / \\sum w_i$ and $\\bar{y} = \\sum y_i w_i / \\sum w_i$, where $w_i$ is the load (trips or volume) of point i and $(x_i, y_i)$ its coordinates. Its result is a starting point; the real site must be feasible and reachable.",
+     "ar": "درجة العوامل المرجّحة = مجموع (الوزن × الدرجة) مع مجموع أوزان 1. ومركز الثقل: $\\bar{x} = \\sum x_i w_i / \\sum w_i$ و $\\bar{y} = \\sum y_i w_i / \\sum w_i$ حيث $w_i$ حمل النقطة i (رحلات أو حجم) و $(x_i, y_i)$ إحداثياتها. والناتج نقطة بداية فقط، ويجب أن يكون الموقع الفعلي ممكناً ويمكن الوصول إليه."
+    }
+   ],
+   "why": [
+    {
+     "en": "The break-even idea is the same as in process choice: fixed costs buy a lower variable cost, so a costly site wins only at high volume. The centre of gravity is a weighted average position: a heavy point pulls the answer toward itself, just as a heavy weight moves the balance point of a beam.",
+     "ar": "فكرة التعادل هي نفسها في اختيار العملية: التكلفة الثابتة تشتري تكلفة متغيرة أقل، فلا يفوز الموقع المكلف إلا عند الحجم العالي. ومركز الثقل موضع متوسط مرجّح: فالنقطة الثقيلة تسحب الناتج نحوها كما يزيح الثقل الكبير نقطة اتزان العارضة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Example data: a plant must make 120000 units per year, 3 minutes per unit. A machine runs 2000 hours per year, and the target utilisation is 80%. How many machines are needed, and what is the actual cushion?",
+      "ar": "بيانات مثال: مصنع يجب أن ينتج 120000 وحدة سنوياً بزمن 3 دقائق للوحدة. تعمل الآلة 2000 ساعة في السنة، ونسبة الاستغلال المستهدفة 80%. كم آلة نحتاج، وما الهامش الفعلي؟"
+     },
+     "steps": [
+      {
+       "en": "Required hours = $120000 \\times 3/60 = 6000$ hours.",
+       "ar": "الساعات المطلوبة = $120000 \\times 3/60 = 6000$ ساعة."
+      },
+      {
+       "en": "Usable hours per machine = $2000 \\times 0.80 = 1600$.",
+       "ar": "الساعات المفيدة للآلة = $2000 \\times 0.80 = 1600$."
+      },
+      {
+       "en": "Machines = $6000/1600 = 3.75$, rounded up to 4.",
+       "ar": "الآلات = $6000/1600 = 3.75$ ثم نقرّب للأعلى إلى 4."
+      },
+      {
+       "en": "Actual utilisation = $6000/(4 \\times 2000) = 75\\%$, so the cushion is 25%.",
+       "ar": "الاستغلال الفعلي = $6000/(4 \\times 2000) = 75\\%$ فيكون الهامش 25%."
+      }
+     ],
+     "ans": {
+      "en": "4 machines; actual utilisation 75%, cushion 25%.",
+      "ar": "4 آلات؛ الاستغلال الفعلي 75% والهامش 25%."
+     }
+    },
+    {
+     "q": {
+      "en": "Example data: three sites. A: F = SAR 300000, v = SAR 12 per unit. B: F = SAR 450000, v = SAR 8. C: F = SAR 700000, v = SAR 5. Which site is best for volumes 30000, 60000 and 100000 units, and where do the lines cross?",
+      "ar": "بيانات مثال: ثلاثة مواقع. أ: ثابت 300000 ريال ومتغير 12 ريالاً للوحدة. ب: ثابت 450000 ريال ومتغير 8. ج: ثابت 700000 ريال ومتغير 5. أي موقع أفضل عند 30000 و60000 و100000 وحدة، وأين تتقاطع الخطوط؟"
+     },
+     "steps": [
+      {
+       "en": "A against B: $300000 + 12Q = 450000 + 8Q$, so $Q = 37500$ units.",
+       "ar": "أ مقابل ب: $300000 + 12Q = 450000 + 8Q$ فيكون $Q = 37500$ وحدة."
+      },
+      {
+       "en": "B against C: $450000 + 8Q = 700000 + 5Q$, so $Q = 83333$ units (rounded).",
+       "ar": "ب مقابل ج: $450000 + 8Q = 700000 + 5Q$ فيكون $Q = 83333$ وحدة (تقريباً)."
+      },
+      {
+       "en": "At 30000: A = 660000, B = 690000, C = 850000, so A is best.",
+       "ar": "عند 30000: أ = 660000 وب = 690000 وج = 850000، فأ الأفضل."
+      },
+      {
+       "en": "At 60000: A = 1020000, B = 930000, C = 1000000, so B is best.",
+       "ar": "عند 60000: أ = 1020000 وب = 930000 وج = 1000000، فب الأفضل."
+      },
+      {
+       "en": "At 100000: A = 1500000, B = 1250000, C = 1200000, so C is best.",
+       "ar": "عند 100000: أ = 1500000 وب = 1250000 وج = 1200000، فج الأفضل."
+      },
+      {
+       "en": "A against C cross at 57143 units, but B is lower there, so that crossing does not matter.",
+       "ar": "يتقاطع أ وج عند 57143 وحدة لكن ب أدنى هناك، فلا أهمية لهذا التقاطع."
+      }
+     ],
+     "ans": {
+      "en": "A below 37500 units, B from 37500 to about 83333, C above that. Amounts in SAR per year.",
+      "ar": "أ تحت 37500 وحدة، وب من 37500 إلى نحو 83333، وج فوق ذلك. والمبالغ بالريال سنوياً."
+     }
+    },
+    {
+     "q": {
+      "en": "Example data: a depot serves three shops with weekly loads: shop 1 at (10, 40) km needs 30 pallets, shop 2 at (30, 20) needs 50, shop 3 at (50, 60) needs 20. Find the centre of gravity.",
+      "ar": "بيانات مثال: مستودع يخدم ثلاثة متاجر بأحمال أسبوعية: المتجر 1 عند (10، 40) كم يحتاج 30 منصّة، والمتجر 2 عند (30، 20) يحتاج 50، والمتجر 3 عند (50، 60) يحتاج 20. أوجد مركز الثقل."
+     },
+     "steps": [
+      {
+       "en": "Total load = $30 + 50 + 20 = 100$ pallets.",
+       "ar": "الحمل الكلي = $30 + 50 + 20 = 100$ منصّة."
+      },
+      {
+       "en": "Weighted sum of x: $\\sum x_i w_i = 10(30) + 30(50) + 50(20) = 300 + 1500 + 1000 = 2800$.",
+       "ar": "مجموع الإحداثي x مضروباً في الأحمال: $\\sum x_i w_i = 10(30) + 30(50) + 50(20) = 300 + 1500 + 1000 = 2800$."
+      },
+      {
+       "en": "Weighted sum of y: $\\sum y_i w_i = 40(30) + 20(50) + 60(20) = 1200 + 1000 + 1200 = 3400$.",
+       "ar": "مجموع الإحداثي y مضروباً في الأحمال: $\\sum y_i w_i = 40(30) + 20(50) + 60(20) = 1200 + 1000 + 1200 = 3400$."
+      },
+      {
+       "en": "$\\bar{x} = 2800/100 = 28$ km and $\\bar{y} = 3400/100 = 34$ km.",
+       "ar": "$\\bar{x} = 2800/100 = 28$ كم و $\\bar{y} = 3400/100 = 34$ كم."
+      }
+     ],
+     "ans": {
+      "en": "Centre of gravity at (28, 34) km.",
+      "ar": "مركز الثقل عند (28، 34) كم."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Rounding 3.75 machines down to 3.",
+      "ar": "تقريب 3.75 آلة إلى 3."
+     },
+     "cause": {
+      "en": "Students round to the nearest integer as in arithmetic.",
+      "ar": "يقرّب الطلاب لأقرب عدد صحيح كما في الحساب."
+     },
+     "right": {
+      "en": "Capacity must cover demand, so round up. Three machines give only 80% of the need at 100% utilisation of the target hours.",
+      "ar": "الطاقة يجب أن تغطي الطلب فنقرّب للأعلى. فثلاث آلات لا تغطي إلا 80% من المطلوب عند الاستغلال المستهدف."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using break-even results for the cheapest site while ignoring that the volume is uncertain.",
+      "ar": "اعتماد نتائج التعادل لاختيار أرخص موقع مع إهمال عدم تأكد الحجم."
+     },
+     "cause": {
+      "en": "The curves look exact.",
+      "ar": "تبدو المنحنيات دقيقة."
+     },
+     "right": {
+      "en": "Check the decision for the low and high volume forecasts as well.",
+      "ar": "افحص القرار عند توقع الحجم المنخفض والمرتفع أيضاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Averaging the coordinates without weights in the centre of gravity.",
+      "ar": "أخذ متوسط الإحداثيات دون أوزان في مركز الثقل."
+     },
+     "cause": {
+      "en": "The weights seem a detail.",
+      "ar": "تبدو الأوزان تفصيلاً."
+     },
+     "right": {
+      "en": "Multiply each coordinate by its load and divide by the total load.",
+      "ar": "اضرب كل إحداثي في حمله واقسم على الحمل الكلي."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Layout and line balancing",
+    "ar": "التخطيط الداخلي وموازنة خط الإنتاج"
+   },
+   "idea": [
+    {
+     "en": "Layout is the physical arrangement of work areas. A product layout puts resources in the order of the steps for one standard product, as in an assembly line: high volume, low unit cost, little flexibility. A process layout groups similar machines in departments, as in a job shop or hospital wards: flexible, but with more movement and waiting.",
+     "ar": "التخطيط الداخلي (Layout) هو الترتيب المادي لمناطق العمل. يرتب التخطيط حسب المنتج (Product Layout) الموارد بحسب خطوات منتج نمطي واحد كما في خط التجميع: حجم كبير وتكلفة وحدة منخفضة ومرونة قليلة. ويجمع التخطيط حسب العملية (Process Layout) الآلات المتشابهة في أقسام كما في ورش الطلبيات وأجنحة المستشفى: مرونة أكبر لكن حركة وانتظار أكثر."
+    },
+    {
+     "en": "Line balancing assigns the tasks of an assembly line to workstations so that each station has about the same work, no task is split, and every task comes after its predecessors.",
+     "ar": "وموازنة الخط (Line Balancing) توزّع مهام خط التجميع على محطات العمل بحيث يكون لكل محطة عمل متقارب، فلا تُجزّأ مهمة، وتأتي كل مهمة بعد المهام السابقة لها."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Cycle time CT = available time per period / required output per period. Minimum stations $N_{min} = \\lceil \\sum t / CT \\rceil$, where $\\sum t$ is the total task time. Efficiency = $\\sum t / (N \\times CT)$, and idle time = $N \\times CT - \\sum t$.",
+     "ar": "زمن الدورة CT = الزمن المتاح في الفترة ÷ الناتج المطلوب في الفترة. والحد الأدنى للمحطات $N_{min} = \\lceil \\sum t / CT \\rceil$ حيث $\\sum t$ مجموع أزمنة المهام. والكفاءة = $\\sum t / (N \\times CT)$ والزمن الضائع = $N \\times CT - \\sum t$."
+    },
+    {
+     "en": "Heuristic: open a station; among tasks whose predecessors are done and whose time fits in the remaining time, add the one with the longest time; when none fits, open the next station. Conditions: deterministic times, no task longer than CT, no splitting. The heuristic gives a good answer, not always the best.",
+     "ar": "الأسلوب الإرشادي: افتح محطة؛ ومن المهام التي أُنجزت سوابقها ويتسع لها الزمن المتبقي أضف الأطول زمناً؛ وعندما لا تتسع مهمة افتح المحطة التالية. الشروط: أزمنة محددة، ولا مهمة أطول من CT، ولا تجزئة للمهام. وهذه الطريقة تعطي حلاً جيداً وليس دائماً الأفضل."
+    }
+   ],
+   "why": [
+    {
+     "en": "The line moves at the pace of its slowest station, which is the cycle time. Demand fixes the pace needed, so CT is available time divided by demand. Total work divided by CT is the least number of stations that could hold the work; precedence and indivisible tasks usually force a few more.",
+     "ar": "يتحرك الخط بإيقاع أبطأ محطة وهو زمن الدورة. والطلب يحدد الإيقاع المطلوب، فـ CT هو الزمن المتاح مقسوماً على الطلب. والعمل الكلي مقسوماً على CT هو أقل عدد من المحطات يتسع للعمل؛ لكن ترتيب السوابق وعدم تجزئة المهام يفرضان غالباً محطات أكثر قليلاً."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Example data: 450 minutes are available per day and demand is 300 units per day. Tasks with times in minutes and predecessors: A 0.7 (none), B 0.5 (A), C 0.6 (A), D 0.4 (B), E 0.8 (C), F 0.5 (D, E), G 0.9 (F), H 0.6 (G). Find CT, the minimum stations, a balance and its efficiency.",
+      "ar": "بيانات مثال: الزمن المتاح 450 دقيقة يومياً والطلب 300 وحدة يومياً. المهام وأزمنتها بالدقائق وسوابقها: A 0.7 (لا شيء)، B 0.5 (A)، C 0.6 (A)، D 0.4 (B)، E 0.8 (C)، F 0.5 (D، E)، G 0.9 (F)، H 0.6 (G). أوجد CT والحد الأدنى للمحطات وموازنة وكفاءتها."
+     },
+     "steps": [
+      {
+       "en": "$CT = 450/300 = 1.5$ minutes. Total time $\\sum t = 5.0$ minutes.",
+       "ar": "$CT = 450/300 = 1.5$ دقيقة. ومجموع الأزمنة $\\sum t = 5.0$ دقائق."
+      },
+      {
+       "en": "$N_{min} = \\lceil 5.0/1.5 \\rceil = \\lceil 3.33 \\rceil = 4$ stations.",
+       "ar": "$N_{min} = \\lceil 5.0/1.5 \\rceil = \\lceil 3.33 \\rceil = 4$ محطات."
+      },
+      {
+       "en": "Station 1: A (0.7), then C (0.6) since C is longer than B; total 1.3.",
+       "ar": "المحطة 1: A (0.7) ثم C (0.6) لأنها أطول من B؛ المجموع 1.3."
+      },
+      {
+       "en": "Station 2: E (0.8) is available and longest, then B (0.5); total 1.3.",
+       "ar": "المحطة 2: E (0.8) متاحة وهي الأطول ثم B (0.5)؛ المجموع 1.3."
+      },
+      {
+       "en": "Station 3: D (0.4), then F (0.5); total 0.9. G (0.9) does not fit in the remaining 0.6.",
+       "ar": "المحطة 3: D (0.4) ثم F (0.5)؛ المجموع 0.9. ولا تتسع G (0.9) في المتبقي 0.6."
+      },
+      {
+       "en": "Station 4: G (0.9) and H (0.6); total 1.5.",
+       "ar": "المحطة 4: G (0.9) وH (0.6)؛ المجموع 1.5."
+      },
+      {
+       "en": "Efficiency = $5.0/(4 \\times 1.5) = 83.3\\%$; idle time is 1.0 minute per unit.",
+       "ar": "الكفاءة = $5.0/(4 \\times 1.5) = 83.3\\%$ والزمن الضائع 1.0 دقيقة لكل وحدة."
+      }
+     ],
+     "ans": {
+      "en": "CT 1.5 min; 4 stations: {A,C}, {E,B}, {D,F}, {G,H}; efficiency 83.3%.",
+      "ar": "CT = 1.5 دقيقة؛ 4 محطات: {A,C} و{E,B} و{D,F} و{G,H}؛ الكفاءة 83.3%."
+     }
+    },
+    {
+     "q": {
+      "en": "Same tasks, but demand rises to 450 units per day. What happens to CT, the lower bound on stations, and the balance from the same heuristic?",
+      "ar": "المهام نفسها، لكن الطلب ارتفع إلى 450 وحدة يومياً. ماذا يحدث لـ CT والحد الأدنى للمحطات والموازنة بالأسلوب نفسه؟"
+     },
+     "steps": [
+      {
+       "en": "$CT = 450/450 = 1.0$ minute; the longest task is 0.9, so a balance is still possible.",
+       "ar": "$CT = 450/450 = 1.0$ دقيقة؛ وأطول مهمة 0.9 فالموازنة ممكنة."
+      },
+      {
+       "en": "Lower bound: $\\lceil 5.0/1.0 \\rceil = 5$ stations.",
+       "ar": "الحد الأدنى: $\\lceil 5.0/1.0 \\rceil = 5$ محطات."
+      },
+      {
+       "en": "The heuristic gives {A}, {C}, {E}, {B,D}, {F}, {G}, {H}: seven stations.",
+       "ar": "يعطي الأسلوب {A} و{C} و{E} و{B,D} و{F} و{G} و{H}: سبع محطات."
+      },
+      {
+       "en": "Efficiency = $5.0/(7 \\times 1.0) = 71.4\\%$.",
+       "ar": "الكفاءة = $5.0/(7 \\times 1.0) = 71.4\\%$."
+      },
+      {
+       "en": "Reason: five tasks (A, C, E, G, H) are each longer than 0.5, so no two share a station, and the precedence chain keeps the small tasks from filling the gaps.",
+       "ar": "السبب: خمس مهام (A وC وE وG وH) أطول من 0.5 فلا تشترك اثنتان في محطة، وسلسلة السوابق تمنع المهام الصغيرة من ملء الفراغات."
+      }
+     ],
+     "ans": {
+      "en": "CT 1.0 min; lower bound 5; this heuristic uses 7 stations at 71.4% efficiency.",
+      "ar": "CT = 1.0 دقيقة؛ الحد الأدنى 5؛ وهذا الأسلوب يستعمل 7 محطات بكفاءة 71.4%."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Choosing a cycle time shorter than the longest task.",
+      "ar": "اختيار زمن دورة أقل من أطول مهمة."
+     },
+     "cause": {
+      "en": "CT is computed from demand without checking the tasks.",
+      "ar": "يُحسب CT من الطلب دون فحص المهام."
+     },
+     "right": {
+      "en": "CT must be at least the longest task time, otherwise split the task or add parallel stations.",
+      "ar": "يجب ألا يقل CT عن أطول مهمة، وإلا جزّئ المهمة أو أضف محطات متوازية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Rounding the minimum number of stations down.",
+      "ar": "تقريب الحد الأدنى للمحطات للأسفل."
+     },
+     "cause": {
+      "en": "3.33 looks close to 3.",
+      "ar": "يبدو 3.33 قريباً من 3."
+     },
+     "right": {
+      "en": "Always round up, since a fraction of a station is not possible.",
+      "ar": "قرّب دائماً للأعلى فلا وجود لجزء من محطة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Placing a task before its predecessor because it fits the time.",
+      "ar": "وضع مهمة قبل سابقتها لأنها تتسع زمنياً."
+     },
+     "cause": {
+      "en": "Time fit is checked but the precedence diagram is not.",
+      "ar": "يُفحص الزمن ولا يُفحص مخطط السوابق."
+     },
+     "right": {
+      "en": "A task is eligible only when all its predecessors are already assigned.",
+      "ar": "لا تكون المهمة مؤهلة إلا بعد إسناد كل سوابقها."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Forecasting",
+    "ar": "التنبؤ بالطلب"
+   },
+   "idea": [
+    {
+     "en": "A forecast is an estimate of future demand. Qualitative methods use judgement: expert opinion, the Delphi method, sales-force opinion, customer surveys. They suit new products with no history. Quantitative methods use numbers: time-series methods project the past (moving average, smoothing, trend, seasonality), and causal methods relate demand to other variables such as price.",
+     "ar": "التنبؤ (Forecasting) تقدير للطلب المستقبلي. الطرق النوعية تعتمد على الحكم الشخصي: رأي الخبراء وأسلوب دلفي ورأي قوة البيع واستطلاع العملاء، وتناسب المنتجات الجديدة التي لا تاريخ لها. والطرق الكمية تعتمد على الأرقام: السلاسل الزمنية تمدّد الماضي (المتوسط المتحرك والتمهيد والاتجاه والموسمية)، والسببية تربط الطلب بمتغيرات أخرى كالسعر."
+    },
+    {
+     "en": "Demand has four parts: level, trend, seasonality and random noise. A method should follow the first three and ignore the noise. No forecast is exact, so we always measure its error.",
+     "ar": "للطلب أربعة مكونات: المستوى والاتجاه والموسمية والتشويش العشوائي. وعلى الطريقة أن تتبع الثلاثة الأولى وتتجاهل التشويش. ولا يوجد تنبؤ دقيق تماماً، لذلك نقيس خطأه دائماً."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Moving average of n periods: $F_{t+1} = (D_t + D_{t-1} + \\dots + D_{t-n+1})/n$. Weighted moving average: weights add to 1, the largest on the latest period. Exponential smoothing: $F_{t+1} = \\alpha D_t + (1-\\alpha)F_t$ with $0 < \\alpha < 1$; a common start is $F_1 = D_1$.",
+     "ar": "المتوسط المتحرك لـ n فترة: $F_{t+1} = (D_t + D_{t-1} + \\dots + D_{t-n+1})/n$. والمتوسط المتحرك المرجّح: أوزان مجموعها 1 والأكبر للفترة الأحدث. والتمهيد الأسي: $F_{t+1} = \\alpha D_t + (1-\\alpha)F_t$ حيث $0 < \\alpha < 1$، وبداية شائعة هي $F_1 = D_1$."
+    },
+    {
+     "en": "Trend by least squares: $y = a + bx$ with $b = \\sum (x-\\bar{x})(y-\\bar{y}) / \\sum (x-\\bar{x})^2$ and $a = \\bar{y} - b\\bar{x}$. Seasonal index = average of that season / overall average. Error $e_t = D_t - F_t$; MAD = mean of $|e|$; MSE = mean of $e^2$; MAPE = mean of $|e|/D \\times 100$; bias = mean of $e$.",
+     "ar": "الاتجاه بالمربعات الصغرى: $y = a + bx$ حيث $b = \\sum (x-\\bar{x})(y-\\bar{y}) / \\sum (x-\\bar{x})^2$ و $a = \\bar{y} - b\\bar{x}$. والمعامل الموسمي = متوسط ذلك الموسم ÷ المتوسط العام. والخطأ $e_t = D_t - F_t$؛ و MAD متوسط $|e|$؛ و MSE متوسط $e^2$؛ و MAPE متوسط $|e|/D \\times 100$؛ والانحياز متوسط $e$."
+    },
+    {
+     "en": "Tracking signal = running sum of errors / MAD. A common alarm limit is about plus or minus 4; some firms use other limits. Conditions: moving averages and simple smoothing assume no strong trend or season; they lag behind a trend.",
+     "ar": "إشارة التتبع = المجموع التراكمي للأخطاء ÷ MAD. وحد الإنذار الشائع نحو ±4، وبعض الشركات تستعمل حدوداً أخرى. الشروط: المتوسطات المتحركة والتمهيد البسيط تفترض غياب اتجاه أو موسمية قوية، وتتأخر عن الاتجاه."
+    }
+   ],
+   "why": [
+    {
+     "en": "Averaging cancels random noise, but a long average reacts slowly; a large $\\alpha$ reacts quickly but copies the noise. Exponential smoothing is a weighted average whose weights fall by the factor $(1-\\alpha)$ for each older period. MAD and MSE measure size; the signed sum of errors, which feeds the tracking signal, shows bias.",
+     "ar": "المتوسط يلغي التشويش العشوائي، لكن المتوسط الطويل بطيء الاستجابة، و$\\alpha$ الكبيرة سريعة الاستجابة لكنها تنقل التشويش. والتمهيد الأسي متوسط مرجّح تتناقص أوزانه بالعامل $(1-\\alpha)$ لكل فترة أقدم. ويقيس MAD وMSE حجم الخطأ، أما مجموع الأخطاء بإشارتها الذي تقوم عليه إشارة التتبع فيكشف الانحياز."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Example data: weekly demand for eight weeks is 120, 132, 128, 141, 138, 150, 147, 159 units. Forecast week 9 by a 3-week moving average, by a weighted moving average with weights 0.5, 0.3, 0.2 (latest first), and by exponential smoothing with $\\alpha = 0.3$ and $F_1 = 120$.",
+      "ar": "بيانات مثال: الطلب الأسبوعي لثمانية أسابيع هو 120, 132, 128, 141, 138, 150, 147, 159 وحدة. تنبأ بالأسبوع 9 بمتوسط متحرك لثلاثة أسابيع، وبمتوسط متحرك مرجّح بأوزان 0.5 و0.3 و0.2 (الأحدث أولاً)، وبتمهيد أسي بـ $\\alpha = 0.3$ و $F_1 = 120$."
+     },
+     "steps": [
+      {
+       "en": "Moving average: $(150 + 147 + 159)/3 = 152$ units.",
+       "ar": "المتوسط المتحرك: $(150 + 147 + 159)/3 = 152$ وحدة."
+      },
+      {
+       "en": "Weighted: $0.5(159) + 0.3(147) + 0.2(150) = 79.5 + 44.1 + 30 = 153.6$ units.",
+       "ar": "المرجّح: $0.5(159) + 0.3(147) + 0.2(150) = 79.5 + 44.1 + 30 = 153.6$ وحدة."
+      },
+      {
+       "en": "Smoothing: $F_2 = 0.3(120) + 0.7(120) = 120$.",
+       "ar": "التمهيد: $F_2 = 0.3(120) + 0.7(120) = 120$."
+      },
+      {
+       "en": "$F_3 = 0.3(132) + 0.7(120) = 123.6$; $F_4 = 0.3(128) + 0.7(123.6) = 124.92$; $F_5 = 129.744$.",
+       "ar": "$F_3 = 0.3(132) + 0.7(120) = 123.6$؛ و $F_4 = 0.3(128) + 0.7(123.6) = 124.92$؛ و $F_5 = 129.744$."
+      },
+      {
+       "en": "Continuing the same rule through week 8 gives $F_9 = 145.97$, about 146 units.",
+       "ar": "وبمتابعة القاعدة نفسها حتى الأسبوع 8 نحصل على $F_9 = 145.97$ أي نحو 146 وحدة."
+      }
+     ],
+     "ans": {
+      "en": "Week 9: moving average 152; weighted 153.6; smoothing about 146 units.",
+      "ar": "الأسبوع 9: المتوسط المتحرك 152؛ والمرجّح 153.6؛ والتمهيد نحو 146 وحدة."
+     }
+    },
+    {
+     "q": {
+      "en": "For the same data, fit a least-squares trend line against $x = 1, \\dots, 8$ and forecast week 9. Why does the answer differ from smoothing?",
+      "ar": "للبيانات نفسها، ركّب خط اتجاه بالمربعات الصغرى مقابل $x = 1, \\dots, 8$ وتنبأ بالأسبوع 9. لماذا يختلف الناتج عن التمهيد؟"
+     },
+     "steps": [
+      {
+       "en": "$\\bar{x} = 4.5$ and $\\bar{y} = 1115/8 = 139.375$.",
+       "ar": "$\\bar{x} = 4.5$ و $\\bar{y} = 1115/8 = 139.375$."
+      },
+      {
+       "en": "$\\sum (x-\\bar{x})^2 = 42$ and $\\sum (x-\\bar{x})(y-\\bar{y}) = 205.5$.",
+       "ar": "$\\sum (x-\\bar{x})^2 = 42$ و $\\sum (x-\\bar{x})(y-\\bar{y}) = 205.5$."
+      },
+      {
+       "en": "$b = 205.5/42 = 4.893$ units per week.",
+       "ar": "$b = 205.5/42 = 4.893$ وحدة في الأسبوع."
+      },
+      {
+       "en": "Intercept: $a = 139.375 - 4.893 \\times 4.5 = 117.357$.",
+       "ar": "الحد الثابت: $a = 139.375 - 4.893 \\times 4.5 = 117.357$."
+      },
+      {
+       "en": "Week 9: $117.357 + 4.893 \\times 9 = 161.39$ units.",
+       "ar": "الأسبوع 9: $117.357 + 4.893 \\times 9 = 161.39$ وحدة."
+      },
+      {
+       "en": "The data climb about 4.9 units each week; smoothing and moving averages lag behind a rising trend and give lower values.",
+       "ar": "ترتفع البيانات نحو 4.9 وحدة كل أسبوع؛ والتمهيد والمتوسطات المتحركة تتأخر عن الاتجاه الصاعد فتعطي قيماً أدنى."
+      }
+     ],
+     "ans": {
+      "en": "$y = 117.36 + 4.893x$; forecast for week 9 is about 161.4 units.",
+      "ar": "$y = 117.36 + 4.893x$؛ والتنبؤ للأسبوع 9 نحو 161.4 وحدة."
+     }
+    },
+    {
+     "q": {
+      "en": "The 3-week moving average forecast weeks 4 to 8 as 126.67, 133.67, 135.67, 143.00, 145.00 against actual 141, 138, 150, 147, 159. Compute MAD, MSE, MAPE, bias and the tracking signal.",
+      "ar": "تنبأ المتوسط المتحرك لثلاثة أسابيع للأسابيع 4 إلى 8 بالقيم 126.67 و133.67 و135.67 و143.00 و145.00 مقابل الفعلي 141 و138 و150 و147 و159. احسب MAD وMSE وMAPE والانحياز وإشارة التتبع."
+     },
+     "steps": [
+      {
+       "en": "Errors (actual minus forecast): 14.33, 4.33, 14.33, 4.00, 14.00; their sum is 51.",
+       "ar": "الأخطاء (الفعلي ناقص التنبؤ): 14.33 و4.33 و14.33 و4.00 و14.00؛ ومجموعها 51."
+      },
+      {
+       "en": "MAD $= 51/5 = 10.2$ units.",
+       "ar": "MAD $= 51/5 = 10.2$ وحدة."
+      },
+      {
+       "en": "MSE $= (205.4 + 18.8 + 205.4 + 16 + 196)/5 = 128.3$ (units squared).",
+       "ar": "MSE $= (205.4 + 18.8 + 205.4 + 16 + 196)/5 = 128.3$ (وحدة مربعة)."
+      },
+      {
+       "en": "MAPE $= (10.17 + 3.14 + 9.56 + 2.72 + 8.81)/5 = 6.88\\%$.",
+       "ar": "نسبة الخطأ المئوي المطلق: MAPE $= (10.17 + 3.14 + 9.56 + 2.72 + 8.81)/5 = 6.88\\%$."
+      },
+      {
+       "en": "Bias $= 51/5 = +10.2$: the method under-forecast every week.",
+       "ar": "الانحياز $= 51/5 = +10.2$: قلّل التنبؤ من الطلب كل أسبوع."
+      },
+      {
+       "en": "Tracking signal $= 51/10.2 = 5.0$, beyond the usual limit of 4, so the method needs to change.",
+       "ar": "إشارة التتبع $= 51/10.2 = 5.0$ وهي فوق الحد المعتاد 4، فيجب تغيير الطريقة."
+      }
+     ],
+     "ans": {
+      "en": "MAD 10.2; MSE 128.3; MAPE 6.88%; bias +10.2; tracking signal 5.0 (alarm).",
+      "ar": "MAD = 10.2؛ MSE = 128.3؛ MAPE = 6.88%؛ الانحياز +10.2؛ إشارة التتبع 5.0 (إنذار)."
+     }
+    },
+    {
+     "q": {
+      "en": "Example data: quarterly demand over two years. Year 1: 90, 110, 140, 100. Year 2: 100, 120, 150, 110. Find seasonal indices, and forecast quarter 3 of year 3 if the yearly total grows by the same 40 units as before.",
+      "ar": "بيانات مثال: طلب ربع سنوي لسنتين. السنة 1: 90 و110 و140 و100. السنة 2: 100 و120 و150 و110. أوجد المعاملات الموسمية وتنبأ بالربع 3 من السنة 3 إذا زاد المجموع السنوي بـ 40 وحدة كما حدث سابقاً."
+     },
+     "steps": [
+      {
+       "en": "Quarter averages: 95, 115, 145, 105. Overall average = $460/4 = 115$.",
+       "ar": "متوسطات الأرباع: 95 و115 و145 و105. المتوسط العام = $460/4 = 115$."
+      },
+      {
+       "en": "Indices = quarter average / 115: 0.826, 1.000, 1.261, 0.913. They add to 4.",
+       "ar": "المعاملات = متوسط الربع ÷ 115: 0.826 و1.000 و1.261 و0.913. ومجموعها 4."
+      },
+      {
+       "en": "Yearly totals are 440 and 480, so year 3 is expected at 520 units.",
+       "ar": "المجموعان السنويان 440 و480 فالسنة 3 متوقعة عند 520 وحدة."
+      },
+      {
+       "en": "Average quarter of year 3 = $520/4 = 130$.",
+       "ar": "متوسط الربع في السنة 3 = $520/4 = 130$."
+      },
+      {
+       "en": "Quarter 3 forecast = $130 \\times 1.261 = 163.9$ units.",
+       "ar": "تنبؤ الربع 3 = $130 \\times 1.261 = 163.9$ وحدة."
+      }
+     ],
+     "ans": {
+      "en": "Indices 0.83, 1.00, 1.26, 0.91; quarter 3 of year 3 about 164 units.",
+      "ar": "المعاملات 0.83 و1.00 و1.26 و0.91؛ والربع 3 من السنة 3 نحو 164 وحدة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Forecasting with exponential smoothing and calling the result final for a clearly rising series.",
+      "ar": "استخدام التمهيد الأسي واعتماد الناتج لسلسلة صاعدة بوضوح."
+     },
+     "cause": {
+      "en": "Simple smoothing is easy to apply.",
+      "ar": "التمهيد البسيط سهل التطبيق."
+     },
+     "right": {
+      "en": "When there is a trend, use a trend method or check the bias and tracking signal.",
+      "ar": "عند وجود اتجاه استعمل طريقة اتجاه أو افحص الانحياز وإشارة التتبع."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Computing MAD from the signed errors, so positive and negative errors cancel.",
+      "ar": "حساب MAD من الأخطاء بإشاراتها فتلغي الموجبة السالبة."
+     },
+     "cause": {
+      "en": "Mean error and mean absolute error are confused.",
+      "ar": "يُخلط متوسط الخطأ بمتوسط الخطأ المطلق."
+     },
+     "right": {
+      "en": "MAD uses absolute values; the signed sum measures bias separately.",
+      "ar": "يستخدم MAD القيم المطلقة، ومجموع الأخطاء بإشارتها يقيس الانحياز منفصلاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Giving the largest weight to the oldest period in a weighted moving average.",
+      "ar": "إعطاء أكبر وزن لأقدم فترة في المتوسط المرجّح."
+     },
+     "cause": {
+      "en": "The weights are listed in the order of the data, oldest first.",
+      "ar": "تُرتب الأوزان بترتيب البيانات من الأقدم."
+     },
+     "right": {
+      "en": "Match each weight to its period, and give the largest to the latest.",
+      "ar": "طابق كل وزن بفترته وأعطِ الأكبر للأحدث."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Inventory management",
+    "ar": "إدارة المخزون"
+   },
+   "idea": [
+    {
+     "en": "Inventory protects the process from uncertainty and lets us buy or make in economical lots, but it ties up money and space. The central trade-off is ordering (or set-up) cost, which falls with big lots, against holding cost, which rises with big lots. The economic order quantity (EOQ) balances the two.",
+     "ar": "يحمي المخزون العملية من عدم التأكد ويتيح الشراء أو التصنيع بدفعات اقتصادية، لكنه يحجز المال والمساحة. والمفاضلة الأساسية بين تكلفة الطلب (أو التجهيز) التي تنخفض مع الدفعات الكبيرة وتكلفة الاحتفاظ التي ترتفع معها. وتوازن كمية الطلب الاقتصادية (EOQ) بين الاثنتين."
+    },
+    {
+     "en": "Two more questions come after the lot size: when to order (reorder point) and how much extra stock protects against demand variation (safety stock).",
+     "ar": "ويأتي بعد حجم الدفعة سؤالان: متى نطلب (نقطة إعادة الطلب) وكم مخزون إضافي يحمينا من تذبذب الطلب (مخزون الأمان)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "EOQ model: annual demand D, ordering cost S per order, holding cost H per unit per year. $Q^* = \\sqrt{2DS/H}$, annual cost $= HQ/2 + SD/Q$ (plus purchase cost DP), orders per year $= D/Q$. Assumptions: constant known demand, fixed lead time, whole lot arrives at once, no shortages, no quantity discount.",
+     "ar": "نموذج EOQ: الطلب السنوي D، وتكلفة الطلب S للأمر، وتكلفة الاحتفاظ H للوحدة سنوياً. $Q^* = \\sqrt{2DS/H}$ والتكلفة السنوية $= HQ/2 + SD/Q$ (مع تكلفة الشراء DP) وعدد الأوامر سنوياً $= D/Q$. الافتراضات: طلب ثابت معلوم، وزمن توريد ثابت، ووصول الدفعة كاملة دفعة واحدة، ولا نقص، ولا خصم كمية."
+    },
+    {
+     "en": "Production order quantity (gradual replenishment at rate p per year): $Q^* = \\sqrt{2DS / (H(1 - d/p))}$ with d the demand rate. Reorder point $R = dL + SS$ where L is lead time. With continuous review, a constant lead time and normally distributed demand that is independent from day to day, $SS = z\\sigma_L$ with $\\sigma_L = \\sigma_d\\sqrt{L}$; z comes from the cycle service level.",
+     "ar": "كمية الإنتاج الاقتصادية (تغذية تدريجية بمعدل p سنوياً): $Q^* = \\sqrt{2DS / (H(1 - d/p))}$ حيث d معدل الطلب. ونقطة إعادة الطلب $R = dL + SS$ حيث L زمن التوريد. ومع مراجعة مستمرة وزمن توريد ثابت وطلب طبيعي التوزيع مستقل من يوم لآخر: $SS = z\\sigma_L$ و $\\sigma_L = \\sigma_d\\sqrt{L}$؛ وتؤخذ z من مستوى الخدمة خلال الدورة."
+    },
+    {
+     "en": "Quantity discounts: for each price tier compute EOQ with H = i x price; if it is below the tier's range use the tier's lowest quantity, if it is above the range use the tier's highest quantity; then compare total cost including purchase cost (all-units discount). ABC analysis ranks items by annual usage value: A (few items, most value) get tight control, C (many items, little value) simple control. Periodic review orders every P periods up to $T = d(L+P) + SS$ with $\\sigma = \\sigma_d\\sqrt{L+P}$.",
+     "ar": "خصومات الكمية: لكل شريحة سعر احسب EOQ بـ H = i × السعر؛ وإن كانت أقل من حدود الشريحة فخذ أدنى كمية فيها، وإن كانت أكبر منها فخذ أعلى كمية فيها؛ ثم قارن التكلفة الكلية شاملة الشراء (خصم على كل الوحدات). وتحليل ABC يرتب الأصناف بقيمة الاستخدام السنوية: الفئة A (أصناف قليلة وقيمة كبيرة) رقابة مشددة، والفئة C (أصناف كثيرة وقيمة صغيرة) رقابة بسيطة. والمراجعة الدورية تطلب كل P فترة حتى المستوى $T = d(L+P) + SS$ بانحراف $\\sigma = \\sigma_d\\sqrt{L+P}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "Holding cost grows in proportion to the average stock Q/2, ordering cost falls as D/Q. The sum has its minimum where the two parts are equal, $HQ/2 = SD/Q$, which gives the square-root formula. The curve is flat near the minimum, so a small rounding of Q costs very little. With continuous review, safety stock covers the demand variation during the lead time only, since stock can only run out in that window between placing an order and receiving it.",
+     "ar": "تتناسب تكلفة الاحتفاظ مع متوسط المخزون Q/2، وتنخفض تكلفة الطلب بنسبة D/Q. ومجموعهما أصغر ما يمكن عندما يتساوى الجزءان $HQ/2 = SD/Q$ وهو ما يعطي صيغة الجذر التربيعي. والمنحنى مسطّح قرب القيمة الصغرى فلا يكلّف تقريب Q إلا القليل. ومع المراجعة المستمرة يغطي مخزون الأمان تذبذب الطلب خلال زمن التوريد فقط، لأن النفاد لا يحدث إلا في تلك النافذة بين إصدار الأمر ووصوله."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Example data: D = 12000 units per year, S = SAR 150 per order, H = SAR 6 per unit per year, 300 working days. Find EOQ, orders per year, time between orders and the annual ordering plus holding cost.",
+      "ar": "بيانات مثال: D = 12000 وحدة سنوياً، وS = 150 ريالاً للأمر، وH = 6 ريالات للوحدة سنوياً، و300 يوم عمل. أوجد EOQ وعدد الأوامر والمدة بين الأوامر والتكلفة السنوية للطلب والاحتفاظ."
+     },
+     "steps": [
+      {
+       "en": "$Q^* = \\sqrt{2 \\times 12000 \\times 150 / 6} = \\sqrt{600000} = 774.6$, rounded to 775 units.",
+       "ar": "$Q^* = \\sqrt{2 \\times 12000 \\times 150 / 6} = \\sqrt{600000} = 774.6$ ونقرّبها إلى 775 وحدة."
+      },
+      {
+       "en": "Orders per year $= 12000/775 = 15.5$.",
+       "ar": "عدد الأوامر سنوياً $= 12000/775 = 15.5$."
+      },
+      {
+       "en": "Time between orders $= 300/15.48 = 19.4$ working days.",
+       "ar": "المدة بين الأوامر $= 300/15.48 = 19.4$ يوم عمل."
+      },
+      {
+       "en": "Holding cost $= 6 \\times 775/2 = 2325$ SAR; ordering cost $= 150 \\times 12000/775 = 2322.58$ SAR.",
+       "ar": "تكلفة الاحتفاظ $= 6 \\times 775/2 = 2325$ ريال؛ وتكلفة الطلب $= 150 \\times 12000/775 = 2322.58$ ريال."
+      },
+      {
+       "en": "Total $= 4647.58$ SAR per year, almost equal parts as the theory predicts.",
+       "ar": "المجموع $= 4647.58$ ريال سنوياً، والجزءان متقاربان كما تتنبأ النظرية."
+      }
+     ],
+     "ans": {
+      "en": "EOQ about 775 units; 15.5 orders per year; every 19.4 working days; cost SAR 4647.58 per year.",
+      "ar": "EOQ نحو 775 وحدة؛ و15.5 أمراً سنوياً؛ كل 19.4 يوم عمل؛ والتكلفة 4647.58 ريال سنوياً."
+     }
+    },
+    {
+     "q": {
+      "en": "For the same item, lead time is 5 working days, daily demand has mean 40 and standard deviation 6 units, and the target service level is 95% (z = 1.645, from the normal table). Find safety stock and the reorder point. With a production rate of 30000 units per year, find the production order quantity.",
+      "ar": "للصنف نفسه، زمن التوريد 5 أيام عمل، والطلب اليومي متوسطه 40 وانحرافه المعياري 6 وحدات، ومستوى الخدمة المستهدف 95% (z = 1.645 من الجدول الطبيعي). أوجد مخزون الأمان ونقطة إعادة الطلب. ومع معدل إنتاج 30000 وحدة سنوياً أوجد كمية الإنتاج الاقتصادية."
+     },
+     "steps": [
+      {
+       "en": "Demand during lead time $= 40 \\times 5 = 200$ units.",
+       "ar": "الطلب أثناء زمن التوريد $= 40 \\times 5 = 200$ وحدة."
+      },
+      {
+       "en": "$\\sigma_L = 6\\sqrt{5} = 13.42$ units.",
+       "ar": "$\\sigma_L = 6\\sqrt{5} = 13.42$ وحدة."
+      },
+      {
+       "en": "$SS = 1.645 \\times 13.42 = 22.07$, about 22 units.",
+       "ar": "$SS = 1.645 \\times 13.42 = 22.07$ أي نحو 22 وحدة."
+      },
+      {
+       "en": "$R = 200 + 22.07 = 222.07$, so order when stock falls to 223 units (rounded up).",
+       "ar": "$R = 200 + 22.07 = 222.07$ فنطلب عندما ينخفض المخزون إلى 223 وحدة (تقريب للأعلى)."
+      },
+      {
+       "en": "Production order quantity: $Q = \\sqrt{2 \\times 12000 \\times 150 / (6 \\times (1 - 12000/30000))} = \\sqrt{1000000} = 1000$ units.",
+       "ar": "كمية الإنتاج: $Q = \\sqrt{2 \\times 12000 \\times 150 / (6 \\times (1 - 12000/30000))} = \\sqrt{1000000} = 1000$ وحدة."
+      }
+     ],
+     "ans": {
+      "en": "Safety stock about 22 units; reorder point 223; production lot 1000 units.",
+      "ar": "مخزون الأمان نحو 22 وحدة؛ ونقطة إعادة الطلب 223؛ ودفعة الإنتاج 1000 وحدة."
+     }
+    },
+    {
+     "q": {
+      "en": "Example data: D = 10000 units per year, S = SAR 100, H = 20% of unit price. Price is SAR 10 for orders below 800, SAR 9.60 for 800 to 1999, SAR 9.20 for 2000 or more. Find the best order quantity.",
+      "ar": "بيانات مثال: D = 10000 وحدة سنوياً، وS = 100 ريال، وH = 20% من سعر الوحدة. السعر 10 ريالات للطلبات الأقل من 800، و9.60 ريال من 800 إلى 1999، و9.20 ريال من 2000 فأكثر. أوجد أفضل كمية طلب."
+     },
+     "steps": [
+      {
+       "en": "At SAR 10: $H = 2$, EOQ $= 1000$, above the tier's top limit of 799, so the best feasible quantity in this tier is 799. Cost $= 100000 + 1251.6 + 799 = 102050.6$ SAR.",
+       "ar": "عند 10 ريالات: H = 2 وEOQ = 1000 وهي أكبر من الحد الأعلى للشريحة (799) فأفضل كمية ممكنة فيها هي 799. التكلفة $= 100000 + 1251.6 + 799 = 102050.6$ ريال."
+      },
+      {
+       "en": "At SAR 9.60: $H = 1.92$, EOQ $= 1020.6$, inside the tier; use 1021. Cost $= 96000 + 979.4 + 980.2 = 97959.6$ SAR.",
+       "ar": "عند 9.60 ريال: H = 1.92 وEOQ = 1020.6 داخل الشريحة فنستعمل 1021. التكلفة $= 96000 + 979.4 + 980.2 = 97959.6$ ريال."
+      },
+      {
+       "en": "At SAR 9.20: $H = 1.84$, EOQ $= 1042.6$, below 2000, so use 2000. Cost $= 92000 + 500 + 1840 = 94340$ SAR.",
+       "ar": "عند 9.20 ريال: H = 1.84 وEOQ = 1042.6 أقل من 2000 فنستعمل 2000. التكلفة $= 92000 + 500 + 1840 = 94340$ ريال."
+      },
+      {
+       "en": "The lowest total is 94340, so order 2000 units each time.",
+       "ar": "أدنى مجموع هو 94340 فنطلب 2000 وحدة في كل مرة."
+      }
+     ],
+     "ans": {
+      "en": "Order 2000 units at SAR 9.20; total cost SAR 94340 per year.",
+      "ar": "اطلب 2000 وحدة بسعر 9.20 ريال؛ والتكلفة الكلية 94340 ريال سنوياً."
+     }
+    },
+    {
+     "q": {
+      "en": "Example data: eight items with annual usage values in SAR: 120000, 48000, 30000, 16000, 12000, 8000, 4000, 2000. Classify them as A, B or C using about 70% and about 95% cumulative cut-offs.",
+      "ar": "بيانات مثال: ثمانية أصناف بقيم استخدام سنوية بالريال: 120000 و48000 و30000 و16000 و12000 و8000 و4000 و2000. صنّفها A أو B أو C بحدود تراكمية نحو 70% ونحو 95%."
+     },
+     "steps": [
+      {
+       "en": "Total value $= 240000$ SAR. Cumulative shares: 50.0%, 70.0%, 82.5%, 89.2%, 94.2%, 97.5%, 99.2%, 100%.",
+       "ar": "القيمة الكلية $= 240000$ ريال. النسب التراكمية: 50.0% و70.0% و82.5% و89.2% و94.2% و97.5% و99.2% و100%."
+      },
+      {
+       "en": "Class A: items 1 and 2, 25% of the items and 70% of the value.",
+       "ar": "الفئة A: الصنفان 1 و2، أي 25% من الأصناف و70% من القيمة."
+      },
+      {
+       "en": "Class B: items 3 to 5, 37.5% of the items and 24.2% of the value.",
+       "ar": "الفئة B: الأصناف 3 إلى 5، أي 37.5% من الأصناف و24.2% من القيمة."
+      },
+      {
+       "en": "Class C: items 6 to 8, 37.5% of the items and 5.8% of the value.",
+       "ar": "الفئة C: الأصناف 6 إلى 8، أي 37.5% من الأصناف و5.8% من القيمة."
+      }
+     ],
+     "ans": {
+      "en": "A: items 1-2; B: items 3-5; C: items 6-8. Cut-offs vary by firm.",
+      "ar": "A: الصنفان 1-2؛ B: الأصناف 3-5؛ C: الأصناف 6-8. وتختلف الحدود من منشأة لأخرى."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using monthly demand with an annual holding cost in the EOQ formula.",
+      "ar": "استعمال طلب شهري مع تكلفة احتفاظ سنوية في صيغة EOQ."
+     },
+     "cause": {
+      "en": "The time units are not checked.",
+      "ar": "لا تُفحص وحدات الزمن."
+     },
+     "right": {
+      "en": "D and H must both be per year (or both per month).",
+      "ar": "يجب أن يكون D وH معاً سنويين (أو شهريين معاً)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Adding safety stock for the whole year instead of the lead time.",
+      "ar": "إضافة مخزون الأمان للسنة كلها بدل زمن التوريد."
+     },
+     "cause": {
+      "en": "The annual standard deviation is used by mistake.",
+      "ar": "يُستعمل الانحراف السنوي خطأً."
+     },
+     "right": {
+      "en": "Convert variation to the lead-time window: $\\sigma_L = \\sigma_d\\sqrt{L}$.",
+      "ar": "حوّل التذبذب إلى نافذة زمن التوريد: $\\sigma_L = \\sigma_d\\sqrt{L}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Accepting the EOQ of the cheapest price tier even though it is below the tier's minimum quantity.",
+      "ar": "قبول EOQ لأرخص شريحة سعر رغم أنه أقل من الحد الأدنى لكمية الشريحة."
+     },
+     "cause": {
+      "en": "The feasibility check is skipped.",
+      "ar": "يُهمل فحص الإمكان."
+     },
+     "right": {
+      "en": "If the EOQ is infeasible, evaluate the tier at its nearest limit (its minimum quantity if the EOQ is too low) and compare total costs.",
+      "ar": "إذا لم تكن EOQ ممكنة فقيّم الشريحة عند أقرب حد لها (أدنى كمية إن كانت EOQ أقل منها) وقارن التكاليف الكلية."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Aggregate planning and MRP",
+    "ar": "التخطيط الإجمالي وتخطيط احتياجات المواد"
+   },
+   "idea": [
+    {
+     "en": "Aggregate planning sets monthly output, workforce and inventory for the next 6 to 18 months, for product families rather than single items. Two pure strategies: a chase strategy makes each month's output equal to demand and changes the rate; a level strategy keeps the output constant and uses inventory (or backlog) to absorb the swings.",
+     "ar": "يحدد التخطيط الإجمالي (Aggregate Planning) الإنتاج الشهري والقوى العاملة والمخزون للأشهر 6 إلى 18 القادمة لعائلات المنتجات لا لأصناف مفردة. وهناك استراتيجيتان نقيّتان: استراتيجية المجاراة (Chase) تجعل إنتاج كل شهر مساوياً للطلب وتغيّر المعدل؛ واستراتيجية الثبات (Level) تُبقي الإنتاج ثابتاً وتستعمل المخزون (أو الطلبات المؤجلة) لامتصاص التقلبات."
+    },
+    {
+     "en": "Material requirements planning (MRP) turns the master production schedule for end items into time-phased orders for components, using the bill of materials (BOM), inventory records and lead times.",
+     "ar": "ويحوّل تخطيط احتياجات المواد (MRP) الجدول الرئيسي لإنتاج المنتجات النهائية إلى أوامر موزعة زمنياً للمكونات، باستخدام قائمة المواد (BOM) وسجلات المخزون وأزمنة التوريد."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Aggregate plan cost = cost of output changes + inventory holding cost + other costs that differ between plans. Compare plans on the costs that differ. Conditions: demand forecast is fixed and known; the level plan must not make stock negative (no backorders unless allowed).",
+     "ar": "تكلفة الخطة الإجمالية = تكلفة تغيير الإنتاج + تكلفة الاحتفاظ بالمخزون + أي تكاليف أخرى تختلف بين الخطتين. وتُقارَن الخطط بالتكاليف المختلفة. الشروط: توقع الطلب ثابت ومعلوم؛ ويجب ألا تجعل خطة الثبات المخزون سالباً (لا طلبات مؤجلة إلا إذا سُمح بها)."
+    },
+    {
+     "en": "MRP netting for each period: net requirement = gross requirement - (on hand + scheduled receipts), if positive. With lot-for-lot, planned receipt = net requirement, and planned order release = planned receipt moved earlier by the lead time. Gross requirement of a component = planned order releases of its parent x quantity per parent. Work from the top level downward.",
+     "ar": "حساب الاحتياج الصافي في MRP لكل فترة: الاحتياج الصافي = الاحتياج الإجمالي - (المتاح + المستلمات المجدولة) إذا كان موجباً. وبطريقة الدفعة لكل احتياج (Lot-for-Lot) يكون الاستلام المخطط = الاحتياج الصافي، وإصدار الأمر المخطط = الاستلام المخطط مقدَّماً بزمن التوريد. والاحتياج الإجمالي للمكوّن = أوامر الإصدار المخططة للأب × الكمية لكل أب. ونعمل من المستوى الأعلى نحو الأسفل."
+    }
+   ],
+   "why": [
+    {
+     "en": "A chase plan has no inventory but pays for every change in rate (hiring, overtime, idle time). A level plan avoids changes but pays to hold stock. Which is cheaper depends on the ratio of change cost to holding cost. MRP exists because component demand is dependent: it follows from the end-item schedule, so it can be calculated exactly instead of forecast.",
+     "ar": "خطة المجاراة لا مخزون فيها لكنها تدفع ثمن كل تغيير في المعدل (توظيف أو عمل إضافي أو وقت عاطل). وخطة الثبات تتجنب التغيير لكنها تدفع ثمن الاحتفاظ بالمخزون. وأيهما أرخص يتوقف على نسبة تكلفة التغيير إلى تكلفة الاحتفاظ. ويوجد MRP لأن طلب المكونات تابع: ينتج من جدول المنتج النهائي فيمكن حسابه بدقة بدل التنبؤ به."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Example data: demand for six months is 900, 1000, 1100, 1200, 1200, 1200 units; last month's output was 900. Increasing output costs SAR 12 per unit of increase; holding costs SAR 2 per unit per month on end-of-month stock; starting stock is 0. Compare chase and level plans on the costs that differ.",
+      "ar": "بيانات مثال: الطلب لستة أشهر 900 و1000 و1100 و1200 و1200 و1200 وحدة؛ وإنتاج الشهر الماضي 900. زيادة الإنتاج تكلف 12 ريالاً لكل وحدة زيادة؛ والاحتفاظ 2 ريال للوحدة في الشهر على مخزون نهاية الشهر؛ والمخزون الابتدائي صفر. قارن خطتي المجاراة والثبات بالتكاليف المختلفة."
+     },
+     "steps": [
+      {
+       "en": "Total demand is 6600, so level output is $6600/6 = 1100$ per month.",
+       "ar": "الطلب الكلي 6600 فالإنتاج الثابت $6600/6 = 1100$ شهرياً."
+      },
+      {
+       "en": "Level stock at month end: 200, 300, 300, 200, 100, 0. None is negative, so the plan is feasible. Holding: $1100 \\times 2 = 2200$ SAR.",
+       "ar": "مخزون نهاية الشهر في الثبات: 200 و300 و300 و200 و100 و0. ولا سالب فالخطة ممكنة. الاحتفاظ: $1100 \\times 2 = 2200$ ريال."
+      },
+      {
+       "en": "Level change cost: output rises once from 900 to 1100, $200 \\times 12 = 2400$ SAR. Level total $= 4600$ SAR.",
+       "ar": "تكلفة التغيير في الثبات: يرتفع الإنتاج مرة من 900 إلى 1100، أي $200 \\times 12 = 2400$ ريال. المجموع $= 4600$ ريال."
+      },
+      {
+       "en": "Chase output equals demand; increases are 100 + 100 + 100 = 300 units, cost $300 \\times 12 = 3600$ SAR, with no stock.",
+       "ar": "إنتاج المجاراة يساوي الطلب؛ والزيادات 100 + 100 + 100 = 300 وحدة بتكلفة $300 \\times 12 = 3600$ ريال دون مخزون."
+      },
+      {
+       "en": "Chase is cheaper by 1000 SAR here. If holding cost were SAR 1 per unit-month, level would cost $2400 + 1100 = 3500$ and win.",
+       "ar": "المجاراة أرخص بـ 1000 ريال هنا. ولو كان الاحتفاظ ريالاً واحداً للوحدة شهرياً لكلفت الثبات $2400 + 1100 = 3500$ وتفوقت."
+      }
+     ],
+     "ans": {
+      "en": "Chase SAR 3600; level SAR 4600. Break-even holding cost is about SAR 1.09 per unit-month.",
+      "ar": "المجاراة 3600 ريال؛ والثبات 4600 ريال. وتكلفة الاحتفاظ المعادِلة نحو 1.09 ريال للوحدة شهرياً."
+     }
+    },
+    {
+     "q": {
+      "en": "Example data: one end item A needs 2 units of B; each B needs 3 units of D. Lead times: A 1 week, B 2 weeks, D 1 week. On hand: A 10, B 20, D 100; no scheduled receipts; lot-for-lot. Master schedule: 40 units of A in week 5 and 60 in week 7. Find the planned order releases.",
+      "ar": "بيانات مثال: منتج نهائي A يحتاج وحدتين من B؛ وكل B يحتاج 3 وحدات من D. أزمنة التوريد: A أسبوع، وB أسبوعان، وD أسبوع. المتاح: A 10 وB 20 وD 100؛ ولا مستلمات مجدولة؛ وبطريقة الدفعة لكل احتياج. الجدول الرئيسي: 40 وحدة من A في الأسبوع 5 و60 في الأسبوع 7. أوجد أوامر الإصدار المخططة."
+     },
+     "steps": [
+      {
+       "en": "Item A: week 5 net $= 40 - 10 = 30$; week 7 net $= 60$. Releases one week earlier: 30 in week 4, 60 in week 6.",
+       "ar": "الصنف A: صافي الأسبوع 5 $= 40 - 10 = 30$؛ وصافي الأسبوع 7 $= 60$. الإصدار قبل أسبوع: 30 في الأسبوع 4 و60 في الأسبوع 6."
+      },
+      {
+       "en": "Item B gross: $2 \\times 30 = 60$ in week 4 and $2 \\times 60 = 120$ in week 6.",
+       "ar": "الاحتياج الإجمالي لـ B: $2 \\times 30 = 60$ في الأسبوع 4 و$2 \\times 60 = 120$ في الأسبوع 6."
+      },
+      {
+       "en": "B net: week 4 $= 60 - 20 = 40$; week 6 $= 120$ (stock is used up). Releases two weeks earlier: 40 in week 2, 120 in week 4.",
+       "ar": "صافي B: الأسبوع 4 $= 60 - 20 = 40$؛ والأسبوع 6 $= 120$ (نفد المخزون). الإصدار قبل أسبوعين: 40 في الأسبوع 2 و120 في الأسبوع 4."
+      },
+      {
+       "en": "Item D gross: $3 \\times 40 = 120$ in week 2 and $3 \\times 120 = 360$ in week 4.",
+       "ar": "الاحتياج الإجمالي لـ D: $3 \\times 40 = 120$ في الأسبوع 2 و$3 \\times 120 = 360$ في الأسبوع 4."
+      },
+      {
+       "en": "D net: week 2 $= 120 - 100 = 20$; week 4 $= 360$. Releases one week earlier: 20 in week 1, 360 in week 3.",
+       "ar": "صافي D: الأسبوع 2 $= 120 - 100 = 20$؛ والأسبوع 4 $= 360$. الإصدار قبل أسبوع: 20 في الأسبوع 1 و360 في الأسبوع 3."
+      }
+     ],
+     "ans": {
+      "en": "A: 30 (wk 4), 60 (wk 6). B: 40 (wk 2), 120 (wk 4). D: 20 (wk 1), 360 (wk 3).",
+      "ar": "A: 30 (أسبوع 4) و60 (أسبوع 6). B: 40 (أسبوع 2) و120 (أسبوع 4). D: 20 (أسبوع 1) و360 (أسبوع 3)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Including the total production cost of all units in the comparison of chase and level.",
+      "ar": "إدخال تكلفة إنتاج كل الوحدات في مقارنة المجاراة والثبات."
+     },
+     "cause": {
+      "en": "Students think all costs must be listed.",
+      "ar": "يظن الطلاب أنه يجب إدراج كل التكاليف."
+     },
+     "right": {
+      "en": "If both plans make the same total units at the same unit cost, that part is identical and can be left out.",
+      "ar": "إذا أنتجت الخطتان العدد الكلي نفسه بتكلفة الوحدة نفسها فهذا الجزء متطابق ويمكن حذفه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting to multiply by quantity per parent when moving to the next BOM level.",
+      "ar": "نسيان الضرب في الكمية لكل أب عند الانتقال إلى مستوى القائمة التالي."
+     },
+     "cause": {
+      "en": "The release quantity is copied directly.",
+      "ar": "تُنسخ كمية الإصدار مباشرة."
+     },
+     "right": {
+      "en": "Gross requirement of the child = parent release x number of units of child per parent.",
+      "ar": "الاحتياج الإجمالي للابن = إصدار الأب × عدد وحدات الابن لكل أب."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Subtracting on-hand stock again in later weeks after it was already used.",
+      "ar": "طرح المخزون المتاح مرة أخرى في أسابيع لاحقة بعد استعماله."
+     },
+     "cause": {
+      "en": "The projected on-hand balance is not carried forward.",
+      "ar": "لا يُرحَّل رصيد المخزون المتوقع."
+     },
+     "right": {
+      "en": "Update the projected on-hand each week; once it reaches zero it stays zero until a receipt.",
+      "ar": "حدّث المخزون المتوقع كل أسبوع؛ وإذا بلغ الصفر بقي صفراً حتى يصل استلام."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Quality management and statistical process control",
+    "ar": "إدارة الجودة وضبط الجودة الإحصائي"
+   },
+   "idea": [
+    {
+     "en": "Total quality management (TQM) means that quality is everyone's job: focus on the customer, involve employees, improve continuously, and manage by facts. Costs of quality have four groups: prevention (training, design), appraisal (inspection, testing), internal failure (scrap, rework found before shipping) and external failure (returns, warranty, lost customers). Spending more on prevention usually reduces the other three.",
+     "ar": "إدارة الجودة الشاملة (TQM) تعني أن الجودة مسؤولية الجميع: التركيز على العميل، وإشراك العاملين، والتحسين المستمر، والإدارة بالحقائق. وتكاليف الجودة أربع مجموعات: الوقاية (التدريب والتصميم)، والتقييم (الفحص والاختبار)، والفشل الداخلي (الهالك وإعادة التشغيل قبل الشحن)، والفشل الخارجي (المرتجعات والضمان وفقدان العملاء). والإنفاق على الوقاية يخفض عادة المجموعات الثلاث الأخرى."
+    },
+    {
+     "en": "Statistical process control (SPC) watches a process with control charts. Every process varies. Common-cause variation is the normal noise of the process; special-cause variation (a worn tool, a bad batch) is a signal to act. A control chart tells the two apart.",
+     "ar": "يراقب ضبط الجودة الإحصائي (SPC) العملية بخرائط المراقبة. كل عملية فيها تباين. التباين العادي (Common Cause) هو ضجيج العملية الطبيعي، والتباين الخاص (Special Cause) كأداة متآكلة أو دفعة رديئة هو إشارة للتدخل. وتفرّق خريطة المراقبة بين النوعين."
+    }
+   ],
+   "rule": [
+    {
+     "en": "x-bar and R charts for subgroups of size n: centre line $\\bar{\\bar{x}}$ (mean of the subgroup means) and $\\bar{R}$ (mean of the ranges). Limits: $UCL_x = \\bar{\\bar{x}} + A_2\\bar{R}$, $LCL_x = \\bar{\\bar{x}} - A_2\\bar{R}$, $UCL_R = D_4\\bar{R}$, $LCL_R = D_3\\bar{R}$. The constants $A_2, D_3, D_4, d_2$ depend on n and are given in the problem.",
+     "ar": "خريطتا المتوسط والمدى (x-bar وR) لمجموعات جزئية حجمها n: الخط المركزي $\\bar{\\bar{x}}$ (متوسط متوسطات المجموعات) و$\\bar{R}$ (متوسط المدى). الحدود: $UCL_x = \\bar{\\bar{x}} + A_2\\bar{R}$ و$LCL_x = \\bar{\\bar{x}} - A_2\\bar{R}$ و$UCL_R = D_4\\bar{R}$ و$LCL_R = D_3\\bar{R}$. وتعتمد الثوابت $A_2, D_3, D_4, d_2$ على n وتُعطى في نص المسألة."
+    },
+    {
+     "en": "Process capability, assuming a stable, normal process: $\\sigma \\approx \\bar{R}/d_2$; $C_p = (USL - LSL)/(6\\sigma)$; $C_{pk} = \\min[(USL - \\mu)/(3\\sigma),\\ (\\mu - LSL)/(3\\sigma)]$. $C_p$ ignores centring, $C_{pk}$ includes it. Acceptance sampling: a plan (n, c) accepts a lot if the sample has at most c defectives; with binomial counts, $P_a = P(X \\le c)$.",
+     "ar": "قدرة العملية بافتراض عملية مستقرة وتوزيع طبيعي: $\\sigma \\approx \\bar{R}/d_2$؛ و$C_p = (USL - LSL)/(6\\sigma)$؛ و$C_{pk} = \\min[(USL - \\mu)/(3\\sigma),\\ (\\mu - LSL)/(3\\sigma)]$. لا يراعي $C_p$ مركزية العملية بينما يراعيها $C_{pk}$. وفي فحص القبول تقبل الخطة (n, c) الدفعة إذا كان عدد المعيب في العينة c أو أقل؛ وبالتوزيع ذي الحدين $P_a = P(X \\le c)$."
+    }
+   ],
+   "why": [
+    {
+     "en": "About 99.73% of a normal process lies within three standard deviations of its mean, so a point outside the 3-sigma limits is rare enough (about 0.27%) to suggest a special cause. The limits use the ranges because the range of a small subgroup is a simple estimate of the within-group spread, and $A_2$ converts it into the 3-sigma width of the subgroup mean. Capability compares the width the customer allows (the specification) with the width the process uses (6 sigma).",
+     "ar": "نحو 99.73% من عملية طبيعية يقع ضمن ثلاثة انحرافات معيارية حول متوسطها، فالنقطة خارج حدود 3 سيغما نادرة بما يكفي (نحو 0.27%) لتوحي بسبب خاص. وتستخدم الحدود المدى لأن مدى المجموعة الصغيرة تقدير بسيط للتشتت داخلها، ويحوّله $A_2$ إلى عرض 3 سيغما لمتوسط المجموعة. وتقارن القدرة العرض الذي يسمح به العميل (المواصفة) بالعرض الذي تستعمله العملية (6 سيغما)."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Example data: a filling line is sampled in 8 subgroups of n = 5 (fill in grams). Subgroup means: 50.1, 49.8, 50.6, 50.3, 49.7, 50.9, 50.2, 50.4. Ranges: 2.8, 3.1, 2.6, 3.4, 2.9, 3.2, 3.0, 3.0. For n = 5 take $A_2 = 0.577$, $D_3 = 0$, $D_4 = 2.114$. Find the control limits and check the data.",
+      "ar": "بيانات مثال: خط تعبئة تؤخذ منه 8 مجموعات حجم كل منها n = 5 (الوزن بالجرام). متوسطات المجموعات: 50.1 و49.8 و50.6 و50.3 و49.7 و50.9 و50.2 و50.4. والمدى: 2.8 و3.1 و2.6 و3.4 و2.9 و3.2 و3.0 و3.0. عند n = 5 خذ $A_2 = 0.577$ و$D_3 = 0$ و$D_4 = 2.114$. أوجد حدود المراقبة وافحص البيانات."
+     },
+     "steps": [
+      {
+       "en": "$\\bar{\\bar{x}} = 402/8 = 50.25$ g and $\\bar{R} = 24/8 = 3.0$ g.",
+       "ar": "$\\bar{\\bar{x}} = 402/8 = 50.25$ جم و$\\bar{R} = 24/8 = 3.0$ جم."
+      },
+      {
+       "en": "$UCL_x = 50.25 + 0.577 \\times 3.0 = 51.981$ g.",
+       "ar": "$UCL_x = 50.25 + 0.577 \\times 3.0 = 51.981$ جم."
+      },
+      {
+       "en": "$LCL_x = 50.25 - 1.731 = 48.519$ g.",
+       "ar": "$LCL_x = 50.25 - 1.731 = 48.519$ جم."
+      },
+      {
+       "en": "$UCL_R = 2.114 \\times 3.0 = 6.342$ g and $LCL_R = 0$.",
+       "ar": "$UCL_R = 2.114 \\times 3.0 = 6.342$ جم و$LCL_R = 0$."
+      },
+      {
+       "en": "All means lie between 48.519 and 51.981 and all ranges are below 6.342, so no signal: the process looks in control.",
+       "ar": "جميع المتوسطات بين 48.519 و51.981 وجميع المدى أقل من 6.342، فلا إشارة: تبدو العملية تحت السيطرة."
+      }
+     ],
+     "ans": {
+      "en": "x-bar limits 48.519 to 51.981 g, centre 50.25; R limits 0 to 6.342 g, centre 3.0; in control.",
+      "ar": "حدود x-bar من 48.519 إلى 51.981 جم والمركز 50.25؛ وحدود R من 0 إلى 6.342 جم والمركز 3.0؛ والعملية تحت السيطرة."
+     }
+    },
+    {
+     "q": {
+      "en": "The specification is 44 to 56 g and $d_2 = 2.326$ for n = 5. Use $\\bar{R} = 3.0$. Find $C_p$ and $C_{pk}$ when the mean is 50.25 g, and $C_{pk}$ if the mean drifts to 52.5 g.",
+      "ar": "المواصفة من 44 إلى 56 جم وقيمة $d_2 = 2.326$ عند n = 5. استعمل $\\bar{R} = 3.0$. أوجد $C_p$ و$C_{pk}$ عندما يكون المتوسط 50.25 جم، و$C_{pk}$ إذا انحرف المتوسط إلى 52.5 جم."
+     },
+     "steps": [
+      {
+       "en": "$\\sigma = 3.0/2.326 = 1.290$ g.",
+       "ar": "$\\sigma = 3.0/2.326 = 1.290$ جم."
+      },
+      {
+       "en": "Potential capability: $C_p = (56 - 44)/(6 \\times 1.290) = 12/7.739 = 1.55$.",
+       "ar": "القدرة الكامنة: $C_p = (56 - 44)/(6 \\times 1.290) = 12/7.739 = 1.55$."
+      },
+      {
+       "en": "Mean 50.25: upper side $(56 - 50.25)/3.869 = 1.49$, lower side $(50.25 - 44)/3.869 = 1.62$, so $C_{pk} = 1.49$.",
+       "ar": "المتوسط 50.25: الجانب الأعلى $(56 - 50.25)/3.869 = 1.49$ والأدنى $(50.25 - 44)/3.869 = 1.62$ فيكون $C_{pk} = 1.49$."
+      },
+      {
+       "en": "Mean 52.5: upper side $(56 - 52.5)/3.869 = 0.90$, lower side 2.20, so $C_{pk} = 0.90$.",
+       "ar": "المتوسط 52.5: الجانب الأعلى $(56 - 52.5)/3.869 = 0.90$ والأدنى 2.20 فيكون $C_{pk} = 0.90$."
+      },
+      {
+       "en": "$C_p$ stays 1.55 but the off-centre process now exceeds the upper limit about 0.33% of the time (z = 2.71).",
+       "ar": "يبقى $C_p$ عند 1.55 لكن العملية غير المتمركزة تتجاوز الحد الأعلى نحو 0.33% من الوقت (z = 2.71)."
+      }
+     ],
+     "ans": {
+      "en": "$C_p = 1.55$; $C_{pk} = 1.49$ centred and 0.90 at mean 52.5 g.",
+      "ar": "$C_p = 1.55$؛ و$C_{pk} = 1.49$ عند التمركز و0.90 عند المتوسط 52.5 جم."
+     }
+    },
+    {
+     "q": {
+      "en": "An acceptance plan takes n = 50 items and accepts the lot if at most c = 1 is defective. Find the probability of accepting a lot with 2% defective and one with 5% defective (binomial).",
+      "ar": "تأخذ خطة قبول عينة n = 50 وحدة وتقبل الدفعة إذا كان المعيب c = 1 أو أقل. أوجد احتمال قبول دفعة نسبة المعيب فيها 2% وأخرى 5% (توزيع ذو حدين)."
+     },
+     "steps": [
+      {
+       "en": "At $p = 0.02$: $P(0) = 0.98^{50} = 0.3642$.",
+       "ar": "عند $p = 0.02$: $P(0) = 0.98^{50} = 0.3642$."
+      },
+      {
+       "en": "Exactly one defective: $P(1) = 50 \\times 0.02 \\times 0.98^{49} = 0.3716$.",
+       "ar": "احتمال وجود معيب واحد بالضبط: $P(1) = 50 \\times 0.02 \\times 0.98^{49} = 0.3716$."
+      },
+      {
+       "en": "Acceptance probability: $P_a = 0.3642 + 0.3716 = 0.7358$.",
+       "ar": "احتمال القبول: $P_a = 0.3642 + 0.3716 = 0.7358$."
+      },
+      {
+       "en": "At $p = 0.05$ the same calculation gives $P_a = 0.2794$.",
+       "ar": "عند $p = 0.05$ يعطي الحساب نفسه $P_a = 0.2794$."
+      },
+      {
+       "en": "The plan accepts good lots often and poor lots rarely, but not perfectly; a risk of wrong decisions always remains.",
+       "ar": "تقبل الخطة الدفعات الجيدة كثيراً والرديئة نادراً لكن ليس بشكل تام؛ ويبقى دائماً خطر القرار الخاطئ."
+      }
+     ],
+     "ans": {
+      "en": "$P_a \\approx 0.736$ at 2% defective and $\\approx 0.279$ at 5%.",
+      "ar": "$P_a \\approx 0.736$ عند 2% معيب و$\\approx 0.279$ عند 5%."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the specification limits as control limits on the x-bar chart.",
+      "ar": "استعمال حدود المواصفة كحدود مراقبة على خريطة x-bar."
+     },
+     "cause": {
+      "en": "Both are called limits.",
+      "ar": "كلاهما يُسمى حدوداً."
+     },
+     "right": {
+      "en": "Control limits come from the process data; specification limits come from the customer. They answer different questions.",
+      "ar": "حدود المراقبة تأتي من بيانات العملية وحدود المواصفة من العميل، وكل منهما يجيب عن سؤال مختلف."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Computing $C_p$ and saying the process is capable although the mean is near one limit.",
+      "ar": "حساب $C_p$ والحكم بأن العملية قادرة بينما المتوسط قريب من أحد الحدين."
+     },
+     "cause": {
+      "en": "$C_p$ ignores where the mean sits.",
+      "ar": "$C_p$ لا يراعي موقع المتوسط."
+     },
+     "right": {
+      "en": "Report $C_{pk}$ as well; use $C_p$ only to see the potential if the process were centred.",
+      "ar": "اذكر $C_{pk}$ أيضاً، واستعمل $C_p$ لمعرفة الإمكانية لو كانت العملية متمركزة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Computing capability from a process that is not in control.",
+      "ar": "حساب القدرة من عملية ليست تحت السيطرة."
+     },
+     "cause": {
+      "en": "The control chart step is skipped.",
+      "ar": "تُتجاوز خطوة خريطة المراقبة."
+     },
+     "right": {
+      "en": "First remove special causes; capability is meaningful only for a stable process.",
+      "ar": "أزل الأسباب الخاصة أولاً؛ فالقدرة لا معنى لها إلا لعملية مستقرة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Lean and just-in-time",
+    "ar": "الإنتاج الرشيق والإنتاج في الوقت المناسب"
+   },
+   "idea": [
+    {
+     "en": "Lean thinking starts from value: only what the customer will pay for is value, and everything else is waste. The classic wastes are overproduction, waiting, transport, over-processing, excess inventory, unnecessary motion and defects. Many lists add an eighth, unused talent of employees.",
+     "ar": "ينطلق التفكير الرشيق (Lean) من القيمة: القيمة هي فقط ما يدفع العميل ثمنه، وما سواه هدر. والهدر التقليدي هو الإنتاج الزائد والانتظار والنقل والمعالجة الزائدة والمخزون الزائد والحركة غير الضرورية والعيوب. وتضيف قوائم كثيرة نوعاً ثامناً هو إهدار مهارات العاملين."
+    },
+    {
+     "en": "Just-in-time (JIT) makes only what is needed, when it is needed, using a pull system: a downstream station signals upstream by a kanban card or empty container, whereas a push system produces to a forecast. The five S's (sort, set in order, shine, standardise, sustain) organise the workplace so that waste is easy to see.",
+     "ar": "يُنتج الإنتاج في الوقت المناسب (JIT) ما يلزم فقط عندما يلزم بنظام السحب: تُرسل المحطة اللاحقة إشارة للسابقة ببطاقة كانبان أو حاوية فارغة، بينما يُنتج نظام الدفع وفق التنبؤ. وتنظّم قواعد 5S (الفرز والترتيب والتنظيف والتنميط والاستدامة) مكان العمل حتى يسهل رؤية الهدر."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Takt time = available time / customer demand. Number of kanban containers $N = d \\times L \\times (1 + \\alpha) / C$, where d is demand rate, L is the time for one container to complete a full loop (production, wait, move), $\\alpha$ is a safety allowance and C is units per container; round up. d and L must use the same time unit.",
+     "ar": "زمن التاكت (Takt) = الزمن المتاح ÷ طلب العميل. وعدد حاويات الكانبان $N = d \\times L \\times (1 + \\alpha) / C$ حيث d معدل الطلب، وL زمن الدورة الكاملة للحاوية الواحدة (إنتاج وانتظار ونقل)، و$\\alpha$ هامش أمان، وC عدد الوحدات في الحاوية؛ ونقرّب للأعلى. ويجب أن يستعمل d وL وحدة زمن واحدة."
+    },
+    {
+     "en": "Value-added ratio = value-adding time / total lead time. Conditions for pull to work: stable demand mix, short set-ups, reliable quality and reliable suppliers; with large swings or long set-ups it does not work well.",
+     "ar": "نسبة القيمة المضافة = زمن القيمة المضافة ÷ زمن التسليم الكلي. شروط نجاح السحب: تشكيلة طلب مستقرة وتجهيزات قصيرة وجودة موثوقة وموردون يعتمد عليهم؛ ومع تقلبات كبيرة أو تجهيزات طويلة لا ينجح جيداً."
+    }
+   ],
+   "why": [
+    {
+     "en": "Inventory hides problems: a machine that breaks down or a defect that appears is not noticed when stock covers it. Limiting the number of kanban containers limits work in process, so a problem stops the line at once and must be fixed. The kanban formula simply counts how many containers are needed to cover the demand during one loop plus a margin.",
+     "ar": "المخزون يخفي المشكلات: فعطل الآلة أو ظهور عيب لا يُلاحظ ما دام المخزون يغطيه. وتحديد عدد حاويات الكانبان يحدد العمل تحت التشغيل فتوقف المشكلة الخط فوراً ويجب إصلاحها. وصيغة الكانبان تعدّ ببساطة كم حاوية تلزم لتغطية الطلب خلال دورة واحدة مع هامش."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Example data: a station uses 600 units per day. One container loop takes 0.2 day, the safety allowance is 10%, and a container holds 20 units. How many kanban containers? What is takt time if 450 minutes are available and demand is 300 units?",
+      "ar": "بيانات مثال: محطة تستهلك 600 وحدة يومياً. تستغرق دورة الحاوية 0.2 يوم، وهامش الأمان 10%، وتتسع الحاوية 20 وحدة. كم حاوية كانبان نحتاج؟ وما زمن التاكت إذا كان المتاح 450 دقيقة والطلب 300 وحدة؟"
+     },
+     "steps": [
+      {
+       "en": "Containers: $N = 600 \\times 0.2 \\times 1.10 / 20 = 132/20 = 6.6$.",
+       "ar": "عدد الحاويات: $N = 600 \\times 0.2 \\times 1.10 / 20 = 132/20 = 6.6$."
+      },
+      {
+       "en": "Round up: 7 containers.",
+       "ar": "نقرّب للأعلى: 7 حاويات."
+      },
+      {
+       "en": "Takt time $= 450/300 = 1.5$ minutes per unit.",
+       "ar": "زمن التاكت $= 450/300 = 1.5$ دقيقة للوحدة."
+      },
+      {
+       "en": "Each station must be able to finish a unit in at most 1.5 minutes to keep the pace.",
+       "ar": "يجب أن تنهي كل محطة وحدة في 1.5 دقيقة على الأكثر لتحافظ على الإيقاع."
+      }
+     ],
+     "ans": {
+      "en": "7 kanban containers; takt time 1.5 min per unit.",
+      "ar": "7 حاويات كانبان؛ وزمن التاكت 1.5 دقيقة للوحدة."
+     }
+    },
+    {
+     "q": {
+      "en": "Example data: a part spends 2.5 working days (1200 minutes, taking 480 minutes per day) between raw material and shipping, of which only 30 minutes is value-adding work. Find the value-added ratio and comment.",
+      "ar": "بيانات مثال: قطعة تقضي 2.5 يوم عمل (1200 دقيقة بواقع 480 دقيقة يومياً) بين المادة الخام والشحن، منها 30 دقيقة فقط عمل مضيف للقيمة. أوجد نسبة القيمة المضافة وعلّق."
+     },
+     "steps": [
+      {
+       "en": "Ratio $= 30/1200 = 0.025 = 2.5\\%$.",
+       "ar": "النسبة $= 30/1200 = 0.025 = 2.5\\%$."
+      },
+      {
+       "en": "So 97.5% of the lead time is waiting, moving or other non-value time.",
+       "ar": "إذن 97.5% من زمن التسليم انتظار ونقل وزمن غير مضيف للقيمة."
+      },
+      {
+       "en": "Cutting the waiting by half (to 585 minutes) would give a ratio near $30/615 = 4.9\\%$ without touching the work itself.",
+       "ar": "وتخفيض الانتظار إلى النصف (إلى 585 دقيقة) يعطي نسبة قريبة من $30/615 = 4.9\\%$ دون المساس بالعمل نفسه."
+      },
+      {
+       "en": "Lean effort therefore targets waiting and stock first, not just faster machines.",
+       "ar": "فيتجه الجهد الرشيق إلى الانتظار والمخزون أولاً لا إلى تسريع الآلات فقط."
+      }
+     ],
+     "ans": {
+      "en": "Value-added ratio 2.5%; most time is waste, so attack waiting and inventory first.",
+      "ar": "نسبة القيمة المضافة 2.5%؛ ومعظم الزمن هدر، فنبدأ بالانتظار والمخزون."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Rounding the kanban number down from 6.6 to 6.",
+      "ar": "تقريب عدد الكانبان من 6.6 إلى 6 للأسفل."
+     },
+     "cause": {
+      "en": "The nearest integer is used.",
+      "ar": "يُستعمل أقرب عدد صحيح."
+     },
+     "right": {
+      "en": "Round up, otherwise the downstream station starves.",
+      "ar": "قرّب للأعلى وإلا جاعت المحطة اللاحقة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using lead time in days with demand per hour in the kanban formula.",
+      "ar": "استعمال زمن توريد بالأيام مع طلب في الساعة في صيغة الكانبان."
+     },
+     "cause": {
+      "en": "The two data come from different sheets.",
+      "ar": "تأتي البيانات من جداول مختلفة."
+     },
+     "right": {
+      "en": "Convert both to one time unit first.",
+      "ar": "حوّل الاثنين إلى وحدة زمن واحدة أولاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Thinking JIT simply means holding less stock.",
+      "ar": "الظن أن JIT يعني ببساطة تخفيض المخزون."
+     },
+     "cause": {
+      "en": "Only the visible result is noticed.",
+      "ar": "يُلاحَظ الناتج الظاهر فقط."
+     },
+     "right": {
+      "en": "JIT removes the causes that required stock: long set-ups, defects, unreliable suppliers and breakdowns.",
+      "ar": "يزيل JIT الأسباب التي استدعت المخزون: التجهيزات الطويلة والعيوب وعدم موثوقية الموردين والأعطال."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Supply chain basics",
+    "ar": "أساسيات سلسلة الإمداد"
+   },
+   "idea": [
+    {
+     "en": "A supply chain links suppliers, manufacturers, distributors, retailers and customers through flows of materials (downstream), money (upstream) and information (both ways). Each link holds stock and orders from the one before it. The chain performs well only when the links share information and plan together.",
+     "ar": "تربط سلسلة الإمداد (Supply Chain) الموردين والمصنّعين والموزعين وتجار التجزئة والعملاء بتدفقات المواد (نحو العميل) والمال (عكسياً) والمعلومات (في الاتجاهين). وكل حلقة تحتفظ بمخزون وتطلب من التي قبلها. ولا تؤدي السلسلة جيداً إلا إذا تبادلت الحلقات المعلومات وخططت معاً."
+    },
+    {
+     "en": "The bullwhip effect: small changes in consumer demand become larger and larger swings in orders as we move upstream. Typical causes are forecasting from the orders just received, batching of orders, price promotions and shortage gaming. Remedies are sharing real sales data, smaller order batches, stable prices and shorter lead times.",
+     "ar": "تأثير السوط (Bullwhip Effect): تتحول التغيرات الصغيرة في طلب المستهلك إلى تذبذبات أكبر فأكبر في الأوامر كلما اتجهنا نحو المنبع. ومن أسبابه المعتادة التنبؤ من الأوامر المستلمة للتو، وتجميع الأوامر في دفعات، والعروض السعرية، والمبالغة في الطلب عند الشح. وعلاجه بمشاركة بيانات المبيعات الحقيقية ودفعات أصغر وأسعار مستقرة وأزمنة توريد أقصر."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Make-or-buy compares total cost: make = F + vQ, buy = pQ, with p the purchase price. Break-even $Q^* = F/(p - v)$ when $p > v$. Make above $Q^*$, buy below it, provided capacity exists and quality and delivery are equal. Strategic factors (secrecy of know-how, supplier reliability, core skills) can override cost.",
+     "ar": "قرار التصنيع أو الشراء (Make or Buy) يقارن التكلفة الكلية: التصنيع = F + vQ والشراء = pQ حيث p سعر الشراء. نقطة التعادل $Q^* = F/(p - v)$ عندما $p > v$. نصنّع فوق $Q^*$ ونشتري تحتها بشرط توفر الطاقة وتساوي الجودة والتسليم. وقد تتغلب العوامل الاستراتيجية (سرية الخبرة وموثوقية المورد والمهارات الأساسية) على التكلفة."
+    },
+    {
+     "en": "Procurement in outline: identify the need, choose suppliers (price, quality, delivery, reliability), negotiate, order, follow up, and review performance. Bullwhip measure: compare the range or variance of orders at a stage with the range or variance of consumer demand.",
+     "ar": "المشتريات باختصار: تحديد الحاجة، واختيار الموردين (السعر والجودة والتسليم والموثوقية)، والتفاوض، وإصدار الأمر، والمتابعة، وتقييم الأداء. ويقاس السوط بمقارنة مدى أو تباين الأوامر في حلقة مع مدى أو تباين طلب المستهلك."
+    }
+   ],
+   "why": [
+    {
+     "en": "Each stage sees only the orders of the stage below it, not the true consumer demand. If it reacts to the latest change by ordering extra to fill its own stock, the next stage sees an even larger change. The reaction is repeated at every stage, so the swings multiply. Sharing point-of-sale data breaks this chain of overreactions.",
+     "ar": "كل حلقة ترى أوامر الحلقة التي تليها فقط لا طلب المستهلك الحقيقي. فإذا استجابت لآخر تغير بطلب إضافي لملء مخزونها رأت الحلقة التالية تغيراً أكبر. وتتكرر الاستجابة في كل حلقة فتتضاعف التذبذبات. ومشاركة بيانات نقطة البيع تكسر سلسلة ردود الفعل المبالغ فيها هذه."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Example data (illustrative rule): consumer demand is 100, 100, 110, 110, 110 units in weeks 1 to 5. Each stage (retailer, wholesaler, factory) orders: demand it sees + 2 x (change from last week's demand it saw), never below 0. Show the orders at each stage.",
+      "ar": "بيانات مثال (قاعدة توضيحية): طلب المستهلك 100 و100 و110 و110 و110 وحدة في الأسابيع 1 إلى 5. كل حلقة (تاجر التجزئة، تاجر الجملة، المصنع) تطلب: الطلب الذي تراه + 2 × (التغير عن طلب الأسبوع الماضي الذي رأته) وبحد أدنى صفر. بيّن الأوامر عند كل حلقة."
+     },
+     "steps": [
+      {
+       "en": "Retailer sees 100, 100, 110, 110, 110. Week 3: $110 + 2 \\times 10 = 130$; later weeks 110. Orders: 100, 100, 130, 110, 110.",
+       "ar": "تاجر التجزئة يرى 100 و100 و110 و110 و110. الأسبوع 3: $110 + 2 \\times 10 = 130$ وبعده 110. أوامره: 100 و100 و130 و110 و110."
+      },
+      {
+       "en": "Wholesaler sees those orders. Week 3: $130 + 2 \\times 30 = 190$; week 4: $110 + 2 \\times (-20) = 70$; week 5: 110. Orders: 100, 100, 190, 70, 110.",
+       "ar": "تاجر الجملة يرى هذه الأوامر. الأسبوع 3: $130 + 2 \\times 30 = 190$؛ والأسبوع 4: $110 + 2 \\times (-20) = 70$؛ والأسبوع 5: 110. أوامره: 100 و100 و190 و70 و110."
+      },
+      {
+       "en": "Factory sees those. Week 3: $190 + 2 \\times 90 = 370$; week 4: $70 + 2 \\times (-120) = -170$, floored at 0; week 5: $110 + 2 \\times 40 = 190$. Orders: 100, 100, 370, 0, 190.",
+       "ar": "المصنع يرى هذه. الأسبوع 3: $190 + 2 \\times 90 = 370$؛ والأسبوع 4: $70 + 2 \\times (-120) = -170$ ونثبّتها عند 0؛ والأسبوع 5: $110 + 2 \\times 40 = 190$. أوامره: 100 و100 و370 و0 و190."
+      },
+      {
+       "en": "Range (max - min) by stage: consumers 10, retailer 30, wholesaler 120, factory 370.",
+       "ar": "المدى (الأكبر - الأصغر) بحسب الحلقة: المستهلكون 10 وتاجر التجزئة 30 والجملة 120 والمصنع 370."
+      },
+      {
+       "en": "A permanent rise of 10 units at the shop became an order of 370 and then 0 at the factory.",
+       "ar": "ارتفاع دائم قدره 10 وحدات في المتجر تحوّل عند المصنع إلى أمر بـ 370 ثم 0."
+      }
+     ],
+     "ans": {
+      "en": "Ranges 10, 30, 120, 370: the swing grows at every stage upstream (the rule is only an illustration).",
+      "ar": "المدى 10 و30 و120 و370: يكبر التذبذب في كل حلقة نحو المنبع (والقاعدة للتوضيح فقط)."
+     }
+    },
+    {
+     "q": {
+      "en": "Example data: a component can be made in-house with F = SAR 80000 per year and v = SAR 14 per unit, or bought at SAR 20 per unit. Which is cheaper at 10000 and at 15000 units per year?",
+      "ar": "بيانات مثال: مكوّن يمكن تصنيعه داخلياً بتكلفة ثابتة 80000 ريال سنوياً ومتغيرة 14 ريالاً للوحدة، أو شراؤه بـ 20 ريالاً للوحدة. أيهما أرخص عند 10000 وعند 15000 وحدة سنوياً؟"
+     },
+     "steps": [
+      {
+       "en": "Break-even: $Q^* = 80000/(20 - 14) = 13333$ units.",
+       "ar": "التعادل: $Q^* = 80000/(20 - 14) = 13333$ وحدة."
+      },
+      {
+       "en": "At 10000: make $= 80000 + 140000 = 220000$; buy $= 200000$ SAR, so buy.",
+       "ar": "عند 10000: التصنيع $= 80000 + 140000 = 220000$؛ والشراء $= 200000$ ريال، فنشتري."
+      },
+      {
+       "en": "At 15000: make $= 80000 + 210000 = 290000$; buy $= 300000$ SAR, so make.",
+       "ar": "عند 15000: التصنيع $= 80000 + 210000 = 290000$؛ والشراء $= 300000$ ريال، فنصنّع."
+      },
+      {
+       "en": "Before deciding, check capacity, quality, supplier reliability and the risk that the volume forecast is wrong.",
+       "ar": "وقبل القرار نفحص الطاقة والجودة وموثوقية المورد وخطر خطأ توقع الحجم."
+      }
+     ],
+     "ans": {
+      "en": "Buy at 10000 (SAR 200000); make at 15000 (SAR 290000); break-even about 13333 units.",
+      "ar": "نشتري عند 10000 (200000 ريال)؛ ونصنّع عند 15000 (290000 ريال)؛ والتعادل نحو 13333 وحدة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Blaming the bullwhip on the supplier of the last stage only.",
+      "ar": "إلقاء اللوم على مورد الحلقة الأخيرة وحده."
+     },
+     "cause": {
+      "en": "The swing is largest there.",
+      "ar": "التذبذب الأكبر يظهر هناك."
+     },
+     "right": {
+      "en": "The cause is in the decision rules and information at every stage; fix the information flow of the whole chain.",
+      "ar": "السبب في قواعد القرار والمعلومات عند كل حلقة، فيُصلَح تدفق المعلومات في السلسلة كلها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Comparing make and buy by variable cost only, ignoring the fixed cost.",
+      "ar": "مقارنة التصنيع والشراء بالتكلفة المتغيرة فقط وإهمال الثابتة."
+     },
+     "cause": {
+      "en": "The fixed cost already exists in the plant.",
+      "ar": "التكلفة الثابتة موجودة أصلاً في المصنع."
+     },
+     "right": {
+      "en": "Include only fixed costs that would really disappear if you buy; sunk costs that stay are not relevant.",
+      "ar": "أدرج فقط التكاليف الثابتة التي ستزول فعلاً عند الشراء؛ أما المتبقية فغير ملائمة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Treating the supply chain as a single company's problem.",
+      "ar": "اعتبار سلسلة الإمداد مشكلة شركة واحدة."
+     },
+     "cause": {
+      "en": "Students think in terms of one organisation.",
+      "ar": "يفكر الطلاب في منشأة واحدة."
+     },
+     "right": {
+      "en": "Performance depends on coordination between companies: shared forecasts, shared stock data and agreed lead times.",
+      "ar": "يعتمد الأداء على التنسيق بين الشركات: تنبؤات مشتركة وبيانات مخزون مشتركة وأزمنة توريد متفق عليها."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Queuing and waiting lines",
+    "ar": "خطوط الانتظار"
+   },
+   "idea": [
+    {
+     "en": "Waiting lines appear when customers arrive randomly and service takes a random time. Even if the server is fast enough on average, a random burst of arrivals makes a line. A queuing model gives the average line length and waiting time so that we can choose the capacity.",
+     "ar": "تظهر خطوط الانتظار (Waiting Lines) عندما يصل العملاء عشوائياً ويستغرق تقديم الخدمة زمناً عشوائياً. وحتى لو كان مقدّم الخدمة سريعاً بما يكفي في المتوسط فإن دفعة عشوائية من الوصول تصنع طابوراً. ويعطي نموذج الانتظار متوسط طول الطابور وزمن الانتظار لنختار الطاقة المناسبة."
+    },
+    {
+     "en": "The simplest model, M/M/1, has one server, Poisson arrivals at rate $\\lambda$ and exponential service times with rate $\\mu$. Utilisation $\\rho = \\lambda/\\mu$ must be below 1, otherwise the line grows without limit.",
+     "ar": "أبسط نموذج هو M/M/1: مقدّم خدمة واحد، ووصول بوسون بمعدل $\\lambda$، وأزمنة خدمة أسية بمعدل $\\mu$. ويجب أن تكون نسبة الاستغلال $\\rho = \\lambda/\\mu$ أقل من 1 وإلا نما الطابور بلا حد."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For M/M/1 in steady state: $\\rho = \\lambda/\\mu$; $P_0 = 1 - \\rho$; $P(n \\ge k) = \\rho^k$; average number in system $L = \\rho/(1-\\rho) = \\lambda/(\\mu - \\lambda)$; in queue $L_q = \\rho^2/(1-\\rho)$; time in system $W = 1/(\\mu - \\lambda)$; time in queue $W_q = \\rho/(\\mu - \\lambda)$.",
+     "ar": "في نموذج M/M/1 عند الاستقرار: $\\rho = \\lambda/\\mu$؛ و$P_0 = 1 - \\rho$؛ و$P(n \\ge k) = \\rho^k$؛ ومتوسط العدد في النظام $L = \\rho/(1-\\rho) = \\lambda/(\\mu - \\lambda)$؛ وفي الطابور $L_q = \\rho^2/(1-\\rho)$؛ والزمن في النظام $W = 1/(\\mu - \\lambda)$؛ والزمن في الطابور $W_q = \\rho/(\\mu - \\lambda)$."
+    },
+    {
+     "en": "Assumptions: random (Poisson) arrivals, exponential service, one server, first-come first-served, infinite waiting room and population, steady state ($\\rho < 1$). Little's law links them: $L = \\lambda W$ and $L_q = \\lambda W_q$. Use the same time unit for $\\lambda$ and $\\mu$.",
+     "ar": "الافتراضات: وصول عشوائي (بوسون)، وخدمة أسية، ومقدّم خدمة واحد، والأسبقية للأول وصولاً، وسعة انتظار ومجتمع غير محدودين، وحالة استقرار ($\\rho < 1$). ويربط قانون ليتل بينها: $L = \\lambda W$ و$L_q = \\lambda W_q$. استعمل وحدة الزمن نفسها لـ $\\lambda$ و$\\mu$."
+    }
+   ],
+   "why": [
+    {
+     "en": "When the server is busy 80% of the time, a new arrival finds it busy 80% of the time and must wait. Because $L = \\rho/(1-\\rho)$, the line grows very fast as $\\rho$ nears 1: at 50% utilisation L is 1, at 80% it is 4, at 90% it is 9. That is why running a service at full utilisation means very long waits.",
+     "ar": "عندما يكون مقدّم الخدمة مشغولاً 80% من الوقت يجده القادم الجديد مشغولاً بالنسبة نفسها فينتظر. ولأن $L = \\rho/(1-\\rho)$ ينمو الطابور بسرعة كبيرة عندما تقترب $\\rho$ من 1: عند استغلال 50% تكون L تساوي 1، وعند 80% تساوي 4، وعند 90% تساوي 9. ولهذا يعني تشغيل الخدمة عند الاستغلال الكامل انتظاراً طويلاً جداً."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Example data: a pharmacy counter has one server. Customers arrive at $\\lambda = 12$ per hour, and service takes 4 minutes on average ($\\mu = 15$ per hour). Find $\\rho$, $L$, $L_q$, $W$, $W_q$, the chance the server is idle, and the chance of 4 or more customers in the system.",
+      "ar": "بيانات مثال: منفذ صيدلية فيه مقدّم خدمة واحد. يصل العملاء بمعدل $\\lambda = 12$ في الساعة، وتستغرق الخدمة 4 دقائق في المتوسط ($\\mu = 15$ في الساعة). أوجد $\\rho$ و$L$ و$L_q$ و$W$ و$W_q$ واحتمال أن يكون مقدّم الخدمة فارغاً واحتمال وجود 4 عملاء أو أكثر في النظام."
+     },
+     "steps": [
+      {
+       "en": "$\\rho = 12/15 = 0.80 < 1$, so a steady state exists.",
+       "ar": "$\\rho = 12/15 = 0.80 < 1$ فالاستقرار ممكن."
+      },
+      {
+       "en": "$L = 0.8/0.2 = 4$ customers; $L_q = 0.64/0.2 = 3.2$ customers.",
+       "ar": "$L = 0.8/0.2 = 4$ عملاء؛ و$L_q = 0.64/0.2 = 3.2$ عميل."
+      },
+      {
+       "en": "$W = 1/(15 - 12) = 1/3$ hour $= 20$ minutes; $W_q = 0.8/3 = 0.267$ hour $= 16$ minutes.",
+       "ar": "$W = 1/(15 - 12) = 1/3$ ساعة $= 20$ دقيقة؛ و$W_q = 0.8/3 = 0.267$ ساعة $= 16$ دقيقة."
+      },
+      {
+       "en": "Check with Little: $\\lambda W = 12 \\times 1/3 = 4 = L$ and $\\lambda W_q = 12 \\times 0.267 = 3.2 = L_q$.",
+       "ar": "تحقق بقانون ليتل: $\\lambda W = 12 \\times 1/3 = 4 = L$ و$\\lambda W_q = 12 \\times 0.267 = 3.2 = L_q$."
+      },
+      {
+       "en": "Idle: $P_0 = 1 - 0.8 = 0.20$. Four or more: $0.8^4 = 0.4096$.",
+       "ar": "فارغ: $P_0 = 1 - 0.8 = 0.20$. أربعة فأكثر: $0.8^4 = 0.4096$."
+      },
+      {
+       "en": "Both numbers use the same time unit (hours, then converted), so the units are consistent.",
+       "ar": "والأرقام كلها بوحدة زمن واحدة (الساعة ثم حُوّلت إلى دقائق) فالوحدات متسقة."
+      }
+     ],
+     "ans": {
+      "en": "$\\rho = 0.8$; $L = 4$; $L_q = 3.2$; $W = 20$ min; $W_q = 16$ min; $P_0 = 0.2$; $P(n \\ge 4) = 0.41$.",
+      "ar": "$\\rho = 0.8$؛ $L = 4$؛ $L_q = 3.2$؛ $W = 20$ دقيقة؛ $W_q = 16$ دقيقة؛ $P_0 = 0.2$؛ $P(n \\ge 4) = 0.41$."
+     }
+    },
+    {
+     "q": {
+      "en": "A bank counter has $\\lambda = 6$ and $\\mu = 8$ customers per hour. Find $L$, $W$, $W_q$ and the chance that 3 or more customers are present. What happens to $W$ if $\\lambda$ rises to 7.5?",
+      "ar": "منفذ مصرفي فيه $\\lambda = 6$ و$\\mu = 8$ عملاء في الساعة. أوجد $L$ و$W$ و$W_q$ واحتمال وجود 3 عملاء أو أكثر. وماذا يحدث لـ $W$ إذا ارتفعت $\\lambda$ إلى 7.5؟"
+     },
+     "steps": [
+      {
+       "en": "$\\rho = 6/8 = 0.75$ and $L = 0.75/0.25 = 3$ customers.",
+       "ar": "$\\rho = 6/8 = 0.75$ و$L = 0.75/0.25 = 3$ عملاء."
+      },
+      {
+       "en": "$W = 1/(8 - 6) = 0.5$ hour $= 30$ minutes.",
+       "ar": "$W = 1/(8 - 6) = 0.5$ ساعة $= 30$ دقيقة."
+      },
+      {
+       "en": "$W_q = 0.75 \\times 0.5 = 0.375$ hour $= 22.5$ minutes.",
+       "ar": "$W_q = 0.75 \\times 0.5 = 0.375$ ساعة $= 22.5$ دقيقة."
+      },
+      {
+       "en": "Three or more present: $P(n \\ge 3) = 0.75^3 = 0.4219$.",
+       "ar": "ثلاثة عملاء أو أكثر: $P(n \\ge 3) = 0.75^3 = 0.4219$."
+      },
+      {
+       "en": "At $\\lambda = 7.5$: $W = 1/(8 - 7.5) = 2$ hours. A 25% rise in arrivals multiplies the wait by four.",
+       "ar": "عند $\\lambda = 7.5$: $W = 1/(8 - 7.5) = 2$ ساعة. فزيادة الوصول 25% تضاعف الانتظار أربع مرات."
+      }
+     ],
+     "ans": {
+      "en": "$L = 3$; $W = 30$ min; $W_q = 22.5$ min; $P(n \\ge 3) = 0.42$; at $\\lambda = 7.5$, $W = 2$ hours.",
+      "ar": "$L = 3$؛ $W = 30$ دقيقة؛ $W_q = 22.5$ دقيقة؛ $P(n \\ge 3) = 0.42$؛ وعند $\\lambda = 7.5$ يصبح $W = 2$ ساعة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Applying the M/M/1 formulas when $\\lambda \\ge \\mu$.",
+      "ar": "تطبيق صيغ M/M/1 عندما $\\lambda \\ge \\mu$."
+     },
+     "cause": {
+      "en": "The formula gives a number or a negative value that looks fine.",
+      "ar": "تعطي الصيغة رقماً أو قيمة سالبة تبدو مقبولة."
+     },
+     "right": {
+      "en": "Check $\\rho < 1$ first; otherwise the queue has no steady state and grows without limit.",
+      "ar": "افحص $\\rho < 1$ أولاً؛ وإلا فلا استقرار للطابور وينمو بلا حد."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Giving $W$ as 0.33 and calling it minutes.",
+      "ar": "كتابة $W$ بالقيمة 0.33 واعتبارها دقائق."
+     },
+     "cause": {
+      "en": "The rates are per hour, so W comes out in hours.",
+      "ar": "المعدلات في الساعة فيخرج W بالساعات."
+     },
+     "right": {
+      "en": "Convert: 0.333 hour = 20 minutes. Always write the unit.",
+      "ar": "حوّل: 0.333 ساعة = 20 دقيقة. واكتب الوحدة دائماً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Confusing time in system W with time in queue $W_q$.",
+      "ar": "الخلط بين الزمن في النظام W والزمن في الطابور $W_q$."
+     },
+     "cause": {
+      "en": "Both are called waiting time.",
+      "ar": "كلاهما يسمى زمن انتظار."
+     },
+     "right": {
+      "en": "$W = W_q + 1/\\mu$: waiting plus service. Read which one the question asks for.",
+      "ar": "$W = W_q + 1/\\mu$: انتظار وخدمة. اقرأ أيهما يطلب السؤال."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "Example data: a clinic serves 2400 patients in a month using 1280 staff-hours. After a new appointment system it serves 2640 patients using the same hours. Find the productivity before and after, and the percentage change.",
+    "ar": "بيانات مثال: عيادة تخدم 2400 مريض في الشهر باستخدام 1280 ساعة عمل. وبعد نظام مواعيد جديد تخدم 2640 مريضاً بالساعات نفسها. أوجد الإنتاجية قبل وبعد ونسبة التغير."
+   },
+   "ans": {
+    "en": "1.875 then 2.0625 patients per staff-hour; +10%.",
+    "ar": "1.875 ثم 2.0625 مريض لكل ساعة عمل؛ بزيادة 10%."
+   },
+   "sol": [
+    {
+     "en": "Before: $2400/1280 = 1.875$ patients per hour.",
+     "ar": "قبل: $2400/1280 = 1.875$ مريض في الساعة."
+    },
+    {
+     "en": "After: $2640/1280 = 2.0625$ patients per hour.",
+     "ar": "بعد: $2640/1280 = 2.0625$ مريض في الساعة."
+    },
+    {
+     "en": "Change $= (2.0625 - 1.875)/1.875 = 0.10$, so +10%. Hours are unchanged, so it equals the rise in patients, $240/2400$.",
+     "ar": "التغير $= (2.0625 - 1.875)/1.875 = 0.10$ أي +10%. والساعات ثابتة فيساوي زيادة المرضى $240/2400$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 1,
+   "q": {
+    "en": "Example data: process X has F = SAR 90000 and v = SAR 25 per unit; process Y has F = SAR 210000 and v = SAR 10 per unit. Find the break-even quantity and choose a process for 6000 and for 10000 units.",
+    "ar": "بيانات مثال: العملية X تكلفتها الثابتة 90000 ريال والمتغيرة 25 ريالاً للوحدة؛ والعملية Y ثابتة 210000 ريال ومتغيرة 10 ريالات للوحدة. أوجد كمية التعادل واختر العملية عند 6000 وعند 10000 وحدة."
+   },
+   "ans": {
+    "en": "Break-even 8000 units; X at 6000 (SAR 240000 against 270000); Y at 10000 (SAR 310000 against 340000).",
+    "ar": "التعادل 8000 وحدة؛ X عند 6000 (240000 مقابل 270000 ريال)؛ وY عند 10000 (310000 مقابل 340000 ريال)."
+   },
+   "sol": [
+    {
+     "en": "Equate: $90000 + 25Q = 210000 + 10Q$, so $15Q = 120000$ and $Q = 8000$.",
+     "ar": "نساوي: $90000 + 25Q = 210000 + 10Q$ فيكون $15Q = 120000$ و$Q = 8000$."
+    },
+    {
+     "en": "At 6000: X $= 90000 + 150000 = 240000$; Y $= 210000 + 60000 = 270000$ SAR.",
+     "ar": "عند 6000: X $= 90000 + 150000 = 240000$؛ وY $= 210000 + 60000 = 270000$ ريال."
+    },
+    {
+     "en": "At 10000: X $= 340000$; Y $= 310000$ SAR. The higher-fixed-cost process Y wins only above 8000.",
+     "ar": "عند 10000: X $= 340000$؛ وY $= 310000$ ريال. والعملية Y الأعلى ثابتاً لا تفوز إلا فوق 8000."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "Example data: a line has four serial steps with one worker each, taking 5, 9, 6 and 4 minutes per unit. Find the bottleneck, the capacity per hour, the utilisation of each step, and the throughput time without waiting. Then a second worker is added in parallel at the bottleneck: what is the new capacity?",
+    "ar": "بيانات مثال: خط من أربع خطوات متسلسلة بعامل واحد لكل خطوة وأزمنتها 5 و9 و6 و4 دقائق للوحدة. أوجد الاختناق والطاقة في الساعة ونسبة استغلال كل خطوة وزمن التدفق دون انتظار. ثم أُضيف عامل ثان بالتوازي عند الاختناق: ما الطاقة الجديدة؟"
+   },
+   "ans": {
+    "en": "Bottleneck step 2; 6.67 units/h; utilisation 55.6%, 100%, 66.7%, 44.4%; 24 min; new capacity 10 units/h (+50%).",
+    "ar": "الاختناق الخطوة 2؛ الطاقة 6.67 وحدة/ساعة؛ الاستغلال 55.6% و100% و66.7% و44.4%؛ 24 دقيقة؛ والطاقة الجديدة 10 وحدات/ساعة (+50%)."
+   },
+   "sol": [
+    {
+     "en": "Capacities: $60/5 = 12$, $60/9 = 6.67$, $60/6 = 10$, $60/4 = 15$ units per hour. The minimum, 6.67, is step 2.",
+     "ar": "الطاقات: $60/5 = 12$ و$60/9 = 6.67$ و$60/6 = 10$ و$60/4 = 15$ وحدة في الساعة. والأصغر 6.67 هي الخطوة 2."
+    },
+    {
+     "en": "Utilisation at 6.67 per hour: $6.67/12 = 55.6\\%$, $100\\%$, $6.67/10 = 66.7\\%$, $6.67/15 = 44.4\\%$.",
+     "ar": "الاستغلال عند 6.67 في الساعة: $6.67/12 = 55.6\\%$ و$100\\%$ و$6.67/10 = 66.7\\%$ و$6.67/15 = 44.4\\%$."
+    },
+    {
+     "en": "Throughput time $= 5 + 9 + 6 + 4 = 24$ minutes.",
+     "ar": "زمن التدفق $= 5 + 9 + 6 + 4 = 24$ دقيقة."
+    },
+    {
+     "en": "With two workers step 2 gives 13.33 per hour; the minimum is now step 3 at 10 per hour, a gain of $10/6.67 - 1 = 50\\%$.",
+     "ar": "بعاملين تعطي الخطوة 2 نحو 13.33 في الساعة؛ والأصغر الآن الخطوة 3 بـ 10 في الساعة، أي زيادة $10/6.67 - 1 = 50\\%$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 2,
+   "q": {
+    "en": "Example data: on average 18 customers are inside a pharmacy and 36 arrive per hour (stable system). Find the average time a customer spends inside. If management wants this time to be 20 minutes at the same arrival rate, how many customers should be inside on average?",
+    "ar": "بيانات مثال: يوجد في صيدلية 18 عميلاً في المتوسط ويصل 36 عميلاً في الساعة (نظام مستقر). أوجد متوسط زمن بقاء العميل داخلها. وإذا أرادت الإدارة أن يكون هذا الزمن 20 دقيقة بمعدل الوصول نفسه فكم عميلاً ينبغي أن يكون داخلها في المتوسط؟"
+   },
+   "ans": {
+    "en": "30 minutes; then 12 customers.",
+    "ar": "30 دقيقة؛ ثم 12 عميلاً."
+   },
+   "sol": [
+    {
+     "en": "Little's law: $W = L/\\lambda = 18/36 = 0.5$ hour $= 30$ minutes.",
+     "ar": "قانون ليتل: $W = L/\\lambda = 18/36 = 0.5$ ساعة $= 30$ دقيقة."
+    },
+    {
+     "en": "Target $W = 20$ min $= 1/3$ hour.",
+     "ar": "الهدف $W = 20$ دقيقة $= 1/3$ ساعة."
+    },
+    {
+     "en": "$L = \\lambda W = 36 \\times 1/3 = 12$ customers.",
+     "ar": "$L = \\lambda W = 36 \\times 1/3 = 12$ عميلاً."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "Example data: three candidate sites X, Y, Z are scored from 1 to 10 on cost (weight 0.35), labour (0.25), transport (0.25), services (0.15). X scores 8, 6, 7, 5; Y scores 6, 9, 8, 7; Z scores 9, 5, 5, 8. Which site is best?",
+    "ar": "بيانات مثال: ثلاثة مواقع X وY وZ تُقيَّم من 1 إلى 10 على التكلفة (وزن 0.35) والعمالة (0.25) والنقل (0.25) والخدمات (0.15). درجات X: 8 و6 و7 و5؛ ودرجات Y: 6 و9 و8 و7؛ ودرجات Z: 9 و5 و5 و8. أي موقع أفضل؟"
+   },
+   "ans": {
+    "en": "Y, with 7.40 (X 6.80, Z 6.85).",
+    "ar": "الموقع Y بدرجة 7.40 (X: 6.80 وZ: 6.85)."
+   },
+   "sol": [
+    {
+     "en": "Weights add to 1.00, as required.",
+     "ar": "الأوزان مجموعها 1.00 كما يلزم."
+    },
+    {
+     "en": "X $= 0.35(8) + 0.25(6) + 0.25(7) + 0.15(5) = 2.80 + 1.50 + 1.75 + 0.75 = 6.80$.",
+     "ar": "الموقع X $= 0.35(8) + 0.25(6) + 0.25(7) + 0.15(5) = 2.80 + 1.50 + 1.75 + 0.75 = 6.80$."
+    },
+    {
+     "en": "Y $= 2.10 + 2.25 + 2.00 + 1.05 = 7.40$.",
+     "ar": "الموقع Y $= 2.10 + 2.25 + 2.00 + 1.05 = 7.40$."
+    },
+    {
+     "en": "Z $= 3.15 + 1.25 + 1.25 + 1.20 = 6.85$. Y is highest.",
+     "ar": "Z $= 3.15 + 1.25 + 1.25 + 1.20 = 6.85$. فالأعلى هو Y."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "Example data: a warehouse serves four stores at coordinates (km) and weekly loads (pallets): S1 (10, 30) 40; S2 (20, 10) 60; S3 (40, 50) 100; S4 (50, 20) 50. Find the centre of gravity.",
+    "ar": "بيانات مثال: مستودع يخدم أربعة متاجر بإحداثياتها (كم) وأحمالها الأسبوعية (منصّات): S1 (10، 30) 40؛ وS2 (20، 10) 60؛ وS3 (40، 50) 100؛ وS4 (50، 20) 50. أوجد مركز الثقل."
+   },
+   "ans": {
+    "en": "(32.4, 31.2) km.",
+    "ar": "(32.4، 31.2) كم."
+   },
+   "sol": [
+    {
+     "en": "Total load $= 40 + 60 + 100 + 50 = 250$.",
+     "ar": "الحمل الكلي $= 40 + 60 + 100 + 50 = 250$."
+    },
+    {
+     "en": "$\\sum x w = 400 + 1200 + 4000 + 2500 = 8100$, so $\\bar{x} = 32.4$.",
+     "ar": "$\\sum x w = 400 + 1200 + 4000 + 2500 = 8100$ فـ $\\bar{x} = 32.4$."
+    },
+    {
+     "en": "$\\sum y w = 1200 + 600 + 5000 + 1000 = 7800$, so $\\bar{y} = 31.2$.",
+     "ar": "$\\sum y w = 1200 + 600 + 5000 + 1000 = 7800$ فـ $\\bar{y} = 31.2$."
+    },
+    {
+     "en": "The point is pulled toward S3, the heaviest store.",
+     "ar": "تنجذب النقطة نحو S3 وهو أثقل المتاجر."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "Example data: 480 minutes are available per day and demand is 320 units per day. Tasks (minutes, predecessors): A 0.5 (none), B 0.7 (A), C 0.4 (A), D 0.6 (B, C), E 0.3 (C), F 0.8 (D, E), G 0.5 (F). Find CT, the minimum stations, a balance by the longest-task rule, and its efficiency.",
+    "ar": "بيانات مثال: الزمن المتاح 480 دقيقة يومياً والطلب 320 وحدة يومياً. المهام (بالدقائق وسوابقها): A 0.5 (لا شيء)، B 0.7 (A)، C 0.4 (A)، D 0.6 (B، C)، E 0.3 (C)، F 0.8 (D، E)، G 0.5 (F). أوجد CT والحد الأدنى للمحطات وموازنة بقاعدة المهمة الأطول وكفاءتها."
+   },
+   "ans": {
+    "en": "CT 1.5 min; 3 stations: {A,B}, {C,D,E}, {F,G}; efficiency 84.4%.",
+    "ar": "CT = 1.5 دقيقة؛ 3 محطات: {A,B} و{C,D,E} و{F,G}؛ الكفاءة 84.4%."
+   },
+   "sol": [
+    {
+     "en": "$CT = 480/320 = 1.5$ min; $\\sum t = 3.8$ min; $N_{min} = \\lceil 3.8/1.5 \\rceil = \\lceil 2.53 \\rceil = 3$.",
+     "ar": "$CT = 480/320 = 1.5$ دقيقة؛ و$\\sum t = 3.8$ دقيقة؛ و$N_{min} = \\lceil 3.8/1.5 \\rceil = \\lceil 2.53 \\rceil = 3$."
+    },
+    {
+     "en": "Station 1: A (0.5), then B (0.7, longer than C); total 1.2. C (0.4) no longer fits.",
+     "ar": "المحطة 1: A (0.5) ثم B (0.7 وهي أطول من C)؛ المجموع 1.2. ولا تتسع C (0.4) بعد ذلك."
+    },
+    {
+     "en": "Station 2: C (0.4), D (0.6), E (0.3); total 1.3.",
+     "ar": "المحطة 2: C (0.4) وD (0.6) وE (0.3)؛ المجموع 1.3."
+    },
+    {
+     "en": "Station 3: F (0.8), G (0.5); total 1.3.",
+     "ar": "المحطة 3: F (0.8) وG (0.5)؛ المجموع 1.3."
+    },
+    {
+     "en": "Efficiency $= 3.8/(3 \\times 1.5) = 84.4\\%$.",
+     "ar": "الكفاءة $= 3.8/(3 \\times 1.5) = 84.4\\%$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 5,
+   "q": {
+    "en": "Example data: demand is 60, 66, 63, 70 in periods 1 to 4. Use exponential smoothing with $\\alpha = 0.4$ and $F_1 = 60$. Find $F_2$ to $F_5$, the MAD over periods 2 to 4, and say what $F_5$ means.",
+    "ar": "بيانات مثال: الطلب 60 و66 و63 و70 في الفترات 1 إلى 4. استعمل تمهيداً أسياً بـ $\\alpha = 0.4$ و$F_1 = 60$. أوجد $F_2$ إلى $F_5$ وMAD للفترات 2 إلى 4 وبيّن ماذا تعني $F_5$."
+   },
+   "ans": {
+    "en": "$F_2 = 60$, $F_3 = 62.4$, $F_4 = 62.64$, $F_5 = 65.58$; MAD $= 4.65$; $F_5$ is the forecast for period 5.",
+    "ar": "$F_2 = 60$ و$F_3 = 62.4$ و$F_4 = 62.64$ و$F_5 = 65.58$؛ MAD $= 4.65$؛ و$F_5$ هي تنبؤ الفترة 5."
+   },
+   "sol": [
+    {
+     "en": "First step: $F_2 = 0.4(60) + 0.6(60) = 60$.",
+     "ar": "الخطوة الأولى: $F_2 = 0.4(60) + 0.6(60) = 60$."
+    },
+    {
+     "en": "$F_3 = 0.4(66) + 0.6(60) = 62.4$; $F_4 = 0.4(63) + 0.6(62.4) = 62.64$; $F_5 = 0.4(70) + 0.6(62.64) = 65.584$.",
+     "ar": "$F_3 = 0.4(66) + 0.6(60) = 62.4$؛ و$F_4 = 0.4(63) + 0.6(62.4) = 62.64$؛ و$F_5 = 0.4(70) + 0.6(62.64) = 65.584$."
+    },
+    {
+     "en": "Errors: $66 - 60 = 6$; $63 - 62.4 = 0.6$; $70 - 62.64 = 7.36$.",
+     "ar": "الأخطاء: $66 - 60 = 6$؛ و$63 - 62.4 = 0.6$؛ و$70 - 62.64 = 7.36$."
+    },
+    {
+     "en": "MAD $= (6 + 0.6 + 7.36)/3 = 4.65$ units.",
+     "ar": "MAD $= (6 + 0.6 + 7.36)/3 = 4.65$ وحدة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "Example data: yearly demand for years 1 to 5 is 40, 44, 47, 53, 56 (thousand units). Fit $y = a + bx$ by least squares, forecast year 6, and compute the residuals and their sum.",
+    "ar": "بيانات مثال: الطلب السنوي للسنوات 1 إلى 5 هو 40 و44 و47 و53 و56 (ألف وحدة). ركّب $y = a + bx$ بالمربعات الصغرى وتنبأ بالسنة 6 واحسب البواقي ومجموعها."
+   },
+   "ans": {
+    "en": "$y = 35.7 + 4.1x$; year 6 forecast 60.3; residuals 0.2, 0.1, -1.0, 0.9, -0.2 (sum 0).",
+    "ar": "$y = 35.7 + 4.1x$؛ تنبؤ السنة 6 هو 60.3؛ والبواقي 0.2 و0.1 و-1.0 و0.9 و-0.2 (مجموعها 0)."
+   },
+   "sol": [
+    {
+     "en": "$\\bar{x} = 3$, $\\bar{y} = 240/5 = 48$, $\\sum (x-\\bar{x})^2 = 10$.",
+     "ar": "$\\bar{x} = 3$ و$\\bar{y} = 240/5 = 48$ و$\\sum (x-\\bar{x})^2 = 10$."
+    },
+    {
+     "en": "Cross sum: $\\sum (x-\\bar{x})(y-\\bar{y}) = 16 + 4 + 0 + 5 + 16 = 41$.",
+     "ar": "مجموع حاصل الضرب: $\\sum (x-\\bar{x})(y-\\bar{y}) = 16 + 4 + 0 + 5 + 16 = 41$."
+    },
+    {
+     "en": "$b = 41/10 = 4.1$ and $a = 48 - 4.1 \\times 3 = 35.7$.",
+     "ar": "$b = 41/10 = 4.1$ و$a = 48 - 4.1 \\times 3 = 35.7$."
+    },
+    {
+     "en": "Year 6: $35.7 + 4.1 \\times 6 = 60.3$ thousand units.",
+     "ar": "السنة 6: $35.7 + 4.1 \\times 6 = 60.3$ ألف وحدة."
+    },
+    {
+     "en": "Fitted values 39.8, 43.9, 48.0, 52.1, 56.2 give residuals 0.2, 0.1, -1.0, 0.9, -0.2. They sum to 0, as always for a least-squares line with an intercept.",
+     "ar": "القيم المقدّرة 39.8 و43.9 و48.0 و52.1 و56.2 تعطي بواقي 0.2 و0.1 و-1.0 و0.9 و-0.2. ومجموعها 0 كما هو الحال دائماً في خط المربعات الصغرى ذي الحد الثابت."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 6,
+   "q": {
+    "en": "Example data: D = 5000 units per year, S = SAR 80 per order, H = SAR 4 per unit per year. Find EOQ, orders per year and the annual ordering plus holding cost at EOQ.",
+    "ar": "بيانات مثال: D = 5000 وحدة سنوياً، وS = 80 ريالاً للأمر، وH = 4 ريالات للوحدة سنوياً. أوجد EOQ وعدد الأوامر سنوياً والتكلفة السنوية للطلب والاحتفاظ عند EOQ."
+   },
+   "ans": {
+    "en": "EOQ 447.2 units; 11.2 orders per year; cost SAR 1788.85.",
+    "ar": "EOQ = 447.2 وحدة؛ و11.2 أمراً سنوياً؛ والتكلفة 1788.85 ريال."
+   },
+   "sol": [
+    {
+     "en": "EOQ: $Q^* = \\sqrt{2 \\times 5000 \\times 80/4} = \\sqrt{200000} = 447.2$.",
+     "ar": "كمية الطلب: $Q^* = \\sqrt{2 \\times 5000 \\times 80/4} = \\sqrt{200000} = 447.2$."
+    },
+    {
+     "en": "Orders per year $= 5000/447.2 = 11.18$.",
+     "ar": "الأوامر سنوياً $= 5000/447.2 = 11.18$."
+    },
+    {
+     "en": "Cost $= \\sqrt{2DSH} = \\sqrt{2 \\times 5000 \\times 80 \\times 4} = \\sqrt{3200000} = 1788.85$ SAR; holding and ordering parts are each 894.43.",
+     "ar": "التكلفة $= \\sqrt{2DSH} = \\sqrt{2 \\times 5000 \\times 80 \\times 4} = \\sqrt{3200000} = 1788.85$ ريال؛ وجزء الاحتفاظ وجزء الطلب 894.43 لكل منهما."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "Example data: daily demand has mean 50 units and standard deviation 8 units; lead time is 4 days; the target service level is 98% (z = 2.054). Find safety stock and the reorder point. If holding costs SAR 3 per unit per year, what is the yearly cost of the safety stock?",
+    "ar": "بيانات مثال: الطلب اليومي متوسطه 50 وحدة وانحرافه المعياري 8 وحدات؛ وزمن التوريد 4 أيام؛ ومستوى الخدمة المستهدف 98% (z = 2.054). أوجد مخزون الأمان ونقطة إعادة الطلب. وإذا كان الاحتفاظ 3 ريالات للوحدة سنوياً فكم تكلفة مخزون الأمان سنوياً؟"
+   },
+   "ans": {
+    "en": "Safety stock 32.9 units; reorder point 233 units; about SAR 98.6 per year.",
+    "ar": "مخزون الأمان 32.9 وحدة؛ ونقطة إعادة الطلب 233 وحدة؛ وتكلفته نحو 98.6 ريال سنوياً."
+   },
+   "sol": [
+    {
+     "en": "$\\sigma_L = 8\\sqrt{4} = 16$ units.",
+     "ar": "$\\sigma_L = 8\\sqrt{4} = 16$ وحدة."
+    },
+    {
+     "en": "$SS = 2.054 \\times 16 = 32.86$ units.",
+     "ar": "$SS = 2.054 \\times 16 = 32.86$ وحدة."
+    },
+    {
+     "en": "$R = 50 \\times 4 + 32.86 = 232.86$, rounded up to 233 units.",
+     "ar": "$R = 50 \\times 4 + 32.86 = 232.86$ ونقرّب للأعلى إلى 233 وحدة."
+    },
+    {
+     "en": "Yearly cost of safety stock $= 3 \\times 32.86 = 98.6$ SAR.",
+     "ar": "التكلفة السنوية لمخزون الأمان $= 3 \\times 32.86 = 98.6$ ريال."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "Example data: demand for four months is 800, 1000, 1200, 1000. Last month's output was 800. Raising output costs SAR 10 per unit of increase, lowering it costs SAR 6 per unit of decrease, holding costs SAR 3 per unit per month on end-of-month stock, starting stock is 0. Compare chase and level plans on the costs that differ.",
+    "ar": "بيانات مثال: الطلب لأربعة أشهر 800 و1000 و1200 و1000. وإنتاج الشهر الماضي 800. رفع الإنتاج يكلف 10 ريالات لكل وحدة زيادة، وخفضه 6 ريالات لكل وحدة نقص، والاحتفاظ 3 ريالات للوحدة شهرياً على مخزون نهاية الشهر، والمخزون الابتدائي صفر. قارن خطتي المجاراة والثبات بالتكاليف المختلفة."
+   },
+   "ans": {
+    "en": "Level (1000 per month) SAR 3200; chase SAR 5200; level is cheaper by SAR 2000.",
+    "ar": "الثبات (1000 شهرياً) 3200 ريال؛ والمجاراة 5200 ريال؛ والثبات أرخص بـ 2000 ريال."
+   },
+   "sol": [
+    {
+     "en": "Level output $= 4000/4 = 1000$ per month. End stocks: 200, 200, 0, 0 (none negative).",
+     "ar": "الإنتاج الثابت $= 4000/4 = 1000$ شهرياً. ومخزون نهاية الشهر: 200 و200 و0 و0 (ولا سالب)."
+    },
+    {
+     "en": "Level cost: increase from 800 to 1000, $200 \\times 10 = 2000$; holding $(200 + 200) \\times 3 = 1200$; total 3200 SAR.",
+     "ar": "تكلفة الثبات: زيادة من 800 إلى 1000 أي $200 \\times 10 = 2000$؛ والاحتفاظ $(200 + 200) \\times 3 = 1200$؛ والمجموع 3200 ريال."
+    },
+    {
+     "en": "Chase output equals demand: changes 0, +200, +200, -200. Increases $400 \\times 10 = 4000$; decrease $200 \\times 6 = 1200$; no stock; total 5200 SAR.",
+     "ar": "إنتاج المجاراة يساوي الطلب: التغيرات 0 و+200 و+200 و-200. الزيادات $400 \\times 10 = 4000$ والنقص $200 \\times 6 = 1200$ ولا مخزون؛ والمجموع 5200 ريال."
+    },
+    {
+     "en": "Level is cheaper by $5200 - 3200 = 2000$ SAR.",
+     "ar": "الثبات أرخص بمقدار $5200 - 3200 = 2000$ ريال."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "Example data: gross requirements for an item in weeks 1 to 6 are 0, 40, 0, 60, 30, 50. On hand is 70, a scheduled receipt of 20 arrives in week 2, the lead time is 2 weeks and ordering is lot-for-lot. Find projected on-hand stock, net requirements and planned order releases.",
+    "ar": "بيانات مثال: الاحتياجات الإجمالية لصنف في الأسابيع 1 إلى 6 هي 0 و40 و0 و60 و30 و50. المتاح 70، ويصل مستلم مجدول 20 في الأسبوع 2، وزمن التوريد أسبوعان، والطلب بطريقة الدفعة لكل احتياج. أوجد المخزون المتوقع والاحتياجات الصافية وأوامر الإصدار المخططة."
+   },
+   "ans": {
+    "en": "Projected on hand 70, 50, 50, 0, 0, 0; net 0, 0, 0, 10, 30, 50; releases 10 (wk 2), 30 (wk 3), 50 (wk 4).",
+    "ar": "المخزون المتوقع 70 و50 و50 و0 و0 و0؛ والصافي 0 و0 و0 و10 و30 و50؛ والإصدار 10 (أسبوع 2) و30 (أسبوع 3) و50 (أسبوع 4)."
+   },
+   "sol": [
+    {
+     "en": "Week 1: $70 - 0 = 70$. Week 2: $70 + 20 - 40 = 50$. Week 3: $50 - 0 = 50$.",
+     "ar": "الأسبوع 1: $70 - 0 = 70$. الأسبوع 2: $70 + 20 - 40 = 50$. الأسبوع 3: $50 - 0 = 50$."
+    },
+    {
+     "en": "Week 4: available 50, gross 60, so net $= 10$ and stock becomes 0.",
+     "ar": "الأسبوع 4: المتاح 50 والإجمالي 60 فالصافي $= 10$ ويصبح المخزون 0."
+    },
+    {
+     "en": "Weeks 5 and 6: stock is 0, so net = gross = 30 and 50.",
+     "ar": "الأسبوعان 5 و6: المخزون 0 فالصافي = الإجمالي = 30 و50."
+    },
+    {
+     "en": "Move each net requirement 2 weeks earlier: 10 in week 2, 30 in week 3, 50 in week 4. All releases are in the future, so the plan is feasible.",
+     "ar": "نقدّم كل احتياج صافٍ أسبوعين: 10 في الأسبوع 2 و30 في الأسبوع 3 و50 في الأسبوع 4. وكلها في المستقبل فالخطة ممكنة."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "Example data: subgroups of n = 4 give $\\bar{\\bar{x}} = 100.2$ and $\\bar{R} = 2.5$. For n = 4 take $A_2 = 0.729$, $D_3 = 0$, $D_4 = 2.282$. Find the control limits. A new subgroup has mean 102.4 and range 4.0: is the process in control?",
+    "ar": "بيانات مثال: مجموعات جزئية n = 4 أعطت $\\bar{\\bar{x}} = 100.2$ و$\\bar{R} = 2.5$. عند n = 4 خذ $A_2 = 0.729$ و$D_3 = 0$ و$D_4 = 2.282$. أوجد حدود المراقبة. ومجموعة جديدة متوسطها 102.4 ومداها 4.0: هل العملية تحت السيطرة؟"
+   },
+   "ans": {
+    "en": "x-bar limits 98.3775 to 102.0225; R limits 0 to 5.705; the mean 102.4 is above the limit, so there is a signal.",
+    "ar": "حدود x-bar من 98.3775 إلى 102.0225؛ وحدود R من 0 إلى 5.705؛ والمتوسط 102.4 فوق الحد، فهناك إشارة."
+   },
+   "sol": [
+    {
+     "en": "Half-width: $A_2\\bar{R} = 0.729 \\times 2.5 = 1.8225$.",
+     "ar": "نصف عرض الحد: $A_2\\bar{R} = 0.729 \\times 2.5 = 1.8225$."
+    },
+    {
+     "en": "$UCL_x = 100.2 + 1.8225 = 102.0225$ and $LCL_x = 98.3775$.",
+     "ar": "$UCL_x = 100.2 + 1.8225 = 102.0225$ و$LCL_x = 98.3775$."
+    },
+    {
+     "en": "$UCL_R = 2.282 \\times 2.5 = 5.705$ and $LCL_R = 0$.",
+     "ar": "$UCL_R = 2.282 \\times 2.5 = 5.705$ و$LCL_R = 0$."
+    },
+    {
+     "en": "The range 4.0 is inside, but the mean 102.4 is above 102.0225: the average has shifted, so look for a special cause (for example a setting change).",
+     "ar": "المدى 4.0 داخل الحدود لكن المتوسط 102.4 فوق 102.0225: لقد انزاح المتوسط، فنبحث عن سبب خاص (مثل تغيير إعداد)."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 8,
+   "q": {
+    "en": "Example data: a shaft diameter has specification 10.00 mm plus or minus 0.30 mm. The process is stable and normal with mean 10.06 mm and standard deviation 0.08 mm. Find $C_p$ and $C_{pk}$, the approximate fraction outside the specification, and the $C_{pk}$ if the mean is moved to 10.00.",
+    "ar": "بيانات مثال: عمود قطره مواصفته 10.00 مم زائد أو ناقص 0.30 مم. العملية مستقرة وطبيعية بمتوسط 10.06 مم وانحراف معياري 0.08 مم. أوجد $C_p$ و$C_{pk}$ والنسبة التقريبية خارج المواصفة، و$C_{pk}$ إذا نُقل المتوسط إلى 10.00."
+   },
+   "ans": {
+    "en": "$C_p = 1.25$; $C_{pk} = 1.00$; about 0.135% above the upper limit (lower side negligible); centred $C_{pk} = 1.25$.",
+    "ar": "$C_p = 1.25$؛ $C_{pk} = 1.00$؛ نحو 0.135% فوق الحد الأعلى (والجانب الأدنى مهمل)؛ وعند التمركز $C_{pk} = 1.25$."
+   },
+   "sol": [
+    {
+     "en": "USL = 10.30, LSL = 9.70, so $C_p = 0.60/(6 \\times 0.08) = 1.25$.",
+     "ar": "USL = 10.30 وLSL = 9.70 فـ $C_p = 0.60/(6 \\times 0.08) = 1.25$."
+    },
+    {
+     "en": "Upper: $(10.30 - 10.06)/(3 \\times 0.08) = 1.00$. Lower: $(10.06 - 9.70)/0.24 = 1.50$. So $C_{pk} = 1.00$.",
+     "ar": "الأعلى: $(10.30 - 10.06)/(3 \\times 0.08) = 1.00$. الأدنى: $(10.06 - 9.70)/0.24 = 1.50$. فـ $C_{pk} = 1.00$."
+    },
+    {
+     "en": "Above USL the z value is $0.24/0.08 = 3$, a tail of 0.00135; below LSL $z = 4.5$, a tail of about 0.0000034.",
+     "ar": "فوق USL قيمة z تساوي $0.24/0.08 = 3$ وذيلها 0.00135؛ وتحت LSL قيمة $z = 4.5$ وذيلها نحو 0.0000034."
+    },
+    {
+     "en": "Centred at 10.00 both sides give $0.30/0.24 = 1.25$, so $C_{pk} = C_p = 1.25$.",
+     "ar": "عند التمركز على 10.00 يعطي الجانبان $0.30/0.24 = 1.25$ فيكون $C_{pk} = C_p = 1.25$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 9,
+   "q": {
+    "en": "Example data: a station uses 96 units per hour, a container loop takes 0.5 hour, the safety allowance is 25%, and a container holds 12 units. How many kanban containers are needed?",
+    "ar": "بيانات مثال: محطة تستهلك 96 وحدة في الساعة، وتستغرق دورة الحاوية 0.5 ساعة، وهامش الأمان 25%، وتتسع الحاوية 12 وحدة. كم حاوية كانبان نحتاج؟"
+   },
+   "ans": {
+    "en": "5 containers.",
+    "ar": "5 حاويات."
+   },
+   "sol": [
+    {
+     "en": "Formula: $N = d L (1 + \\alpha)/C = 96 \\times 0.5 \\times 1.25/12$.",
+     "ar": "نطبق الصيغة: $N = d L (1 + \\alpha)/C = 96 \\times 0.5 \\times 1.25/12$."
+    },
+    {
+     "en": "Numerator $= 60$, so $N = 60/12 = 5$ exactly; no rounding is needed.",
+     "ar": "البسط $= 60$ فـ $N = 60/12 = 5$ تماماً ولا حاجة للتقريب."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "Example data: a part can be made with F = SAR 60000 per year and v = SAR 22 per unit, or bought at SAR 30 per unit. Find the break-even volume and the decision at 6000 and at 9000 units, with the saving.",
+    "ar": "بيانات مثال: قطعة يمكن تصنيعها بتكلفة ثابتة 60000 ريال سنوياً ومتغيرة 22 ريالاً للوحدة، أو شراؤها بـ 30 ريالاً للوحدة. أوجد حجم التعادل والقرار عند 6000 وعند 9000 وحدة مع الوفر."
+   },
+   "ans": {
+    "en": "Break-even 7500 units; buy at 6000 (saving SAR 12000); make at 9000 (saving SAR 12000).",
+    "ar": "التعادل 7500 وحدة؛ نشتري عند 6000 (وفر 12000 ريال)؛ ونصنّع عند 9000 (وفر 12000 ريال)."
+   },
+   "sol": [
+    {
+     "en": "$Q^* = 60000/(30 - 22) = 7500$ units.",
+     "ar": "$Q^* = 60000/(30 - 22) = 7500$ وحدة."
+    },
+    {
+     "en": "At 6000: make $= 60000 + 132000 = 192000$; buy $= 180000$ SAR; buy and save 12000.",
+     "ar": "عند 6000: التصنيع $= 60000 + 132000 = 192000$؛ والشراء $= 180000$ ريال؛ فنشتري ونوفّر 12000."
+    },
+    {
+     "en": "At 9000: make $= 60000 + 198000 = 258000$; buy $= 270000$ SAR; make and save 12000.",
+     "ar": "عند 9000: التصنيع $= 60000 + 198000 = 258000$؛ والشراء $= 270000$ ريال؛ فنصنّع ونوفّر 12000."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 11,
+   "q": {
+    "en": "Example data: a single-server service desk has $\\lambda = 9$ and $\\mu = 12$ customers per hour (M/M/1). Find $\\rho$, $L$, $L_q$, $W$, $W_q$ in minutes and the chance of 5 or more customers in the system. Then the service rate is raised to 15 per hour: what is the new $W$?",
+    "ar": "بيانات مثال: مكتب خدمة بمقدّم واحد فيه $\\lambda = 9$ و$\\mu = 12$ عملاء في الساعة (M/M/1). أوجد $\\rho$ و$L$ و$L_q$ و$W$ و$W_q$ بالدقائق واحتمال وجود 5 عملاء أو أكثر في النظام. ثم رُفع معدل الخدمة إلى 15 في الساعة: ما $W$ الجديد؟"
+   },
+   "ans": {
+    "en": "$\\rho = 0.75$; $L = 3$; $L_q = 2.25$; $W = 20$ min; $W_q = 15$ min; $P(n \\ge 5) = 0.237$; new $W = 10$ min.",
+    "ar": "$\\rho = 0.75$؛ $L = 3$؛ $L_q = 2.25$؛ $W = 20$ دقيقة؛ $W_q = 15$ دقيقة؛ $P(n \\ge 5) = 0.237$؛ و$W$ الجديد 10 دقائق."
+   },
+   "sol": [
+    {
+     "en": "Utilisation: $\\rho = 9/12 = 0.75 < 1$.",
+     "ar": "نسبة الاستغلال: $\\rho = 9/12 = 0.75 < 1$."
+    },
+    {
+     "en": "$L = 0.75/0.25 = 3$; $L_q = 0.5625/0.25 = 2.25$.",
+     "ar": "$L = 0.75/0.25 = 3$؛ و$L_q = 0.5625/0.25 = 2.25$."
+    },
+    {
+     "en": "$W = 1/(12 - 9) = 1/3$ hour $= 20$ min; $W_q = 0.75 \\times 20 = 15$ min.",
+     "ar": "$W = 1/(12 - 9) = 1/3$ ساعة $= 20$ دقيقة؛ و$W_q = 0.75 \\times 20 = 15$ دقيقة."
+    },
+    {
+     "en": "Five or more present: $P(n \\ge 5) = 0.75^5 = 0.2373$.",
+     "ar": "خمسة عملاء أو أكثر: $P(n \\ge 5) = 0.75^5 = 0.2373$."
+    },
+    {
+     "en": "With $\\mu = 15$: $W = 1/(15 - 9) = 1/6$ hour $= 10$ min. A 25% faster server halves the time in the system.",
+     "ar": "عند $\\mu = 15$: $W = 1/(15 - 9) = 1/6$ ساعة $= 10$ دقائق. فمقدّم خدمة أسرع بـ 25% يخفض الزمن في النظام إلى النصف."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Basic statistics: mean, standard deviation, the normal distribution and the z value (used in safety stock, control charts and capability).",
+    "ar": "الإحصاء الأساسي: المتوسط والانحراف المعياري والتوزيع الطبيعي وقيمة z (تُستعمل في مخزون الأمان وخرائط المراقبة والقدرة)."
+   },
+   {
+    "en": "Algebra and basic calculus: solving linear equations and using square roots; the idea of a minimum.",
+    "ar": "الجبر وأساسيات التفاضل: حل المعادلات الخطية واستعمال الجذور التربيعية وفكرة القيمة الصغرى."
+   },
+   {
+    "en": "Cost accounting basics: fixed and variable cost and break-even.",
+    "ar": "أساسيات محاسبة التكاليف: التكلفة الثابتة والمتغيرة ونقطة التعادل."
+   }
+  ],
+  "after": [
+   {
+    "en": "Project management: scheduling, critical path, and resource planning for one-off work.",
+    "ar": "إدارة المشاريع: الجدولة والمسار الحرج وتخطيط الموارد للأعمال لمرة واحدة."
+   },
+   {
+    "en": "Quality engineering and reliability: design of experiments, Six Sigma, maintenance planning.",
+    "ar": "هندسة الجودة والموثوقية: تصميم التجارب وسيغما ستة وتخطيط الصيانة."
+   },
+   {
+    "en": "Simulation and logistics: modelling queues, networks and transport that formulas cannot handle.",
+    "ar": "المحاكاة واللوجستيات: نمذجة الطوابير والشبكات والنقل التي تعجز عنها الصيغ."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Cycle time and bottleneck: given step times and workers, find capacity, utilisation and the effect of adding a worker. Check the new bottleneck.",
+   "ar": "زمن الدورة والاختناق: تُعطى أزمنة الخطوات والعمال لتجد الطاقة والاستغلال وأثر إضافة عامل. وتفحص الاختناق الجديد."
+  },
+  {
+   "en": "Break-even between two processes, sites or make-or-buy options; the question often asks the best choice at a given volume.",
+   "ar": "التعادل بين عمليتين أو موقعين أو خياري تصنيع وشراء؛ ويسأل السؤال غالباً عن الأفضل عند حجم معين."
+  },
+  {
+   "en": "Line balancing: compute CT from demand, minimum stations, assign tasks respecting precedence, state efficiency.",
+   "ar": "موازنة الخط: احسب CT من الطلب والحد الأدنى للمحطات ووزّع المهام مع مراعاة السوابق واذكر الكفاءة."
+  },
+  {
+   "en": "Forecast by moving average, weighted average or smoothing, then compute MAD, MSE or MAPE and decide which method is better.",
+   "ar": "تنبأ بالمتوسط المتحرك أو المرجّح أو التمهيد ثم احسب MAD أو MSE أو MAPE وقرر أي الطرق أفضل."
+  },
+  {
+   "en": "EOQ with reorder point and safety stock, often followed by a quantity-discount comparison of total costs.",
+   "ar": "EOQ مع نقطة إعادة الطلب ومخزون الأمان، ويتبعه غالباً مقارنة التكاليف الكلية عند خصم الكمية."
+  },
+  {
+   "en": "MRP table: complete gross, net, planned receipt and release rows for two levels of a bill of materials.",
+   "ar": "جدول MRP: أكمل صفوف الإجمالي والصافي والاستلام والإصدار المخططة لمستويين من قائمة المواد."
+  },
+  {
+   "en": "Chase against level plan: compute total cost of each and recommend; sometimes ask which cost changes the answer.",
+   "ar": "المجاراة مقابل الثبات: احسب التكلفة الكلية لكل خطة وأوصِ؛ وقد يُسأل أي تكلفة يغيّر قيمتها القرار."
+  },
+  {
+   "en": "Control chart limits from given constants, then judge new points; and $C_p$, $C_{pk}$ interpretation.",
+   "ar": "حدود خريطة المراقبة من ثوابت معطاة ثم الحكم على نقاط جديدة؛ وتفسير $C_p$ و$C_{pk}$."
+  },
+  {
+   "en": "Kanban count and takt time; or list and classify wastes in a short case.",
+   "ar": "عدد الكانبان وزمن التاكت؛ أو تعداد أنواع الهدر وتصنيفها في حالة قصيرة."
+  },
+  {
+   "en": "M/M/1 measures from $\\lambda$ and $\\mu$, including a check with Little's law and the effect of faster service.",
+   "ar": "مقاييس M/M/1 من $\\lambda$ و$\\mu$ مع التحقق بقانون ليتل وأثر الخدمة الأسرع."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Productivity = output / input; change % = (new - old)/old x 100.",
+   "ar": "الإنتاجية = المخرجات ÷ المدخلات؛ ونسبة التغير = (الجديد - القديم) ÷ القديم × 100."
+  },
+  {
+   "en": "Two processes tie at $Q^* = (F_2 - F_1)/(v_1 - v_2)$.",
+   "ar": "تتساوى عمليتان عند $Q^* = (F_2 - F_1)/(v_1 - v_2)$."
+  },
+  {
+   "en": "Serial capacity = minimum step capacity; parallel stations add.",
+   "ar": "طاقة التسلسل = أصغر طاقة خطوة؛ والمحطات المتوازية تُجمع."
+  },
+  {
+   "en": "Little's law: $L = \\lambda W$ (same time unit).",
+   "ar": "قانون ليتل: $L = \\lambda W$ (وحدة زمن واحدة)."
+  },
+  {
+   "en": "Machines = hours needed / (hours per machine x target utilisation), round up.",
+   "ar": "الآلات = الساعات المطلوبة ÷ (ساعات الآلة × الاستغلال المستهدف) مع التقريب للأعلى."
+  },
+  {
+   "en": "Centre of gravity: $\\bar{x} = \\sum x_i w_i / \\sum w_i$.",
+   "ar": "مركز الثقل: $\\bar{x} = \\sum x_i w_i / \\sum w_i$."
+  },
+  {
+   "en": "$CT$ = available time / demand; $N_{min} = \\lceil \\sum t / CT \\rceil$; efficiency $= \\sum t/(N \\cdot CT)$.",
+   "ar": "$CT$ = الزمن المتاح ÷ الطلب؛ و$N_{min} = \\lceil \\sum t / CT \\rceil$؛ والكفاءة $= \\sum t/(N \\cdot CT)$."
+  },
+  {
+   "en": "Smoothing: $F_{t+1} = \\alpha D_t + (1 - \\alpha)F_t$.",
+   "ar": "التمهيد: $F_{t+1} = \\alpha D_t + (1 - \\alpha)F_t$."
+  },
+  {
+   "en": "Trend: $b = \\sum (x - \\bar{x})(y - \\bar{y}) / \\sum (x - \\bar{x})^2$, $a = \\bar{y} - b\\bar{x}$.",
+   "ar": "الاتجاه: $b = \\sum (x - \\bar{x})(y - \\bar{y}) / \\sum (x - \\bar{x})^2$ و$a = \\bar{y} - b\\bar{x}$."
+  },
+  {
+   "en": "MAD = mean $|e|$; MSE = mean $e^2$; MAPE = mean $|e|/D$; tracking signal = sum of $e$ / MAD.",
+   "ar": "MAD = متوسط $|e|$؛ وMSE = متوسط $e^2$؛ وMAPE = متوسط $|e|/D$؛ وإشارة التتبع = مجموع $e$ ÷ MAD."
+  },
+  {
+   "en": "$EOQ = \\sqrt{2DS/H}$; cost at EOQ $= \\sqrt{2DSH}$.",
+   "ar": "$EOQ = \\sqrt{2DS/H}$؛ والتكلفة عند EOQ $= \\sqrt{2DSH}$."
+  },
+  {
+   "en": "Reorder point: $R = dL + z\\sigma_d\\sqrt{L}$.",
+   "ar": "نقطة إعادة الطلب: $R = dL + z\\sigma_d\\sqrt{L}$."
+  },
+  {
+   "en": "Quantity discounts: an infeasible EOQ moves to the nearest limit of its tier (minimum if too low, maximum if too high); compare total cost.",
+   "ar": "خصومات الكمية: إذا كانت EOQ غير ممكنة انتقل إلى أقرب حد في الشريحة (الأدنى إن كانت أقل والأعلى إن كانت أكبر)؛ ثم قارن التكلفة الكلية."
+  },
+  {
+   "en": "MRP: net = gross - on hand - receipts; release = receipt moved earlier by the lead time.",
+   "ar": "MRP: الصافي = الإجمالي - المتاح - المستلمات؛ والإصدار = الاستلام مقدَّماً بزمن التوريد."
+  },
+  {
+   "en": "x-bar limits $\\bar{\\bar{x}} \\pm A_2\\bar{R}$; R limits $D_3\\bar{R}$, $D_4\\bar{R}$.",
+   "ar": "حدود x-bar: $\\bar{\\bar{x}} \\pm A_2\\bar{R}$؛ وحدود R: $D_3\\bar{R}$ و$D_4\\bar{R}$."
+  },
+  {
+   "en": "$C_p = (USL - LSL)/6\\sigma$; $C_{pk} = \\min(USL - \\mu, \\mu - LSL)/3\\sigma$.",
+   "ar": "$C_p = (USL - LSL)/6\\sigma$؛ و$C_{pk} = \\min(USL - \\mu, \\mu - LSL)/3\\sigma$."
+  },
+  {
+   "en": "Kanban $N = dL(1 + \\alpha)/C$, round up; takt = time / demand.",
+   "ar": "الكانبان $N = dL(1 + \\alpha)/C$ مع التقريب للأعلى؛ والتاكت = الزمن ÷ الطلب."
+  },
+  {
+   "en": "M/M/1: $\\rho = \\lambda/\\mu < 1$, $L = \\rho/(1-\\rho)$, $W = 1/(\\mu - \\lambda)$, $W_q = \\rho W$, $L_q = \\lambda W_q$.",
+   "ar": "M/M/1: $\\rho = \\lambda/\\mu < 1$ و$L = \\rho/(1-\\rho)$ و$W = 1/(\\mu - \\lambda)$ و$W_q = \\rho W$ و$L_q = \\lambda W_q$."
+  }
+ ]
+}

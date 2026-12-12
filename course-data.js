@@ -49760,5 +49760,139 @@ const PACK_INDEX = {
    "ذكاء101"
   ],
   "ready": true
+ },
+ "g_mis": {
+  "title": {
+   "en": "Management Information Systems",
+   "ar": "نظم المعلومات الإدارية"
+  },
+  "keys": [
+   "MIS 102",
+   "MGT102 - نظم المعلومات",
+   "أنظم-2722"
+  ],
+  "ready": true
+ },
+ "g_bio": {
+  "title": {
+   "en": "General Biology",
+   "ar": "الأحياء العامة"
+  },
+  "keys": [
+   "0816140",
+   "0816152",
+   "حيا-1054",
+   "BIOL 104",
+   "BIOL 110",
+   "CHEN 3313",
+   "BIO 105"
+  ],
+  "ready": true
+ },
+ "g_datasci": {
+  "title": {
+   "en": "Introduction to Data Science",
+   "ar": "مقدمة في علم البيانات"
+  },
+  "keys": [
+   "KFUPM ISE 291",
+   "CSE203",
+   "COMP 112 - مقدمة في علم البيانات"
+  ],
+  "ready": true
+ },
+ "g_projmgmt": {
+  "title": {
+   "en": "Project Management",
+   "ar": "إدارة المشاريع"
+  },
+  "keys": [
+   "BU6012T",
+   "MGT323",
+   "IE 333",
+   "IT 424",
+   "IT362",
+   "2203345",
+   "EN8923",
+   "هعم 402",
+   "IE201",
+   "CS480",
+   "DS353"
+  ],
+  "ready": true
+ },
+ "g_entre": {
+  "title": {
+   "en": "Entrepreneurship",
+   "ar": "ريادة الأعمال"
+  },
+  "keys": [
+   "KFUPM BUS 200",
+   "BUS 381",
+   "COMP 592",
+   "SKL401",
+   "MGT402",
+   "تام 364",
+   "ENT 101",
+   "IT 427",
+   "CS364",
+   "IT364",
+   "رياد 101"
+  ],
+  "ready": true
+ },
+ "g_engecon": {
+  "title": {
+   "en": "Engineering Economy",
+   "ar": "الاقتصاد الهندسي"
+  },
+  "keys": [
+   "GEEN 4311",
+   "2200307",
+   "IE 346",
+   "هعم 403"
+  ],
+  "ready": true
+ },
+ "g_strategic": {
+  "title": {
+   "en": "Strategic Management",
+   "ar": "الإدارة الاستراتيجية"
+  },
+  "keys": [
+   "MGT401",
+   "BUS 411",
+   "اعمل-3152"
+  ],
+  "ready": true
+ },
+ "g_opsmgmt": {
+  "title": {
+   "en": "Operations Management",
+   "ar": "إدارة العمليات"
+  },
+  "keys": [
+   "MGT311",
+   "MGT530",
+   "IE401",
+   "BUS 241"
+  ],
+  "ready": true
+ },
+ "g_oop": {
+  "title": {
+   "en": "Object-Oriented Programming (Java)",
+   "ar": "البرمجة الكائنية (جافا)"
+  },
+  "keys": [
+   "0911210",
+   "0911220",
+   "COMP 214",
+   "CSC 113",
+   "CS230",
+   "DS230",
+   "IT232"
+  ],
+  "ready": true
  }
 };
