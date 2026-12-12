@@ -50028,5 +50028,18 @@ const PACK_INDEX = {
    "2201460"
   ],
   "ready": true
+ },
+ "g_orgchem": {
+  "title": {
+   "en": "Organic Chemistry I",
+   "ar": "الكيمياء العضوية 1"
+  },
+  "keys": [
+   "CHEM201",
+   "CHEN 2391",
+   "KFUPM CHEM 201",
+   "CHE 112"
+  ],
+  "ready": true
  }
 };
