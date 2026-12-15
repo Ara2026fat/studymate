@@ -3187,6 +3187,7 @@ const STR = {
     readyGo:"ابدأ",
     readyNoPlanTitle:"سجّلناك",
     readyNoPlanText:"خطتك غير موجودة عندنا بعد — لكن الدفتر والجدول والمهارات كلها جاهزة لك من الآن. وإن أرسلت خطتك بنيناها لك.",
+    readySendPlan:"أرسل خطتي الآن", readyLater:"لاحقًا",
     momentSoon:(name, mins)=>`محاضرة ${name} بعد ${mins} دقيقة`,
     momentIn:(name)=>`أنت في محاضرة ${name}`,
     momentJustEnded:(name)=>`انتهت محاضرة ${name} قبل قليل`,
@@ -4244,6 +4245,7 @@ const STR = {
     readyGo:"Begin",
     readyNoPlanTitle:"You're registered",
     readyNoPlanText:"Your programme isn't with us yet — but the notebook, timetable and skills are ready for you now. And if you send us your plan, we'll build it.",
+    readySendPlan:"Send my plan now", readyLater:"Later",
     momentSoon:(name, mins)=>`${name} starts in ${mins} minutes`,
     momentIn:(name)=>`You're in ${name}`,
     momentJustEnded:(name)=>`${name} just ended`,
@@ -5061,7 +5063,8 @@ function showPlanReady(onDone){
         <div class="sheet-handle"></div>
         <div class="sheet-title">${s.readyNoPlanTitle}</div>
         <p class="type-body" style="color:var(--ink-muted); line-height:1.8;">${s.readyNoPlanText}</p>
-        <button type="button" class="btn btn-primary" id="readyGo" style="width:100%; margin-top:var(--sp-4);">${ICON.check}<span>${s.readyGo}</span></button>
+        ${hasContact() ? `<button type="button" class="btn btn-primary" id="readySend" style="width:100%; margin-top:var(--sp-4);">${ICON.share}<span>${s.readySendPlan}</span></button>` : ""}
+        <button type="button" class="btn ${hasContact() ? "btn-secondary" : "btn-primary"}" id="readyGo" style="width:100%; margin-top:var(--sp-3);">${hasContact() ? "" : ICON.check}<span>${hasContact() ? s.readyLater : s.readyGo}</span></button>
       </div>`;
   } else {
     const all = Object.values(catalog).reduce((a, l)=>a.concat(l), []);
@@ -5097,6 +5100,9 @@ function showPlanReady(onDone){
     setTimeout(()=>{ overlay.remove(); if(onDone) onDone(); }, 280);
   };
   overlay.querySelector("#readyGo").addEventListener("click", close);
+  /* No plan of theirs here yet: take them straight to the form, already filled with what they told us. */
+  const send = overlay.querySelector("#readySend");
+  if(send) send.addEventListener("click", ()=>{ overlay.remove(); navPush(renderToday); renderPlanFactory(); });
 }
 /* A short pulse, only where something was genuinely completed. Silent on
    ordinary taps: a phone that buzzes at everything is a phone the student
@@ -9485,6 +9491,7 @@ function renderMore(){
           ${row("tools", ICON.tools, s.toolsTitle, s.moreToolsDesc)}
           ${row("library", ICON.openBook, s.libraryTitle, s.moreLibDesc)}
           ${row("skills", ICON.spark, s.tabSkills, s.moreSkillsDesc)}
+          ${(!COURSE_CATALOG[catalogKeyFor(StudentModule.current())] && hasContact()) ? row("plan", ICON.share, s.planFactoryTitle, s.planFactoryEntryD) : ""}
           ${row("account", ICON.settings, s.moreAccount, s.moreAccountDesc)}
         </div>
       </div>
@@ -9496,6 +9503,7 @@ function renderMore(){
       const id = btn.dataset.more;
       pulse("tap");
       if(id==="account"){ settingsTab = "account"; navPush(renderMore); renderSettings(); return; }
+      if(id==="plan"){ navPush(renderMore); renderPlanFactory(); return; }
       activeTab = id;
       if(id==="tools") renderTools();
       else if(id==="library") renderCourseLibrary();
