@@ -2473,9 +2473,10 @@ body[data-theme="daylight"] .btn-primary:active{ box-shadow:0 1px 3px rgba(var(-
 <div id="app"></div>
 <div id="printNotebookArea"></div>
 <footer id="creditFooter">
-  <div>© 2026 عرفات الراجحي Arafat AlRajhi</div>
+  <div>© <span id="cfYear">2026</span> شهب السحاب للوسائل التعليمية — Shohb Alsahab Educational Resources</div>
   <div>جميع الحقوق محفوظة — أداة أكاديمية لأغراض تعليمية</div>
 </footer>
+<script>/* The year follows the calendar, so the notice never goes stale. */ (function(){ var y = document.getElementById("cfYear"); if(y) y.textContent = new Date().getFullYear(); })();</script>
 <script src="course-data.js"></script>
 <script src="math105.js"></script>
 <script>
@@ -2735,7 +2736,7 @@ const STR = {
     refGlossarySearchPh:"ابحث عن مصطلح...",
     refGlossaryNoResults:"ما لقينا مصطلحًا يطابق بحثك.",
     skillsOtherCategoryLabel:"أخرى",
-    printFooterCopyright:(gregYear,hijriYear)=>`StudyMate — رفيق تعلم © ${gregYear}${hijriYear?` (${hijriYear})`:""} — جميع الحقوق محفوظة — أداة أكاديمية لأغراض تعليمية`,
+    printFooterCopyright:(gregYear,hijriYear)=>`StudyMate — رفيق تعلم © ${gregYear} شهب السحاب للوسائل التعليمية${hijriYear?` (${hijriYear})`:""} — جميع الحقوق محفوظة — أداة أكاديمية لأغراض تعليمية`,
     printNotebookGeneratedOn:"وُلّد بتاريخ",
     notebookSaveNotesBtn:"حفظ الملاحظات",
     notebookNotesEmpty:"لم تضف أي ملاحظة بعد.",
@@ -3792,7 +3793,7 @@ const STR = {
     refGlossarySearchPh:"Search for a term...",
     refGlossaryNoResults:"No terms match your search.",
     skillsOtherCategoryLabel:"Other",
-    printFooterCopyright:(gregYear,hijriYear)=>`StudyMate — Your Learning Companion © ${gregYear}${hijriYear?` (${hijriYear}H)`:""} — All Rights Reserved — An Academic Tool for Educational Purposes`,
+    printFooterCopyright:(gregYear,hijriYear)=>`StudyMate — Your Learning Companion © ${gregYear} Shohb Alsahab Educational Resources${hijriYear?` (${hijriYear}H)`:""} — All Rights Reserved — An Academic Tool for Educational Purposes`,
     printNotebookGeneratedOn:"Generated on",
     notebookSaveNotesBtn:"Save Notes",
     notebookNotesEmpty:"You haven't added any notes yet.",
@@ -11014,45 +11015,44 @@ function packTitleHtml(t){
 function packSettingsHtml(){
   const ar = lang()==="ar", all = PackModule.list();
   if(!all.length) return "";
-  /* Show what this student needs first: packs already on the device and packs of the current semester's courses. */
+  /* No catalogue here. A student opens an explanation from its course and it downloads itself.
+     Settings only manages what is on the device, plus one button to bring the whole plan down for offline use. */
   const mine = new Set();
-  try{
-    const st = StudentModule.current(), jr = st ? JourneyModule.forStudent(st.id) : null, sem = jr ? SemesterModule.current(jr.id) : null;
-    (sem ? (CourseModule.listForSemester(sem.id) || []) : []).forEach(c=>{ const p = PackModule.idFor(c.name); if(p) mine.add(p); });
-  }catch(e){}
-  /* The student's whole major plan, not only this semester: a computer-science student never meets the engineering list. */
   try{
     const cat = COURSE_CATALOG[catalogKeyFor(StudentModule.current())];
     if(cat) Object.keys(cat).forEach(lv=> (cat[lv]||[]).forEach(c=>{ const p = PackModule.idFor(c); if(p) mine.add(p); }));
   }catch(e){}
-  all.forEach(id=>{ if(PackModule.has(id)) mine.add(id); });
-  const first = all.filter(id=>mine.has(id)), rest = all.filter(id=>!mine.has(id));
-  const row = id=>{ const m = PackModule.meta(id), on = PackModule.has(id); return `
+  const have = all.filter(id=>PackModule.has(id)), need = all.filter(id=>mine.has(id) && !PackModule.has(id));
+  const row = id=>`
               <div style="display:flex; align-items:center; gap:var(--sp-3); justify-content:space-between;">
-                <span class="type-body" style="font-weight:600;">${packTitleHtml(m.title[lang()])}</span>
-                <button type="button" class="btn ${on ? "btn-secondary" : "btn-primary"}" data-pack-${on ? "rm" : "dl"}="${id}" style="padding:8px 14px;">${on ? (ar ? "حذف" : "Remove") : (ar ? "تحميل" : "Download")}</button>
-              </div>`; };
+                <span class="type-body" style="font-weight:600;">${packTitleHtml(PackModule.meta(id).title[lang()])}</span>
+                <button type="button" class="btn btn-secondary" data-pack-rm="${id}" style="padding:8px 14px;">${ar ? "حذف" : "Remove"}</button>
+              </div>`;
   return `
         <div class="card" style="cursor:default; align-items:flex-start; margin-bottom:var(--sp-4);">
           <span class="card-icon">${ICON.book}</span>
           <span class="card-body" style="width:100%;">
             <span class="card-title">${ar ? "الشرح العميق للمواد الصعبة" : "Deep explanations for hard subjects"}</span>
-            <span class="card-meta" style="white-space:normal;">${ar ? "حمّل المادة التي تحتاجها مرة واحدة، ثم تعمل على جهازك بدون إنترنت. لا تدخل في النسخة الاحتياطية." : "Download the subject you need once; it then works on your device offline. It is not part of the backup file."}</span>
-            <div class="stack" style="margin-top:var(--sp-3);">
-              ${first.map(row).join("")}
-            </div>
-            ${rest.length ? `
-            <details style="margin-top:var(--sp-3);">
-              <summary class="type-body" style="font-weight:600; cursor:pointer;">${ar ? `شروحات تخصصات أخرى (${rest.length})` : `Other majors\' explanations (${rest.length})`}</summary>
-              <div class="stack" style="margin-top:var(--sp-3);">
-                ${rest.map(row).join("")}
-              </div>
-            </details>` : ""}
+            <span class="card-meta" style="white-space:normal;">${ar ? "يُحمَّل الشرح تلقائيًا عند فتح مادته أول مرة، ثم يعمل بدون إنترنت. لا يدخل في النسخة الاحتياطية." : "An explanation downloads itself the first time you open its course, then works offline. It is not part of the backup file."}</span>
+            ${need.length ? `<button type="button" class="btn btn-primary" id="packAllBtn" style="width:100%; margin-top:var(--sp-3);">${ICON.download}<span>${ar ? `حمّل شروح خطتي (${need.length})` : `Download my plan's explanations (${need.length})`}</span></button>` : ""}
+            ${have.length ? `<div class="stack" style="margin-top:var(--sp-3);">${have.map(row).join("")}</div>` : ""}
           </span>
         </div>`;
 }
 function bindPackSettings(){
-  document.querySelectorAll("[data-pack-dl]").forEach(b=> b.addEventListener("click", ()=>{ b.disabled = true; packDownload(b.dataset.packDl, ()=>renderSettings()); }));
+  const all = document.getElementById("packAllBtn");
+  if(all) all.addEventListener("click", async ()=>{
+    const ar = lang()==="ar"; all.disabled = true;
+    const cat = COURSE_CATALOG[catalogKeyFor(StudentModule.current())] || {}, ids = new Set();
+    Object.keys(cat).forEach(lv=> (cat[lv]||[]).forEach(c=>{ const p = PackModule.idFor(c); if(p && !PackModule.has(p)) ids.add(p); }));
+    let n = 0, failed = 0;
+    for(const id of ids){
+      all.querySelector("span").textContent = (ar ? "جارٍ التحميل " : "Downloading ") + (++n) + "/" + ids.size;
+      try{ await PackModule.download(id); }catch(e){ failed++; }
+    }
+    showToast(failed ? (ar ? "تعذّر تحميل بعضها. حاول مرة أخرى." : "Some could not download. Try again.") : (ar ? "تم. شروح خطتك تعمل الآن بدون إنترنت." : "Done. Your plan's explanations now work offline."));
+    renderSettings();
+  });
   document.querySelectorAll("[data-pack-rm]").forEach(b=> b.addEventListener("click", ()=>{ PackModule.remove(b.dataset.packRm).then(()=>renderSettings()); }));
 }
 function packCardHtml(courseName){
@@ -17244,7 +17244,7 @@ function renderAbout(){
         <p class="type-body" style="color:var(--ink-muted); line-height:1.8; margin-bottom:var(--sp-4);">${s.aboutPrivacyBody}</p>
 
         <p class="type-caption" style="color:var(--ink-muted); text-align:center; line-height:1.7;">
-          © 2026 عرفات الراجحي — Arafat AlRajhi<br>${s.aboutRights}<br><span dir="ltr">${BUILD_ID}</span>
+          © ${new Date().getFullYear()} شهب السحاب للوسائل التعليمية — Shohb Alsahab<br>${s.aboutRights}<br><span dir="ltr">${BUILD_ID}</span>
         </p>
       </div>
       <div class="screen-action">
