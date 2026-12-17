@@ -1,0 +1,2198 @@
+{
+ "id": "g_security",
+ "v": 1,
+ "title": {
+  "en": "Introduction to Computer and Information Security",
+  "ar": "مقدمة في أمن الحاسب والمعلومات (Introduction to Computer and Information Security)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Almost everything we care about now lives in computers: money, health records, exam marks, photos, the control of power plants and refineries. If that information is stolen, changed or made unavailable, real people are harmed. Security is the discipline of preventing that, and also of recovering quickly when prevention fails.",
+    "ar": "أصبح كل ما نهتم به تقريباً موجوداً في الحاسب: الأموال والسجلات الصحية ودرجات الامتحانات والصور والتحكم في محطات الطاقة والمصافي. وإذا سُرقت هذه المعلومات أو غُيّرت أو تعطلت أُصيب أناس حقيقيون بالضرر. والأمن هو علم منع ذلك والتعافي السريع حين تفشل الوقاية."
+   },
+   {
+    "en": "Security is not a list of tools to memorise. It is a way of thinking: what are we protecting, from whom, how could it go wrong, and what does the protection cost? Once you can answer those four questions with numbers, you can judge almost any control you meet.",
+    "ar": "الأمن ليس قائمة أدوات تُحفظ. إنه طريقة تفكير: ما الذي نحميه، وممن، وكيف قد يفشل، وكم تكلف الحماية؟ وحين تستطيع الإجابة عن هذه الأسئلة الأربعة بالأرقام تستطيع الحكم على أي ضابط تقابله."
+   },
+   {
+    "en": "This course is the foundation. It uses small numbers you can calculate by hand, so that nothing stays a mystery.",
+    "ar": "هذا المقرر هو الأساس. ويستعمل أعداداً صغيرة تحسبها بيدك حتى لا يبقى شيء لغزاً."
+   }
+  ],
+  "where": [
+   {
+    "en": "In banks and online payments, hospitals, universities and government services, where every login, transfer and record depends on encryption, authentication and access control.",
+    "ar": "في البنوك والمدفوعات الإلكترونية والمستشفيات والجامعات والخدمات الحكومية، حيث يعتمد كل تسجيل دخول وتحويل وسجل على التشفير والتوثيق والتحكم في الوصول."
+   },
+   {
+    "en": "In energy, refining and industry, where networks and control systems must stay available and trusted, and where a staff member who follows a clear security policy is the first line of defence.",
+    "ar": "في الطاقة والتكرير والصناعة حيث يجب أن تبقى الشبكات وأنظمة التحكم متاحة وموثوقة، وحيث يكون الموظف الذي يتبع سياسة أمنية واضحة خط الدفاع الأول."
+   },
+   {
+    "en": "In daily life: HTTPS in the browser, the password on your phone, the code sent to confirm a payment, a backup of your photos, and a phishing message you learn to recognise.",
+    "ar": "في الحياة اليومية: HTTPS في المتصفح، وكلمة مرور هاتفك، والرمز الذي يصلك لتأكيد دفعة، ونسخة احتياطية لصورك، ورسالة تصيّد تتعلم أن تتعرف عليها."
+   }
+  ],
+  "journey": [
+   {
+    "en": "First the vocabulary and the risk idea: goals, threats, vulnerabilities, and how to decide with numbers. Then cryptography in four steps: classical ciphers, symmetric encryption, asymmetric encryption, then hashes, signatures, certificates and TLS.",
+    "ar": "أولاً المفردات وفكرة الخطر: الأهداف والتهديدات والثغرات وكيف نقرر بالأرقام. ثم التشفير في أربع خطوات: الشيفرات الكلاسيكية فالتشفير المتماثل فغير المتماثل فالتجزئة والتوقيعات والشهادات وTLS."
+   },
+   {
+    "en": "Then the people and systems side: authentication, access control, malware and web application security, and network defences such as firewalls, IDS/IPS and VPN.",
+    "ar": "ثم جانب الناس والأنظمة: التوثيق والتحكم في الوصول والبرمجيات الخبيثة وأمن تطبيقات الويب والدفاعات الشبكية كالجدران النارية وIDS/IPS وVPN."
+   },
+   {
+    "en": "Finally management: policies, incident response, backups and continuity, privacy, law and ethics. Everything here is defensive: you learn how attacks work in concept so you can prevent, detect and respond.",
+    "ar": "وأخيراً الإدارة: السياسات والاستجابة للحوادث والنسخ الاحتياطي والاستمرارية والخصوصية والقانون والأخلاقيات. وكل ما هنا دفاعي: تتعلم كيف تعمل الهجمات من حيث المفهوم لتمنعها وتكتشفها وتستجيب لها."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Goals and vocabulary $\\to$ name what is protected and what can go wrong $\\to$ lead to risk",
+   "ar": "الأهداف والمفردات $\\to$ تسمي ما نحميه وما قد يسوء $\\to$ وتقود إلى الخطر"
+  },
+  {
+   "en": "Risk (likelihood x impact, ALE) $\\to$ decides how much protection is worth buying $\\to$ guides every later control",
+   "ar": "الخطر (الاحتمال x الأثر وALE) $\\to$ يحدد كم تستحق الحماية من الشراء $\\to$ ويوجّه كل ضابط لاحق"
+  },
+  {
+   "en": "Classical ciphers $\\to$ show why secrecy of the method fails and why keys matter $\\to$ lead to modern symmetric ciphers",
+   "ar": "الشيفرات الكلاسيكية $\\to$ تبيّن لماذا يفشل إخفاء الطريقة ولماذا تهم المفاتيح $\\to$ وتقود إلى الشيفرات المتماثلة الحديثة"
+  },
+  {
+   "en": "Symmetric encryption $\\to$ fast secrecy for data but needs a shared key $\\to$ leads to public-key methods",
+   "ar": "التشفير المتماثل $\\to$ سرية سريعة للبيانات لكنه يحتاج مفتاحاً مشتركاً $\\to$ يقود إلى طرق المفتاح العام"
+  },
+  {
+   "en": "RSA and Diffie-Hellman $\\to$ solve key exchange without meeting $\\to$ support signatures and certificates",
+   "ar": "RSA وديفي-هيلمان $\\to$ تحلان تبادل المفاتيح دون لقاء $\\to$ وتدعمان التوقيعات والشهادات"
+  },
+  {
+   "en": "Hashes, MACs, signatures, certificates, TLS $\\to$ integrity, authenticity and trust $\\to$ protect the web",
+   "ar": "التجزئة وMAC والتوقيعات والشهادات وTLS $\\to$ السلامة والأصالة والثقة $\\to$ تحمي الويب"
+  },
+  {
+   "en": "Authentication $\\to$ proves who you are $\\to$ comes before access control",
+   "ar": "التوثيق $\\to$ يثبت من أنت $\\to$ ويسبق التحكم في الوصول"
+  },
+  {
+   "en": "Access control $\\to$ decides what each identity may do $\\to$ limits the damage of mistakes and malware",
+   "ar": "التحكم في الوصول $\\to$ يقرر ما يحق لكل هوية فعله $\\to$ ويحد من ضرر الأخطاء والبرمجيات الخبيثة"
+  },
+  {
+   "en": "Malware and application security $\\to$ how software and people are attacked $\\to$ shows why patching and safe coding matter",
+   "ar": "البرمجيات الخبيثة وأمن التطبيقات $\\to$ كيف تُهاجم البرمجيات والناس $\\to$ يبيّن أهمية التحديث والبرمجة الآمنة"
+  },
+  {
+   "en": "Network security $\\to$ firewalls, IDS/IPS, VPN and secure protocols $\\to$ add layers around the systems",
+   "ar": "أمن الشبكات $\\to$ جدران نارية وIDS/IPS وVPN وبروتوكولات آمنة $\\to$ تضيف طبقات حول الأنظمة"
+  },
+  {
+   "en": "Management, incident response, continuity, privacy and ethics $\\to$ keep the whole system running and lawful $\\to$ close the course",
+   "ar": "الإدارة والاستجابة للحوادث والاستمرارية والخصوصية والأخلاقيات $\\to$ تُبقي النظام كله عاملاً وقانونياً $\\to$ وتختم المقرر"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Security Goals and Basic Vocabulary",
+    "ar": "أهداف الأمن والمصطلحات الأساسية"
+   },
+   "idea": [
+    {
+     "en": "Think of your home. You want the door locked so strangers cannot look at your private papers. You want nobody to swap your papers for fake ones without you noticing. And you want the door to open when you come back from work. Those three wishes are the heart of computer security: keep secrets secret, keep things correct, and keep things available.",
+     "ar": "تخيّل بيتك. تريد الباب مقفلاً حتى لا يطّلع الغرباء على أوراقك الخاصة. وتريد ألا يبدّل أحد أوراقك بأخرى مزوّرة دون أن تنتبه. وتريد أن ينفتح الباب حين تعود من العمل. هذه الرغبات الثلاث هي قلب أمن الحاسب: أن تبقى الأسرار سرية، وأن تبقى الأشياء صحيحة، وأن تبقى متاحة وقت الحاجة."
+    },
+    {
+     "en": "In computing, the three wishes are called confidentiality, integrity and availability, the CIA triad. A thief, a burglar alarm, a weak lock and a guard in your house match threat, detection, vulnerability and control in a computer system. The picture is not perfect: a digital thief can copy your file and leave the original untouched, so you may never notice. The attacker can also sit in another country, and can try a million doors per second.",
+     "ar": "في الحاسب تُسمّى هذه الرغبات الثلاث السرية (Confidentiality) والسلامة (Integrity) والإتاحة (Availability)، وهي ثالوث CIA. واللص وجهاز الإنذار والقفل الضعيف والحارس في بيتك تقابل التهديد والكشف والثغرة والضابط الأمني في النظام الحاسوبي. لكن الصورة ليست دقيقة تماماً: اللص الرقمي ينسخ ملفك ويترك الأصل كما هو، فقد لا تعلم أبداً بما حدث. كما أن المهاجم قد يكون في بلد آخر، وقد يجرّب مليون باب في الثانية."
+    }
+   ],
+   "rule": [
+    {
+     "en": "The core goals. Confidentiality: only authorised people can read the information. Integrity: information is changed only by authorised people in authorised ways, so it stays correct. Availability: the system and data work when authorised users need them. Two more goals are often added. Authenticity: you can trust that a person, message or system is really who or what it claims to be. Accountability: every action can be traced to the one who did it, which gives non-repudiation, meaning a person cannot honestly deny an action they performed.",
+     "ar": "الأهداف الأساسية. السرية (Confidentiality): أن يقرأ المعلومات المصرّح لهم فقط. السلامة (Integrity): ألا تتغير المعلومات إلا بواسطة المصرّح لهم وبطرق مصرّح بها، فتبقى صحيحة. الإتاحة (Availability): أن يعمل النظام والبيانات حين يحتاجها المستخدم المصرّح له. ويضاف غالباً هدفان آخران. الأصالة (Authenticity): أن تثق بأن الشخص أو الرسالة أو النظام هو فعلاً ما يدّعيه. والمساءلة (Accountability): أن يمكن ربط كل فعل بمن قام به، وهذا يعطي عدم الإنكار (Non-repudiation) أي أن الشخص لا يستطيع إنكار فعل قام به."
+    },
+    {
+     "en": "The vocabulary, in the order to use it. Asset: anything of value (data, server, reputation). Vulnerability: a weakness that could be used to cause harm, such as an unpatched program or a weak password. Threat: a possible danger, a person or event that could exploit a vulnerability. Attack: an actual attempt to do harm. Control or countermeasure: anything that reduces risk. Risk: the chance that a threat uses a vulnerability and harms an asset. Attacks are passive (only observe, like sniffing traffic; hard to detect, so prevent them) or active (change or block things, like modifying messages, replaying them or flooding a server; easier to detect). Controls are preventive, detective or corrective, and administrative (policies), technical (firewalls, encryption) or physical (locks, cameras). Defence in depth means using several layers so one failure is not fatal.",
+     "ar": "المصطلحات بترتيب استعمالها. الأصل (Asset): كل ما له قيمة (بيانات أو خادم أو سمعة). الثغرة (Vulnerability): نقطة ضعف يمكن استغلالها لإحداث ضرر، مثل برنامج غير محدَّث أو كلمة مرور ضعيفة. التهديد (Threat): خطر محتمل، شخص أو حدث قد يستغل ثغرة. الهجوم (Attack): محاولة فعلية لإحداث الضرر. الضابط الأمني (Control): كل ما يقلل الخطر. الخطر (Risk): احتمال أن يستغل تهديدٌ ثغرةً فيضر بأصل. والهجمات إما سلبية (Passive) تكتفي بالمراقبة كالتنصت على الحركة، وهي صعبة الاكتشاف فتُمنع مسبقاً، أو فعّالة (Active) تغيّر أو تعطّل كتعديل الرسائل أو إعادة إرسالها أو إغراق الخادم، وهي أسهل اكتشافاً. والضوابط وقائية أو كاشفة أو تصحيحية، وإدارية (سياسات) أو تقنية (جدران نارية وتشفير) أو مادية (أقفال وكاميرات). والدفاع بالعمق (Defence in depth) يعني استعمال طبقات عدة حتى لا يكون فشل واحد قاتلاً."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now read any incident, name which goal was broken, and choose the type of control that fits.",
+     "ar": "يمكنك الآن أن تقرأ أي حادثة وتحدد الهدف الذي انكسر وتختار نوع الضابط المناسب."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Name the security goal broken in each case. (a) A staff salary file is posted on a public forum. (b) A student's grade is changed in the database by someone without permission. (c) The registration website is flooded with fake requests and nobody can register. (d) A manager says he never sent an approval email, but the logs prove he did.",
+      "ar": "سمِّ هدف الأمن الذي انكسر في كل حالة. (أ) ملف رواتب الموظفين نُشر في منتدى عام. (ب) تغيّرت درجة طالب في قاعدة البيانات على يد شخص بلا صلاحية. (ج) أُغرق موقع التسجيل بطلبات وهمية فلم يستطع أحد التسجيل. (د) يقول مدير إنه لم يرسل رسالة الموافقة، لكن السجلات تثبت أنه أرسلها."
+     },
+     "steps": [
+      {
+       "en": "Ask one question for each case: what was lost?",
+       "ar": "اسأل سؤالاً واحداً لكل حالة: ماذا فُقد؟"
+      },
+      {
+       "en": "(a) Secret information reached people who should not see it: confidentiality.",
+       "ar": "(أ) وصلت معلومات سرية إلى من لا يحق لهم رؤيتها: السرية."
+      },
+      {
+       "en": "(b) Data was changed by an unauthorised person, so it is no longer correct: integrity. (c) Authorised users cannot use the service: availability.",
+       "ar": "(ب) غُيّرت البيانات بيد غير مصرّح لها فلم تعد صحيحة: السلامة. (ج) المستخدمون المصرّح لهم لا يستطيعون استعمال الخدمة: الإتاحة."
+      },
+      {
+       "en": "(d) The logs tie the action to one person so he cannot deny it: accountability (non-repudiation).",
+       "ar": "(د) السجلات تربط الفعل بشخص واحد فلا يستطيع إنكاره: المساءلة (عدم الإنكار)."
+      }
+     ],
+     "ans": {
+      "en": "(a) confidentiality; (b) integrity; (c) availability; (d) accountability / non-repudiation.",
+      "ar": "(أ) السرية؛ (ب) السلامة؛ (ج) الإتاحة؛ (د) المساءلة / عدم الإنكار."
+     }
+    },
+    {
+     "q": {
+      "en": "A university server runs old software with a known flaw. An outside person could use the flaw to read student records. Name the asset, vulnerability, threat and one control of each type: preventive, detective, corrective.",
+      "ar": "يعمل خادم جامعة ببرنامج قديم فيه ثغرة معروفة. يمكن لشخص من الخارج استغلالها لقراءة سجلات الطلاب. سمِّ الأصل والثغرة والتهديد، وضابطاً واحداً من كل نوع: وقائي وكاشف وتصحيحي."
+     },
+     "steps": [
+      {
+       "en": "Asset: the student records (and the server holding them).",
+       "ar": "الأصل: سجلات الطلاب (والخادم الذي يحويها)."
+      },
+      {
+       "en": "Vulnerability: the known flaw in the old, unpatched software.",
+       "ar": "الثغرة: العيب المعروف في البرنامج القديم غير المحدَّث."
+      },
+      {
+       "en": "Threat: the outside person who could exploit the flaw to read the records.",
+       "ar": "التهديد: الشخص الخارجي الذي قد يستغل العيب لقراءة السجلات."
+      },
+      {
+       "en": "Preventive: install the vendor patch. Detective: an intrusion detection system or log review that raises an alert on strange access. Corrective: restore from a clean backup and reset passwords after an incident.",
+       "ar": "وقائي: تثبيت التحديث من الجهة المنتجة. كاشف: نظام كشف تسلل أو مراجعة سجلات تنبّه عند وصول غريب. تصحيحي: الاسترجاع من نسخة احتياطية سليمة وتغيير كلمات المرور بعد الحادثة."
+      }
+     ],
+     "ans": {
+      "en": "Asset: student records. Vulnerability: unpatched software. Threat: outside attacker. Controls: patching (preventive), IDS or log review (detective), restore from backup (corrective).",
+      "ar": "الأصل: سجلات الطلاب. الثغرة: برنامج غير محدَّث. التهديد: مهاجم خارجي. الضوابط: التحديث (وقائي)، نظام كشف التسلل أو مراجعة السجلات (كاشف)، الاسترجاع من النسخة الاحتياطية (تصحيحي)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Encryption gives integrity too, so an encrypted file cannot be changed.",
+      "ar": "التشفير يعطي السلامة أيضاً، فالملف المشفّر لا يمكن تغييره."
+     },
+     "cause": {
+      "en": "Students mix up hiding data with protecting it from change.",
+      "ar": "يخلط الطلاب بين إخفاء البيانات وحمايتها من التغيير."
+     },
+     "right": {
+      "en": "Encryption mainly gives confidentiality. Someone can still corrupt or swap encrypted data. Integrity needs extra tools such as hashes, MACs or signatures (later topics).",
+      "ar": "التشفير يعطي السرية أساساً. ويمكن لشخص أن يفسد البيانات المشفرة أو يستبدلها. والسلامة تحتاج أدوات إضافية كالتجزئة (Hash) ورموز التحقق (MAC) والتوقيعات (في مواضيع لاحقة)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A threat and a vulnerability are the same thing.",
+      "ar": "التهديد والثغرة شيء واحد."
+     },
+     "cause": {
+      "en": "The two words sound similar in daily speech.",
+      "ar": "الكلمتان متقاربتان في الحديث اليومي."
+     },
+     "right": {
+      "en": "A vulnerability is a weakness inside the system (an open window). A threat is the danger from outside that may use it (the burglar). Risk exists only when both meet an asset of value.",
+      "ar": "الثغرة ضعف داخل النظام (نافذة مفتوحة). والتهديد خطر خارجي قد يستغلها (اللص). ولا يوجد خطر إلا حين يلتقي الاثنان بأصل ذي قيمة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Passive attacks are harmless because nothing is changed.",
+      "ar": "الهجمات السلبية غير ضارة لأنها لا تغيّر شيئاً."
+     },
+     "cause": {
+      "en": "The student looks only for visible damage.",
+      "ar": "ينظر الطالب إلى الضرر الظاهر فقط."
+     },
+     "right": {
+      "en": "A passive attack, such as reading traffic, breaks confidentiality and leaves no trace. It is hard to detect, so the defence is prevention, for example encryption.",
+      "ar": "الهجوم السلبي كقراءة الحركة يكسر السرية ولا يترك أثراً. ويصعب كشفه، لذلك دفاعه الوقاية كالتشفير."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Risk: Likelihood, Impact and Cost of Controls",
+    "ar": "الخطر: الاحتمال والأثر وتكلفة الضوابط"
+   },
+   "idea": [
+    {
+     "en": "A shop owner decides how much to spend on a lock. A cheap pen in a drawer needs no lock. A safe full of cash needs a strong one. She asks two questions: how likely is a break-in, and how much would I lose? A very likely loss of a small amount and a very rare loss of a huge amount can both be worth a thought, and she compares them with what the lock costs per year.",
+     "ar": "صاحبة محل تقرر كم تنفق على قفل. قلم رخيص في الدرج لا يحتاج قفلاً، أما خزنة مليئة بالنقود فتحتاج قفلاً قوياً. تسأل سؤالين: ما احتمال السرقة؟ وكم سأخسر؟ والخسارة الصغيرة كثيرة الحدوث والخسارة الضخمة نادرة الحدوث كلتاهما تستحق التفكير، وتقارنهما بتكلفة القفل في السنة."
+    },
+    {
+     "en": "That is risk analysis: risk is a mix of how likely something is and how bad it would be. No system is perfectly safe, so the goal is not zero risk. The goal is to bring risk to a level the organisation accepts, without spending more on protection than the loss it prevents. The shop picture stops being accurate where numbers are hard to know: the chance of a cyber attack next year is an estimate, not a fact, so risk numbers guide decisions and never replace judgement.",
+     "ar": "هذا هو تحليل المخاطر (Risk analysis): الخطر مزيج من مدى احتمال الحدوث ومدى سوء الأثر. ولا يوجد نظام آمن تماماً، فالهدف ليس صفر خطر، بل خفض الخطر إلى مستوى تقبله المؤسسة دون أن ننفق على الحماية أكثر مما نمنعه من خسارة. وتتوقف صورة المحل عن الدقة حيث يصعب معرفة الأرقام: احتمال هجوم إلكتروني العام القادم تقدير وليس حقيقة، فأرقام الخطر ترشد القرار ولا تغني عن الحكم الشخصي."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Qualitative method: rate likelihood and impact on a scale, usually 1 to 5, and multiply: $\\text{risk score} = L \\times I$. Rank the risks from highest to lowest and treat the top ones first. It is fast and needs no money values, but it is subjective. Quantitative method: use money. Asset value $AV$, exposure factor $EF$ (the fraction of the asset lost in one incident). Single loss expectancy $SLE = AV \\times EF$. Annual rate of occurrence $ARO$ (how many times per year). Annualised loss expectancy $ALE = SLE \\times ARO$.",
+     "ar": "الطريقة النوعية (Qualitative): قيّم الاحتمال والأثر على مقياس عادة من 1 إلى 5 ثم اضرب: $\\text{risk score} = L \\times I$. رتّب المخاطر من الأعلى إلى الأدنى وعالج العليا أولاً. وهي سريعة ولا تحتاج مبالغ مالية لكنها ذاتية. الطريقة الكمية (Quantitative): تستعمل المال. قيمة الأصل $AV$، وعامل التعرض $EF$ (النسبة التي تُفقد من الأصل في حادثة واحدة). الخسارة المتوقعة للحادثة الواحدة $SLE = AV \\times EF$. المعدل السنوي للحدوث $ARO$ (كم مرة في السنة). والخسارة السنوية المتوقعة $ALE = SLE \\times ARO$."
+    },
+    {
+     "en": "Deciding about a control: compute the ALE before and after the control. Benefit $= ALE_{before} - ALE_{after}$. The control is worth buying when the benefit is greater than its yearly cost, so net value $= ALE_{before} - ALE_{after} - \\text{cost}$ must be positive. The four ways to treat a risk: mitigate (reduce it with controls), transfer (insurance or outsourcing), avoid (stop the risky activity) and accept (do nothing, knowingly, when the risk is small). Residual risk is what remains after the controls. Always ask who owns the decision: management accepts risk, not the technician.",
+     "ar": "القرار بشأن ضابط: احسب $ALE$ قبل الضابط وبعده. الفائدة $= ALE_{before} - ALE_{after}$. ويستحق الضابط الشراء إذا كانت الفائدة أكبر من تكلفته السنوية، أي أن صافي القيمة $= ALE_{before} - ALE_{after} - \\text{cost}$ يجب أن يكون موجباً. وهناك أربع طرق لمعالجة الخطر: التخفيف (Mitigate) بالضوابط، والنقل (Transfer) بالتأمين أو التعهيد، والتجنب (Avoid) بإيقاف النشاط الخطر، والقبول (Accept) أي عدم فعل شيء عن علم حين يكون الخطر صغيراً. والخطر المتبقي (Residual risk) هو ما يبقى بعد الضوابط. واسأل دائماً: من يملك القرار؟ الإدارة هي التي تقبل الخطر وليس الفني."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now rank risks and decide with numbers whether a security control is worth its price.",
+     "ar": "يمكنك الآن ترتيب المخاطر والحكم بالأرقام هل الضابط الأمني يستحق ثمنه."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A server is worth 200,000 SAR. A fire or hack would destroy 25% of its value. This is expected once every 5 years. A control costs 6,000 SAR per year and cuts the rate to once every 20 years. Is it worth buying?",
+      "ar": "خادم قيمته 200,000 ريال. حريق أو اختراق سيدمّر 25% من قيمته. ويُتوقع مرة كل 5 سنوات. ضابط يكلف 6,000 ريال سنوياً ويخفض المعدل إلى مرة كل 20 سنة. هل يستحق الشراء؟"
+     },
+     "steps": [
+      {
+       "en": "SLE = AV x EF = 200,000 x 0.25 = 50,000 SAR per incident.",
+       "ar": "SLE = AV x EF = 200,000 x 0.25 = 50,000 ريال للحادثة."
+      },
+      {
+       "en": "Before: once every 5 years means ARO = 1/5 = 0.2, so ALE = 50,000 x 0.2 = 10,000 SAR per year.",
+       "ar": "قبل الضابط: مرة كل 5 سنوات تعني ARO = 1/5 = 0.2، إذن ALE = 50,000 x 0.2 = 10,000 ريال في السنة."
+      },
+      {
+       "en": "After: once every 20 years means ARO = 0.05, so ALE = 50,000 x 0.05 = 2,500 SAR per year.",
+       "ar": "بعد الضابط: مرة كل 20 سنة تعني ARO = 0.05، إذن ALE = 50,000 x 0.05 = 2,500 ريال في السنة."
+      },
+      {
+       "en": "Net value = 10,000 - 2,500 - 6,000 = 1,500 SAR per year, which is positive.",
+       "ar": "صافي القيمة = 10,000 - 2,500 - 6,000 = 1,500 ريال في السنة، وهو موجب."
+      }
+     ],
+     "ans": {
+      "en": "Yes. It saves 7,500 SAR of expected loss for a cost of 6,000, a net gain of 1,500 SAR per year.",
+      "ar": "نعم. يوفر 7,500 ريال من الخسارة المتوقعة بتكلفة 6,000، أي صافي ربح 1,500 ريال في السنة."
+     }
+    },
+    {
+     "q": {
+      "en": "Rate these three risks with L and I from 1 to 5 and rank them: phishing email (L=4, I=3); ransomware on the file server (L=3, I=5); a lost staff laptop with an encrypted disk (L=3, I=2).",
+      "ar": "قيّم هذه المخاطر الثلاثة بالاحتمال L والأثر I من 1 إلى 5 ورتّبها: بريد تصيّد (L=4، I=3)؛ فدية على خادم الملفات (L=3، I=5)؛ ضياع حاسب محمول لموظف بقرص مشفّر (L=3، I=2)."
+     },
+     "steps": [
+      {
+       "en": "Use risk score = L x I for each one.",
+       "ar": "استعمل درجة الخطر = L x I لكل خطر."
+      },
+      {
+       "en": "Phishing: 4 x 3 = 12.",
+       "ar": "التصيّد: 4 x 3 = 12."
+      },
+      {
+       "en": "Ransomware: 3 x 5 = 15. Lost laptop: 3 x 2 = 6.",
+       "ar": "الفدية: 3 x 5 = 15. الحاسب المفقود: 3 x 2 = 6."
+      },
+      {
+       "en": "Sort from highest to lowest: 15, 12, 6.",
+       "ar": "رتّب من الأعلى إلى الأدنى: 15 ثم 12 ثم 6."
+      }
+     ],
+     "ans": {
+      "en": "1st ransomware (15), 2nd phishing (12), 3rd lost laptop (6). Treat them in this order.",
+      "ar": "الأول الفدية (15)، والثاني التصيّد (12)، والثالث الحاسب المفقود (6). تُعالج بهذا الترتيب."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Buy the control that removes the highest risk, whatever it costs.",
+      "ar": "اشترِ الضابط الذي يزيل أعلى خطر مهما كانت تكلفته."
+     },
+     "cause": {
+      "en": "The student treats security as the only goal of the business.",
+      "ar": "يعدّ الطالب الأمن الهدف الوحيد للعمل."
+     },
+     "right": {
+      "en": "A control costing more per year than the ALE it removes loses money. Compare benefit with cost, and consider accepting or transferring the risk.",
+      "ar": "ضابط تكلفته السنوية أكبر من الـ ALE الذي يزيله يخسّر المال. قارن الفائدة بالتكلفة وفكّر في القبول أو النقل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "ARO of once every 5 years is 5.",
+      "ar": "المعدل ARO لحادثة كل 5 سنوات هو 5."
+     },
+     "cause": {
+      "en": "The student copies the number 5 instead of converting it to a yearly rate.",
+      "ar": "ينسخ الطالب الرقم 5 بدل تحويله إلى معدل سنوي."
+     },
+     "right": {
+      "en": "ARO is occurrences per year, so once in 5 years is 1/5 = 0.2. Twice a year is 2.",
+      "ar": "ARO عدد مرات الحدوث في السنة، فمرة كل 5 سنوات = 1/5 = 0.2، ومرتان في السنة = 2."
+     }
+    },
+    {
+     "wrong": {
+      "en": "After the controls the risk is zero.",
+      "ar": "بعد الضوابط يصبح الخطر صفراً."
+     },
+     "cause": {
+      "en": "The student believes a control either works or does not.",
+      "ar": "يظن الطالب أن الضابط إما ينجح كلياً وإما لا ينجح."
+     },
+     "right": {
+      "en": "Some residual risk always remains. Management must decide if the residual risk is acceptable.",
+      "ar": "يبقى دائماً خطر متبقٍ. وعلى الإدارة أن تقرر هل الخطر المتبقي مقبول."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Classical Ciphers and the Ideas of Cryptography",
+    "ar": "الشيفرات الكلاسيكية وأفكار التشفير"
+   },
+   "idea": [
+    {
+     "en": "Two friends agree on a game: to write a secret note, every letter moves three places forward in the alphabet. A becomes D, B becomes E. Anyone who knows the rule and the number 3 can read the note, and anyone who does not sees nonsense. The rule is the method; the number 3 is the secret key.",
+     "ar": "صديقان يتفقان على لعبة: لكتابة رسالة سرية يُزاح كل حرف ثلاثة أماكن إلى الأمام في الأبجدية. تصير A إلى D وتصير B إلى E. من يعرف القاعدة والرقم 3 يقرأ الرسالة، ومن لا يعرفهما يرى كلاماً بلا معنى. القاعدة هي الطريقة، والرقم 3 هو المفتاح السري."
+    },
+    {
+     "en": "This is the Caesar cipher, the oldest example of encryption. Plaintext goes in, a key is used, and ciphertext comes out. The picture stops working at one point: modern security never relies on hiding the method. We assume the enemy knows the method and only the key is secret. Classical ciphers are studied because their failures teach exactly why.",
+     "ar": "هذه شيفرة قيصر (Caesar cipher)، أقدم أمثلة التشفير. يدخل النص الواضح (Plaintext) ويُستعمل مفتاح (Key) ويخرج النص المشفّر (Ciphertext). وتتوقف الصورة عن الصحة عند نقطة: الأمن الحديث لا يعتمد على إخفاء الطريقة أبداً. نفترض أن العدو يعرف الطريقة وأن المفتاح وحده سري. وندرس الشيفرات الكلاسيكية لأن إخفاقها يعلّم بالضبط لماذا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Caesar cipher: number the letters A=0 to Z=25. Encrypt: $C = (P + k) \\bmod 26$. Decrypt: $P = (C - k) \\bmod 26$. The key $k$ is from 1 to 25, so only 25 keys exist and an attacker simply tries all of them. Substitution cipher (any letter to any other letter): $26!$ keys, about $4\\times10^{26}$, too many to try, yet it still fails because it keeps letter frequencies. In English the most common letters are E, T, A, O, so the commonest letter in a long ciphertext probably stands for E. This is frequency analysis.",
+     "ar": "شيفرة قيصر: رقّم الحروف A=0 حتى Z=25. التشفير: $C = (P + k) \\bmod 26$. فك التشفير: $P = (C - k) \\bmod 26$. المفتاح $k$ من 1 إلى 25 فلا يوجد إلا 25 مفتاحاً، ويجرّبها المهاجم كلها (البحث الشامل Brute force). أما شيفرة الإحلال (Substitution) التي تحوّل أي حرف إلى أي حرف آخر فعدد مفاتيحها $26!$ أي نحو $4\\times10^{26}$، وهو كبير جداً للتجريب، لكنها تفشل أيضاً لأنها تُبقي تكرار الحروف. في الإنجليزية أكثر الحروف تكراراً E وT وA وO، فالحرف الأكثر تكراراً في نص مشفّر طويل غالباً يمثل E. وهذا هو تحليل التكرار (Frequency analysis)."
+    },
+    {
+     "en": "Vigenere cipher: use a keyword; each letter of the key gives its own Caesar shift, and the key repeats along the message. Encrypt letter by letter: $C_i = (P_i + K_i) \\bmod 26$; decrypt: $P_i = (C_i - K_i) \\bmod 26$. It hides single-letter frequencies because the same plaintext letter becomes different ciphertext letters. Its key space for a key of length $m$ is $26^m$. It is still broken, because the key repeats: find the key length, then treat each position as a separate Caesar cipher. Kerckhoffs's principle: a system must stay secure even if everything about it except the key is public. Two classical building blocks stay important: substitution (replace symbols) and transposition (rearrange positions); modern ciphers combine both.",
+     "ar": "شيفرة فيجنير (Vigenere): تستعمل كلمة مفتاحية؛ كل حرف من المفتاح يعطي إزاحة قيصرية خاصة به، ويتكرر المفتاح على طول الرسالة. التشفير حرفاً حرفاً: $C_i = (P_i + K_i) \\bmod 26$؛ وفك التشفير: $P_i = (C_i - K_i) \\bmod 26$. تخفي هذه الشيفرة تكرار الحرف الواحد لأن الحرف نفسه يتحول إلى حروف مختلفة. وعدد مفاتيحها لمفتاح طوله $m$ هو $26^m$. ومع ذلك تُكسر لأن المفتاح يتكرر: نجد طول المفتاح ثم نعامل كل موضع كأنه شيفرة قيصر مستقلة. مبدأ كيركهوف (Kerckhoffs): يجب أن يبقى النظام آمناً ولو عُرف كل شيء عنه إلا المفتاح. وهناك لبنتان كلاسيكيتان لا تزالان مهمتين: الإحلال (Substitution) أي استبدال الرموز، والتبديل (Transposition) أي إعادة ترتيب المواضع؛ والشيفرات الحديثة تجمع بينهما."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now encrypt and decrypt by hand, estimate how many keys an attacker must try, and explain why a big key space alone is not enough.",
+     "ar": "يمكنك الآن التشفير وفكه يدوياً، وتقدير عدد المفاتيح التي على المهاجم تجربتها، وشرح لماذا لا يكفي حجم فضاء المفاتيح وحده."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Encrypt ATTACK AT DAWN with a Caesar shift of 3, then decrypt the ciphertext WKLV LV HDVB (shift 3).",
+      "ar": "شفّر ATTACK AT DAWN بإزاحة قيصر مقدارها 3، ثم فُكّ تشفير النص WKLV LV HDVB (إزاحة 3)."
+     },
+     "steps": [
+      {
+       "en": "Encrypt: move each letter 3 forward. A to D, T to W, T to W, A to D, C to F, K to N.",
+       "ar": "التشفير: حرّك كل حرف 3 للأمام. A إلى D، وT إلى W، وT إلى W، وA إلى D، وC إلى F، وK إلى N."
+      },
+      {
+       "en": "AT becomes DW. DAWN: D to G, A to D, W to Z, N to Q, so GDZQ. Ciphertext: DWWDFN DW GDZQ.",
+       "ar": "AT تصير DW. وDAWN: D إلى G، وA إلى D، وW إلى Z، وN إلى Q، فتصير GDZQ. النص المشفّر: DWWDFN DW GDZQ."
+      },
+      {
+       "en": "Decrypt: move each letter 3 back. W to T, K to H, L to I, V to S, giving THIS.",
+       "ar": "فك التشفير: حرّك كل حرف 3 للخلف. W إلى T، وK إلى H، وL إلى I، وV إلى S، فنحصل على THIS."
+      },
+      {
+       "en": "LV: L to I, V to S, giving IS. HDVB: H to E, D to A, V to S, B to Y, giving EASY.",
+       "ar": "LV: L إلى I وV إلى S فتصير IS. وHDVB: H إلى E وD إلى A وV إلى S وB إلى Y فتصير EASY."
+      }
+     ],
+     "ans": {
+      "en": "DWWDFN DW GDZQ, and THIS IS EASY.",
+      "ar": "DWWDFN DW GDZQ، والنص الواضح THIS IS EASY."
+     }
+    },
+    {
+     "q": {
+      "en": "Vigenere with key LEMON. Encrypt ATTACKATDAWN. Then say how many keys exist for a 5-letter key.",
+      "ar": "فيجنير بالمفتاح LEMON. شفّر ATTACKATDAWN. ثم بيّن عدد المفاتيح الممكنة لمفتاح من 5 حروف."
+     },
+     "steps": [
+      {
+       "en": "Repeat the key under the text: LEMON LEMON LE. Letter values: L=11, E=4, M=12, O=14, N=13.",
+       "ar": "كرّر المفتاح تحت النص: LEMON LEMON LE. قيم الحروف: L=11 وE=4 وM=12 وO=14 وN=13."
+      },
+      {
+       "en": "A(0)+L(11)=11=L. T(19)+E(4)=23=X. T(19)+M(12)=31, minus 26 gives 5=F. A(0)+O(14)=14=O. C(2)+N(13)=15=P.",
+       "ar": "A(0)+L(11)=11 وهو L. وT(19)+E(4)=23 وهو X. وT(19)+M(12)=31 نطرح 26 فيصير 5 وهو F. وA(0)+O(14)=14 وهو O. وC(2)+N(13)=15 وهو P."
+      },
+      {
+       "en": "Continue in the same way for the remaining letters; the whole result is LXFOPVEFRNHR.",
+       "ar": "نكمل بالطريقة نفسها لبقية الحروف فتكون النتيجة كاملة LXFOPVEFRNHR."
+      },
+      {
+       "en": "Key space for length 5: 26^5 = 11,881,376 keys.",
+       "ar": "فضاء المفاتيح لطول 5: 26^5 = 11,881,376 مفتاحاً."
+      }
+     ],
+     "ans": {
+      "en": "LXFOPVEFRNHR; 26^5 = 11,881,376 possible 5-letter keys.",
+      "ar": "LXFOPVEFRNHR؛ و26^5 = 11,881,376 مفتاحاً ممكناً من 5 حروف."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A cipher with a huge number of keys must be secure.",
+      "ar": "الشيفرة ذات العدد الهائل من المفاتيح آمنة حتماً."
+     },
+     "cause": {
+      "en": "The student thinks the attacker must try every key.",
+      "ar": "يظن الطالب أن المهاجم يجب أن يجرّب كل مفتاح."
+     },
+     "right": {
+      "en": "A substitution cipher has about 4 x 10^26 keys but falls to frequency analysis because the patterns of the language remain. Security needs a good design and a large key space.",
+      "ar": "شيفرة الإحلال لها نحو 4 x 10^26 مفتاحاً لكنها تسقط أمام تحليل التكرار لأن أنماط اللغة تبقى. الأمن يحتاج تصميماً جيداً وفضاء مفاتيح كبيراً معاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Keep the algorithm secret to make it stronger.",
+      "ar": "أبقِ الخوارزمية سرية لتصبح أقوى."
+     },
+     "cause": {
+      "en": "It feels natural to hide as much as possible.",
+      "ar": "من الطبيعي أن نحب إخفاء أكبر قدر ممكن."
+     },
+     "right": {
+      "en": "Kerckhoffs's principle: assume the algorithm is known. Secret algorithms are not tested by the public and are usually found weak. Only the key is secret.",
+      "ar": "مبدأ كيركهوف: افترض أن الخوارزمية معروفة. الخوارزميات السرية لا يختبرها الجمهور وغالباً تظهر ضعيفة. المفتاح وحده سري."
+     }
+    },
+    {
+     "wrong": {
+      "en": "When subtracting in decryption I get a negative number and stop.",
+      "ar": "عند الطرح في فك التشفير يخرج رقم سالب فأتوقف."
+     },
+     "cause": {
+      "en": "The student forgets that the alphabet is a circle.",
+      "ar": "ينسى الطالب أن الأبجدية دائرة."
+     },
+     "right": {
+      "en": "Add 26 to a negative result. Example: C (2) minus 3 gives -1, plus 26 gives 25, which is Z.",
+      "ar": "أضف 26 إلى الناتج السالب. مثال: C (2) ناقص 3 يعطي -1 وبإضافة 26 يصبح 25 وهو Z."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Symmetric Encryption: Block and Stream Ciphers",
+    "ar": "التشفير المتماثل: الشيفرات الكتلية والانسيابية"
+   },
+   "idea": [
+    {
+     "en": "Imagine a strong box with one key. The same key locks it and unlocks it. You put your message in, lock it, and send it. Your friend uses a copy of the same key to open it. Fast and simple. The hard part is the key: how does your friend get a copy safely, without a thief copying it on the way?",
+     "ar": "تخيّل صندوقاً متيناً له مفتاح واحد. المفتاح نفسه يقفله ويفتحه. تضع رسالتك وتقفله وترسله، فيفتحه صديقك بنسخة من المفتاح نفسه. سريع وبسيط. الصعوبة في المفتاح: كيف يحصل صديقك على نسخة بأمان دون أن يسرقها لص في الطريق؟"
+    },
+    {
+     "en": "This is symmetric encryption: one shared secret key for both directions. It is the workhorse for protecting large amounts of data because it is very fast. The box picture is not accurate in one way: a real cipher does not just lock the data, it scrambles it using many rounds of mixing, and a tiny change in the key or message gives a completely different result.",
+     "ar": "هذا هو التشفير المتماثل (Symmetric encryption): مفتاح سري مشترك واحد للاتجاهين. وهو الأداة الأساسية لحماية كميات كبيرة من البيانات لأنه سريع جداً. والصندوق ليس دقيقاً في أمر: الشيفرة الحقيقية لا تقفل البيانات فقط بل تخلطها في جولات عديدة، وتغيير بسيط في المفتاح أو الرسالة يعطي نتيجة مختلفة تماماً."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Two families. A block cipher works on fixed-size blocks: DES uses 64-bit blocks and a 56-bit key (now too weak); 3DES applies DES three times; AES uses 128-bit blocks and keys of 128, 192 or 256 bits, with 10, 12 or 14 rounds. Each round substitutes and permutes bits, giving confusion (the key's link to the ciphertext is hidden) and diffusion (one changed bit spreads everywhere). A stream cipher makes a long pseudo-random keystream from the key and combines it with the data bit by bit using XOR: $C = P \\oplus K$ and $P = C \\oplus K$. XOR rule: $a\\oplus a=0$ and $a\\oplus 0=a$, so XOR twice with the same key gives back the data.",
+     "ar": "عائلتان. الشيفرة الكتلية (Block cipher) تعمل على كتل ثابتة الحجم: DES كتلته 64 بت ومفتاحه 56 بت (صار ضعيفاً الآن)؛ و3DES يطبّق DES ثلاث مرات؛ وAES كتلته 128 بت ومفاتيحه 128 أو 192 أو 256 بت وبعدد جولات 10 أو 12 أو 14. كل جولة تستبدل البتات وتبدّل مواضعها، فتعطي الإرباك (Confusion) أي إخفاء علاقة المفتاح بالنص المشفّر، والانتشار (Diffusion) أي أن تغيير بت واحد ينتشر في كل مكان. أما الشيفرة الانسيابية (Stream cipher) فتولّد من المفتاح تيار مفاتيح (Keystream) طويلاً شبه عشوائي وتدمجه مع البيانات بتاً بتاً بعملية XOR: $C = P \\oplus K$ و$P = C \\oplus K$. وقاعدة XOR: $a\\oplus a=0$ و$a\\oplus 0=a$، فإذا طبّقتها مرتين بالمفتاح نفسه عادت البيانات."
+    },
+    {
+     "en": "Modes of operation say how to encrypt data longer than one block. ECB (Electronic Codebook): each block is encrypted alone, so equal plaintext blocks give equal ciphertext blocks and patterns leak; do not use it for real data. CBC (Cipher Block Chaining): each block is XORed with the previous ciphertext block first; needs a random initialisation vector (IV). CTR (Counter): encrypts a counter and XORs the result with the data, turning a block cipher into a stream cipher; never repeat a counter or nonce with the same key. GCM: counter mode plus an integrity tag (authenticated encryption), the usual modern choice. Key facts: each extra key bit doubles the brute-force work; and with $n$ users who each need a private channel with every other user, you need $n(n-1)/2$ shared keys, which is the key distribution problem.",
+     "ar": "أنماط التشغيل (Modes) تبيّن كيف نشفّر بيانات أطول من كتلة واحدة. نمط ECB: كل كتلة تُشفّر وحدها، فالكتل المتماثلة تعطي نصوصاً مشفرة متماثلة وتتسرب الأنماط؛ فلا يُستعمل لبيانات حقيقية. نمط CBC: تُجمع كل كتلة بـ XOR مع كتلة النص المشفّر السابقة أولاً؛ ويحتاج متجه ابتدائي عشوائي (IV). نمط CTR: يشفّر عداداً ويجمع الناتج مع البيانات بـ XOR فيحوّل الشيفرة الكتلية إلى انسيابية؛ ولا يجوز تكرار العداد أو الـ nonce مع المفتاح نفسه. نمط GCM: عدّاد مع وسم سلامة (تشفير موثّق)، وهو الخيار الحديث المعتاد. حقائق مهمة: كل بت إضافي في المفتاح يضاعف جهد البحث الشامل؛ وإذا أراد $n$ مستخدماً قناة خاصة بين كل اثنين فتلزم $n(n-1)/2$ مفاتيح مشتركة، وهذه مشكلة توزيع المفاتيح (Key distribution)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now choose between block and stream ciphers, name why ECB is unsafe, and judge key sizes by arithmetic.",
+     "ar": "يمكنك الآن الاختيار بين الشيفرة الكتلية والانسيابية، وتعليل خطر ECB، والحكم على أحجام المفاتيح بالحساب."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Use an 8-bit XOR stream cipher. Plaintext P = 10110010, key K = 01101101. Find C and show decryption. Then a second message P2 = 00001111 is encrypted with the SAME key; show what an eavesdropper learns.",
+      "ar": "شيفرة انسيابية XOR بطول 8 بت. النص الواضح P = 10110010 والمفتاح K = 01101101. أوجد C وبيّن فك التشفير. ثم شُفّرت رسالة ثانية P2 = 00001111 بالمفتاح نفسه؛ بيّن ماذا يتعلم المتنصت."
+     },
+     "steps": [
+      {
+       "en": "XOR bit by bit: 1^0=1, 0^1=1, 1^1=0, 1^0=1, 0^1=1, 0^1=1, 1^0=1, 0^1=1. So C = 11011111.",
+       "ar": "XOR بت ببت: 1^0=1 و0^1=1 و1^1=0 و1^0=1 و0^1=1 و0^1=1 و1^0=1 و0^1=1. إذن C = 11011111."
+      },
+      {
+       "en": "Decrypt: C XOR K = 11011111 XOR 01101101 = 10110010 = P. The key undoes itself.",
+       "ar": "فك التشفير: C XOR K = 11011111 XOR 01101101 = 10110010 = P. المفتاح يلغي نفسه."
+      },
+      {
+       "en": "Second message: C2 = P2 XOR K = 00001111 XOR 01101101 = 01100010.",
+       "ar": "الرسالة الثانية: C2 = P2 XOR K = 00001111 XOR 01101101 = 01100010."
+      },
+      {
+       "en": "Eavesdropper computes C XOR C2 = 11011111 XOR 01100010 = 10111101. And P XOR P2 = 10110010 XOR 00001111 = 10111101. The key cancelled, so the two plaintexts leak into each other.",
+       "ar": "المتنصت يحسب C XOR C2 = 11011111 XOR 01100010 = 10111101. وكذلك P XOR P2 = 10110010 XOR 00001111 = 10111101. أي أن المفتاح ألغى نفسه فتتسرب الرسالتان إحداهما في الأخرى."
+      }
+     ],
+     "ans": {
+      "en": "C = 11011111, decrypts back to P. Reusing the key gives C XOR C2 = P XOR P2 = 10111101, which leaks information, so never reuse a keystream.",
+      "ar": "C = 11011111 وتفك إلى P. وإعادة استعمال المفتاح تعطي C XOR C2 = P XOR P2 = 10111101 وهذا يسرّب معلومات، فلا يُعاد استعمال تيار المفاتيح أبداً."
+     }
+    },
+    {
+     "q": {
+      "en": "An attacker can test 10^12 keys per second. How long to search all DES keys (56 bits) and all AES-128 keys? How many users need how many shared keys if 100 users want private pairwise channels?",
+      "ar": "مهاجم يختبر 10^12 مفتاحاً في الثانية. كم يستغرق البحث في كل مفاتيح DES (56 بت) وكل مفاتيح AES-128؟ وكم مفتاحاً مشتركاً يلزم إذا أراد 100 مستخدم قنوات خاصة بين كل اثنين؟"
+     },
+     "steps": [
+      {
+       "en": "DES: 2^56 = 72,057,594,037,927,936 keys, about 7.2 x 10^16. Divide by 10^12 per second: about 72,058 seconds.",
+       "ar": "DES: 2^56 = 72,057,594,037,927,936 مفتاحاً أي نحو 7.2 x 10^16. نقسم على 10^12 في الثانية فيكون نحو 72,058 ثانية."
+      },
+      {
+       "en": "72,058 / 3600 is about 20 hours. DES can be broken in about one day at this speed (worst case).",
+       "ar": "72,058 / 3600 يساوي نحو 20 ساعة. فيمكن كسر DES في نحو يوم بهذه السرعة (أسوأ حالة)."
+      },
+      {
+       "en": "AES-128: 2^128 is about 3.4 x 10^38 keys. Divide by 10^12: about 3.4 x 10^26 seconds. One year is about 3.15 x 10^7 seconds, so about 1.08 x 10^19 years.",
+       "ar": "AES-128: 2^128 نحو 3.4 x 10^38 مفتاحاً. نقسم على 10^12 فيكون نحو 3.4 x 10^26 ثانية. والسنة نحو 3.15 x 10^7 ثانية فيكون نحو 1.08 x 10^19 سنة."
+      },
+      {
+       "en": "Pairwise keys: n(n-1)/2 = 100 x 99 / 2 = 4,950 keys.",
+       "ar": "المفاتيح الثنائية: n(n-1)/2 = 100 x 99 / 2 = 4,950 مفتاحاً."
+      }
+     ],
+     "ans": {
+      "en": "DES: about 20 hours; AES-128: about 1.1 x 10^19 years (far longer than the age of the universe); 4,950 shared keys for 100 users.",
+      "ar": "DES: نحو 20 ساعة؛ وAES-128: نحو 1.1 x 10^19 سنة (أطول بكثير من عمر الكون)؛ و4,950 مفتاحاً مشتركاً لـ 100 مستخدم."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "ECB is fine because it is the simplest mode.",
+      "ar": "نمط ECB مناسب لأنه أبسط الأنماط."
+     },
+     "cause": {
+      "en": "The student sees only that each block is encrypted correctly.",
+      "ar": "يرى الطالب فقط أن كل كتلة تُشفّر بشكل صحيح."
+     },
+     "right": {
+      "en": "Equal blocks give equal ciphertext, so the shape of an image or repeated words still shows. Use CBC with a random IV, or better an authenticated mode like GCM.",
+      "ar": "الكتل المتساوية تعطي نصاً مشفراً متساوياً فيظهر شكل الصورة أو الكلمات المكررة. استعمل CBC بمتجه IV عشوائي أو الأفضل نمطاً موثقاً مثل GCM."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I can reuse the same key and nonce for many messages in a stream cipher.",
+      "ar": "أستطيع إعادة استعمال المفتاح والـ nonce لرسائل كثيرة في الشيفرة الانسيابية."
+     },
+     "cause": {
+      "en": "The student thinks the key is a password that stays fixed.",
+      "ar": "يظن الطالب أن المفتاح كلمة مرور ثابتة."
+     },
+     "right": {
+      "en": "The same keystream XORs two messages and the key cancels, leaking P XOR P2. Every message needs a fresh nonce or key.",
+      "ar": "التيار نفسه يُدمج مع رسالتين فيلغي المفتاح نفسه ويتسرب P XOR P2. كل رسالة تحتاج nonce أو مفتاحاً جديداً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Symmetric encryption solved secure communication.",
+      "ar": "التشفير المتماثل حلّ مشكلة الاتصال الآمن."
+     },
+     "cause": {
+      "en": "The student forgets the first step: both sides need the key.",
+      "ar": "ينسى الطالب الخطوة الأولى: الطرفان يحتاجان المفتاح."
+     },
+     "right": {
+      "en": "Sharing the key safely is the hard part, and the number of keys grows as n(n-1)/2. Asymmetric methods (next topic) solve the key exchange.",
+      "ar": "مشاركة المفتاح بأمان هي الجزء الصعب، وعدد المفاتيح يزداد كـ n(n-1)/2. والطرق غير المتماثلة (الموضوع التالي) تحل تبادل المفاتيح."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Asymmetric Encryption: RSA and Diffie-Hellman",
+    "ar": "التشفير غير المتماثل: RSA وديفي-هيلمان"
+   },
+   "idea": [
+    {
+     "en": "Picture a post box on the street. Anyone can drop a letter in through the slot, but only the owner has the key to open the box. The slot is public, the key is private. Strangers who never met you can send you a secret without sharing any key beforehand.",
+     "ar": "تخيّل صندوق بريد في الشارع. يستطيع أي شخص أن يُسقط رسالة من الفتحة، لكن المالك وحده يملك المفتاح الذي يفتح الصندوق. الفتحة عامة والمفتاح خاص. فيستطيع غرباء لم يلتقوا بك أن يرسلوا إليك سراً دون أن يتشاركوا مفتاحاً مسبقاً."
+    },
+    {
+     "en": "In asymmetric (public-key) cryptography each person has a key pair: a public key that everyone may know and a private key that is never shared. What one key does, only the other can undo. The post box is not accurate about speed: these operations use heavy mathematics and are about hundreds to thousands of times slower than symmetric ciphers, so they protect small things, such as a session key, not whole files.",
+     "ar": "في التشفير غير المتماثل (المفتاح العام) يملك كل شخص زوج مفاتيح: مفتاحاً عاماً (Public key) يعرفه الجميع ومفتاحاً خاصاً (Private key) لا يُشارك أبداً. وما يفعله أحد المفتاحين لا يفكه إلا الآخر. وصندوق البريد غير دقيق في السرعة: هذه العمليات تستعمل رياضيات ثقيلة وهي أبطأ بمئات إلى آلاف المرات من الشيفرات المتماثلة، فتحمي أشياء صغيرة كمفتاح الجلسة لا ملفات كاملة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "RSA key generation, in order. 1) Pick two primes $p$ and $q$. 2) $n = p\\times q$. 3) $\\varphi = (p-1)(q-1)$. 4) Pick $e$ with $\\gcd(e,\\varphi)=1$. 5) Find $d$ with $e\\cdot d \\equiv 1 \\pmod{\\varphi}$. Public key $(e,n)$, private key $(d,n)$. Encrypt a number $m<n$: $c = m^{e}\\bmod n$. Decrypt: $m = c^{d}\\bmod n$. Security rests on the fact that factoring a big $n$ into $p$ and $q$ is very hard. Real keys are at least 2048 bits (check your course notes or current guidance for the recommended size). Small primes here are only for learning. Real RSA also needs padding such as OAEP; plain textbook RSA is not secure.",
+     "ar": "توليد مفاتيح RSA بالترتيب. 1) اختر عددين أوليين $p$ و$q$. 2) $n = p\\times q$. 3) $\\varphi = (p-1)(q-1)$. 4) اختر $e$ بحيث $\\gcd(e,\\varphi)=1$. 5) أوجد $d$ بحيث $e\\cdot d \\equiv 1 \\pmod{\\varphi}$. المفتاح العام $(e,n)$ والخاص $(d,n)$. لتشفير عدد $m<n$: $c = m^{e}\\bmod n$. ولفك التشفير: $m = c^{d}\\bmod n$. ويقوم الأمن على أن تحليل $n$ الكبير إلى $p$ و$q$ صعب جداً. والمفاتيح الحقيقية لا تقل عن 2048 بت (راجع ملاحظات مقررك أو الإرشادات الحالية لمعرفة الحجم الموصى به). والأعداد الصغيرة هنا للتعلم فقط. كما يحتاج RSA الحقيقي إلى حشو (Padding) مثل OAEP؛ أما RSA بصورته الدراسية المجردة (Textbook RSA) فغير آمن."
+    },
+    {
+     "en": "Diffie-Hellman (DH) key exchange lets two people create a shared secret over an open channel. Public values: a prime $p$ and a base $g$. Alice picks secret $a$ and sends $A = g^{a}\\bmod p$. Bob picks secret $b$ and sends $B = g^{b}\\bmod p$. Alice computes $B^{a}\\bmod p$, Bob computes $A^{b}\\bmod p$, and both equal $g^{ab}\\bmod p$. An eavesdropper sees $p,g,A,B$ but must solve the discrete logarithm problem to find $a$ or $b$. DH gives key agreement, not encryption, and it does not prove who you are talking to: an active man-in-the-middle can run two exchanges unless the values are authenticated with signatures or certificates. Comparison: symmetric is fast but needs a shared key; asymmetric is slow but solves key exchange and enables signatures. Real systems are hybrid: asymmetric methods agree on a session key, then a symmetric cipher protects the data.",
+     "ar": "تبادل المفاتيح ديفي-هيلمان (DH) يتيح لشخصين إنشاء سر مشترك عبر قناة مفتوحة. القيم العامة: عدد أولي $p$ وأساس $g$. تختار أليس سراً $a$ وترسل $A = g^{a}\\bmod p$. ويختار بوب سراً $b$ ويرسل $B = g^{b}\\bmod p$. تحسب أليس $B^{a}\\bmod p$ ويحسب بوب $A^{b}\\bmod p$ فيتساويان وكلاهما $g^{ab}\\bmod p$. يرى المتنصت $p,g,A,B$ لكنه يحتاج حل مسألة اللوغاريتم المتقطع (Discrete logarithm) لإيجاد $a$ أو $b$. وDH يعطي اتفاقاً على مفتاح وليس تشفيراً، ولا يثبت هوية من تتحدث معه: فالمهاجم النشط في الوسط (Man-in-the-middle) يستطيع إجراء تبادلين ما لم تُوثَّق القيم بالتوقيعات أو الشهادات. المقارنة: المتماثل سريع لكنه يحتاج مفتاحاً مشتركاً؛ وغير المتماثل بطيء لكنه يحل تبادل المفاتيح ويتيح التوقيعات. والأنظمة الحقيقية هجينة: الطرق غير المتماثلة تتفق على مفتاح جلسة ثم تحمي الشيفرة المتماثلة البيانات."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now compute a toy RSA key pair and a Diffie-Hellman secret by hand, and explain why real systems use both kinds of cipher.",
+     "ar": "يمكنك الآن حساب زوج مفاتيح RSA تجريبي وسر ديفي-هيلمان يدوياً، وشرح لماذا تستعمل الأنظمة الحقيقية النوعين معاً."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Toy RSA with p = 5, q = 11, e = 3. Find n, phi, d. Encrypt m = 9 and decrypt the result.",
+      "ar": "RSA تجريبي بـ p = 5 وq = 11 وe = 3. أوجد n وphi وd. شفّر m = 9 ثم فُكّ النتيجة."
+     },
+     "steps": [
+      {
+       "en": "n = 5 x 11 = 55. phi = (5-1)(11-1) = 4 x 10 = 40. gcd(3, 40) = 1, so e = 3 is allowed.",
+       "ar": "n = 5 x 11 = 55. وphi = (5-1)(11-1) = 4 x 10 = 40. وgcd(3, 40) = 1 فيجوز e = 3."
+      },
+      {
+       "en": "Find d with 3d mod 40 = 1. Try d = 27: 3 x 27 = 81 = 2 x 40 + 1, so d = 27.",
+       "ar": "نبحث عن d بحيث 3d mod 40 = 1. نجرّب d = 27: 3 x 27 = 81 = 2 x 40 + 1 إذن d = 27."
+      },
+      {
+       "en": "Encrypt: c = 9^3 mod 55 = 729 mod 55. 55 x 13 = 715, 729 - 715 = 14. So c = 14.",
+       "ar": "التشفير: c = 9^3 mod 55 = 729 mod 55. و55 x 13 = 715 و729 - 715 = 14. إذن c = 14."
+      },
+      {
+       "en": "Decrypt: 14^27 mod 55 by repeated squaring. 14^2 = 31, 14^4 = 26, 14^8 = 16, 14^16 = 36 (all mod 55). Since 27 = 16 + 8 + 2 + 1, multiply step by step: 36 x 16 mod 55 = 26, then 26 x 31 mod 55 = 36, then 36 x 14 mod 55 = 9. So m = 9.",
+       "ar": "فك التشفير: 14^27 mod 55 بالتربيع المتكرر. 14^2 = 31 و14^4 = 26 و14^8 = 16 و14^16 = 36 (كلها mod 55). وبما أن 27 = 16 + 8 + 2 + 1: نحسب 36 x 16 mod 55 = 26، ثم 26 x 31 mod 55 = 36، ثم 36 x 14 mod 55 = 9. إذن m = 9."
+      }
+     ],
+     "ans": {
+      "en": "n = 55, phi = 40, d = 27; ciphertext 14; decrypts back to 9.",
+      "ar": "n = 55 وphi = 40 وd = 27؛ النص المشفّر 14؛ ويفك إلى 9."
+     }
+    },
+    {
+     "q": {
+      "en": "Diffie-Hellman with p = 23, g = 5. Alice's secret a = 6, Bob's secret b = 15. Find A, B and the shared key.",
+      "ar": "ديفي-هيلمان بـ p = 23 وg = 5. سر أليس a = 6 وسر بوب b = 15. أوجد A وB والمفتاح المشترك."
+     },
+     "steps": [
+      {
+       "en": "A = 5^6 mod 23. 5^2 = 25 mod 23 = 2; 5^4 = 2^2 = 4; 5^6 = 5^4 x 5^2 = 4 x 2 = 8. So A = 8.",
+       "ar": "A = 5^6 mod 23. و5^2 = 25 mod 23 = 2؛ و5^4 = 2^2 = 4؛ و5^6 = 5^4 x 5^2 = 4 x 2 = 8. إذن A = 8."
+      },
+      {
+       "en": "B = 5^15 mod 23. 5^8 = 4^2 = 16. 15 = 8 + 4 + 2 + 1, so B = 16 x 4 x 2 x 5 = 640. 640 mod 23 = 640 - 621 = 19. So B = 19.",
+       "ar": "B = 5^15 mod 23. و5^8 = 4^2 = 16. و15 = 8 + 4 + 2 + 1 فيكون B = 16 x 4 x 2 x 5 = 640. و640 mod 23 = 640 - 621 = 19. إذن B = 19."
+      },
+      {
+       "en": "Alice: B^a = 19^6 mod 23. Since 19 = -4 mod 23, (-4)^6 = 4096. 4096 mod 23 = 4096 - 4094 = 2.",
+       "ar": "أليس: B^a = 19^6 mod 23. وبما أن 19 = -4 mod 23 فإن (-4)^6 = 4096. و4096 mod 23 = 4096 - 4094 = 2."
+      },
+      {
+       "en": "Bob: A^b = 8^15 mod 23 = 2. (8 = 2^3, so 8^15 = 2^45, and 2^11 = 2048 = 1 mod 23, giving 2^45 = 2.) Both get 2.",
+       "ar": "بوب: A^b = 8^15 mod 23 = 2. (8 = 2^3 فيكون 8^15 = 2^45، و2^11 = 2048 = 1 mod 23 فيكون 2^45 = 2.) كلاهما يحصل على 2."
+      }
+     ],
+     "ans": {
+      "en": "A = 8, B = 19, shared secret = 2 for both.",
+      "ar": "A = 8 وB = 19 والسر المشترك = 2 عند الطرفين."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "To send a secret to Ali, I encrypt with my private key.",
+      "ar": "لإرسال سر إلى علي أشفّر بمفتاحي الخاص."
+     },
+     "cause": {
+      "en": "The student mixes confidentiality with signing.",
+      "ar": "يخلط الطالب بين السرية والتوقيع."
+     },
+     "right": {
+      "en": "For confidentiality, encrypt with the receiver's PUBLIC key so only his private key opens it. Using your own private key is what a signature does, and anyone can check it.",
+      "ar": "للسرية شفّر بالمفتاح العام للمستلم حتى لا يفتحه إلا مفتاحه الخاص. أما استعمال مفتاحك الخاص فهو ما يفعله التوقيع، ويستطيع أي شخص التحقق منه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Diffie-Hellman encrypts the messages and is safe against any attacker.",
+      "ar": "ديفي-هيلمان يشفّر الرسائل وهو آمن ضد أي مهاجم."
+     },
+     "cause": {
+      "en": "The word exchange is confused with the word encryption.",
+      "ar": "تُخلط كلمة تبادل بكلمة تشفير."
+     },
+     "right": {
+      "en": "DH only agrees on a shared key. Without authentication a man-in-the-middle can sit between the two parties, so DH is combined with certificates or signatures.",
+      "ar": "DH يتفق على مفتاح مشترك فقط. وبلا توثيق يستطيع مهاجم في الوسط أن يقف بين الطرفين، لذلك يُدمج DH مع الشهادات أو التوقيعات."
+     }
+    },
+    {
+     "wrong": {
+      "en": "RSA with small primes like 5 and 11 is secure if the key is secret.",
+      "ar": "RSA بأعداد أولية صغيرة مثل 5 و11 آمن إذا بقي المفتاح سرياً."
+     },
+     "cause": {
+      "en": "The student forgets that anyone can factor a small n.",
+      "ar": "ينسى الطالب أن أي أحد يستطيع تحليل n الصغير."
+     },
+     "right": {
+      "en": "n = 55 is factored in a second, giving p, q, phi and then d. Security needs n so large that factoring is infeasible (thousands of bits in practice).",
+      "ar": "تحليل n = 55 يتم في لحظة فيظهر p وq وphi ثم d. والأمن يحتاج n كبيراً بحيث يستحيل تحليله (آلاف البتات عملياً)."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Hashing, MACs, Digital Signatures, Certificates and TLS",
+    "ar": "التجزئة ورموز التحقق والتوقيعات والشهادات وTLS"
+   },
+   "idea": [
+    {
+     "en": "A fingerprint is small, unique to you, and you cannot rebuild the person from it. A hash function does the same for data: any file, big or small, becomes a short fixed-size fingerprint. Change one letter in the file and the fingerprint changes completely. This is like tamper-evident tape on a parcel: if the tape is broken, you know someone touched it.",
+     "ar": "البصمة صغيرة وفريدة لك ولا يمكن إعادة بناء الشخص منها. ودالة التجزئة (Hash function) تفعل الشيء نفسه للبيانات: أي ملف كبير أو صغير يصير بصمة قصيرة ثابتة الطول. وإذا غيّرت حرفاً واحداً في الملف تتغير البصمة كلياً. وهذا مثل شريط الأمان على الطرد: إن كُسر الشريط عرفت أن أحداً لمسه."
+    },
+    {
+     "en": "The picture has gaps. A fingerprint on its own does not prove who sent the file: a forger can change the file and compute a new fingerprint. To prove WHO, we need a secret: a shared secret gives a MAC, and a private key gives a digital signature. To trust the public key itself, we need a certificate issued by an authority that everyone trusts, as a passport is issued by a government.",
+     "ar": "وفي الصورة ثغرات. البصمة وحدها لا تثبت من أرسل الملف: فالمزوّر يغيّر الملف ويحسب بصمة جديدة. ولإثبات من أرسل نحتاج سراً: السر المشترك يعطي رمز تحقق (MAC)، والمفتاح الخاص يعطي توقيعاً رقمياً. ولكي نثق بالمفتاح العام نفسه نحتاج شهادة صادرة عن جهة يثق بها الجميع، كما يصدر جواز السفر عن حكومة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Hash properties: deterministic (same input, same output); fixed length (SHA-256 gives 256 bits = 64 hex characters; MD5 gives 128 bits = 32); fast; one-way, meaning preimage resistance (cannot find the input from the hash); second-preimage resistance (cannot find another input with the same hash as a given one); collision resistance (cannot find any two inputs with the same hash); avalanche effect (tiny change, big difference). With an $n$-bit hash, a collision search needs about $2^{n/2}$ tries (birthday bound), so SHA-256 gives about $2^{128}$. MD5 and SHA-1 have known practical collision attacks and must not be used for security. MAC: a tag computed from the message and a shared secret key, for example HMAC. The receiver recomputes it. It proves integrity and that the sender knows the key, but both sides share the key, so it gives no non-repudiation.",
+     "ar": "خصائص دالة التجزئة: حتمية (المدخل نفسه يعطي المخرج نفسه)؛ طول ثابت (SHA-256 يعطي 256 بت = 64 رمزاً سداسياً عشرياً؛ وMD5 يعطي 128 بت = 32)؛ سريعة؛ أحادية الاتجاه أي مقاومة الصورة الأصلية (Preimage resistance) فلا يمكن إيجاد المدخل من الناتج؛ ومقاومة الصورة الثانية (Second-preimage) فلا يمكن إيجاد مدخل آخر له الناتج نفسه لمدخل معطى؛ ومقاومة التصادم (Collision resistance) فلا يمكن إيجاد أي مدخلين لهما الناتج نفسه؛ وأثر الانهيار (Avalanche) أي أن تغييراً صغيراً يحدث فرقاً كبيراً. ومع دالة بطول $n$ بتاً يحتاج البحث عن تصادم نحو $2^{n/2}$ محاولة (حد عيد الميلاد Birthday bound) فيعطي SHA-256 نحو $2^{128}$. أما MD5 وSHA-1 فلهما هجمات تصادم عملية معروفة ولا تُستعملان للأمن. رمز التحقق (MAC): وسم يُحسب من الرسالة ومفتاح سري مشترك مثل HMAC. يعيد المستلم حسابه. وهو يثبت السلامة وأن المرسل يعرف المفتاح، لكن الطرفين يتشاركان المفتاح فلا يعطي عدم الإنكار."
+    },
+    {
+     "en": "Digital signature: sign by hashing the message, then transforming the hash with the signer's PRIVATE key. Verify by using the signer's PUBLIC key on the signature and comparing the result with a fresh hash of the message. If they match: integrity, authenticity and non-repudiation. Certificate: a document, usually X.509, that binds a public key to a name (a website or person), signed by a Certificate Authority (CA). Your browser trusts a set of root CAs; a site's certificate links up through a chain of trust to one of them. Check: name matches, dates valid, signature valid, not revoked. TLS in concept: the client says hello; the server sends its certificate; the client verifies it; both agree on fresh session keys by a key exchange (such as DH); then all data is protected with symmetric encryption plus integrity. HTTPS is HTTP over TLS. The padlock means the connection is encrypted to that named site; it does not mean the site is honest.",
+     "ar": "التوقيع الرقمي (Digital signature): نوقّع بتجزئة الرسالة ثم تحويل الناتج بالمفتاح الخاص للموقّع. ونتحقق باستعمال المفتاح العام للموقّع على التوقيع ومقارنة النتيجة بتجزئة جديدة للرسالة. إن تطابقا فهذا سلامة وأصالة وعدم إنكار. الشهادة (Certificate): وثيقة عادة بصيغة X.509 تربط مفتاحاً عاماً باسم (موقع أو شخص) وتوقّعها جهة إصدار شهادات (CA). يثق متصفحك بمجموعة جهات جذرية، وشهادة الموقع تتصل عبر سلسلة ثقة بإحداها. نتحقق من: تطابق الاسم، وصلاحية التواريخ، وصحة التوقيع، وعدم الإلغاء. بروتوكول TLS بصورة عامة: يرسل العميل رسالة ترحيب (Hello)؛ ويرسل الخادم شهادته؛ ويتحقق العميل منها؛ ثم يتفق الطرفان على مفاتيح جلسة جديدة بتبادل مفاتيح (مثل DH)؛ ثم تُحمى كل البيانات بتشفير متماثل مع سلامة. وHTTPS هو HTTP فوق TLS. القفل يعني أن الاتصال مشفّر مع ذلك الموقع المسمّى، ولا يعني أن الموقع أمين."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now pick the right tool for integrity, for authenticity and for non-repudiation, and explain what HTTPS does and does not guarantee.",
+     "ar": "يمكنك الآن اختيار الأداة الصحيحة للسلامة وللأصالة ولعدم الإنكار، وشرح ما يضمنه HTTPS وما لا يضمنه."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A receiver gets the message Pay Ali 100 SAR with SHA-256 hash beginning b063190eabe7ccd4. On the way someone changes it to Pay Ali 900 SAR. How does the receiver notice, and why is a plain hash not enough against an attacker?",
+      "ar": "يستلم مستقبِل الرسالة Pay Ali 100 SAR مع تجزئة SHA-256 يبدأ بـ b063190eabe7ccd4. في الطريق غيّرها أحدهم إلى Pay Ali 900 SAR. كيف يلاحظ المستقبِل؟ ولماذا لا تكفي التجزئة العادية ضد مهاجم؟"
+     },
+     "steps": [
+      {
+       "en": "The receiver hashes the text he actually received, Pay Ali 900 SAR.",
+       "ar": "يحسب المستقبِل تجزئة النص الذي وصله فعلاً Pay Ali 900 SAR."
+      },
+      {
+       "en": "The result begins ae5508f932bf4488, completely different from b063190eabe7ccd4, even though only one digit changed (avalanche effect).",
+       "ar": "تبدأ النتيجة بـ ae5508f932bf4488 وهي مختلفة تماماً عن b063190eabe7ccd4 مع أن رقماً واحداً فقط تغيّر (أثر الانهيار)."
+      },
+      {
+       "en": "The mismatch shows the message was altered, so the receiver rejects it.",
+       "ar": "عدم التطابق يبيّن أن الرسالة عُدّلت فيرفضها المستقبِل."
+      },
+      {
+       "en": "But an attacker who controls the channel can change the message AND replace the hash with ae5508f9... . The hash has no secret, so use a MAC (shared key) or a digital signature (private key).",
+       "ar": "لكن مهاجماً يتحكم في القناة يستطيع تغيير الرسالة وأيضاً استبدال التجزئة بـ ae5508f9... . فالتجزئة بلا سر، لذلك نستعمل MAC (مفتاح مشترك) أو توقيعاً رقمياً (مفتاح خاص)."
+      }
+     ],
+     "ans": {
+      "en": "The hashes differ, so tampering is noticed; to stop an active attacker, protect the hash with a key (MAC or signature).",
+      "ar": "قيمتا التجزئة مختلفتان فيُكتشف العبث؛ ولإيقاف مهاجم نشط يجب حماية التجزئة بمفتاح (MAC أو توقيع)."
+     }
+    },
+    {
+     "q": {
+      "en": "Toy signature using the RSA pair n = 55, e = 3, d = 27 from the previous topic. Treat the message hash as h = 9. Sign it, verify it, then show what happens if the message is changed so that its hash becomes 10.",
+      "ar": "توقيع تجريبي باستعمال زوج RSA المعروف n = 55 وe = 3 وd = 27 من الموضوع السابق. اعتبر تجزئة الرسالة h = 9. وقّعه وتحقق منه ثم بيّن ما يحدث إذا تغيرت الرسالة فصارت تجزئتها 10."
+     },
+     "steps": [
+      {
+       "en": "Sign with the private key: s = h^d mod n = 9^27 mod 55.",
+       "ar": "التوقيع بالمفتاح الخاص: s = h^d mod n = 9^27 mod 55."
+      },
+      {
+       "en": "Squaring: 9^2 = 26, 9^4 = 16, 9^8 = 36, 9^16 = 31 (mod 55). 27 = 16 + 8 + 2 + 1, so 31 x 36 = 16, 16 x 26 = 31, 31 x 9 = 4 (mod 55). So s = 4.",
+       "ar": "بالتربيع: 9^2 = 26 و9^4 = 16 و9^8 = 36 و9^16 = 31 (mod 55). و27 = 16 + 8 + 2 + 1 فنحسب 31 x 36 = 16 ثم 16 x 26 = 31 ثم 31 x 9 = 4 (mod 55). إذن s = 4."
+      },
+      {
+       "en": "Verify with the public key: s^e mod n = 4^3 mod 55 = 64 mod 55 = 9. It equals the fresh hash 9, so the signature is accepted.",
+       "ar": "التحقق بالمفتاح العام: s^e mod n = 4^3 mod 55 = 64 mod 55 = 9. تساوي التجزئة الجديدة 9 فيُقبل التوقيع."
+      },
+      {
+       "en": "If the message changes and its new hash is 10, the verifier still gets 9 from the old signature. 9 is not 10, so the signature is rejected.",
+       "ar": "إذا تغيرت الرسالة وصارت تجزئتها الجديدة 10 يظل ناتج التحقق من التوقيع القديم 9. و9 لا تساوي 10 فيُرفض التوقيع."
+      }
+     ],
+     "ans": {
+      "en": "s = 4; verification gives 9 = h, accepted. With hash 10, 9 is not 10, rejected.",
+      "ar": "s = 4؛ والتحقق يعطي 9 = h فيُقبل. ومع تجزئة 10 تكون 9 لا تساوي 10 فيُرفض."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A hash can be decrypted to get the original text back.",
+      "ar": "يمكن فك تشفير التجزئة لاسترجاع النص الأصلي."
+     },
+     "cause": {
+      "en": "The student treats every scrambling as encryption.",
+      "ar": "يعدّ الطالب كل خلط للبيانات تشفيراً."
+     },
+     "right": {
+      "en": "A hash is one-way and has no key. Many inputs share the same short output in theory, so the input cannot be recovered. Weak passwords can only be guessed and compared.",
+      "ar": "التجزئة أحادية الاتجاه وبلا مفتاح. ومدخلات كثيرة تشترك نظرياً في الناتج القصير نفسه فلا يمكن استرجاع المدخل. وكلمات المرور الضعيفة يمكن فقط تخمينها ومقارنتها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The padlock in the browser means the website is safe and honest.",
+      "ar": "القفل في المتصفح يعني أن الموقع آمن وأمين."
+     },
+     "cause": {
+      "en": "The icon is read as a certificate of good character.",
+      "ar": "تُفهم الأيقونة كشهادة حسن سلوك."
+     },
+     "right": {
+      "en": "It means the traffic to that domain name is encrypted and the certificate was validated. A criminal can own a valid certificate for a fake name, so read the address carefully.",
+      "ar": "تعني أن الحركة إلى اسم النطاق مشفّرة وأن الشهادة جرى التحقق منها. وقد يملك مجرم شهادة صالحة لاسم مزيّف، فاقرأ العنوان بعناية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A digital signature hides the content of the message.",
+      "ar": "التوقيع الرقمي يخفي محتوى الرسالة."
+     },
+     "cause": {
+      "en": "The student remembers that a private key is involved and assumes secrecy.",
+      "ar": "يتذكر الطالب أن مفتاحاً خاصاً مستعمل فيظن أن ذلك سرية."
+     },
+     "right": {
+      "en": "Anyone with the public key can verify a signature, and the message stays readable. A signature gives integrity, authenticity and non-repudiation. For secrecy, encrypt as well.",
+      "ar": "أي شخص يملك المفتاح العام يستطيع التحقق من التوقيع وتبقى الرسالة مقروءة. التوقيع يعطي السلامة والأصالة وعدم الإنكار. وللسرية يجب التشفير أيضاً."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Authentication: Passwords, Hashing and Multi-Factor",
+    "ar": "التوثيق: كلمات المرور والتجزئة والتحقق متعدد العوامل"
+   },
+   "idea": [
+    {
+     "en": "At the entrance of a secure building the guard may ask for three kinds of proof: something you know (a door code), something you have (your staff badge) and something you are (your face). A stranger might guess a code or steal a badge, but is unlikely to do all three together. The building also keeps its list of codes in a safe, and a careful building stores only a scrambled form of each code, not the code itself.",
+     "ar": "عند مدخل مبنى آمن قد يطلب الحارس ثلاثة أنواع من الإثبات: شيئاً تعرفه (رمز الباب)، وشيئاً تملكه (بطاقة الموظف)، وشيئاً أنت إياه (وجهك). قد يخمّن الغريب رمزاً أو يسرق بطاقة لكنه يندر أن يفعل الثلاثة معاً. والمبنى يحفظ قائمة الرموز في خزنة، والمبنى الحريص لا يحفظ الرمز نفسه بل صورة مخلوطة منه."
+    },
+    {
+     "en": "This is authentication: proving that you are who you claim to be. The three kinds of proof are called factors. The scrambled code is a salted password hash. The picture stops being accurate for one point: a computer guard can be asked a million times per second, so the strength of a password is a question of arithmetic, not of feeling.",
+     "ar": "هذا هو التوثيق (Authentication): إثبات أنك فعلاً من تدّعي. وأنواع الإثبات الثلاثة تسمى عوامل (Factors). والرمز المخلوط هو تجزئة مملّحة (Salted hash) لكلمة المرور. وتتوقف الصورة عن الدقة في نقطة: الحارس الحاسوبي يمكن سؤاله مليون مرة في الثانية، فقوة كلمة المرور مسألة حساب لا مسألة شعور."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Three words that students mix: identification is claiming an identity, such as a username; authentication is proving it; authorization is deciding what the proven identity may do. Factors: knowledge (password, PIN), possession (phone, smart card, hardware token), inherence (fingerprint, face), sometimes also location or behaviour. Multi-factor authentication (MFA) uses two or more DIFFERENT factors; a password plus a security question is two knowledge factors, so it is not MFA. A one-time code (TOTP) is computed from a shared secret and the current time and changes about every 30 seconds. Password strength: a password of length $L$ built from an alphabet of $N$ symbols has $N^{L}$ possibilities, with entropy $H = L\\log_{2}N$ bits. Each extra bit doubles the search. On average an attacker finds the password after trying half the space: $t = \\dfrac{N^{L}}{2\\times \\text{guesses per second}}$.",
+     "ar": "ثلاث كلمات يخلط فيها الطلاب: التعريف (Identification) هو ادعاء هوية كاسم المستخدم؛ والتوثيق إثباتها؛ والتفويض (Authorization) هو تحديد ما يحق للهوية المثبتة فعله. العوامل: معرفة (كلمة مرور أو PIN)، وحيازة (هاتف أو بطاقة ذكية أو جهاز رمز)، وصفة ذاتية (بصمة أو وجه)، وأحياناً الموقع أو السلوك. والتوثيق متعدد العوامل (MFA) يستعمل عاملين أو أكثر من أنواع مختلفة؛ فكلمة مرور مع سؤال سري عاملان من نوع المعرفة فلا يُعدّ MFA. والرمز لمرة واحدة (TOTP) يُحسب من سر مشترك والوقت الحالي ويتغير كل 30 ثانية تقريباً. قوة كلمة المرور: كلمة طولها $L$ من أبجدية فيها $N$ رمزاً لها $N^{L}$ احتمالاً، وإنتروبياها $H = L\\log_{2}N$ بت. وكل بت إضافي يضاعف البحث. ويجد المهاجم الكلمة في المتوسط بعد تجريب نصف الفضاء: $t = \\dfrac{N^{L}}{2\\times \\text{guesses per second}}$."
+    },
+    {
+     "en": "Storing passwords. Never store the password or encrypt it reversibly. Store a hash of the password with a random salt: $\\text{stored} = H(\\text{salt} \\,\\|\\, \\text{password})$, and keep the salt next to it. A salt is not secret. It gives each user a different hash even if two users choose the same password, and it makes precomputed tables of hashes (rainbow tables) useless. Use a deliberately slow password hash such as bcrypt, scrypt, Argon2 or PBKDF2 rather than one plain fast hash, so every guess costs the attacker time. Human passwords are far less random than the formula assumes, so real strength is lower; attackers try common words and leaked lists first. Defences: long unique passwords or passphrases, a password manager, MFA, rate limiting or lockout after failed tries, and checking new passwords against known leaked lists. Credential stuffing means trying leaked username and password pairs on other sites, so reusing a password is dangerous. Biometrics are measured by FAR (false acceptance rate, impostors accepted) and FRR (false rejection rate, genuine users rejected); making one smaller usually makes the other larger. A stolen fingerprint cannot be changed like a password.",
+     "ar": "تخزين كلمات المرور. لا تُخزَّن الكلمة نفسها ولا تُشفَّر بطريقة قابلة للعكس. نخزّن تجزئة كلمة المرور مع ملح عشوائي (Salt): $\\text{stored} = H(\\text{salt} \\,\\|\\, \\text{password})$ ونحفظ الملح بجانبه. والملح ليس سراً. وهو يعطي كل مستخدم قيمة تجزئة مختلفة حتى لو اختار مستخدمان كلمة المرور نفسها، ويجعل الجداول المحسوبة مسبقاً للتجزئات (Rainbow tables) عديمة النفع. وتُستعمل دالة تجزئة بطيئة عمداً مثل bcrypt وscrypt وArgon2 وPBKDF2 بدل تجزئة سريعة عادية، حتى يكلّف كل تخمين وقتاً على المهاجم. وكلمات المرور البشرية أقل عشوائية بكثير مما تفترضه المعادلة فقوتها الفعلية أقل؛ والمهاجمون يجرّبون الكلمات الشائعة والقوائم المسرّبة أولاً. وسائل الدفاع: كلمات مرور أو عبارات طويلة وفريدة، ومدير كلمات مرور، وMFA، وتحديد عدد المحاولات أو القفل بعد الفشل، وفحص الكلمات الجديدة مقابل القوائم المسرّبة. وحشو بيانات الاعتماد (Credential stuffing) هو تجريب أزواج اسم/كلمة مرور مسرّبة على مواقع أخرى، لذلك إعادة استعمال كلمة المرور خطرة. وتُقاس البصمات الحيوية بنسبتي FAR (قبول المنتحل خطأً) وFRR (رفض المستخدم الحقيقي خطأً)؛ وتقليل إحداهما يزيد الأخرى عادة. والبصمة المسروقة لا تُغيَّر كما تُغيَّر كلمة المرور."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now measure password strength in bits, explain why salted slow hashes protect a stolen password file, and recommend MFA.",
+     "ar": "يمكنك الآن قياس قوة كلمة المرور بالبتات، وشرح لماذا تحمي التجزئات المملّحة البطيئة ملف كلمات مرور مسروقاً، والتوصية بـ MFA."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Compare three secrets for an attacker who makes 10^10 guesses per second: (a) 8 random lowercase letters; (b) 8 random characters from the 94 printable characters; (c) 4 random words from a list of 2048 words. Give the number of possibilities, bits and the average time.",
+      "ar": "قارن ثلاثة أسرار لمهاجم يجرّب 10^10 تخمين في الثانية: (أ) 8 أحرف صغيرة عشوائية؛ (ب) 8 رموز عشوائية من الرموز المطبوعة الـ 94؛ (ج) 4 كلمات عشوائية من قائمة فيها 2048 كلمة. أعطِ عدد الاحتمالات والبتات ومتوسط الزمن."
+     },
+     "steps": [
+      {
+       "en": "(a) 26^8 = 208,827,064,576, about 2.1 x 10^11. Bits = 8 x log2(26) = 8 x 4.70 = 37.6. Average time = 2.09 x 10^11 / 2 / 10^10 = 10.4 seconds.",
+       "ar": "(أ) 26^8 = 208,827,064,576 أي نحو 2.1 x 10^11. البتات = 8 x log2(26) = 8 x 4.70 = 37.6. متوسط الزمن = 2.09 x 10^11 / 2 / 10^10 = 10.4 ثانية."
+      },
+      {
+       "en": "(b) 94^8 = 6.1 x 10^15. Bits = 8 x log2(94) = 8 x 6.55 = 52.4. Average time = 6.1 x 10^15 / 2 / 10^10 = 3.05 x 10^5 seconds, about 3.5 days.",
+       "ar": "(ب) 94^8 = 6.1 x 10^15. البتات = 8 x log2(94) = 8 x 6.55 = 52.4. متوسط الزمن = 6.1 x 10^15 / 2 / 10^10 = 3.05 x 10^5 ثانية أي نحو 3.5 أيام."
+      },
+      {
+       "en": "(c) 2048^4 = (2^11)^4 = 2^44 = 1.76 x 10^13. Bits = 44. Average time = 1.76 x 10^13 / 2 / 10^10 = 880 seconds, about 14.7 minutes.",
+       "ar": "(ج) 2048^4 = (2^11)^4 = 2^44 = 1.76 x 10^13. البتات = 44. متوسط الزمن = 1.76 x 10^13 / 2 / 10^10 = 880 ثانية أي نحو 14.7 دقيقة."
+      },
+      {
+       "en": "If the system stores a slow hash that allows only 10^4 guesses per second, case (c) takes 2^44 / 2 / 10^4 = 8.8 x 10^8 seconds, about 28 years. The slow hash multiplies the cost by a million.",
+       "ar": "إذا كان النظام يخزّن تجزئة بطيئة لا يسمح إلا بـ 10^4 تخمين في الثانية فإن الحالة (ج) تستغرق 2^44 / 2 / 10^4 = 8.8 x 10^8 ثانية أي نحو 28 سنة. فالتجزئة البطيئة تضاعف التكلفة مليون مرة."
+      }
+     ],
+     "ans": {
+      "en": "(a) 37.6 bits, about 10 s; (b) 52.4 bits, about 3.5 days; (c) 44 bits, about 15 minutes at 10^10 guesses/s, and about 28 years if each guess is slowed to 10^4/s.",
+      "ar": "(أ) 37.6 بت ونحو 10 ثوانٍ؛ (ب) 52.4 بت ونحو 3.5 أيام؛ (ج) 44 بتاً ونحو 15 دقيقة عند 10^10 تخمين/ث، ونحو 28 سنة إذا أُبطئ كل تخمين إلى 10^4/ث."
+     }
+    },
+    {
+     "q": {
+      "en": "A fingerprint door lock is tested. 10,000 impostor attempts: 20 are accepted. 5,000 genuine attempts: 150 are rejected. Find FAR and FRR. For a data-centre door, which should be tightened and what is the cost?",
+      "ar": "اختُبر قفل باب بالبصمة. 10,000 محاولة منتحل قُبلت منها 20. و5,000 محاولة حقيقية رُفضت منها 150. أوجد FAR وFRR. لباب مركز البيانات أيهما يُشدَّد وما الثمن؟"
+     },
+     "steps": [
+      {
+       "en": "FAR = false accepts / impostor attempts = 20 / 10,000 = 0.002 = 0.2%.",
+       "ar": "FAR = القبول الخاطئ / محاولات المنتحلين = 20 / 10,000 = 0.002 = 0.2%."
+      },
+      {
+       "en": "FRR = false rejects / genuine attempts = 150 / 5,000 = 0.03 = 3%.",
+       "ar": "FRR = الرفض الخاطئ / المحاولات الحقيقية = 150 / 5,000 = 0.03 = 3%."
+      },
+      {
+       "en": "A data-centre door protects valuable equipment, so a wrongly accepted impostor is the worse error. Tighten the matching threshold to lower FAR.",
+       "ar": "باب مركز البيانات يحمي معدات ثمينة فقبول منتحل خطأً هو الخطأ الأسوأ. فنشدّد حد المطابقة لتخفيض FAR."
+      },
+      {
+       "en": "The cost: FRR rises, so more real staff are refused and must try again or use a second factor such as a badge.",
+       "ar": "الثمن: يرتفع FRR فيُرفض عدد أكبر من الموظفين الحقيقيين ويضطرون إلى إعادة المحاولة أو استعمال عامل ثانٍ كالبطاقة."
+      }
+     ],
+     "ans": {
+      "en": "FAR = 0.2%, FRR = 3%. Tighten for low FAR; accept a higher FRR and add a second factor.",
+      "ar": "FAR = 0.2% وFRR = 3%. يُشدَّد لتقليل FAR ويُقبل ارتفاع FRR مع إضافة عامل ثانٍ."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A password plus a security question is two-factor authentication.",
+      "ar": "كلمة المرور مع سؤال سري هي توثيق ثنائي العوامل."
+     },
+     "cause": {
+      "en": "The student counts the number of steps instead of the number of factor types.",
+      "ar": "يعدّ الطالب عدد الخطوات لا عدد أنواع العوامل."
+     },
+     "right": {
+      "en": "Both are things you know. MFA needs different types, for example a password (know) plus a code from your phone (have).",
+      "ar": "كلاهما شيء تعرفه. والتوثيق متعدد العوامل MFA يحتاج أنواعاً مختلفة مثل كلمة مرور (تعرف) مع رمز من هاتفك (تملك)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "P@ssw0rd! is strong because it has capitals, digits and symbols.",
+      "ar": "P@ssw0rd! قوية لأن فيها حروفاً كبيرة وأرقاماً ورموزاً."
+     },
+     "cause": {
+      "en": "The student trusts the rules, not the arithmetic of randomness.",
+      "ar": "يثق الطالب بالقواعد لا بحساب العشوائية."
+     },
+     "right": {
+      "en": "Predictable substitutions (a to @, o to 0) are built into attack lists. Real strength comes from length and randomness, such as a long passphrase of random words.",
+      "ar": "الاستبدالات المتوقعة (a إلى @ وo إلى 0) موجودة في قوائم الهجوم. والقوة الحقيقية من الطول والعشوائية مثل عبارة طويلة من كلمات عشوائية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The salt must be kept secret, and a salted fast hash like plain SHA-256 is enough.",
+      "ar": "الملح يجب أن يبقى سراً، والتجزئة السريعة المملّحة كـ SHA-256 العادية كافٍ."
+     },
+     "cause": {
+      "en": "The student mixes the roles of salt and key.",
+      "ar": "يخلط الطالب بين دور الملح ودور المفتاح."
+     },
+     "right": {
+      "en": "The salt is stored openly; its job is to make each hash unique and defeat precomputed tables. Speed is the weakness of plain SHA-256 for passwords, so use a deliberately slow function like bcrypt, scrypt, Argon2 or PBKDF2.",
+      "ar": "الملح يُخزَّن علناً؛ ووظيفته جعل كل تجزئة فريدة وإبطال الجداول المسبقة. والسرعة هي نقطة ضعف SHA-256 العادي لكلمات المرور، فتُستعمل دالة بطيئة عمداً مثل bcrypt أو scrypt أو Argon2 أو PBKDF2."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Access Control: DAC, MAC, RBAC and ACLs",
+    "ar": "التحكم في الوصول: DAC وMAC وRBAC وقوائم ACL"
+   },
+   "idea": [
+    {
+     "en": "Think of a company building with key cards. Each card opens only certain doors. There are three common ways to decide who gets which door. In a small shop, the owner of each room hands out keys as she likes. In a military base, the base rules say who may enter each zone, and not even the room owner can change them. In a big company, the door rights belong to the job: all accountants get the accounts room, and when a person changes job, the card changes with it.",
+     "ar": "تخيّل مبنى شركة له بطاقات دخول. كل بطاقة تفتح أبواباً معينة فقط. وهناك ثلاث طرق شائعة لتقرير من يدخل أي باب. في محل صغير يوزع صاحب كل غرفة المفاتيح كما يشاء. وفي قاعدة عسكرية تحدد قواعد القاعدة من يدخل كل منطقة ولا يستطيع حتى صاحب الغرفة تغييرها. وفي شركة كبيرة تكون صلاحيات الأبواب تابعة للوظيفة: كل المحاسبين يدخلون غرفة الحسابات، وإذا غيّر الشخص وظيفته تغيّرت بطاقته معه."
+    },
+    {
+     "en": "These are DAC (the owner decides), MAC (the system decides by labels) and RBAC (the role decides). In every case a subject (user or program) asks to use an object (file, database, printer) with a right (read, write, execute). The building picture hides one thing: in a computer, a program run by you carries your rights, so a Trojan can use your permissions to do things you never intended. That is why rights must be as small as possible.",
+     "ar": "وهذه هي DAC (المالك يقرر) وMAC (النظام يقرر بالتصنيفات) وRBAC (الدور يقرر). وفي كل حالة يطلب فاعل (Subject) مستخدماً كان أو برنامجاً أن يستعمل كائناً (Object) كملف أو قاعدة بيانات أو طابعة بصلاحية (Right) كالقراءة أو الكتابة أو التنفيذ. وصورة المبنى تخفي أمراً: في الحاسب البرنامج الذي تشغّله يحمل صلاحياتك، فقد يستعمل حصان طروادة صلاحياتك في أمور لم تقصدها. ولهذا يجب أن تكون الصلاحيات أصغر ما يمكن."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Core principles: least privilege (give only the rights needed for the job, nothing more); need-to-know; default deny (what is not explicitly allowed is refused); separation of duties (no single person controls a whole sensitive process, such as requesting and approving a payment); and logging and review of who accessed what. Representations: the access control matrix has subjects as rows, objects as columns and rights in the cells. An ACL is a column of the matrix, stored with each object: who may do what to it. A capability list is a row: what a subject may do. Unix permissions: three groups, owner, group, others, each with r (read=4), w (write=2), x (execute=1). Add the values: rwx = 7, r-x = 5, r-- = 4, so mode 754 means owner rwx, group r-x, others r--.",
+     "ar": "المبادئ الأساسية: أقل امتياز (Least privilege) أي أعطِ الصلاحيات اللازمة للعمل فقط؛ والحاجة إلى المعرفة (Need-to-know)؛ والرفض افتراضياً (Default deny) أي أن ما لم يُسمح به صراحة يُرفض؛ وفصل الواجبات (Separation of duties) فلا يتحكم شخص واحد في عملية حساسة كاملة كطلب الدفع واعتماده؛ وتسجيل ومراجعة من وصل إلى ماذا. التمثيل: مصفوفة التحكم في الوصول فيها الفاعلون صفوفاً والكائنات أعمدة والصلاحيات في الخلايا. وقائمة ACL هي عمود من المصفوفة تُخزَّن مع كل كائن: من يستطيع فعل ماذا به. وقائمة القدرات (Capability list) هي صف: ما يستطيع الفاعل فعله. وصلاحيات Unix: ثلاث مجموعات هي المالك والمجموعة والآخرون، لكل منها r (قراءة=4) وw (كتابة=2) وx (تنفيذ=1). نجمع القيم: rwx = 7 وr-x = 5 وr-- = 4، فالنمط 754 يعني للمالك rwx وللمجموعة r-x وللآخرين r--."
+    },
+    {
+     "en": "Models. DAC (Discretionary): the owner of an object sets who may access it. Flexible and common (Windows and Unix files), but it depends on every owner being careful, and a malicious program running as the owner can pass rights on. MAC (Mandatory): the system enforces rules using labels; users cannot change them. Subjects have clearances and objects have classifications (Unclassified < Confidential < Secret < Top Secret). Bell-LaPadula protects confidentiality: no read up (cannot read a higher level) and no write down (cannot write to a lower level, which would leak secrets). Biba protects integrity and is the reverse: no read down and no write up. RBAC (Role-Based): permissions are attached to roles and users to roles, so a clerk role has the clerk permissions. It is easy to administer and fits least privilege and separation of duties. ABAC uses attributes such as time, place and device. Good practice: authenticate first, then authorise every request, and review rights regularly.",
+     "ar": "النماذج. DAC (الاختياري Discretionary): مالك الكائن يحدد من يصل إليه. مرن وشائع (ملفات Windows وUnix) لكنه يعتمد على حرص كل مالك، وقد يمرّر برنامج خبيث يعمل بصفة المالك الصلاحيات. MAC (الإلزامي Mandatory): يفرض النظام القواعد بالتصنيفات ولا يستطيع المستخدمون تغييرها. للفاعلين تصاريح (Clearance) وللكائنات تصنيفات (غير مصنف Unclassified < سري Confidential < سري جداً Secret < أعلى سرية Top Secret). ويحمي نموذج Bell-LaPadula السرية: لا قراءة لأعلى (No read up) ولا كتابة لأسفل (No write down) لأنها تسرّب الأسرار. ويحمي نموذج Biba السلامة وهو عكسه: لا قراءة لأسفل ولا كتابة لأعلى. RBAC (القائم على الأدوار Role-Based): تُربط الصلاحيات بالأدوار والمستخدمون بالأدوار، فدور الكاتب فيه صلاحيات الكاتب. وإدارته سهلة ويناسب أقل امتياز وفصل الواجبات. وABAC يستعمل سمات كالوقت والمكان والجهاز. الممارسة الجيدة: وثّق الهوية أولاً ثم فوّض كل طلب وراجع الصلاحيات دورياً."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now read and write permission settings and choose the access model that fits a situation.",
+     "ar": "يمكنك الآن قراءة وكتابة إعدادات الصلاحيات واختيار نموذج التحكم المناسب للموقف."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A Unix file report.txt has mode 640. Its owner is sara and its group is staff. Ahmed is in group staff; Omar is in no group of that file. What can each person do? Then give the mode that lets the owner do everything, the group read and execute, and others nothing.",
+      "ar": "ملف Unix اسمه report.txt نمطه 640. مالكه sara ومجموعته staff. أحمد في المجموعة staff؛ وعمر ليس في مجموعة الملف. ماذا يستطيع كل منهم؟ ثم أعطِ النمط الذي يمنح المالك كل شيء والمجموعة القراءة والتنفيذ والآخرين لا شيء."
+     },
+     "steps": [
+      {
+       "en": "Split 640 into three digits: 6, 4, 0. Owner 6 = 4 + 2 = rw-. Group 4 = r--. Others 0 = ---.",
+       "ar": "نقسم 640 إلى ثلاثة أرقام: 6 و4 و0. المالك 6 = 4 + 2 = rw-. والمجموعة 4 = r--. والآخرون 0 = ---."
+      },
+      {
+       "en": "Sara (owner) can read and write. Ahmed (group) can only read. Omar (others) can do nothing.",
+       "ar": "سارة (المالك) تقرأ وتكتب. وأحمد (المجموعة) يقرأ فقط. وعمر (الآخرون) لا يستطيع شيئاً."
+      },
+      {
+       "en": "Required mode: owner rwx = 4 + 2 + 1 = 7. Group r-x = 4 + 1 = 5. Others --- = 0.",
+       "ar": "النمط المطلوب: المالك rwx = 4 + 2 + 1 = 7. والمجموعة r-x = 4 + 1 = 5. والآخرون --- = 0."
+      },
+      {
+       "en": "Combine the digits: 750.",
+       "ar": "نجمع الأرقام: 750."
+      }
+     ],
+     "ans": {
+      "en": "Sara reads and writes, Ahmed reads, Omar nothing; the requested mode is 750.",
+      "ar": "سارة تقرأ وتكتب وأحمد يقرأ وعمر لا شيء؛ والنمط المطلوب 750."
+     }
+    },
+    {
+     "q": {
+      "en": "Bell-LaPadula with levels Unclassified (1) < Confidential (2) < Secret (3) < Top Secret (4). A user has Secret clearance. Which of these are allowed: read a Confidential file, read a Top Secret file, write to a Confidential file, write to a Top Secret file?",
+      "ar": "نموذج Bell-LaPadula بالمستويات: غير مصنف Unclassified (1) < سري Confidential (2) < سري جداً Secret (3) < أعلى سرية Top Secret (4). مستخدم تصريحه سري جداً (3). أي مما يأتي مسموح: قراءة ملف سري (2)، قراءة ملف أعلى سرية (4)، الكتابة في ملف سري (2)، الكتابة في ملف أعلى سرية (4)؟"
+     },
+     "steps": [
+      {
+       "en": "Rule 1, no read up: a subject may read only objects at its own level or below. The user is level 3.",
+       "ar": "القاعدة 1، لا قراءة لأعلى: يقرأ الفاعل كائنات بمستواه أو أدنى فقط. والمستخدم مستواه 3."
+      },
+      {
+       "en": "Read Confidential (level 2): 2 is not above 3, so allowed. Read Top Secret (level 4): 4 is above 3, so denied.",
+       "ar": "قراءة ملف سري (مستوى 2): المستوى 2 ليس أعلى من 3 فهي مسموحة. وقراءة أعلى سرية (مستوى 4): المستوى 4 أعلى من 3 فهي ممنوعة."
+      },
+      {
+       "en": "Rule 2, no write down: a subject may write only to objects at its own level or above, so that secrets never flow downward.",
+       "ar": "القاعدة 2، لا كتابة لأسفل: يكتب الفاعل في كائنات بمستواه أو أعلى فقط حتى لا تتسرب الأسرار إلى الأسفل."
+      },
+      {
+       "en": "Write to Confidential (2): below 3, so denied. Write to Top Secret (4): above 3, so allowed.",
+       "ar": "الكتابة في ملف سري (2): أدنى من 3 فهي ممنوعة. والكتابة في ملف أعلى سرية (4): أعلى من 3 فهي مسموحة."
+      }
+     ],
+     "ans": {
+      "en": "Allowed: read Confidential, write Top Secret. Denied: read Top Secret, write Confidential.",
+      "ar": "المسموح: قراءة السري وكتابة أعلى سرية. الممنوع: قراءة أعلى سرية وكتابة السري."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Authentication and authorization are the same thing.",
+      "ar": "التوثيق والتفويض شيء واحد."
+     },
+     "cause": {
+      "en": "Both happen at login and look like one step.",
+      "ar": "كلاهما يحدث عند الدخول ويبدوان خطوة واحدة."
+     },
+     "right": {
+      "en": "Authentication proves who you are. Authorization decides what you may do. A user can be perfectly authenticated and still have no right to open a file.",
+      "ar": "التوثيق يثبت من أنت. والتفويض يحدد ما يحق لك فعله. يمكن توثيق مستخدم تماماً ومع ذلك لا يحق له فتح ملف."
+     }
+    },
+    {
+     "wrong": {
+      "en": "No write down is a silly rule because a higher user should be free to write anywhere.",
+      "ar": "قاعدة لا كتابة لأسفل سخيفة لأن المستخدم الأعلى يجب أن يكتب أينما شاء."
+     },
+     "cause": {
+      "en": "The student thinks only about reading, not about leaks.",
+      "ar": "يفكر الطالب في القراءة فقط لا في التسرب."
+     },
+     "right": {
+      "en": "Writing a Secret into a Confidential file would let people with lower clearance read it. The rule keeps information flowing only upward.",
+      "ar": "كتابة معلومة سرية جداً في ملف سري تتيح لمن تصريحه أدنى قراءتها. والقاعدة تُبقي المعلومات تتدفق إلى الأعلى فقط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Give every employee admin rights so nothing blocks their work.",
+      "ar": "امنح كل موظف صلاحيات المدير حتى لا يعيق شيء عمله."
+     },
+     "cause": {
+      "en": "Convenience is chosen over safety.",
+      "ar": "تُفضَّل الراحة على الأمان."
+     },
+     "right": {
+      "en": "Least privilege: admin rights let malware or a mistake do damage everywhere. Use roles with only what the job needs, and a separate admin account used only when required.",
+      "ar": "أقل امتياز: صلاحيات المدير تتيح للبرمجيات الخبيثة أو الخطأ إحداث ضرر في كل مكان. استعمل أدواراً فيها ما تحتاجه الوظيفة فقط وحساب مدير منفصلاً لا يُستعمل إلا عند الحاجة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Malware, Social Engineering and Application Security",
+    "ar": "البرمجيات الخبيثة والهندسة الاجتماعية وأمن التطبيقات"
+   },
+   "idea": [
+    {
+     "en": "Compare a computer to a body. A virus needs a host cell to spread. Some germs spread alone through the air. Some arrive disguised as a gift. The defence is the same as for health: vaccination (updates), hygiene (careful clicking), an immune system (antivirus and monitoring), quarantine (isolating a sick machine) and a medical record kept safely (backups).",
+     "ar": "قارن الحاسب بالجسم. الفيروس يحتاج خلية مضيفة ليتكاثر. وبعض الجراثيم تنتشر وحدها في الهواء. وبعضها يصل متنكراً في هيئة هدية. والدفاع مثل دفاع الصحة: التطعيم (التحديثات)، والنظافة (النقر بحذر)، وجهاز المناعة (مضاد الفيروسات والمراقبة)، والحجر (عزل الجهاز المصاب)، والسجل الطبي المحفوظ (النسخ الاحتياطية)."
+    },
+    {
+     "en": "Malicious software is called malware. The body picture stops at one point: most successful attacks begin with a human choice such as opening an attachment, not with a technical break-in. And many software flaws share one root cause: a program trusts input from outside and treats it as if it came from the programmer. This topic explains the types and the defences, never the recipes.",
+     "ar": "تسمى البرمجيات الضارة Malware. وتتوقف صورة الجسم عند نقطة: أغلب الهجمات الناجحة تبدأ باختيار بشري كفتح مرفق، لا باختراق تقني. وكثير من عيوب البرمجيات له جذر واحد: برنامج يثق بمدخل من الخارج ويعامله كأنه من المبرمج نفسه. يشرح هذا الموضوع الأنواع والدفاعات، لا وصفات الهجوم."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Malware types. Virus: attaches itself to a file or program and spreads when a user runs it. Worm: copies itself across a network without any user action, so it can grow very fast (if each infected machine infects 1 other machine every hour, the count doubles: $2^{t}$ after $t$ hours). Trojan horse: looks useful but hides harmful code. Ransomware: encrypts files and demands payment for the key. Spyware and keylogger: secretly record activity and keystrokes. Rootkit: hides the presence of malware deep in the system. Backdoor: a secret way in. Botnet: many infected machines controlled remotely, often used for DDoS (distributed denial of service, a flood of traffic from many sources) or spam. Logic bomb: harmful code that waits for a condition or date. Social engineering tricks people instead of machines: phishing (fake messages asking for data or clicks), spear phishing (aimed at one person), pretexting (a made-up story) and tailgating (following someone through a door).",
+     "ar": "أنواع البرمجيات الخبيثة. الفيروس (Virus): يلتصق بملف أو برنامج وينتشر حين يشغّله المستخدم. الدودة (Worm): تنسخ نفسها عبر الشبكة دون أي فعل من المستخدم فتنمو بسرعة كبيرة (فإذا أصابت كل آلة مصابة آلة واحدة أخرى كل ساعة تضاعف العدد: $2^{t}$ بعد $t$ ساعة). حصان طروادة (Trojan): يبدو مفيداً ويخفي شيفرة ضارة. برمجية الفدية (Ransomware): تشفّر الملفات وتطلب مالاً مقابل المفتاح. برمجيات التجسس ومسجّل المفاتيح (Spyware, Keylogger): تسجل النشاط وضغطات المفاتيح سراً. الجذر الخفي (Rootkit): يخفي وجود البرمجية الخبيثة في عمق النظام. الباب الخلفي (Backdoor): مدخل سري. شبكة الروبوتات (Botnet): أجهزة مصابة كثيرة يُتحكم بها عن بعد وتُستعمل غالباً في هجمات DDoS (حجب الخدمة الموزع أي إغراق بحركة من مصادر كثيرة) أو الرسائل المزعجة. القنبلة المنطقية (Logic bomb): شيفرة ضارة تنتظر شرطاً أو تاريخاً. والهندسة الاجتماعية (Social engineering) تخدع الناس لا الآلات: التصيّد (Phishing) رسائل مزيفة تطلب بيانات أو نقرات، والتصيّد الموجّه (Spear phishing) يستهدف شخصاً بعينه، والانتحال بقصة مختلقة (Pretexting)، والتسلل خلف شخص عبر باب (Tailgating)."
+    },
+    {
+     "en": "Defending against malware. Patch systems and software; give users least privilege; keep antivirus or endpoint protection (signature-based detection finds known samples; heuristic and behavioural detection spots suspicious actions); filter email and web content; allow only approved applications; segment the network so an infection cannot spread everywhere; train users to check senders and links; keep offline, tested backups, which is the best answer to ransomware. Application security: the common root is untrusted input. Injection (for example SQL injection) happens when user text is mixed into a database command and the database cannot tell data from instructions; defence: parameterised queries (prepared statements), allow-list input validation and a database account with minimal rights. Cross-site scripting (XSS) happens when a page shows user text as active content in other users' browsers; defence: encode output, use a Content Security Policy. Cross-site request forgery (CSRF) abuses the browser sending your cookies automatically; defence: anti-CSRF tokens, SameSite cookies, re-authentication for sensitive actions. Buffer overflow: writing beyond the memory reserved for data; defence: safe languages or bounds checks, stack canaries, non-executable memory (DEP) and ASLR (randomised memory layout). Secure coding habits: validate on the server (client checks only help usability), never hard-code secrets, handle errors without revealing details, update libraries, review code and test for security. The OWASP Top 10 is a widely used list of common web risks; check the current edition in your course material.",
+     "ar": "الدفاع ضد البرمجيات الخبيثة. حدّث الأنظمة والبرامج؛ وامنح المستخدمين أقل امتياز؛ وأبقِ مضاد الفيروسات أو حماية النقاط الطرفية (الكشف بالتوقيعات يجد العينات المعروفة، والكشف الاستدلالي والسلوكي يلتقط الأفعال المشبوهة)؛ وصفِّ البريد ومحتوى الويب؛ واسمح بالتطبيقات المعتمدة فقط؛ وقسّم الشبكة حتى لا تنتشر العدوى في كل مكان؛ ودرّب المستخدمين على فحص المرسل والروابط؛ واحتفظ بنسخ احتياطية غير متصلة ومُختبَرة وهي أفضل جواب على الفدية. أمن التطبيقات: الجذر الشائع هو المدخل غير الموثوق. الحقن (Injection) مثل حقن SQL يحدث حين يختلط نص المستخدم بأمر قاعدة البيانات فلا تميّز بين البيانات والتعليمات؛ والدفاع: الاستعلامات المهيأة (Parameterised queries) والتحقق من المدخلات بالقائمة المسموحة وحساب قاعدة بيانات بأقل صلاحيات. والبرمجة النصية عبر المواقع (Cross-site scripting, XSS) تحدث حين تعرض الصفحة نص مستخدم كمحتوى نشط في متصفحات مستخدمين آخرين؛ والدفاع: ترميز المخرجات واستعمال سياسة أمان المحتوى (CSP). وتزوير الطلبات عبر المواقع (Cross-site request forgery, CSRF) يستغل إرسال المتصفح ملفات الارتباط تلقائياً؛ والدفاع: رموز مضادة لـ CSRF وملفات SameSite وإعادة التوثيق للأفعال الحساسة. وفيض المخزن المؤقت (Buffer overflow) هو الكتابة خارج الذاكرة المحجوزة للبيانات؛ والدفاع: لغات آمنة أو فحص الحدود وكناري المكدس (Stack canaries) وذاكرة غير قابلة للتنفيذ (DEP) وASLR (ترتيب ذاكرة عشوائي). عادات البرمجة الآمنة: تحقق في الخادم (فحوص العميل تخدم سهولة الاستعمال فقط)، ولا تضع أسراراً داخل الشيفرة، وعالج الأخطاء دون كشف تفاصيل، وحدّث المكتبات، وراجع الشيفرة واختبرها أمنياً. وقائمة OWASP Top 10 قائمة شائعة لأخطار الويب؛ فراجع الإصدار الحالي في مادة مقررك."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now name a malware type from its behaviour, choose the matching defence, and explain how safe coding removes whole classes of web flaws.",
+     "ar": "يمكنك الآن تسمية نوع البرمجية الخبيثة من سلوكها واختيار الدفاع المناسب، وشرح كيف تزيل البرمجة الآمنة أصنافاً كاملة من عيوب الويب."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Name the most likely malware type and the best first defence. (a) A file named invoice.pdf.exe is opened; soon all documents are locked and a payment message appears. (b) Without anyone opening anything, a program copies itself to every computer in the lab within minutes. (c) A hidden program records everything typed, including bank passwords.",
+      "ar": "سمِّ النوع الأرجح للبرمجية الخبيثة وأفضل دفاع أول. (أ) فُتح ملف اسمه invoice.pdf.exe ثم قُفلت كل المستندات وظهرت رسالة تطلب مالاً. (ب) دون أن يفتح أحد شيئاً نسخ برنامج نفسه إلى كل حاسب في المعمل خلال دقائق. (ج) برنامج خفي يسجل كل ما يُكتب بما فيه كلمات مرور البنك."
+     },
+     "steps": [
+      {
+       "en": "(a) A fake document carrying harmful code is a Trojan; its effect, locking files for payment, is ransomware. Best first defence: user training plus offline backups, and isolate the machine now.",
+       "ar": "(أ) ملف يتنكر في هيئة مستند ويحمل شيفرة ضارة هو حصان طروادة؛ وأثره، أي قفل الملفات مقابل المال، هو الفدية. أفضل دفاع أول: تدريب المستخدمين مع نسخ احتياطية غير متصلة، وعزل الجهاز فوراً."
+      },
+      {
+       "en": "(b) Self-copying across a network with no user action is a worm. Best first defence: patch the flaw it uses and segment the network; disconnect the infected machines.",
+       "ar": "(ب) النسخ الذاتي عبر الشبكة بلا فعل من المستخدم هو دودة. أفضل دفاع أول: سدّ الثغرة التي تستعملها بالتحديث وتقسيم الشبكة؛ وفصل الأجهزة المصابة."
+      },
+      {
+       "en": "(c) Secretly recording keystrokes is a keylogger (spyware). Best first defence: endpoint protection to find and remove it, then change all passwords from a clean device.",
+       "ar": "(ج) تسجيل ضغطات المفاتيح سراً هو مسجّل مفاتيح (تجسس). أفضل دفاع أول: حماية النقاط الطرفية لكشفه وإزالته ثم تغيير كل كلمات المرور من جهاز نظيف."
+      },
+      {
+       "en": "Add a second factor (MFA) in case (c), because a stolen password alone is then not enough.",
+       "ar": "نضيف عاملاً ثانياً (MFA) في الحالة (ج) لأن كلمة المرور المسروقة وحدها لن تكفي حينئذ."
+      }
+     ],
+     "ans": {
+      "en": "(a) Trojan delivering ransomware; (b) worm; (c) keylogger / spyware. Defences: backups and training; patching and segmentation; endpoint protection plus MFA.",
+      "ar": "(أ) حصان طروادة يحمل فدية؛ (ب) دودة؛ (ج) مسجّل مفاتيح / تجسس. والدفاعات: نسخ احتياطية وتدريب؛ تحديث وتقسيم شبكة؛ حماية نقاط طرفية مع MFA."
+     }
+    },
+    {
+     "q": {
+      "en": "A student-records page builds its database command by pasting the user's typed student number into the command text. Explain the weakness and show the safer pattern.",
+      "ar": "صفحة سجلات الطلاب تبني أمر قاعدة البيانات بلصق رقم الطالب الذي يكتبه المستخدم داخل نص الأمر. اشرح الضعف وبيّن النمط الأكثر أماناً."
+     },
+     "steps": [
+      {
+       "en": "Weak pattern: the command text and the user's text are joined into one string. The database then reads everything as one command, so text typed by a user can change what the command means.",
+       "ar": "النمط الضعيف: يُجمع نص الأمر ونص المستخدم في سلسلة واحدة. فتقرأ قاعدة البيانات الكل كأنه أمر واحد، فيستطيع نص يكتبه مستخدم أن يغيّر معنى الأمر."
+      },
+      {
+       "en": "Root cause: data and instructions are mixed. Safe pattern: keep them apart with a placeholder, and send the value separately:\nquery = 'SELECT name FROM students WHERE id = ?'\nresult = run(query, [student_number])",
+       "ar": "السبب الجذري: اختلاط البيانات بالتعليمات. والنمط الآمن: فصلهما بعنصر نائب وإرسال القيمة على حدة:\nquery = 'SELECT name FROM students WHERE id = ?'\nresult = run(query, [student_number])"
+      },
+      {
+       "en": "The database receives the value only as data, so it can never become part of the command, whatever characters it contains.",
+       "ar": "تستلم قاعدة البيانات القيمة بوصفها بيانات فقط، فلا تصير جزءاً من الأمر مهما كانت أحرفها."
+      },
+      {
+       "en": "Add defence in depth: check that the number has the expected form (allow-list), use a database account that can only read this table, and show a plain error message that reveals no details.",
+       "ar": "ونضيف الدفاع بالعمق: التحقق من أن الرقم على الشكل المتوقع (قائمة مسموحة)، واستعمال حساب قاعدة بيانات يقرأ هذا الجدول فقط، وعرض رسالة خطأ عامة لا تكشف تفاصيل."
+      }
+     ],
+     "ans": {
+      "en": "Use parameterised queries so user input is always data, plus input validation, least-privilege database accounts and safe error messages.",
+      "ar": "استعمل الاستعلامات المهيأة حتى يبقى مدخل المستخدم بيانات دائماً، مع التحقق من المدخلات وحسابات قاعدة بيانات بأقل صلاحيات ورسائل أخطاء آمنة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Antivirus alone keeps me fully safe.",
+      "ar": "مضاد الفيروسات وحده يحميني تماماً."
+     },
+     "cause": {
+      "en": "The student trusts one layer.",
+      "ar": "يثق الطالب بطبقة واحدة."
+     },
+     "right": {
+      "en": "Signature scanners miss new malware and cannot stop a user typing a password into a fake site. Use layers: updates, least privilege, backups, MFA, training.",
+      "ar": "الماسحات بالتوقيعات تفوتها برمجيات جديدة ولا توقف مستخدماً يكتب كلمة مروره في موقع مزيف. استعمل الطبقات: التحديثات وأقل امتياز والنسخ الاحتياطية وMFA والتدريب."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Checking the form in the browser with JavaScript is enough to stop bad input.",
+      "ar": "فحص النموذج في المتصفح بـ JavaScript كافٍ لإيقاف المدخلات السيئة."
+     },
+     "cause": {
+      "en": "The student forgets the attacker controls the client.",
+      "ar": "ينسى الطالب أن المهاجم يتحكم في العميل."
+     },
+     "right": {
+      "en": "Client checks are for convenience only; an attacker can skip the browser. Always validate and encode on the server.",
+      "ar": "فحوص العميل للراحة فقط؛ ويستطيع المهاجم تجاوز المتصفح. تحقق وشفّر المخرجات دائماً في الخادم."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A virus and a worm are the same, and HTTPS prevents XSS.",
+      "ar": "الفيروس والدودة شيء واحد، وHTTPS يمنع XSS."
+     },
+     "cause": {
+      "en": "The student mixes how malware spreads and what encryption protects.",
+      "ar": "يخلط الطالب بين طريقة انتشار البرمجية الخبيثة وما يحميه التشفير."
+     },
+     "right": {
+      "en": "A virus needs a user to run an infected file; a worm spreads alone. HTTPS protects traffic in transit; XSS is a flaw in how the page handles content, so it needs output encoding and CSP.",
+      "ar": "الفيروس يحتاج مستخدماً يشغّل ملفاً مصاباً، والدودة تنتشر وحدها. وHTTPS يحمي الحركة أثناء النقل؛ أما XSS فعيب في معالجة الصفحة للمحتوى ويحتاج ترميز المخرجات وCSP."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Network Security: Firewalls, IDS/IPS, VPN and Secure Protocols",
+    "ar": "أمن الشبكات: الجدران النارية وأنظمة الكشف والمنع وVPN والبروتوكولات الآمنة"
+   },
+   "idea": [
+    {
+     "en": "Picture a castle. There is a wall and one gate with a guard who checks every visitor against a list: who you are, where you come from, which door you want. That guard is the firewall. A watchtower where a lookout notices strange behaviour and rings a bell is an intrusion detection system. If the lookout can also close the gate, it is an intrusion prevention system. A sealed armoured carriage that travels between two castles is a VPN. A courtyard outside the main wall where public market stalls stand is a DMZ.",
+     "ar": "تخيّل قلعة. فيها سور وبوابة واحدة وحارس يفحص كل زائر على قائمة: من أنت ومن أين جئت وأي باب تريد. هذا الحارس هو الجدار الناري (Firewall). وبرج مراقبة فيه رقيب يلاحظ التصرفات الغريبة ويقرع جرساً هو نظام كشف التسلل (IDS). فإذا كان الرقيب يغلق البوابة أيضاً فهو نظام منع التسلل (IPS). وعربة مصفحة مغلقة تسافر بين قلعتين هي الشبكة الخاصة الافتراضية (VPN). وساحة خارج السور الرئيسي تقف فيها أكشاك السوق العامة هي المنطقة المعزولة (DMZ)."
+    },
+    {
+     "en": "The castle picture is accurate about layers: one wall is never enough, so networks use several. It is not accurate about location: today the valuable things are also in the cloud, on phones and in laptops outside the wall, so security also follows the user and the data and does not rely only on the perimeter.",
+     "ar": "صورة القلعة دقيقة في الطبقات: سور واحد لا يكفي أبداً فتستعمل الشبكات عدة طبقات. لكنها غير دقيقة في المكان: فالأشياء الثمينة اليوم موجودة أيضاً في السحابة وعلى الهواتف والحواسيب خارج السور، لذلك يتبع الأمن المستخدم والبيانات ولا يعتمد على الحدود وحدها."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Firewall. A packet-filtering firewall (stateless) checks each packet alone using protocol, source address, destination address and destination port. A stateful firewall also remembers open connections, so it lets replies back in only for connections that started inside. An application-level firewall or proxy understands the content of protocols such as HTTP. The rule list is read from top to bottom and the first matching rule decides; later rules are not checked. So order matters: put specific rules first and finish with a default deny (deny everything else). Common ports: 80 HTTP, 443 HTTPS, 22 SSH, 53 DNS, 25 SMTP. A DMZ holds public servers (web, mail) so that if one is broken into, the internal network is still behind a second firewall. Segmentation splits an internal network into zones so a problem stays inside one zone.",
+     "ar": "الجدار الناري. جدار ترشيح الحزم (عديم الحالة Stateless) يفحص كل حزمة وحدها بحسب البروتوكول وعنوان المصدر وعنوان الوجهة ومنفذ الوجهة. والجدار ذو الحالة (Stateful) يتذكر الاتصالات المفتوحة أيضاً فيسمح بدخول الردود فقط للاتصالات التي بدأت من الداخل. وجدار مستوى التطبيق أو الوكيل (Proxy) يفهم محتوى بروتوكولات مثل HTTP. وتُقرأ قائمة القواعد من الأعلى إلى الأسفل وتحسم أول قاعدة مطابقة ولا تُفحص القواعد اللاحقة. لذلك الترتيب مهم: ضع القواعد الخاصة أولاً وانهِ بالرفض الافتراضي (رفض كل ما عداه). المنافذ الشائعة: 80 لـ HTTP و443 لـ HTTPS و22 لـ SSH و53 لـ DNS و25 لـ SMTP. وتحوي DMZ الخوادم العامة (ويب وبريد) حتى إذا اخترق أحد الخوادم بقيت الشبكة الداخلية خلف جدار ثانٍ. وتقسيم الشبكة (Segmentation) يفصل الشبكة الداخلية إلى مناطق فتبقى المشكلة داخل منطقة واحدة."
+    },
+    {
+     "en": "IDS and IPS. An IDS watches traffic or hosts and raises alerts. An IPS sits in the path of traffic and can also block. Network-based (NIDS) watches a network; host-based (HIDS) watches one computer. Signature-based detection matches known attack patterns (accurate for known attacks, blind to new ones); anomaly-based detection flags departures from normal behaviour (can find new attacks, but gives more false alarms). Errors: a false positive is an alarm on harmless activity; a false negative is a missed attack. When real attacks are rare, even a good detector gives mostly false alarms, which is called the base-rate effect. VPN: an encrypted tunnel across a public network, giving confidentiality, integrity and authentication of the endpoints (typical technologies: IPsec and TLS-based VPNs). Secure replacements: HTTPS for HTTP, SSH for Telnet, SFTP or FTPS for FTP, TLS for mail protocols, WPA2 or WPA3 for Wi-Fi (not the old WEP). Denial of service (DoS) exhausts a service's resources; the distributed form (DDoS) uses many machines. Defences: rate limiting, filtering at the network edge, traffic-scrubbing and content delivery services, and spare capacity.",
+     "ar": "IDS وIPS. نظام IDS يراقب الحركة أو الأجهزة ويطلق التنبيهات. ونظام IPS يقع في مسار الحركة ويستطيع الحجب أيضاً. المبني على الشبكة (NIDS) يراقب شبكة؛ والمبني على الجهاز (HIDS) يراقب حاسباً واحداً. الكشف بالتوقيعات يطابق أنماط الهجمات المعروفة (دقيق للمعروف وأعمى عن الجديد)؛ والكشف بالشذوذ (Anomaly) ينبّه عند الخروج عن السلوك الطبيعي (قد يجد هجمات جديدة لكنه يعطي إنذارات كاذبة أكثر). الأخطاء: الإيجابي الكاذب (False positive) إنذار على نشاط بريء؛ والسلبي الكاذب (False negative) هجوم لم يُكتشف. وحين تكون الهجمات الحقيقية نادرة يعطي حتى الكاشف الجيد إنذارات كاذبة في أغلبها، ويسمى ذلك أثر المعدل الأساسي (Base-rate effect). وVPN نفق مشفّر عبر شبكة عامة يعطي السرية والسلامة وتوثيق الطرفين (تقنيات شائعة: IPsec وشبكات VPN المبنية على TLS). والبدائل الآمنة: HTTPS بدل HTTP وSSH بدل Telnet وSFTP أو FTPS بدل FTP وTLS لبروتوكولات البريد وWPA2 أو WPA3 للواي فاي (لا WEP القديم). وحجب الخدمة (DoS) يستنزف موارد خدمة؛ وصورته الموزعة (DDoS) تستعمل أجهزة كثيرة. الدفاعات: تحديد المعدل والترشيح عند حافة الشبكة وخدمات تنقية الحركة وتوزيع المحتوى وسعة احتياطية."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now trace a packet through a rule list, spot ordering mistakes, and judge how useful an alarm really is.",
+     "ar": "يمكنك الآن تتبع حزمة عبر قائمة القواعد وكشف أخطاء الترتيب والحكم على مدى فائدة الإنذار فعلاً."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Firewall rules, read top to bottom, first match wins. Rule 1: allow TCP from any to web server 10.0.0.5, port 443. Rule 2: deny everything from the network 203.0.113.0/24. Rule 3: allow TCP from any to 10.0.0.5, port 80. Rule 4: deny all. What happens to these packets? P1: from 203.0.113.9 to 10.0.0.5 port 443. P2: from 203.0.113.9 to 10.0.0.5 port 80. P3: from 198.51.100.4 to 10.0.0.5 port 22. P4: from 198.51.100.4 to 10.0.0.5 port 80. The administrator wanted to block the whole network 203.0.113.0/24. Is that achieved?",
+      "ar": "قواعد جدار ناري تُقرأ من الأعلى إلى الأسفل وأول تطابق يحسم. القاعدة 1: اسمح لـ TCP من أي مصدر إلى خادم الويب 10.0.0.5 على المنفذ 443. القاعدة 2: ارفض كل شيء من الشبكة 203.0.113.0/24. القاعدة 3: اسمح لـ TCP من أي مصدر إلى 10.0.0.5 على المنفذ 80. القاعدة 4: ارفض الكل. ماذا يحدث لهذه الحزم؟ P1: من 203.0.113.9 إلى 10.0.0.5 منفذ 443. P2: من 203.0.113.9 إلى 10.0.0.5 منفذ 80. P3: من 198.51.100.4 إلى 10.0.0.5 منفذ 22. P4: من 198.51.100.4 إلى 10.0.0.5 منفذ 80. أراد المدير حجب الشبكة 203.0.113.0/24 كلها. فهل تحقق ذلك؟"
+     },
+     "steps": [
+      {
+       "en": "P1: rule 1 matches first (any source, port 443), so it is ALLOWED. Rule 2 is never reached.",
+       "ar": "P1: تطابق القاعدة 1 أولاً (أي مصدر والمنفذ 443) فتُسمح. ولا تُفحص القاعدة 2 أصلاً."
+      },
+      {
+       "en": "P2: rule 1 does not match (port 80, not 443). Rule 2 matches (source in 203.0.113.0/24), so it is DENIED.",
+       "ar": "P2: لا تطابق القاعدة 1 (المنفذ 80 لا 443). وتطابق القاعدة 2 (المصدر ضمن 203.0.113.0/24) فتُرفض."
+      },
+      {
+       "en": "P3: rules 1, 2, 3 do not match (other source, port 22). Rule 4 denies it. P4: rules 1 and 2 do not match, rule 3 matches (port 80), so it is ALLOWED.",
+       "ar": "P3: لا تطابق القواعد 1 و2 و3 (مصدر آخر والمنفذ 22). وترفضها القاعدة 4. P4: لا تطابق القاعدتان 1 و2 وتطابق القاعدة 3 (المنفذ 80) فتُسمح."
+      },
+      {
+       "en": "Not achieved: P1 from the blocked network got through on port 443. Fix: move the deny rule for 203.0.113.0/24 to the top, then P1 and P2 are both denied.",
+       "ar": "لم يتحقق ذلك: دخلت P1 من الشبكة المحجوبة عبر المنفذ 443. الحل: انقل قاعدة رفض 203.0.113.0/24 إلى الأعلى فتُرفض P1 وP2 معاً."
+      }
+     ],
+     "ans": {
+      "en": "P1 allowed, P2 denied, P3 denied, P4 allowed. The block is incomplete; move rule 2 first.",
+      "ar": "P1 مسموحة وP2 مرفوضة وP3 مرفوضة وP4 مسموحة. الحجب غير كامل؛ انقل القاعدة 2 إلى الأول."
+     }
+    },
+    {
+     "q": {
+      "en": "An IDS watches 100,000 events a day. 100 are real attacks. The IDS detects 95% of attacks and falsely alarms on 1% of harmless events. How many alerts are raised, and what share are real attacks?",
+      "ar": "نظام IDS يراقب 100,000 حدث في اليوم. منها 100 هجوم حقيقي. يكتشف النظام 95% من الهجمات وينبّه خطأً على 1% من الأحداث البريئة. كم إنذاراً يصدر؟ وما نسبة الحقيقي منها؟"
+     },
+     "steps": [
+      {
+       "en": "Attacks detected (true positives): 100 x 0.95 = 95. Missed attacks (false negatives): 5.",
+       "ar": "الهجمات المكتشفة (إيجابي صحيح): 100 x 0.95 = 95. والهجمات الفائتة (سلبي كاذب): 5."
+      },
+      {
+       "en": "Harmless events: 100,000 - 100 = 99,900. False alarms (false positives): 99,900 x 0.01 = 999.",
+       "ar": "الأحداث البريئة: 100,000 - 100 = 99,900. والإنذارات الكاذبة (إيجابي كاذب): 99,900 x 0.01 = 999."
+      },
+      {
+       "en": "Total alerts = 95 + 999 = 1,094.",
+       "ar": "مجموع الإنذارات = 95 + 999 = 1,094."
+      },
+      {
+       "en": "Real share = 95 / 1,094 = 0.0868, about 8.7%. More than 9 of 10 alerts are false, although the detector is good.",
+       "ar": "النسبة الحقيقية = 95 / 1,094 = 0.0868 أي نحو 8.7%. أكثر من 9 من كل 10 إنذارات كاذبة مع أن الكاشف جيد."
+      }
+     ],
+     "ans": {
+      "en": "1,094 alerts, of which 95 (about 8.7%) are real. Rare attacks produce many false alarms (base-rate effect).",
+      "ar": "1,094 إنذاراً منها 95 (نحو 8.7%) حقيقي. الهجمات النادرة تنتج إنذارات كاذبة كثيرة (أثر المعدل الأساسي)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "The order of firewall rules does not matter, as long as all the rules are there.",
+      "ar": "ترتيب قواعد الجدار الناري لا يهم ما دامت كل القواعد موجودة."
+     },
+     "cause": {
+      "en": "The student thinks of the rules as a set, not as a sequence.",
+      "ar": "يتخيل الطالب القواعد مجموعة لا تسلسلاً."
+     },
+     "right": {
+      "en": "The first match decides. A broad allow placed above a specific deny can silently cancel the deny. Put specific rules first and end with default deny.",
+      "ar": "أول تطابق يحسم. وقاعدة سماح واسعة فوق رفض محدد قد تلغيه بصمت. ضع القواعد الخاصة أولاً وانهِ بالرفض الافتراضي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A 95% accurate IDS means 95% of its alerts are real attacks.",
+      "ar": "نظام IDS دقته 95% يعني أن 95% من إنذاراته هجمات حقيقية."
+     },
+     "cause": {
+      "en": "The student mixes the detection rate with the share of alerts that are real.",
+      "ar": "يخلط الطالب بين نسبة الكشف ونسبة الحقيقي من الإنذارات."
+     },
+     "right": {
+      "en": "Detection rate is about attacks found. The share of real alerts depends on how rare attacks are; in the example only about 8.7% of alerts are real.",
+      "ar": "نسبة الكشف تخص الهجمات التي اكتُشفت. ونسبة الحقيقي من الإنذارات تتوقف على ندرة الهجمات؛ وفي المثال نحو 8.7% فقط من الإنذارات حقيقي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A firewall alone protects the network, and a VPN protects me from malware.",
+      "ar": "الجدار الناري وحده يحمي الشبكة، وVPN يحميني من البرمجيات الخبيثة."
+     },
+     "cause": {
+      "en": "The student believes one product covers every risk.",
+      "ar": "يعتقد الطالب أن منتجاً واحداً يغطي كل الأخطار."
+     },
+     "right": {
+      "en": "A firewall does not stop a user opening a bad attachment or an attack from inside. A VPN only protects the traffic in its tunnel; it does not clean an infected device. Use defence in depth.",
+      "ar": "الجدار الناري لا يوقف مستخدماً يفتح مرفقاً سيئاً ولا هجوماً من الداخل. وVPN يحمي الحركة داخل نفقه فقط ولا ينظف جهازاً مصاباً. استعمل الدفاع بالعمق."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Security Management, Incident Response, Continuity, Privacy and Ethics",
+    "ar": "إدارة الأمن والاستجابة للحوادث والاستمرارية والخصوصية والأخلاقيات"
+   },
+   "idea": [
+    {
+     "en": "A hospital does not stay safe by buying fire extinguishers alone. It writes rules (do not prop open the medicine room), trains staff, runs fire drills, keeps a spare generator for power cuts and protects patient files. Security in an organisation works the same way: people, rules and preparation matter as much as technology.",
+     "ar": "المستشفى لا يبقى آمناً بشراء طفايات الحريق فقط. بل يكتب قواعد (لا تترك غرفة الأدوية مفتوحة)، ويدرّب العاملين، وينفّذ تدريبات إخلاء، ويحتفظ بمولد احتياطي لانقطاع الكهرباء، ويحمي ملفات المرضى. والأمن في المؤسسة كذلك: الأفراد والقواعد والاستعداد لا تقل أهمية عن التقنية."
+    },
+    {
+     "en": "This is security management: deciding what to protect, setting rules, preparing for the day something goes wrong, and respecting the rights of the people whose data you hold. The hospital picture is accurate for preparation. It does not show the legal and ethical side: your job is also to follow the law and to protect other people's privacy even when nobody is watching.",
+     "ar": "هذه هي إدارة الأمن: أن نقرر ما نحمي ونضع القواعد ونستعد ليوم يحدث فيه خلل ونحترم حقوق أصحاب البيانات التي نحتفظ بها. وصورة المستشفى دقيقة في الاستعداد. ولا تُظهر الجانب القانوني والأخلاقي: فوظيفتك أيضاً اتباع القانون وحماية خصوصية الآخرين حتى حين لا يراقبك أحد."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Governance documents, from top to bottom. Policy: a short statement from management of what must be protected and why. Standard: mandatory detailed requirements. Procedure: step-by-step instructions. Guideline: optional advice. Frameworks give a common structure: ISO/IEC 27001 (requirements for an information security management system, ISMS) and the NIST Cybersecurity Framework are widely used references. Incident response phases: 1) preparation (team, tools, contacts, plan); 2) detection and analysis (confirm, scope, rank the severity); 3) containment, eradication and recovery (stop the spread, remove the cause, restore service); 4) post-incident activity (lessons learned, improve the controls). Keep evidence safe and record every action (chain of custody) so findings can be trusted.",
+     "ar": "وثائق الحوكمة من الأعلى إلى الأسفل. السياسة (Policy): بيان موجز من الإدارة لما يجب حمايته ولماذا. المعيار (Standard): متطلبات تفصيلية إلزامية. الإجراء (Procedure): تعليمات خطوة بخطوة. الإرشاد (Guideline): نصيحة اختيارية. وتعطي الأطر بنية مشتركة: ISO/IEC 27001 (متطلبات نظام إدارة أمن المعلومات ISMS) وإطار NIST للأمن السيبراني مرجعان واسعا الاستعمال. مراحل الاستجابة للحوادث (Incident response): 1) الإعداد (فريق وأدوات وجهات اتصال وخطة)؛ 2) الكشف والتحليل (التأكد وتحديد النطاق وترتيب الخطورة)؛ 3) الاحتواء والاستئصال والتعافي (إيقاف الانتشار وإزالة السبب واستعادة الخدمة)؛ 4) ما بعد الحادثة (الدروس المستفادة وتحسين الضوابط). ويُحفظ الدليل وتُسجَّل كل خطوة (سلسلة الحيازة Chain of custody) ليُوثق بالنتائج."
+    },
+    {
+     "en": "Continuity. Business impact analysis (BIA) finds which services hurt most when they stop. A business continuity plan (BCP) keeps the business running; a disaster recovery plan (DRP) restores IT. RTO (recovery time objective) is the longest acceptable downtime. RPO (recovery point objective) is the largest acceptable data loss, measured as time since the last good copy. Availability $A$ gives yearly downtime $= (1-A)\\times 8760$ hours. Backups: full (everything), incremental (changes since the last backup of any kind), differential (changes since the last full backup). The 3-2-1 rule: 3 copies, on 2 different media, 1 stored off-site (and keep one offline); test restores regularly, because an untested backup is only a hope. Privacy and law. Privacy is a person's control over information about them. Good practice: collect only what is needed (data minimisation), use it only for the stated purpose, keep it accurate and secure, and delete it when no longer needed. In Saudi Arabia, the Personal Data Protection Law (PDPL, with the Saudi Data and AI Authority, SDAIA, as the regulator), the National Cybersecurity Authority and its Essential Cybersecurity Controls (ECC), and the Anti-Cyber Crime Law are the frameworks usually named in courses. Check your course notes for the current versions and exact requirements. Ethics: test systems only with written permission, report weaknesses responsibly, keep client data confidential, and follow your professional code of conduct.",
+     "ar": "الاستمرارية. تحليل أثر الأعمال (BIA) يحدد أي الخدمات يضر توقفها أكثر. وخطة استمرارية الأعمال (BCP) تُبقي العمل جارياً؛ وخطة التعافي من الكوارث (DRP) تستعيد تقنية المعلومات. والـ RTO (هدف وقت التعافي) هو أطول توقف مقبول. والـ RPO (هدف نقطة التعافي) هو أكبر فقد بيانات مقبول مقيساً بالزمن منذ آخر نسخة سليمة. والإتاحة $A$ تعطي زمن التوقف السنوي $= (1-A)\\times 8760$ ساعة. النسخ الاحتياطية: كاملة (كل شيء)، وتزايدية (Incremental) أي التغييرات منذ آخر نسخة من أي نوع، وتفاضلية (Differential) أي التغييرات منذ آخر نسخة كاملة. وقاعدة 3-2-1: 3 نسخ على وسيطين مختلفين ونسخة واحدة خارج الموقع (وتبقى نسخة غير متصلة)؛ واختبر الاسترجاع بانتظام لأن النسخة غير المختبرة مجرد أمل. الخصوصية والقانون. الخصوصية هي سيطرة الشخص على المعلومات المتعلقة به. الممارسة الجيدة: اجمع ما يلزم فقط (تقليل البيانات Data minimisation)، واستعملها للغرض المعلن فقط، وأبقها دقيقة وآمنة، واحذفها حين لا تعود لازمة. وفي المملكة العربية السعودية يُذكر عادةً في المقررات: نظام حماية البيانات الشخصية (Personal Data Protection Law, PDPL) وتشرف عليه الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا SDAIA)، والهيئة الوطنية للأمن السيبراني (National Cybersecurity Authority, NCA) وضوابطها الأساسية للأمن السيبراني (Essential Cybersecurity Controls, ECC)، ونظام مكافحة الجرائم المعلوماتية (Anti-Cyber Crime Law). راجع ملاحظات مقررك لمعرفة الإصدارات الحالية والمتطلبات الدقيقة. الأخلاقيات: اختبر الأنظمة بإذن كتابي فقط، وبلّغ عن الثغرات بمسؤولية، وحافظ على سرية بيانات العملاء، والتزم مدونة السلوك المهني."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now put the steps of an incident in order, convert availability and RPO targets into numbers, and name the Saudi frameworks without guessing their details.",
+     "ar": "يمكنك الآن ترتيب خطوات الحادثة وتحويل أهداف الإتاحة وRPO إلى أرقام، وذكر الأطر السعودية دون تخمين تفاصيلها."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A service promises 99.9% availability, another 99.99%. Compute the maximum downtime per year of each. A shop backs up its database every night at midnight and the disk fails at 3 pm. How much work can be lost, and what backup frequency is needed for an RPO of 4 hours?",
+      "ar": "خدمة تعد بإتاحة 99.9% وأخرى 99.99%. احسب أقصى زمن توقف سنوي لكل منهما. ومتجر ينسخ قاعدة بياناته كل ليلة عند منتصف الليل وتعطّل القرص الساعة 3 عصراً. كم من العمل قد يضيع؟ وما تكرار النسخ المطلوب لـ RPO قدره 4 ساعات؟"
+     },
+     "steps": [
+      {
+       "en": "Downtime = (1 - A) x 8760 hours. For 99.9%: 0.001 x 8760 = 8.76 hours, about 525.6 minutes.",
+       "ar": "زمن التوقف = (1 - A) x 8760 ساعة. لـ 99.9%: 0.001 x 8760 = 8.76 ساعة أي نحو 525.6 دقيقة."
+      },
+      {
+       "en": "For 99.99%: 0.0001 x 8760 = 0.876 hours, about 52.6 minutes. One extra 9 cuts downtime by 10 times.",
+       "ar": "لـ 99.99%: 0.0001 x 8760 = 0.876 ساعة أي نحو 52.6 دقيقة. وكل رقم 9 إضافي يخفض التوقف عشرة أضعاف."
+      },
+      {
+       "en": "The last backup was at midnight; the failure is at 3 pm, which is 15 hours later. All work in those 15 hours is lost.",
+       "ar": "آخر نسخة كانت عند منتصف الليل؛ والعطل عند 3 عصراً أي بعد 15 ساعة. فيضيع كل العمل في تلك الساعات الـ 15."
+      },
+      {
+       "en": "RPO of 4 hours means at most 4 hours of lost work, so a backup is needed at least every 4 hours (6 per day), or continuous replication.",
+       "ar": "RPO قدره 4 ساعات يعني ألا يضيع أكثر من 4 ساعات عمل، فتلزم نسخة كل 4 ساعات على الأقل (6 في اليوم) أو نسخ متزامن مستمر."
+      }
+     ],
+     "ans": {
+      "en": "8.76 h versus 52.6 min of downtime per year; 15 hours of work lost; back up at least every 4 hours.",
+      "ar": "8.76 ساعة مقابل 52.6 دقيقة توقفاً في السنة؛ 15 ساعة عمل ضائعة؛ ونسخ احتياطي كل 4 ساعات على الأقل."
+     }
+    },
+    {
+     "q": {
+      "en": "Ransomware is found on one office PC at 10 am. Put these actions in the correct phase and order: restore files from a clean backup; disconnect the PC from the network; write a report and improve training; confirm what it is and which machines are affected; remove the malware and patch the flaw it used.",
+      "ar": "اكتُشفت برمجية فدية على حاسب مكتبي الساعة 10 صباحاً. ضع هذه الإجراءات في مرحلتها وترتيبها الصحيح: استرجاع الملفات من نسخة نظيفة؛ فصل الحاسب عن الشبكة؛ كتابة تقرير وتحسين التدريب؛ التأكد من طبيعتها وأي الأجهزة متأثرة؛ إزالة البرمجية وسدّ الثغرة التي استعملتها."
+     },
+     "steps": [
+      {
+       "en": "Phase 2, detection and analysis: confirm what it is and find which machines are affected.",
+       "ar": "المرحلة 2، الكشف والتحليل: التأكد من طبيعتها ومعرفة الأجهزة المتأثرة."
+      },
+      {
+       "en": "Phase 3, containment: disconnect the PC from the network to stop the spread (follow the incident procedure about evidence and power).",
+       "ar": "المرحلة 3، الاحتواء: فصل الحاسب عن الشبكة لإيقاف الانتشار (مع اتباع إجراء الحادثة بشأن الدليل والتشغيل)."
+      },
+      {
+       "en": "Phase 3, eradication then recovery: remove the malware and patch the flaw, then restore files from a clean backup. Restoring before removal would only be infected again.",
+       "ar": "المرحلة 3، الاستئصال ثم التعافي: إزالة البرمجية وسدّ الثغرة ثم استرجاع الملفات من نسخة نظيفة. فالاسترجاع قبل الإزالة سيصاب من جديد."
+      },
+      {
+       "en": "Phase 4, post-incident: write the report, record lessons and improve training and controls.",
+       "ar": "المرحلة 4، ما بعد الحادثة: كتابة التقرير وتسجيل الدروس وتحسين التدريب والضوابط."
+      }
+     ],
+     "ans": {
+      "en": "Order: confirm and scope; disconnect; remove malware and patch; restore from a clean backup; report and improve.",
+      "ar": "الترتيب: التأكد وتحديد النطاق؛ الفصل؛ إزالة البرمجية وسدّ الثغرة؛ الاسترجاع من نسخة نظيفة؛ التقرير والتحسين."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Security is the IT department's job, and policies are just paperwork.",
+      "ar": "الأمن مهمة قسم تقنية المعلومات والسياسات مجرد أوراق."
+     },
+     "cause": {
+      "en": "The student sees only the technical tools.",
+      "ar": "يرى الطالب الأدوات التقنية فقط."
+     },
+     "right": {
+      "en": "Most incidents start with people. Policies, training and management support set the rules that tools enforce. Security is everyone's responsibility.",
+      "ar": "أغلب الحوادث تبدأ من الأفراد. والسياسات والتدريب ودعم الإدارة تضع القواعد التي تنفذها الأدوات. الأمن مسؤولية الجميع."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Backups kept on the same server are safe, and RTO and RPO are the same thing.",
+      "ar": "النسخ الاحتياطية على الخادم نفسه آمنة، وRTO وRPO شيء واحد."
+     },
+     "cause": {
+      "en": "Both ideas are about recovery, so they get blended.",
+      "ar": "كلا المفهومين عن التعافي فيُخلطان."
+     },
+     "right": {
+      "en": "A backup on the same disk is lost with it, so keep an off-site and offline copy (3-2-1). RTO is how long you can be down; RPO is how much data you can lose, measured in time.",
+      "ar": "النسخة على القرص نفسه تضيع معه، فاحتفظ بنسخة خارج الموقع وغير متصلة (3-2-1). الـ RTO هو مدة التوقف المقبولة؛ والـ RPO مقدار البيانات المقبول فقده مقيساً بالزمن."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Testing my university's website for weaknesses is fine if my intention is good.",
+      "ar": "اختبار موقع جامعتي بحثاً عن الثغرات جائز إذا كانت نيتي حسنة."
+     },
+     "cause": {
+      "en": "Intention is mistaken for permission.",
+      "ar": "تُحسب النية إذناً."
+     },
+     "right": {
+      "en": "Without written permission, scanning or probing a system can be illegal and unethical. Get written authorisation, stay within its scope, and report findings through the proper channel.",
+      "ar": "بلا إذن كتابي قد يكون فحص نظام أو سبره مخالفاً للقانون وللأخلاق. احصل على تفويض كتابي والتزم بنطاقه وبلّغ بالنتائج عبر القناة الصحيحة."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "State which security goal is threatened. (a) A stranger reads your email. (b) A backup file is damaged so the numbers in it are wrong. (c) The exam server crashes during the exam.",
+    "ar": "حدّد هدف الأمن المهدَّد. (أ) غريب يقرأ بريدك الإلكتروني. (ب) تلف ملف نسخة احتياطية فصارت الأرقام فيه خاطئة. (ج) انهار خادم الامتحان أثناء الامتحان."
+   },
+   "ans": {
+    "en": "(a) Confidentiality; (b) integrity; (c) availability.",
+    "ar": "(أ) السرية؛ (ب) السلامة؛ (ج) الإتاحة."
+   },
+   "sol": [
+    {
+     "en": "(a) Information reached someone not allowed to see it: confidentiality.",
+     "ar": "(أ) وصلت معلومات إلى من لا يحق له رؤيتها: السرية."
+    },
+    {
+     "en": "(b) The data is no longer correct: integrity. (c) Authorised users cannot use the service: availability.",
+     "ar": "(ب) لم تعد البيانات صحيحة: السلامة. (ج) لا يستطيع المستخدمون المصرّح لهم استعمال الخدمة: الإتاحة."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "An asset is worth 80,000 SAR. One incident destroys 50% of it and is expected once every 10 years. Find SLE and ALE.",
+    "ar": "أصل قيمته 80,000 ريال. حادثة واحدة تدمّر 50% منه وتُتوقع مرة كل 10 سنوات. أوجد SLE وALE."
+   },
+   "ans": {
+    "en": "SLE = 40,000 SAR; ALE = 4,000 SAR per year.",
+    "ar": "SLE = 40,000 ريال؛ وALE = 4,000 ريال في السنة."
+   },
+   "sol": [
+    {
+     "en": "SLE = AV x EF = 80,000 x 0.5 = 40,000.",
+     "ar": "SLE = AV x EF = 80,000 x 0.5 = 40,000 ريال."
+    },
+    {
+     "en": "Once every 10 years gives ARO = 0.1, so ALE = 40,000 x 0.1 = 4,000.",
+     "ar": "مرة كل 10 سنوات تعني ARO = 0.1 فيكون ALE = 40,000 x 0.1 = 4,000."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "Decrypt MJQQT, which was made with a Caesar shift of 5.",
+    "ar": "فُكّ تشفير MJQQT الذي شُفّر بإزاحة قيصر مقدارها 5."
+   },
+   "ans": {
+    "en": "HELLO",
+    "ar": "الكلمة HELLO"
+   },
+   "sol": [
+    {
+     "en": "Move each letter 5 back. M (12) - 5 = 7 = H. J (9) - 5 = 4 = E.",
+     "ar": "حرّك كل حرف 5 للخلف. M (12) - 5 = 7 = H. وJ (9) - 5 = 4 = E."
+    },
+    {
+     "en": "Q (16) - 5 = 11 = L, twice. T (19) - 5 = 14 = O. The word is HELLO.",
+     "ar": "Q (16) - 5 = 11 = L مرتين. وT (19) - 5 = 14 = O. فالكلمة HELLO."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "A group of 12 people each want a private secret channel with every other member using symmetric keys. How many keys are needed? How many key pairs if they use public-key cryptography?",
+    "ar": "مجموعة من 12 شخصاً يريد كل منهم قناة سرية خاصة مع كل عضو آخر باستعمال مفاتيح متماثلة. كم مفتاحاً يلزم؟ وكم زوج مفاتيح إذا استعملوا التشفير بالمفتاح العام؟"
+   },
+   "ans": {
+    "en": "66 shared keys; 12 key pairs.",
+    "ar": "66 مفتاحاً مشتركاً؛ و12 زوج مفاتيح."
+   },
+   "sol": [
+    {
+     "en": "Symmetric: n(n-1)/2 = 12 x 11 / 2 = 66.",
+     "ar": "المتماثل: n(n-1)/2 = 12 x 11 / 2 = 66."
+    },
+    {
+     "en": "Public-key: each person needs only one pair, so 12 pairs, and public keys can be shared openly.",
+     "ar": "المفتاح العام: يحتاج كل شخص زوجاً واحداً فقط فيكون 12 زوجاً، ويمكن نشر المفاتيح العامة علناً."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 6,
+   "q": {
+    "en": "A 4-digit PIN is chosen at random. How many possibilities and how many bits? If the system locks the card after 3 wrong tries, what is the chance that a random guess succeeds within 3 tries?",
+    "ar": "اختير رمز PIN من 4 أرقام عشوائياً. كم احتمالاً وكم بتاً؟ وإذا قُفلت البطاقة بعد 3 محاولات خاطئة فما فرصة نجاح تخمين عشوائي خلال 3 محاولات؟"
+   },
+   "ans": {
+    "en": "10,000 possibilities, about 13.3 bits; chance 3/10,000 = 0.03%.",
+    "ar": "10,000 احتمال ونحو 13.3 بت؛ والفرصة 3/10,000 = 0.03%."
+   },
+   "sol": [
+    {
+     "en": "10^4 = 10,000 possibilities. Bits = 4 x log2(10) = 4 x 3.32 = 13.3.",
+     "ar": "10^4 = 10,000 احتمال. والبتات = 4 x log2(10) = 4 x 3.32 = 13.3."
+    },
+    {
+     "en": "Three different guesses out of 10,000: 3 / 10,000 = 0.0003 = 0.03%. The lockout, not the PIN length, gives the protection.",
+     "ar": "ثلاث تخمينات مختلفة من 10,000: 3 / 10,000 = 0.0003 = 0.03%. فالقفل بعد المحاولات هو الحماية لا طول الـ PIN."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 7,
+   "q": {
+    "en": "(a) Write the Unix mode where the owner can read and write, the group can read and others can read. (b) What does mode 700 mean?",
+    "ar": "(أ) اكتب نمط Unix الذي يقرأ فيه المالك ويكتب وتقرأ المجموعة ويقرأ الآخرون. (ب) ماذا يعني النمط 700؟"
+   },
+   "ans": {
+    "en": "(a) 644; (b) owner rwx, group and others no rights.",
+    "ar": "(أ) 644؛ (ب) المالك rwx والمجموعة والآخرون بلا صلاحيات."
+   },
+   "sol": [
+    {
+     "en": "(a) Owner rw- = 4 + 2 = 6. Group r-- = 4. Others r-- = 4. Mode 644.",
+     "ar": "(أ) المالك rw- = 4 + 2 = 6. والمجموعة r-- = 4. والآخرون r-- = 4. النمط 644."
+    },
+    {
+     "en": "(b) 7 = 4 + 2 + 1 = rwx for the owner; 0 = no rights for group; 0 = no rights for others.",
+     "ar": "(ب) 7 = 4 + 2 + 1 = rwx للمالك؛ و0 = بلا صلاحيات للمجموعة؛ و0 = بلا صلاحيات للآخرين."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 4,
+   "q": {
+    "en": "Toy RSA with p = 7, q = 11, e = 7. Find n, phi and d, then encrypt m = 5.",
+    "ar": "RSA تجريبي بـ p = 7 وq = 11 وe = 7. أوجد n وphi وd ثم شفّر m = 5."
+   },
+   "ans": {
+    "en": "n = 77, phi = 60, d = 43; ciphertext 47.",
+    "ar": "n = 77 وphi = 60 وd = 43؛ والنص المشفّر 47."
+   },
+   "sol": [
+    {
+     "en": "n = 7 x 11 = 77. phi = 6 x 10 = 60. gcd(7, 60) = 1.",
+     "ar": "n = 7 x 11 = 77. وphi = 6 x 10 = 60. وgcd(7, 60) = 1."
+    },
+    {
+     "en": "Find d with 7d mod 60 = 1: d = 43 because 7 x 43 = 301 = 5 x 60 + 1.",
+     "ar": "نبحث عن d بحيث 7d mod 60 = 1: d = 43 لأن 7 x 43 = 301 = 5 x 60 + 1."
+    },
+    {
+     "en": "Encrypt: 5^7 mod 77. 5^2 = 25, 5^3 = 125 mod 77 = 48, 5^4 = 48 x 5 = 240 mod 77 = 9.",
+     "ar": "التشفير: 5^7 mod 77. 5^2 = 25 و5^3 = 125 mod 77 = 48 و5^4 = 48 x 5 = 240 mod 77 = 9."
+    },
+    {
+     "en": "5^7 = 5^4 x 5^3 = 9 x 48 = 432. 432 - 5 x 77 = 432 - 385 = 47. So c = 47.",
+     "ar": "5^7 = 5^4 x 5^3 = 9 x 48 = 432. و432 - 5 x 77 = 432 - 385 = 47. إذن c = 47."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 5,
+   "q": {
+    "en": "Which tool fits each need: hash, MAC or digital signature? (a) Check that a downloaded installer was not corrupted, using a value published on the official site. (b) Two servers that share a secret key check that each other's messages were not altered. (c) A minister signs a decree and must not later be able to deny it.",
+    "ar": "أي أداة تناسب كل حاجة: تجزئة أم MAC أم توقيع رقمي؟ (أ) التحقق من أن مثبّت منزَّل لم يتلف باستعمال قيمة منشورة في الموقع الرسمي. (ب) خادمان يتشاركان مفتاحاً سرياً يتحققان من أن رسائل كل منهما لم تتغير. (ج) وزير يوقّع قراراً ولا ينبغي أن يستطيع إنكاره لاحقاً."
+   },
+   "ans": {
+    "en": "(a) hash; (b) MAC; (c) digital signature.",
+    "ar": "(أ) تجزئة؛ (ب) MAC؛ (ج) توقيع رقمي."
+   },
+   "sol": [
+    {
+     "en": "(a) You only need to compare a fingerprint with a trusted published value: a hash (SHA-256).",
+     "ar": "(أ) يكفي مقارنة بصمة بقيمة موثوقة منشورة: تجزئة (SHA-256)."
+    },
+    {
+     "en": "(b) Both sides hold the same secret key, so each can compute and check a keyed tag: a MAC (such as HMAC).",
+     "ar": "(ب) يملك الطرفان المفتاح السري نفسه فيستطيع كل منهما حساب وسم مفتاحي والتحقق منه: MAC (مثل HMAC)."
+    },
+    {
+     "en": "(c) Non-repudiation needs a key that only the minister owns, so a digital signature. A MAC fails here because both sides know the key, so either could have made the tag.",
+     "ar": "(ج) عدم الإنكار يحتاج مفتاحاً يملكه الوزير وحده، أي توقيعاً رقمياً. ويفشل MAC هنا لأن الطرفين يعرفان المفتاح فيمكن لأي منهما أن يكون صنع الوسم."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "A stolen file holds 1,000 users' salted hashes. The attacker has a table of 10 million common passwords. How many hash computations are needed to try the whole table against every user if each user has a different salt? How many lookups would be needed if there were no salts and the table was already hashed?",
+    "ar": "ملف مسروق فيه تجزئات مملّحة لـ 1,000 مستخدم. يملك المهاجم جدولاً بـ 10 ملايين كلمة مرور شائعة. كم عملية تجزئة يلزم لتجريب الجدول كله على كل مستخدم إذا كان لكل مستخدم ملح مختلف؟ وكم بحثاً يلزم لو لم تكن هناك أملاح وكان الجدول مجزّأً مسبقاً؟"
+   },
+   "ans": {
+    "en": "With salts: 10^7 x 10^3 = 10^10 hash computations. Without salts: about 1,000 lookups.",
+    "ar": "مع الأملاح: 10^7 x 10^3 = 10^10 عملية تجزئة. وبلا أملاح: نحو 1,000 عملية بحث."
+   },
+   "sol": [
+    {
+     "en": "Without salts, one precomputed table works for all users: look up each of the 1,000 stored hashes, so about 1,000 lookups.",
+     "ar": "بلا أملاح يصلح جدول واحد محسوب مسبقاً لكل المستخدمين: نبحث عن كل من التجزئات الـ 1,000 المخزنة فيكون نحو 1,000 عملية بحث."
+    },
+    {
+     "en": "With a different salt per user, a table made without that salt is useless. Each candidate must be hashed again with each user's salt.",
+     "ar": "مع ملح مختلف لكل مستخدم يصبح الجدول المصنوع بدون ذلك الملح عديم النفع. فيجب تجزئة كل مرشح من جديد مع ملح كل مستخدم."
+    },
+    {
+     "en": "Computations = 10,000,000 candidates x 1,000 users = 10^10. And a slow hash makes each one expensive.",
+     "ar": "العمليات = 10,000,000 مرشح x 1,000 مستخدم = 10^10. والتجزئة البطيئة تجعل كل واحدة منها مكلفة."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "One machine in a lab is infected by a worm that doubles the number of infected machines every hour. How many are infected after 8 hours? The lab has 500 machines: after how many hours are all of them infected (at the earliest)?",
+    "ar": "أصيب جهاز واحد في معمل بدودة تضاعف عدد الأجهزة المصابة كل ساعة. كم جهازاً مصاباً بعد 8 ساعات؟ في المعمل 500 جهاز: بعد كم ساعة تصاب كلها (كأقرب وقت)؟"
+   },
+   "ans": {
+    "en": "256 machines after 8 hours; all 500 after 9 hours (512 is the first power of 2 above 500).",
+    "ar": "256 جهازاً بعد 8 ساعات؛ وكلها (500) بعد 9 ساعات (512 أول قوة للعدد 2 تتجاوز 500)."
+   },
+   "sol": [
+    {
+     "en": "Infected after t hours = 2^t (starting from 1 = 2^0). After 8 hours: 2^8 = 256.",
+     "ar": "المصاب بعد t ساعة = 2^t (البداية 1 = 2^0). بعد 8 ساعات: 2^8 = 256."
+    },
+    {
+     "en": "After 9 hours: 2^9 = 512, which is at least 500, so all machines are infected. After 8 hours only 256 are.",
+     "ar": "بعد 9 ساعات: 2^9 = 512 وهو لا يقل عن 500 فتصاب كل الأجهزة. وبعد 8 ساعات يصاب 256 فقط."
+    },
+    {
+     "en": "The lesson: worms grow exponentially, so patching and fast isolation matter more than cleaning each machine later.",
+     "ar": "العبرة: الديدان تنمو أسياً، فالتحديث والعزل السريع أهم من تنظيف كل جهاز لاحقاً."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "An IDS sees 50,000 events, of which 50 are attacks. It detects 90% of attacks and falsely alarms on 2% of harmless events. How many alerts, and what share is real?",
+    "ar": "نظام IDS يرى 50,000 حدث منها 50 هجوماً. يكتشف 90% من الهجمات وينبّه خطأً على 2% من الأحداث البريئة. كم إنذاراً وما نسبة الحقيقي؟"
+   },
+   "ans": {
+    "en": "1,044 alerts; 45 real, about 4.3%.",
+    "ar": "1,044 إنذاراً؛ منها 45 حقيقياً أي نحو 4.3%."
+   },
+   "sol": [
+    {
+     "en": "True alerts: 50 x 0.90 = 45. Missed attacks: 5.",
+     "ar": "الإنذارات الصحيحة: 50 x 0.90 = 45. والهجمات الفائتة: 5."
+    },
+    {
+     "en": "Harmless events: 50,000 - 50 = 49,950. False alarms: 49,950 x 0.02 = 999.",
+     "ar": "الأحداث البريئة: 50,000 - 50 = 49,950. والإنذارات الكاذبة: 49,950 x 0.02 = 999."
+    },
+    {
+     "en": "Total alerts: 45 + 999 = 1,044. Real share: 45 / 1,044 = 0.0431, about 4.3%.",
+     "ar": "مجموع الإنذارات: 45 + 999 = 1,044. والنسبة الحقيقية: 45 / 1,044 = 0.0431 أي نحو 4.3%."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "A full backup of 100 GB is taken on Sunday. Each day 5 GB of new data is added. Backups run Monday, Tuesday and Wednesday nights. A disk fails Thursday morning. Compare the backup sets needed to restore with incremental backups and with differential backups.",
+    "ar": "تؤخذ نسخة كاملة حجمها 100 GB يوم الأحد. ويُضاف كل يوم 5 GB من البيانات الجديدة. تعمل النسخ ليالي الإثنين والثلاثاء والأربعاء. ويتعطل قرص صباح الخميس. قارن مجموعات النسخ اللازمة للاسترجاع مع النسخ التزايدية ومع التفاضلية."
+   },
+   "ans": {
+    "en": "Incremental: 4 sets (full + 3 daily). Differential: 2 sets (full + Wednesday's). Both restore 115 GB.",
+    "ar": "التزايدية: 4 مجموعات (الكاملة + 3 يومية). والتفاضلية: مجموعتان (الكاملة + نسخة الأربعاء). وكلتاهما تسترجع 115 GB."
+   },
+   "sol": [
+    {
+     "en": "Incremental backups store only the changes since the last backup: Monday 5 GB, Tuesday 5 GB, Wednesday 5 GB.",
+     "ar": "النسخ التزايدية تخزّن التغييرات منذ آخر نسخة فقط: الإثنين 5 GB والثلاثاء 5 GB والأربعاء 5 GB."
+    },
+    {
+     "en": "To restore you need the full backup and all three incrementals in order: 4 sets, 100 + 15 = 115 GB.",
+     "ar": "للاسترجاع تحتاج النسخة الكاملة والنسخ التزايدية الثلاث بالترتيب: 4 مجموعات أي 100 + 15 = 115 GB."
+    },
+    {
+     "en": "Differential backups store everything changed since Sunday's full: Monday 5, Tuesday 10, Wednesday 15 GB.",
+     "ar": "النسخ التفاضلية تخزّن كل ما تغيّر منذ نسخة الأحد الكاملة: الإثنين 5 والثلاثاء 10 والأربعاء 15 GB."
+    },
+    {
+     "en": "To restore you need only the full backup and the latest differential: 2 sets, 100 + 15 = 115 GB. Differential restores faster but its backups grow each day.",
+     "ar": "للاسترجاع تحتاج النسخة الكاملة وآخر نسخة تفاضلية فقط: مجموعتان أي 100 + 15 = 115 GB. التفاضلية أسرع استرجاعاً لكن حجم نسخها يكبر كل يوم."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 1,
+   "q": {
+    "en": "The asset value is 250,000 SAR, EF = 40%, and the incident is expected 0.4 times a year. Control A costs 12,000 SAR a year and brings the ALE down to 22,000. Control B costs 2,500 SAR a year and brings the ALE down to 34,000. Which control gives the better net value?",
+    "ar": "قيمة الأصل 250,000 ريال وEF = 40% وتُتوقع الحادثة 0.4 مرة في السنة. الضابط A تكلفته 12,000 ريال سنوياً ويخفض الـ ALE إلى 22,000. والضابط B تكلفته 2,500 ريال سنوياً ويخفض الـ ALE إلى 34,000. أي الضابطين أفضل صافي قيمة؟"
+   },
+   "ans": {
+    "en": "Control A: net value 6,000 SAR per year, better than B at 3,500.",
+    "ar": "الضابط A: صافي القيمة 6,000 ريال سنوياً وهو أفضل من B الذي صافيه 3,500."
+   },
+   "sol": [
+    {
+     "en": "SLE = 250,000 x 0.4 = 100,000. ALE before = 100,000 x 0.4 = 40,000 SAR per year.",
+     "ar": "SLE = 250,000 x 0.4 = 100,000. وALE قبل الضابط = 100,000 x 0.4 = 40,000 ريال في السنة."
+    },
+    {
+     "en": "Control A: benefit = 40,000 - 22,000 = 18,000; net = 18,000 - 12,000 = 6,000.",
+     "ar": "الضابط A: الفائدة = 40,000 - 22,000 = 18,000؛ والصافي = 18,000 - 12,000 = 6,000."
+    },
+    {
+     "en": "Control B: benefit = 40,000 - 34,000 = 6,000; net = 6,000 - 2,500 = 3,500.",
+     "ar": "الضابط B: الفائدة = 40,000 - 34,000 = 6,000؛ والصافي = 6,000 - 2,500 = 3,500."
+    },
+    {
+     "en": "A has the higher net value, so choose A, even though it costs more.",
+     "ar": "A صافي قيمته أعلى فنختاره مع أنه أغلى."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 2,
+   "q": {
+    "en": "Decrypt UTVFY, made with the Vigenere cipher and key CAB. Then say how many different keys of 3 letters exist, and why Vigenere with a short key is weak on a long message.",
+    "ar": "فُكّ تشفير UTVFY المشفّر بشيفرة فيجنير والمفتاح CAB. ثم بيّن كم مفتاحاً مختلفاً من 3 حروف يوجد، ولماذا تضعف شيفرة فيجنير ذات المفتاح القصير على رسالة طويلة."
+   },
+   "ans": {
+    "en": "STUDY; 26^3 = 17,576 keys; the key repeats, so the message splits into 3 Caesar ciphers.",
+    "ar": "STUDY؛ و26^3 = 17,576 مفتاحاً؛ المفتاح يتكرر فتنقسم الرسالة إلى 3 شيفرات قيصر."
+   },
+   "sol": [
+    {
+     "en": "Key values: C = 2, A = 0, B = 1, repeated: 2, 0, 1, 2, 0.",
+     "ar": "قيم المفتاح: C = 2 وA = 0 وB = 1 وتتكرر: 2 و0 و1 و2 و0."
+    },
+    {
+     "en": "Subtract: U (20) - 2 = 18 = S; T (19) - 0 = 19 = T; V (21) - 1 = 20 = U; F (5) - 2 = 3 = D; Y (24) - 0 = 24 = Y. The plaintext is STUDY.",
+     "ar": "نطرح: U (20) - 2 = 18 = S؛ وT (19) - 0 = 19 = T؛ وV (21) - 1 = 20 = U؛ وF (5) - 2 = 3 = D؛ وY (24) - 0 = 24 = Y. فالنص الواضح STUDY."
+    },
+    {
+     "en": "Keys: 26^3 = 17,576. With a long message the key repeats every 3 letters, so letters at positions 1, 4, 7 and so on share one Caesar shift (and likewise the other two groups). Frequency analysis then breaks each group separately.",
+     "ar": "المفاتيح: 26^3 = 17,576. وفي رسالة طويلة يتكرر المفتاح كل 3 أحرف فتشترك الحروف في المواضع 1 و4 و7 وهكذا في إزاحة قيصر واحدة (وكذلك المجموعتان الأخريان). فيكسر تحليل التكرار كل مجموعة على حدة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "An attacker tests 10^15 keys per second. How long (worst case, in years) to search a 80-bit key space? How long for an 88-bit key space? Use 1 year = 3.15 x 10^7 seconds.",
+    "ar": "مهاجم يختبر 10^15 مفتاحاً في الثانية. كم يستغرق (في أسوأ حالة وبالسنوات) البحث في فضاء مفاتيح من 80 بتاً؟ وفي فضاء من 88 بتاً؟ استعمل السنة = 3.15 x 10^7 ثانية."
+   },
+   "ans": {
+    "en": "About 38 years for 80 bits; about 9,800 years for 88 bits (256 times more).",
+    "ar": "نحو 38 سنة لـ 80 بتاً؛ ونحو 9,800 سنة لـ 88 بتاً (256 ضعفاً)."
+   },
+   "sol": [
+    {
+     "en": "2^80 = 1.209 x 10^24 keys. Divide by 10^15 per second: 1.209 x 10^9 seconds.",
+     "ar": "2^80 = 1.209 x 10^24 مفتاحاً. نقسم على 10^15 في الثانية فيكون 1.209 x 10^9 ثانية."
+    },
+    {
+     "en": "In years: 1.209 x 10^9 / 3.15 x 10^7 = 38.4 years, about 38.",
+     "ar": "بالسنوات: 1.209 x 10^9 / 3.15 x 10^7 = 38.4 سنة أي نحو 38."
+    },
+    {
+     "en": "88 bits is 8 more bits, so 2^8 = 256 times more work: 38.4 x 256 = 9,830 years, about 9,800.",
+     "ar": "88 بتاً هي 8 بتات إضافية أي 2^8 = 256 ضعف الجهد: 38.4 x 256 = 9,830 سنة أي نحو 9,800."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "Diffie-Hellman with p = 13, g = 2. Alice's secret is a = 5, Bob's is b = 4. Find the public values and the shared key. Then explain how a man-in-the-middle could defeat plain DH and what stops that.",
+    "ar": "ديفي-هيلمان بـ p = 13 وg = 2. سر أليس a = 5 وسر بوب b = 4. أوجد القيمتين العامتين والمفتاح المشترك. ثم اشرح كيف يستطيع مهاجم في الوسط هزيمة DH المجرد وما الذي يوقف ذلك."
+   },
+   "ans": {
+    "en": "A = 6, B = 3, shared key 9. A man-in-the-middle makes two separate exchanges; signatures or certificates stop that.",
+    "ar": "A = 6 وB = 3 والمفتاح المشترك 9. المهاجم في الوسط يجري تبادلين منفصلين؛ والتوقيعات أو الشهادات توقف ذلك."
+   },
+   "sol": [
+    {
+     "en": "A = 2^5 mod 13 = 32 mod 13 = 6. B = 2^4 mod 13 = 16 mod 13 = 3.",
+     "ar": "A = 2^5 mod 13 = 32 mod 13 = 6. وB = 2^4 mod 13 = 16 mod 13 = 3."
+    },
+    {
+     "en": "Alice: B^a = 3^5 = 243. 243 - 18 x 13 = 243 - 234 = 9. Bob: A^b = 6^4 = 1296. 1296 - 99 x 13 = 1296 - 1287 = 9. Shared key = 9.",
+     "ar": "أليس: B^a = 3^5 = 243. و243 - 18 x 13 = 243 - 234 = 9. بوب: A^b = 6^4 = 1296. و1296 - 99 x 13 = 1296 - 1287 = 9. المفتاح المشترك = 9."
+    },
+    {
+     "en": "Attack: the attacker replaces A and B with her own values, so Alice shares a key with the attacker and Bob shares a different key with the attacker. She reads and forwards everything.",
+     "ar": "الهجوم: يستبدل المهاجم القيمتين A وB بقيمه هو، فتتشارك أليس مفتاحاً مع المهاجم ويتشارك بوب مفتاحاً آخر معه. فيقرأ كل شيء ويمرره."
+    },
+    {
+     "en": "Defence: authenticate the exchanged values, for example each side signs its value and the other checks the signature with a certified public key (as TLS does).",
+     "ar": "الدفاع: توثيق القيم المتبادلة، مثلاً يوقّع كل طرف قيمته ويتحقق الآخر من التوقيع بمفتاح عام معتمد بشهادة (كما يفعل TLS)."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "Toy signature with n = 77, e = 7, d = 43. The message hash is h = 5. Find the signature s and verify it. What does the verifier get if the signature was made for a different hash?",
+    "ar": "توقيع تجريبي بـ n = 77 وe = 7 وd = 43. تجزئة الرسالة h = 5. أوجد التوقيع s وتحقق منه. ماذا يحصل المتحقق إذا كان التوقيع مصنوعاً لتجزئة مختلفة؟"
+   },
+   "ans": {
+    "en": "s = 26; verification gives 26^7 mod 77 = 5 = h, accepted. A signature for another hash gives a different value, so it is rejected.",
+    "ar": "s = 26؛ والتحقق يعطي 26^7 mod 77 = 5 = h فيُقبل. والتوقيع المصنوع لتجزئة أخرى يعطي قيمة مختلفة فيُرفض."
+   },
+   "sol": [
+    {
+     "en": "Sign: s = 5^43 mod 77. Squares mod 77: 5^2 = 25, 5^4 = 9, 5^8 = 4, 5^16 = 16, 5^32 = 25.",
+     "ar": "التوقيع: s = 5^43 mod 77. التربيعات mod 77: 5^2 = 25 و5^4 = 9 و5^8 = 4 و5^16 = 16 و5^32 = 25."
+    },
+    {
+     "en": "43 = 32 + 8 + 2 + 1, so s = 25 x 4 x 25 x 5. 25 x 4 = 100 = 23; 23 x 25 = 575 = 36; 36 x 5 = 180 = 26 (mod 77). So s = 26.",
+     "ar": "و43 = 32 + 8 + 2 + 1 فيكون s = 25 x 4 x 25 x 5. و25 x 4 = 100 = 23؛ و23 x 25 = 575 = 36؛ و36 x 5 = 180 = 26 (mod 77). إذن s = 26."
+    },
+    {
+     "en": "Verify: 26^7 mod 77. 26^2 = 676 = 60; 26^4 = 3600 = 58; 26^7 = 58 x 60 x 26. 58 x 60 = 3480 = 15; 15 x 26 = 390 = 5 (mod 77). It equals h = 5, so accepted.",
+     "ar": "التحقق: 26^7 mod 77. 26^2 = 676 = 60؛ و26^4 = 3600 = 58؛ و26^7 = 58 x 60 x 26. و58 x 60 = 3480 = 15؛ و15 x 26 = 390 = 5 (mod 77). وهو يساوي h = 5 فيُقبل."
+    },
+    {
+     "en": "Only the private key d can produce an s whose e-th power equals this hash. For another hash the verifier would still compute 5 from s = 26, which would not equal the new hash, so it is rejected.",
+     "ar": "المفتاح الخاص d وحده يصنع s تعطي قوتها e (باقي القسمة على n) هذه التجزئة. ولتجزئة أخرى سيظل المتحقق يحسب 5 من s = 26 ولا تساوي التجزئة الجديدة فيُرفض."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "Write a correct top-to-bottom rule order for these needs, then test a packet from 192.0.2.50 to 10.0.0.25 port 25. Needs: (A) block the host 192.0.2.50 completely; (B) allow anyone to reach the mail server 10.0.0.25 on port 25; (C) allow the admin network 10.0.1.0/24 to reach servers on port 22; (D) deny everything else.",
+    "ar": "اكتب ترتيباً صحيحاً للقواعد من الأعلى إلى الأسفل لهذه الحاجات ثم اختبر حزمة من 192.0.2.50 إلى 10.0.0.25 منفذ 25. الحاجات: (A) حجب المضيف 192.0.2.50 كلياً؛ (B) السماح لأي أحد بالوصول إلى خادم البريد 10.0.0.25 على المنفذ 25؛ (C) السماح لشبكة الإدارة 10.0.1.0/24 بالوصول إلى الخوادم على المنفذ 22؛ (D) رفض كل ما عداه."
+   },
+   "ans": {
+    "en": "Order: A, B, C, D. The packet from 192.0.2.50 matches A first and is denied.",
+    "ar": "الترتيب: A ثم B ثم C ثم D. وحزمة 192.0.2.50 تطابق A أولاً فتُرفض."
+   },
+   "sol": [
+    {
+     "en": "The block rule A must come before any broad allow, otherwise an allow rule could match first and let the blocked host in.",
+     "ar": "قاعدة الحجب A يجب أن تسبق أي سماح واسع وإلا طابقت قاعدة سماح أولاً وأدخلت المضيف المحجوب."
+    },
+    {
+     "en": "The specific allow rules B and C come next; their order between themselves does not matter because they match different traffic.",
+     "ar": "ثم قاعدتا السماح الخاصتان B وC؛ وترتيبهما بينهما لا يهم لأنهما تطابقان حركة مختلفة."
+    },
+    {
+     "en": "The default deny D is last, so anything not matched earlier is refused.",
+     "ar": "والرفض الافتراضي D في الآخر فيُرفض كل ما لم يطابق قبله."
+    },
+    {
+     "en": "Test: the packet from 192.0.2.50 matches rule A first, so it is denied even though rule B would have allowed port 25. If B came first it would have been allowed, which is the ordering mistake.",
+     "ar": "الاختبار: تطابق الحزمة من 192.0.2.50 القاعدة A أولاً فتُرفض مع أن القاعدة B كانت ستسمح بالمنفذ 25. ولو جاءت B أولاً لسُمح بها وهذا هو خطأ الترتيب."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Discrete Mathematics: primes, modular arithmetic and powers, used in RSA and Diffie-Hellman. Computer Networks: IP addresses, ports, TCP and HTTP.",
+    "ar": "الرياضيات المتقطعة (Discrete Mathematics): الأعداد الأولية والحساب بالنمط والقوى المستعملة في RSA وديفي-هيلمان. وشبكات الحاسب (Computer Networks): عناوين IP والمنافذ وTCP وHTTP."
+   },
+   {
+    "en": "Operating Systems and Programming: files, users, permissions, processes, and how a program handles input.",
+    "ar": "نظم التشغيل (Operating Systems) والبرمجة: الملفات والمستخدمون والصلاحيات والعمليات وكيف يعالج البرنامج المدخلات."
+   }
+  ],
+  "after": [
+   {
+    "en": "Network Security and Cryptography: deeper protocols, AES internals, elliptic curves, IPsec and TLS in detail.",
+    "ar": "أمن الشبكات (Network Security) والتشفير (Cryptography): بروتوكولات أعمق وتفاصيل AES والمنحنيات الإهليلجية وIPsec وTLS بالتفصيل."
+   },
+   {
+    "en": "Secure Software Development, Digital Forensics and Cybersecurity Management: coding safely, investigating incidents, and managing security programmes and risk.",
+    "ar": "تطوير البرمجيات الآمنة (Secure Software Development) والأدلة الجنائية الرقمية (Digital Forensics) وإدارة الأمن السيبراني (Cybersecurity Management): البرمجة الآمنة والتحقيق في الحوادث وإدارة برامج الأمن والمخاطر."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Define the goals: confidentiality, integrity, availability, authenticity, accountability. Always give a one-line definition and a one-line example of what breaks it.",
+   "ar": "عرّف الأهداف: السرية والسلامة والإتاحة والأصالة والمساءلة. اكتب دائماً تعريفاً من سطر ومثالاً من سطر لما يكسرها."
+  },
+  {
+   "en": "Threat, vulnerability, attack, risk, control: when asked to distinguish them, use one scenario and label each part.",
+   "ar": "التهديد والثغرة والهجوم والخطر والضابط: عند طلب التفريق بينها استعمل سيناريو واحداً وسمّ كل جزء."
+  },
+  {
+   "en": "Risk calculation: write SLE = AV x EF, ALE = SLE x ARO, then net value = ALE before - ALE after - cost. Convert 'once in 5 years' to ARO = 0.2 first.",
+   "ar": "حساب الخطر: اكتب SLE = AV x EF ثم ALE = SLE x ARO ثم صافي القيمة = ALE قبل - ALE بعد - التكلفة. وحوّل 'مرة كل 5 سنوات' إلى ARO = 0.2 أولاً."
+  },
+  {
+   "en": "Hand encryption: show each letter value, the shift and the mod 26 step. Add 26 to negative results. Method marks are given for the steps.",
+   "ar": "التشفير اليدوي: أظهر قيمة كل حرف والإزاحة وخطوة mod 26. وأضف 26 للنتائج السالبة. وتُمنح الدرجات على الخطوات."
+  },
+  {
+   "en": "Symmetric versus asymmetric: compare speed, number of keys, key distribution and typical use in a small table. Mention that real systems are hybrid.",
+   "ar": "المتماثل مقابل غير المتماثل: قارن السرعة وعدد المفاتيح وتوزيع المفاتيح والاستعمال في جدول صغير. واذكر أن الأنظمة الحقيقية هجينة."
+  },
+  {
+   "en": "RSA question: write n, phi, e, d in order, check e x d mod phi = 1, then c = m^e mod n and decrypt to check you recover m. Use repeated squaring for powers.",
+   "ar": "سؤال RSA: اكتب n ثم phi ثم e ثم d بالترتيب، وتحقق أن e x d mod phi = 1، ثم c = m^e mod n وفك التشفير للتأكد أنك تسترجع m. واستعمل التربيع المتكرر للقوى."
+  },
+  {
+   "en": "Which tool? Use the table: confidentiality = encryption; integrity = hash or MAC; authenticity and non-repudiation = digital signature; trust in a key = certificate.",
+   "ar": "أي أداة؟ استعمل الجدول: السرية = تشفير؛ السلامة = تجزئة أو MAC؛ الأصالة وعدم الإنكار = توقيع رقمي؛ الثقة بمفتاح = شهادة."
+  },
+  {
+   "en": "Password strength: bits = length x log2(alphabet), time = space / 2 / guesses per second. Then state that salting and slow hashing protect stored passwords.",
+   "ar": "قوة كلمة المرور: البتات = الطول x log2(الأبجدية)، والزمن = الفضاء / 2 / التخمينات في الثانية. ثم اذكر أن التمليح والتجزئة البطيئة يحميان كلمات المرور المخزنة."
+  },
+  {
+   "en": "Access control: know DAC, MAC, RBAC with one-line definitions and one example each, and be ready to apply Bell-LaPadula with levels and the Unix mode digits.",
+   "ar": "التحكم في الوصول: اعرف DAC وMAC وRBAC بتعريف من سطر ومثال لكل منها، واستعد لتطبيق Bell-LaPadula بالمستويات وأرقام نمط Unix."
+  },
+  {
+   "en": "Firewall rule tables: trace each packet from the top rule down and stop at the first match. Check the final default deny.",
+   "ar": "جداول قواعد الجدار الناري: تتبع كل حزمة من القاعدة العليا للأسفل وتوقف عند أول تطابق. وتحقق من الرفض الافتراضي الأخير."
+  },
+  {
+   "en": "Web and malware questions: name the type, explain in one sentence how it works in concept, then list prevention, detection and response. Never describe how to carry out an attack.",
+   "ar": "أسئلة الويب والبرمجيات الخبيثة: سمِّ النوع واشرح بجملة كيف يعمل من حيث المفهوم ثم اذكر الوقاية والكشف والاستجابة. ولا تصف أبداً طريقة تنفيذ هجوم."
+  },
+  {
+   "en": "Incident response and continuity: list the phases in order and define RTO and RPO with a number. For laws, name the frameworks and stay with what your notes say.",
+   "ar": "الاستجابة للحوادث والاستمرارية: اذكر المراحل بالترتيب وعرّف RTO وRPO بمثال رقمي. وفي القوانين سمِّ الأطر والزم ما في ملاحظاتك."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "CIA: confidentiality (only authorised read), integrity (only authorised change), availability (works when needed). Add authenticity and accountability.",
+   "ar": "CIA: السرية (يقرأ المصرّح لهم فقط)، السلامة (لا يغيّر إلا المصرّح لهم)، الإتاحة (يعمل عند الحاجة). وتضاف الأصالة والمساءلة."
+  },
+  {
+   "en": "Risk $= L\\times I$ (qualitative). $SLE = AV\\times EF$, $ALE = SLE\\times ARO$, net value $= ALE_{before}-ALE_{after}-\\text{cost}$.",
+   "ar": "الخطر $= L\\times I$ (نوعي). و$SLE = AV\\times EF$ و$ALE = SLE\\times ARO$ وصافي القيمة $= ALE_{before}-ALE_{after}-\\text{cost}$."
+  },
+  {
+   "en": "Risk treatment: mitigate, transfer, avoid, accept. Residual risk remains after controls.",
+   "ar": "معالجة الخطر: تخفيف ونقل وتجنب وقبول. ويبقى خطر متبقٍ بعد الضوابط."
+  },
+  {
+   "en": "Caesar: $C=(P+k)\\bmod 26$, $P=(C-k)\\bmod 26$; only 25 keys. Vigenere key space is $26^{m}$ but breaks as repeated Caesar shifts.",
+   "ar": "قيصر: $C=(P+k)\\bmod 26$ و$P=(C-k)\\bmod 26$؛ و25 مفتاحاً فقط. وفضاء مفاتيح فيجنير $26^{m}$ لكنه ينكسر كإزاحات قيصر متكررة."
+  },
+  {
+   "en": "Kerckhoffs: assume the algorithm is public; only the key is secret.",
+   "ar": "كيركهوف: افترض أن الخوارزمية علنية والمفتاح وحده سري."
+  },
+  {
+   "en": "AES: 128-bit block, key 128, 192 or 256 bits. DES: 64-bit block, 56-bit key (weak). ECB leaks patterns; use CBC with random IV, CTR or GCM.",
+   "ar": "AES: كتلة 128 بت ومفتاح 128 أو 192 أو 256 بت. وDES: كتلة 64 بت ومفتاح 56 بت (ضعيف). وECB يسرّب الأنماط؛ واستعمل CBC بـ IV عشوائي أو CTR أو GCM."
+  },
+  {
+   "en": "XOR: $a\\oplus a=0$, $a\\oplus 0=a$. Never reuse a keystream: $C_1\\oplus C_2=P_1\\oplus P_2$.",
+   "ar": "XOR: $a\\oplus a=0$ و$a\\oplus 0=a$. لا تعد استعمال تيار المفاتيح: $C_1\\oplus C_2=P_1\\oplus P_2$."
+  },
+  {
+   "en": "Symmetric keys for n users: $n(n-1)/2$. Each extra key bit doubles brute-force work.",
+   "ar": "مفاتيح متماثلة لـ n مستخدم: $n(n-1)/2$. وكل بت إضافي في المفتاح يضاعف جهد البحث الشامل."
+  },
+  {
+   "en": "RSA: $n=pq$, $\\varphi=(p-1)(q-1)$, $ed\\equiv1 \\pmod{\\varphi}$, $c=m^{e}\\bmod n$, $m=c^{d}\\bmod n$. Encrypt with the receiver's public key.",
+   "ar": "RSA: $n=pq$ و$\\varphi=(p-1)(q-1)$ و$ed\\equiv1 \\pmod{\\varphi}$ و$c=m^{e}\\bmod n$ و$m=c^{d}\\bmod n$. ويُشفَّر بالمفتاح العام للمستلم."
+  },
+  {
+   "en": "Diffie-Hellman: $A=g^{a}\\bmod p$, $B=g^{b}\\bmod p$, key $=g^{ab}\\bmod p$. Needs authentication against a man-in-the-middle.",
+   "ar": "ديفي-هيلمان: $A=g^{a}\\bmod p$ و$B=g^{b}\\bmod p$ والمفتاح $=g^{ab}\\bmod p$. ويحتاج توثيقاً ضد المهاجم في الوسط."
+  },
+  {
+   "en": "Hash: one-way, fixed length, avalanche; SHA-256 = 256 bits = 64 hex. MAC adds a shared key. Signature = hash signed with the private key, verified with the public key.",
+   "ar": "التجزئة: أحادية الاتجاه وثابتة الطول وبأثر الانهيار؛ وSHA-256 = 256 بت = 64 رمزاً سداسياً عشرياً. وMAC يضيف مفتاحاً مشتركاً. والتوقيع = تجزئة موقّعة بالمفتاح الخاص ومُتحقَّق منها بالعام."
+  },
+  {
+   "en": "Certificate binds a public key to an identity, signed by a CA. TLS: verify certificate, agree session keys, then symmetric protection. The padlock does not mean the site is honest.",
+   "ar": "الشهادة تربط مفتاحاً عاماً بهوية وتوقّعها جهة CA. وTLS: التحقق من الشهادة ثم الاتفاق على مفاتيح الجلسة ثم الحماية المتماثلة. والقفل لا يعني أن الموقع أمين."
+  },
+  {
+   "en": "Password space $N^{L}$, entropy $L\\log_2 N$ bits, average guess time $=N^{L}/(2\\times \\text{rate})$. Store salted slow hashes (bcrypt, scrypt, Argon2, PBKDF2).",
+   "ar": "فضاء كلمة المرور $N^{L}$ والإنتروبيا $L\\log_2 N$ بت ومتوسط زمن التخمين $=N^{L}/(2\\times \\text{rate})$. وتُخزَّن تجزئات بطيئة مملّحة (bcrypt وscrypt وArgon2 وPBKDF2)."
+  },
+  {
+   "en": "MFA = two or more different factor types: know, have, are. FAR = false accepts / impostor tries; FRR = false rejects / genuine tries.",
+   "ar": "MFA = عاملان أو أكثر من أنواع مختلفة: تعرف وتملك وأنت. وFAR = القبول الخاطئ / محاولات المنتحلين؛ وFRR = الرفض الخاطئ / المحاولات الحقيقية."
+  },
+  {
+   "en": "Access control: least privilege, default deny, separation of duties. DAC owner decides; MAC labels; RBAC roles. Bell-LaPadula: no read up, no write down. Biba is the reverse.",
+   "ar": "التحكم في الوصول: أقل امتياز ورفض افتراضي وفصل واجبات. DAC المالك يقرر؛ وMAC بالتصنيفات؛ وRBAC بالأدوار. وBell-LaPadula: لا قراءة لأعلى ولا كتابة لأسفل. وBiba عكسه."
+  },
+  {
+   "en": "Unix mode: r=4, w=2, x=1; add per group. 754 = rwx r-x r--. 640 = rw- r-- ---.",
+   "ar": "نمط Unix: r=4 وw=2 وx=1؛ نجمع لكل مجموعة. 754 = rwx r-x r--. و640 = rw- r-- ---."
+  },
+  {
+   "en": "Virus needs a user; worm spreads alone; Trojan disguises; ransomware encrypts for payment. Defences: patch, least privilege, backups, MFA, training.",
+   "ar": "الفيروس يحتاج مستخدماً؛ والدودة تنتشر وحدها؛ وحصان طروادة يتنكر؛ والفدية تشفّر مقابل مال. الدفاعات: التحديث وأقل امتياز والنسخ الاحتياطية وMFA والتدريب."
+  },
+  {
+   "en": "Injection: use parameterised queries. XSS: encode output and use CSP. CSRF: anti-CSRF tokens and SameSite cookies. Always validate on the server.",
+   "ar": "الحقن: استعمل الاستعلامات المهيأة. وXSS: رمّز المخرجات واستعمل CSP. وCSRF: رموز مضادة وملفات SameSite. وتحقق دائماً في الخادم."
+  },
+  {
+   "en": "Firewall: first match wins, specific rules first, end with default deny. IDS detects, IPS blocks. False positive = false alarm; false negative = missed attack.",
+   "ar": "الجدار الناري: أول تطابق يحسم، والخاص أولاً، وانهِ بالرفض الافتراضي. IDS يكشف وIPS يحجب. الإيجابي الكاذب إنذار كاذب؛ والسلبي الكاذب هجوم فائت."
+  },
+  {
+   "en": "Downtime per year $=(1-A)\\times 8760$ h. RTO = max downtime; RPO = max data loss in time. Backup rule 3-2-1 and test restores. Incident phases: prepare, detect and analyse, contain, eradicate and recover, lessons learned.",
+   "ar": "التوقف السنوي $=(1-A)\\times 8760$ ساعة. وRTO أقصى توقف؛ وRPO أقصى فقد بيانات بالزمن. وقاعدة النسخ 3-2-1 مع اختبار الاسترجاع. مراحل الحادثة: الإعداد والكشف والتحليل والاحتواء والاستئصال والتعافي والدروس المستفادة."
+  }
+ ]
+}

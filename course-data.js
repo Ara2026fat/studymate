@@ -49060,7 +49060,11 @@ const PACK_INDEX = {
   },
   "keys": [
    "MATH203",
-   "ريض 107"
+   "ريض 107",
+   "MATH 326 - ",
+   "MATH151 - Linear Algebra",
+   "MATH251 - ",
+   "0817246 - "
   ],
   "ready": true
  },
@@ -49237,7 +49241,8 @@ const PACK_INDEX = {
    "KFUPM MATH 371",
    "MATH 410",
    "ريض 254",
-   "ريض410"
+   "ريض410",
+   "2200310 - "
   ],
   "ready": true
  },
@@ -49284,7 +49289,9 @@ const PACK_INDEX = {
    "CE 213",
    "همد 302",
    "همك 352",
-   "همك263"
+   "همك263",
+   "MEEN 2313 - ",
+   "2200202 - "
   ],
   "ready": true
  },
@@ -49414,7 +49421,11 @@ const PACK_INDEX = {
   },
   "keys": [
    "CHE 333",
-   "KFUPM CHE 304"
+   "KFUPM CHE 304",
+   "CHE303 - ",
+   "CHE304 - ",
+   "2204303 - ",
+   "EN7700 - "
   ],
   "ready": true
  },
@@ -49441,7 +49452,9 @@ const PACK_INDEX = {
   "keys": [
    "CHE 351",
    "CHEN 4493",
-   "KFUPM CHE 402"
+   "KFUPM CHE 402",
+   "CHE305 - ",
+   "EN8700 - "
   ],
   "ready": true
  },
@@ -49458,7 +49471,11 @@ const PACK_INDEX = {
    "PHYS 204",
    "PHYS101",
    "SCI 101",
-   "SCI101"
+   "SCI101",
+   "KFUPM PHYS 101 - ",
+   "PHYS 101 - الفيزياء العامة",
+   "فيز 103 - ",
+   "فيز101 - "
   ],
   "ready": true
  },
@@ -49477,7 +49494,9 @@ const PACK_INDEX = {
    "PHYS102",
    "SCI 201",
    "SCI201",
-   "فيز203"
+   "فيز203",
+   "KFUPM PHYS 102 - ",
+   "فيز 104 - "
   ],
   "ready": true
  },
@@ -49523,7 +49542,8 @@ const PACK_INDEX = {
    "STAT202",
    "إحص 101",
    "احص 101",
-   "احص354"
+   "احص354",
+   "MATH 115 - "
   ],
   "ready": true
  },
@@ -49539,7 +49559,8 @@ const PACK_INDEX = {
    "CSC 111 - برمجة الحاسب",
    "CSE101",
    "EGR200",
-   "KFUPM ICS 104"
+   "KFUPM ICS 104",
+   "0911120 - "
   ],
   "ready": true
  },
@@ -49656,7 +49677,8 @@ const PACK_INDEX = {
   },
   "keys": [
    "BUS 101",
-   "MGT101"
+   "MGT101",
+   "0622290 - "
   ],
   "ready": true
  },
@@ -49694,7 +49716,9 @@ const PACK_INDEX = {
   },
   "keys": [
    "ACCT301",
-   "BU7403T"
+   "BU7403T",
+   "ACCT322 - ",
+   "ACT500 - "
   ],
   "ready": true
  },
@@ -49725,7 +49749,8 @@ const PACK_INDEX = {
    "BU8403T",
    "BUS 223",
    "FIN101",
-   "محسب-3213"
+   "محسب-3213",
+   "FIN500 - "
   ],
   "ready": true
  },
@@ -49769,7 +49794,9 @@ const PACK_INDEX = {
   "keys": [
    "MIS 102",
    "MGT102 - نظم المعلومات",
-   "أنظم-2722"
+   "أنظم-2722",
+   "0912111 - ",
+   "MIS201 - "
   ],
   "ready": true
  },
@@ -49862,7 +49889,8 @@ const PACK_INDEX = {
   "keys": [
    "MGT401",
    "BUS 411",
-   "اعمل-3152"
+   "اعمل-3152",
+   "MGT510 - "
   ],
   "ready": true
  },
@@ -49891,7 +49919,8 @@ const PACK_INDEX = {
    "CSC 113",
    "CS230",
    "DS230",
-   "IT232"
+   "IT232",
+   "COMP 213 - البرمجة 2"
   ],
   "ready": true
  },
@@ -49967,7 +49996,8 @@ const PACK_INDEX = {
   },
   "keys": [
    "EEEN 3421",
-   "KFUPM EE 203"
+   "KFUPM EE 203",
+   "2202243 - "
   ],
   "ready": true
  },
@@ -49995,7 +50025,8 @@ const PACK_INDEX = {
    "CIT 001",
    "CITS 1209",
    "CT 101",
-   "COMP 107"
+   "COMP 107",
+   "0911110 - "
   ],
   "ready": true
  },
@@ -50052,6 +50083,150 @@ const PACK_INDEX = {
    "CS 351",
    "CS353",
    "DS352"
+  ],
+  "ready": true
+ },
+ "g_buslaw": {
+  "title": {
+   "en": "Legal Environment of Business",
+   "ar": "البيئة القانونية للأعمال (Legal Environment of Business)"
+  },
+  "keys": [
+   "BUS 244 - "
+  ],
+  "ready": true
+ },
+ "g_intlbus": {
+  "title": {
+   "en": "Introduction to International Business",
+   "ar": "مقدمة في الأعمال الدولية (Introduction to International Business)"
+  },
+  "keys": [
+   "MGT321 - "
+  ],
+  "ready": true
+ },
+ "g_supply": {
+  "title": {
+   "en": "Supply Chain and Procurement Management",
+   "ar": "إدارة التوريد وسلاسل الإمداد (Supply Chain and Procurement Management)"
+  },
+  "keys": [
+   "MGT322 - "
+  ],
+  "ready": true
+ },
+ "g_emgmt": {
+  "title": {
+   "en": "Introduction to E-Management",
+   "ar": "مقدمة في الإدارة الإلكترونية (Introduction to E-Management)"
+  },
+  "keys": [
+   "ECOM201 - "
+  ],
+  "ready": true
+ },
+ "g_energy": {
+  "title": {
+   "en": "Energy, Environment and Sustainability",
+   "ar": "الطاقة والبيئة والاستدامة (Energy, Environment and Sustainability)"
+  },
+  "keys": [
+   "EN8905 - "
+  ],
+  "ready": true
+ },
+ "g_introeng": {
+  "title": {
+   "en": "Introduction to Engineering",
+   "ar": "مدخل إلى الهندسة (Introduction to Engineering)"
+  },
+  "keys": [
+   "2200100 - "
+  ],
+  "ready": true
+ },
+ "g_globalecon": {
+  "title": {
+   "en": "The Global Economy",
+   "ar": "الاقتصاد العالمي (The Global Economy)"
+  },
+  "keys": [
+   "ECN500 - "
+  ],
+  "ready": true
+ },
+ "g_comparch": {
+  "title": {
+   "en": "Computer Architecture and Organization",
+   "ar": "معمارية الحاسب وتنظيمه (Computer Architecture and Organization)"
+  },
+  "keys": [
+   "0913313 - ",
+   "COMP 332 - ",
+   "CS 242 - ",
+   "CS241 - ",
+   "DS243 - "
+  ],
+  "ready": true
+ },
+ "g_web": {
+  "title": {
+   "en": "Web Programming",
+   "ar": "برمجة الويب (Web Programming)"
+  },
+  "keys": [
+   "COMP 315 - ",
+   "CS 362 - هندسة وتطوير الويب",
+   "CS361 - Web",
+   "DS362 - ",
+   "IT361 - ",
+   "تام 361 - ",
+   "IT 330 - ",
+   "0912323 - "
+  ],
+  "ready": true
+ },
+ "g_hci": {
+  "title": {
+   "en": "Human-Computer Interaction",
+   "ar": "التفاعل بين الإنسان والحاسب (Human-Computer Interaction)"
+  },
+  "keys": [
+   "CS470 - Human",
+   "IT352 - Human",
+   "ITEC 321 - ",
+   "تام 352 - ",
+   "DMIT202 - "
+  ],
+  "ready": true
+ },
+ "g_security": {
+  "title": {
+   "en": "Introduction to Computer and Information Security",
+   "ar": "مقدمة في أمن الحاسب والمعلومات (Introduction to Computer and Information Security)"
+  },
+  "keys": [
+   "0911320 - ",
+   "0914320 - ",
+   "COMP 323 - ",
+   "CS 361 - أمن",
+   "CS471 - ",
+   "CE6011 - ",
+   "IT474 - ",
+   "CYS507 - "
+  ],
+  "ready": true
+ },
+ "g_cloud": {
+  "title": {
+   "en": "Cloud Computing",
+   "ar": "الحوسبة السحابية (Cloud Computing)"
+  },
+  "keys": [
+   "COMP 452 - ",
+   "CS 465 - ",
+   "IT8212 - "
   ],
   "ready": true
  }

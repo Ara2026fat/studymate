@@ -1,0 +1,2324 @@
+{
+ "id": "g_comparch",
+ "v": 1,
+ "title": {
+  "en": "Computer Architecture and Organization",
+  "ar": "معمارية الحاسب وتنظيمه (Computer Architecture and Organization)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Every program you write finally becomes a long list of tiny machine instructions run by a processor. This course opens that box: you learn what the hardware really does, why some code is fast and some is slow, and why a computer is built in layers (instructions, datapath, pipeline, cache, memory, I/O).",
+    "ar": "كل برنامج تكتبه يصبح في النهاية قائمة طويلة من تعليمات آلة صغيرة ينفّذها معالج. هذا المقرر يفتح هذا الصندوق: تتعلم ما يفعله العتاد فعلًا ولماذا تكون بعض الشيفرات سريعة وبعضها بطيئة ولماذا يُبنى الحاسب في طبقات (تعليمات ومسار بيانات وخط أنابيب وكاش وذاكرة وإدخال/إخراج)."
+   },
+   {
+    "en": "It also teaches you to measure speed with numbers (CPI, clock rate, speedup, Amdahl's law), a skill that every engineer needs when comparing designs or deciding whether an upgrade is worth the cost.",
+    "ar": "ويعلّمك أيضًا قياس السرعة بالأرقام (CPI ومعدل الساعة والتسارع وقانون أمدال) وهي مهارة يحتاجها كل مهندس عند المقارنة بين التصاميم أو الحكم على جدوى الترقية."
+   }
+  ],
+  "where": [
+   {
+    "en": "Everywhere a processor appears: phones, laptops, servers and data centres, cars, medical devices and the small chips in appliances. Compilers, operating systems, game engines and machine-learning libraries are designed with caches, pipelines and parallel hardware in mind.",
+    "ar": "في كل مكان يوجد فيه معالج: الهواتف والحواسيب المحمولة والخوادم ومراكز البيانات والسيارات والأجهزة الطبية والرقاقات الصغيرة في الأجهزة المنزلية. والمترجمات ونظم التشغيل ومحركات الألعاب ومكتبات تعلم الآلة تُصمَّم مع مراعاة الكاش وخطوط الأنابيب والعتاد المتوازي."
+   },
+   {
+    "en": "It is the base for operating systems, embedded systems, compilers, computer security and high-performance computing, and for jobs in hardware design, systems programming and performance engineering.",
+    "ar": "وهو الأساس لنظم التشغيل والنظم المدمجة والمترجمات وأمن الحاسب والحوسبة عالية الأداء، ولوظائف في تصميم العتاد وبرمجة النظم وهندسة الأداء."
+   }
+  ],
+  "journey": [
+   {
+    "en": "First the big picture: stored program, fetch-decode-execute, performance numbers, and binary data (integers and floats). Then the instruction set and assembly, the ALU, and a single-cycle processor built from them.",
+    "ar": "أولًا الصورة العامة: البرنامج المخزَّن والجلب والفك والتنفيذ وأرقام الأداء والبيانات الثنائية (الأعداد الصحيحة والعشرية). ثم مجموعة التعليمات ولغة التجميع ووحدة ALU ومعالج بدورة واحدة مبني منها."
+   },
+   {
+    "en": "Then speed: pipelining and hazards, caches, virtual memory. Last, how the processor talks to the world (I/O, buses, interrupts) and how many processors work together (parallelism). A note: your course may use a different instruction set from the MIPS-like one used here; the ideas are the same, only the names and bit layouts change.",
+    "ar": "ثم السرعة: خط الأنابيب والمخاطر والكاش والذاكرة الافتراضية. وأخيرًا كيف يتحدث المعالج مع العالم (الإدخال والإخراج والنواقل والمقاطعات) وكيف تعمل معالجات كثيرة معًا (التوازي). تنبيه: قد يستخدم مقررك مجموعة تعليمات غير الشبيهة بـ MIPS المستخدمة هنا؛ والأفكار هي نفسها وتتغير الأسماء وتوزيع البتات فقط."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "1. The stored-program computer and the fetch-decode-execute cycle.",
+   "ar": "1. الحاسب ذو البرنامج المخزَّن ودورة الجلب والفك والتنفيذ."
+  },
+  {
+   "en": "2. Performance: CPU time, CPI, MIPS and Amdahl's law.",
+   "ar": "2. الأداء: زمن المعالج وCPI وMIPS وقانون أمدال."
+  },
+  {
+   "en": "3. Data representation: two's complement and IEEE 754.",
+   "ar": "3. تمثيل البيانات: المتمم الثنائي وIEEE 754."
+  },
+  {
+   "en": "4. Instruction set architecture: formats and addressing modes.",
+   "ar": "4. معمارية مجموعة التعليمات: الصيغ وأنماط العنونة."
+  },
+  {
+   "en": "5. Assembly: arrays, branches and loops.",
+   "ar": "5. لغة التجميع: المصفوفات والتفرّع والحلقات."
+  },
+  {
+   "en": "6. The ALU: adders, overflow, multiplication.",
+   "ar": "6. وحدة ALU: الجامعات والفيض والضرب."
+  },
+  {
+   "en": "7. The single-cycle datapath and control unit.",
+   "ar": "7. مسار البيانات ذو الدورة الواحدة ووحدة التحكم."
+  },
+  {
+   "en": "8. Pipelining and hazards.",
+   "ar": "8. خط الأنابيب والمخاطر."
+  },
+  {
+   "en": "9. Cache memory, AMAT and write policies.",
+   "ar": "9. الذاكرة الخبيئة وAMAT وسياسات الكتابة."
+  },
+  {
+   "en": "10. Virtual memory, page tables and the TLB.",
+   "ar": "10. الذاكرة الافتراضية وجداول الصفحات وTLB."
+  },
+  {
+   "en": "11. I/O, buses and interrupts.",
+   "ar": "11. الإدخال والإخراج والنواقل والمقاطعات."
+  },
+  {
+   "en": "12. Parallelism: Flynn's taxonomy and multicore.",
+   "ar": "12. التوازي: تصنيف فلين وتعدد الأنوية."
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "The stored-program computer and the fetch-decode-execute cycle",
+    "ar": "الحاسب ذو البرنامج المخزَّن ودورة الجلب والفك والتنفيذ"
+   },
+   "idea": [
+    {
+     "en": "Picture a cook with one thick recipe book. The book holds both the steps (\"add two eggs\") and the notes about quantities (\"eggs on the shelf: 6\"). The cook keeps a finger on the current line, reads that one line, understands it, does it, and moves the finger to the next line. The cook never does anything that is not written in the book, and the book is the only place everything lives.",
+     "ar": "تخيّل طبّاخًا عنده كتاب وصفات واحد سميك. الكتاب فيه الخطوات (\"أضف بيضتين\") وفيه الملاحظات عن الكميات (\"البيض على الرف: 6\"). يضع الطبّاخ إصبعه على السطر الحالي، يقرأ هذا السطر فقط، يفهمه، ينفّذه، ثم ينقل إصبعه إلى السطر التالي. لا يفعل الطبّاخ شيئًا غير مكتوب في الكتاب، والكتاب هو المكان الوحيد الذي يحوي كل شيء."
+    },
+    {
+     "en": "The book is main memory, the cook is the processor (CPU, central processing unit), and the finger is the program counter (PC), a register that holds the address of the next instruction. This is the stored-program idea of von Neumann: instructions and data sit in the same memory as plain bit patterns, so changing the program means only changing what is stored. The picture is not exact in one place: a real CPU does not \"understand\" anything. Decoding is a fixed electronic circuit, and modern CPUs overlap many of these steps for different instructions at the same moment.",
+     "ar": "الكتاب هو الذاكرة الرئيسية (Main Memory)، والطبّاخ هو المعالج (CPU, Central Processing Unit)، والإصبع هو عدّاد البرنامج (Program Counter, PC) وهو مسجّل يحمل عنوان التعليمة التالية. هذه فكرة فون نيومان للبرنامج المخزَّن: التعليمات والبيانات تقعان في الذاكرة نفسها على شكل أنماط من البتات، فتغيير البرنامج لا يتطلب إلا تغيير المحتوى المخزَّن. التشبيه ليس دقيقًا في نقطة واحدة: المعالج الحقيقي لا \"يفهم\" شيئًا، فالفك (Decode) دائرة إلكترونية ثابتة، والمعالجات الحديثة تُداخل هذه الخطوات لتعليمات مختلفة في اللحظة نفسها."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Von Neumann machine: (1) one memory holds both instructions and data; (2) a CPU made of a control unit and a datapath (ALU, arithmetic logic unit, plus registers); (3) input/output devices; (4) buses connecting them: an address bus (where), a data bus (what) and a control bus (read or write). The Harvard design instead uses two separate memories, one for instructions and one for data. The von Neumann bottleneck is the single path between CPU and memory that limits speed; caches (Topic 9) reduce it.",
+     "ar": "آلة فون نيومان: (1) ذاكرة واحدة تحمل التعليمات والبيانات معًا؛ (2) معالج يتكوّن من وحدة تحكم (Control Unit) ومسار بيانات (Datapath) فيه وحدة الحساب والمنطق (ALU, Arithmetic Logic Unit) والمسجّلات؛ (3) أجهزة إدخال وإخراج (I/O)؛ (4) نواقل (Buses) تربطها: ناقل العناوين (أين)، وناقل البيانات (ماذا)، وناقل التحكم (قراءة أم كتابة). أما تصميم هارفارد (Harvard) فيستخدم ذاكرتين منفصلتين للتعليمات وللبيانات. عنق الزجاجة في فون نيومان (Von Neumann bottleneck) هو المسار الواحد بين المعالج والذاكرة الذي يحدّ من السرعة، والذاكرة الخبيئة (Cache) تخفف منه."
+    },
+    {
+     "en": "Fetch-decode-execute cycle, repeated forever. Fetch: MAR (memory address register) gets PC; memory is read; the word goes to MDR (memory data register) and then to IR (instruction register); PC is increased to point to the next instruction (PC + 4 when instructions are 4 bytes). Decode: the control unit reads the opcode field of IR and works out which operation and which operands. Execute: do the operation (ALU work, a memory read or write, or loading a new value into PC for a jump). Then store the result if there is one. Architecture (ISA) is what the programmer sees; organization is how it is built (pipeline depth, cache size). Counting rule: $n$ address bits give $2^n$ locations; a byte-addressable memory has one byte per address.",
+     "ar": "دورة الجلب والفك والتنفيذ تتكرر بلا توقف. الجلب (Fetch): يأخذ MAR (مسجّل عنوان الذاكرة) قيمة PC؛ تُقرأ الذاكرة؛ تنتقل الكلمة إلى MDR (مسجّل بيانات الذاكرة) ثم إلى IR (مسجّل التعليمة)؛ ثم يزداد PC ليشير إلى التعليمة التالية (PC + 4 عندما تكون التعليمة 4 بايت). الفك (Decode): تقرأ وحدة التحكم حقل رمز العملية (Opcode) في IR وتحدد العملية والمعاملات. التنفيذ (Execute): تُنفَّذ العملية (حساب في ALU أو قراءة/كتابة ذاكرة أو تحميل قيمة جديدة في PC عند القفز) ثم تُخزَّن النتيجة إن وجدت. المعمارية (Architecture/ISA) هي ما يراه المبرمج، والتنظيم (Organization) هو كيفية البناء (عمق خط الأنابيب وحجم الكاش). قاعدة العدّ: $n$ بت عنوان تعطي $2^n$ موقعًا، والذاكرة المعنونة بالبايت (Byte-addressable) فيها بايت واحد لكل عنوان."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now trace what the machine does for any instruction, name the register that holds each piece, and compute how much memory an address width can reach.",
+     "ar": "تستطيع الآن أن تتتبع ما تفعله الآلة لأي تعليمة، وتسمّي المسجّل الذي يحمل كل جزء، وتحسب حجم الذاكرة الذي يصل إليه عرض عنوان معيّن."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A toy accumulator machine has one register AC. Instruction format: an opcode and a memory address. Memory: address 100 holds LOAD 200, address 101 holds ADD 201, address 102 holds STORE 202. Data: address 200 holds 7, address 201 holds 5. Each instruction takes one address. PC starts at 100. Trace the program and give the final value at address 202.",
+      "ar": "آلة تجريبية ذات مسجّل تجميع (Accumulator) واحد هو AC. شكل التعليمة: رمز عملية وعنوان ذاكرة. الذاكرة: العنوان 100 فيه LOAD 200، والعنوان 101 فيه ADD 201، والعنوان 102 فيه STORE 202. البيانات: العنوان 200 فيه 7 والعنوان 201 فيه 5. كل تعليمة تشغل عنوانًا واحدًا. يبدأ PC عند 100. تتبّع البرنامج وأعطِ القيمة النهائية في العنوان 202."
+     },
+     "steps": [
+      {
+       "en": "Cycle 1. Fetch: MAR = 100, IR = LOAD 200, PC becomes 101. Decode: opcode LOAD, address 200. Execute: read memory 200, so AC = 7.",
+       "ar": "الدورة 1. الجلب: MAR = 100 و IR = LOAD 200 ويصبح PC = 101. الفك: العملية LOAD والعنوان 200. التنفيذ: قراءة العنوان 200 فيصبح AC = 7."
+      },
+      {
+       "en": "Cycle 2. Fetch: MAR = 101, IR = ADD 201, PC becomes 102. Execute: read memory 201 (value 5), ALU adds: AC = 7 + 5 = 12.",
+       "ar": "الدورة 2. الجلب: MAR = 101 و IR = ADD 201 ويصبح PC = 102. التنفيذ: قراءة العنوان 201 (القيمة 5) وتجمع ALU: AC = 7 + 5 = 12."
+      },
+      {
+       "en": "Cycle 3. Fetch: MAR = 102, IR = STORE 202, PC becomes 103. Execute: write AC into memory 202.",
+       "ar": "الدورة 3. الجلب: MAR = 102 و IR = STORE 202 ويصبح PC = 103. التنفيذ: كتابة AC في العنوان 202."
+      },
+      {
+       "en": "Count memory accesses: 3 instruction fetches plus 3 data accesses (2 reads, 1 write) = 6 accesses. Instructions and data went through the same memory, as von Neumann says.",
+       "ar": "نعدّ مرات الوصول للذاكرة: 3 عمليات جلب تعليمات + 3 وصول بيانات (قراءتان وكتابة) = 6. مرّت التعليمات والبيانات عبر الذاكرة نفسها كما يقول فون نيومان."
+      }
+     ],
+     "ans": {
+      "en": "Address 202 holds 12 at the end, PC = 103, and 6 memory accesses were used.",
+      "ar": "الناتج: العنوان 202 يحوي 12، و PC = 103، واستُخدمت 6 عمليات وصول للذاكرة."
+     }
+    },
+    {
+     "q": {
+      "en": "(a) A byte-addressable computer has a 24-bit address. What is the largest memory it can address? (b) How many address bits are needed for 512 MiB? (c) With 32-bit (4-byte) words, how many words fit in the memory of part (a)?",
+      "ar": "(أ) حاسب معنون بالبايت وعرض عنوانه 24 بت. ما أكبر ذاكرة يستطيع عنونتها؟ (ب) كم بت عنوان تلزم لذاكرة 512 MiB؟ (ج) إذا كانت الكلمة 32 بت (4 بايت) فكم كلمة تتسع في ذاكرة الفقرة (أ)؟"
+     },
+     "steps": [
+      {
+       "en": "(a) $2^{24}=16\\,777\\,216$ bytes. Since $2^{20}$ bytes is 1 MiB, this is $2^{4}=16$ MiB.",
+       "ar": "(أ) $2^{24}=16\\,777\\,216$ بايت. بما أن $2^{20}$ بايت تساوي 1 MiB فالناتج $2^{4}=16$ MiB."
+      },
+      {
+       "en": "(b) 512 MiB $=2^{9}\\times2^{20}=2^{29}$ bytes. So 29 address bits are needed.",
+       "ar": "(ب) 512 MiB $=2^{9}\\times2^{20}=2^{29}$ بايت. إذن تلزم 29 بت عنوان."
+      },
+      {
+       "en": "(c) Words $=16\\,777\\,216/4=4\\,194\\,304=2^{22}$ words.",
+       "ar": "(ج) عدد الكلمات $=16\\,777\\,216/4=4\\,194\\,304=2^{22}$ كلمة."
+      },
+      {
+       "en": "Check: $2^{24}/2^{2}=2^{22}$. Dividing by 4 removes two address bits when you address whole words.",
+       "ar": "تحقق: $2^{24}/2^{2}=2^{22}$. القسمة على 4 تُسقط بتّين من العنوان عند عنونة الكلمات الكاملة."
+      }
+     ],
+     "ans": {
+      "en": "(a) 16 MiB (b) 29 bits (c) 4 194 304 words ($2^{22}$).",
+      "ar": "الناتج: (أ) 16 MiB (ب) 29 بت (ج) 4 194 304 كلمة ($2^{22}$)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "The PC holds the instruction that is running now.",
+      "ar": "المسجّل PC يحمل التعليمة التي تعمل الآن."
+     },
+     "cause": {
+      "en": "The name \"program counter\" sounds like it holds the program.",
+      "ar": "اسم \"عدّاد البرنامج\" يوحي بأنه يحمل البرنامج."
+     },
+     "right": {
+      "en": "PC holds the address of the next instruction. The instruction itself sits in IR after the fetch.",
+      "ar": "PC يحمل عنوان التعليمة التالية. أما التعليمة نفسها فتكون في IR بعد الجلب."
+     }
+    },
+    {
+     "wrong": {
+      "en": "In a von Neumann machine, instructions and data are different kinds of bits.",
+      "ar": "في آلة فون نيومان التعليمات والبيانات نوعان مختلفان من البتات."
+     },
+     "cause": {
+      "en": "Students see them as different things on paper.",
+      "ar": "يراهما الطلاب شيئين مختلفين على الورق."
+     },
+     "right": {
+      "en": "Both are ordinary bit patterns in one memory. The CPU treats a word as an instruction only because the PC pointed to it.",
+      "ar": "كلاهما أنماط بتات عادية في ذاكرة واحدة. يعامل المعالج الكلمة كتعليمة فقط لأن PC أشار إليها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Computer architecture and computer organization mean the same thing.",
+      "ar": "معمارية الحاسب وتنظيم الحاسب شيء واحد."
+     },
+     "cause": {
+      "en": "The course names use both words together.",
+      "ar": "اسم المقرر يجمع الكلمتين معًا."
+     },
+     "right": {
+      "en": "Architecture is the programmer-visible design (instruction set). Organization is how hardware realizes it. Two chips can share an ISA with different organizations.",
+      "ar": "المعمارية هي التصميم الذي يراه المبرمج (مجموعة التعليمات). التنظيم هو كيف يحققه العتاد. قد تشترك شريحتان في ISA واحدة بتنظيمين مختلفين."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Performance: CPU time, CPI, clock rate, MIPS and Amdahl's law",
+    "ar": "الأداء: زمن المعالج وCPI ومعدل الساعة وMIPS وقانون أمدال"
+   },
+   "idea": [
+    {
+     "en": "Two delivery drivers carry parcels. One drives fast but takes many small trips; the other drives slower but loads big. Which is better? You cannot say from speed alone. You need three numbers: how many trips are required, how many minutes per trip, and how long one minute is on the clock. Computer speed is exactly this three-factor product.",
+     "ar": "سائقان يوصلان الطرود. الأول سريع لكنه يحتاج رحلات كثيرة صغيرة، والثاني أبطأ لكنه يحمّل كثيرًا. أيهما أفضل؟ لا نعرف من السرعة وحدها. نحتاج ثلاثة أرقام: عدد الرحلات المطلوبة، وعدد الدقائق في الرحلة، وطول الدقيقة الواحدة. سرعة الحاسب هي حاصل ضرب هذه العوامل الثلاثة بالضبط."
+    },
+    {
+     "en": "Trips are instruction count (IC), minutes per trip are cycles per instruction (CPI), and the length of a minute is the clock cycle time. Execution time is the product of the three, and a gain in one can be lost in another. The analogy stops at one point: CPI is an average over many instruction types, not one fixed number for every instruction.",
+     "ar": "الرحلات هي عدد التعليمات (Instruction Count, IC)، والدقائق في الرحلة هي دورات الساعة لكل تعليمة (Cycles Per Instruction, CPI)، وطول الدقيقة هو زمن دورة الساعة (Clock Cycle Time). زمن التنفيذ هو حاصل ضرب الثلاثة، وقد يضيع المكسب في عامل بسبب عامل آخر. يتوقف التشبيه عند نقطة: CPI متوسط على أنواع كثيرة من التعليمات وليس رقمًا ثابتًا لكل تعليمة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "CPU time $=\\text{IC}\\times\\text{CPI}\\times T_{clk}=\\dfrac{\\text{IC}\\times\\text{CPI}}{f}$, where $f=1/T_{clk}$ is the clock rate (1 GHz = $10^{9}$ cycles per second, so $T_{clk}=1$ ns). With instruction classes, $\\text{CPI}=\\sum_i (\\text{fraction}_i\\times\\text{CPI}_i)$ and total cycles $=\\sum_i \\text{IC}_i\\times\\text{CPI}_i$. Speedup of A over B $=\\text{time}_B/\\text{time}_A$. MIPS (million instructions per second) $=\\dfrac{\\text{IC}}{\\text{time}\\times10^{6}}=\\dfrac{f}{\\text{CPI}\\times10^{6}}$.",
+     "ar": "زمن المعالج (CPU time) $=\\text{IC}\\times\\text{CPI}\\times T_{clk}=\\dfrac{\\text{IC}\\times\\text{CPI}}{f}$ حيث $f=1/T_{clk}$ هو معدل الساعة (Clock Rate)، و1 GHz تساوي $10^{9}$ دورة في الثانية أي $T_{clk}=1$ ns. مع فئات التعليمات: $\\text{CPI}=\\sum_i (\\text{fraction}_i\\times\\text{CPI}_i)$ ومجموع الدورات $=\\sum_i \\text{IC}_i\\times\\text{CPI}_i$. التسارع (Speedup) للجهاز A مقارنة بـ B يساوي $\\text{time}_B/\\text{time}_A$. و MIPS (مليون تعليمة في الثانية) $=\\dfrac{\\text{IC}}{\\text{time}\\times10^{6}}=\\dfrac{f}{\\text{CPI}\\times10^{6}}$."
+    },
+    {
+     "en": "Amdahl's law: if a fraction $F$ of the original execution time is improved by a factor $S$, then overall speedup $=\\dfrac{1}{(1-F)+F/S}$. The limit as $S\\to\\infty$ is $1/(1-F)$: the part you did not improve caps the gain. Warning: MIPS ignores what each instruction does, so it cannot compare computers with different instruction sets. Compare by execution time of the same program.",
+     "ar": "قانون أمدال (Amdahl's Law): إذا حُسِّن جزء نسبته $F$ من زمن التنفيذ الأصلي بعامل $S$ فالتسارع الكلي $=\\dfrac{1}{(1-F)+F/S}$. والنهاية عندما $S\\to\\infty$ هي $1/(1-F)$: الجزء الذي لم تحسّنه يضع سقفًا للمكسب. تنبيه: MIPS لا يراعي ما تفعله كل تعليمة، فلا يصلح لمقارنة حاسبات بمجموعات تعليمات مختلفة. قارن بزمن تنفيذ البرنامج نفسه."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now compare two machines or two designs with numbers, find the real bottleneck, and say when an upgrade is not worth it.",
+     "ar": "تستطيع الآن مقارنة جهازين أو تصميمين بالأرقام، وإيجاد عنق الزجاجة الحقيقي، والقول متى لا تستحق الترقية تكلفتها."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A program runs $2\\times10^{9}$ instructions on a 3 GHz processor with average CPI 1.5. Instruction mix on another machine B: 50% ALU (CPI 1), 30% load/store (CPI 2), 20% branch (CPI 3), at 1 GHz with $10^{9}$ instructions. Find the CPU time of the first machine, and the CPI, CPU time and MIPS of machine B.",
+      "ar": "برنامج ينفّذ $2\\times10^{9}$ تعليمة على معالج 3 GHz بمتوسط CPI = 1.5. على جهاز آخر B خليط التعليمات: 50% حسابية (CPI = 1) و30% تحميل/تخزين (CPI = 2) و20% تفرّع (CPI = 3)، بساعة 1 GHz و$10^{9}$ تعليمة. أوجد زمن المعالج للجهاز الأول، وكذلك CPI وزمن المعالج وMIPS للجهاز B."
+     },
+     "steps": [
+      {
+       "en": "First machine: time $=\\dfrac{2\\times10^{9}\\times1.5}{3\\times10^{9}}=1.0$ s.",
+       "ar": "الجهاز الأول: الزمن $=\\dfrac{2\\times10^{9}\\times1.5}{3\\times10^{9}}=1.0$ ثانية."
+      },
+      {
+       "en": "Machine B CPI: $0.5\\times1+0.3\\times2+0.2\\times3=0.5+0.6+0.6=1.7$.",
+       "ar": "CPI للجهاز B: $0.5\\times1+0.3\\times2+0.2\\times3=0.5+0.6+0.6=1.7$."
+      },
+      {
+       "en": "Machine B time $=\\dfrac{10^{9}\\times1.7}{10^{9}}=1.7$ s.",
+       "ar": "زمن الجهاز B $=\\dfrac{10^{9}\\times1.7}{10^{9}}=1.7$ ثانية."
+      },
+      {
+       "en": "MIPS of B $=\\dfrac{10^{9}}{1.7\\times10^{6}}=588.2$. Speedup of the first machine over B for these two runs is $1.7/1.0=1.7$.",
+       "ar": "MIPS للجهاز B $=\\dfrac{10^{9}}{1.7\\times10^{6}}=588.2$. تسارع الجهاز الأول على B في هاتين التجربتين هو $1.7/1.0=1.7$."
+      }
+     ],
+     "ans": {
+      "en": "First machine 1.0 s; machine B: CPI 1.7, time 1.7 s, about 588 MIPS.",
+      "ar": "الناتج: الجهاز الأول 1.0 ثانية؛ الجهاز B: CPI = 1.7 والزمن 1.7 ثانية وحوالي 588 MIPS."
+     }
+    },
+    {
+     "q": {
+      "en": "A program spends 40% of its time in a floating-point routine. A new unit makes that routine 4 times faster. (a) What is the overall speedup? (b) What is the best speedup if the routine became infinitely fast? (c) The program took 100 s before; how long now?",
+      "ar": "برنامج يقضي 40% من زمنه في روتين للأعداد العشرية. وحدة جديدة تجعل هذا الروتين أسرع 4 مرات. (أ) ما التسارع الكلي؟ (ب) ما أفضل تسارع ممكن لو صار الروتين سريعًا بلا حدود؟ (ج) كان زمن البرنامج 100 ثانية، فكم صار؟"
+     },
+     "steps": [
+      {
+       "en": "$F=0.4$, $S=4$, so the improved part takes $0.4/4=0.1$ of the old time.",
+       "ar": "$F=0.4$ و$S=4$ إذن الجزء المحسَّن يستغرق $0.4/4=0.1$ من الزمن القديم."
+      },
+      {
+       "en": "Overall speedup $=1/(0.6+0.1)=1/0.7=1.4286$.",
+       "ar": "التسارع الكلي $=1/(0.6+0.1)=1/0.7=1.4286$."
+      },
+      {
+       "en": "Limit: $1/(1-F)=1/0.6=1.667$. No unit can give more than this.",
+       "ar": "النهاية: $1/(1-F)=1/0.6=1.667$. لا توجد وحدة تعطي أكثر من ذلك."
+      },
+      {
+       "en": "New time $=100/1.4286=70$ s (or $60+10=70$ s directly).",
+       "ar": "الزمن الجديد $=100/1.4286=70$ ثانية (أو $60+10=70$ ثانية مباشرة)."
+      }
+     ],
+     "ans": {
+      "en": "(a) about 1.43 (b) 1.67 (c) 70 s.",
+      "ar": "الناتج: (أ) حوالي 1.43 (ب) 1.67 (ج) 70 ثانية."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A higher clock rate always means a faster computer.",
+      "ar": "معدل الساعة الأعلى يعني دائمًا حاسبًا أسرع."
+     },
+     "cause": {
+      "en": "Advertisements quote GHz only.",
+      "ar": "الإعلانات تذكر GHz وحدها."
+     },
+     "right": {
+      "en": "Time depends on IC, CPI and clock together. A 4 GHz machine with CPI 3 is slower than a 3 GHz machine with CPI 1.5 for the same IC.",
+      "ar": "الزمن يعتمد على IC وCPI والساعة معًا. جهاز 4 GHz بـ CPI = 3 أبطأ من جهاز 3 GHz بـ CPI = 1.5 لنفس IC."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Average CPI is the plain average of the CPI values: (1 + 2 + 3)/3 = 2.",
+      "ar": "متوسط CPI هو المتوسط العادي للقيم: (1 + 2 + 3)/3 = 2."
+     },
+     "cause": {
+      "en": "Forgetting that each class occurs a different number of times.",
+      "ar": "نسيان أن كل فئة تتكرر بعدد مختلف."
+     },
+     "right": {
+      "en": "Use a weighted average: multiply each CPI by its fraction of instructions, then add.",
+      "ar": "نستخدم متوسطًا موزونًا: نضرب كل CPI في نسبة تعليماتها ثم نجمع."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Making 40% of the program 4 times faster gives 4 times speedup.",
+      "ar": "تسريع 40% من البرنامج 4 مرات يعطي تسارعًا قدره 4."
+     },
+     "cause": {
+      "en": "Applying S to the whole program instead of only to fraction F.",
+      "ar": "تطبيق S على البرنامج كله بدل الجزء F فقط."
+     },
+     "right": {
+      "en": "Use Amdahl: the untouched 60% stays. The gain is only 1.43.",
+      "ar": "نستخدم قانون أمدال: الـ 60% غير المحسّنة تبقى كما هي. فالمكسب 1.43 فقط."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Data representation: two's complement and IEEE 754",
+    "ar": "تمثيل البيانات: المتمم الثنائي ومعيار IEEE 754"
+   },
+   "idea": [
+    {
+     "en": "A car odometer with 3 digits shows 000 to 999. Drive one kilometre backwards from 000 and it shows 999. So on this odometer 999 can play the role of minus one. A computer register is the same: it has a fixed number of bit positions, and when it wraps around, the top half of the numbers can be treated as negative. For fractions, think of scientific notation: $-6.625$ is written as a sign, digits and a power: $-6.625\\times10^{0}$, and the machine uses powers of 2.",
+     "ar": "عدّاد مسافات في سيارة له 3 خانات يعرض من 000 إلى 999. إذا رجعت كيلومترًا واحدًا من 000 يعرض 999. فعلى هذا العدّاد يمكن للرقم 999 أن يؤدي دور سالب واحد. مسجّل الحاسب مثله: عدد مواضع البتات ثابت، وعندما يلتف العدّ يمكن اعتبار النصف الأعلى من الأعداد سالبًا. وللكسور فكّر في الكتابة العلمية: الرقم $-6.625$ يُكتب إشارة وأرقامًا وقوة، والآلة تستخدم قوى العدد 2."
+    },
+    {
+     "en": "The wrap-around odometer is two's complement. The scientific notation is floating point, standardized as IEEE 754. The analogy stops at one point: a computer works in base 2, and floating point stores only a limited number of significant bits, so many decimal fractions like 0.1 are only approximations.",
+     "ar": "عدّاد الالتفاف هو المتمم الثنائي (Two's Complement). والكتابة العلمية هي الفاصلة العائمة (Floating Point) المقنَّنة في معيار IEEE 754. يتوقف التشبيه عند نقطة: الحاسب يعمل بالنظام الثنائي ولا يخزّن إلا عددًا محدودًا من البتات المعنوية، لذلك كثير من الكسور العشرية مثل 0.1 لا تُمثَّل إلا تقريبيًا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Two's complement with $n$ bits: range $-2^{n-1}$ to $2^{n-1}-1$. Value $=-b_{n-1}2^{n-1}+\\sum_{i<n-1} b_i2^i$. To negate: invert all bits and add 1. Sign extension: to widen a number copy the sign bit to the left. There is one zero, and the most significant bit is the sign. For 8 bits the range is $-128$ to $+127$. Hexadecimal groups 4 bits per digit (0 to 9, A to F).",
+     "ar": "المتمم الثنائي بعرض $n$ بت: المدى من $-2^{n-1}$ إلى $2^{n-1}-1$. القيمة $=-b_{n-1}2^{n-1}+\\sum_{i<n-1} b_i2^i$. للنفي: اقلب كل البتات ثم أضف 1. توسيع الإشارة (Sign Extension): لتوسيع الرقم انسخ بت الإشارة إلى اليسار. يوجد صفر واحد، والبت الأعلى (MSB) هو بت الإشارة. في 8 بت المدى من $-128$ إلى $+127$. النظام السداسي عشري (Hexadecimal) يجمع 4 بتات في رمز (0 إلى 9 ثم A إلى F)."
+    },
+    {
+     "en": "IEEE 754 single precision (32 bits): 1 sign bit $s$, 8 exponent bits $E$ (bias 127), 23 fraction bits $f$. For normal numbers value $=(-1)^{s}\\times1.f\\times2^{E-127}$. Convert a decimal number: (1) write the sign; (2) convert to binary and normalize to $1.xxx\\times2^{e}$; (3) stored exponent $E=e+127$; (4) fraction is the bits after the point, padded with zeros to 23 bits. Special: $E=0$ with $f=0$ is zero; $E=255$ with $f=0$ is infinity; $E=255$ with $f\\neq0$ is NaN (not a number); $E=0$ with $f\\neq0$ is a subnormal (denormalized) number, value $(-1)^s\\times0.f\\times2^{-126}$, for values very close to zero. Double precision uses 11 exponent bits (bias 1023) and 52 fraction bits.",
+     "ar": "معيار IEEE 754 بدقة مفردة (Single Precision) 32 بت: بت إشارة $s$ و8 بتات أُس $E$ (الانحياز Bias = 127) و23 بت كسر $f$. للأعداد العادية القيمة $=(-1)^{s}\\times1.f\\times2^{E-127}$. للتحويل من عشري: (1) اكتب الإشارة؛ (2) حوّل إلى ثنائي وطبّع إلى $1.xxx\\times2^{e}$؛ (3) الأُس المخزَّن $E=e+127$؛ (4) الكسر هو البتات بعد الفاصلة مكمّلة بأصفار حتى 23 بت. حالات خاصة: $E=0$ و$f=0$ يعني الصفر؛ $E=255$ و$f=0$ يعني ما لا نهاية؛ $E=255$ و$f\\neq0$ يعني NaN (ليس عددًا)؛ و$E=0$ مع $f\\neq0$ عدد دون عادي (Subnormal) قيمته $(-1)^s\\times0.f\\times2^{-126}$ للقيم القريبة جدًا من الصفر. الدقة المضاعفة (Double) تستخدم 11 بت أُس (الانحياز 1023) و52 بت كسر."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now read and write signed numbers and floats in binary and hex, and predict when a value will overflow or be rounded.",
+     "ar": "تستطيع الآن قراءة الأعداد المؤشَّرة والعشرية وكتابتها بالثنائي والسداسي عشري، وتتوقع متى يحدث فيض أو تقريب."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "(a) Write $-45$ in 8-bit two's complement, in binary and hex. (b) What decimal value is the 8-bit pattern 11010011? (c) Sign-extend 11010011 to 16 bits.",
+      "ar": "(أ) اكتب $-45$ بالمتمم الثنائي في 8 بت، ثنائيًا وسداسيًا عشريًا. (ب) ما القيمة العشرية للنمط 11010011 في 8 بت؟ (ج) وسّع إشارة 11010011 إلى 16 بت."
+     },
+     "steps": [
+      {
+       "en": "$45=32+8+4+1=00101101$ in 8 bits.",
+       "ar": "$45=32+8+4+1=00101101$ في 8 بت."
+      },
+      {
+       "en": "Invert: 11010010. Add 1: 11010011. In hex: 1101 = D, 0011 = 3, so 0xD3. Check: $256-45=211=0xD3$.",
+       "ar": "نقلب: 11010010. نضيف 1: 11010011. بالسداسي عشري: 1101 = D و0011 = 3 فهي 0xD3. تحقق: $256-45=211=0xD3$."
+      },
+      {
+       "en": "(b) The pattern is the same, so the value is $-45$. Direct: $-128+64+16+2+1=-45$.",
+       "ar": "(ب) النمط هو نفسه فالقيمة $-45$. مباشرة: $-128+64+16+2+1=-45$."
+      },
+      {
+       "en": "(c) The sign bit is 1, so copy it 8 times: 1111111111010011 = 0xFFD3, which is still $-45$.",
+       "ar": "(ج) بت الإشارة 1 فننسخه 8 مرات: 1111111111010011 = 0xFFD3 وتبقى القيمة $-45$."
+      }
+     ],
+     "ans": {
+      "en": "(a) 11010011 = 0xD3 (b) $-45$ (c) 1111111111010011 = 0xFFD3.",
+      "ar": "الناتج: (أ) 11010011 = 0xD3 (ب) $-45$ (ج) 1111111111010011 = 0xFFD3."
+     }
+    },
+    {
+     "q": {
+      "en": "(a) Convert $-6.625$ to IEEE 754 single precision (give hex). (b) Decode the hex word 0x41200000.",
+      "ar": "(أ) حوّل $-6.625$ إلى IEEE 754 بدقة مفردة (أعطِ الناتج بالسداسي عشري). (ب) فك الكلمة السداسية عشرية 0x41200000."
+     },
+     "steps": [
+      {
+       "en": "(a) Sign = 1. $6=110$, $0.625=0.5+0.125=0.101$, so $6.625=110.101_2=1.10101\\times2^{2}$.",
+       "ar": "(أ) الإشارة = 1. العدد $6=110$ و$0.625=0.5+0.125=0.101$ إذن $6.625=110.101_2=1.10101\\times2^{2}$."
+      },
+      {
+       "en": "Exponent $E=2+127=129=10000001_2$. Fraction = 10101 followed by 18 zeros.",
+       "ar": "الأُس $E=2+127=129=10000001_2$. الكسر = 10101 يتبعها 18 صفرًا."
+      },
+      {
+       "en": "Bits: 1 | 10000001 | 10101000000000000000000. Regroup in fours: 1100 0000 1101 0100 0000 ... = 0xC0D40000.",
+       "ar": "البتات: 1 | 10000001 | 10101000000000000000000. نعيد التجميع كل 4: 1100 0000 1101 0100 0000 ... = 0xC0D40000."
+      },
+      {
+       "en": "(b) 0x41200000 = 0100 0001 0010 0000 ...: sign 0, exponent 10000010 = 130, so $e=3$; fraction 01000...: $1.01_2=1.25$. Value $=1.25\\times2^{3}=10.0$.",
+       "ar": "(ب) 0x41200000 = 0100 0001 0010 0000 ...: الإشارة 0 والأُس 10000010 = 130 إذن $e=3$؛ الكسر 01000...: $1.01_2=1.25$. القيمة $=1.25\\times2^{3}=10.0$."
+      }
+     ],
+     "ans": {
+      "en": "(a) 0xC0D40000 (b) 10.0.",
+      "ar": "الناتج: (أ) 0xC0D40000 (ب) 10.0."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "To negate a number, just flip the sign bit.",
+      "ar": "لنفي عدد نقلب بت الإشارة فقط."
+     },
+     "cause": {
+      "en": "Mixing up two's complement with the sign-magnitude form.",
+      "ar": "الخلط بين المتمم الثنائي وتمثيل الإشارة والمقدار."
+     },
+     "right": {
+      "en": "Invert all bits and add 1. Flipping only the sign bit of 00000101 gives 10000101 = $-123$, not $-5$.",
+      "ar": "نقلب كل البتات ونضيف 1. قلب بت الإشارة وحده في 00000101 يعطي 10000101 = $-123$ وليس $-5$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The stored exponent is the real exponent.",
+      "ar": "الأُس المخزَّن هو الأُس الحقيقي."
+     },
+     "cause": {
+      "en": "Forgetting the bias of 127.",
+      "ar": "نسيان الانحياز 127."
+     },
+     "right": {
+      "en": "Real exponent $=E-127$. Stored $E=129$ means $e=2$.",
+      "ar": "الأُس الحقيقي $=E-127$. فالمخزَّن $E=129$ يعني $e=2$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Floating point stores 0.1 exactly.",
+      "ar": "الفاصلة العائمة تخزّن 0.1 بدقة تامة."
+     },
+     "cause": {
+      "en": "Thinking in decimal; 0.1 is a repeating fraction in binary.",
+      "ar": "التفكير بالنظام العشري؛ العدد 0.1 كسر دوري في الثنائي."
+     },
+     "right": {
+      "en": "It is rounded: single precision gives 0x3DCCCCCD, slightly above 0.1. Never test floats with exact equality.",
+      "ar": "يُقرَّب: الدقة المفردة تعطي 0x3DCCCCCD وهي أكبر قليلًا من 0.1. لا نختبر الأعداد العشرية بالمساواة التامة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Instruction set architecture: a small MIPS-like subset",
+    "ar": "معمارية مجموعة التعليمات: مجموعة جزئية صغيرة شبيهة بـ MIPS"
+   },
+   "idea": [
+    {
+     "en": "Think of a restaurant order form. The waiter does not write a story; he fills fixed boxes: table number, dish, quantity. The kitchen reads the same boxes in the same places every time. An instruction is such a form made of bits: a box for the operation, boxes for the registers, and a box for a number. Fixed boxes make reading fast.",
+     "ar": "تخيّل ورقة طلب في مطعم. النادل لا يكتب قصة بل يملأ خانات ثابتة: رقم الطاولة والصنف والكمية. والمطبخ يقرأ الخانات نفسها في الأماكن نفسها كل مرة. التعليمة ورقة كهذه مصنوعة من البتات: خانة للعملية وخانات للمسجّلات وخانة لرقم. الخانات الثابتة تجعل القراءة سريعة."
+    },
+    {
+     "en": "The instruction set architecture (ISA) is the list of operations and the exact bit layout. Important: the real course may use a different ISA (MIPS, RISC-V, ARM, x86, or a textbook toy). This pack uses a MIPS-like subset because its layout is clean; the ideas (formats, registers, addressing modes) transfer. Note: books write a dollar sign before MIPS register names; here we write them without it, so s1 means the register called s1. The analogy stops where real machines add many special forms and extensions.",
+     "ar": "معمارية مجموعة التعليمات (Instruction Set Architecture, ISA) هي قائمة العمليات والتوزيع الدقيق للبتات. مهم: قد يستخدم مقررك ISA مختلفة (MIPS أو RISC-V أو ARM أو x86 أو آلة تعليمية مبسّطة). تستخدم هذه الحزمة مجموعة جزئية شبيهة بـ MIPS لأن توزيعها نظيف، والأفكار (الصيغ والمسجّلات وأنماط العنونة) تنتقل إلى غيرها. ملاحظة: الكتب تكتب علامة الدولار قبل أسماء مسجّلات MIPS، وهنا نكتبها بدونها، فـ s1 تعني المسجّل المسمّى s1. يتوقف التشبيه عند أن الآلات الحقيقية تضيف صيغًا خاصة وامتدادات كثيرة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "The subset has 32 registers of 32 bits: zero (number 0, always 0), v0 (2), a0 to a3 (4 to 7), t0 to t7 (8 to 15), s0 to s7 (16 to 23), sp (29), ra (31). Instructions are 32 bits. Operations: add, sub, and, or, slt, sll, addi, lw, sw, beq, bne, j. Three formats. R-type: op(6) rs(5) rt(5) rd(5) shamt(5) funct(6), for register arithmetic; op is 0 and funct picks the operation (add = 32, sub = 34, and = 36, or = 37, slt = 42, sll = 0). I-type: op(6) rs(5) rt(5) imm(16), for addi, lw, sw, beq. J-type: op(6) address(26), for j. Opcodes: lw = 35, sw = 43, beq = 4, bne = 5, addi = 8, j = 2.",
+     "ar": "المجموعة الجزئية فيها 32 مسجّلًا بعرض 32 بت: zero (الرقم 0 وقيمته 0 دائمًا) وv0 (2) وa0 حتى a3 (4 إلى 7) وt0 حتى t7 (8 إلى 15) وs0 حتى s7 (16 إلى 23) وsp (29) وra (31). التعليمات 32 بت. العمليات: add وsub وand وor وslt وsll وaddi وlw وsw وbeq وbne وj. ثلاث صيغ. صيغة R (R-type): op(6) rs(5) rt(5) rd(5) shamt(5) funct(6) للحساب بين المسجّلات؛ وفيها op = 0 ويختار funct العملية (add = 32 وsub = 34 وand = 36 وor = 37 وslt = 42 وsll = 0). صيغة I (I-type): op(6) rs(5) rt(5) imm(16) للتعليمات addi وlw وsw وbeq. صيغة J (J-type): op(6) address(26) للتعليمة j. رموز العمليات: lw = 35 وsw = 43 وbeq = 4 وbne = 5 وaddi = 8 وj = 2."
+    },
+    {
+     "en": "Meaning: add rd, rs, rt means rd = rs + rt. lw rt, imm(rs) loads rt = Memory[rs + imm]; sw stores rt to that address. Addressing modes: register (operands in registers), immediate (constant inside the instruction), base or displacement (register plus offset, used by lw and sw), PC-relative (beq: target = PC + 4 + 4 x imm, since offsets count words), pseudo-direct (j: target = top 4 bits of PC+4, then the 26-bit address, then 00). Only load and store touch memory; this is the load-store, RISC (reduced instruction set computer) style. A CISC (complex instruction set computer) such as x86 allows memory operands in arithmetic and has variable-length instructions. Words are 4 bytes, so word addresses are multiples of 4.",
+     "ar": "المعنى: add rd, rs, rt تعني rd = rs + rt. وlw rt, imm(rs) تحمّل rt = Memory[rs + imm] وتخزّن sw قيمة rt في العنوان نفسه. أنماط العنونة (Addressing Modes): المسجّل (المعاملات في المسجّلات)، والفوري (Immediate) أي ثابت داخل التعليمة، والأساس مع الإزاحة (Base/Displacement) أي مسجّل زائد إزاحة وتستخدمه lw وsw، والنسبي إلى PC (PC-relative) وفيه لـ beq: الهدف = PC + 4 + 4 × imm لأن الإزاحة تعدّ كلمات، وشبه المباشر (Pseudo-direct) لـ j: الهدف = أعلى 4 بتات من PC+4 ثم العنوان 26 بت ثم 00. فقط التحميل والتخزين يمسّان الذاكرة، وهذا أسلوب RISC (حاسب بمجموعة تعليمات مختصرة) أو أسلوب التحميل والتخزين (Load-Store). أما CISC (حاسب بمجموعة تعليمات معقدة) مثل x86 فيسمح بمعاملات من الذاكرة في الحساب وبتعليمات متغيرة الطول. الكلمة 4 بايت لذلك تكون عناوين الكلمات من مضاعفات 4."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now turn an assembly line into its 32-bit machine word and back, and compute the address a load, store or branch really uses.",
+     "ar": "تستطيع الآن تحويل سطر تجميعي إلى كلمته الآلية ذات 32 بت والعكس، وحساب العنوان الذي تستخدمه تعليمات التحميل والتخزين والتفرّع فعلًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Encode (a) add t0, s1, s2 and (b) lw t0, 32(s3), giving the 32-bit word in hex. Register numbers: t0 = 8, s1 = 17, s2 = 18, s3 = 19.",
+      "ar": "رمّز (أ) add t0, s1, s2 و(ب) lw t0, 32(s3) وأعطِ الكلمة ذات 32 بت بالسداسي عشري. أرقام المسجّلات: t0 = 8 وs1 = 17 وs2 = 18 وs3 = 19."
+     },
+     "steps": [
+      {
+       "en": "(a) R-type: op = 0, rs = 17, rt = 18, rd = 8, shamt = 0, funct = 32. Binary: 000000 10001 10010 01000 00000 100000.",
+       "ar": "(أ) صيغة R: op = 0 وrs = 17 وrt = 18 وrd = 8 وshamt = 0 وfunct = 32. ثنائيًا: 000000 10001 10010 01000 00000 100000."
+      },
+      {
+       "en": "Regroup in fours: 0000 0010 0011 0010 0100 0000 0010 0000 = 0x02324020.",
+       "ar": "نعيد التجميع كل 4: 0000 0010 0011 0010 0100 0000 0010 0000 = 0x02324020."
+      },
+      {
+       "en": "(b) I-type: op = 35, rs = 19 (base), rt = 8 (destination), imm = 32. Binary: 100011 10011 01000 0000000000100000.",
+       "ar": "(ب) صيغة I: op = 35 وrs = 19 (الأساس) وrt = 8 (الوجهة) وimm = 32. ثنائيًا: 100011 10011 01000 0000000000100000."
+      },
+      {
+       "en": "Regroup: 1000 1110 0110 1000 0000 0000 0010 0000 = 0x8E680020.",
+       "ar": "إعادة التجميع: 1000 1110 0110 1000 0000 0000 0010 0000 = 0x8E680020."
+      }
+     ],
+     "ans": {
+      "en": "(a) 0x02324020 (b) 0x8E680020.",
+      "ar": "الناتج: (أ) 0x02324020 (ب) 0x8E680020."
+     }
+    },
+    {
+     "q": {
+      "en": "(a) Decode 0xAD0B0004. (b) A beq at address 0x00400010 has imm = 3. Where does it jump if taken?",
+      "ar": "(أ) فك الكلمة 0xAD0B0004. (ب) تعليمة beq عند العنوان 0x00400010 وقيمة imm = 3. إلى أين تقفز إذا تحقق الشرط؟"
+     },
+     "steps": [
+      {
+       "en": "(a) 0xAD0B0004 = 1010 1101 0000 1011 0000 0000 0000 0100. Split 6-5-5-16: 101011 | 01000 | 01011 | 0000000000000100.",
+       "ar": "(أ) 0xAD0B0004 = 1010 1101 0000 1011 0000 0000 0000 0100. نقسم 6-5-5-16: 101011 | 01000 | 01011 | 0000000000000100."
+      },
+      {
+       "en": "op = 43 is sw; rs = 8 is t0 (base); rt = 11 is t3 (value); imm = 4. Instruction: sw t3, 4(t0).",
+       "ar": "op = 43 أي sw؛ rs = 8 أي t0 (الأساس)؛ rt = 11 أي t3 (القيمة)؛ imm = 4. التعليمة: sw t3, 4(t0)."
+      },
+      {
+       "en": "(b) Target $=PC+4+4\\times imm=0x00400010+4+12$.",
+       "ar": "(ب) الهدف $=PC+4+4\\times imm=0x00400010+4+12$."
+      },
+      {
+       "en": "$0x00400010+0x10=0x00400020$ (since $4+12=16=0x10$).",
+       "ar": "$0x00400010+0x10=0x00400020$ (لأن $4+12=16=0x10$)."
+      }
+     ],
+     "ans": {
+      "en": "(a) sw t3, 4(t0) (b) 0x00400020.",
+      "ar": "الناتج: (أ) sw t3, 4(t0) (ب) 0x00400020."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "In lw rt, imm(rs) the register rs is the destination.",
+      "ar": "في lw rt, imm(rs) المسجّل rs هو الوجهة."
+     },
+     "cause": {
+      "en": "The assembly order (destination first) differs from the I-type field order.",
+      "ar": "ترتيب لغة التجميع (الوجهة أولًا) يخالف ترتيب حقول صيغة I."
+     },
+     "right": {
+      "en": "rt receives the loaded value; rs is the base register. In R-type the destination is rd instead.",
+      "ar": "يستقبل rt القيمة المحمّلة؛ وrs مسجّل الأساس. وفي صيغة R تكون الوجهة rd."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A branch offset counts bytes.",
+      "ar": "إزاحة التفرّع تعدّ بايتات."
+     },
+     "cause": {
+      "en": "Memory addresses are in bytes.",
+      "ar": "عناوين الذاكرة بالبايت."
+     },
+     "right": {
+      "en": "The offset counts words, so it is multiplied by 4, and it is relative to PC + 4, the next instruction.",
+      "ar": "الإزاحة تعدّ كلمات فتُضرب في 4، وهي نسبة إلى PC + 4 أي التعليمة التالية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Word 0 of an array is at address base + 1 and the next at base + 2.",
+      "ar": "العنصر 0 في المصفوفة عند الأساس + 1 والتالي عند الأساس + 2."
+     },
+     "cause": {
+      "en": "Using the element index as the address step.",
+      "ar": "استخدام فهرس العنصر كخطوة للعنوان."
+     },
+     "right": {
+      "en": "Each 4-byte word is 4 bytes apart: element $i$ is at base + $4i$.",
+      "ar": "كل كلمة 4 بايت فتتباعد العناصر بمقدار 4: العنصر $i$ عند الأساس + $4i$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Reading and writing simple assembly: arrays, branches and loops",
+    "ar": "قراءة لغة التجميع وكتابتها: المصفوفات والتفرّع والحلقات"
+   },
+   "idea": [
+    {
+     "en": "A compiler is a translator who turns a story into a list of tiny steps for a very literal worker. The worker has a few pockets (registers) and a warehouse far away (memory). To change something in the warehouse, the worker must bring it to a pocket, change it there, and carry it back. A loop is simply a note that says: go back to step 3 unless the counter says stop.",
+     "ar": "المترجِم (Compiler) كمترجم يحوّل حكاية إلى قائمة خطوات صغيرة لعامل حرفي جدًا. للعامل جيوب قليلة (مسجّلات Registers) ومستودع بعيد (ذاكرة). لتغيير شيء في المستودع يجب أن يجلبه إلى جيب ويغيّره هناك ثم يعيده. والحلقة مجرد ملاحظة تقول: ارجع إلى الخطوة 3 ما لم يقل العدّاد توقف."
+    },
+    {
+     "en": "Each high-level variable lives in a register; each array lives in memory and is reached with a base address plus an offset. A label marks a place and branches change the PC. The analogy stops where real compilers also keep some variables in memory, reorder instructions and optimize, so real output differs from the straightforward translation shown here.",
+     "ar": "كل متغير في لغة عالية المستوى يعيش في مسجّل، وكل مصفوفة تعيش في الذاكرة ويوصَل إليها بعنوان أساس مع إزاحة. العنوان الرمزي (Label) يعلّم مكانًا، وتعليمات التفرّع (Branch) تغيّر PC. يتوقف التشبيه عند أن المترجمات الحقيقية تبقي بعض المتغيرات في الذاكرة وتعيد ترتيب التعليمات وتحسّنها، فالناتج الحقيقي يختلف عن الترجمة المباشرة هنا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Translation patterns. Variable to register (a is in s0). Assignment a = b + c becomes add s0, s1, s2. Array element: A[i] is at base + 4i, so use sll t2, t0, 2 (shift left by 2 = multiply by 4), add t2, t2, s0, then lw or sw 0(t2). With a constant index, use the offset directly: A[2] is 8(s0). If-test: for if (a == b) use bne to skip the body; for a < b use slt t0, a, b (t0 = 1 if a < b) then bne t0, zero, label. Loop: a label at the top, a test that exits, the body, and j back to the label.",
+     "ar": "أنماط الترجمة. المتغير إلى مسجّل (a في s0). الإسناد a = b + c يصبح add s0, s1, s2. عنصر المصفوفة: A[i] عند الأساس + 4i فنستخدم sll t2, t0, 2 (الإزاحة لليسار 2 تعني الضرب في 4) ثم add t2, t2, s0 ثم lw أو sw بالإزاحة 0(t2). مع فهرس ثابت نستخدم الإزاحة مباشرة: العنصر A[2] هو 8(s0). اختبار if: لـ if (a == b) نستخدم bne لتخطي الجسم؛ ولـ a < b نستخدم slt t0, a, b (يصبح t0 = 1 إذا a < b) ثم bne t0, zero, label. الحلقة: عنوان رمزي في الأعلى واختبار يخرج منها ثم الجسم ثم j للعودة."
+    },
+    {
+     "en": "Standard array-sum loop (n in s1, base in s0), instruction count $=2+7n+1=3+7n$:\nadd t0, zero, zero / add t1, zero, zero / then n times: beq, sll, add, lw, add, addi, j (7 instructions) / final beq (1). The register zero always reads 0 and ignores writes. Procedure calls use jal (jump and link, saves the return address in ra) and jr ra (jump to the return address); local values that must survive a call are saved on the stack at sp. Which registers a callee must preserve is the calling convention; your course notes fix the exact rule.",
+     "ar": "حلقة جمع مصفوفة القياسية (n في s1 والأساس في s0) وعدد التعليمات $=2+7n+1=3+7n$:\nadd t0, zero, zero / add t1, zero, zero / ثم n مرة: beq وsll وadd وlw وadd وaddi وj (7 تعليمات) / وأخيرًا beq واحدة (1). المسجّل zero يقرأ 0 دائمًا ويتجاهل الكتابة. استدعاء الإجراءات (Procedure Calls) يستخدم jal (قفز وحفظ عنوان العودة في ra) وjr ra (قفز إلى عنوان العودة)؛ والقيم المحلية التي يجب أن تبقى بعد الاستدعاء تُحفظ في المكدس (Stack) عند sp. وأي المسجّلات يجب على المستدعى أن يحفظها هو اصطلاح الاستدعاء (Calling Convention)، وتحدده ملاحظات مقررك."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now read a short assembly listing and say what it computes, and translate a simple C statement or loop by hand.",
+     "ar": "تستطيع الآن قراءة قائمة تجميعية قصيرة وتحديد ما تحسبه، وترجمة عبارة C بسيطة أو حلقة يدويًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Translate the C statement A[3] = A[2] + x, where the array base address is in s0, x is in s1, and each element is 4 bytes. If A[2] = 10 and x = 5, what is stored in A[3]? At what byte offsets are the elements?",
+      "ar": "ترجم عبارة C التالية: A[3] = A[2] + x، حيث عنوان أساس المصفوفة في s0 وx في s1 وكل عنصر 4 بايت. إذا كان A[2] = 10 وx = 5 فماذا يُخزَّن في A[3]؟ وما إزاحتا العنصرين بالبايت؟"
+     },
+     "steps": [
+      {
+       "en": "Offsets: A[2] is at $4\\times2=8$ and A[3] at $4\\times3=12$ bytes from the base.",
+       "ar": "الإزاحتان: A[2] عند $4\\times2=8$ وA[3] عند $4\\times3=12$ بايت من الأساس."
+      },
+      {
+       "en": "Load: lw t0, 8(s0) puts A[2] = 10 in t0.",
+       "ar": "تحميل: lw t0, 8(s0) يضع A[2] = 10 في t0."
+      },
+      {
+       "en": "Add: add t0, t0, s1 gives $10+5=15$.",
+       "ar": "جمع: add t0, t0, s1 يعطي $10+5=15$."
+      },
+      {
+       "en": "Store: sw t0, 12(s0) writes 15 into A[3]. Three instructions in total.",
+       "ar": "تخزين: sw t0, 12(s0) يكتب 15 في A[3]. المجموع ثلاث تعليمات."
+      }
+     ],
+     "ans": {
+      "en": "lw t0, 8(s0); add t0, t0, s1; sw t0, 12(s0). A[3] = 15.",
+      "ar": "الناتج: lw t0, 8(s0) ثم add t0, t0, s1 ثم sw t0, 12(s0). وتصبح A[3] = 15."
+     }
+    },
+    {
+     "q": {
+      "en": "Trace this loop and say what t1 holds at the end, how many iterations run and how many instructions are executed in total:\naddi t0, zero, 5\naddi t1, zero, 0\nloop: beq t0, zero, end\nadd t1, t1, t0\naddi t0, t0, -1\nj loop\nend:",
+      "ar": "تتبّع هذه الحلقة وبيّن ما يحمله t1 في النهاية وكم دورة تعمل وكم تعليمة تُنفَّذ في المجموع:\naddi t0, zero, 5\naddi t1, zero, 0\nloop: beq t0, zero, end\nadd t1, t1, t0\naddi t0, t0, -1\nj loop\nend:"
+     },
+     "steps": [
+      {
+       "en": "Start: t0 = 5, t1 = 0 (2 instructions).",
+       "ar": "البداية: t0 = 5 وt1 = 0 (تعليمتان)."
+      },
+      {
+       "en": "Each pass adds t0 to t1, then lowers t0 by 1: t1 = 5, 9, 12, 14, 15 while t0 = 4, 3, 2, 1, 0.",
+       "ar": "في كل دورة نضيف t0 إلى t1 ثم ننقص t0 بمقدار 1: قيم t1 = 5 ثم 9 ثم 12 ثم 14 ثم 15 بينما t0 = 4 ثم 3 ثم 2 ثم 1 ثم 0."
+      },
+      {
+       "en": "When t0 reaches 0 the beq is taken and the loop exits. The body ran 5 times.",
+       "ar": "عندما يصل t0 إلى 0 يتحقق beq وتخرج الحلقة. تكرر الجسم 5 مرات."
+      },
+      {
+       "en": "Instruction count: $2+5\\times4+1=23$ (4 per pass: beq, add, addi, j; plus the final beq).",
+       "ar": "عدد التعليمات: $2+5\\times4+1=23$ (4 في كل دورة: beq وadd وaddi وj، إضافة إلى beq الأخيرة)."
+      }
+     ],
+     "ans": {
+      "en": "t1 = 15 (the sum 5+4+3+2+1), 5 iterations, 23 instructions.",
+      "ar": "الناتج: t1 = 15 (المجموع 5+4+3+2+1) و5 دورات و23 تعليمة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A[i] is loaded with lw t3, i(s0).",
+      "ar": "نحمّل A[i] بالتعليمة lw t3, i(s0)."
+     },
+     "cause": {
+      "en": "Forgetting that elements are 4 bytes wide.",
+      "ar": "نسيان أن العنصر عرضه 4 بايت."
+     },
+     "right": {
+      "en": "Compute the byte offset $4i$ first (sll by 2), add it to the base, then load.",
+      "ar": "نحسب إزاحة البايت $4i$ أولًا (sll بمقدار 2) ونضيفها إلى الأساس ثم نحمّل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing a value into register zero to store a constant for later.",
+      "ar": "الكتابة في المسجّل zero لحفظ ثابت لاستخدامه لاحقًا."
+     },
+     "cause": {
+      "en": "Treating zero like any other register.",
+      "ar": "معاملة zero كأي مسجّل آخر."
+     },
+     "right": {
+      "en": "zero is hardwired to 0; writes are ignored. Use a t or s register.",
+      "ar": "المسجّل zero موصول بالقيمة 0 والكتابة فيه تُهمَل. نستخدم مسجّل t أو s."
+     }
+    },
+    {
+     "wrong": {
+      "en": "beq jumps when the two registers differ.",
+      "ar": "beq تقفز عندما يختلف المسجّلان."
+     },
+     "cause": {
+      "en": "Confusing it with the C test for the loop body.",
+      "ar": "الخلط مع اختبار C لجسم الحلقة."
+     },
+     "right": {
+      "en": "beq jumps when they are equal; bne when they differ. A loop-exit test usually uses beq to leave, and j to repeat.",
+      "ar": "beq تقفز عند التساوي وbne عند الاختلاف. اختبار الخروج من الحلقة يستخدم عادة beq للمغادرة وj للتكرار."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The ALU: adders, subtraction, overflow and multiplication",
+    "ar": "وحدة الحساب والمنطق: الجامعات والطرح والفيض والضرب"
+   },
+   "idea": [
+    {
+     "en": "Think of adding two long numbers on paper. You add the rightmost column, write the digit, and carry a 1 to the next column. Each column does the same small job: three things come in (two digits and a carry), two things go out (a result digit and a new carry). A hardware adder is a row of identical little boxes, one per column, handing carries along like a line of people passing a bucket.",
+     "ar": "تخيّل جمع عددين طويلين على الورق. تجمع العمود الأيمن وتكتب الرقم وتحمل 1 إلى العمود التالي. كل عمود يؤدي المهمة الصغيرة نفسها: يدخل إليه ثلاثة أشياء (رقمان وحمل) ويخرج منه شيئان (رقم النتيجة وحمل جديد). الجامع في العتاد صف من صناديق صغيرة متماثلة، واحد لكل عمود، تمرّر الحمل كطابور أشخاص يتناقلون دلوًا."
+    },
+    {
+     "en": "The box is a full adder (FA) and the row is a ripple-carry adder. The ALU adds control lines so that the same row can also subtract, AND, OR and compare. The picture stops being accurate for speed: in a ripple adder the last column must wait for all earlier carries, so fast designs compute carries ahead of time (carry-lookahead).",
+     "ar": "الصندوق هو الجامع الكامل (Full Adder, FA) والصف هو جامع الحمل المتتابع (Ripple-Carry Adder). تضيف وحدة ALU خطوط تحكم ليؤدي الصف نفسه الطرح وAND وOR والمقارنة أيضًا. يتوقف التشبيه عند السرعة: في الجامع المتتابع ينتظر العمود الأخير كل الأحمال السابقة، فالتصاميم السريعة تحسب الأحمال مسبقًا (Carry-Lookahead)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Full adder: sum $=a\\oplus b\\oplus c_{in}$, carry out $c_{out}=ab+c_{in}(a\\oplus b)$. For an $n$-bit ripple adder the delay grows linearly with $n$. Carry-lookahead: generate $g_i=a_ib_i$, propagate $p_i=a_i\\oplus b_i$, and $c_{i+1}=g_i+p_ic_i$, so carries are computed in parallel from $g$ and $p$. Subtraction: $A-B=A+\\overline{B}+1$, so invert B and set the carry-in to 1. The ALU has a function-select input that chooses add, subtract, AND, OR or set-on-less-than, and outputs flags: Zero, Negative, Carry out, oVerflow.",
+     "ar": "الجامع الكامل: المجموع $=a\\oplus b\\oplus c_{in}$ والحمل الخارج $c_{out}=ab+c_{in}(a\\oplus b)$. في جامع متتابع بعرض $n$ بت يزداد التأخير خطيًا مع $n$. استباق الحمل (Carry-Lookahead): التوليد $g_i=a_ib_i$ والتمرير $p_i=a_i\\oplus b_i$ و$c_{i+1}=g_i+p_ic_i$ فتُحسب الأحمال بالتوازي من $g$ و$p$. الطرح: $A-B=A+\\overline{B}+1$ أي نعكس B ونجعل الحمل الداخل 1. لوحدة ALU مدخل اختيار وظيفة يحدد الجمع أو الطرح أو AND أو OR أو slt (الضبط عند الأقل)، وتخرج أعلامًا (Flags): صفر Zero وسالب Negative وحمل Carry وفيض oVerflow."
+    },
+    {
+     "en": "Overflow (signed): the true result does not fit in $n$ bits. Detect it as carry into the sign bit XOR carry out of the sign bit. Equivalent test: adding two numbers of the same sign gives a result of the opposite sign. Adding numbers of different signs never overflows. Unsigned overflow is just carry out of the top bit; the two kinds are different. Multiplication by shift-and-add: for each multiplier bit that is 1 add the multiplicand (shifted left by the bit position); product of two $n$-bit numbers needs $2n$ bits. Division by repeated subtract-and-shift, giving quotient and remainder. Booth's algorithm and the details are in your course notes.",
+     "ar": "الفيض (Overflow) بالأعداد المؤشَّرة: النتيجة الصحيحة لا تتسع في $n$ بت. نكشفه بـ: الحمل الداخل إلى بت الإشارة XOR الحمل الخارج منه. اختبار مكافئ: جمع عددين بالإشارة نفسها أعطى نتيجة بإشارة معاكسة. جمع عددين بإشارتين مختلفتين لا يفيض أبدًا. الفيض غير المؤشَّر (Unsigned) هو مجرد حمل خارج من البت الأعلى، والنوعان مختلفان. الضرب بالإزاحة والجمع (Shift-and-Add): لكل بت يساوي 1 في المضروب فيه نضيف المضروب (مزاحًا إلى اليسار بموضع البت)؛ وحاصل ضرب عددين بعرض $n$ يحتاج $2n$ بت. القسمة بالطرح المتكرر والإزاحة وتعطي خارج القسمة والباقي. خوارزمية بوث (Booth) والتفاصيل في ملاحظات مقررك."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now add and subtract binary numbers by hand, decide whether a result overflowed, and explain why a wide adder is slow or fast.",
+     "ar": "تستطيع الآن جمع الأعداد الثنائية وطرحها يدويًا، والحكم هل فاضت النتيجة، وتفسير سبب بطء الجامع العريض أو سرعته."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Use 4-bit two's complement. Add: (a) 0111 + 0101, (b) 1001 + 1010, (c) 0110 + 1101. For each give the 4-bit result, the carry into and out of the sign bit, and whether signed overflow occurred.",
+      "ar": "في المتمم الثنائي بعرض 4 بت اجمع: (أ) 0111 + 0101 و(ب) 1001 + 1010 و(ج) 0110 + 1101. لكل واحدة أعطِ النتيجة بـ 4 بت والحمل الداخل إلى بت الإشارة والخارج منه وهل حدث فيض."
+     },
+     "steps": [
+      {
+       "en": "(a) $7+5$. Bit by bit: carries are 1, 1, 1 into bits 1, 2, 3. Sum bits 1100; carry into the sign bit = 1, carry out = 0. XOR = 1: overflow (the 4-bit value 1100 reads as $-4$, but the true sum is 12).",
+       "ar": "(أ) $7+5$. بتًا بتًا: الأحمال 1 و1 و1 إلى البتات 1 و2 و3. بتات المجموع 1100؛ الحمل الداخل إلى بت الإشارة = 1 والخارج = 0. XOR = 1: يوجد فيض (القيمة 1100 في 4 بت تُقرأ $-4$ والمجموع الحقيقي 12)."
+      },
+      {
+       "en": "(b) $-7+(-6)$. Sum bits 0011; carry into the sign bit = 0, carry out = 1. XOR = 1: overflow (true sum $-13$ is below $-8$).",
+       "ar": "(ب) $-7+(-6)$. بتات المجموع 0011؛ الحمل الداخل إلى بت الإشارة = 0 والخارج = 1. XOR = 1: يوجد فيض (المجموع الحقيقي $-13$ أقل من $-8$)."
+      },
+      {
+       "en": "(c) $6+(-3)$. Sum bits 0011 = 3; carry into the sign bit = 1, carry out = 1. XOR = 0: no overflow. Different signs can never overflow.",
+       "ar": "(ج) $6+(-3)$. بتات المجموع 0011 = 3؛ الحمل الداخل = 1 والخارج = 1. XOR = 0: لا فيض. الإشارتان المختلفتان لا تفيضان أبدًا."
+      },
+      {
+       "en": "Cross-check (a) with the sign rule: two positives gave a negative-looking result 1100, so overflow. Same check for (b): two negatives gave 0011 positive.",
+       "ar": "تحقق بقاعدة الإشارة في (أ): عددان موجبان أعطيا نتيجة تبدو سالبة 1100 فهناك فيض. والتحقق نفسه في (ب): عددان سالبان أعطيا 0011 موجبة."
+      }
+     ],
+     "ans": {
+      "en": "(a) 1100, overflow (b) 0011, overflow (c) 0011, no overflow.",
+      "ar": "الناتج: (أ) 1100 مع فيض (ب) 0011 مع فيض (ج) 0011 بدون فيض."
+     }
+    },
+    {
+     "q": {
+      "en": "(a) Compute $6-3$ in 4 bits as an addition. (b) Multiply 0110 by 0011 (unsigned 4-bit inputs) using shift-and-add. (c) For $a=0111$, $b=0101$, find the carry-lookahead values $g_i$, $p_i$ and the carries $c_1$ to $c_4$ with $c_0=0$.",
+      "ar": "(أ) احسب $6-3$ في 4 بت كعملية جمع. (ب) اضرب 0110 في 0011 (مدخلان 4 بت بدون إشارة) بالإزاحة والجمع. (ج) من أجل $a=0111$ و$b=0101$ أوجد قيم $g_i$ و$p_i$ والأحمال $c_1$ إلى $c_4$ مع $c_0=0$."
+     },
+     "steps": [
+      {
+       "en": "(a) $-B$: invert 0011 to 1100, carry-in 1. $0110+1100+1=1\\,0011$. Drop the carry-out: 0011 = 3. Correct.",
+       "ar": "(أ) لنحسب $-B$: نعكس 0011 فتصبح 1100 والحمل الداخل 1. $0110+1100+1=1\\,0011$. نهمل الحمل الخارج: 0011 = 3. صحيح."
+      },
+      {
+       "en": "(b) Multiplier bits from the right: 1, 1, 0, 0. Bit 0 adds 0110 (6). Bit 1 adds 0110 shifted left once = 01100 (12). Total $6+12=18$.",
+       "ar": "(ب) بتات المضروب فيه من اليمين: 1 و1 و0 و0. البت 0 يضيف 0110 (6). البت 1 يضيف 0110 مزاحًا مرة إلى اليسار = 01100 (12). المجموع $6+12=18$."
+      },
+      {
+       "en": "18 in 8 bits is 00010010. Check: $6\\times3=18$.",
+       "ar": "العدد 18 في 8 بت هو 00010010. تحقق: $6\\times3=18$."
+      },
+      {
+       "en": "(c) Bits from the right: $a=1,1,1,0$; $b=1,0,1,0$. $g=1,0,1,0$; $p=0,1,0,0$. $c_1=g_0=1$; $c_2=g_1+p_1c_1=1$; $c_3=g_2+p_2c_2=1$; $c_4=g_3+p_3c_3=0$. Overflow $=c_3\\oplus c_4=1$.",
+       "ar": "(ج) البتات من اليمين: $a=1,1,1,0$ و$b=1,0,1,0$. $g=1,0,1,0$ و$p=0,1,0,0$. $c_1=g_0=1$؛ $c_2=g_1+p_1c_1=1$؛ $c_3=g_2+p_2c_2=1$؛ $c_4=g_3+p_3c_3=0$. الفيض $=c_3\\oplus c_4=1$."
+      }
+     ],
+     "ans": {
+      "en": "(a) 3 (b) 18 = 00010010 (c) $c_1,c_2,c_3,c_4=1,1,1,0$; overflow = 1.",
+      "ar": "الناتج: (أ) 3 (ب) 18 = 00010010 (ج) $c_1,c_2,c_3,c_4=1,1,1,0$ والفيض = 1."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A carry out of the top bit always means overflow.",
+      "ar": "الحمل الخارج من البت الأعلى يعني دائمًا فيضًا."
+     },
+     "cause": {
+      "en": "Mixing up unsigned and signed rules.",
+      "ar": "الخلط بين قاعدتي غير المؤشَّر والمؤشَّر."
+     },
+     "right": {
+      "en": "Signed overflow needs carry-in XOR carry-out of the sign bit. For 1111 + 0001 the carry out is 1 but the answer 0000 is correct as $-1+1$.",
+      "ar": "الفيض المؤشَّر يحتاج الحمل الداخل XOR الحمل الخارج عند بت الإشارة. في 1111 + 0001 الحمل الخارج 1 لكن الناتج 0000 صحيح لأنه $-1+1$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "To subtract, invert B and add; that is all.",
+      "ar": "للطرح نعكس B ونجمع فقط."
+     },
+     "cause": {
+      "en": "Forgetting the +1.",
+      "ar": "نسيان إضافة 1."
+     },
+     "right": {
+      "en": "$-B=\\overline{B}+1$. Set the carry-in to 1, otherwise the result is off by one.",
+      "ar": "$-B=\\overline{B}+1$. نجعل الحمل الداخل 1 وإلا كان الناتج أقل بواحد."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A faster clock makes a ripple adder as fast as a lookahead adder.",
+      "ar": "ساعة أسرع تجعل الجامع المتتابع بسرعة جامع الاستباق."
+     },
+     "cause": {
+      "en": "Ignoring that delay is set by the carry chain.",
+      "ar": "تجاهل أن التأخير تحدده سلسلة الحمل."
+     },
+     "right": {
+      "en": "The ripple delay grows with the number of bits; lookahead shortens the chain at the cost of more gates.",
+      "ar": "تأخير المتتابع يزداد مع عدد البتات؛ والاستباق يقصّر السلسلة بثمن بوابات أكثر."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The single-cycle datapath and control unit",
+    "ar": "مسار البيانات ذو الدورة الواحدة ووحدة التحكم"
+   },
+   "idea": [
+    {
+     "en": "Imagine a small factory with a conveyor line. The parts (instruction memory, register file, ALU, data memory) are stations; wires are belts; some stations are skipped for some products. A foreman (the control unit) looks at the order slip and flips switches so each product goes through the right stations. In a single-cycle design every product, long or short, takes one whole shift of equal length, set by the slowest product.",
+     "ar": "تخيّل مصنعًا صغيرًا فيه خط سير. الأجزاء (ذاكرة التعليمات وملف المسجّلات وALU وذاكرة البيانات) محطات، والأسلاك سيور، وتُتخطى بعض المحطات لبعض المنتجات. المشرف (وحدة التحكم) ينظر إلى ورقة الطلب ويقلب مفاتيح ليمر كل منتج بالمحطات الصحيحة. في التصميم ذي الدورة الواحدة (Single-Cycle) يأخذ كل منتج، طويلًا كان أو قصيرًا، وردية كاملة متساوية الطول تحددها أبطأ المنتجات."
+    },
+    {
+     "en": "Mapping: stations are hardware blocks, switches are control signals, the shift is the clock cycle. Every instruction finishes in exactly one cycle, so CPI = 1, but the cycle must be as long as the slowest instruction (lw). The analogy stops at the point that the real control unit is combinational logic that depends only on the opcode, not a person making decisions.",
+     "ar": "التقابل: المحطات كتل عتادية والمفاتيح إشارات تحكم والوردية دورة الساعة. كل تعليمة تنتهي في دورة واحدة تمامًا فيكون CPI = 1، لكن الدورة يجب أن تطول بقدر أبطأ تعليمة (lw). يتوقف التشبيه عند أن وحدة التحكم الحقيقية منطق تركيبي (Combinational) يعتمد على رمز العملية فقط وليست شخصًا يتخذ قرارات."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Main blocks: PC; instruction memory; register file (2 read ports, 1 write port); sign-extend (16 to 32 bits); ALU; data memory; multiplexers (muxes); adders for PC + 4 and the branch target. Instruction steps: fetch at PC; read registers rs and rt; ALU works; access memory if lw or sw; write register if needed; PC becomes PC + 4, or the branch target if the branch is taken (Branch AND Zero). Control signals: RegDst (1: destination is rd; 0: rt), ALUSrc (1: second ALU input is the immediate), MemtoReg (1: write memory data to the register), RegWrite, MemRead, MemWrite, Branch, and ALUOp.",
+     "ar": "الكتل الرئيسية: PC وذاكرة التعليمات وملف المسجّلات (Register File) بمنفذي قراءة ومنفذ كتابة ومُوسِّع الإشارة (Sign-Extend) من 16 إلى 32 بت وALU وذاكرة البيانات والمُحدِّدات (Multiplexers, Muxes) والجامعات لـ PC + 4 ولهدف التفرّع. خطوات التعليمة: الجلب عند PC؛ قراءة المسجّلين rs وrt؛ عمل ALU؛ الوصول للذاكرة إن كانت lw أو sw؛ كتابة المسجّل عند الحاجة؛ ويصبح PC = PC + 4 أو هدف التفرّع إذا تحقق التفرّع (Branch AND Zero). إشارات التحكم: RegDst (1: الوجهة rd؛ 0: rt) وALUSrc (1: المدخل الثاني لـ ALU هو الفوري) وMemtoReg (1: اكتب بيانات الذاكرة في المسجّل) وRegWrite وMemRead وMemWrite وBranch وALUOp."
+    },
+    {
+     "en": "Control table (X = don't care). R-type: RegDst 1, ALUSrc 0, MemtoReg 0, RegWrite 1, MemRead 0, MemWrite 0, Branch 0, ALUOp 10. lw: 0, 1, 1, 1, 1, 0, 0, ALUOp 00. sw: X, 1, X, 0, 0, 1, 0, 00. beq: X, 0, X, 0, 0, 0, 1, 01. ALUOp: 00 means add (address calculation), 01 means subtract (compare), 10 means look at funct. Clock period $=$ the longest instruction path. With separate component delays, lw uses the most blocks, so it sets the clock. Execution time $=\\text{IC}\\times1\\times T_{clk}$. The control unit can be hardwired logic (fast, fixed) or microprogrammed, that is a small stored table of micro-instructions (easier to change, usually slower); RISC machines usually use hardwired control.",
+     "ar": "جدول التحكم (X = لا يهم). صيغة R: RegDst 1 وALUSrc 0 وMemtoReg 0 وRegWrite 1 وMemRead 0 وMemWrite 0 وBranch 0 وALUOp 10. lw: 0 و1 و1 و1 و1 و0 و0 وALUOp 00. sw: X و1 وX و0 و0 و1 و0 و00. beq: X و0 وX و0 و0 و0 و1 و01. ALUOp: القيمة 00 تعني جمعًا (لحساب العنوان) و01 تعني طرحًا (للمقارنة) و10 تعني انظر إلى funct. زمن الدورة $=$ أطول مسار تعليمة. عند معرفة تأخير كل مكوّن، تستخدم lw أكبر عدد من الكتل فهي تحدد الساعة. زمن التنفيذ $=\\text{IC}\\times1\\times T_{clk}$. ويمكن بناء وحدة التحكم كمنطق مُسلَّك ثابت (Hardwired: سريع وغير قابل للتغيير) أو كتحكم مُبرمَج دقيقًا (Microprogrammed) أي جدول مخزَّن صغير من التعليمات الدقيقة (أسهل تعديلًا وأبطأ عادة)؛ وآلات RISC تستخدم عادة التحكم المُسلَّك."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now follow any instruction through the datapath, give the control signals for it, and compute the clock period and speed of a single-cycle design.",
+     "ar": "تستطيع الآن تتبع أي تعليمة عبر مسار البيانات وإعطاء إشارات التحكم لها، وحساب زمن الدورة وسرعة تصميم الدورة الواحدة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Component delays: instruction memory 200 ps, register read 100 ps, ALU 200 ps, data memory 200 ps, register write 100 ps (other delays ignored). Find the time each instruction needs: R-type, lw, sw, beq. Then the clock period of the single-cycle machine and the time for 1000 instructions.",
+      "ar": "تأخيرات المكوّنات: ذاكرة التعليمات 200 ps وقراءة المسجّلات 100 ps وALU 200 ps وذاكرة البيانات 200 ps وكتابة المسجّل 100 ps (نهمل التأخيرات الأخرى). أوجد الزمن الذي تحتاجه كل تعليمة: صيغة R وlw وsw وbeq. ثم زمن الدورة للآلة ذات الدورة الواحدة وزمن 1000 تعليمة."
+     },
+     "steps": [
+      {
+       "en": "R-type: fetch + register read + ALU + register write $=200+100+200+100=600$ ps (no data memory).",
+       "ar": "صيغة R: جلب + قراءة مسجّلات + ALU + كتابة مسجّل $=200+100+200+100=600$ ps (بدون ذاكرة بيانات)."
+      },
+      {
+       "en": "lw: all five $=200+100+200+200+100=800$ ps. sw: no register write: $200+100+200+200=700$ ps. beq: $200+100+200=500$ ps.",
+       "ar": "lw: المكوّنات الخمسة كلها $=200+100+200+200+100=800$ ps. وsw بلا كتابة مسجّل: $200+100+200+200=700$ ps. وbeq: $200+100+200=500$ ps."
+      },
+      {
+       "en": "The clock must fit the slowest: $T_{clk}=800$ ps (1.25 GHz).",
+       "ar": "يجب أن تناسب الساعة الأبطأ: $T_{clk}=800$ ps (أي 1.25 GHz)."
+      },
+      {
+       "en": "Time for 1000 instructions $=1000\\times1\\times800$ ps $=800\\,000$ ps $=800$ ns.",
+       "ar": "زمن 1000 تعليمة $=1000\\times1\\times800$ ps $=800\\,000$ ps $=800$ ns."
+      }
+     ],
+     "ans": {
+      "en": "R 600 ps, lw 800 ps, sw 700 ps, beq 500 ps; clock 800 ps; 1000 instructions take 800 ns.",
+      "ar": "الناتج: R = 600 ps وlw = 800 ps وsw = 700 ps وbeq = 500 ps؛ الساعة 800 ps؛ و1000 تعليمة تستغرق 800 ns."
+     }
+    },
+    {
+     "q": {
+      "en": "For lw t0, 32(s3), list what happens in the datapath and give each control signal. Then say which signals change for add t0, s1, s2.",
+      "ar": "من أجل lw t0, 32(s3) اذكر ما يحدث في مسار البيانات وأعطِ كل إشارة تحكم. ثم بيّن أي الإشارات تتغير في add t0, s1, s2."
+     },
+     "steps": [
+      {
+       "en": "Fetch lw; PC + 4. Read s3 from the register file. Sign-extend 32 to a 32-bit number.",
+       "ar": "جلب lw؛ وPC + 4. قراءة s3 من ملف المسجّلات. توسيع إشارة 32 إلى عدد 32 بت."
+      },
+      {
+       "en": "ALU adds s3 and 32 (ALUSrc = 1, ALUOp = 00 means add) to form the address. Data memory reads it (MemRead = 1).",
+       "ar": "تجمع ALU قيمة s3 مع 32 (ALUSrc = 1 وALUOp = 00 أي جمع) لتكوين العنوان. تقرأ ذاكرة البيانات هذا العنوان (MemRead = 1)."
+      },
+      {
+       "en": "The loaded word goes back to the register file: MemtoReg = 1, RegWrite = 1, RegDst = 0 so the destination is rt = t0. MemWrite = 0 and Branch = 0.",
+       "ar": "تعود الكلمة المحمّلة إلى ملف المسجّلات: MemtoReg = 1 وRegWrite = 1 وRegDst = 0 فالوجهة rt = t0. وMemWrite = 0 وBranch = 0."
+      },
+      {
+       "en": "For add: RegDst = 1 (destination rd), ALUSrc = 0 (second input is a register), MemtoReg = 0 (ALU result), MemRead = 0, ALUOp = 10 (funct decides).",
+       "ar": "في add: RegDst = 1 (الوجهة rd) وALUSrc = 0 (المدخل الثاني مسجّل) وMemtoReg = 0 (نتيجة ALU) وMemRead = 0 وALUOp = 10 (يقرر funct)."
+      }
+     ],
+     "ans": {
+      "en": "lw: RegDst 0, ALUSrc 1, MemtoReg 1, RegWrite 1, MemRead 1, MemWrite 0, Branch 0, ALUOp 00. add changes RegDst, ALUSrc, MemtoReg, MemRead, ALUOp.",
+      "ar": "الناتج: lw: RegDst 0 وALUSrc 1 وMemtoReg 1 وRegWrite 1 وMemRead 1 وMemWrite 0 وBranch 0 وALUOp 00. وتتغير في add الإشارات RegDst وALUSrc وMemtoReg وMemRead وALUOp."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A single-cycle machine runs a short instruction faster than a long one.",
+      "ar": "الآلة ذات الدورة الواحدة تنفّذ التعليمة القصيرة أسرع من الطويلة."
+     },
+     "cause": {
+      "en": "Thinking each instruction uses only the time it needs.",
+      "ar": "الظن أن كل تعليمة تستخدم الزمن الذي تحتاجه فقط."
+     },
+     "right": {
+      "en": "The clock is the same for all, so every instruction takes the period of the slowest one, lw.",
+      "ar": "الساعة واحدة للجميع فتأخذ كل تعليمة زمن الأبطأ وهي lw."
+     }
+    },
+    {
+     "wrong": {
+      "en": "sw writes to a register.",
+      "ar": "التعليمة sw تكتب في مسجّل."
+     },
+     "cause": {
+      "en": "Mixing store and load.",
+      "ar": "الخلط بين التخزين والتحميل."
+     },
+     "right": {
+      "en": "sw writes memory (MemWrite = 1) and RegWrite = 0. lw writes a register.",
+      "ar": "sw تكتب في الذاكرة (MemWrite = 1) وRegWrite = 0. أما lw فتكتب في مسجّل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The branch is taken whenever the Branch signal is 1.",
+      "ar": "يتحقق التفرّع كلما كانت إشارة Branch تساوي 1."
+     },
+     "cause": {
+      "en": "Forgetting the ALU comparison.",
+      "ar": "نسيان نتيجة مقارنة ALU."
+     },
+     "right": {
+      "en": "The PC changes only if Branch AND Zero are both 1, that is, the registers are equal for beq.",
+      "ar": "يتغير PC فقط إذا كانت Branch وZero كلتاهما 1 أي أن المسجّلين متساويان في beq."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Pipelining and hazards",
+    "ar": "خط الأنابيب والمخاطر"
+   },
+   "idea": [
+    {
+     "en": "A laundry has a washer, a dryer and a folding table. If one person waits to finish washing, drying and folding before starting the next load, machines sit idle most of the time. Smart laundries start load 2 in the washer as soon as load 1 moves to the dryer. Each load still takes just as long, but loads finish at a steady rhythm, one per step.",
+     "ar": "في مغسلة ثياب غسالة ومجففة وطاولة طي. إذا انتظر الشخص انتهاء الغسل والتجفيف والطي قبل بدء الحمولة التالية فالأجهزة تبقى عاطلة معظم الوقت. المغاسل الذكية تبدأ الحمولة 2 في الغسالة بمجرد انتقال الحمولة 1 إلى المجففة. تأخذ كل حمولة الزمن نفسه، لكن الحمولات تنتهي بإيقاع ثابت، واحدة في كل خطوة."
+    },
+    {
+     "en": "This is pipelining: the instruction is split into five stages (IF fetch, ID decode and register read, EX execute, MEM memory, WB write back) and a new instruction enters every cycle. The speed gain is throughput, not the time of one instruction. The analogy stops when load 2 needs the clean result of load 1: then it must wait or get it by a shortcut. These conflicts are hazards.",
+     "ar": "هذا هو خط الأنابيب (Pipelining): تُقسم التعليمة إلى خمس مراحل (IF الجلب وID الفك وقراءة المسجّلات وEX التنفيذ وMEM الذاكرة وWB الكتابة الراجعة) وتدخل تعليمة جديدة كل دورة. المكسب في الإنتاجية (Throughput) وليس في زمن التعليمة الواحدة. يتوقف التشبيه عندما تحتاج الحمولة 2 نتيجة الحمولة 1 النظيفة: عندئذ تنتظر أو تأخذها باختصار. هذه التعارضات هي المخاطر (Hazards)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For $k$ stages and $n$ instructions with no stalls, the number of cycles is $k+n-1$. Cycle time $=$ the slowest stage (plus register overhead). Ideal speedup over a non-pipelined design is about $k$ when stages are balanced; in practice less. Pipelined CPI $=1+\\text{stall cycles per instruction}$, and time $=\\text{IC}\\times\\text{CPI}\\times T_{clk}$. Throughput rises; latency of one instruction does not fall.",
+     "ar": "لخط أنابيب بـ $k$ مرحلة و$n$ تعليمة بلا توقفات يكون عدد الدورات $k+n-1$. زمن الدورة $=$ أبطأ مرحلة (مع زمن إضافي للمسجّلات البينية). التسارع المثالي على التصميم بلا خط أنابيب حوالي $k$ عندما تكون المراحل متوازنة؛ وفي الواقع أقل. CPI لخط الأنابيب $=1+$ دورات التوقف لكل تعليمة، والزمن $=\\text{IC}\\times\\text{CPI}\\times T_{clk}$. ترتفع الإنتاجية ولا ينخفض زمن التعليمة الواحدة."
+    },
+    {
+     "en": "Hazards. Structural: two instructions need the same hardware in one cycle (for example one memory for both fetch and data); fix by separate instruction and data caches. Data: an instruction needs a result not yet written; fix by forwarding (bypassing) the ALU result straight to the next EX stage; a lw followed by an instruction that uses its result still needs one stall (load-use hazard); without forwarding the wait is 2 cycles when the register file writes in the first half and reads in the second half of a cycle. Control: a branch changes the PC after the next instructions were fetched; fix by stalling, by predicting (static or dynamic branch prediction) and flushing on a wrong guess, or by a delayed branch (see your course notes).",
+     "ar": "المخاطر. الهيكلية (Structural): تحتاج تعليمتان العتاد نفسه في دورة واحدة (مثل ذاكرة واحدة للجلب والبيانات)؛ والحل ذاكرتا كاش منفصلتان للتعليمات وللبيانات. مخاطر البيانات (Data): تحتاج تعليمة نتيجة لم تُكتب بعد؛ والحل التمرير (Forwarding/Bypassing) أي إرسال نتيجة ALU مباشرة إلى مرحلة EX التالية؛ وتعليمة lw يتبعها استخدام نتيجتها تحتاج توقفًا (Stall) واحدًا حتى مع التمرير (خطر التحميل-الاستخدام Load-Use)؛ وبدون تمرير يكون الانتظار دورتين إذا كان ملف المسجّلات يكتب في النصف الأول من الدورة ويقرأ في الثاني. مخاطر التحكم (Control): يغيّر التفرّع PC بعد جلب التعليمات التالية؛ والحل التوقف أو التنبؤ (Branch Prediction ثابت أو ديناميكي) مع الإفراغ عند الخطأ، أو التفرّع المؤجَّل (انظر ملاحظات مقررك)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now compute pipeline time and speedup, count cycles with stalls, and say which hazard a code sequence has and how to fix it.",
+     "ar": "تستطيع الآن حساب زمن خط الأنابيب وتسارعه، وعدّ الدورات مع التوقفات، وتحديد المخاطرة في تسلسل شيفرة وكيفية حلها."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Single-cycle clock = 800 ps. A 5-stage pipeline has a 200 ps clock. (a) Compare the time for 100 instructions with no stalls, and the speedup. (b) The mix has 25% loads, and 40% of loads are followed by a dependent instruction (1 stall); 20% branches, of which 30% are mispredicted at 2 cycles penalty. Find CPI and the real speedup over single-cycle.",
+      "ar": "ساعة الدورة الواحدة = 800 ps. خط أنابيب بخمس مراحل ساعته 200 ps. (أ) قارن زمن 100 تعليمة بلا توقفات والتسارع. (ب) الخليط فيه 25% تحميل (lw) ويتبع 40% منها تعليمة تعتمد عليها (توقف واحد)؛ و20% تفرّع يُخطأ التنبؤ بـ 30% منها بعقوبة دورتين. أوجد CPI والتسارع الفعلي على الدورة الواحدة."
+     },
+     "steps": [
+      {
+       "en": "(a) Single-cycle: $100\\times800=80\\,000$ ps $=80$ ns. Pipeline: $(5+100-1)=104$ cycles $\\times200=20\\,800$ ps $=20.8$ ns.",
+       "ar": "(أ) الدورة الواحدة: $100\\times800=80\\,000$ ps $=80$ ns. خط الأنابيب: $(5+100-1)=104$ دورة $\\times200=20\\,800$ ps $=20.8$ ns."
+      },
+      {
+       "en": "Speedup $=80/20.8=3.85$. It is below the ideal 4 (the ratio of clock periods, 800/200) because the pipeline needs 4 extra cycles to fill.",
+       "ar": "التسارع $=80/20.8=3.85$ وهو أقل من القيمة المثالية 4 (نسبة زمني الدورة 800/200) لأن الخط يحتاج 4 دورات إضافية ليمتلئ."
+      },
+      {
+       "en": "(b) Load stalls: $0.25\\times0.40\\times1=0.10$. Branch stalls: $0.20\\times0.30\\times2=0.12$. CPI $=1+0.10+0.12=1.22$.",
+       "ar": "(ب) توقفات التحميل: $0.25\\times0.40\\times1=0.10$. توقفات التفرّع: $0.20\\times0.30\\times2=0.12$. CPI $=1+0.10+0.12=1.22$."
+      },
+      {
+       "en": "Time per instruction $=1.22\\times200=244$ ps. Speedup $=800/244=3.28$.",
+       "ar": "الزمن لكل تعليمة $=1.22\\times200=244$ ps. التسارع $=800/244=3.28$."
+      }
+     ],
+     "ans": {
+      "en": "(a) 80 ns vs 20.8 ns, speedup 3.85 (b) CPI = 1.22, speedup about 3.28.",
+      "ar": "الناتج: (أ) 80 ns مقابل 20.8 ns والتسارع 3.85 (ب) CPI = 1.22 والتسارع حوالي 3.28."
+     }
+    },
+    {
+     "q": {
+      "en": "Count the total cycles for this code in a 5-stage pipeline (IF ID EX MEM WB): I1 add t0, s1, s2; I2 sub t3, t0, s4; I3 or t5, t0, s6. (a) No forwarding; the register file writes in the first half and reads in the second half of a cycle. (b) With forwarding. (c) Now the code is I1 lw t0, 0(s0); I2 add t1, t0, t2, with forwarding.",
+      "ar": "احسب إجمالي الدورات لهذه الشيفرة في خط أنابيب بخمس مراحل (IF ID EX MEM WB): I1 add t0, s1, s2؛ I2 sub t3, t0, s4؛ I3 or t5, t0, s6. (أ) بلا تمرير، وملف المسجّلات يكتب في النصف الأول ويقرأ في الثاني من الدورة. (ب) مع التمرير. (ج) الآن الشيفرة I1 lw t0, 0(s0)؛ I2 add t1, t0, t2 مع التمرير."
+     },
+     "steps": [
+      {
+       "en": "Ideal cycles: $5+3-1=7$. I2 and I3 both depend on I1's result t0.",
+       "ar": "الدورات المثالية: $5+3-1=7$. التعليمتان I2 وI3 تعتمدان على نتيجة I1 وهي t0."
+      },
+      {
+       "en": "(a) I1: IF in cycle 1 and WB in cycle 5. I2 can read t0 in its ID only in cycle 5, so it stalls 2 cycles (ID would be 3). I3 is delayed behind it. I2: IF 2, ID 5, EX 6, MEM 7, WB 8. I3: IF 3, ID 6, WB 9. Total 9 cycles.",
+       "ar": "(أ) I1: الجلب في الدورة 1 والكتابة الراجعة في الدورة 5. لا تستطيع I2 قراءة t0 في مرحلة ID إلا في الدورة 5 فتتوقف دورتين (كان ID في الدورة 3). وتتأخر I3 خلفها. I2: IF = 2 وID = 5 وEX = 6 وMEM = 7 وWB = 8. وI3: IF = 3 وID = 6 وWB = 9. المجموع 9 دورات."
+      },
+      {
+       "en": "(b) With forwarding, I1's ALU result at the end of EX goes straight to I2's EX and I3's EX. No stall: 7 cycles.",
+       "ar": "(ب) مع التمرير تذهب نتيجة ALU لـ I1 في نهاية EX مباشرة إلى EX لـ I2 وEX لـ I3. بلا توقف: 7 دورات."
+      },
+      {
+       "en": "(c) Ideal $5+2-1=6$. The loaded value exists only after MEM of lw, but add needs it at the start of its EX, so one bubble is unavoidable: 7 cycles.",
+       "ar": "(ج) المثالي $5+2-1=6$. القيمة المحمّلة لا توجد إلا بعد MEM في lw لكن add تحتاجها في بداية EX فلا بد من فقاعة (Bubble) واحدة: 7 دورات."
+      }
+     ],
+     "ans": {
+      "en": "(a) 9 cycles (b) 7 cycles (c) 7 cycles (one load-use stall).",
+      "ar": "الناتج: (أ) 9 دورات (ب) 7 دورات (ج) 7 دورات (توقف تحميل-استخدام واحد)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Pipelining makes each instruction finish 5 times faster.",
+      "ar": "خط الأنابيب يجعل كل تعليمة تنتهي أسرع 5 مرات."
+     },
+     "cause": {
+      "en": "Confusing latency and throughput.",
+      "ar": "الخلط بين زمن التعليمة والإنتاجية."
+     },
+     "right": {
+      "en": "One instruction takes as long (even a bit longer). More instructions finish per second.",
+      "ar": "تستغرق التعليمة الواحدة الزمن نفسه (وأحيانًا أطول قليلًا). لكن عددًا أكبر من التعليمات ينتهي في الثانية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forwarding removes all data hazards.",
+      "ar": "التمرير يزيل كل مخاطر البيانات."
+     },
+     "cause": {
+      "en": "It works for ALU-to-ALU, so students generalize.",
+      "ar": "ينجح بين ALU وALU فيعمّمه الطلاب."
+     },
+     "right": {
+      "en": "A load followed by a use still needs one stall, because the data arrives after MEM.",
+      "ar": "التحميل الذي يليه استخدام يحتاج توقفًا واحدًا لأن البيانات تصل بعد MEM."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Cycles for $n$ instructions are $5n$ because each takes 5 stages.",
+      "ar": "دورات $n$ تعليمة هي $5n$ لأن كل واحدة تأخذ 5 مراحل."
+     },
+     "cause": {
+      "en": "Forgetting overlap.",
+      "ar": "نسيان التداخل."
+     },
+     "right": {
+      "en": "Use $k+n-1$ plus stalls: the first needs 5 cycles, each later one adds 1.",
+      "ar": "نستخدم $k+n-1$ مع التوقفات: الأولى 5 دورات وكل تالية تضيف 1."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Cache memory: mapping, hit rate, AMAT and write policies",
+    "ar": "الذاكرة الخبيئة (الكاش): التخطيط ونسبة الإصابة وAMAT وسياسات الكتابة"
+   },
+   "idea": [
+    {
+     "en": "You are writing an essay at a desk. The library (big, slow) is across town. Your desk (small, fast) holds the few books you are using right now. If you need a book that is on the desk, you grab it in a second; if not, you make a long trip and bring it, and maybe the books next to it on the shelf too, because you will probably need them next. Almost all of the time you work from the desk, so the library feels as fast as the desk.",
+     "ar": "أنت تكتب مقالًا على مكتبك. المكتبة العامة (كبيرة وبطيئة) في طرف المدينة. مكتبك (صغير وسريع) عليه الكتب القليلة التي تستخدمها الآن. إذا احتجت كتابًا على المكتب تأخذه في ثانية؛ وإذا لم يكن فتقوم برحلة طويلة وتجلبه وربما تجلب معه الكتب المجاورة له على الرف لأنك على الأرجح ستحتاجها بعد قليل. وتعمل غالب الوقت من المكتب فتبدو المكتبة سريعة كالمكتب."
+    },
+    {
+     "en": "The desk is the cache, the library is main memory, a book trip is a cache miss, and bringing neighbouring books is fetching a whole block because of spatial locality (nearby data is used soon). Temporal locality means data used just now is likely to be used again. The analogy stops in one place: the desk has a fixed rule for where each book may sit, and that rule (the mapping) causes conflicts that a free desk would not.",
+     "ar": "المكتب هو الكاش (Cache) والمكتبة هي الذاكرة الرئيسية ورحلة الكتاب هي إخفاق (Miss) وجلب الكتب المجاورة هو جلب كتلة (Block) كاملة بسبب المحلية المكانية (Spatial Locality) أي أن البيانات المجاورة تُستخدم قريبًا. والمحلية الزمنية (Temporal Locality) تعني أن البيانات المستخدمة الآن يُحتمل استخدامها مرة أخرى. يتوقف التشبيه عند أن للمكتب قاعدة ثابتة لمكان جلوس كل كتاب، وهذه القاعدة (التخطيط Mapping) تسبب تعارضات لا تحدث على مكتب حر."
+    }
+   ],
+   "rule": [
+    {
+     "en": "An address splits into tag | index | block offset. Block offset bits $=\\log_2(\\text{block size in bytes})$. Number of blocks $=\\text{cache size}/\\text{block size}$. Direct-mapped: each block has exactly one place; index bits $=\\log_2(\\text{blocks})$. $m$-way set associative: the cache has $\\text{blocks}/m$ sets; index bits $=\\log_2(\\text{sets})$; the block may sit in any of the $m$ ways of its set. Fully associative: one set, no index. Tag bits $=\\text{address bits}-\\text{index}-\\text{offset}$. Each cache line also has a valid bit (and a dirty bit for write-back). Replacement in a set: LRU (least recently used), FIFO or random. A hit needs: valid bit 1 and tag equal. Technology: cache is built from SRAM (fast, costly, no refresh) and main memory from DRAM (slower, cheaper, must be refreshed). The memory hierarchy is registers, cache, main memory, disk: faster levels are smaller and dearer per byte.",
+     "ar": "يتجزأ العنوان إلى وسم | فهرس | إزاحة الكتلة (Tag | Index | Block Offset). بتات الإزاحة $=\\log_2(\\text{حجم الكتلة بالبايت})$. عدد الكتل $=\\text{حجم الكاش}/\\text{حجم الكتلة}$. التخطيط المباشر (Direct-Mapped): لكل كتلة مكان واحد فقط؛ بتات الفهرس $=\\log_2(\\text{عدد الكتل})$. التخطيط المترابط بمجموعات (Set-Associative) بـ $m$ طرق: عدد المجموعات $=\\text{الكتل}/m$؛ بتات الفهرس $=\\log_2(\\text{المجموعات})$؛ وقد تجلس الكتلة في أي طريق من طرق مجموعتها. المترابط الكامل (Fully Associative): مجموعة واحدة بلا فهرس. بتات الوسم $=\\text{بتات العنوان}-\\text{الفهرس}-\\text{الإزاحة}$. وفي كل سطر بت صلاحية (Valid) وبت قذر (Dirty) في الكتابة الراجعة. الاستبدال في المجموعة: LRU (الأقل استخدامًا حديثًا) أو FIFO أو عشوائي. الإصابة (Hit) تتطلب: بت الصلاحية 1 والوسم متطابق. التقنية: يُبنى الكاش من SRAM (سريعة وغالية ولا تحتاج تجديدًا) والذاكرة الرئيسية من DRAM (أبطأ وأرخص وتحتاج تجديدًا دوريًا). والهرم الذاكري: المسجّلات ثم الكاش ثم الذاكرة الرئيسية ثم القرص؛ كلما كان المستوى أسرع كان أصغر وأغلى للبايت."
+    },
+    {
+     "en": "Performance: hit rate $=\\text{hits}/\\text{accesses}$, miss rate $=1-$ hit rate. $\\text{AMAT}=\\text{hit time}+\\text{miss rate}\\times\\text{miss penalty}$. With two levels: $\\text{AMAT}=t_{L1}+m_{L1}\\times(t_{L2}+m_{L2}\\times t_{mem})$, where $m_{L2}$ is the local miss rate of L2. CPU effect: $\\text{CPI}=\\text{CPI}_{base}+\\dfrac{\\text{accesses}}{\\text{instruction}}\\times\\text{miss rate}\\times\\text{miss penalty}$. Miss types: compulsory (first access), capacity (cache too small), conflict (blocks fight for one place). Write policies: write-through (every write goes to memory too, usually with a write buffer) or write-back (write only the cache, set the dirty bit, write the block to memory when it is replaced). On a write miss: write-allocate (bring the block in) or no-write-allocate (write only memory).",
+     "ar": "الأداء: نسبة الإصابة (Hit Rate) $=\\text{الإصابات}/\\text{مرات الوصول}$ ونسبة الإخفاق $=1-$ نسبة الإصابة. زمن الوصول المتوسط للذاكرة $\\text{AMAT}=\\text{زمن الإصابة}+\\text{نسبة الإخفاق}\\times\\text{عقوبة الإخفاق}$ (AMAT: Average Memory Access Time). مع مستويين: $\\text{AMAT}=t_{L1}+m_{L1}\\times(t_{L2}+m_{L2}\\times t_{mem})$ حيث $m_{L2}$ نسبة الإخفاق المحلية لـ L2. الأثر على المعالج: $\\text{CPI}=\\text{CPI}_{base}+\\dfrac{\\text{مرات الوصول}}{\\text{تعليمة}}\\times\\text{نسبة الإخفاق}\\times\\text{عقوبة الإخفاق}$. أنواع الإخفاق: إلزامي (Compulsory) في أول وصول وسعوي (Capacity) لأن الكاش صغير وتعارضي (Conflict) لأن الكتل تتنافس على مكان واحد. سياسات الكتابة: الكتابة المباشرة (Write-Through) تكتب في الذاكرة أيضًا مع كل كتابة وغالبًا مع مخزن كتابة (Write Buffer)؛ والكتابة الراجعة (Write-Back) تكتب في الكاش فقط وتضع بت Dirty وتكتب الكتلة في الذاكرة عند استبدالها. عند إخفاق الكتابة: التخصيص عند الكتابة (Write-Allocate) أي نجلب الكتلة، أو بدون تخصيص (No-Write-Allocate) أي نكتب في الذاكرة فقط."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now split any address for any cache, trace hits and misses, compare mappings, and calculate how much the cache changes the average access time and the CPI.",
+     "ar": "تستطيع الآن تجزئة أي عنوان لأي كاش، وتتبع الإصابات والإخفاقات، والمقارنة بين التخطيطات، وحساب أثر الكاش على زمن الوصول المتوسط وعلى CPI."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 32-bit byte-addressed machine has a 16 KiB direct-mapped cache with 64-byte blocks. (a) Find the offset, index and tag bits. (b) Total storage in bits including valid and tag bits. (c) For address 0x00031A7C give tag, index and offset.",
+      "ar": "حاسب بعناوين 32 بت معنونة بالبايت وكاش مخطط مباشرًا بحجم 16 KiB وكتلة 64 بايت. (أ) أوجد بتات الإزاحة والفهرس والوسم. (ب) إجمالي التخزين بالبت مع بتات الصلاحية والوسم. (ج) للعنوان 0x00031A7C أوجد الوسم والفهرس والإزاحة."
+     },
+     "steps": [
+      {
+       "en": "(a) Offset $=\\log_2 64=6$ bits. Blocks $=16384/64=256$, so index $=8$ bits. Tag $=32-8-6=18$ bits.",
+       "ar": "(أ) الإزاحة $=\\log_2 64=6$ بت. عدد الكتل $=16384/64=256$ فالفهرس $=8$ بت. الوسم $=32-8-6=18$ بت."
+      },
+      {
+       "en": "(b) Per line: 1 valid + 18 tag + 512 data bits $=531$. Total $=256\\times531=135\\,936$ bits (about 16.6 KiB, so the overhead is small).",
+       "ar": "(ب) لكل سطر: 1 صلاحية + 18 وسم + 512 بيانات $=531$. المجموع $=256\\times531=135\\,936$ بت (حوالي 16.6 KiB فالإضافة صغيرة)."
+      },
+      {
+       "en": "(c) 0x00031A7C = 203 388. Offset $=203\\,388\\bmod64=60$. Block number $=\\lfloor203\\,388/64\\rfloor=3177$.",
+       "ar": "(ج) العدد 0x00031A7C = 203 388. الإزاحة $=203\\,388\\bmod64=60$. رقم الكتلة $=\\lfloor203\\,388/64\\rfloor=3177$."
+      },
+      {
+       "en": "Index $=3177\\bmod256=105$; tag $=\\lfloor3177/256\\rfloor=12=0xC$.",
+       "ar": "الفهرس $=3177\\bmod256=105$؛ الوسم $=\\lfloor3177/256\\rfloor=12=0xC$."
+      }
+     ],
+     "ans": {
+      "en": "(a) 6, 8, 18 bits (b) 135 936 bits (c) tag 12 (0xC), index 105, offset 60.",
+      "ar": "الناتج: (أ) 6 و8 و18 بت (ب) 135 936 بت (ج) الوسم 12 (0xC) والفهرس 105 والإزاحة 60."
+     }
+    },
+    {
+     "q": {
+      "en": "A cache has 4 blocks (one word each). The sequence of block addresses is 0, 8, 0, 6, 8. Count the misses for (a) direct-mapped, (b) 2-way set associative with LRU, (c) fully associative with LRU. All start empty.",
+      "ar": "كاش فيه 4 كتل (كلمة لكل كتلة). تسلسل عناوين الكتل: 0 ثم 8 ثم 0 ثم 6 ثم 8. احسب عدد الإخفاقات في (أ) التخطيط المباشر (ب) المترابط بمجموعتين طريقتين مع LRU (ج) المترابط الكامل مع LRU. كلها تبدأ فارغة."
+     },
+     "steps": [
+      {
+       "en": "(a) Index $=\\text{block}\\bmod4$. 0 goes to index 0 (miss); 8 also index 0 (miss, replaces 0); 0 again index 0 (miss); 6 goes to index 2 (miss); 8 index 0 (miss, replaces 0). Misses: 5 of 5.",
+       "ar": "(أ) الفهرس $=\\text{الكتلة}\\bmod4$. الكتلة 0 إلى الفهرس 0 (إخفاق)؛ و8 أيضًا إلى 0 (إخفاق وتستبدل 0)؛ ثم 0 إلى الفهرس 0 (إخفاق)؛ و6 إلى الفهرس 2 (إخفاق)؛ و8 إلى الفهرس 0 (إخفاق وتستبدل 0). الإخفاقات: 5 من 5."
+      },
+      {
+       "en": "(b) 2 sets; set $=\\text{block}\\bmod2$, so 0, 8 and 6 all map to set 0 (2 ways). 0 miss; 8 miss (set: 0, 8); 0 hit; 6 miss, evicts the LRU block 8 (set: 0, 6); 8 miss, evicts LRU block 0. Misses: 4.",
+       "ar": "(ب) مجموعتان؛ المجموعة $=\\text{الكتلة}\\bmod2$ فتذهب 0 و8 و6 كلها إلى المجموعة 0 (طريقان). 0 إخفاق؛ 8 إخفاق (المجموعة: 0 و8)؛ 0 إصابة؛ 6 إخفاق وتُخرج الأقل استخدامًا حديثًا وهي 8 (المجموعة: 0 و6)؛ 8 إخفاق وتُخرج 0. الإخفاقات: 4."
+      },
+      {
+       "en": "(c) One set of 4 ways. 0 miss; 8 miss; 0 hit; 6 miss; 8 hit (still present). Misses: 3 (only the compulsory ones).",
+       "ar": "(ج) مجموعة واحدة بأربعة طرق. 0 إخفاق؛ 8 إخفاق؛ 0 إصابة؛ 6 إخفاق؛ 8 إصابة (ما زالت موجودة). الإخفاقات: 3 (الإلزامية فقط)."
+      },
+      {
+       "en": "More associativity means fewer conflict misses (5, 4, 3), at the price of more comparators and slower hits.",
+       "ar": "كلما زاد الترابط قلّت الإخفاقات التعارضية (5 ثم 4 ثم 3) بثمن مقارنات أكثر وإصابة أبطأ."
+      }
+     ],
+     "ans": {
+      "en": "(a) 5 misses (b) 4 misses (c) 3 misses.",
+      "ar": "الناتج: (أ) 5 إخفاقات (ب) 4 إخفاقات (ج) 3 إخفاقات."
+     }
+    },
+    {
+     "q": {
+      "en": "(a) L1 hit time 1 cycle, miss rate 5%, memory miss penalty 100 cycles. Find AMAT. (b) Add an L2 with hit time 10 cycles and a local miss rate of 20% (the memory penalty stays 100). Find AMAT. (c) Base CPI = 1, with 1.3 memory accesses per instruction (1 fetch + 0.3 data), a miss rate of 2% and a penalty of 100 cycles. Find CPI.",
+      "ar": "(أ) زمن إصابة L1 يساوي دورة واحدة ونسبة الإخفاق 5% وعقوبة الإخفاق إلى الذاكرة 100 دورة. أوجد AMAT. (ب) أضفنا L2 بزمن إصابة 10 دورات ونسبة إخفاق محلية 20% (وعقوبة الذاكرة تبقى 100). أوجد AMAT. (ج) CPI الأساسي = 1 مع 1.3 وصول للذاكرة لكل تعليمة (جلب واحد + 0.3 بيانات) ونسبة إخفاق 2% وعقوبة 100 دورة. أوجد CPI."
+     },
+     "steps": [
+      {
+       "en": "(a) $\\text{AMAT}=1+0.05\\times100=6$ cycles.",
+       "ar": "(أ) $\\text{AMAT}=1+0.05\\times100=6$ دورات."
+      },
+      {
+       "en": "(b) The L1 miss penalty is now $10+0.20\\times100=30$ cycles. $\\text{AMAT}=1+0.05\\times30=2.5$ cycles.",
+       "ar": "(ب) عقوبة إخفاق L1 صارت $10+0.20\\times100=30$ دورة. $\\text{AMAT}=1+0.05\\times30=2.5$ دورة."
+      },
+      {
+       "en": "(c) Stall cycles per instruction $=1.3\\times0.02\\times100=2.6$.",
+       "ar": "(ج) دورات التوقف لكل تعليمة $=1.3\\times0.02\\times100=2.6$."
+      },
+      {
+       "en": "$\\text{CPI}=1+2.6=3.6$. The cache misses make the machine 3.6 times slower than a perfect memory.",
+       "ar": "$\\text{CPI}=1+2.6=3.6$. إخفاقات الكاش تجعل الآلة أبطأ 3.6 مرة من ذاكرة مثالية."
+      }
+     ],
+     "ans": {
+      "en": "(a) 6 cycles (b) 2.5 cycles (c) CPI = 3.6.",
+      "ar": "الناتج: (أ) 6 دورات (ب) 2.5 دورة (ج) CPI = 3.6."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "The index selects the byte inside the block.",
+      "ar": "الفهرس يختار البايت داخل الكتلة."
+     },
+     "cause": {
+      "en": "Mixing the roles of index and offset.",
+      "ar": "الخلط بين دوري الفهرس والإزاحة."
+     },
+     "right": {
+      "en": "The index chooses the set (or line); the offset chooses the byte inside the block; the tag is compared to confirm it is the right block.",
+      "ar": "الفهرس يختار المجموعة (أو السطر)؛ والإزاحة تختار البايت داخل الكتلة؛ والوسم يُقارن للتأكد أنها الكتلة الصحيحة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A hit rate of 95% means AMAT is the hit time.",
+      "ar": "نسبة إصابة 95% تعني أن AMAT يساوي زمن الإصابة."
+     },
+     "cause": {
+      "en": "Ignoring that the 5% misses are very expensive.",
+      "ar": "تجاهل أن الـ 5% إخفاقات مكلفة جدًا."
+     },
+     "right": {
+      "en": "Add $\\text{miss rate}\\times\\text{penalty}$: here $1+0.05\\times100=6$, six times the hit time.",
+      "ar": "نضيف $\\text{نسبة الإخفاق}\\times\\text{العقوبة}$: هنا $1+0.05\\times100=6$ أي ستة أضعاف زمن الإصابة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Write-back is slower than write-through because it does extra work.",
+      "ar": "الكتابة الراجعة أبطأ من المباشرة لأنها تعمل أكثر."
+     },
+     "cause": {
+      "en": "Confusing the dirty bit with extra writes.",
+      "ar": "الخلط بين بت Dirty وكتابات إضافية."
+     },
+     "right": {
+      "en": "Write-back writes memory only when a dirty block is evicted, so it uses less memory traffic. Write-through is simpler and keeps memory current.",
+      "ar": "الراجعة تكتب في الذاكرة فقط عند إخراج كتلة قذرة فتستخدم حركة ذاكرة أقل. والمباشرة أبسط وتُبقي الذاكرة محدَّثة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Virtual memory, page tables and the TLB",
+    "ar": "الذاكرة الافتراضية وجداول الصفحات وذاكرة TLB"
+   },
+   "idea": [
+    {
+     "en": "A hotel guest asks for room 12. The hotel has no fixed link between room 12 in the guest's booking and the real door on a floor: the front desk keeps a register (guest room number, real room number). Every guest feels they have their own room 12, rooms can be moved, and guests cannot enter each other's rooms. If a room is not ready, the desk sends the guest to a storage room to wait, which is slow.",
+     "ar": "ضيف في فندق يطلب الغرفة 12. لا توجد صلة ثابتة بين الغرفة 12 في حجز الضيف والباب الحقيقي في الطابق: موظف الاستقبال يحتفظ بسجل (رقم الغرفة عند الضيف، رقم الغرفة الحقيقي). يشعر كل ضيف أن له غرفة 12 خاصة به، ويمكن نقل الغرف، ولا يستطيع الضيوف دخول غرف بعضهم. وإذا لم تكن الغرفة جاهزة يرسل الموظف الضيف إلى غرفة التخزين لينتظر وهو بطيء."
+    },
+    {
+     "en": "The guest's number is the virtual address, the real door is the physical address, the register is the page table, and the slow storage room is the disk. The hardware that translates is the MMU (memory management unit), and its small fast memory of recent translations is the TLB (translation lookaside buffer). The analogy stops at the unit of mapping: the machine moves fixed-size pages (such as 4 KiB), not single rooms.",
+     "ar": "رقم الضيف هو العنوان الافتراضي (Virtual Address) والباب الحقيقي هو العنوان الفيزيائي (Physical Address) والسجل هو جدول الصفحات (Page Table) وغرفة التخزين البطيئة هي القرص. العتاد الذي يترجم هو MMU (وحدة إدارة الذاكرة) وذاكرته الصغيرة السريعة للترجمات الأخيرة هي TLB (مخزن الترجمة المؤقت). يتوقف التشبيه عند وحدة التخطيط: الآلة تنقل صفحات (Pages) بحجم ثابت (مثل 4 KiB) وليس غرفًا مفردة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "A virtual address splits into virtual page number (VPN) and page offset. Page offset bits $=\\log_2(\\text{page size})$; the offset is unchanged by translation. The page table, indexed by VPN, gives a physical page number (PPN or frame number) plus a valid bit and protection bits. Physical address $=\\text{PPN}\\,\\|\\,\\text{offset}$. Page table entries $=2^{\\text{VPN bits}}$; size $=\\text{entries}\\times\\text{bytes per entry}$. If valid = 0 the access is a page fault: the operating system loads the page from disk (milliseconds) and updates the table. Placement is fully associative in practice and write-back is used, since disk is so slow.",
+     "ar": "ينقسم العنوان الافتراضي إلى رقم الصفحة الافتراضية (Virtual Page Number, VPN) وإزاحة الصفحة (Page Offset). بتات الإزاحة $=\\log_2(\\text{حجم الصفحة})$ والإزاحة لا تتغير بالترجمة. جدول الصفحات المفهرس بـ VPN يعطي رقم الصفحة الفيزيائية (PPN أو رقم الإطار Frame) مع بت صلاحية وبتات حماية. العنوان الفيزيائي $=\\text{PPN}\\,\\|\\,\\text{الإزاحة}$. عدد مدخلات الجدول $=2^{\\text{بتات VPN}}$ وحجمه $=\\text{المدخلات}\\times\\text{بايتات المدخل}$. إذا كانت الصلاحية 0 فهذا خطأ صفحة (Page Fault): ينقل نظام التشغيل الصفحة من القرص (ميلي ثوانٍ) ويحدّث الجدول. والتخطيط عمليًا مترابط كامل والكتابة راجعة لأن القرص بطيء جدًا."
+    },
+    {
+     "en": "The page table lives in memory, so each access would cost two memory accesses (table, then data). The TLB caches recent VPN-to-PPN translations. TLB hit: translation is almost free. TLB miss: read the page table, then continue. Effective access time $=h\\,(t_{TLB}+t_{mem})+(1-h)\\,(t_{TLB}+2\\,t_{mem})$ for a one-level table, where $h$ is the TLB hit rate. Benefits of virtual memory: programs larger than RAM, isolation and protection between processes, simple relocation. Multi-level tables save space when most of the address space is unused. Page-replacement policy details (LRU, clock) belong to the operating-systems course.",
+     "ar": "جدول الصفحات يقع في الذاكرة فيكلف كل وصول وصولين للذاكرة (الجدول ثم البيانات). ذاكرة TLB تخزّن مؤقتًا الترجمات الأخيرة من VPN إلى PPN. إصابة TLB: الترجمة شبه مجانية. إخفاق TLB: نقرأ جدول الصفحات ثم نتابع. زمن الوصول الفعّال $=h\\,(t_{TLB}+t_{mem})+(1-h)\\,(t_{TLB}+2\\,t_{mem})$ لجدول بمستوى واحد حيث $h$ نسبة إصابة TLB. فوائد الذاكرة الافتراضية: برامج أكبر من الذاكرة، وعزل وحماية بين العمليات، وإعادة تموضع بسيطة. الجداول متعددة المستويات توفّر المساحة عندما يكون معظم فضاء العناوين غير مستخدم. وتفاصيل سياسات استبدال الصفحات (LRU والساعة) في مقرر نظم التشغيل."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now translate a virtual address by hand, size a page table, and compute the cost of translation with and without a TLB.",
+     "ar": "تستطيع الآن ترجمة عنوان افتراضي يدويًا، وتحديد حجم جدول صفحات، وحساب كلفة الترجمة مع TLB وبدونها."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 32-bit virtual address space with 4 KiB pages, 4-byte page-table entries and 1 GiB of physical memory. Find (a) offset and VPN bits, (b) page-table size per process, (c) physical page number bits and number of frames.",
+      "ar": "فضاء عناوين افتراضي بعرض 32 بت وصفحات 4 KiB ومدخل جدول الصفحات 4 بايت وذاكرة فيزيائية 1 GiB. أوجد (أ) بتات الإزاحة وVPN (ب) حجم جدول الصفحات لكل عملية (ج) بتات رقم الصفحة الفيزيائية وعدد الإطارات."
+     },
+     "steps": [
+      {
+       "en": "(a) $4\\text{ KiB}=2^{12}$, so offset $=12$ bits and VPN $=32-12=20$ bits.",
+       "ar": "(أ) $4\\text{ KiB}=2^{12}$ فالإزاحة $=12$ بت وVPN $=32-12=20$ بت."
+      },
+      {
+       "en": "(b) Entries $=2^{20}=1\\,048\\,576$. Size $=2^{20}\\times4$ bytes $=4$ MiB.",
+       "ar": "(ب) المدخلات $=2^{20}=1\\,048\\,576$. الحجم $=2^{20}\\times4$ بايت $=4$ MiB."
+      },
+      {
+       "en": "(c) 1 GiB $=2^{30}$ bytes, so a physical address has 30 bits. PPN $=30-12=18$ bits.",
+       "ar": "(ج) 1 GiB $=2^{30}$ بايت فالعنوان الفيزيائي 30 بت. PPN $=30-12=18$ بت."
+      },
+      {
+       "en": "Frames $=2^{18}=262\\,144$. Check: $262\\,144\\times4\\text{ KiB}=1\\text{ GiB}$.",
+       "ar": "عدد الإطارات $=2^{18}=262\\,144$. تحقق: $262\\,144\\times4\\text{ KiB}=1\\text{ GiB}$."
+      }
+     ],
+     "ans": {
+      "en": "(a) 12 and 20 bits (b) 4 MiB (c) 18 bits, 262 144 frames.",
+      "ar": "الناتج: (أ) 12 و20 بت (ب) 4 MiB (ج) 18 بت و262 144 إطارًا."
+     }
+    },
+    {
+     "q": {
+      "en": "With 4 KiB pages, translate virtual address 0x00403A5C. The page table maps VPN 0x403 to PPN 0x1F2. Then compute the effective access time with a TLB: TLB time 1 ns, memory 100 ns, TLB hit rate 98%, one-level page table.",
+      "ar": "بصفحات 4 KiB ترجم العنوان الافتراضي 0x00403A5C. يربط جدول الصفحات الرقم VPN = 0x403 بالرقم PPN = 0x1F2. ثم احسب زمن الوصول الفعّال مع TLB: زمن TLB يساوي 1 ns والذاكرة 100 ns ونسبة إصابة TLB 98% وجدول صفحات بمستوى واحد."
+     },
+     "steps": [
+      {
+       "en": "Offset $=$ the low 12 bits $=$ 3 hex digits $=0xA5C$. VPN $=0x00403A5C\\gg12=0x00403$.",
+       "ar": "الإزاحة $=$ أدنى 12 بت $=$ ثلاثة أرقام سداسية $=0xA5C$. وVPN $=0x00403A5C\\gg12=0x00403$."
+      },
+      {
+       "en": "Page table: VPN 0x403 gives PPN 0x1F2. Physical address $=0x1F2\\,\\|\\,0xA5C=0x001F2A5C$.",
+       "ar": "جدول الصفحات: VPN = 0x403 يعطي PPN = 0x1F2. العنوان الفيزيائي $=0x1F2\\,\\|\\,0xA5C=0x001F2A5C$."
+      },
+      {
+       "en": "Hit: $1+100=101$ ns. Miss: $1+100+100=201$ ns.",
+       "ar": "الإصابة: $1+100=101$ ns. الإخفاق: $1+100+100=201$ ns."
+      },
+      {
+       "en": "EAT $=0.98\\times101+0.02\\times201=98.98+4.02=103.0$ ns, only 3% above the ideal 100 ns.",
+       "ar": "EAT $=0.98\\times101+0.02\\times201=98.98+4.02=103.0$ ns وهو أعلى بـ 3% فقط من المثالي 100 ns."
+      }
+     ],
+     "ans": {
+      "en": "Physical address 0x001F2A5C; EAT = 103.0 ns.",
+      "ar": "الناتج: العنوان الفيزيائي 0x001F2A5C؛ وزمن الوصول الفعّال = 103.0 ns."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Translation changes the page offset.",
+      "ar": "الترجمة تغيّر إزاحة الصفحة."
+     },
+     "cause": {
+      "en": "Treating the whole address as one number to map.",
+      "ar": "معاملة العنوان كله كرقم واحد يُترجم."
+     },
+     "right": {
+      "en": "Only the page number is translated; the offset is copied unchanged.",
+      "ar": "يُترجم رقم الصفحة فقط وتُنسخ الإزاحة كما هي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Virtual memory is the same as the hard disk.",
+      "ar": "الذاكرة الافتراضية هي القرص الصلب نفسه."
+     },
+     "cause": {
+      "en": "The disk holds the pages that do not fit in RAM.",
+      "ar": "القرص يحمل الصفحات التي لا تتسع في الذاكرة."
+     },
+     "right": {
+      "en": "Virtual memory is the illusion of a large private address space made by the page table and OS; the disk is only the backing store.",
+      "ar": "الذاكرة الافتراضية وهم مساحة عناوين كبيرة خاصة تصنعه جداول الصفحات ونظام التشغيل؛ والقرص مجرد مخزن خلفي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A TLB miss is a page fault.",
+      "ar": "إخفاق TLB هو خطأ صفحة."
+     },
+     "cause": {
+      "en": "Both are called misses.",
+      "ar": "كلاهما يسمّى إخفاقًا."
+     },
+     "right": {
+      "en": "A TLB miss costs one extra memory access. A page fault means the page is not in RAM and costs a disk access, millions of times slower.",
+      "ar": "إخفاق TLB يكلف وصولًا إضافيًا للذاكرة. أما خطأ الصفحة فيعني أن الصفحة ليست في الذاكرة ويكلف وصولًا للقرص أبطأ بملايين المرات."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Input/output, buses and interrupts",
+    "ar": "الإدخال والإخراج والنواقل والمقاطعات"
+   },
+   "idea": [
+    {
+     "en": "You are cooking and expecting a parcel. Method 1: walk to the door every minute to look (polling). You never miss it, but you cannot cook. Method 2: the doorbell rings (an interrupt). You cook until it rings, then stop, take the parcel, and return. Method 3: a helper carries a big delivery of boxes inside for you and tells you when all are in (DMA). Only the last two let the cook cook.",
+     "ar": "أنت تطبخ وتنتظر طردًا. الطريقة 1: تمشي إلى الباب كل دقيقة لتنظر (الاستطلاع Polling). لن يفوتك الطرد لكنك لا تستطيع الطبخ. الطريقة 2: يرنّ الجرس (مقاطعة Interrupt). تطبخ إلى أن يرنّ فتتوقف وتأخذ الطرد وتعود. الطريقة 3: يحمل مساعد شحنة كبيرة من الصناديق إلى الداخل نيابة عنك ويخبرك عند اكتمالها (DMA). الأخيرتان فقط تتركان الطبّاخ يطبخ."
+    },
+    {
+     "en": "Polling, interrupt-driven I/O and DMA (direct memory access) are the three ways the CPU handles a device. The bus is the road: a set of wires (address, data, control) shared by CPU, memory and devices. The analogy stops at the cost of ringing: an interrupt costs real cycles (saving the PC and registers), so very frequent small interrupts can be worse than polling.",
+     "ar": "الاستطلاع والإدخال/الإخراج المعتمد على المقاطعة وDMA (الوصول المباشر للذاكرة Direct Memory Access) هي الطرق الثلاث التي يتعامل بها المعالج مع الجهاز. الناقل (Bus) هو الطريق: مجموعة أسلاك (عنوان وبيانات وتحكم) يتشاركها المعالج والذاكرة والأجهزة. يتوقف التشبيه عند كلفة الجرس: المقاطعة تكلف دورات حقيقية (حفظ PC والمسجّلات) فالمقاطعات الصغيرة الكثيرة جدًا قد تكون أسوأ من الاستطلاع."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Devices attach to the CPU through an I/O controller with status, control and data registers. Memory-mapped I/O: device registers have addresses and are accessed with ordinary lw and sw. Port-mapped I/O: separate I/O instructions and address space (as on x86). Polling: the CPU repeatedly reads the status register. Interrupts: the device raises an interrupt request; the CPU finishes the current instruction, saves the PC (and state), jumps through an interrupt vector to the interrupt service routine (ISR), serves the device, restores state and returns. Priorities and masking decide which interrupt is taken first. DMA: the CPU sets up the controller with a memory address, a length and a direction; the controller moves the block over the bus and interrupts once at the end.",
+     "ar": "تتصل الأجهزة بالمعالج عبر متحكم إدخال/إخراج (I/O Controller) له مسجّلات حالة وتحكم وبيانات. الإدخال/الإخراج المخطط في الذاكرة (Memory-Mapped I/O): لمسجّلات الجهاز عناوين وتُستخدم معها lw وsw العاديتان. والمخطط بمنافذ (Port-Mapped): تعليمات ومساحة عناوين خاصة بالإدخال والإخراج (كما في x86). الاستطلاع: يقرأ المعالج مسجّل الحالة مرارًا. المقاطعات: يرفع الجهاز طلب مقاطعة؛ يُنهي المعالج التعليمة الحالية ويحفظ PC (والحالة) ويقفز عبر متجه المقاطعات (Interrupt Vector) إلى إجراء خدمة المقاطعة (ISR) ثم يخدم الجهاز ويستعيد الحالة ويعود. تحدد الأولويات والقناع (Masking) أي مقاطعة تُخدَّم أولًا. وDMA: يهيّئ المعالج المتحكم بعنوان ذاكرة وطول واتجاه؛ فينقل المتحكم الكتلة عبر الناقل ويقاطع مرة واحدة في النهاية."
+    },
+    {
+     "en": "Bus bandwidth (peak) $=\\text{bus width in bytes}\\times\\text{transfers per second}$. Buses are synchronous (shared clock) or asynchronous (handshake); arbitration decides who uses the bus when several want it. Polling overhead fraction $=\\dfrac{\\text{polls per second}\\times\\text{cycles per poll}}{\\text{clock rate}}$. Choose by device: polling for fast, steady devices or tiny systems; interrupts for slow, rare events (keyboard); DMA for large block transfers (disk, network). Current standards for buses and storage change; check your course notes for the ones your course uses.",
+     "ar": "عرض نطاق الناقل (Bandwidth) الأقصى $=\\text{عرض الناقل بالبايت}\\times\\text{عدد النقلات في الثانية}$. النواقل متزامنة (ساعة مشتركة) أو غير متزامنة (مصافحة Handshake)؛ ويقرر التحكيم (Arbitration) من يستخدم الناقل عندما يطلبه أكثر من جهاز. نسبة كلفة الاستطلاع $=\\dfrac{\\text{عدد الاستطلاعات في الثانية}\\times\\text{دورات الاستطلاع}}{\\text{معدل الساعة}}$. الاختيار حسب الجهاز: الاستطلاع للأجهزة السريعة المنتظمة أو الأنظمة الصغيرة؛ والمقاطعات للأحداث البطيئة النادرة (لوحة المفاتيح)؛ وDMA للنقل الكبير (القرص والشبكة). معايير النواقل والتخزين الحالية تتغير؛ راجع ملاحظات مقررك للمعايير التي يستخدمها."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now choose the right I/O method for a device, estimate the CPU cost of each, and describe what happens when an interrupt arrives.",
+     "ar": "تستطيع الآن اختيار طريقة الإدخال والإخراج المناسبة لجهاز، وتقدير كلفة كل منها على المعالج، ووصف ما يحدث عند وصول مقاطعة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A CPU runs at 500 MHz. A disk delivers data at 4 MB/s (take 1 MB = $10^{6}$ bytes) in 16-byte chunks. Each poll costs 400 cycles. (a) What fraction of the CPU does polling use? (b) A 64-bit bus carries one transfer per cycle at 100 MHz. What is its peak bandwidth?",
+      "ar": "معالج بسرعة 500 MHz. قرص يسلّم البيانات بمعدل 4 MB/s (نعدّ 1 MB = $10^{6}$ بايت) في كتل من 16 بايت. كل استطلاع يكلف 400 دورة. (أ) ما نسبة المعالج التي يستهلكها الاستطلاع؟ (ب) ناقل 64 بت ينقل نقلة واحدة في كل دورة عند 100 MHz. ما أقصى عرض نطاق له؟"
+     },
+     "steps": [
+      {
+       "en": "(a) Polls per second $=4\\times10^{6}/16=250\\,000$.",
+       "ar": "(أ) عدد الاستطلاعات في الثانية $=4\\times10^{6}/16=250\\,000$."
+      },
+      {
+       "en": "Cycles per second spent polling $=250\\,000\\times400=10^{8}$.",
+       "ar": "الدورات المستهلكة في الثانية $=250\\,000\\times400=10^{8}$."
+      },
+      {
+       "en": "Fraction $=10^{8}/(500\\times10^{6})=0.20=20\\%$ of the CPU.",
+       "ar": "النسبة $=10^{8}/(500\\times10^{6})=0.20=20\\%$ من المعالج."
+      },
+      {
+       "en": "(b) Width $=64/8=8$ bytes. Bandwidth $=8\\times100\\times10^{6}=800\\times10^{6}$ B/s $=800$ MB/s.",
+       "ar": "(ب) العرض $=64/8=8$ بايت. عرض النطاق $=8\\times100\\times10^{6}=800\\times10^{6}$ B/s $=800$ MB/s."
+      }
+     ],
+     "ans": {
+      "en": "(a) 20% of the CPU (b) 800 MB/s.",
+      "ar": "الناتج: (أ) 20% من المعالج (ب) 800 MB/s."
+     }
+    },
+    {
+     "q": {
+      "en": "Transfer a 4 KiB block from a disk, with 4-byte words, on a 1 GHz CPU. Interrupt-driven: one interrupt per word, 500 cycles each. DMA: 1000 cycles to set up and 500 cycles for the final interrupt. Compare the CPU cycles and time.",
+      "ar": "نقل كتلة 4 KiB من قرص، بكلمات 4 بايت، على معالج 1 GHz. بالمقاطعة: مقاطعة لكل كلمة وكلفتها 500 دورة. بـ DMA: 1000 دورة للتهيئة و500 دورة للمقاطعة الأخيرة. قارن دورات المعالج والزمن."
+     },
+     "steps": [
+      {
+       "en": "Words $=4096/4=1024$.",
+       "ar": "عدد الكلمات $=4096/4=1024$."
+      },
+      {
+       "en": "Interrupt-driven: $1024\\times500=512\\,000$ cycles $=512\\ \\mu$s at 1 GHz.",
+       "ar": "بالمقاطعة: $1024\\times500=512\\,000$ دورة $=512\\ \\mu$s عند 1 GHz."
+      },
+      {
+       "en": "DMA: $1000+500=1500$ cycles $=1.5\\ \\mu$s.",
+       "ar": "بـ DMA: $1000+500=1500$ دورة $=1.5\\ \\mu$s."
+      },
+      {
+       "en": "Ratio $=512\\,000/1500\\approx341$. DMA needs about 341 times fewer CPU cycles here.",
+       "ar": "النسبة $=512\\,000/1500\\approx341$. يحتاج DMA إلى دورات معالج أقل بحوالي 341 مرة هنا."
+      }
+     ],
+     "ans": {
+      "en": "512 000 cycles (512 microseconds) vs 1500 cycles (1.5 microseconds); DMA is about 341 times cheaper for the CPU.",
+      "ar": "الناتج: 512 000 دورة (512 ميكروثانية) مقابل 1500 دورة (1.5 ميكروثانية)؛ وDMA أرخص على المعالج بحوالي 341 مرة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "With DMA the CPU is not involved at all.",
+      "ar": "مع DMA لا يشارك المعالج إطلاقًا."
+     },
+     "cause": {
+      "en": "Hearing \"direct\" memory access.",
+      "ar": "فهم كلمة \"مباشر\" في الاسم."
+     },
+     "right": {
+      "en": "The CPU sets up the transfer and handles the completion interrupt; only the data movement is done without it.",
+      "ar": "المعالج يهيّئ النقل ويعالج مقاطعة الاكتمال؛ ولا يُنجز بدونه إلا حركة البيانات."
+     }
+    },
+    {
+     "wrong": {
+      "en": "An interrupt can stop an instruction half-way and the CPU resumes from the middle.",
+      "ar": "المقاطعة توقف التعليمة في منتصفها ويكمل المعالج من المنتصف."
+     },
+     "cause": {
+      "en": "Imagining the interrupt as instantaneous.",
+      "ar": "تخيّل المقاطعة لحظية."
+     },
+     "right": {
+      "en": "The CPU normally finishes the current instruction, saves the PC, runs the ISR and resumes with the next instruction.",
+      "ar": "المعالج عادة يُنهي التعليمة الحالية ويحفظ PC وينفّذ ISR ثم يتابع بالتعليمة التالية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Peak bus bandwidth is the clock rate.",
+      "ar": "عرض نطاق الناقل الأقصى هو معدل الساعة."
+     },
+     "cause": {
+      "en": "Forgetting the width.",
+      "ar": "نسيان العرض."
+     },
+     "right": {
+      "en": "Multiply by the bytes moved per transfer: width in bytes times transfers per second.",
+      "ar": "نضرب في البايتات المنقولة في كل نقلة: العرض بالبايت × عدد النقلات في الثانية."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Parallel processors: Flynn's taxonomy and multicore",
+    "ar": "المعالجات المتوازية: تصنيف فلين وتعدد الأنوية"
+   },
+   "idea": [
+    {
+     "en": "One cashier serves a long queue slowly. Open three more registers and four customers are served at once. But if everyone must pass through one security gate first, the gate limits the whole store, and if two cashiers need the same price list at once they have to coordinate. More workers help only the part of the job that can be shared.",
+     "ar": "أمين صندوق واحد يخدم طابورًا طويلًا ببطء. إذا فتحنا ثلاثة صناديق أخرى يُخدم أربعة زبائن معًا. لكن إذا كان على الجميع المرور أولًا عبر بوابة أمن واحدة فإن البوابة تحد المتجر كله، وإذا احتاج أمينان إلى قائمة الأسعار نفسها في وقت واحد فعليهما التنسيق. العمال الإضافيون يفيدون فقط الجزء من العمل الذي يمكن اقتسامه."
+    },
+    {
+     "en": "Each cashier is a core, the long queue is the workload, the security gate is the serial part (Amdahl), and the shared price list is shared memory that needs cache coherence and locks. The analogy stops at one point: processors can also work in lockstep, like several cashiers scanning the same item type together, which is the SIMD idea.",
+     "ar": "كل أمين صندوق نواة (Core) والطابور الطويل هو الحمل والبوابة هي الجزء التسلسلي (أمدال) وقائمة الأسعار المشتركة هي ذاكرة مشتركة تحتاج اتساق الكاش (Cache Coherence) وأقفالًا. يتوقف التشبيه عند أن المعالجات قد تعمل أيضًا بتزامن تام كعدة أمناء يمسحون الصنف نفسه معًا وهذه فكرة SIMD."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Flynn's taxonomy by instruction streams and data streams: SISD (one instruction stream, one data stream: a classic single core), SIMD (one instruction on many data items: vector units, GPUs), MISD (many instructions on one data stream: rare), MIMD (many independent instruction streams on many data: multicore and clusters). Levels of parallelism: instruction-level (pipelining, superscalar issue of several instructions per cycle), data-level (SIMD, vectors), thread-level (multithreading, multicore). Multicore chips arrived because clock rate stopped rising (power and heat limits) while transistor counts kept growing.",
+     "ar": "تصنيف فلين (Flynn's Taxonomy) حسب تيارات التعليمات وتيارات البيانات: SISD (تيار تعليمات واحد وتيار بيانات واحد: النواة الواحدة التقليدية) وSIMD (تعليمة واحدة على بيانات كثيرة: وحدات المتجهات ومعالجات الرسوميات GPU) وMISD (تعليمات كثيرة على تيار بيانات واحد: نادر) وMIMD (تيارات تعليمات مستقلة كثيرة على بيانات كثيرة: تعدد الأنوية والعناقيد). مستويات التوازي: على مستوى التعليمة (Instruction-Level: خط الأنابيب وإصدار عدة تعليمات في الدورة Superscalar) وعلى مستوى البيانات (SIMD والمتجهات) وعلى مستوى الخيوط (Thread-Level: تعدد الخيوط وتعدد الأنوية). ظهرت الرقاقات متعددة الأنوية لأن معدل الساعة توقف عن الارتفاع (حدود القدرة والحرارة) بينما استمر عدد الترانزستورات في الزيادة."
+    },
+    {
+     "en": "Memory organization: shared memory (all cores see one address space; needs cache coherence so each core sees the latest value, and synchronization with locks or atomic operations) versus message passing (each node has private memory and sends messages, as in clusters). Amdahl for $p$ processors with parallel fraction $F$: $S=\\dfrac{1}{(1-F)+F/p}$, at most $1/(1-F)$. Real speedup is lower because of load imbalance, communication and synchronization. Strong scaling keeps the problem size fixed; weak scaling grows it with the number of processors.",
+     "ar": "تنظيم الذاكرة: الذاكرة المشتركة (Shared Memory) حيث ترى كل النوى فضاء عناوين واحدًا وتحتاج اتساق الكاش ليرى كل نواة آخر قيمة، ومزامنة بالأقفال (Locks) أو العمليات الذرية؛ مقابل تمرير الرسائل (Message Passing) حيث لكل عقدة ذاكرة خاصة وترسل رسائل كما في العناقيد. قانون أمدال لـ $p$ معالجًا ونسبة موازية $F$: $S=\\dfrac{1}{(1-F)+F/p}$ وأقصاه $1/(1-F)$. التسارع الحقيقي أقل بسبب عدم توازن الحمل والاتصال والمزامنة. التوسع القوي (Strong Scaling) يبقي حجم المسألة ثابتًا؛ والتوسع الضعيف (Weak Scaling) يكبّره مع عدد المعالجات."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now classify a machine by Flynn's taxonomy, explain why extra cores cannot give unlimited speedup, and say what coherence and synchronization are for.",
+     "ar": "تستطيع الآن تصنيف آلة حسب فلين، وتفسير لماذا لا تعطي النوى الإضافية تسارعًا غير محدود، وبيان فائدة الاتساق والمزامنة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "90% of a program's run time can be parallelized perfectly. Find the speedup on (a) 8 cores, (b) 16 cores, (c) the limit with unlimited cores. (d) How many cores are needed to reach a speedup of 5?",
+      "ar": "يمكن توزيع 90% من زمن تشغيل برنامج على المعالجات بشكل مثالي. أوجد التسارع على (أ) 8 أنوية (ب) 16 نواة (ج) النهاية بعدد أنوية غير محدود. (د) كم نواة تلزم لبلوغ تسارع 5؟"
+     },
+     "steps": [
+      {
+       "en": "(a) $S=1/(0.1+0.9/8)=1/(0.1+0.1125)=1/0.2125=4.71$.",
+       "ar": "(أ) $S=1/(0.1+0.9/8)=1/(0.1+0.1125)=1/0.2125=4.71$."
+      },
+      {
+       "en": "(b) $S=1/(0.1+0.9/16)=1/(0.1+0.05625)=1/0.15625=6.4$.",
+       "ar": "(ب) $S=1/(0.1+0.9/16)=1/(0.1+0.05625)=1/0.15625=6.4$."
+      },
+      {
+       "en": "(c) Limit $=1/0.1=10$. Doubling from 8 to 16 cores gained only 1.36 times.",
+       "ar": "(ج) النهاية $=1/0.1=10$. مضاعفة الأنوية من 8 إلى 16 أعطت 1.36 مرة فقط."
+      },
+      {
+       "en": "(d) $5=1/(0.1+0.9/p)$ gives $0.1+0.9/p=0.2$, so $0.9/p=0.1$ and $p=9$ cores.",
+       "ar": "(د) $5=1/(0.1+0.9/p)$ تعطي $0.1+0.9/p=0.2$ إذن $0.9/p=0.1$ و$p=9$ أنوية."
+      }
+     ],
+     "ans": {
+      "en": "(a) 4.71 (b) 6.4 (c) 10 (d) 9 cores.",
+      "ar": "الناتج: (أ) 4.71 (ب) 6.4 (ج) 10 (د) 9 أنوية."
+     }
+    },
+    {
+     "q": {
+      "en": "Classify with Flynn: (a) one core running one program on one array, (b) a vector instruction adding 4 pairs of floats at once, (c) 8 cores each running its own thread, (d) a GPU running the same operation on thousands of pixels. Then, a vector add of 1000 elements on a unit with 4 lanes needs how many vector operations, and what is the ideal speedup over scalar?",
+      "ar": "صنّف حسب فلين: (أ) نواة واحدة تشغّل برنامجًا واحدًا على مصفوفة واحدة (ب) تعليمة متجهية تجمع 4 أزواج من الأعداد العشرية معًا (ج) 8 أنوية تشغّل كل منها خيطها الخاص (د) معالج رسوميات ينفّذ العملية نفسها على آلاف البكسلات. ثم: جمع متجهي لـ 1000 عنصر على وحدة ذات 4 مسارات يحتاج كم عملية متجهية، وما التسارع المثالي على الأسلوب القياسي؟"
+     },
+     "steps": [
+      {
+       "en": "(a) SISD: one instruction stream, one data stream.",
+       "ar": "(أ) SISD: تيار تعليمات واحد وتيار بيانات واحد."
+      },
+      {
+       "en": "(b) and (d) are SIMD: one instruction applies to many data items.",
+       "ar": "(ب) و(د) من نوع SIMD: تعليمة واحدة تُطبَّق على بيانات كثيرة."
+      },
+      {
+       "en": "(c) MIMD: independent instruction streams on different data.",
+       "ar": "(ج) MIMD: تيارات تعليمات مستقلة على بيانات مختلفة."
+      },
+      {
+       "en": "Vector add: $1000/4=250$ vector operations versus 1000 scalar adds, an ideal speedup of $1000/250=4$ (the lane count).",
+       "ar": "الجمع المتجهي: $1000/4=250$ عملية متجهية مقابل 1000 جمع قياسي والتسارع المثالي $1000/250=4$ (عدد المسارات)."
+      }
+     ],
+     "ans": {
+      "en": "(a) SISD (b) SIMD (c) MIMD (d) SIMD; 250 vector operations, ideal speedup 4.",
+      "ar": "الناتج: (أ) SISD (ب) SIMD (ج) MIMD (د) SIMD؛ و250 عملية متجهية والتسارع المثالي 4."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Doubling the cores doubles the speed.",
+      "ar": "مضاعفة الأنوية تضاعف السرعة."
+     },
+     "cause": {
+      "en": "Ignoring the serial part and overheads.",
+      "ar": "تجاهل الجزء التسلسلي والكلف الإضافية."
+     },
+     "right": {
+      "en": "Amdahl's law: the serial fraction limits the gain. With 10% serial, even infinite cores give at most 10.",
+      "ar": "قانون أمدال: الجزء التسلسلي يحدّ المكسب. مع 10% تسلسلي لا تعطي أنوية لا نهائية أكثر من 10."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Multicore means each core has its own separate memory and no sharing issues.",
+      "ar": "تعدد الأنوية يعني أن لكل نواة ذاكرة منفصلة بلا مشاكل مشاركة."
+     },
+     "cause": {
+      "en": "Mixing shared-memory multicore with message-passing clusters.",
+      "ar": "الخلط بين متعدد الأنوية ذي الذاكرة المشتركة والعناقيد بتمرير الرسائل."
+     },
+     "right": {
+      "en": "A typical multicore chip shares memory; each core has private caches, so coherence is needed.",
+      "ar": "الرقاقة متعددة الأنوية المعتادة تتشارك الذاكرة ولكل نواة كاش خاص فيلزم الاتساق."
+     }
+    },
+    {
+     "wrong": {
+      "en": "SIMD and MIMD are the same, both use many processors.",
+      "ar": "SIMD وMIMD متماثلان، كلاهما يستخدم معالجات كثيرة."
+     },
+     "cause": {
+      "en": "Looking only at the number of units.",
+      "ar": "النظر إلى عدد الوحدات فقط."
+     },
+     "right": {
+      "en": "SIMD: one instruction stream drives all lanes in lockstep. MIMD: each core fetches and runs its own instructions.",
+      "ar": "SIMD: تيار تعليمات واحد يقود كل المسارات بتزامن. MIMD: كل نواة تجلب تعليماتها وتنفّذها بنفسها."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "A byte-addressable computer has 32-bit addresses. What is the largest memory it can address, in bytes and in GiB?",
+    "ar": "حاسب معنون بالبايت وعرض عنوانه 32 بت. ما أكبر ذاكرة يستطيع عنونتها بالبايت وبـ GiB؟"
+   },
+   "ans": {
+    "en": "$2^{32}=4\\,294\\,967\\,296$ bytes $=4$ GiB.",
+    "ar": "الناتج: $2^{32}=4\\,294\\,967\\,296$ بايت $=4$ GiB."
+   },
+   "sol": [
+    {
+     "en": "32 address bits give $2^{32}$ different addresses, one byte each.",
+     "ar": "32 بت عنوان تعطي $2^{32}$ عنوانًا مختلفًا، بايت لكل عنوان."
+    },
+    {
+     "en": "$2^{32}=2^{2}\\times2^{30}=4$ GiB because $2^{30}$ bytes is 1 GiB.",
+     "ar": "$2^{32}=2^{2}\\times2^{30}=4$ GiB لأن $2^{30}$ بايت تساوي 1 GiB."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "A program has $1.2\\times10^{9}$ instructions, average CPI 2, on a 2 GHz clock. Find the CPU time.",
+    "ar": "برنامج فيه $1.2\\times10^{9}$ تعليمة ومتوسط CPI = 2 على ساعة 2 GHz. أوجد زمن المعالج."
+   },
+   "ans": {
+    "en": "1.2 s.",
+    "ar": "الناتج: 1.2 ثانية."
+   },
+   "sol": [
+    {
+     "en": "Cycles $=1.2\\times10^{9}\\times2=2.4\\times10^{9}$.",
+     "ar": "الدورات $=1.2\\times10^{9}\\times2=2.4\\times10^{9}$."
+    },
+    {
+     "en": "Time $=2.4\\times10^{9}/(2\\times10^{9})=1.2$ s.",
+     "ar": "الزمن $=2.4\\times10^{9}/(2\\times10^{9})=1.2$ ثانية."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "Write $-20$ in 8-bit two's complement, in binary and hex.",
+    "ar": "اكتب $-20$ بالمتمم الثنائي في 8 بت، ثنائيًا وسداسيًا عشريًا."
+   },
+   "ans": {
+    "en": "11101100 = 0xEC.",
+    "ar": "الناتج: 11101100 = 0xEC."
+   },
+   "sol": [
+    {
+     "en": "$20=00010100$.",
+     "ar": "العدد $20=00010100$."
+    },
+    {
+     "en": "Invert: 11101011. Add 1: 11101100. Hex: E and C. Check: $256-20=236=0xEC$.",
+     "ar": "نقلب: 11101011. نضيف 1: 11101100. سداسي عشري: E وC. تحقق: $256-20=236=0xEC$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "Encode addi t0, s0, -1 as a 32-bit word in hex (addi opcode 8; t0 = 8, s0 = 16).",
+    "ar": "رمّز addi t0, s0, -1 ككلمة 32 بت بالسداسي عشري (رمز addi هو 8؛ وt0 = 8 وs0 = 16)."
+   },
+   "ans": {
+    "en": "0x2208FFFF.",
+    "ar": "الناتج: 0x2208FFFF."
+   },
+   "sol": [
+    {
+     "en": "I-type: op = 8, rs = 16 (s0), rt = 8 (t0), imm = $-1$ = 1111111111111111.",
+     "ar": "صيغة I: op = 8 وrs = 16 (s0) وrt = 8 (t0) وimm = $-1$ = 1111111111111111."
+    },
+    {
+     "en": "Binary: 001000 10000 01000 1111111111111111 = 0010 0010 0000 1000 1111 1111 1111 1111 = 0x2208FFFF.",
+     "ar": "ثنائيًا: 001000 10000 01000 1111111111111111 = 0010 0010 0000 1000 1111 1111 1111 1111 = 0x2208FFFF."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "The array base address is in s0. Write assembly for A[8] = A[7] + 1 (4-byte elements).",
+    "ar": "عنوان أساس المصفوفة في s0. اكتب التجميع لـ A[8] = A[7] + 1 (عناصر 4 بايت)."
+   },
+   "ans": {
+    "en": "lw t0, 28(s0); addi t0, t0, 1; sw t0, 32(s0).",
+    "ar": "الناتج: lw t0, 28(s0) ثم addi t0, t0, 1 ثم sw t0, 32(s0)."
+   },
+   "sol": [
+    {
+     "en": "Offsets: $4\\times7=28$ and $4\\times8=32$.",
+     "ar": "الإزاحتان: $4\\times7=28$ و$4\\times8=32$."
+    },
+    {
+     "en": "Load A[7], add the constant 1 with addi, then store into A[8].",
+     "ar": "نحمّل A[7] ثم نضيف الثابت 1 بـ addi ثم نخزّن في A[8]."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 5,
+   "q": {
+    "en": "Add the 4-bit two's complement numbers 0101 and 0100. Give the result and say if signed overflow occurs.",
+    "ar": "اجمع العددين 0101 و0100 بالمتمم الثنائي بعرض 4 بت. أعطِ النتيجة وبيّن هل يحدث فيض."
+   },
+   "ans": {
+    "en": "1001; overflow (5 + 4 = 9 does not fit; 1001 reads as -7).",
+    "ar": "الناتج: 1001 مع فيض (5 + 4 = 9 لا تتسع؛ و1001 تُقرأ -7)."
+   },
+   "sol": [
+    {
+     "en": "Bit 2: 1 + 1 = 0 with carry 1 into the sign bit. Sign bit: 0 + 0 + 1 = 1, carry out 0.",
+     "ar": "البت 2: 1 + 1 = 0 مع حمل 1 إلى بت الإشارة. بت الإشارة: 0 + 0 + 1 = 1 والحمل الخارج 0."
+    },
+    {
+     "en": "Carry in (1) XOR carry out (0) = 1, so overflow. Also two positives gave a negative-looking result.",
+     "ar": "الحمل الداخل (1) XOR الخارج (0) = 1 إذن فيض. كما أن عددين موجبين أعطيا نتيجة تبدو سالبة."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "In the single-cycle machine of the worked example, the data memory is made faster: 150 ps instead of 200 ps (others as before: instruction memory 200, register read 100, ALU 200, register write 100). Find the new clock period, the time for 1000 instructions and the speedup over the old design.",
+    "ar": "في آلة الدورة الواحدة بالمثال المحلول جُعلت ذاكرة البيانات أسرع: 150 ps بدلًا من 200 ps (والباقي كما كان: ذاكرة التعليمات 200 وقراءة المسجّلات 100 وALU 200 وكتابة المسجّل 100). أوجد زمن الدورة الجديد وزمن 1000 تعليمة والتسارع على التصميم القديم."
+   },
+   "ans": {
+    "en": "Clock 750 ps; 750 ns for 1000 instructions; speedup 800/750 = 1.067.",
+    "ar": "الناتج: الدورة 750 ps؛ و750 ns لـ 1000 تعليمة؛ والتسارع 800/750 = 1.067."
+   },
+   "sol": [
+    {
+     "en": "lw $=200+100+200+150+100=750$ ps; sw $=650$ ps; R-type $=600$ ps; beq $=500$ ps.",
+     "ar": "lw $=200+100+200+150+100=750$ ps؛ وsw $=650$ ps؛ وصيغة R $=600$ ps؛ وbeq $=500$ ps."
+    },
+    {
+     "en": "The clock is the longest, lw: 750 ps. Time $=1000\\times750$ ps $=750$ ns.",
+     "ar": "الساعة هي الأطول وهي lw: 750 ps. الزمن $=1000\\times750$ ps $=750$ ns."
+    },
+    {
+     "en": "Speedup $=800/750=1.067$, only 6.7% because only lw and sw use data memory and the other blocks did not change.",
+     "ar": "التسارع $=800/750=1.067$ أي 6.7% فقط لأن lw وsw وحدهما تستخدمان ذاكرة البيانات والكتل الأخرى لم تتغير."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "A 5-stage pipeline has a 200 ps clock. How long do 1000 instructions take with no stalls? Compare with a single-cycle machine at 800 ps per instruction.",
+    "ar": "خط أنابيب بخمس مراحل وساعته 200 ps. كم يستغرق تنفيذ 1000 تعليمة بلا توقفات؟ قارنه بآلة الدورة الواحدة بزمن 800 ps للتعليمة."
+   },
+   "ans": {
+    "en": "1004 cycles = 200.8 ns vs 800 ns; speedup about 3.98.",
+    "ar": "الناتج: 1004 دورات = 200.8 ns مقابل 800 ns؛ والتسارع حوالي 3.98."
+   },
+   "sol": [
+    {
+     "en": "Cycles $=5+1000-1=1004$.",
+     "ar": "الدورات $=5+1000-1=1004$."
+    },
+    {
+     "en": "Time $=1004\\times200$ ps $=200\\,800$ ps $=200.8$ ns. Single-cycle: $1000\\times800$ ps $=800$ ns.",
+     "ar": "الزمن $=1004\\times200$ ps $=200\\,800$ ps $=200.8$ ns. والدورة الواحدة: $1000\\times800$ ps $=800$ ns."
+    },
+    {
+     "en": "Speedup $=800/200.8=3.98$, close to 4 (the ratio of clock periods).",
+     "ar": "التسارع $=800/200.8=3.98$ قريب من 4 (نسبة زمني الدورة)."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "A 32-bit address, byte-addressed cache of 32 KiB with 32-byte blocks. Find offset, index and tag bits for (a) direct-mapped, (b) 4-way set associative.",
+    "ar": "كاش بعناوين 32 بت معنونة بالبايت وحجمه 32 KiB وكتلته 32 بايت. أوجد بتات الإزاحة والفهرس والوسم في (أ) التخطيط المباشر (ب) المترابط بأربعة طرق."
+   },
+   "ans": {
+    "en": "(a) 5, 10, 17 (b) 5, 8, 19.",
+    "ar": "الناتج: (أ) 5 و10 و17 (ب) 5 و8 و19."
+   },
+   "sol": [
+    {
+     "en": "Offset $=\\log_2 32=5$. Blocks $=32768/32=1024$.",
+     "ar": "الإزاحة $=\\log_2 32=5$. عدد الكتل $=32768/32=1024$."
+    },
+    {
+     "en": "(a) Index $=\\log_2 1024=10$; tag $=32-10-5=17$.",
+     "ar": "(أ) الفهرس $=\\log_2 1024=10$؛ والوسم $=32-10-5=17$."
+    },
+    {
+     "en": "(b) Sets $=1024/4=256$; index $=8$; tag $=32-8-5=19$.",
+     "ar": "(ب) المجموعات $=1024/4=256$؛ والفهرس $=8$؛ والوسم $=32-8-5=19$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "Pages are 4 KiB. Virtual address 0x0000B7E4 is on a page whose table entry gives frame number 0x2C. Find the physical address.",
+    "ar": "الصفحات 4 KiB. العنوان الافتراضي 0x0000B7E4 يقع في صفحة يعطي مدخلها رقم الإطار 0x2C. أوجد العنوان الفيزيائي."
+   },
+   "ans": {
+    "en": "0x0002C7E4.",
+    "ar": "الناتج: 0x0002C7E4."
+   },
+   "sol": [
+    {
+     "en": "Offset $=$ low 12 bits $=0x7E4$. VPN $=0x0000B7E4\\gg12=0xB$.",
+     "ar": "الإزاحة $=$ أدنى 12 بت $=0x7E4$. وVPN $=0x0000B7E4\\gg12=0xB$."
+    },
+    {
+     "en": "Physical address $=0x2C\\,\\|\\,0x7E4=0x2C7E4=0x0002C7E4$.",
+     "ar": "العنوان الفيزيائي $=0x2C\\,\\|\\,0x7E4=0x2C7E4=0x0002C7E4$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "A 32-bit bus runs at 200 MHz and each transfer takes 2 clock cycles. What is its peak bandwidth?",
+    "ar": "ناقل 32 بت يعمل عند 200 MHz وتأخذ كل نقلة دورتي ساعة. ما أقصى عرض نطاق له؟"
+   },
+   "ans": {
+    "en": "400 MB/s.",
+    "ar": "الناتج: 400 MB/s."
+   },
+   "sol": [
+    {
+     "en": "Transfers per second $=200\\times10^{6}/2=100\\times10^{6}$.",
+     "ar": "عدد النقلات في الثانية $=200\\times10^{6}/2=100\\times10^{6}$."
+    },
+    {
+     "en": "Width $=4$ bytes. Bandwidth $=4\\times100\\times10^{6}=400$ MB/s.",
+     "ar": "العرض $=4$ بايت. عرض النطاق $=4\\times100\\times10^{6}=400$ MB/s."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "95% of a program is perfectly parallel. Find the speedup on 20 cores and the upper limit. Is a GPU running one operation on many pixels SIMD or MIMD?",
+    "ar": "95% من برنامج موازٍ تمامًا. أوجد التسارع على 20 نواة والحد الأعلى. وهل معالج رسوميات ينفّذ عملية واحدة على بكسلات كثيرة من نوع SIMD أم MIMD؟"
+   },
+   "ans": {
+    "en": "$S=10.26$; limit 20; SIMD.",
+    "ar": "الناتج: $S=10.26$ والحد الأعلى 20 ونوعه SIMD."
+   },
+   "sol": [
+    {
+     "en": "$S=1/(0.05+0.95/20)=1/(0.05+0.0475)=1/0.0975=10.26$.",
+     "ar": "التسارع $S=1/(0.05+0.95/20)=1/(0.05+0.0475)=1/0.0975=10.26$."
+    },
+    {
+     "en": "Limit $=1/0.05=20$. One operation on many data items is SIMD.",
+     "ar": "الحد الأعلى $=1/0.05=20$. عملية واحدة على بيانات كثيرة هي SIMD."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 1,
+   "q": {
+    "en": "A program takes 100 s: 60 s are CPU-bound and 40 s wait for memory. The CPU is replaced by one 3 times faster, memory unchanged. Find the new time and speedup, and the speedup if the CPU were infinitely fast.",
+    "ar": "برنامج يستغرق 100 ثانية: 60 ثانية منها محكومة بالمعالج و40 ثانية انتظار للذاكرة. استُبدل المعالج بآخر أسرع 3 مرات والذاكرة كما هي. أوجد الزمن الجديد والتسارع، والتسارع لو كان المعالج سريعًا بلا حدود."
+   },
+   "ans": {
+    "en": "60 s; speedup 1.667; limit 2.5.",
+    "ar": "الناتج: 60 ثانية؛ والتسارع 1.667؛ والحد 2.5."
+   },
+   "sol": [
+    {
+     "en": "New time $=60/3+40=20+40=60$ s.",
+     "ar": "الزمن الجديد $=60/3+40=20+40=60$ ثانية."
+    },
+    {
+     "en": "Speedup $=100/60=1.667$ (Amdahl with $F=0.6$, $S=3$: $1/(0.4+0.2)$).",
+     "ar": "التسارع $=100/60=1.667$ (أمدال مع $F=0.6$ و$S=3$: $1/(0.4+0.2)$)."
+    },
+    {
+     "en": "Limit: the 40 s remain, so $100/40=2.5$.",
+     "ar": "الحد: تبقى الـ 40 ثانية فيكون $100/40=2.5$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 2,
+   "q": {
+    "en": "(a) Convert 13.25 to IEEE 754 single precision, in hex. (b) Decode the word 0xBF400000.",
+    "ar": "(أ) حوّل 13.25 إلى IEEE 754 بدقة مفردة بالسداسي عشري. (ب) فك الكلمة 0xBF400000."
+   },
+   "ans": {
+    "en": "(a) 0x41540000 (b) $-0.75$.",
+    "ar": "الناتج: (أ) 0x41540000 (ب) $-0.75$."
+   },
+   "sol": [
+    {
+     "en": "(a) $13.25=1101.01_2=1.10101\\times2^{3}$. $E=3+127=130=10000010$. Fraction 10101 then zeros.",
+     "ar": "(أ) $13.25=1101.01_2=1.10101\\times2^{3}$. و$E=3+127=130=10000010$. الكسر 10101 ثم أصفار."
+    },
+    {
+     "en": "Bits: 0 10000010 10101000... $=0100\\,0001\\,0101\\,0100\\,0000...=0x41540000$.",
+     "ar": "البتات: 0 10000010 10101000... $=0100\\,0001\\,0101\\,0100\\,0000...=0x41540000$."
+    },
+    {
+     "en": "(b) 0xBF400000 = 1 01111110 10000...: sign 1, $E=126$ so $e=-1$, fraction gives $1.1_2=1.5$. Value $=-1.5\\times2^{-1}=-0.75$.",
+     "ar": "(ب) 0xBF400000 = 1 01111110 10000...: الإشارة 1 و$E=126$ إذن $e=-1$ والكسر يعطي $1.1_2=1.5$. القيمة $=-1.5\\times2^{-1}=-0.75$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "(a) Decode 0x012A5822 (op 0; funct 34 means sub; registers t1 = 9, t2 = 10, t3 = 11). (b) A beq at address 0x00400100 has imm = -3. Where does it jump if taken?",
+    "ar": "(أ) فك الكلمة 0x012A5822 (op = 0؛ وfunct = 34 تعني sub؛ والمسجّلات t1 = 9 وt2 = 10 وt3 = 11). (ب) تعليمة beq عند العنوان 0x00400100 وقيمة imm = -3. إلى أين تقفز إذا تحقق الشرط؟"
+   },
+   "ans": {
+    "en": "(a) sub t3, t1, t2 (b) 0x004000F8.",
+    "ar": "الناتج: (أ) sub t3, t1, t2 (ب) 0x004000F8."
+   },
+   "sol": [
+    {
+     "en": "(a) 0x012A5822 = 0000 0001 0010 1010 0101 1000 0010 0010 = 000000 01001 01010 01011 00000 100010.",
+     "ar": "(أ) 0x012A5822 = 0000 0001 0010 1010 0101 1000 0010 0010 = 000000 01001 01010 01011 00000 100010."
+    },
+    {
+     "en": "rs = 9 (t1), rt = 10 (t2), rd = 11 (t3), funct = 34: sub t3, t1, t2.",
+     "ar": "rs = 9 (t1) وrt = 10 (t2) وrd = 11 (t3) وfunct = 34: أي sub t3, t1, t2."
+    },
+    {
+     "en": "(b) Target $=0x00400100+4+4\\times(-3)=0x00400104-12=0x004000F8$.",
+     "ar": "(ب) الهدف $=0x00400100+4+4\\times(-3)=0x00400104-12=0x004000F8$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "The array-sum loop of the lesson (2 setup instructions, 7 per iteration, 1 final beq) runs on $n=20$ elements. How many instructions run? If the average CPI is 1.5 on a 2 GHz clock, what is the time?",
+    "ar": "تعمل حلقة جمع المصفوفة في الدرس (تعليمتا تهيئة و7 في كل دورة وbeq أخيرة) على $n=20$ عنصرًا. كم تعليمة تُنفَّذ؟ وإذا كان متوسط CPI يساوي 1.5 على ساعة 2 GHz فما الزمن؟"
+   },
+   "ans": {
+    "en": "143 instructions; 107.25 ns.",
+    "ar": "الناتج: 143 تعليمة؛ و107.25 ns."
+   },
+   "sol": [
+    {
+     "en": "Instructions $=2+7\\times20+1=143$.",
+     "ar": "التعليمات $=2+7\\times20+1=143$."
+    },
+    {
+     "en": "Cycles $=143\\times1.5=214.5$. Clock period $=0.5$ ns.",
+     "ar": "الدورات $=143\\times1.5=214.5$. وزمن الدورة $=0.5$ ns."
+    },
+    {
+     "en": "Time $=214.5\\times0.5=107.25$ ns.",
+     "ar": "الزمن $=214.5\\times0.5=107.25$ ns."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "Count the cycles on a 5-stage pipeline with forwarding: lw t0, 0(s0); lw t1, 4(s0); add t2, t0, t1; sw t2, 12(s0). Which pair causes a stall? What is the time at a 200 ps clock?",
+    "ar": "احسب الدورات على خط أنابيب بخمس مراحل مع التمرير: lw t0, 0(s0) ثم lw t1, 4(s0) ثم add t2, t0, t1 ثم sw t2, 12(s0). أي زوج يسبب توقفًا؟ وما الزمن بساعة 200 ps؟"
+   },
+   "ans": {
+    "en": "9 cycles (1 load-use stall) = 1.8 ns.",
+    "ar": "الناتج: 9 دورات (توقف تحميل-استخدام واحد) = 1.8 ns."
+   },
+   "sol": [
+    {
+     "en": "Ideal cycles $=5+4-1=8$.",
+     "ar": "الدورات المثالية $=5+4-1=8$."
+    },
+    {
+     "en": "add needs t1 from the load just before it: load-use hazard, one stall even with forwarding. t0 was loaded two instructions earlier, so forwarding is enough.",
+     "ar": "تحتاج add القيمة t1 من التحميل الذي قبلها مباشرة: خطر تحميل-استخدام وتوقف واحد حتى مع التمرير. أما t0 فحُمّل قبل تعليمتين فيكفيه التمرير."
+    },
+    {
+     "en": "sw uses t2 from the add before it; forwarding from the ALU result handles it, no stall. Total $=8+1=9$ cycles $=9\\times200=1800$ ps $=1.8$ ns.",
+     "ar": "تستخدم sw القيمة t2 من add التي قبلها ويكفيها التمرير من نتيجة ALU فلا توقف. المجموع $=8+1=9$ دورات $=9\\times200=1800$ ps $=1.8$ ns."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 8,
+   "q": {
+    "en": "A cache has 4 blocks. Block address sequence: 0, 4, 0, 4, 0, 4. Count misses and hit rate for (a) direct-mapped, (b) 2-way set associative with LRU. If a hit takes 1 cycle and a miss costs 50 extra cycles, give the AMAT of each (using the measured miss rate).",
+    "ar": "كاش فيه 4 كتل. تسلسل عناوين الكتل: 0 ثم 4 ثم 0 ثم 4 ثم 0 ثم 4. احسب الإخفاقات ونسبة الإصابة في (أ) التخطيط المباشر (ب) المترابط بمجموعتين مع LRU. إذا كانت الإصابة دورة واحدة والإخفاق يكلف 50 دورة إضافية فأعطِ AMAT لكل منهما (بنسبة الإخفاق المقاسة)."
+   },
+   "ans": {
+    "en": "(a) 6 misses, hit rate 0%, AMAT 51 cycles (b) 2 misses, hit rate 66.7%, AMAT 17.67 cycles.",
+    "ar": "الناتج: (أ) 6 إخفاقات ونسبة إصابة 0% وAMAT = 51 دورة (ب) إخفاقان ونسبة إصابة 66.7% وAMAT = 17.67 دورة."
+   },
+   "sol": [
+    {
+     "en": "(a) Index $=\\text{block}\\bmod4$: both 0 and 4 map to index 0, so they keep evicting each other. All 6 accesses miss.",
+     "ar": "(أ) الفهرس $=\\text{الكتلة}\\bmod4$: الكتلتان 0 و4 تذهبان إلى الفهرس 0 فتطرد كل منهما الأخرى. الوصولات الست كلها إخفاق."
+    },
+    {
+     "en": "(b) 2 sets; both blocks map to set 0, which has 2 ways. 0 miss, 4 miss, then 4 hits. Hit rate $=4/6=66.7\\%$.",
+     "ar": "(ب) مجموعتان؛ والكتلتان تذهبان إلى المجموعة 0 وفيها طريقان. 0 إخفاق و4 إخفاق ثم 4 إصابات. نسبة الإصابة $=4/6=66.7\\%$."
+    },
+    {
+     "en": "AMAT (a) $=1+1.0\\times50=51$. AMAT (b) $=1+(2/6)\\times50=1+16.67=17.67$ cycles.",
+     "ar": "AMAT (أ) $=1+1.0\\times50=51$. وAMAT (ب) $=1+(2/6)\\times50=1+16.67=17.67$ دورة."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Digital Logic Design (gates, flip-flops, registers, combinational and sequential circuits).",
+    "ar": "التصميم المنطقي الرقمي (البوابات والقلّابات والمسجّلات والدوائر التركيبية والتتابعية)."
+   },
+   {
+    "en": "Introduction to Computer Science / Programming (variables, loops, arrays, functions in C or Java).",
+    "ar": "مقدمة في علوم الحاسب / البرمجة (المتغيرات والحلقات والمصفوفات والدوال في C أو Java)."
+   },
+   {
+    "en": "Discrete Mathematics (binary numbers, Boolean algebra, logarithms).",
+    "ar": "الرياضيات المتقطعة (الأعداد الثنائية والجبر البولي واللوغاريتمات)."
+   }
+  ],
+  "after": [
+   {
+    "en": "Operating Systems (processes, scheduling, virtual memory management, interrupts and I/O handling).",
+    "ar": "نظم التشغيل (العمليات والجدولة وإدارة الذاكرة الافتراضية والمقاطعات ومعالجة الإدخال والإخراج)."
+   },
+   {
+    "en": "Microprocessors and Assembly Language Programming / Embedded Systems.",
+    "ar": "المعالجات الدقيقة وبرمجة لغة التجميع / النظم المدمجة."
+   },
+   {
+    "en": "Parallel and Distributed Computing (multicore, GPUs, clusters).",
+    "ar": "الحوسبة المتوازية والموزعة (تعدد الأنوية ومعالجات الرسوميات والعناقيد)."
+   },
+   {
+    "en": "Compiler Design and Computer Networks, which build on instruction sets and I/O.",
+    "ar": "تصميم المترجمات وشبكات الحاسب وهما يبنيان على مجموعات التعليمات والإدخال والإخراج."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Performance questions: write the formula first, $\\text{time}=\\text{IC}\\times\\text{CPI}\\times T_{clk}$, then fill the numbers with units (GHz to ns). Weighted CPI uses fractions that add to 1.",
+   "ar": "أسئلة الأداء: اكتب القانون أولًا $\\text{time}=\\text{IC}\\times\\text{CPI}\\times T_{clk}$ ثم عوّض بالأرقام مع الوحدات (حوّل GHz إلى ns). وCPI الموزون يستخدم نسبًا مجموعها 1."
+  },
+  {
+   "en": "Amdahl questions: identify $F$ (the fraction of the old time that is improved) and $S$, then use $1/((1-F)+F/S)$. State the upper limit $1/(1-F)$ if asked.",
+   "ar": "أسئلة أمدال: حدد $F$ (نسبة الزمن القديم المحسَّنة) و$S$ ثم استخدم $1/((1-F)+F/S)$. واذكر الحد الأعلى $1/(1-F)$ إن طُلب."
+  },
+  {
+   "en": "Number conversion: show each step (invert, add 1; or sign, normalize, bias, fraction). Check by converting back. Give hex answers in groups of four bits.",
+   "ar": "تحويل الأعداد: اكتب كل خطوة (اقلب وأضف 1؛ أو الإشارة ثم التطبيع ثم الانحياز ثم الكسر). تحقق بالتحويل العكسي. واكتب الناتج السداسي عشري في مجموعات من 4 بتات."
+  },
+  {
+   "en": "Instruction encoding or decoding: draw the field boxes (6-5-5-5-5-6 or 6-5-5-16), fill register numbers, then regroup into hex. Say clearly that your course ISA may use other field names.",
+   "ar": "ترميز التعليمات أو فكها: ارسم خانات الحقول (6-5-5-5-5-6 أو 6-5-5-16) وضع أرقام المسجّلات ثم أعد التجميع سداسيًا عشريًا. واذكر أن ISA مقررك قد تستخدم أسماء حقول مختلفة."
+  },
+  {
+   "en": "Assembly reading: trace the registers line by line in a small table. For loops, give the iteration count and the final value, then count instructions as setup + body x iterations + exit test.",
+   "ar": "قراءة التجميع: تتبّع المسجّلات سطرًا سطرًا في جدول صغير. وللحلقات أعطِ عدد الدورات والقيمة النهائية ثم عدّ التعليمات: التهيئة + الجسم × الدورات + اختبار الخروج."
+  },
+  {
+   "en": "Overflow: state both tests (carry in XOR carry out of the sign bit, or sign rule). Mention that different-sign additions never overflow.",
+   "ar": "الفيض: اذكر الاختبارين (الحمل الداخل XOR الخارج عند بت الإشارة أو قاعدة الإشارة). واذكر أن جمع إشارتين مختلفتين لا يفيض أبدًا."
+  },
+  {
+   "en": "Datapath and control: for a given instruction list the blocks it uses and give the control signal table row; for clock period take the slowest instruction path.",
+   "ar": "مسار البيانات والتحكم: لتعليمة معطاة اذكر الكتل التي تستخدمها وأعطِ صف جدول إشارات التحكم؛ ولزمن الدورة خذ مسار أبطأ تعليمة."
+  },
+  {
+   "en": "Pipeline diagrams: draw the stage grid (IF ID EX MEM WB) cycle by cycle, mark the hazard, and show the stall or the forwarding arrow. Total cycles $=k+n-1+\\text{stalls}$.",
+   "ar": "مخططات خط الأنابيب: ارسم شبكة المراحل (IF ID EX MEM WB) دورة دورة وعلّم المخاطرة وأظهر التوقف أو سهم التمرير. إجمالي الدورات $=k+n-1+\\text{التوقفات}$."
+  },
+  {
+   "en": "Cache questions: first compute offset, index and tag bits and write them down; then trace hits and misses in a table. For AMAT, hit time plus miss rate times penalty; for two levels nest the formula.",
+   "ar": "أسئلة الكاش: احسب أولًا بتات الإزاحة والفهرس والوسم واكتبها؛ ثم تتبّع الإصابات والإخفاقات في جدول. وفي AMAT: زمن الإصابة + نسبة الإخفاق × العقوبة؛ ولمستويين اجعل الصيغة متداخلة."
+  },
+  {
+   "en": "Virtual memory: split the address into VPN and offset, look up the frame, join frame and offset. Distinguish clearly TLB miss versus page fault.",
+   "ar": "الذاكرة الافتراضية: قسّم العنوان إلى VPN وإزاحة وابحث عن الإطار ثم اجمع الإطار والإزاحة. وفرّق بوضوح بين إخفاق TLB وخطأ الصفحة."
+  },
+  {
+   "en": "Short-answer comparisons are common: RISC vs CISC, von Neumann vs Harvard, polling vs interrupt vs DMA, write-through vs write-back, SIMD vs MIMD. Prepare two or three points for each.",
+   "ar": "المقارنات القصيرة شائعة: RISC مقابل CISC وفون نيومان مقابل هارفارد والاستطلاع مقابل المقاطعة مقابل DMA والكتابة المباشرة مقابل الراجعة وSIMD مقابل MIMD. حضّر نقطتين أو ثلاثًا لكل مقارنة."
+  },
+  {
+   "en": "Always show the units and the final answer on its own line. Where your course uses different numbers (stages, delays, block sizes), keep the method and replace the values.",
+   "ar": "اكتب الوحدات دائمًا وضع الجواب النهائي في سطر مستقل. وإذا استخدم مقررك أرقامًا مختلفة (مراحل أو تأخيرات أو أحجام كتل) فاحتفظ بالطريقة وبدّل القيم."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "CPU time $=\\text{IC}\\times\\text{CPI}\\times T_{clk}=\\text{IC}\\times\\text{CPI}/f$. MIPS $=f/(\\text{CPI}\\times10^{6})$.",
+   "ar": "زمن المعالج $=\\text{IC}\\times\\text{CPI}\\times T_{clk}=\\text{IC}\\times\\text{CPI}/f$. و MIPS $=f/(\\text{CPI}\\times10^{6})$."
+  },
+  {
+   "en": "Weighted CPI $=\\sum(\\text{fraction}_i\\times\\text{CPI}_i)$. Speedup $=\\text{time}_{old}/\\text{time}_{new}$.",
+   "ar": "CPI الموزون $=\\sum(\\text{fraction}_i\\times\\text{CPI}_i)$. التسارع $=\\text{time}_{old}/\\text{time}_{new}$."
+  },
+  {
+   "en": "Amdahl: $S=1/((1-F)+F/k)$; limit $1/(1-F)$.",
+   "ar": "أمدال: $S=1/((1-F)+F/k)$؛ والحد $1/(1-F)$."
+  },
+  {
+   "en": "$n$ address bits give $2^n$ locations. $n$-bit two's complement range: $-2^{n-1}$ to $2^{n-1}-1$.",
+   "ar": "$n$ بت عنوان تعطي $2^n$ موقعًا. مدى المتمم الثنائي بعرض $n$: من $-2^{n-1}$ إلى $2^{n-1}-1$."
+  },
+  {
+   "en": "Negate: invert and add 1. Sign-extend: copy the sign bit left.",
+   "ar": "النفي: اقلب وأضف 1. توسيع الإشارة: انسخ بت الإشارة إلى اليسار."
+  },
+  {
+   "en": "IEEE 754 single: 1 + 8 + 23 bits, bias 127, value $(-1)^s\\,1.f\\,2^{E-127}$. Double: 1 + 11 + 52, bias 1023.",
+   "ar": "IEEE 754 المفردة: 1 + 8 + 23 بت والانحياز 127 والقيمة $(-1)^s\\,1.f\\,2^{E-127}$. المضاعفة: 1 + 11 + 52 والانحياز 1023."
+  },
+  {
+   "en": "R-type: op 6, rs 5, rt 5, rd 5, shamt 5, funct 6. I-type: op 6, rs 5, rt 5, imm 16. J-type: op 6, address 26.",
+   "ar": "صيغة R: op 6 وrs 5 وrt 5 وrd 5 وshamt 5 وfunct 6. صيغة I: op 6 وrs 5 وrt 5 وimm 16. صيغة J: op 6 وaddress 26."
+  },
+  {
+   "en": "lw: rt = Mem[rs + imm]. Branch target $=PC+4+4\\times imm$. Array element $i$ at base $+4i$.",
+   "ar": "lw: ‏rt = Mem[rs + imm]. هدف التفرّع $=PC+4+4\\times imm$. والعنصر $i$ في المصفوفة عند الأساس $+4i$."
+  },
+  {
+   "en": "Subtract: $A-B=A+\\overline{B}+1$. Signed overflow $=c_{n-1}\\oplus c_{n}$ (carry into XOR out of sign bit).",
+   "ar": "الطرح: $A-B=A+\\overline{B}+1$. الفيض المؤشَّر $=c_{n-1}\\oplus c_{n}$ (الحمل الداخل XOR الخارج عند بت الإشارة)."
+  },
+  {
+   "en": "Single-cycle: CPI = 1, clock = slowest instruction (lw). beq taken if Branch AND Zero.",
+   "ar": "الدورة الواحدة: CPI = 1 والساعة = أبطأ تعليمة (lw). يتحقق beq إذا Branch AND Zero."
+  },
+  {
+   "en": "Pipeline cycles $=k+n-1+\\text{stalls}$. Pipelined CPI $=1+\\text{stalls per instruction}$.",
+   "ar": "دورات خط الأنابيب $=k+n-1+\\text{التوقفات}$. وCPI لخط الأنابيب $=1+\\text{التوقفات لكل تعليمة}$."
+  },
+  {
+   "en": "Hazards: structural (same hardware), data (forwarding; load-use needs one stall), control (prediction, flush).",
+   "ar": "المخاطر: هيكلية (العتاد نفسه) وبيانات (التمرير؛ والتحميل-الاستخدام يحتاج توقفًا واحدًا) وتحكم (التنبؤ والإفراغ)."
+  },
+  {
+   "en": "Cache: offset $=\\log_2(\\text{block})$, index $=\\log_2(\\text{sets})$, tag = the rest. Sets $=\\text{blocks}/\\text{ways}$.",
+   "ar": "الكاش: الإزاحة $=\\log_2(\\text{الكتلة})$ والفهرس $=\\log_2(\\text{المجموعات})$ والوسم = الباقي. المجموعات $=\\text{الكتل}/\\text{الطرق}$."
+  },
+  {
+   "en": "AMAT $=t_{hit}+m\\times\\text{penalty}$. Two levels: $t_1+m_1(t_2+m_2t_{mem})$. $\\text{CPI}=\\text{CPI}_0+\\text{acc/inst}\\times m\\times\\text{penalty}$.",
+   "ar": "AMAT $=t_{hit}+m\\times\\text{penalty}$. لمستويين: $t_1+m_1(t_2+m_2t_{mem})$. و$\\text{CPI}=\\text{CPI}_0+\\text{acc/inst}\\times m\\times\\text{penalty}$."
+  },
+  {
+   "en": "Write-through: write cache and memory. Write-back: write cache, dirty bit, write memory on eviction.",
+   "ar": "الكتابة المباشرة: نكتب الكاش والذاكرة. الراجعة: نكتب الكاش مع بت Dirty ونكتب الذاكرة عند الإخراج."
+  },
+  {
+   "en": "Virtual address = VPN | offset. Offset bits $=\\log_2(\\text{page})$. Page table entries $=2^{\\text{VPN bits}}$.",
+   "ar": "العنوان الافتراضي = VPN | إزاحة. بتات الإزاحة $=\\log_2(\\text{الصفحة})$. ومدخلات الجدول $=2^{\\text{بتات VPN}}$."
+  },
+  {
+   "en": "EAT with TLB $=h(t_T+t_m)+(1-h)(t_T+2t_m)$. TLB miss is not a page fault.",
+   "ar": "EAT مع TLB $=h(t_T+t_m)+(1-h)(t_T+2t_m)$. وإخفاق TLB ليس خطأ صفحة."
+  },
+  {
+   "en": "Bus bandwidth $=\\text{width in bytes}\\times\\text{transfers/s}$. Polling cost $=\\text{polls/s}\\times\\text{cycles/poll}/f$.",
+   "ar": "عرض نطاق الناقل $=\\text{العرض بالبايت}\\times\\text{النقلات/ث}$. وكلفة الاستطلاع $=\\text{الاستطلاعات/ث}\\times\\text{دورات/استطلاع}/f$."
+  },
+  {
+   "en": "Flynn: SISD, SIMD, MISD, MIMD. Multicore is MIMD with shared memory and cache coherence.",
+   "ar": "فلين: SISD وSIMD وMISD وMIMD. تعدد الأنوية هو MIMD بذاكرة مشتركة واتساق كاش."
+  }
+ ]
+}
