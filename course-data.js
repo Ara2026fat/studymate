@@ -50229,5 +50229,205 @@ const PACK_INDEX = {
    "IT8212 - "
   ],
   "ready": true
+ },
+ "g_ml": {
+  "title": {
+   "en": "Machine Learning",
+   "ar": "تعلّم الآلة (Machine Learning)"
+  },
+  "keys": [
+   "DS471 - ",
+   "IT 428 - تعلّم الآلة",
+   "DS550 - "
+  ],
+  "ready": true
+ },
+ "g_dm": {
+  "title": {
+   "en": "Data Mining",
+   "ar": "التنقيب في البيانات (Data Mining)"
+  },
+  "keys": [
+   "COMP 454 - ",
+   "DS472 - ",
+   "DS560 - "
+  ],
+  "ready": true
+ },
+ "g_dl": {
+  "title": {
+   "en": "Deep Learning",
+   "ar": "التعلّم العميق (Deep Learning)"
+  },
+  "keys": [
+   "DS482 - ",
+   "DS660 - "
+  ],
+  "ready": true
+ },
+ "g_dsfund": {
+  "title": {
+   "en": "Data Science Fundamentals with Python",
+   "ar": "أساسيات علم البيانات باستخدام بايثون (Data Science Fundamentals with Python)"
+  },
+  "keys": [
+   "COMP 453 - ",
+   "IT 362 - ",
+   "DS231 - ",
+   "DS242 - "
+  ],
+  "ready": true
+ },
+ "g_proethics": {
+  "title": {
+   "en": "Professional Ethics in Computing",
+   "ar": "أخلاقيات المهنة في الحوسبة (Professional Ethics in Computing)"
+  },
+  "keys": [
+   "COMP 591 - ",
+   "CS 471 - القضايا",
+   "تام 485 - ",
+   "CS481 - ",
+   "DS481 - ",
+   "IT485 - ",
+   "0912312 - "
+  ],
+  "ready": true
+ },
+ "g_geotech": {
+  "title": {
+   "en": "Geotechnical Engineering (Soil Mechanics and Foundations)",
+   "ar": "الهندسة الجيوتقنية: ميكانيكا التربة والأساسات (Geotechnical Engineering)"
+  },
+  "keys": [
+   "همد 382 - ",
+   "همد 481 - ",
+   "EN7810 - ",
+   "EN8814 - ",
+   "2203360 - ",
+   "CVEN 4323 - ",
+   "CE 434 - "
+  ],
+  "ready": true
+ },
+ "g_instr": {
+  "title": {
+   "en": "Measurement and Instrumentation",
+   "ar": "القياسات والأجهزة (Measurement and Instrumentation)"
+  },
+  "keys": [
+   "EEEN 4423 - ",
+   "همك 321 - ",
+   "همك315 - ",
+   "2201206 - ",
+   "PROS 1102 - ",
+   "INCT 1426 - ",
+   "IENX 2217 - "
+  ],
+  "ready": true
+ },
+ "g_quality": {
+  "title": {
+   "en": "Quality Management and Quality Control",
+   "ar": "إدارة الجودة وضبط الجودة (Quality Management and Quality Control)"
+  },
+  "keys": [
+   "IE306 - ",
+   "CHEN 4355 - ",
+   "MGT424 - ",
+   "PROS 2112 - ",
+   "IE 323 - ",
+   "EN8924 - ",
+   "هصن428 - "
+  ],
+  "ready": true
+ },
+ "g_waterwaste": {
+  "title": {
+   "en": "Water Supply, Sewerage and Wastewater Treatment",
+   "ar": "إمدادات المياه والصرف ومعالجة المياه العادمة (Water Supply, Sewerage and Wastewater Treatment)"
+  },
+  "keys": [
+   "CVEN 4333 - ",
+   "همد 447 - ",
+   "همد 448 - ",
+   "EN7808 - ",
+   "2203451 - "
+  ],
+  "ready": true
+ },
+ "g_engdraw": {
+  "title": {
+   "en": "Engineering Drawing and Graphics",
+   "ar": "الرسم الهندسي والرسوميات (Engineering Drawing and Graphics)"
+  },
+  "keys": [
+   "ME 234 - ",
+   "KFUPM ME 210 - ",
+   "همك234 - ",
+   "2201102 - ",
+   "EN6904 - ",
+   "CE6102 - ",
+   "2203390 - ",
+   "BSTD 1507 - "
+  ],
+  "ready": true
+ },
+ "g_highway": {
+  "title": {
+   "en": "Highway and Transportation Engineering",
+   "ar": "هندسة الطرق والنقل (Highway and Transportation Engineering)"
+  },
+  "keys": [
+   "همد 430 - ",
+   "همد 431 - ",
+   "EN7809 - ",
+   "2203340 - "
+  ],
+  "ready": true
+ },
+ "g_leadership": {
+  "title": {
+   "en": "Leadership and Teamwork",
+   "ar": "القيادة والعمل الجماعي (Leadership and Teamwork)"
+  },
+  "keys": [
+   "SKL301 - ",
+   "MGMT 109 - ",
+   "UNIV 1213 - ",
+   "MGT560 - ",
+   "BU7203T - "
+  ],
+  "ready": true
+ },
+ "g_structan": {
+  "title": {
+   "en": "Structural Analysis",
+   "ar": "التحليل الإنشائي (Structural Analysis)"
+  },
+  "keys": [
+   "CVEN 3311 - ",
+   "CE 215 - ",
+   "همد 360 - ",
+   "همد 460 - ",
+   "EN7805 - ",
+   "2203310 - "
+  ],
+  "ready": true
+ },
+ "g_vibr": {
+  "title": {
+   "en": "Mechanical Vibrations",
+   "ar": "الاهتزازات الميكانيكية (Mechanical Vibrations)"
+  },
+  "keys": [
+   "MEEN 3395 - ",
+   "همك 462 - ",
+   "EN8906 - ",
+   "همك373 - ",
+   "2201312 - ",
+   "IMWT2486 - "
+  ],
+  "ready": true
  }
 };

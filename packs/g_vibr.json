@@ -1,0 +1,2348 @@
+{
+ "id": "g_vibr",
+ "v": 1,
+ "title": {
+  "en": "Mechanical Vibrations",
+  "ar": "الاهتزازات الميكانيكية (Mechanical Vibrations)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Every machine that moves also shakes. Vibration decides how long a bearing lasts, how loud a pump is, whether a bridge or a tower is safe in wind, and whether a car feels smooth. This course teaches how to predict that shaking with a few clear equations before the machine is built.",
+    "ar": "كل آلة تتحرك تهتز أيضًا. والاهتزاز هو الذي يحدد عمر المحمل وارتفاع صوت المضخة وسلامة الجسر أو البرج في الرياح وراحة السيارة. يعلّمك هذا المقرر كيف تتنبأ بهذا الاهتزاز بمعادلات قليلة واضحة قبل بناء الآلة."
+   },
+   {
+    "en": "It also gives a way of thinking. Reduce a real system to a mass, a spring and a damper, find its natural frequency, and ask how close the machine's driving frequency is to it. That single question explains resonance, isolation and absorbers.",
+    "ar": "وهو يعطيك طريقة تفكير أيضًا. اختزل النظام الحقيقي إلى كتلة ونابض ومخمد، وأوجد تردده الطبيعي، ثم اسأل: ما مدى قرب تردد تشغيل الآلة منه؟ هذا السؤال الواحد يفسر الرنين والعزل والماصّات."
+   }
+  ],
+  "where": [
+   {
+    "en": "Rotating machinery (motors, pumps, fans, compressors, turbines), vehicles (suspension, engine mounts), buildings and bridges, aircraft and electronics packaging all use vibration analysis.",
+    "ar": "الآلات الدوّارة (المحركات والمضخات والمراوح والضواغط والتوربينات) والمركبات (التعليق ودعامات المحرك) والمباني والجسور والطائرات وتغليف الإلكترونيات تعتمد كلها على تحليل الاهتزاز."
+   },
+   {
+    "en": "In plants such as refineries, vibration monitoring is the main tool of predictive maintenance: a rising peak in a bearing's spectrum warns of failure weeks before it happens.",
+    "ar": "وفي المصانع مثل المصافي تُعدّ مراقبة الاهتزاز الأداة الرئيسية للصيانة التنبؤية: قمة متصاعدة في طيف محمل تنذر بالعطل قبل حدوثه بأسابيع."
+   },
+   {
+    "en": "Noise control and balancing of rotors are direct applications of the same ideas.",
+    "ar": "ومكافحة الضوضاء وموازنة الدوّارات تطبيقان مباشران للأفكار نفسها."
+   }
+  ],
+  "journey": [
+   {
+    "en": "We start with the language of vibration and the modelling of springs, masses and dampers. Then single-degree-of-freedom systems: free vibration undamped and damped, then forced vibration, resonance, unbalance, base excitation and isolation.",
+    "ar": "نبدأ بلغة الاهتزاز ونمذجة النوابض والكتل والمخمدات. ثم أنظمة درجة الحرية الواحدة: الاهتزاز الحر غير المخمد والمخمد ثم القسري والرنين واللااتزان وإثارة القاعدة والعزل."
+   },
+   {
+    "en": "Next come transient loads (impulse, step, periodic), two-degree-of-freedom systems and the absorber, and a first look at continuous systems.",
+    "ar": "ثم الأحمال العابرة (الدفع والقفزة والدوري) والأنظمة ذات درجتي الحرية والماصّ ونظرة أولى إلى الأنظمة المستمرة."
+   },
+   {
+    "en": "We end with measurement, condition monitoring, balancing and noise, which connect the theory to the workshop.",
+    "ar": "ونختم بالقياس ومراقبة الحالة والموازنة والضوضاء التي تربط النظرية بالورشة."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Basics: period, frequency, amplitude, harmonic motion → $\\omega=2\\pi f$, peak $v=X\\omega$, $a=X\\omega^2$",
+   "ar": "الأساسيات: الزمن الدوري والتردد والسعة والحركة التوافقية ← $\\omega=2\\pi f$ و $v=X\\omega$ و $a=X\\omega^2$"
+  },
+  {
+   "en": "Modelling: springs, dampers, masses → equivalent $k$ and $m$ → one-coordinate model",
+   "ar": "النمذجة: النوابض والمخمدات والكتل ← $k$ و $m$ المكافئتان ← نموذج بإحداثي واحد"
+  },
+  {
+   "en": "Undamped free vibration → $m\\ddot x+kx=0$ → $\\omega_n=\\sqrt{\\frac{k}{m}}$, energy method",
+   "ar": "الاهتزاز الحر غير المخمد ← $m\\ddot x+kx=0$ ← $\\omega_n=\\sqrt{\\frac{k}{m}}$ وطريقة الطاقة"
+  },
+  {
+   "en": "Damped free vibration → $\\zeta=\\frac{c}{c_c}$, $\\omega_d$, logarithmic decrement $\\delta$",
+   "ar": "الاهتزاز الحر المخمد ← $\\zeta=\\frac{c}{c_c}$ و $\\omega_d$ والتناقص اللوغاريتمي $\\delta$"
+  },
+  {
+   "en": "Forced harmonic vibration → magnification factor $M(r,\\zeta)$, phase, resonance",
+   "ar": "الاهتزاز القسري التوافقي ← معامل التكبير $M(r,\\zeta)$ والطور والرنين"
+  },
+  {
+   "en": "Rotating unbalance and base excitation → $me\\omega^2$ force, motion transmissibility",
+   "ar": "اللااتزان الدوّار وإثارة القاعدة ← قوة $me\\omega^2$ وقابلية انتقال الحركة"
+  },
+  {
+   "en": "Isolation → $TR<1$ for $r>\\sqrt2$ → mount design",
+   "ar": "العزل ← $TR<1$ عندما $r>\\sqrt2$ ← تصميم القواعد"
+  },
+  {
+   "en": "Impulse, step and periodic loads → Duhamel and Fourier ideas",
+   "ar": "أحمال الدفع والقفزة والدوري ← فكرتا دوهامل وفورييه"
+  },
+  {
+   "en": "Two degrees of freedom → $\\det([K]-\\omega^2[M])=0$ → modes",
+   "ar": "درجتا حرية ← $\\det([K]-\\omega^2[M])=0$ ← الأنماط"
+  },
+  {
+   "en": "Vibration absorber → tune $\\frac{k_2}{m_2}=\\omega^2$ → $X_1=0$",
+   "ar": "ماصّ الاهتزاز ← ضبط $\\frac{k_2}{m_2}=\\omega^2$ ← $X_1=0$"
+  },
+  {
+   "en": "Continuous systems → string, bar, beam → $\\omega_n=(\\beta_nL)^2\\sqrt{\\frac{EI}{\\rho AL^4}}$",
+   "ar": "الأنظمة المستمرة ← الوتر والقضيب والعارضة ← $\\omega_n=(\\beta_nL)^2\\sqrt{\\frac{EI}{\\rho AL^4}}$"
+  },
+  {
+   "en": "Measurement, FFT, monitoring, balancing, noise → practice in the plant",
+   "ar": "القياس وFFT والمراقبة والموازنة والضوضاء ← التطبيق في المصنع"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Vibration basics and harmonic motion",
+    "ar": "أساسيات الاهتزاز والحركة التوافقية (Vibration and harmonic motion)"
+   },
+   "idea": [
+    {
+     "en": "Picture a child on a playground swing. She goes forward, stops, comes back, stops, and repeats. Each full trip back to the start is one cycle. The time for one cycle is the period. How many cycles happen each second is the frequency. How far she swings from the middle is the amplitude.",
+     "ar": "تخيّل طفلة على أرجوحة. تتحرك للأمام ثم تتوقف ثم ترجع ثم تتوقف وتكرر ذلك. كل رحلة كاملة تعود فيها إلى نقطة البداية تسمى دورة (Cycle). والزمن اللازم لدورة واحدة هو الزمن الدوري (Period). وعدد الدورات في كل ثانية هو التردد (Frequency). وبُعدها عن الوضع الأوسط هو السعة (Amplitude)."
+    },
+    {
+     "en": "In engineering, vibration is any motion that repeats about a rest position: a beam under a motor, a car body over bumps, a pipe near a pump. The swing is a good picture of simple harmonic motion, which is the smoothest repeating motion, a pure sine wave. The picture stops being accurate because real machines rarely move as one clean sine wave. Real vibration is often a mix of several sine waves at different frequencies, and later topics show how to separate them.",
+     "ar": "في الهندسة الاهتزاز (Vibration) هو أي حركة تتكرر حول وضع السكون: عارضة تحت محرك أو هيكل سيارة فوق المطبات أو أنبوب قرب مضخة. والأرجوحة صورة جيدة للحركة التوافقية البسيطة (Simple harmonic motion) وهي أنعم حركة متكررة، أي موجة جيبية نقية. تتوقف الصورة عن الدقة لأن الآلات الحقيقية نادرًا ما تتحرك بموجة جيبية واحدة نظيفة، بل يكون اهتزازها غالبًا خليطًا من عدة موجات بترددات مختلفة، وسنرى لاحقًا كيف نفصلها."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Harmonic motion is $x(t)=X\\sin(\\omega t+\\phi)$, where $X$ is the amplitude (m), $\\omega$ is the angular frequency (rad/s) and $\\phi$ is the phase angle. The links are $\\omega=2\\pi f$, $f=\\frac{1}{T}$ with $f$ in hertz (cycles per second) and $T$ the period in seconds. Speed in rpm gives $f=\\frac{\\text{rpm}}{60}$.",
+     "ar": "الحركة التوافقية هي $x(t)=X\\sin(\\omega t+\\phi)$ حيث $X$ السعة بالمتر و $\\omega$ التردد الزاوي (Angular frequency) بوحدة rad/s و $\\phi$ زاوية الطور (Phase). والعلاقات: $\\omega=2\\pi f$ و $f=\\frac{1}{T}$ حيث $f$ بالهرتز (Hz) أي دورة في الثانية و $T$ بالثانية. ومن السرعة بوحدة rpm نحصل على $f=\\frac{\\text{rpm}}{60}$."
+    },
+    {
+     "en": "Differentiating gives velocity $\\dot x=X\\omega\\cos(\\omega t+\\phi)$ with peak $X\\omega$, and acceleration $\\ddot x=-X\\omega^2\\sin(\\omega t+\\phi)$ with peak $X\\omega^2$. So $\\ddot x=-\\omega^2x$: acceleration is proportional to displacement and opposite to it. Three measures are used: peak, peak-to-peak ($2X$) and RMS (root mean square), which equals $\\frac{X}{\\sqrt2}\\approx0.707X$ for a sine wave. Two sine waves of nearby frequencies $\\omega_1,\\omega_2$ add to give beats at frequency $|\\omega_1-\\omega_2|$.",
+     "ar": "باشتقاق الإزاحة نحصل على السرعة $\\dot x=X\\omega\\cos(\\omega t+\\phi)$ وقيمتها العظمى $X\\omega$ والتسارع $\\ddot x=-X\\omega^2\\sin(\\omega t+\\phi)$ وقيمته العظمى $X\\omega^2$. إذن $\\ddot x=-\\omega^2x$: التسارع يتناسب مع الإزاحة ويعاكسها. وتُستعمل ثلاثة مقاييس: القيمة العظمى (Peak) والقيمة بين القمتين ($2X$) والقيمة الفعالة RMS (الجذر التربيعي لمتوسط المربعات) وتساوي $\\frac{X}{\\sqrt2}\\approx0.707X$ للموجة الجيبية. وجمع موجتين جيبيتين بترددين متقاربين $\\omega_1,\\omega_2$ ينتج نبضات (Beats) بتردد $|\\omega_1-\\omega_2|$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now convert between speed, frequency, period and angular frequency, and find the peak velocity and acceleration of any harmonic vibration.",
+     "ar": "تستطيع الآن التحويل بين السرعة والتردد والزمن الدوري والتردد الزاوي، وإيجاد أقصى سرعة وأقصى تسارع لأي اهتزاز توافقي."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A point vibrates as $x=0.02\\sin(2\\pi\\cdot5\\,t)$ m. Find the amplitude, frequency, period, peak velocity and peak acceleration.",
+      "ar": "تهتز نقطة وفق $x=0.02\\sin(2\\pi\\cdot5\\,t)$ م. أوجد السعة والتردد والزمن الدوري وأقصى سرعة وأقصى تسارع."
+     },
+     "steps": [
+      {
+       "en": "Read the equation: amplitude $X=0.02$ m, and $\\omega=2\\pi\\cdot5=31.42$ rad/s, so $f=5$ Hz.",
+       "ar": "نقرأ المعادلة: السعة $X=0.02$ م و $\\omega=2\\pi\\cdot5=31.42$ rad/s فيكون $f=5$ Hz."
+      },
+      {
+       "en": "Period $T=\\frac{1}{f}=\\frac{1}{5}=0.2$ s.",
+       "ar": "الزمن الدوري $T=\\frac{1}{f}=\\frac{1}{5}=0.2$ s."
+      },
+      {
+       "en": "Peak velocity $X\\omega=0.02\\times31.42=0.628$ m/s.",
+       "ar": "أقصى سرعة $X\\omega=0.02\\times31.42=0.628$ m/s."
+      },
+      {
+       "en": "Peak acceleration $X\\omega^2=0.02\\times31.42^2=19.74$ m/s$^2$, about $2.01\\,g$.",
+       "ar": "أقصى تسارع $X\\omega^2=0.02\\times31.42^2=19.74$ m/s$^2$ أي نحو $2.01\\,g$."
+      }
+     ],
+     "ans": {
+      "en": "$X=20$ mm, $f=5$ Hz, $T=0.2$ s, $v_{max}=0.628$ m/s, $a_{max}=19.74$ m/s$^2$",
+      "ar": "$X=20$ mm و $f=5$ Hz و $T=0.2$ s و $v_{max}=0.628$ m/s و $a_{max}=19.74$ m/s$^2$"
+     }
+    },
+    {
+     "q": {
+      "en": "A fan housing vibrates at 1800 rpm with a displacement amplitude of 0.1 mm. Find its frequency, peak velocity in mm/s and peak acceleration in $g$. Take $g=9.81$ m/s$^2$.",
+      "ar": "يهتز غلاف مروحة عند 1800 rpm بسعة إزاحة 0.1 mm. أوجد التردد وأقصى سرعة بوحدة mm/s وأقصى تسارع بوحدة $g$. خذ $g=9.81$ m/s$^2$."
+     },
+     "steps": [
+      {
+       "en": "Frequency $f=\\frac{1800}{60}=30$ Hz, so $\\omega=2\\pi\\cdot30=188.5$ rad/s.",
+       "ar": "التردد $f=\\frac{1800}{60}=30$ Hz ومنه $\\omega=2\\pi\\cdot30=188.5$ rad/s."
+      },
+      {
+       "en": "Peak velocity $=X\\omega=0.1\\times188.5=18.85$ mm/s.",
+       "ar": "أقصى سرعة $=X\\omega=0.1\\times188.5=18.85$ mm/s."
+      },
+      {
+       "en": "Convert $X$ to metres: $10^{-4}$ m. Peak acceleration $=10^{-4}\\times188.5^2=3.553$ m/s$^2$.",
+       "ar": "نحوّل $X$ إلى متر: $10^{-4}$ م. أقصى تسارع $=10^{-4}\\times188.5^2=3.553$ m/s$^2$."
+      },
+      {
+       "en": "In units of $g$: $\\frac{3.553}{9.81}=0.362\\,g$. The RMS velocity is $\\frac{18.85}{\\sqrt2}=13.33$ mm/s.",
+       "ar": "بوحدة $g$: $\\frac{3.553}{9.81}=0.362\\,g$. والسرعة الفعالة RMS تساوي $\\frac{18.85}{\\sqrt2}=13.33$ mm/s."
+      }
+     ],
+     "ans": {
+      "en": "$f=30$ Hz, $v_{max}=18.85$ mm/s, $a_{max}=0.362\\,g$",
+      "ar": "$f=30$ Hz و $v_{max}=18.85$ mm/s و $a_{max}=0.362\\,g$"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I write $\\omega=f$ because both are 'frequency'.",
+      "ar": "أكتب $\\omega=f$ لأن كليهما 'تردد'."
+     },
+     "cause": {
+      "en": "Hertz counts cycles per second while rad/s counts radians per second. One cycle is $2\\pi$ radians, so the two look alike but differ by $2\\pi$.",
+      "ar": "الهرتز يعدّ الدورات في الثانية و rad/s يعدّ الراديان في الثانية. الدورة الواحدة $2\\pi$ راديان فيبدوان متشابهين لكنهما يختلفان بالمعامل $2\\pi$."
+     },
+     "right": {
+      "en": "Always use $\\omega=2\\pi f$. Use $\\omega$ in formulas with $\\sqrt{k/m}$ and $f$ when quoting hertz.",
+      "ar": "استعمل دائمًا $\\omega=2\\pi f$. استعمل $\\omega$ في الصيغ مثل $\\sqrt{k/m}$ و $f$ عند ذكر الهرتز."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I multiply amplitude by $\\omega$ twice to get velocity.",
+      "ar": "أضرب السعة في $\\omega$ مرتين لأحصل على السرعة."
+     },
+     "cause": {
+      "en": "Students mix up the steps: one derivative gives $\\omega$, two give $\\omega^2$.",
+      "ar": "يخلط الطلاب بين الخطوات: مشتقة واحدة تعطي $\\omega$ ومشتقتان تعطيان $\\omega^2$."
+     },
+     "right": {
+      "en": "Velocity peak $=X\\omega$; acceleration peak $=X\\omega^2$. Check the units: m/s and m/s$^2$.",
+      "ar": "أقصى سرعة $=X\\omega$ وأقصى تسارع $=X\\omega^2$. تحقق من الوحدات: m/s و m/s$^2$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I use millimetres for $X$ and then compare the acceleration directly with $9.81$ m/s$^2$.",
+      "ar": "أستعمل الميليمتر لـ $X$ ثم أقارن التسارع مباشرة مع $9.81$ m/s$^2$."
+     },
+     "cause": {
+      "en": "The unit conversion is forgotten, so the answer is wrong by a factor of 1000.",
+      "ar": "يُنسى تحويل الوحدة فيخطئ الجواب بمعامل 1000."
+     },
+     "right": {
+      "en": "Convert displacement to metres before computing acceleration, or divide the mm result by 1000.",
+      "ar": "حوّل الإزاحة إلى متر قبل حساب التسارع أو اقسم النتيجة بالميليمتر على 1000."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Modelling: springs, dampers, masses and equivalents",
+    "ar": "النمذجة: النوابض والمخمدات والكتل والمكافئات (Modelling and equivalent parameters)"
+   },
+   "idea": [
+    {
+     "en": "Think of a car. The body is heavy, the springs under it are soft, and the shock absorbers resist fast motion. To study how the car bounces, you do not draw every bolt. You replace the car by three simple things: a lump of mass, a spring and a damper. Every vibration model is built from only these three parts.",
+     "ar": "فكّر في سيارة. الهيكل ثقيل والنوابض تحته لينة والمخمدات (ممتصات الصدمات) تقاوم الحركة السريعة. ولدراسة اهتزاز السيارة لا نرسم كل مسمار، بل نستبدلها بثلاثة أشياء بسيطة: كتلة ونابض ومخمد. وكل نموذج اهتزازي يُبنى من هذه الأجزاء الثلاثة فقط."
+    },
+    {
+     "en": "The mass stores kinetic energy, the spring stores potential energy and gives a restoring force, and the damper removes energy as heat. Many real parts hide a spring inside them: a steel beam bends like a spring, a shaft twists like one. The picture stops being accurate when the real part has its own mass spread along it, because then it is not a pure spring. We handle that with equivalent values.",
+     "ar": "الكتلة (Mass) تخزّن طاقة حركة والنابض (Spring) يخزّن طاقة وضع ويعطي قوة إرجاع والمخمد (Damper) يزيل الطاقة على شكل حرارة. وكثير من الأجزاء الحقيقية تخفي نابضًا بداخلها: العارضة الفولاذية تنحني مثل نابض والعمود يلتوي مثله. وتفقد الصورة دقتها عندما تكون للجزء كتلته الموزعة على طوله فلا يكون نابضًا نقيًا، ونعالج ذلك بالقيم المكافئة (Equivalent values)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Spring force $F=kx$ ($k$ in N/m). Damper force $F=c\\dot x$ ($c$ in N$\\cdot$s/m). Inertia force $m\\ddot x$. Springs in parallel share the same displacement, so $k_{eq}=k_1+k_2$. Springs in series carry the same force, so $\\frac{1}{k_{eq}}=\\frac{1}{k_1}+\\frac{1}{k_2}$. Dampers combine the same way with $c$.",
+     "ar": "قوة النابض $F=kx$ (و $k$ بوحدة N/m). قوة المخمد اللزج $F=c\\dot x$ (و $c$ بوحدة N$\\cdot$s/m). قوة القصور $m\\ddot x$. النوابض على التوازي (Parallel) لها الإزاحة نفسها فيكون $k_{eq}=k_1+k_2$. والنوابض على التوالي (Series) تحمل القوة نفسها فيكون $\\frac{1}{k_{eq}}=\\frac{1}{k_1}+\\frac{1}{k_2}$. وتُجمع المخمدات بالطريقة نفسها باستعمال $c$."
+    },
+    {
+     "en": "Beams as springs: $k=\\frac{F}{\\delta}$. Cantilever with end load: $k=\\frac{3EI}{L^3}$. Simply supported with a mid-span load: $k=\\frac{48EI}{L^3}$. Fixed-fixed with mid-span load: $k=\\frac{192EI}{L^3}$. Here $I=\\frac{bh^3}{12}$ for a rectangle. A shaft in torsion has $k_t=\\frac{GJ_p}{L}$ with $J_p=\\frac{\\pi d^4}{32}$. Equivalent mass: find a single coordinate, write the total kinetic energy as $\\frac{1}{2}m_{eq}\\dot x^2$. A pulley of inertia $J$ and radius $r$ with a mass $m$ on a cord gives $m_{eq}=m+\\frac{J}{r^2}$. A spring of mass $m_s$ adds $\\frac{m_s}{3}$ to the end mass.",
+     "ar": "العوارض كنوابض: $k=\\frac{F}{\\delta}$. للكابولي (Cantilever) بحمل عند طرفه: $k=\\frac{3EI}{L^3}$. للعارضة البسيطة الإسناد بحمل في المنتصف: $k=\\frac{48EI}{L^3}$. وللعارضة المثبتة الطرفين بحمل في المنتصف: $k=\\frac{192EI}{L^3}$. حيث $I=\\frac{bh^3}{12}$ للمقطع المستطيل. وللعمود في الالتواء $k_t=\\frac{GJ_p}{L}$ مع $J_p=\\frac{\\pi d^4}{32}$. والكتلة المكافئة: نختار إحداثيًا واحدًا ونكتب الطاقة الحركية الكلية على الصورة $\\frac{1}{2}m_{eq}\\dot x^2$. بَكَرة عزم قصورها $J$ ونصف قطرها $r$ وعليها كتلة $m$ بحبل تعطي $m_{eq}=m+\\frac{J}{r^2}$. ونابض كتلته $m_s$ يضيف $\\frac{m_s}{3}$ إلى الكتلة الطرفية."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can reduce a real machine part to one mass and one spring with correct numbers, ready for the vibration equation.",
+     "ar": "تستطيع اختزال جزء آلة حقيقي إلى كتلة واحدة ونابض واحد بأرقام صحيحة جاهزة لمعادلة الاهتزاز."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Two springs $k_1=2000$ N/m and $k_2=3000$ N/m are connected (a) in series and (b) in parallel. Find $k_{eq}$ for each.",
+      "ar": "نابضان $k_1=2000$ N/m و $k_2=3000$ N/m يوصلان (أ) على التوالي و (ب) على التوازي. أوجد $k_{eq}$ لكل حالة."
+     },
+     "steps": [
+      {
+       "en": "Parallel: they stretch together, so $k_{eq}=2000+3000=5000$ N/m.",
+       "ar": "التوازي: يتمددان معًا فيكون $k_{eq}=2000+3000=5000$ N/m."
+      },
+      {
+       "en": "Series: $\\frac{1}{k_{eq}}=\\frac{1}{2000}+\\frac{1}{3000}=0.0005+0.000333=0.000833$.",
+       "ar": "التوالي: $\\frac{1}{k_{eq}}=\\frac{1}{2000}+\\frac{1}{3000}=0.0005+0.000333=0.000833$."
+      },
+      {
+       "en": "So $k_{eq}=\\frac{1}{0.000833}=1200$ N/m. Shortcut for two springs: $\\frac{k_1k_2}{k_1+k_2}=\\frac{6\\times10^6}{5000}=1200$.",
+       "ar": "إذن $k_{eq}=\\frac{1}{0.000833}=1200$ N/m. وللنابضين اختصار: $\\frac{k_1k_2}{k_1+k_2}=\\frac{6\\times10^6}{5000}=1200$."
+      },
+      {
+       "en": "Check: series is softer than the softest spring (1200 $<$ 2000); parallel is stiffer than the stiffest (5000 $>$ 3000).",
+       "ar": "تحقق: التوالي أليّن من أليّن نابض (1200 $<$ 2000) والتوازي أصلب من أصلب نابض (5000 $>$ 3000)."
+      }
+     ],
+     "ans": {
+      "en": "Series $1200$ N/m; parallel $5000$ N/m",
+      "ar": "التوالي $1200$ N/m؛ التوازي $5000$ N/m"
+     }
+    },
+    {
+     "q": {
+      "en": "A steel cantilever has width 40 mm, thickness 10 mm, length 0.5 m, $E=200$ GPa. Find the end stiffness. Then find the equivalent mass of a mass $m=5$ kg hung on a cord over a pulley with $J=0.1$ kg$\\cdot$m$^2$ and $r=0.2$ m.",
+      "ar": "كابولي فولاذي عرضه 40 mm وسمكه 10 mm وطوله 0.5 m و $E=200$ GPa. أوجد صلابته عند الطرف. ثم أوجد الكتلة المكافئة لكتلة $m=5$ kg معلقة بحبل على بَكَرة $J=0.1$ kg$\\cdot$m$^2$ ونصف قطرها $r=0.2$ m."
+     },
+     "steps": [
+      {
+       "en": "$I=\\frac{bh^3}{12}=\\frac{0.04\\times0.01^3}{12}=3.333\\times10^{-9}$ m$^4$ (bending is about the thin direction).",
+       "ar": "$I=\\frac{bh^3}{12}=\\frac{0.04\\times0.01^3}{12}=3.333\\times10^{-9}$ m$^4$ (الانحناء في الاتجاه الرقيق)."
+      },
+      {
+       "en": "$k=\\frac{3EI}{L^3}=\\frac{3\\times200\\times10^9\\times3.333\\times10^{-9}}{0.125}=\\frac{2000}{0.125}=16000$ N/m.",
+       "ar": "نحسب: $k=\\frac{3EI}{L^3}=\\frac{3\\times200\\times10^9\\times3.333\\times10^{-9}}{0.125}=\\frac{2000}{0.125}=16000$ N/m."
+      },
+      {
+       "en": "The cord moves at speed $v$, so the pulley turns at $\\omega=\\frac{v}{r}$. Kinetic energy $=\\frac{1}{2}mv^2+\\frac{1}{2}J\\frac{v^2}{r^2}$.",
+       "ar": "الحبل يتحرك بسرعة $v$ فتدور البكرة بسرعة زاوية $\\omega=\\frac{v}{r}$. الطاقة الحركية $=\\frac{1}{2}mv^2+\\frac{1}{2}J\\frac{v^2}{r^2}$."
+      },
+      {
+       "en": "$m_{eq}=m+\\frac{J}{r^2}=5+\\frac{0.1}{0.04}=5+2.5=7.5$ kg.",
+       "ar": "نحسب: $m_{eq}=m+\\frac{J}{r^2}=5+\\frac{0.1}{0.04}=5+2.5=7.5$ kg."
+      }
+     ],
+     "ans": {
+      "en": "$k=16000$ N/m; $m_{eq}=7.5$ kg",
+      "ar": "$k=16000$ N/m؛ $m_{eq}=7.5$ kg"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I add series springs like parallel springs.",
+      "ar": "أجمع النوابض على التوالي كما أجمع التي على التوازي."
+     },
+     "cause": {
+      "en": "The word 'add' is remembered but not which arrangement it belongs to.",
+      "ar": "تُحفظ كلمة 'جمع' دون تذكر الترتيب الذي تنطبق عليه."
+     },
+     "right": {
+      "en": "Ask: same force or same displacement? Same force (series) gives reciprocals; same displacement (parallel) gives a plain sum.",
+      "ar": "اسأل: القوة نفسها أم الإزاحة نفسها؟ القوة نفسها (توالي) تعني جمع المقلوبات، والإزاحة نفسها (توازٍ) تعني الجمع المباشر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I use $I=\\frac{hb^3}{12}$ with the wrong side for the bending direction.",
+      "ar": "أستعمل $I=\\frac{hb^3}{12}$ بالضلع الخطأ لاتجاه الانحناء."
+     },
+     "cause": {
+      "en": "The cube must be on the dimension in the bending direction, and this is easy to swap.",
+      "ar": "المكعب يجب أن يكون على البعد الموازي لاتجاه الانحناء، ويسهل عكسه."
+     },
+     "right": {
+      "en": "The cube goes on the depth $h$ measured along the load direction. A thin ruler bends easily because $h$ is small.",
+      "ar": "المكعب على العمق $h$ المقيس في اتجاه الحمل. المسطرة الرقيقة تنحني بسهولة لأن $h$ صغير."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I use the pulley mass $m$ only and ignore the pulley inertia.",
+      "ar": "أستعمل الكتلة $m$ فقط وأهمل قصور البَكَرة."
+     },
+     "cause": {
+      "en": "A spinning part also stores kinetic energy, but its inertia is in different units.",
+      "ar": "الجزء الدوار يخزّن طاقة حركة أيضًا لكن قصوره بوحدات مختلفة."
+     },
+     "right": {
+      "en": "Convert rotation to the chosen coordinate: $\\frac{J}{r^2}$ has units of kg and adds to $m$.",
+      "ar": "حوّل الدوران إلى الإحداثي المختار: $\\frac{J}{r^2}$ وحدته kg ويُضاف إلى $m$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Free vibration without damping and natural frequency",
+    "ar": "الاهتزاز الحر غير المخمد والتردد الطبيعي (Undamped free vibration)"
+   },
+   "idea": [
+    {
+     "en": "Hang a mass on a spring, pull it down a little and let go. It bounces up and down at its own steady rhythm. A heavy mass bounces slowly, a stiff spring makes it bounce fast. You did not push it again, so nothing forces the rhythm. The rhythm belongs to the system itself.",
+     "ar": "علّق كتلة بنابض واسحبها قليلًا إلى أسفل ثم اتركها. ستتأرجح صعودًا ونزولًا بإيقاع ثابت خاص بها. الكتلة الثقيلة تتأرجح ببطء والنابض الصلب يجعلها أسرع. لم تدفعها مرة أخرى، فلا شيء يفرض الإيقاع، فالإيقاع يخص النظام نفسه."
+    },
+    {
+     "en": "That own rhythm is the natural frequency $\\omega_n$. In the ideal case there is no friction, so the motion never dies. The picture stops being accurate because every real system loses energy, so the bouncing slowly fades. The ideal model is still the right starting point, because the natural frequency of a lightly damped system is almost the same.",
+     "ar": "هذا الإيقاع الخاص هو التردد الطبيعي (Natural frequency) $\\omega_n$. في الحالة المثالية لا يوجد احتكاك فلا تتوقف الحركة أبدًا. تفقد الصورة دقتها لأن كل نظام حقيقي يفقد طاقة فيتلاشى الاهتزاز تدريجيًا. ومع ذلك يبقى النموذج المثالي نقطة البداية الصحيحة لأن التردد الطبيعي لنظام قليل التخميد يكاد يساوي القيمة المثالية."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Newton's law for a single degree of freedom (SDOF) mass-spring system: $m\\ddot x+kx=0$. The solution is $x(t)=x_0\\cos\\omega_nt+\\frac{v_0}{\\omega_n}\\sin\\omega_nt$ with $\\omega_n=\\sqrt{\\frac{k}{m}}$ rad/s, $f_n=\\frac{\\omega_n}{2\\pi}$ Hz, $T=\\frac{1}{f_n}$. The amplitude is $X=\\sqrt{x_0^2+\\left(\\frac{v_0}{\\omega_n}\\right)^2}$ and the phase is $\\phi=\\tan^{-1}\\frac{x_0\\omega_n}{v_0}$ in $x=X\\sin(\\omega_nt+\\phi)$.",
+     "ar": "قانون نيوتن لنظام كتلة ونابض بدرجة حرية واحدة (SDOF): $m\\ddot x+kx=0$. والحل $x(t)=x_0\\cos\\omega_nt+\\frac{v_0}{\\omega_n}\\sin\\omega_nt$ مع $\\omega_n=\\sqrt{\\frac{k}{m}}$ rad/s و $f_n=\\frac{\\omega_n}{2\\pi}$ Hz و $T=\\frac{1}{f_n}$. السعة $X=\\sqrt{x_0^2+\\left(\\frac{v_0}{\\omega_n}\\right)^2}$ والطور $\\phi=\\tan^{-1}\\frac{x_0\\omega_n}{v_0}$ في الصيغة $x=X\\sin(\\omega_nt+\\phi)$."
+    },
+    {
+     "en": "Energy (Rayleigh) method: with no damping, $T_{max}=U_{max}$. For $x=X\\sin\\omega_nt$: $\\frac{1}{2}m(X\\omega_n)^2=\\frac{1}{2}kX^2$ gives $\\omega_n=\\sqrt{\\frac{k}{m}}$ again, and it works for complicated systems. Static deflection form: if the weight causes $\\delta_{st}=\\frac{mg}{k}$, then $\\omega_n=\\sqrt{\\frac{g}{\\delta_{st}}}$. Pendulum (small angles): $\\omega_n=\\sqrt{\\frac{g}{L}}$. Torsional system: $J\\ddot\\theta+k_t\\theta=0$, $\\omega_n=\\sqrt{\\frac{k_t}{J}}$. Always check that $m$ is in kg and $k$ in N/m, then $\\omega_n$ comes out in rad/s.",
+     "ar": "طريقة الطاقة (طريقة رايلي Rayleigh): بلا تخميد تكون $T_{max}=U_{max}$ أي الطاقة الحركية العظمى تساوي طاقة الوضع العظمى. من أجل $x=X\\sin\\omega_nt$: $\\frac{1}{2}m(X\\omega_n)^2=\\frac{1}{2}kX^2$ فنحصل على $\\omega_n=\\sqrt{\\frac{k}{m}}$ ثانية، وهي تصلح للأنظمة المعقدة. وبدلالة الهبوط الساكن: إذا سبّب الوزن $\\delta_{st}=\\frac{mg}{k}$ فإن $\\omega_n=\\sqrt{\\frac{g}{\\delta_{st}}}$. البندول (زوايا صغيرة): $\\omega_n=\\sqrt{\\frac{g}{L}}$. النظام الالتوائي (Torsional): $J\\ddot\\theta+k_t\\theta=0$ و $\\omega_n=\\sqrt{\\frac{k_t}{J}}$. تأكد دائمًا أن $m$ بالكيلوغرام و $k$ بوحدة N/m فيخرج $\\omega_n$ بوحدة rad/s."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find the natural frequency of any single-degree-of-freedom system and predict the free motion from its starting conditions.",
+     "ar": "تستطيع إيجاد التردد الطبيعي لأي نظام بدرجة حرية واحدة والتنبؤ بحركته الحرة من شروطه الابتدائية."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A mass $m=20$ kg on a spring $k=8000$ N/m is released with $x_0=0.01$ m and $v_0=0.4$ m/s. Find $\\omega_n$, $f_n$, $T$, the amplitude and the phase.",
+      "ar": "كتلة $m=20$ kg على نابض $k=8000$ N/m تُترك بـ $x_0=0.01$ m و $v_0=0.4$ m/s. أوجد $\\omega_n$ و $f_n$ و $T$ والسعة والطور."
+     },
+     "steps": [
+      {
+       "en": "$\\omega_n=\\sqrt{\\frac{8000}{20}}=\\sqrt{400}=20$ rad/s.",
+       "ar": "نحسب: $\\omega_n=\\sqrt{\\frac{8000}{20}}=\\sqrt{400}=20$ rad/s."
+      },
+      {
+       "en": "$f_n=\\frac{20}{2\\pi}=3.183$ Hz and $T=\\frac{1}{3.183}=0.314$ s.",
+       "ar": "$f_n=\\frac{20}{2\\pi}=3.183$ Hz و $T=\\frac{1}{3.183}=0.314$ s."
+      },
+      {
+       "en": "$\\frac{v_0}{\\omega_n}=\\frac{0.4}{20}=0.02$ m, so $X=\\sqrt{0.01^2+0.02^2}=0.02236$ m.",
+       "ar": "$\\frac{v_0}{\\omega_n}=\\frac{0.4}{20}=0.02$ m ومنه $X=\\sqrt{0.01^2+0.02^2}=0.02236$ m."
+      },
+      {
+       "en": "$\\phi=\\tan^{-1}\\frac{x_0\\omega_n}{v_0}=\\tan^{-1}\\frac{0.2}{0.4}=26.57^\\circ$. (The mass starts at $0.01$ m, so the phase is not $0$.)",
+       "ar": "$\\phi=\\tan^{-1}\\frac{x_0\\omega_n}{v_0}=\\tan^{-1}\\frac{0.2}{0.4}=26.57^\\circ$. (الكتلة تبدأ من $0.01$ m فالطور ليس صفرًا.)"
+      }
+     ],
+     "ans": {
+      "en": "$\\omega_n=20$ rad/s, $f_n=3.18$ Hz, $T=0.314$ s, $X=22.4$ mm",
+      "ar": "$\\omega_n=20$ rad/s و $f_n=3.18$ Hz و $T=0.314$ s و $X=22.4$ mm"
+     }
+    },
+    {
+     "q": {
+      "en": "A steel shaft ($G=80$ GPa, $d=20$ mm, $L=0.8$ m) is fixed at one end and carries a disc of inertia $J=0.5$ kg$\\cdot$m$^2$ at the other. Find the torsional natural frequency.",
+      "ar": "عمود فولاذي ($G=80$ GPa و $d=20$ mm و $L=0.8$ m) مثبت من طرف ويحمل قرصًا قصوره $J=0.5$ kg$\\cdot$m$^2$ عند الطرف الآخر. أوجد التردد الطبيعي الالتوائي."
+     },
+     "steps": [
+      {
+       "en": "$J_p=\\frac{\\pi d^4}{32}=\\frac{\\pi(0.02)^4}{32}=1.571\\times10^{-8}$ m$^4$.",
+       "ar": "نحسب: $J_p=\\frac{\\pi d^4}{32}=\\frac{\\pi(0.02)^4}{32}=1.571\\times10^{-8}$ m$^4$."
+      },
+      {
+       "en": "$k_t=\\frac{GJ_p}{L}=\\frac{80\\times10^9\\times1.571\\times10^{-8}}{0.8}=1570.8$ N$\\cdot$m/rad.",
+       "ar": "نحسب: $k_t=\\frac{GJ_p}{L}=\\frac{80\\times10^9\\times1.571\\times10^{-8}}{0.8}=1570.8$ N$\\cdot$m/rad."
+      },
+      {
+       "en": "Equation: $J\\ddot\\theta+k_t\\theta=0$, so $\\omega_n=\\sqrt{\\frac{1570.8}{0.5}}=56.05$ rad/s.",
+       "ar": "المعادلة: $J\\ddot\\theta+k_t\\theta=0$ ومنه $\\omega_n=\\sqrt{\\frac{1570.8}{0.5}}=56.05$ rad/s."
+      },
+      {
+       "en": "$f_n=\\frac{56.05}{2\\pi}=8.92$ Hz. Doubling the shaft length would lower $\\omega_n$ by $\\sqrt2$.",
+       "ar": "$f_n=\\frac{56.05}{2\\pi}=8.92$ Hz. مضاعفة طول العمود تقلّل $\\omega_n$ بالمعامل $\\sqrt2$."
+      }
+     ],
+     "ans": {
+      "en": "$\\omega_n=56.05$ rad/s, $f_n=8.92$ Hz",
+      "ar": "$\\omega_n=56.05$ rad/s و $f_n=8.92$ Hz"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I put the mass in grams or the stiffness in N/mm and still read the answer as rad/s.",
+      "ar": "أضع الكتلة بالغرام أو الصلابة بـ N/mm وأقرأ الجواب كأنه rad/s."
+     },
+     "cause": {
+      "en": "The formula $\\sqrt{k/m}$ is correct only in consistent SI units.",
+      "ar": "الصيغة $\\sqrt{k/m}$ صحيحة فقط بوحدات SI المتسقة."
+     },
+     "right": {
+      "en": "Convert to kg and N/m first. Then $\\omega_n$ is in rad/s and $f_n=\\frac{\\omega_n}{2\\pi}$ is in Hz.",
+      "ar": "حوّل أولًا إلى kg و N/m. عندئذ يكون $\\omega_n$ بوحدة rad/s و $f_n=\\frac{\\omega_n}{2\\pi}$ بالهرتز."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I think a bigger starting displacement makes the system vibrate faster.",
+      "ar": "أظن أن إزاحة ابتدائية أكبر تجعل النظام يهتز أسرع."
+     },
+     "cause": {
+      "en": "A bigger push feels more energetic, so students link it to speed of repetition.",
+      "ar": "الدفعة الأكبر تبدو أكثر نشاطًا فيربطها الطلاب بسرعة التكرار."
+     },
+     "right": {
+      "en": "$\\omega_n=\\sqrt{k/m}$ depends only on $k$ and $m$. The starting values change the amplitude, not the frequency.",
+      "ar": "$\\omega_n=\\sqrt{k/m}$ يعتمد على $k$ و $m$ فقط. القيم الابتدائية تغيّر السعة لا التردد."
+     }
+    },
+    {
+     "wrong": {
+      "en": "For a vertical spring I include $mg$ in the equation and get a different $\\omega_n$.",
+      "ar": "في النابض الرأسي أُدخل $mg$ في المعادلة فأحصل على $\\omega_n$ مختلفة."
+     },
+     "cause": {
+      "en": "Gravity seems like an extra force, but it only shifts the equilibrium position.",
+      "ar": "تبدو الجاذبية قوة إضافية لكنها تغيّر موضع الاتزان فقط."
+     },
+     "right": {
+      "en": "Measure $x$ from the static equilibrium position. Then $mg$ cancels with the pre-stretch and $m\\ddot x+kx=0$ stays the same.",
+      "ar": "قِس $x$ من موضع الاتزان الساكن فيلغي $mg$ الاستطالة المسبقة وتبقى المعادلة $m\\ddot x+kx=0$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Damped free vibration and logarithmic decrement",
+    "ar": "الاهتزاز الحر المخمد والتناقص اللوغاريتمي (Damped free vibration)"
+   },
+   "idea": [
+    {
+     "en": "Push a child on a swing once and stop pushing. The swing goes lower each time, because of air and friction, until it stops. Now imagine the swing in water: it hardly swings at all and just creeps back to the middle. Same system, different amount of damping.",
+     "ar": "ادفع طفلًا على أرجوحة مرة واحدة ثم توقف. ينخفض مدى التأرجح في كل مرة بسبب الهواء والاحتكاك حتى تتوقف. والآن تخيل الأرجوحة في الماء: بالكاد تتأرجح وتزحف عائدة إلى الوسط. النظام نفسه لكن مقدار التخميد مختلف."
+    },
+    {
+     "en": "The damper takes energy out of the motion in every cycle. A little damping gives a decaying wave (underdamped). Just enough to stop all oscillation is critical damping. More than that gives a slow creep (overdamped). The picture stops being accurate for dry friction (Coulomb damping), where the amplitude falls in straight steps rather than by a constant ratio; this topic uses viscous damping, force proportional to speed.",
+     "ar": "المخمد (Damper) يسحب طاقة من الحركة في كل دورة. التخميد القليل يعطي موجة متناقصة (ناقص التخميد Underdamped). والتخميد الكافي تمامًا لإيقاف التذبذب هو التخميد الحرج (Critical damping). وما زاد عنه يعطي زحفًا بطيئًا (زائد التخميد Overdamped). وتفقد الصورة دقتها في الاحتكاك الجاف (تخميد كولوم) حيث تتناقص السعة بخطوات متساوية لا بنسبة ثابتة؛ وهذا الموضوع يستعمل التخميد اللزج حيث القوة تتناسب مع السرعة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Equation: $m\\ddot x+c\\dot x+kx=0$. Critical damping coefficient $c_c=2\\sqrt{km}=2m\\omega_n$. Damping ratio $\\zeta=\\frac{c}{c_c}$ (no units). Rewrite as $\\ddot x+2\\zeta\\omega_n\\dot x+\\omega_n^2x=0$. The cases: $\\zeta<1$ underdamped, $\\zeta=1$ critical, $\\zeta>1$ overdamped.",
+     "ar": "المعادلة: $m\\ddot x+c\\dot x+kx=0$. معامل التخميد الحرج $c_c=2\\sqrt{km}=2m\\omega_n$. نسبة التخميد (Damping ratio) $\\zeta=\\frac{c}{c_c}$ وهي بلا وحدة. وتُكتب المعادلة $\\ddot x+2\\zeta\\omega_n\\dot x+\\omega_n^2x=0$. الحالات: $\\zeta<1$ ناقص التخميد و $\\zeta=1$ حرج و $\\zeta>1$ زائد التخميد."
+    },
+    {
+     "en": "Underdamped: $x(t)=Xe^{-\\zeta\\omega_nt}\\sin(\\omega_dt+\\phi)$ with damped natural frequency $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$. The peaks shrink by a constant ratio each cycle. Logarithmic decrement: $\\delta=\\ln\\frac{x_1}{x_2}=\\frac{2\\pi\\zeta}{\\sqrt{1-\\zeta^2}}$, and over $n$ cycles $\\delta=\\frac{1}{n}\\ln\\frac{x_1}{x_{n+1}}$. Inverse: $\\zeta=\\frac{\\delta}{\\sqrt{4\\pi^2+\\delta^2}}$. For small damping $\\zeta\\approx\\frac{\\delta}{2\\pi}$. Critical and overdamped motion do not oscillate; they return to rest without crossing zero more than once.",
+     "ar": "ناقص التخميد: $x(t)=Xe^{-\\zeta\\omega_nt}\\sin(\\omega_dt+\\phi)$ مع التردد الطبيعي المخمد (Damped natural frequency) $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$. تتناقص القمم بنسبة ثابتة في كل دورة. التناقص اللوغاريتمي (Logarithmic decrement): $\\delta=\\ln\\frac{x_1}{x_2}=\\frac{2\\pi\\zeta}{\\sqrt{1-\\zeta^2}}$ وعلى $n$ دورة $\\delta=\\frac{1}{n}\\ln\\frac{x_1}{x_{n+1}}$. والعكس: $\\zeta=\\frac{\\delta}{\\sqrt{4\\pi^2+\\delta^2}}$. وللتخميد الصغير $\\zeta\\approx\\frac{\\delta}{2\\pi}$. أما الحرج وزائد التخميد فلا يتذبذبان بل يعودان إلى السكون دون عبور الصفر أكثر من مرة."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can classify the damping of any SDOF system, find its damped frequency, and measure damping from a recorded decay.",
+     "ar": "تستطيع تصنيف تخميد أي نظام SDOF وإيجاد تردده المخمد وقياس التخميد من تسجيل لتناقص الاهتزاز."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "For $m=20$ kg, $k=8000$ N/m, $c=80$ N$\\cdot$s/m find $c_c$, $\\zeta$, $\\omega_d$, $\\delta$ and the ratio of successive peaks.",
+      "ar": "من أجل $m=20$ kg و $k=8000$ N/m و $c=80$ N$\\cdot$s/m أوجد $c_c$ و $\\zeta$ و $\\omega_d$ و $\\delta$ ونسبة القمتين المتتاليتين."
+     },
+     "steps": [
+      {
+       "en": "$c_c=2\\sqrt{km}=2\\sqrt{8000\\times20}=2\\times400=800$ N$\\cdot$s/m.",
+       "ar": "نحسب: $c_c=2\\sqrt{km}=2\\sqrt{8000\\times20}=2\\times400=800$ N$\\cdot$s/m."
+      },
+      {
+       "en": "$\\zeta=\\frac{80}{800}=0.1$, so the system is underdamped.",
+       "ar": "$\\zeta=\\frac{80}{800}=0.1$ فالنظام ناقص التخميد."
+      },
+      {
+       "en": "$\\omega_n=20$ rad/s, so $\\omega_d=20\\sqrt{1-0.01}=19.90$ rad/s.",
+       "ar": "$\\omega_n=20$ rad/s ومنه $\\omega_d=20\\sqrt{1-0.01}=19.90$ rad/s."
+      },
+      {
+       "en": "$\\delta=\\frac{2\\pi(0.1)}{\\sqrt{0.99}}=0.6315$, and $\\frac{x_1}{x_2}=e^{0.6315}=1.880$: each peak is about 53 percent of the last.",
+       "ar": "$\\delta=\\frac{2\\pi(0.1)}{\\sqrt{0.99}}=0.6315$ و $\\frac{x_1}{x_2}=e^{0.6315}=1.880$: كل قمة نحو 53 بالمئة من التي قبلها."
+      }
+     ],
+     "ans": {
+      "en": "$c_c=800$, $\\zeta=0.1$, $\\omega_d=19.90$ rad/s, $\\delta=0.632$, ratio $1.88$",
+      "ar": "$c_c=800$ و $\\zeta=0.1$ و $\\omega_d=19.90$ rad/s و $\\delta=0.632$ والنسبة $1.88$"
+     }
+    },
+    {
+     "q": {
+      "en": "A vibration record shows a peak of 10 mm, and 5 cycles later the peak is 2 mm. Find $\\delta$ and $\\zeta$. If $m=20$ kg and $k=8000$ N/m, find $c$.",
+      "ar": "سجل اهتزاز يبيّن قمة 10 mm وبعد 5 دورات تصبح القمة 2 mm. أوجد $\\delta$ و $\\zeta$. وإذا كانت $m=20$ kg و $k=8000$ N/m فأوجد $c$."
+     },
+     "steps": [
+      {
+       "en": "$\\delta=\\frac{1}{n}\\ln\\frac{x_1}{x_{n+1}}=\\frac{1}{5}\\ln\\frac{10}{2}=\\frac{\\ln5}{5}=\\frac{1.609}{5}=0.3219$.",
+       "ar": "نحسب: $\\delta=\\frac{1}{n}\\ln\\frac{x_1}{x_{n+1}}=\\frac{1}{5}\\ln\\frac{10}{2}=\\frac{\\ln5}{5}=\\frac{1.609}{5}=0.3219$."
+      },
+      {
+       "en": "$\\zeta=\\frac{\\delta}{\\sqrt{4\\pi^2+\\delta^2}}=\\frac{0.3219}{\\sqrt{39.478+0.1036}}=\\frac{0.3219}{6.2913}=0.0512$.",
+       "ar": "نحسب: $\\zeta=\\frac{\\delta}{\\sqrt{4\\pi^2+\\delta^2}}=\\frac{0.3219}{\\sqrt{39.478+0.1036}}=\\frac{0.3219}{6.2913}=0.0512$."
+      },
+      {
+       "en": "$c_c=2\\sqrt{8000\\times20}=800$ N$\\cdot$s/m.",
+       "ar": "نحسب: $c_c=2\\sqrt{8000\\times20}=800$ N$\\cdot$s/m."
+      },
+      {
+       "en": "$c=\\zeta c_c=0.0512\\times800=40.9$ N$\\cdot$s/m. Check with the small-damping rule: $\\frac{\\delta}{2\\pi}=0.0512$, which agrees.",
+       "ar": "$c=\\zeta c_c=0.0512\\times800=40.9$ N$\\cdot$s/m. تحقق بقاعدة التخميد الصغير: $\\frac{\\delta}{2\\pi}=0.0512$ وهي متفقة."
+      }
+     ],
+     "ans": {
+      "en": "$\\delta=0.322$, $\\zeta=0.0512$, $c\\approx40.9$ N$\\cdot$s/m",
+      "ar": "$\\delta=0.322$ و $\\zeta=0.0512$ و $c\\approx40.9$ N$\\cdot$s/m"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I use $\\omega_n$ for the measured vibration frequency of a damped system.",
+      "ar": "أستعمل $\\omega_n$ للتردد المقيس لنظام مخمد."
+     },
+     "cause": {
+      "en": "The two are close for small damping, so the difference is ignored.",
+      "ar": "القيمتان متقاربتان عند التخميد الصغير فيُهمل الفرق."
+     },
+     "right": {
+      "en": "The measured frequency is $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$. Use $\\omega_d$ for the shape of the decay and $\\omega_n$ for the $\\sqrt{k/m}$ formulas.",
+      "ar": "التردد المقيس هو $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$. استعمل $\\omega_d$ لشكل التناقص و $\\omega_n$ في صيغ $\\sqrt{k/m}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I write $\\delta=\\frac{x_1}{x_2}$ without the logarithm.",
+      "ar": "أكتب $\\delta=\\frac{x_1}{x_2}$ دون اللوغاريتم."
+     },
+     "cause": {
+      "en": "The ratio is easy to see in the data, and the name 'decrement' sounds like a ratio.",
+      "ar": "النسبة سهلة الملاحظة في البيانات واسم 'التناقص' يوحي بنسبة."
+     },
+     "right": {
+      "en": "$\\delta$ is the natural log of the ratio: $\\delta=\\ln\\frac{x_1}{x_2}$. Use a calculator's ln key.",
+      "ar": "$\\delta$ هو اللوغاريتم الطبيعي للنسبة: $\\delta=\\ln\\frac{x_1}{x_2}$. استعمل زر ln في الآلة الحاسبة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I say 'the system oscillates' for $\\zeta=1.5$.",
+      "ar": "أقول 'النظام يتذبذب' عندما $\\zeta=1.5$."
+     },
+     "cause": {
+      "en": "Every vibration topic starts with oscillation, so it is assumed for all cases.",
+      "ar": "كل موضوع اهتزاز يبدأ بالتذبذب فيُفترض في كل الحالات."
+     },
+     "right": {
+      "en": "Oscillation needs $\\zeta<1$. For $\\zeta\\ge1$ the mass only creeps back to rest.",
+      "ar": "التذبذب يتطلب $\\zeta<1$. أما عند $\\zeta\\ge1$ فتعود الكتلة إلى السكون زاحفةً فقط."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Forced harmonic vibration, frequency response and resonance",
+    "ar": "الاهتزاز القسري التوافقي والاستجابة الترددية والرنين (Forced vibration and resonance)"
+   },
+   "idea": [
+    {
+     "en": "Again the swing. This time a parent pushes it every cycle. If the pushes come at the swing's own rhythm, each push adds to the motion and the swing rises higher and higher. If the pushes come too fast or too slow, they fight the swing and it stays low. Timing matters more than strength.",
+     "ar": "نعود إلى الأرجوحة. هذه المرة يدفعها أحد الوالدين في كل دورة. إذا جاءت الدفعات على إيقاع الأرجوحة نفسه تضيف كل دفعة إلى الحركة فترتفع أكثر فأكثر. وإذا جاءت أسرع أو أبطأ مما ينبغي فإنها تتعارض مع الحركة فتبقى الأرجوحة منخفضة. التوقيت أهم من القوة."
+    },
+    {
+     "en": "Resonance is the name for pushing at the system's own natural frequency, and it gives a large response. The picture stops being accurate because a real structure does not rise forever: damping limits the amplitude to a finite peak. Also, once a steady state is reached, the system vibrates at the forcing frequency, not at its own, which the swing picture hides.",
+     "ar": "الرنين (Resonance) هو الدفع عند التردد الطبيعي للنظام، وينتج عنه استجابة كبيرة. تفقد الصورة دقتها لأن المنشأ الحقيقي لا يرتفع إلى ما لا نهاية، فالتخميد يحدّ السعة بقمة محدودة. كذلك فإن النظام في الحالة المستقرة يهتز بتردد القوة المؤثرة لا بترده الخاص، وهذا ما تخفيه صورة الأرجوحة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Equation: $m\\ddot x+c\\dot x+kx=F_0\\sin\\omega t$. After the transient dies, the steady response is $x=X\\sin(\\omega t-\\phi)$. Define the frequency ratio $r=\\frac{\\omega}{\\omega_n}$. Then $X=\\frac{F_0/k}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$ and $\\phi=\\tan^{-1}\\frac{2\\zeta r}{1-r^2}$ (take $\\phi$ between $0^\\circ$ and $180^\\circ$). The static deflection is $\\frac{F_0}{k}$.",
+     "ar": "المعادلة: $m\\ddot x+c\\dot x+kx=F_0\\sin\\omega t$. بعد زوال الجزء العابر (Transient) تكون الاستجابة المستقرة $x=X\\sin(\\omega t-\\phi)$. نعرّف نسبة التردد $r=\\frac{\\omega}{\\omega_n}$. فيكون $X=\\frac{F_0/k}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$ و $\\phi=\\tan^{-1}\\frac{2\\zeta r}{1-r^2}$ (تؤخذ $\\phi$ بين $0^\\circ$ و $180^\\circ$). والهبوط الساكن هو $\\frac{F_0}{k}$."
+    },
+    {
+     "en": "Magnification factor $M=\\frac{X}{F_0/k}=\\frac{1}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$. Three regions: $r\\ll1$, $M\\approx1$ (stiffness controls, response follows the force); $r\\approx1$, $M$ is large (damping controls); $r\\gg1$, $M\\approx\\frac{1}{r^2}$ (mass controls, small response). At $r=1$: $M=\\frac{1}{2\\zeta}$ and $\\phi=90^\\circ$. The peak of $M$ is at $r=\\sqrt{1-2\\zeta^2}$ with value $\\frac{1}{2\\zeta\\sqrt{1-\\zeta^2}}$. Half-power bandwidth: $\\zeta\\approx\\frac{\\omega_2-\\omega_1}{2\\omega_n}$. With no damping the amplitude at $r=1$ is infinite, which is a model limit, not reality.",
+     "ar": "معامل التكبير (Magnification factor) $M=\\frac{X}{F_0/k}=\\frac{1}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$. ثلاث مناطق: عندما $r\\ll1$ يكون $M\\approx1$ (الصلابة تتحكم والاستجابة تتبع القوة)؛ وعندما $r\\approx1$ يكون $M$ كبيرًا (التخميد يتحكم)؛ وعندما $r\\gg1$ يكون $M\\approx\\frac{1}{r^2}$ (الكتلة تتحكم والاستجابة صغيرة). عند $r=1$: $M=\\frac{1}{2\\zeta}$ و $\\phi=90^\\circ$. وقمة $M$ عند $r=\\sqrt{1-2\\zeta^2}$ بقيمة $\\frac{1}{2\\zeta\\sqrt{1-\\zeta^2}}$. وعرض نطاق نصف القدرة: $\\zeta\\approx\\frac{\\omega_2-\\omega_1}{2\\omega_n}$. وبلا تخميد تكون السعة عند $r=1$ لانهائية، وهذا حد النموذج لا الواقع."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can predict how large a machine or structure will vibrate under a steady harmonic force at any speed, and see why resonance must be avoided.",
+     "ar": "تستطيع التنبؤ بمقدار اهتزاز آلة أو منشأ تحت قوة توافقية ثابتة عند أي سرعة، وتفهم لماذا يجب تجنب الرنين."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "$m=20$ kg, $k=8000$ N/m, $c=80$ N$\\cdot$s/m, $F_0=100$ N at $\\omega=15$ rad/s. Find the steady amplitude and phase.",
+      "ar": "$m=20$ kg و $k=8000$ N/m و $c=80$ N$\\cdot$s/m و $F_0=100$ N عند $\\omega=15$ rad/s. أوجد السعة المستقرة والطور."
+     },
+     "steps": [
+      {
+       "en": "$\\omega_n=20$ rad/s, $\\zeta=0.1$, so $r=\\frac{15}{20}=0.75$ and $\\frac{F_0}{k}=\\frac{100}{8000}=0.0125$ m.",
+       "ar": "$\\omega_n=20$ rad/s و $\\zeta=0.1$ ومنه $r=\\frac{15}{20}=0.75$ و $\\frac{F_0}{k}=\\frac{100}{8000}=0.0125$ m."
+      },
+      {
+       "en": "$1-r^2=0.4375$ and $2\\zeta r=0.15$.",
+       "ar": "$1-r^2=0.4375$ و $2\\zeta r=0.15$."
+      },
+      {
+       "en": "$M=\\frac{1}{\\sqrt{0.4375^2+0.15^2}}=\\frac{1}{0.4625}=2.162$, so $X=0.0125\\times2.162=0.0270$ m.",
+       "ar": "$M=\\frac{1}{\\sqrt{0.4375^2+0.15^2}}=\\frac{1}{0.4625}=2.162$ ومنه $X=0.0125\\times2.162=0.0270$ m."
+      },
+      {
+       "en": "$\\phi=\\tan^{-1}\\frac{0.15}{0.4375}=18.9^\\circ$: the motion lags the force a little because $r<1$.",
+       "ar": "$\\phi=\\tan^{-1}\\frac{0.15}{0.4375}=18.9^\\circ$: الحركة تتأخر قليلًا عن القوة لأن $r<1$."
+      }
+     ],
+     "ans": {
+      "en": "$X=27.0$ mm, $\\phi=18.9^\\circ$",
+      "ar": "$X=27.0$ mm و $\\phi=18.9^\\circ$"
+     }
+    },
+    {
+     "q": {
+      "en": "For the same system, find the amplitude at resonance and at $\\omega=60$ rad/s.",
+      "ar": "للنظام نفسه أوجد السعة عند الرنين وعند $\\omega=60$ rad/s."
+     },
+     "steps": [
+      {
+       "en": "At resonance $r=1$: $M=\\frac{1}{2\\zeta}=\\frac{1}{0.2}=5$, so $X=0.0125\\times5=0.0625$ m $=62.5$ mm.",
+       "ar": "عند الرنين $r=1$: $M=\\frac{1}{2\\zeta}=\\frac{1}{0.2}=5$ ومنه $X=0.0125\\times5=0.0625$ m $=62.5$ mm."
+      },
+      {
+       "en": "The phase at resonance is $90^\\circ$ whatever the damping.",
+       "ar": "الطور عند الرنين $90^\\circ$ أيًّا كان التخميد."
+      },
+      {
+       "en": "At $\\omega=60$: $r=3$, $1-r^2=-8$, $2\\zeta r=0.6$, so $M=\\frac{1}{\\sqrt{64+0.36}}=0.1247$.",
+       "ar": "عند $\\omega=60$: $r=3$ و $1-r^2=-8$ و $2\\zeta r=0.6$ ومنه $M=\\frac{1}{\\sqrt{64+0.36}}=0.1247$."
+      },
+      {
+       "en": "$X=0.0125\\times0.1247=1.56$ mm, and $\\phi=180^\\circ-\\tan^{-1}\\frac{0.6}{8}=175.7^\\circ$: the mass moves almost opposite to the force.",
+       "ar": "$X=0.0125\\times0.1247=1.56$ mm و $\\phi=180^\\circ-\\tan^{-1}\\frac{0.6}{8}=175.7^\\circ$: الكتلة تتحرك تقريبًا عكس القوة."
+      }
+     ],
+     "ans": {
+      "en": "$62.5$ mm at resonance; $1.56$ mm at $60$ rad/s",
+      "ar": "$62.5$ mm عند الرنين؛ $1.56$ mm عند $60$ rad/s"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I think the amplitude at resonance is always infinite.",
+      "ar": "أظن أن السعة عند الرنين لانهائية دائمًا."
+     },
+     "cause": {
+      "en": "The undamped textbook case shows $M\\to\\infty$, and students carry it to real cases.",
+      "ar": "حالة الكتاب بلا تخميد تعطي $M\\to\\infty$ فينقلها الطلاب إلى الحالات الحقيقية."
+     },
+     "right": {
+      "en": "With damping, $M=\\frac{1}{2\\zeta}$ at $r=1$, a finite value. Real systems always have some damping, though it may be small.",
+      "ar": "مع التخميد يكون $M=\\frac{1}{2\\zeta}$ عند $r=1$ وهي قيمة محدودة. الأنظمة الحقيقية فيها دائمًا بعض التخميد وإن كان صغيرًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I use $\\omega_n$ in place of $\\omega$ in the numerator and get $r=1$ for every case.",
+      "ar": "أستعمل $\\omega_n$ بدل $\\omega$ في البسط فيخرج $r=1$ دائمًا."
+     },
+     "cause": {
+      "en": "The two frequencies have similar symbols and the ratio is skipped.",
+      "ar": "للتردّدين رمزان متشابهان ويُتخطى حساب النسبة."
+     },
+     "right": {
+      "en": "$\\omega$ is the forcing frequency (what you apply) and $\\omega_n$ is the natural frequency (what the system owns). Compute $r=\\frac{\\omega}{\\omega_n}$ first.",
+      "ar": "$\\omega$ هو تردد القوة (ما تطبّقه) و $\\omega_n$ هو التردد الطبيعي (ما يملكه النظام). احسب $r=\\frac{\\omega}{\\omega_n}$ أولًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I give the phase as $\\tan^{-1}\\frac{2\\zeta r}{1-r^2}$ and get a negative angle for $r>1$.",
+      "ar": "أعطي الطور $\\tan^{-1}\\frac{2\\zeta r}{1-r^2}$ فيخرج سالبًا عندما $r>1$."
+     },
+     "cause": {
+      "en": "The calculator returns an angle between $-90^\\circ$ and $90^\\circ$ only.",
+      "ar": "الآلة تعطي زاوية بين $-90^\\circ$ و $90^\\circ$ فقط."
+     },
+     "right": {
+      "en": "Phase is between $0^\\circ$ and $180^\\circ$. For $r>1$ the denominator is negative, so add $180^\\circ$ to the calculator value.",
+      "ar": "الطور بين $0^\\circ$ و $180^\\circ$. عندما $r>1$ يكون المقام سالبًا فأضف $180^\\circ$ إلى قيمة الآلة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Rotating unbalance and base excitation",
+    "ar": "اللااتزان الدوّار والإثارة عبر القاعدة (Rotating unbalance and base excitation)"
+   },
+   "idea": [
+    {
+     "en": "A washing machine shakes hard when the clothes bunch up on one side. The lump of wet clothes is a small extra weight far from the centre, and as the drum spins it swings around and pushes the whole machine sideways every turn. The faster it spins, the harder the push. Now think of a car on a bumpy road: the road moves the wheels, and the wheels move the body through the springs.",
+     "ar": "غسّالة تهتز بقوة عندما تتجمع الملابس في جهة واحدة. كتلة الملابس المبللة وزن صغير إضافي بعيد عن المركز، وعندما يدور الحوض يدور معه ويدفع الآلة كلها جانبيًا في كل دورة. وكلما زادت السرعة زادت الدفعة. وفكّر الآن في سيارة على طريق مطبّات: الطريق يحرّك العجلات والعجلات تحرك الهيكل عبر النوابض."
+    },
+    {
+     "en": "Both cases are forced vibration, but the 'force' is different. In unbalance the force grows with the square of speed. In base excitation the ground moves instead of a force pushing the mass. The picture stops being accurate when the clothes shift position during the spin; the model assumes a fixed unbalance mass at fixed radius.",
+     "ar": "كلتا الحالتين اهتزاز قسري لكن 'القوة' تختلف. في اللااتزان (Unbalance) تتزايد القوة مع مربع السرعة. وفي إثارة القاعدة (Base excitation) تتحرك الأرض بدل أن تدفع قوة الكتلة. وتفقد الصورة دقتها عندما تتحرك الملابس أثناء الدوران، فالنموذج يفترض كتلة لا اتزان ثابتة عند نصف قطر ثابت."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Rotating unbalance: total mass $M$ (machine including the eccentric mass $m$ at radius $e$). The rotating force has magnitude $me\\omega^2$, and its vertical component acts as $F_0\\sin\\omega t$ with $F_0=me\\omega^2$. The response is $X=\\frac{me}{M}\\cdot\\frac{r^2}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$. For $r\\ll1$ the response is small; for $r\\gg1$, $X\\to\\frac{me}{M}$ (the machine settles about its own centre of mass); at $r\\approx1$ it peaks. The force passed to the foundation is $F_T=X\\sqrt{k^2+(c\\omega)^2}$. A rotating shaft carrying a disc whirls violently at its critical speed, the shaft speed equal to its bending natural frequency $\\omega_c=\\sqrt{k/m}$, with $k$ the bending stiffness of the shaft at the disc; run well away from it.",
+     "ar": "اللااتزان الدوار: الكتلة الكلية $M$ (الآلة شاملة الكتلة اللامركزية $m$ عند نصف القطر $e$). القوة الدوارة مقدارها $me\\omega^2$ ومركبتها الرأسية $F_0\\sin\\omega t$ حيث $F_0=me\\omega^2$. الاستجابة $X=\\frac{me}{M}\\cdot\\frac{r^2}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$. عندما $r\\ll1$ تكون الاستجابة صغيرة؛ وعندما $r\\gg1$ يؤول $X$ إلى $\\frac{me}{M}$ (تستقر الآلة حول مركز كتلتها)؛ وعند $r\\approx1$ تبلغ ذروتها. والقوة المنقولة إلى الأساس $F_T=X\\sqrt{k^2+(c\\omega)^2}$. والعمود الدوّار الذي يحمل قرصًا يدور دورانًا عنيفًا (الدوامان Whirling) عند سرعته الحرجة (Critical speed) أي عندما تساوي سرعة دورانه تردده الطبيعي في الانحناء $\\omega_c=\\sqrt{k/m}$ حيث $k$ صلابة انحناء العمود عند القرص؛ ويجب أن يعمل بعيدًا عنها."
+    },
+    {
+     "en": "Base excitation: the base moves as $y=Y\\sin\\omega t$ and the mass moves as $x$. The absolute motion amplitude is $X=Y\\sqrt{\\frac{1+(2\\zeta r)^2}{(1-r^2)^2+(2\\zeta r)^2}}$. The ratio $\\frac{X}{Y}$ is the displacement transmissibility $T_d$. All curves pass through $\\frac{X}{Y}=1$ at $r=\\sqrt2$; below it the mass moves more than the base, above it less. For a road with wavelength $\\lambda$ and vehicle speed $v$: $f=\\frac{v}{\\lambda}$ and $\\omega=2\\pi f$.",
+     "ar": "إثارة القاعدة: تتحرك القاعدة وفق $y=Y\\sin\\omega t$ وتتحرك الكتلة بـ $x$. السعة المطلقة للكتلة $X=Y\\sqrt{\\frac{1+(2\\zeta r)^2}{(1-r^2)^2+(2\\zeta r)^2}}$. والنسبة $\\frac{X}{Y}$ هي قابلية انتقال الإزاحة (Displacement transmissibility) $T_d$. وكل المنحنيات تمر بالقيمة $\\frac{X}{Y}=1$ عند $r=\\sqrt2$؛ قبلها تتحرك الكتلة أكثر من القاعدة وبعدها أقل. ولطريق طول موجته $\\lambda$ وسرعة مركبة $v$: $f=\\frac{v}{\\lambda}$ و $\\omega=2\\pi f$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can size the vibration of a motor on its mounts and of a vehicle or instrument riding on a moving base.",
+     "ar": "تستطيع تقدير اهتزاز محرك على قواعده واهتزاز مركبة أو جهاز يركب على قاعدة متحركة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A motor of total mass $M=50$ kg has an eccentric mass $m=0.5$ kg at $e=0.04$ m. It sits on mounts with $k=2\\times10^5$ N/m and $\\zeta=0.05$, and runs at 1200 rpm. Find the vibration amplitude and the force transmitted to the floor.",
+      "ar": "محرك كتلته الكلية $M=50$ kg فيه كتلة لامركزية $m=0.5$ kg عند $e=0.04$ m. يستند على قواعد $k=2\\times10^5$ N/m و $\\zeta=0.05$ ويدور بسرعة 1200 rpm. أوجد سعة الاهتزاز والقوة المنقولة إلى الأرض."
+     },
+     "steps": [
+      {
+       "en": "$\\omega_n=\\sqrt{\\frac{2\\times10^5}{50}}=63.25$ rad/s; $\\omega=\\frac{1200\\times2\\pi}{60}=125.66$ rad/s; $r=1.987$.",
+       "ar": "$\\omega_n=\\sqrt{\\frac{2\\times10^5}{50}}=63.25$ rad/s؛ $\\omega=\\frac{1200\\times2\\pi}{60}=125.66$ rad/s؛ $r=1.987$."
+      },
+      {
+       "en": "$1-r^2=-2.948$, $2\\zeta r=0.1987$; denominator $\\sqrt{8.69+0.0395}=2.955$.",
+       "ar": "$1-r^2=-2.948$ و $2\\zeta r=0.1987$؛ المقام $\\sqrt{8.69+0.0395}=2.955$."
+      },
+      {
+       "en": "$X=\\frac{me}{M}\\frac{r^2}{2.955}=\\frac{0.02}{50}\\times\\frac{3.948}{2.955}=0.4\\times10^{-3}\\times1.336=0.534$ mm.",
+       "ar": "نحسب: $X=\\frac{me}{M}\\frac{r^2}{2.955}=\\frac{0.02}{50}\\times\\frac{3.948}{2.955}=0.4\\times10^{-3}\\times1.336=0.534$ mm."
+      },
+      {
+       "en": "$c=2\\zeta\\sqrt{kM}=2(0.05)\\sqrt{10^7}=316.2$ N$\\cdot$s/m, $c\\omega=39{,}740$; $F_T=X\\sqrt{k^2+(c\\omega)^2}=0.000534\\times\\sqrt{(2\\times10^5)^2+39740^2}=109$ N. The unbalance force is $me\\omega^2=316$ N, so the mounts cut it to about a third.",
+       "ar": "$c=2\\zeta\\sqrt{kM}=2(0.05)\\sqrt{10^7}=316.2$ N$\\cdot$s/m و $c\\omega=39{,}740$؛ $F_T=X\\sqrt{k^2+(c\\omega)^2}=0.000534\\times\\sqrt{(2\\times10^5)^2+39740^2}=109$ N. قوة اللااتزان $me\\omega^2=316$ N فالقواعد خفّضتها إلى نحو الثلث."
+      }
+     ],
+     "ans": {
+      "en": "$X=0.534$ mm; $F_T\\approx109$ N",
+      "ar": "$X=0.534$ mm؛ $F_T\\approx109$ N"
+     }
+    },
+    {
+     "q": {
+      "en": "A vehicle part of mass $m=300$ kg rides on a suspension $k=60000$ N/m, $\\zeta=0.3$. The road is a sine wave of amplitude $0.05$ m and wavelength $5$ m. Find the body amplitude at $72$ km/h.",
+      "ar": "جزء من مركبة كتلته $m=300$ kg على تعليق $k=60000$ N/m و $\\zeta=0.3$. الطريق موجة جيبية سعتها $0.05$ m وطولها الموجي $5$ m. أوجد سعة الهيكل عند $72$ km/h."
+     },
+     "steps": [
+      {
+       "en": "Speed $v=\\frac{72}{3.6}=20$ m/s, so $f=\\frac{20}{5}=4$ Hz and $\\omega=25.13$ rad/s.",
+       "ar": "السرعة $v=\\frac{72}{3.6}=20$ m/s فيكون $f=\\frac{20}{5}=4$ Hz و $\\omega=25.13$ rad/s."
+      },
+      {
+       "en": "$\\omega_n=\\sqrt{\\frac{60000}{300}}=14.14$ rad/s, so $r=1.777$.",
+       "ar": "$\\omega_n=\\sqrt{\\frac{60000}{300}}=14.14$ rad/s ومنه $r=1.777$."
+      },
+      {
+       "en": "$2\\zeta r=1.066$; numerator $\\sqrt{1+1.137}=1.462$; $1-r^2=-2.158$; denominator $\\sqrt{4.657+1.137}=2.407$.",
+       "ar": "$2\\zeta r=1.066$؛ البسط $\\sqrt{1+1.137}=1.462$؛ $1-r^2=-2.158$؛ المقام $\\sqrt{4.657+1.137}=2.407$."
+      },
+      {
+       "en": "$\\frac{X}{Y}=\\frac{1.462}{2.407}=0.607$, so $X=0.05\\times0.607=0.0304$ m $=30.4$ mm. Since $r>\\sqrt2$, the body moves less than the road.",
+       "ar": "$\\frac{X}{Y}=\\frac{1.462}{2.407}=0.607$ ومنه $X=0.05\\times0.607=0.0304$ m $=30.4$ mm. وبما أن $r>\\sqrt2$ فالهيكل يتحرك أقل من الطريق."
+      }
+     ],
+     "ans": {
+      "en": "$X\\approx30.4$ mm",
+      "ar": "الجواب: $X\\approx30.4$ mm"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I use a constant force $F_0$ for unbalance at every speed.",
+      "ar": "أستعمل قوة ثابتة $F_0$ للااتزان عند كل سرعة."
+     },
+     "cause": {
+      "en": "In the previous topic $F_0$ was fixed, so the habit carries over.",
+      "ar": "في الموضوع السابق كانت $F_0$ ثابتة فينتقل الاعتياد."
+     },
+     "right": {
+      "en": "Unbalance force is $me\\omega^2$: it quadruples if the speed doubles. That is why the factor $r^2$ appears.",
+      "ar": "قوة اللااتزان $me\\omega^2$: تتضاعف أربع مرات إذا تضاعفت السرعة. ولهذا يظهر العامل $r^2$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I use the eccentric mass $m$ as the total mass in $\\omega_n$.",
+      "ar": "أستعمل الكتلة اللامركزية $m$ ككتلة كلية في $\\omega_n$."
+     },
+     "cause": {
+      "en": "Two masses appear in the data and they are confused.",
+      "ar": "تظهر كتلتان في المعطيات فتختلطان."
+     },
+     "right": {
+      "en": "$\\omega_n=\\sqrt{k/M}$ uses the total mass $M$. The small mass $m$ appears only in the product $me$.",
+      "ar": "$\\omega_n=\\sqrt{k/M}$ يستعمل الكتلة الكلية $M$. أما الكتلة الصغيرة $m$ فتظهر في الجداء $me$ فقط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I believe a softer mount always lowers the base-excited motion.",
+      "ar": "أعتقد أن القاعدة الألين تخفض الحركة دائمًا."
+     },
+     "cause": {
+      "en": "Softer is linked to isolation, which is true only above $r=\\sqrt2$.",
+      "ar": "اللين يرتبط بالعزل وهذا صحيح فقط عند $r>\\sqrt2$."
+     },
+     "right": {
+      "en": "Check $r$. A softer mount lowers $\\omega_n$ and raises $r$. If $r$ passes through 1 on the way, the motion can get worse before it gets better.",
+      "ar": "افحص $r$. القاعدة الألين تخفض $\\omega_n$ وتزيد $r$. فإذا مرّ $r$ بالقيمة 1 في الطريق فقد تسوء الحركة قبل أن تتحسن."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Vibration isolation and transmissibility",
+    "ar": "عزل الاهتزاز وقابلية الانتقال (Vibration isolation and transmissibility)"
+   },
+   "idea": [
+    {
+     "en": "Put a heavy washing machine on a thick soft foam pad. The floor feels almost nothing, because the soft pad lets the machine move without dragging the floor with it. Put the same machine on a rigid steel plate and the floor shakes. A soft support can protect the floor. In the same way a soft support protects delicate equipment from a shaking floor.",
+     "ar": "ضع غسّالة ثقيلة على وسادة إسفنجية سميكة ولينة. لن تشعر الأرض بشيء تقريبًا لأن الوسادة اللينة تسمح للآلة بالحركة دون أن تجرّ الأرض معها. ضع الآلة نفسها على صفيحة فولاذية صلبة فتهتز الأرض. فالدعامة اللينة تحمي الأرض، وبالطريقة نفسها تحمي المعدات الحساسة من أرض مهتزة."
+    },
+    {
+     "en": "This idea is vibration isolation. The soft support must be soft enough compared with the machine's driving frequency, so that the natural frequency is well below it. The picture stops being accurate if the mount is too soft: the machine then sags and sways too much at start-up, when it crosses resonance, and the mount may bottom out. Isolation is a trade-off.",
+     "ar": "هذه الفكرة هي عزل الاهتزاز (Vibration isolation). ويجب أن تكون الدعامة لينة بما يكفي مقارنة بتردد تشغيل الآلة بحيث يكون التردد الطبيعي أقل منه بكثير. وتفقد الصورة دقتها إذا كانت الدعامة شديدة اللين: فتهبط الآلة وتتمايل كثيرًا عند التشغيل حين تعبر الرنين وقد تلامس الدعامة حدّها. العزل موازنة بين أمرين."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Transmissibility $TR=\\frac{F_T}{F_0}$ (force isolation) $=\\frac{X}{Y}$ (motion isolation) $=\\sqrt{\\frac{1+(2\\zeta r)^2}{(1-r^2)^2+(2\\zeta r)^2}}$, with $r=\\frac{\\omega}{\\omega_n}$. Isolation exists only when $TR<1$, that is $r>\\sqrt2$. For $r<\\sqrt2$ the mount makes things worse. In the isolation region more damping gives a higher $TR$, so use light damping, but enough to limit the resonance peak when the machine passes through it.",
+     "ar": "قابلية الانتقال (Transmissibility) $TR=\\frac{F_T}{F_0}$ (عزل القوة) $=\\frac{X}{Y}$ (عزل الحركة) $=\\sqrt{\\frac{1+(2\\zeta r)^2}{(1-r^2)^2+(2\\zeta r)^2}}$ مع $r=\\frac{\\omega}{\\omega_n}$. يوجد عزل فقط عندما $TR<1$ أي $r>\\sqrt2$. وعندما $r<\\sqrt2$ تزيد القاعدة الأمر سوءًا. وفي منطقة العزل يعطي التخميد الأكبر قيمة $TR$ أكبر، فنستعمل تخميدًا خفيفًا لكنه كافٍ للحد من ذروة الرنين عند عبور الآلة له."
+    },
+    {
+     "en": "Design steps for an isolator: (1) get the disturbing frequency $\\omega$ and the mass $m$; (2) choose the required $TR$ or isolation efficiency $\\eta=1-TR$; (3) for light damping use $TR\\approx\\frac{1}{r^2-1}$, so $r=\\sqrt{1+\\frac{1}{TR}}$; (4) $\\omega_n=\\frac{\\omega}{r}$; (5) total stiffness $k=m\\omega_n^2$; (6) static deflection $\\delta_{st}=\\frac{mg}{k}=\\frac{g}{\\omega_n^2}$, which must be acceptable; (7) divide $k$ among the mounts and check the real $TR$ with the damping included. Only the ratio $r$ matters: the target is $\\omega_n$ much smaller than $\\omega$, typically $r$ between 3 and 5.",
+     "ar": "خطوات تصميم العازل: (1) حدّد تردد الاضطراب $\\omega$ والكتلة $m$؛ (2) اختر $TR$ المطلوبة أو كفاءة العزل $\\eta=1-TR$؛ (3) للتخميد الخفيف استعمل $TR\\approx\\frac{1}{r^2-1}$ فيكون $r=\\sqrt{1+\\frac{1}{TR}}$؛ (4) $\\omega_n=\\frac{\\omega}{r}$؛ (5) الصلابة الكلية $k=m\\omega_n^2$؛ (6) الهبوط الساكن $\\delta_{st}=\\frac{mg}{k}=\\frac{g}{\\omega_n^2}$ ويجب أن يكون مقبولًا؛ (7) وزّع $k$ على القواعد وتحقق من $TR$ الحقيقية مع التخميد. المهم هو النسبة $r$ فقط: الهدف أن يكون $\\omega_n$ أقل بكثير من $\\omega$ وغالبًا يكون $r$ بين 3 و 5."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can choose mounts for a machine, and say whether a given mount will help or hurt at a given speed.",
+     "ar": "تستطيع اختيار قواعد لآلة، والحكم هل تفيد قاعدة معينة أو تضر عند سرعة معينة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 500 kg machine runs at 1500 rpm. Design undamped mounts to give $TR=0.1$ (90 percent isolation). Find the total stiffness, the static deflection and the stiffness per mount if there are four mounts.",
+      "ar": "آلة كتلتها 500 kg تدور بسرعة 1500 rpm. صمّم قواعد غير مخمدة لتعطي $TR=0.1$ (عزل 90 بالمئة). أوجد الصلابة الكلية والهبوط الساكن وصلابة كل قاعدة إذا كانت أربع قواعد."
+     },
+     "steps": [
+      {
+       "en": "$\\omega=\\frac{1500\\times2\\pi}{60}=157.08$ rad/s. For no damping $TR=\\frac{1}{r^2-1}=0.1$, so $r^2=11$ and $r=3.317$.",
+       "ar": "$\\omega=\\frac{1500\\times2\\pi}{60}=157.08$ rad/s. بلا تخميد $TR=\\frac{1}{r^2-1}=0.1$ ومنه $r^2=11$ و $r=3.317$."
+      },
+      {
+       "en": "$\\omega_n=\\frac{157.08}{3.317}=47.36$ rad/s.",
+       "ar": "نحسب: $\\omega_n=\\frac{157.08}{3.317}=47.36$ rad/s."
+      },
+      {
+       "en": "$k=m\\omega_n^2=500\\times47.36^2=1.12\\times10^6$ N/m.",
+       "ar": "نحسب: $k=m\\omega_n^2=500\\times47.36^2=1.12\\times10^6$ N/m."
+      },
+      {
+       "en": "$\\delta_{st}=\\frac{9.81}{47.36^2}=4.37$ mm. Each of four mounts: $\\frac{1.12\\times10^6}{4}=2.80\\times10^5$ N/m.",
+       "ar": "$\\delta_{st}=\\frac{9.81}{47.36^2}=4.37$ mm. كل قاعدة من الأربع: $\\frac{1.12\\times10^6}{4}=2.80\\times10^5$ N/m."
+      }
+     ],
+     "ans": {
+      "en": "$k=1.12\\times10^6$ N/m, $\\delta_{st}=4.37$ mm, $2.80\\times10^5$ N/m per mount",
+      "ar": "$k=1.12\\times10^6$ N/m و $\\delta_{st}=4.37$ mm و $2.80\\times10^5$ N/m لكل قاعدة"
+     }
+    },
+    {
+     "q": {
+      "en": "The same machine is put on mounts of total stiffness $1.2\\times10^6$ N/m with $\\zeta=0.05$. The unbalance force is 2000 N. Find $TR$ and the force transmitted.",
+      "ar": "وُضعت الآلة نفسها على قواعد صلابتها الكلية $1.2\\times10^6$ N/m و $\\zeta=0.05$. قوة اللااتزان 2000 N. أوجد $TR$ والقوة المنقولة."
+     },
+     "steps": [
+      {
+       "en": "$\\omega_n=\\sqrt{\\frac{1.2\\times10^6}{500}}=48.99$ rad/s, so $r=\\frac{157.08}{48.99}=3.206$.",
+       "ar": "$\\omega_n=\\sqrt{\\frac{1.2\\times10^6}{500}}=48.99$ rad/s ومنه $r=\\frac{157.08}{48.99}=3.206$."
+      },
+      {
+       "en": "$r>\\sqrt2$, so the mounts isolate. $2\\zeta r=0.3206$ and $1-r^2=-9.28$.",
+       "ar": "$r>\\sqrt2$ فالقواعد تعزل. $2\\zeta r=0.3206$ و $1-r^2=-9.28$."
+      },
+      {
+       "en": "$TR=\\sqrt{\\frac{1+0.1028}{86.1+0.1028}}=\\sqrt{0.012793}=0.1131$.",
+       "ar": "نحسب: $TR=\\sqrt{\\frac{1+0.1028}{86.1+0.1028}}=\\sqrt{0.012793}=0.1131$."
+      },
+      {
+       "en": "$F_T=0.1131\\times2000=226$ N, so the isolation efficiency is $1-0.1131=88.7$ percent.",
+       "ar": "$F_T=0.1131\\times2000=226$ N أي أن كفاءة العزل $1-0.1131=88.7$ بالمئة."
+      }
+     ],
+     "ans": {
+      "en": "$TR=0.113$, $F_T\\approx226$ N (88.7 percent isolation)",
+      "ar": "$TR=0.113$ و $F_T\\approx226$ N (عزل 88.7 بالمئة)"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I choose very stiff mounts to be safe.",
+      "ar": "أختار قواعد شديدة الصلابة لأكون في الأمان."
+     },
+     "cause": {
+      "en": "Stiff feels strong and safe, but isolation needs $\\omega_n\\ll\\omega$.",
+      "ar": "الصلب يبدو قويًا وآمنًا لكن العزل يتطلب $\\omega_n\\ll\\omega$."
+     },
+     "right": {
+      "en": "Stiff mounts raise $\\omega_n$ and can bring $r$ below $\\sqrt2$, where vibration is amplified. Choose softer mounts.",
+      "ar": "القواعد الصلبة ترفع $\\omega_n$ وقد تنزل بـ $r$ تحت $\\sqrt2$ حيث يتضخم الاهتزاز. اختر قواعد ألين."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I add much more damping to improve isolation.",
+      "ar": "أضيف تخميدًا أكبر بكثير لتحسين العزل."
+     },
+     "cause": {
+      "en": "Damping reduces the resonance peak, so it seems always good.",
+      "ar": "التخميد يخفض ذروة الرنين فيبدو دائمًا مفيدًا."
+     },
+     "right": {
+      "en": "Above $r=\\sqrt2$ extra damping raises $TR$ (the damper passes force directly). Use only enough to control the peak at start-up.",
+      "ar": "فوق $r=\\sqrt2$ يرفع التخميد الزائد قيمة $TR$ (لأن المخمد ينقل القوة مباشرة). استعمل ما يكفي فقط للتحكم في الذروة عند التشغيل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I confuse isolation efficiency with $TR$ and report $TR=0.9$ for '90 percent isolation'.",
+      "ar": "أخلط بين كفاءة العزل و $TR$ فأكتب $TR=0.9$ لـ 'عزل 90 بالمئة'."
+     },
+     "cause": {
+      "en": "Percent sounds like the value itself.",
+      "ar": "النسبة المئوية تبدو كأنها القيمة نفسها."
+     },
+     "right": {
+      "en": "$\\eta=1-TR$. So 90 percent isolation means $TR=0.1$.",
+      "ar": "$\\eta=1-TR$. إذن عزل 90 بالمئة يعني $TR=0.1$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Response to impulse, step and periodic loading",
+    "ar": "الاستجابة للدفع والقفزة والتحميل الدوري (Impulse, step and periodic response)"
+   },
+   "idea": [
+    {
+     "en": "A bell rings after one hit of a hammer. The hit is short, yet the bell keeps singing at its own note and slowly fades. Now think of a heavy truck driving suddenly onto a bridge and staying there: the bridge dips, swings back beyond its final position, and settles. These are a short hit (impulse) and a sudden load that stays (step).",
+     "ar": "جرس يرنّ بعد ضربة مطرقة واحدة. الضربة قصيرة لكن الجرس يواصل الغناء بنغمته الخاصة ويخفت ببطء. وفكّر الآن في شاحنة ثقيلة تدخل جسرًا فجأة وتبقى عليه: ينخفض الجسر ثم يعود متجاوزًا موضعه النهائي ثم يستقر. هاتان هما الضربة القصيرة (الدفع Impulse) والحمل المفاجئ الباقي (القفزة Step)."
+    },
+    {
+     "en": "In both cases the system responds at its own natural frequency, with the loading deciding the size. Any complicated load can be treated as many small impulses added together (Duhamel's idea), or, if it repeats, as a sum of sine waves (Fourier's idea). The picture stops being accurate when the system is non-linear or the load is so large that the structure yields, because then adding the responses is not allowed.",
+     "ar": "في الحالتين يستجيب النظام بتردده الطبيعي والحمل هو الذي يحدد الحجم. وأي حمل معقد يمكن اعتباره دفعات صغيرة كثيرة مجموعة معًا (فكرة دوهامل Duhamel)، أو إذا كان يتكرر فهو مجموع موجات جيبية (فكرة فورييه Fourier). وتفقد الصورة دقتها إذا كان النظام لاخطيًا أو كان الحمل كبيرًا حتى يتجاوز المنشأ حد الخضوع، فعندئذ لا يجوز جمع الاستجابات."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Impulse $\\hat F=\\int F\\,dt$ (N$\\cdot$s) gives the mass an initial velocity $v_0=\\frac{\\hat F}{m}$. Response of a damped system: $x(t)=\\frac{\\hat F}{m\\omega_d}e^{-\\zeta\\omega_nt}\\sin\\omega_dt$. This is the unit-impulse response $h(t)=\\frac{1}{m\\omega_d}e^{-\\zeta\\omega_nt}\\sin\\omega_dt$ times $\\hat F$. Undamped: amplitude $\\frac{\\hat F}{m\\omega_n}$.",
+     "ar": "الدفع $\\hat F=\\int F\\,dt$ (بوحدة N$\\cdot$s) يعطي الكتلة سرعة ابتدائية $v_0=\\frac{\\hat F}{m}$. واستجابة النظام المخمد: $x(t)=\\frac{\\hat F}{m\\omega_d}e^{-\\zeta\\omega_nt}\\sin\\omega_dt$. وهي استجابة الدفع الوحدوي $h(t)=\\frac{1}{m\\omega_d}e^{-\\zeta\\omega_nt}\\sin\\omega_dt$ مضروبة في $\\hat F$. وبلا تخميد تكون السعة $\\frac{\\hat F}{m\\omega_n}$."
+    },
+    {
+     "en": "Step load $F_0$ applied at $t=0$: $x(t)=\\frac{F_0}{k}\\left[1-e^{-\\zeta\\omega_nt}\\left(\\cos\\omega_dt+\\frac{\\zeta}{\\sqrt{1-\\zeta^2}}\\sin\\omega_dt\\right)\\right]$. Final value $\\frac{F_0}{k}$. Peak overshoot: $x_{max}=\\frac{F_0}{k}\\left(1+e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}\\right)$ at $t_p=\\frac{\\pi}{\\omega_d}$. With no damping the peak is $\\frac{2F_0}{k}$: a suddenly applied load doubles the static deflection. General load (Duhamel integral): $x(t)=\\int_0^tF(\\tau)h(t-\\tau)\\,d\\tau$. Periodic load of frequency $\\omega$: write $F(t)=a_0+\\sum(a_n\\cos n\\omega t+b_n\\sin n\\omega t)$; find the steady response to each harmonic using the magnification factor at $r_n=\\frac{n\\omega}{\\omega_n}$ and add them. A square wave of amplitude $F_0$ has harmonics $\\frac{4F_0}{n\\pi}$ for odd $n$ only.",
+     "ar": "حمل قفزة (Step) مقداره $F_0$ يُطبّق عند $t=0$: $x(t)=\\frac{F_0}{k}\\left[1-e^{-\\zeta\\omega_nt}\\left(\\cos\\omega_dt+\\frac{\\zeta}{\\sqrt{1-\\zeta^2}}\\sin\\omega_dt\\right)\\right]$. القيمة النهائية $\\frac{F_0}{k}$. وأقصى تجاوز: $x_{max}=\\frac{F_0}{k}\\left(1+e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}\\right)$ عند $t_p=\\frac{\\pi}{\\omega_d}$. وبلا تخميد تكون الذروة $\\frac{2F_0}{k}$: الحمل المطبّق فجأة يضاعف الهبوط الساكن. والحمل العام (تكامل دوهامل Duhamel): $x(t)=\\int_0^tF(\\tau)h(t-\\tau)\\,d\\tau$. والحمل الدوري بتردد $\\omega$: نكتب $F(t)=a_0+\\sum(a_n\\cos n\\omega t+b_n\\sin n\\omega t)$ (متسلسلة فورييه)؛ ثم نوجد الاستجابة المستقرة لكل توافقية بمعامل التكبير عند $r_n=\\frac{n\\omega}{\\omega_n}$ ونجمع النتائج. والموجة المربعة سعتها $F_0$ توافقياتها $\\frac{4F_0}{n\\pi}$ لقيم $n$ الفردية فقط."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can predict the peak response to a sudden load or a hammer-type hit, and treat a repeating non-sine load as a sum of sine waves.",
+     "ar": "تستطيع التنبؤ بالاستجابة العظمى لحمل مفاجئ أو ضربة مطرقة، ومعالجة حمل متكرر غير جيبي كمجموع موجات جيبية."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A mass $m=20$ kg on $k=8000$ N/m with $\\zeta=0.1$ receives an impulse of $10$ N$\\cdot$s. Find the initial velocity, the undamped amplitude, and the displacement at $t=0.1$ s.",
+      "ar": "كتلة $m=20$ kg على نابض $k=8000$ N/m و $\\zeta=0.1$ تتلقى دفعًا مقداره $10$ N$\\cdot$s. أوجد السرعة الابتدائية والسعة غير المخمدة والإزاحة عند $t=0.1$ s."
+     },
+     "steps": [
+      {
+       "en": "$v_0=\\frac{\\hat F}{m}=\\frac{10}{20}=0.5$ m/s.",
+       "ar": "نحسب: $v_0=\\frac{\\hat F}{m}=\\frac{10}{20}=0.5$ m/s."
+      },
+      {
+       "en": "$\\omega_n=20$, $\\omega_d=20\\sqrt{0.99}=19.90$ rad/s. Undamped amplitude $\\frac{\\hat F}{m\\omega_n}=\\frac{10}{400}=0.025$ m.",
+       "ar": "$\\omega_n=20$ و $\\omega_d=20\\sqrt{0.99}=19.90$ rad/s. السعة غير المخمدة $\\frac{\\hat F}{m\\omega_n}=\\frac{10}{400}=0.025$ m."
+      },
+      {
+       "en": "Damped factor: $\\frac{\\hat F}{m\\omega_d}=\\frac{10}{20\\times19.90}=0.02513$ m.",
+       "ar": "المعامل المخمد: $\\frac{\\hat F}{m\\omega_d}=\\frac{10}{20\\times19.90}=0.02513$ m."
+      },
+      {
+       "en": "At $t=0.1$: $e^{-0.1\\times20\\times0.1}=e^{-0.2}=0.8187$ and $\\sin(19.90\\times0.1)=\\sin1.99=0.9135$. So $x=0.02513\\times0.8187\\times0.9135=0.01879$ m $=18.8$ mm.",
+       "ar": "عند $t=0.1$: $e^{-0.1\\times20\\times0.1}=e^{-0.2}=0.8187$ و $\\sin(19.90\\times0.1)=\\sin1.99=0.9135$. إذن $x=0.02513\\times0.8187\\times0.9135=0.01879$ m $=18.8$ mm."
+      }
+     ],
+     "ans": {
+      "en": "$v_0=0.5$ m/s, $0.025$ m, $x(0.1)=18.8$ mm",
+      "ar": "$v_0=0.5$ m/s و $0.025$ m و $x(0.1)=18.8$ mm"
+     }
+    },
+    {
+     "q": {
+      "en": "The same system gets a suddenly applied constant force $F_0=200$ N. Find the final deflection, the undamped peak, the damped peak and the time of the damped peak.",
+      "ar": "النظام نفسه تُطبَّق عليه فجأة قوة ثابتة $F_0=200$ N. أوجد الإزاحة النهائية والذروة غير المخمدة والذروة المخمدة وزمن الذروة المخمدة."
+     },
+     "steps": [
+      {
+       "en": "Static deflection $\\frac{F_0}{k}=\\frac{200}{8000}=0.025$ m $=25$ mm.",
+       "ar": "الهبوط الساكن $\\frac{F_0}{k}=\\frac{200}{8000}=0.025$ m $=25$ mm."
+      },
+      {
+       "en": "With no damping the peak is double: $2\\times25=50$ mm.",
+       "ar": "بلا تخميد تكون الذروة الضعف: $2\\times25=50$ mm."
+      },
+      {
+       "en": "With $\\zeta=0.1$: $e^{-\\pi(0.1)/\\sqrt{0.99}}=e^{-0.3157}=0.7292$, so $x_{max}=25(1+0.7292)=43.2$ mm.",
+       "ar": "مع $\\zeta=0.1$: $e^{-\\pi(0.1)/\\sqrt{0.99}}=e^{-0.3157}=0.7292$ ومنه $x_{max}=25(1+0.7292)=43.2$ mm."
+      },
+      {
+       "en": "Time of peak $t_p=\\frac{\\pi}{\\omega_d}=\\frac{\\pi}{19.90}=0.158$ s. Overshoot is $72.9$ percent of the static value.",
+       "ar": "زمن الذروة $t_p=\\frac{\\pi}{\\omega_d}=\\frac{\\pi}{19.90}=0.158$ s. والتجاوز $72.9$ بالمئة من القيمة الساكنة."
+      }
+     ],
+     "ans": {
+      "en": "$25$ mm final; $50$ mm undamped peak; $43.2$ mm damped peak at $0.158$ s",
+      "ar": "$25$ mm نهائية؛ $50$ mm ذروة غير مخمدة؛ $43.2$ mm ذروة مخمدة عند $0.158$ s"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I think a suddenly applied load gives the same deflection as the same load applied slowly.",
+      "ar": "أظن أن الحمل المطبّق فجأة يعطي الإزاحة نفسها كما لو طُبّق ببطء."
+     },
+     "cause": {
+      "en": "The load value is the same, so the result is assumed equal.",
+      "ar": "قيمة الحمل واحدة فيُفترض تساوي النتيجة."
+     },
+     "right": {
+      "en": "A sudden load swings the system past the final position up to $\\frac{2F_0}{k}$ undamped. A slow load only reaches $\\frac{F_0}{k}$.",
+      "ar": "الحمل المفاجئ يدفع النظام متجاوزًا موضعه النهائي حتى $\\frac{2F_0}{k}$ بلا تخميد. أما الحمل البطيء فيبلغ $\\frac{F_0}{k}$ فقط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "For the impulse response I use $\\frac{\\hat F}{m\\omega_n}$ in a damped system.",
+      "ar": "في استجابة الدفع أستعمل $\\frac{\\hat F}{m\\omega_n}$ لنظام مخمد."
+     },
+     "cause": {
+      "en": "The undamped formula was learned first.",
+      "ar": "تُعلَّم الصيغة غير المخمدة أولًا."
+     },
+     "right": {
+      "en": "A damped system oscillates at $\\omega_d$, so the factor uses $m\\omega_d$ and includes $e^{-\\zeta\\omega_nt}$.",
+      "ar": "النظام المخمد يتذبذب بالتردد $\\omega_d$ فيستعمل المعامل $m\\omega_d$ ويتضمن $e^{-\\zeta\\omega_nt}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "For a square wave I use only the first harmonic with amplitude $F_0$.",
+      "ar": "للموجة المربعة أستعمل التوافقية الأولى فقط بسعة $F_0$."
+     },
+     "cause": {
+      "en": "The wave looks like one sine of the same size.",
+      "ar": "تبدو الموجة كجيب واحد بالحجم نفسه."
+     },
+     "right": {
+      "en": "The first harmonic has amplitude $\\frac{4F_0}{\\pi}=1.27F_0$, and further odd harmonics ($\\frac{4F_0}{3\\pi}$, $\\frac{4F_0}{5\\pi}$) add to it. Check which one is near resonance.",
+      "ar": "سعة التوافقية الأولى $\\frac{4F_0}{\\pi}=1.27F_0$ وتضاف إليها التوافقيات الفردية ($\\frac{4F_0}{3\\pi}$ و $\\frac{4F_0}{5\\pi}$). تفحّص أيها قريب من الرنين."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Two-degree-of-freedom systems and mode shapes",
+    "ar": "الأنظمة ذات درجتي حرية وأشكال الأنماط (Two-degree-of-freedom systems)"
+   },
+   "idea": [
+    {
+     "en": "Picture two swings hanging from one horizontal bar and joined by a light spring. Push one and the other starts to move too, because they are coupled. If you start them together in step, they swing in step at one rhythm. If you start them opposite, they swing opposite at a different, faster rhythm, because the spring is stretched and squeezed.",
+     "ar": "تخيّل أرجوحتين معلقتين بقضيب أفقي واحد ومتصلتين بنابض خفيف. إذا دفعت إحداهما بدأت الأخرى بالحركة أيضًا لأنهما مقترنتان. وإذا بدأتهما معًا في الاتجاه نفسه تتأرجحان معًا بإيقاع واحد. وإذا بدأتهما بعكس بعضهما تتأرجحان بعكس بعضهما بإيقاع آخر أسرع لأن النابض يُشدّ ويُضغط."
+    },
+    {
+     "en": "Those two special patterns are the normal modes, and the two rhythms are the two natural frequencies. A system with two masses needs two coordinates, so it has two natural frequencies and two mode shapes. Any free motion is a mix of the two modes. The picture stops being accurate because real swings are not identical and the modes then are not simple in-step or opposite shapes.",
+     "ar": "هذان النمطان الخاصان هما الأنماط الطبيعية (Normal modes) والإيقاعان هما التردّدان الطبيعيان. النظام ذو الكتلتين يحتاج إحداثيين فله تردّدان طبيعيان وشكلان للنمط (Mode shapes). وأي حركة حرة هي خليط من النمطين. وتفقد الصورة دقتها لأن الأرجوحتين الحقيقيتين غير متماثلتين فلا يكون النمطان بسيطين (معًا أو متعاكسين)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For masses $m_1,m_2$ and coordinates $x_1,x_2$, write Newton's law for each mass in matrix form $[M]\\{\\ddot x\\}+[K]\\{x\\}=\\{0\\}$. For the chain wall-$k_1$-$m_1$-$k_2$-$m_2$: $[M]=\\begin{bmatrix}m_1&0\\\\0&m_2\\end{bmatrix}$, $[K]=\\begin{bmatrix}k_1+k_2&-k_2\\\\-k_2&k_2\\end{bmatrix}$. For the system wall-$k$-$m_1$-$k$-$m_2$-$k$-wall: $[K]=\\begin{bmatrix}2k&-k\\\\-k&2k\\end{bmatrix}$. Try $x_i=X_i\\sin\\omega t$: $([K]-\\omega^2[M])\\{X\\}=\\{0\\}$.",
+     "ar": "لكتلتين $m_1,m_2$ وإحداثيين $x_1,x_2$ نكتب قانون نيوتن لكل كتلة بصيغة المصفوفات $[M]\\{\\ddot x\\}+[K]\\{x\\}=\\{0\\}$. للسلسلة جدار-$k_1$-$m_1$-$k_2$-$m_2$: $[M]=\\begin{bmatrix}m_1&0\\\\0&m_2\\end{bmatrix}$ و $[K]=\\begin{bmatrix}k_1+k_2&-k_2\\\\-k_2&k_2\\end{bmatrix}$. وللنظام جدار-$k$-$m_1$-$k$-$m_2$-$k$-جدار: $[K]=\\begin{bmatrix}2k&-k\\\\-k&2k\\end{bmatrix}$. نفرض $x_i=X_i\\sin\\omega t$ فنحصل على $([K]-\\omega^2[M])\\{X\\}=\\{0\\}$."
+    },
+    {
+     "en": "A non-zero solution needs $\\det([K]-\\omega^2[M])=0$ (the frequency equation), a quadratic in $\\omega^2$ with two positive roots $\\omega_1<\\omega_2$. For each root, put it back into one row of the equation to get the ratio $\\frac{X_2}{X_1}$, which is the mode shape. In the first mode the masses usually move together; in the second they move against each other, with a node (a point that stays still) between them. The modes are orthogonal: $\\{X^{(1)}\\}^T[M]\\{X^{(2)}\\}=0$, which is a good check. Free motion: $x(t)=\\sum$ of the modes, each with its own amplitude and phase from the initial conditions.",
+     "ar": "لوجود حل غير صفري يجب أن يكون $\\det([K]-\\omega^2[M])=0$ (معادلة التردد Frequency equation) وهي معادلة تربيعية في $\\omega^2$ لها جذران موجبان $\\omega_1<\\omega_2$. ولكل جذر نعوّضه في صف واحد من المعادلة فنحصل على النسبة $\\frac{X_2}{X_1}$ وهي شكل النمط (Mode shape). في النمط الأول تتحرك الكتلتان عادةً معًا وفي الثاني تتحركان ضد بعضهما مع عقدة (Node) أي نقطة ساكنة بينهما. والأنماط متعامدة: $\\{X^{(1)}\\}^T[M]\\{X^{(2)}\\}=0$ وهذا تحقق جيد. والحركة الحرة هي مجموع الأنماط لكل منها سعة وطور من الشروط الابتدائية."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find the natural frequencies and mode shapes of a two-mass system by hand and check them by computer.",
+     "ar": "تستطيع إيجاد التردّدات الطبيعية وأشكال الأنماط لنظام من كتلتين يدويًا والتحقق منها بالحاسوب."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Two equal masses $m=10$ kg are joined by three equal springs $k=4000$ N/m (wall-spring-mass-spring-mass-spring-wall). Find the natural frequencies and mode shapes.",
+      "ar": "كتلتان متساويتان $m=10$ kg توصلهما ثلاثة نوابض متساوية $k=4000$ N/m (جدار-نابض-كتلة-نابض-كتلة-نابض-جدار). أوجد التردّدات الطبيعية وأشكال الأنماط."
+     },
+     "steps": [
+      {
+       "en": "$[M]=\\text{diag}(10,10)$, $[K]=\\begin{bmatrix}8000&-4000\\\\-4000&8000\\end{bmatrix}$.",
+       "ar": "$[M]=\\text{diag}(10,10)$ و $[K]=\\begin{bmatrix}8000&-4000\\\\-4000&8000\\end{bmatrix}$."
+      },
+      {
+       "en": "Let $\\lambda=\\omega^2$: $(8000-10\\lambda)^2-4000^2=0$, so $8000-10\\lambda=\\pm4000$.",
+       "ar": "نضع $\\lambda=\\omega^2$: $(8000-10\\lambda)^2-4000^2=0$ ومنه $8000-10\\lambda=\\pm4000$."
+      },
+      {
+       "en": "$\\lambda_1=400$, $\\lambda_2=1200$, so $\\omega_1=20$ rad/s ($3.18$ Hz) and $\\omega_2=34.64$ rad/s ($5.51$ Hz).",
+       "ar": "$\\lambda_1=400$ و $\\lambda_2=1200$ ومنه $\\omega_1=20$ rad/s ($3.18$ Hz) و $\\omega_2=34.64$ rad/s ($5.51$ Hz)."
+      },
+      {
+       "en": "First row: $(8000-10\\lambda)X_1-4000X_2=0$. For $\\lambda_1$: $4000X_1=4000X_2$, so $\\frac{X_2}{X_1}=+1$ (in step). For $\\lambda_2$: $-4000X_1=4000X_2$, so $\\frac{X_2}{X_1}=-1$ (opposite). The middle spring is not stretched in mode 1, so $\\omega_1=\\sqrt{k/m}$ as for one mass.",
+       "ar": "الصف الأول: $(8000-10\\lambda)X_1-4000X_2=0$. من أجل $\\lambda_1$: $4000X_1=4000X_2$ ومنه $\\frac{X_2}{X_1}=+1$ (معًا). ومن أجل $\\lambda_2$: $-4000X_1=4000X_2$ ومنه $\\frac{X_2}{X_1}=-1$ (متعاكسان). النابض الأوسط لا يُشدّ في النمط الأول ولذلك $\\omega_1=\\sqrt{k/m}$ كما في كتلة واحدة."
+      }
+     ],
+     "ans": {
+      "en": "$\\omega_1=20$ rad/s with shape $(1,1)$; $\\omega_2=34.64$ rad/s with shape $(1,-1)$",
+      "ar": "$\\omega_1=20$ rad/s بالشكل $(1,1)$؛ $\\omega_2=34.64$ rad/s بالشكل $(1,-1)$"
+     }
+    },
+    {
+     "q": {
+      "en": "Chain wall-$k_1$-$m_1$-$k_2$-$m_2$ with $m_1=20$ kg, $m_2=10$ kg, $k_1=6000$ N/m, $k_2=3000$ N/m. Find the natural frequencies and mode shapes, and check orthogonality.",
+      "ar": "سلسلة جدار-$k_1$-$m_1$-$k_2$-$m_2$ مع $m_1=20$ kg و $m_2=10$ kg و $k_1=6000$ N/m و $k_2=3000$ N/m. أوجد التردّدات الطبيعية وأشكال الأنماط وتحقق من التعامد."
+     },
+     "steps": [
+      {
+       "en": "$[M]=\\text{diag}(20,10)$, $[K]=\\begin{bmatrix}9000&-3000\\\\-3000&3000\\end{bmatrix}$.",
+       "ar": "$[M]=\\text{diag}(20,10)$ و $[K]=\\begin{bmatrix}9000&-3000\\\\-3000&3000\\end{bmatrix}$."
+      },
+      {
+       "en": "$(9000-20\\lambda)(3000-10\\lambda)-3000^2=0$ expands to $200\\lambda^2-150000\\lambda+18\\times10^6=0$, i.e. $\\lambda^2-750\\lambda+90000=0$.",
+       "ar": "المعادلة $(9000-20\\lambda)(3000-10\\lambda)-3000^2=0$ تتوسع إلى $200\\lambda^2-150000\\lambda+18\\times10^6=0$ أي $\\lambda^2-750\\lambda+90000=0$."
+      },
+      {
+       "en": "$\\lambda=\\frac{750\\pm\\sqrt{562500-360000}}{2}=\\frac{750\\pm450}{2}$: $\\lambda_1=150$, $\\lambda_2=600$. So $\\omega_1=12.25$ rad/s ($1.95$ Hz), $\\omega_2=24.49$ rad/s ($3.90$ Hz).",
+       "ar": "$\\lambda=\\frac{750\\pm\\sqrt{562500-360000}}{2}=\\frac{750\\pm450}{2}$: $\\lambda_1=150$ و $\\lambda_2=600$. إذن $\\omega_1=12.25$ rad/s ($1.95$ Hz) و $\\omega_2=24.49$ rad/s ($3.90$ Hz)."
+      },
+      {
+       "en": "First row $(9000-20\\lambda)X_1=3000X_2$: for $\\lambda=150$, $6000X_1=3000X_2$ so $\\frac{X_2}{X_1}=2$; for $\\lambda=600$, $-3000X_1=3000X_2$ so $\\frac{X_2}{X_1}=-1$. Check: $20(1)(1)+10(2)(-1)=0$.",
+       "ar": "الصف الأول $(9000-20\\lambda)X_1=3000X_2$: عند $\\lambda=150$ يكون $6000X_1=3000X_2$ ومنه $\\frac{X_2}{X_1}=2$؛ وعند $\\lambda=600$ يكون $-3000X_1=3000X_2$ ومنه $\\frac{X_2}{X_1}=-1$. التحقق: $20(1)(1)+10(2)(-1)=0$."
+      }
+     ],
+     "ans": {
+      "en": "$\\omega_1=12.25$ rad/s, shape $(1,2)$; $\\omega_2=24.49$ rad/s, shape $(1,-1)$",
+      "ar": "$\\omega_1=12.25$ rad/s بالشكل $(1,2)$؛ $\\omega_2=24.49$ rad/s بالشكل $(1,-1)$"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I treat each mass as a separate SDOF system with $\\sqrt{k/m}$.",
+      "ar": "أعامل كل كتلة كنظام SDOF مستقل بالصيغة $\\sqrt{k/m}$."
+     },
+     "cause": {
+      "en": "The first system solved was one mass, so the habit is strong.",
+      "ar": "أول نظام تعلّمناه كان بكتلة واحدة فالعادة قوية."
+     },
+     "right": {
+      "en": "Coupling changes everything: write both equations, form $\\det([K]-\\omega^2[M])=0$, and solve for two roots together.",
+      "ar": "الاقتران يغيّر كل شيء: اكتب المعادلتين وكوّن $\\det([K]-\\omega^2[M])=0$ واحل للجذرين معًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I give the mode shape as absolute displacements, such as $X_1=0.01$ m.",
+      "ar": "أعطي شكل النمط كإزاحات مطلقة مثل $X_1=0.01$ m."
+     },
+     "cause": {
+      "en": "The equation fixes only the ratio, not the size.",
+      "ar": "المعادلة تحدد النسبة فقط لا الحجم."
+     },
+     "right": {
+      "en": "A mode shape is a ratio, usually written with $X_1=1$. The real size comes from the initial conditions.",
+      "ar": "شكل النمط نسبة، ويُكتب عادةً بـ $X_1=1$. أما الحجم الحقيقي فيأتي من الشروط الابتدائية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I get a negative $\\omega^2$ or forget to take the square root at the end.",
+      "ar": "أحصل على $\\omega^2$ سالبة أو أنسى أخذ الجذر في النهاية."
+     },
+     "cause": {
+      "en": "The solved unknown $\\lambda$ is $\\omega^2$, not $\\omega$.",
+      "ar": "المجهول الذي يُحلّ هو $\\lambda=\\omega^2$ لا $\\omega$."
+     },
+     "right": {
+      "en": "Both roots of $\\lambda$ must be positive for stable systems. Then $\\omega=\\sqrt\\lambda$.",
+      "ar": "يجب أن يكون جذرا $\\lambda$ موجبين في الأنظمة المستقرة. ثم $\\omega=\\sqrt\\lambda$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Vibration absorbers (tuned mass dampers)",
+    "ar": "ماصّات الاهتزاز (Vibration absorbers)"
+   },
+   "idea": [
+    {
+     "en": "A tall building sways in the wind. Hang a heavy pendulum inside the top floor. When the building sways, the pendulum swings the opposite way and its pull cancels the building's motion. It is like holding a child's hand: when the child jumps up, your arm pulls the other way.",
+     "ar": "مبنى شاهق يتمايل مع الرياح. نعلّق داخل الطابق العلوي بندولًا ثقيلًا. عندما يتمايل المبنى يتأرجح البندول في الاتجاه المعاكس فيلغي شدّه حركة المبنى. الأمر كإمساكك بيد طفل: إذا قفز الطفل لأعلى شدّت ذراعك للجهة الأخرى."
+    },
+    {
+     "en": "A vibration absorber is a small extra mass and spring attached to a machine that already vibrates. If its own natural frequency equals the disturbing frequency, the main mass stands still and the absorber moves instead. The picture stops being accurate for two reasons: the absorber only works near one frequency, and adding it creates two new resonances on either side, so the machine must stay away from them.",
+     "ar": "ماصّ الاهتزاز (Vibration absorber) كتلة صغيرة ونابض صغير يُضافان إلى آلة تهتز أصلًا. إذا كان ترددها الطبيعي يساوي تردد الاضطراب فإن الكتلة الرئيسية تقف ساكنة ويتحرك الماصّ بدلها. وتفقد الصورة دقتها لسببين: الماصّ يعمل قرب تردد واحد فقط، وإضافته تخلق رنينين جديدين على جانبيه فيجب إبعاد الآلة عنهما."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Main system $m_1,k_1$ with force $F_0\\sin\\omega t$; absorber $m_2,k_2$. Equations: $m_1\\ddot x_1+(k_1+k_2)x_1-k_2x_2=F_0\\sin\\omega t$ and $m_2\\ddot x_2+k_2(x_2-x_1)=0$. Steady amplitudes: $X_1=\\frac{F_0(k_2-m_2\\omega^2)}{(k_1+k_2-m_1\\omega^2)(k_2-m_2\\omega^2)-k_2^2}$ and $X_2=\\frac{F_0k_2}{(k_1+k_2-m_1\\omega^2)(k_2-m_2\\omega^2)-k_2^2}$.",
+     "ar": "النظام الرئيسي $m_1,k_1$ بقوة $F_0\\sin\\omega t$؛ والماصّ $m_2,k_2$. المعادلتان: $m_1\\ddot x_1+(k_1+k_2)x_1-k_2x_2=F_0\\sin\\omega t$ و $m_2\\ddot x_2+k_2(x_2-x_1)=0$. السعتان المستقرتان: $X_1=\\frac{F_0(k_2-m_2\\omega^2)}{(k_1+k_2-m_1\\omega^2)(k_2-m_2\\omega^2)-k_2^2}$ و $X_2=\\frac{F_0k_2}{(k_1+k_2-m_1\\omega^2)(k_2-m_2\\omega^2)-k_2^2}$."
+    },
+    {
+     "en": "Tuning: choose $\\frac{k_2}{m_2}=\\omega^2$ (the absorber's own frequency equals the disturbing frequency). Then $X_1=0$ and $X_2=-\\frac{F_0}{k_2}$: the absorber spring force $k_2X_2$ equals $-F_0$ and cancels the applied force. Design: choose the mass ratio $\\mu=\\frac{m_2}{m_1}$ (commonly 0.05 to 0.2), then $m_2=\\mu m_1$, $k_2=m_2\\omega^2$. When $\\frac{k_1}{m_1}=\\frac{k_2}{m_2}$ the new natural frequencies satisfy $r^4-(2+\\mu)r^2+1=0$, with $r=\\frac{\\omega}{\\omega_a}$; they are on either side of $\\omega_a$. Without damping the absorber works only at one speed; adding a damper to the absorber widens the useful band (a damped absorber). For small $\\mu$, the Den Hartog optimum is $f_{opt}=\\frac{1}{1+\\mu}$ for the frequency ratio and $\\zeta_{opt}=\\sqrt{\\frac{3\\mu}{8(1+\\mu)^3}}$.",
+     "ar": "الضبط (Tuning): نختار $\\frac{k_2}{m_2}=\\omega^2$ (تردد الماصّ الخاص يساوي تردد الاضطراب). فيكون $X_1=0$ و $X_2=-\\frac{F_0}{k_2}$: قوة نابض الماصّ $k_2X_2$ تساوي $-F_0$ فتلغي القوة المؤثرة. التصميم: نختار نسبة الكتلة $\\mu=\\frac{m_2}{m_1}$ (غالبًا بين 0.05 و 0.2) ثم $m_2=\\mu m_1$ و $k_2=m_2\\omega^2$. وعندما $\\frac{k_1}{m_1}=\\frac{k_2}{m_2}$ تحقق التردّدات الطبيعية الجديدة المعادلة $r^4-(2+\\mu)r^2+1=0$ مع $r=\\frac{\\omega}{\\omega_a}$ وهي على جانبي $\\omega_a$. وبلا تخميد يعمل الماصّ عند سرعة واحدة فقط؛ وإضافة مخمد للماصّ توسّع النطاق المفيد (ماصّ مخمد). وللقيم الصغيرة من $\\mu$ يكون حل دن هارتوغ (Den Hartog) الأمثل $f_{opt}=\\frac{1}{1+\\mu}$ لنسبة التردد و $\\zeta_{opt}=\\sqrt{\\frac{3\\mu}{8(1+\\mu)^3}}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can design a tuned absorber for a machine that runs at one fixed speed, and say what operating speeds are then unsafe.",
+     "ar": "تستطيع تصميم ماصّ مضبوط لآلة تعمل بسرعة ثابتة، وتحديد السرعات التشغيلية غير الآمنة بعد ذلك."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 100 kg machine on springs ($k_1=m_1\\omega^2$, so it is exactly at resonance) runs at 1200 rpm under a force $F_0=500$ N. Design a tuned absorber with mass ratio $\\mu=0.1$, and find its stiffness and amplitude.",
+      "ar": "آلة كتلتها 100 kg على نوابض ($k_1=m_1\\omega^2$ أي أنها عند الرنين تمامًا) وتدور بسرعة 1200 rpm تحت قوة $F_0=500$ N. صمّم ماصًّا مضبوطًا بنسبة كتلة $\\mu=0.1$ وأوجد صلابته وسعته."
+     },
+     "steps": [
+      {
+       "en": "$\\omega=\\frac{1200\\times2\\pi}{60}=125.66$ rad/s, so $k_1=100\\times125.66^2=1.579\\times10^6$ N/m.",
+       "ar": "$\\omega=\\frac{1200\\times2\\pi}{60}=125.66$ rad/s ومنه $k_1=100\\times125.66^2=1.579\\times10^6$ N/m."
+      },
+      {
+       "en": "$m_2=\\mu m_1=0.1\\times100=10$ kg.",
+       "ar": "نحسب: $m_2=\\mu m_1=0.1\\times100=10$ kg."
+      },
+      {
+       "en": "$k_2=m_2\\omega^2=10\\times125.66^2=1.579\\times10^5$ N/m.",
+       "ar": "نحسب: $k_2=m_2\\omega^2=10\\times125.66^2=1.579\\times10^5$ N/m."
+      },
+      {
+       "en": "Then $X_1=0$ and $|X_2|=\\frac{F_0}{k_2}=\\frac{500}{1.579\\times10^5}=3.17$ mm. The machine is still, and the absorber mass moves $\\pm3.17$ mm.",
+       "ar": "عندئذ $X_1=0$ و $|X_2|=\\frac{F_0}{k_2}=\\frac{500}{1.579\\times10^5}=3.17$ mm. الآلة ساكنة وكتلة الماصّ تتحرك $\\pm3.17$ mm."
+      }
+     ],
+     "ans": {
+      "en": "$m_2=10$ kg, $k_2=1.579\\times10^5$ N/m, $X_2=3.17$ mm, $X_1=0$",
+      "ar": "$m_2=10$ kg و $k_2=1.579\\times10^5$ N/m و $X_2=3.17$ mm و $X_1=0$"
+     }
+    },
+    {
+     "q": {
+      "en": "For the same design find the two new natural frequencies, and the range of speeds (rpm) the machine can run between them.",
+      "ar": "للتصميم نفسه أوجد التردّدين الطبيعيين الجديدين ونطاق السرعات (rpm) التي تستطيع الآلة العمل بينهما."
+     },
+     "steps": [
+      {
+       "en": "Frequency equation: $r^4-2.1r^2+1=0$, so $r^2=\\frac{2.1\\pm\\sqrt{4.41-4}}{2}=\\frac{2.1\\pm0.6403}{2}$.",
+       "ar": "معادلة التردد: $r^4-2.1r^2+1=0$ ومنه $r^2=\\frac{2.1\\pm\\sqrt{4.41-4}}{2}=\\frac{2.1\\pm0.6403}{2}$."
+      },
+      {
+       "en": "$r_1^2=0.7298$, $r_2^2=1.3702$, so $r_1=0.8543$, $r_2=1.1705$.",
+       "ar": "$r_1^2=0.7298$ و $r_2^2=1.3702$ ومنه $r_1=0.8543$ و $r_2=1.1705$."
+      },
+      {
+       "en": "$\\omega_1=0.8543\\times125.66=107.4$ rad/s ($17.09$ Hz) and $\\omega_2=1.1705\\times125.66=147.1$ rad/s ($23.41$ Hz).",
+       "ar": "$\\omega_1=0.8543\\times125.66=107.4$ rad/s ($17.09$ Hz) و $\\omega_2=1.1705\\times125.66=147.1$ rad/s ($23.41$ Hz)."
+      },
+      {
+       "en": "In rpm: $17.09\\times60=1025$ rpm and $23.41\\times60=1405$ rpm. The machine at 1200 rpm sits between them, but start-up crosses 1025 rpm, so pass quickly or add damping. Avoid steady running near either value.",
+       "ar": "بوحدة rpm: $17.09\\times60=1025$ rpm و $23.41\\times60=1405$ rpm. الآلة عند 1200 rpm بين القيمتين لكن التشغيل يعبر 1025 rpm فيجب العبور بسرعة أو إضافة تخميد. وتُتجنّب السرعة المستمرة قرب أي من القيمتين."
+      }
+     ],
+     "ans": {
+      "en": "$107.4$ and $147.1$ rad/s; keep running between about $1025$ and $1405$ rpm",
+      "ar": "$107.4$ و $147.1$ rad/s؛ يبقى التشغيل بين نحو $1025$ و $1405$ rpm"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I tune the absorber to the machine's natural frequency instead of the disturbing frequency.",
+      "ar": "أضبط الماصّ على التردد الطبيعي للآلة بدل تردد الاضطراب."
+     },
+     "cause": {
+      "en": "Resonance is linked to the machine's own frequency in the student's mind.",
+      "ar": "يرتبط الرنين في ذهن الطالب بتردد الآلة الخاص."
+     },
+     "right": {
+      "en": "Tune $\\frac{k_2}{m_2}=\\omega^2$ using the disturbing frequency $\\omega$. In the simple case both are equal, but the rule is about $\\omega$.",
+      "ar": "اضبط $\\frac{k_2}{m_2}=\\omega^2$ باستعمال تردد الاضطراب $\\omega$. في الحالة البسيطة يتساويان لكن القاعدة تخص $\\omega$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I say the absorber removes energy, like a damper.",
+      "ar": "أقول إن الماصّ يزيل الطاقة كالمخمد."
+     },
+     "cause": {
+      "en": "Both reduce vibration, so they sound the same.",
+      "ar": "كلاهما يقلل الاهتزاز فيبدوان متشابهين."
+     },
+     "right": {
+      "en": "An undamped absorber removes no energy. It applies an equal and opposite force at that frequency. A damper turns energy into heat.",
+      "ar": "الماصّ غير المخمد لا يزيل طاقة. إنه يطبّق قوة مساوية ومعاكسة عند ذلك التردد. أما المخمد فيحوّل الطاقة إلى حرارة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I think the machine is safe at every speed once the absorber is added.",
+      "ar": "أظن أن الآلة آمنة عند كل السرعات بعد إضافة الماصّ."
+     },
+     "cause": {
+      "en": "The zero amplitude at the design speed is over-generalised.",
+      "ar": "السعة الصفرية عند سرعة التصميم يُبالَغ في تعميمها."
+     },
+     "right": {
+      "en": "The absorber creates two new resonances. The machine is safe only near the tuned speed and away from the two new frequencies.",
+      "ar": "الماصّ ينشئ رنينين جديدين. الآلة آمنة فقط قرب السرعة المضبوطة وبعيدًا عن التردّدين الجديدين."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Continuous systems: string, bar and beam",
+    "ar": "الأنظمة المستمرة: الوتر والقضيب والعارضة (Continuous systems)"
+   },
+   "idea": [
+    {
+     "en": "A guitar string is not a single mass on a spring. It is a long thin thing with mass spread along all its length, so it can wave in many shapes. Pluck it and you hear a low note, the basic wave shape, plus higher notes from shapes with more bumps. Tighten the string and the note rises. Use a thicker string and it falls.",
+     "ar": "وتر الغيتار ليس كتلة واحدة على نابض. إنه جسم طويل رفيع كتلته موزعة على طوله فيمكنه أن يتموج بأشكال كثيرة. إذا نقرته سمعت نغمة منخفضة هي شكل الموجة الأساسي مع نغمات أعلى من أشكال ذات تعرّجات أكثر. شدّ الوتر فترتفع النغمة. واستعمل وترًا أسمك فتنخفض."
+    },
+    {
+     "en": "Beams, shafts and bars behave in the same way: they have infinitely many natural frequencies and mode shapes. For engineering, usually only the first few matter, and often only the first. The picture stops being accurate because a string bends only by tension, while a beam also resists bending by its own stiffness, so the formulas differ.",
+     "ar": "العوارض والأعمدة الدوّارة والقضبان تتصرف بالطريقة نفسها: لها عدد لانهائي من التردّدات الطبيعية وأشكال الأنماط. وفي الهندسة تهمّ عادةً الأولى القليلة وكثيرًا ما تكفي الأولى وحدها. وتفقد الصورة دقتها لأن الوتر ينحني بالشد فقط بينما العارضة تقاوم الانحناء بصلابتها هي أيضًا، فتختلف الصيغ."
+    }
+   ],
+   "rule": [
+    {
+     "en": "String of length $L$, tension $T$, mass per length $\\mu$ (kg/m): wave speed $c=\\sqrt{\\frac{T}{\\mu}}$, natural frequencies $f_n=\\frac{n}{2L}\\sqrt{\\frac{T}{\\mu}}$ with $n=1,2,3,\\dots$ (fixed ends). Longitudinal vibration of a bar (area $A$, density $\\rho$, modulus $E$): $c=\\sqrt{\\frac{E}{\\rho}}$; fixed-free: $f_n=\\frac{(2n-1)c}{4L}$; free-free or fixed-fixed: $f_n=\\frac{nc}{2L}$.",
+     "ar": "وتر طوله $L$ وشده $T$ وكتلته لكل وحدة طول $\\mu$ (kg/m): سرعة الموجة $c=\\sqrt{\\frac{T}{\\mu}}$ والتردّدات الطبيعية $f_n=\\frac{n}{2L}\\sqrt{\\frac{T}{\\mu}}$ حيث $n=1,2,3,\\dots$ (طرفان مثبتان). الاهتزاز الطولي لقضيب (مساحة $A$ وكثافة $\\rho$ ومعامل مرونة $E$): $c=\\sqrt{\\frac{E}{\\rho}}$؛ مثبت-حر: $f_n=\\frac{(2n-1)c}{4L}$؛ حر-حر أو مثبت-مثبت: $f_n=\\frac{nc}{2L}$."
+    },
+    {
+     "en": "Bending of a uniform beam (Euler-Bernoulli): $\\omega_n=(\\beta_nL)^2\\sqrt{\\frac{EI}{\\rho AL^4}}$. For simply supported ends $\\beta_nL=n\\pi$, so $\\omega_1=\\pi^2\\sqrt{\\frac{EI}{\\rho AL^4}}$ and $\\omega_2=4\\omega_1$. For a cantilever $\\beta_1L=1.875$, $\\beta_2L=4.694$, so $\\omega_1=3.516\\sqrt{\\frac{EI}{\\rho AL^4}}$. For fixed-fixed and free-free $\\beta_1L=4.730$. Shorter, stiffer or lighter beams have higher frequencies; $\\omega_1\\propto\\frac{1}{L^2}$. A quick estimate for any beam is the SDOF formula with the beam's stiffness $k$ and an effective mass (about $0.23\\rho AL$ for a cantilever tip).",
+     "ar": "انحناء عارضة منتظمة (أويلر-برنولي Euler-Bernoulli): $\\omega_n=(\\beta_nL)^2\\sqrt{\\frac{EI}{\\rho AL^4}}$. للعارضة البسيطة الإسناد $\\beta_nL=n\\pi$ فيكون $\\omega_1=\\pi^2\\sqrt{\\frac{EI}{\\rho AL^4}}$ و $\\omega_2=4\\omega_1$. وللكابولي $\\beta_1L=1.875$ و $\\beta_2L=4.694$ فيكون $\\omega_1=3.516\\sqrt{\\frac{EI}{\\rho AL^4}}$. وللمثبتة الطرفين والحرة الطرفين $\\beta_1L=4.730$. والعوارض الأقصر أو الأصلب أو الأخف لها ترددات أعلى؛ $\\omega_1\\propto\\frac{1}{L^2}$. وللتقدير السريع تُستعمل صيغة SDOF بصلابة العارضة $k$ وكتلة فعّالة (نحو $0.23\\rho AL$ للكابولي عند الطرف)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can estimate the first natural frequencies of strings, bars and beams from their size and material, which is enough to check for resonance.",
+     "ar": "تستطيع تقدير أولى التردّدات الطبيعية للأوتار والقضبان والعوارض من أبعادها ومادتها، وهذا يكفي لفحص الرنين."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A string of length $L=0.65$ m has $T=75$ N and $\\mu=5\\times10^{-4}$ kg/m. Find the wave speed and the first three natural frequencies.",
+      "ar": "وتر طوله $L=0.65$ m وشدّه $T=75$ N وكتلته لكل وحدة طول $\\mu=5\\times10^{-4}$ kg/m. أوجد سرعة الموجة وأولى ثلاثة تردّدات طبيعية."
+     },
+     "steps": [
+      {
+       "en": "$c=\\sqrt{\\frac{75}{5\\times10^{-4}}}=\\sqrt{150000}=387.3$ m/s.",
+       "ar": "نحسب: $c=\\sqrt{\\frac{75}{5\\times10^{-4}}}=\\sqrt{150000}=387.3$ m/s."
+      },
+      {
+       "en": "$f_1=\\frac{c}{2L}=\\frac{387.3}{1.3}=297.9$ Hz.",
+       "ar": "نحسب: $f_1=\\frac{c}{2L}=\\frac{387.3}{1.3}=297.9$ Hz."
+      },
+      {
+       "en": "$f_2=2f_1=595.8$ Hz and $f_3=3f_1=893.8$ Hz.",
+       "ar": "$f_2=2f_1=595.8$ Hz و $f_3=3f_1=893.8$ Hz."
+      },
+      {
+       "en": "Tuning check: raising $T$ by a factor of 4 doubles every frequency, because $f\\propto\\sqrt T$.",
+       "ar": "فحص الضبط: مضاعفة $T$ أربع مرات تضاعف كل التردّدات لأن $f\\propto\\sqrt T$."
+      }
+     ],
+     "ans": {
+      "en": "$c=387.3$ m/s; $297.9$, $595.8$, $893.8$ Hz",
+      "ar": "$c=387.3$ m/s؛ $297.9$ و $595.8$ و $893.8$ Hz"
+     }
+    },
+    {
+     "q": {
+      "en": "A steel beam, $50\\times100$ mm (bending about the strong axis, depth 100 mm), $L=2$ m, $E=200$ GPa, $\\rho=7850$ kg/m$^3$. Find $\\omega_1$ and $f_1$ if simply supported, and $f_1$ if used as a cantilever.",
+      "ar": "عارضة فولاذية $50\\times100$ mm (الانحناء حول المحور القوي وعمقها 100 mm) و $L=2$ m و $E=200$ GPa و $\\rho=7850$ kg/m$^3$. أوجد $\\omega_1$ و $f_1$ إذا كانت بسيطة الإسناد، و $f_1$ إذا استُعملت ككابولي."
+     },
+     "steps": [
+      {
+       "en": "$I=\\frac{0.05\\times0.1^3}{12}=4.167\\times10^{-6}$ m$^4$, $A=0.005$ m$^2$, $EI=8.333\\times10^5$ N$\\cdot$m$^2$, $\\rho A=39.25$ kg/m.",
+       "ar": "$I=\\frac{0.05\\times0.1^3}{12}=4.167\\times10^{-6}$ m$^4$ و $A=0.005$ m$^2$ و $EI=8.333\\times10^5$ N$\\cdot$m$^2$ و $\\rho A=39.25$ kg/m."
+      },
+      {
+       "en": "$\\sqrt{\\frac{EI}{\\rho AL^4}}=\\sqrt{\\frac{8.333\\times10^5}{39.25\\times16}}=\\sqrt{1327}=36.43$ rad/s.",
+       "ar": "نحسب: $\\sqrt{\\frac{EI}{\\rho AL^4}}=\\sqrt{\\frac{8.333\\times10^5}{39.25\\times16}}=\\sqrt{1327}=36.43$ rad/s."
+      },
+      {
+       "en": "Simply supported: $\\omega_1=\\pi^2\\times36.43=359.5$ rad/s, so $f_1=57.2$ Hz.",
+       "ar": "بسيطة الإسناد: $\\omega_1=\\pi^2\\times36.43=359.5$ rad/s ومنه $f_1=57.2$ Hz."
+      },
+      {
+       "en": "Cantilever: $\\omega_1=3.516\\times36.43=128.1$ rad/s, so $f_1=20.4$ Hz. Fixing one end only lowers the frequency by a factor of about 2.8.",
+       "ar": "كابولي: $\\omega_1=3.516\\times36.43=128.1$ rad/s ومنه $f_1=20.4$ Hz. تثبيت طرف واحد فقط يخفض التردد بنحو 2.8 مرة."
+      }
+     ],
+     "ans": {
+      "en": "Simply supported $\\omega_1=359.5$ rad/s ($57.2$ Hz); cantilever $20.4$ Hz",
+      "ar": "بسيطة الإسناد $\\omega_1=359.5$ rad/s ($57.2$ Hz)؛ الكابولي $20.4$ Hz"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I use the single-mass formula $\\sqrt{k/m}$ with the whole beam mass for the second and higher frequencies.",
+      "ar": "أستعمل صيغة الكتلة الواحدة $\\sqrt{k/m}$ بكتلة العارضة كلها للتردّدات الثانية وما بعدها."
+     },
+     "cause": {
+      "en": "One frequency was found per system so far.",
+      "ar": "كان لدينا تردد واحد لكل نظام حتى الآن."
+     },
+     "right": {
+      "en": "Continuous systems have many frequencies. Use the beam table for $\\beta_nL$, or $f_n=nf_1$ for strings.",
+      "ar": "الأنظمة المستمرة لها ترددات كثيرة. استعمل جدول $\\beta_nL$ للعوارض أو $f_n=nf_1$ للأوتار."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I take $I=\\frac{hb^3}{12}$ for the beam and get a much lower frequency.",
+      "ar": "أستعمل $I=\\frac{hb^3}{12}$ للعارضة فأحصل على تردد أقل بكثير."
+     },
+     "cause": {
+      "en": "The bending axis is not identified before choosing $b$ and $h$.",
+      "ar": "لا يُحدَّد محور الانحناء قبل اختيار $b$ و $h$."
+     },
+     "right": {
+      "en": "Put the cube on the dimension in the direction of bending (the depth). A deep beam is much stiffer than a wide, shallow one.",
+      "ar": "ضع المكعب على البعد في اتجاه الانحناء (العمق). العارضة العميقة أصلب بكثير من العريضة الضحلة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I think doubling the beam length halves the frequency.",
+      "ar": "أظن أن مضاعفة طول العارضة تُنصّف التردد."
+     },
+     "cause": {
+      "en": "For strings $f\\propto\\frac{1}{L}$, so the same rule is applied to beams.",
+      "ar": "للأوتار $f\\propto\\frac{1}{L}$ فتُطبَّق القاعدة نفسها على العوارض."
+     },
+     "right": {
+      "en": "For beams $\\omega\\propto\\frac{1}{L^2}$. Doubling $L$ divides the frequency by 4.",
+      "ar": "للعوارض $\\omega\\propto\\frac{1}{L^2}$. مضاعفة $L$ تقسم التردد على 4."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Measurement, condition monitoring, balancing and noise",
+    "ar": "القياس ومراقبة الحالة والموازنة والضوضاء (Measurement, monitoring, balancing and noise)"
+   },
+   "idea": [
+    {
+     "en": "A doctor listens to your heart with a stethoscope, takes a pulse and reads a chart over many visits. A maintenance engineer does the same for a machine: a small sensor on the bearing listens, a computer splits the vibration into its notes, and a record over weeks shows whether the machine is getting sicker. A rising note at a certain frequency is like a rising temperature.",
+     "ar": "الطبيب يسمع قلبك بالسماعة ويقيس النبض ويقرأ مخططًا عبر زيارات كثيرة. ومهندس الصيانة يفعل الشيء نفسه للآلة: مستشعر صغير على المحمل 'يسمع' وحاسوب يفصل الاهتزاز إلى نغماته وسجل عبر أسابيع يبيّن هل الآلة تزداد مرضًا. والنغمة المتصاعدة عند تردد معين كارتفاع الحرارة."
+    },
+    {
+     "en": "Each fault leaves its own signature in the spectrum: unbalance at the running speed, misalignment at twice that speed, and so on. Noise is the airborne side of the same vibration, measured in decibels on a log scale. The picture stops being accurate because real diagnosis also needs context (load, speed, trend), and one number or one peak should never decide alone.",
+     "ar": "كل عطل يترك توقيعه الخاص في الطيف: اللااتزان عند سرعة الدوران وعدم المحاذاة عند ضعف تلك السرعة وهكذا. والضوضاء (Noise) هي الجانب المحمول بالهواء من الاهتزاز نفسه وتُقاس بالديسيبل على مقياس لوغاريتمي. وتفقد الصورة دقتها لأن التشخيص الحقيقي يحتاج سياقًا (الحمل والسرعة والاتجاه عبر الزمن) ولا ينبغي أن يحسم رقم واحد أو قمة واحدة الحكم."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Accelerometer (piezoelectric): output is a voltage proportional to acceleration, $a=\\frac{V}{S}$ with sensitivity $S$ (for example mV/g). For a sine wave convert between measures: $v=\\frac{a}{\\omega}$, $x=\\frac{a}{\\omega^2}$. Use acceleration for high frequencies, velocity for general machine severity, displacement for low frequencies. FFT (Fast Fourier Transform) turns a time record of $N$ samples taken at sampling rate $f_s$ into a spectrum: resolution $\\Delta f=\\frac{f_s}{N}=\\frac{1}{T}$ where $T$ is record length. Nyquist: $f_s>2f_{max}$; in practice the usable top frequency is about $\\frac{f_s}{2.56}$. Use a window (for example Hanning) when a peak falls between spectrum lines. Spectrum reading: peak at $1\\times$ running speed suggests unbalance; at $2\\times$ misalignment (or bent shaft); many harmonics suggest looseness; gear-mesh frequency $=$ number of teeth $\\times$ shaft speed. Bearing defect frequencies for a rolling bearing with $n$ balls, ball diameter $d$, pitch diameter $D$, contact angle $\\phi$, shaft speed $f_r$: outer race $\\frac{n}{2}f_r\\left(1-\\frac{d}{D}\\cos\\phi\\right)$, inner race $\\frac{n}{2}f_r\\left(1+\\frac{d}{D}\\cos\\phi\\right)$. Trending the overall level over time, against limits from the standard your plant uses (check your course notes for the current ISO limits), decides when to repair.",
+     "ar": "مقياس التسارع (Accelerometer) من النوع الكهروضغطي: خرجه جهد يتناسب مع التسارع $a=\\frac{V}{S}$ حيث $S$ الحساسية (مثلًا mV/g). وللموجة الجيبية نحوّل بين المقاييس: $v=\\frac{a}{\\omega}$ و $x=\\frac{a}{\\omega^2}$. يُستعمل التسارع للترددات العالية والسرعة لتقييم شدة اهتزاز الآلة عمومًا والإزاحة للترددات المنخفضة. تحويل فورييه السريع FFT يحوّل سجلًا زمنيًا من $N$ عينة بمعدل أخذ عينات $f_s$ إلى طيف (Spectrum): الدقة $\\Delta f=\\frac{f_s}{N}=\\frac{1}{T}$ حيث $T$ طول السجل. وشرط نيكويست (Nyquist): $f_s>2f_{max}$؛ وعمليًا أعلى تردد مفيد نحو $\\frac{f_s}{2.56}$. ونستعمل نافذة (مثل هانينغ Hanning) عندما تقع القمة بين خطّي الطيف. قراءة الطيف: قمة عند $1\\times$ سرعة الدوران توحي باللااتزان؛ وعند $2\\times$ بعدم المحاذاة (أو عمود منحنٍ)؛ وتوافقيات كثيرة توحي بالارتخاء؛ وتردد تعشيق التروس $=$ عدد الأسنان $\\times$ سرعة العمود. وترددات عيوب المحمل الكروي ذي $n$ كرة وقطر كرة $d$ وقطر الخطوة $D$ وزاوية تماس $\\phi$ وسرعة عمود $f_r$: للحلقة الخارجية $\\frac{n}{2}f_r\\left(1-\\frac{d}{D}\\cos\\phi\\right)$ وللحلقة الداخلية $\\frac{n}{2}f_r\\left(1+\\frac{d}{D}\\cos\\phi\\right)$. ومتابعة المستوى الكلي عبر الزمن مقابل حدود المعيار المعتمد في المصنع (راجع ملاحظات مقررك للحدود الحالية في ISO) تحدد وقت الإصلاح."
+    },
+    {
+     "en": "Balancing: a rotor with unbalance mass $m$ at radius $e$ has unbalance $U=me$ (kg$\\cdot$m). A correction mass $m_c$ at radius $r_c$ placed $180^\\circ$ opposite needs $m_cr_c=me$. Thin rotors use single-plane (static) balancing; long rotors need two planes (dynamic balancing). Noise: sound pressure level $L_p=20\\log_{10}\\frac{p}{p_0}$ dB with $p_0=20\\ \\mu$Pa. Intensity or power levels use $10\\log_{10}$ of the ratio. Adding sources: $L=10\\log_{10}\\left(10^{L_1/10}+10^{L_2/10}+\\dots\\right)$. Two equal sources add $3$ dB; doubling the pressure adds $6$ dB. Control noise at the source (balance, isolate, damp), along the path (enclose, absorb) or at the receiver.",
+     "ar": "الموازنة (Balancing): دوّار فيه كتلة لااتزان $m$ عند نصف القطر $e$ له لااتزان $U=me$ (kg$\\cdot$m). وكتلة التصحيح $m_c$ عند نصف قطر $r_c$ توضع بزاوية $180^\\circ$ مقابلة تحقق $m_cr_c=me$. الدوّارات الرقيقة تستعمل الموازنة في مستوى واحد (الموازنة السكونية)؛ والدوّارات الطويلة تحتاج مستويين (الموازنة الديناميكية). الضوضاء: مستوى ضغط الصوت $L_p=20\\log_{10}\\frac{p}{p_0}$ ديسيبل (dB) مع $p_0=20\\ \\mu$Pa. ومستويات الشدة أو القدرة تستعمل $10\\log_{10}$ للنسبة. وجمع المصادر: $L=10\\log_{10}\\left(10^{L_1/10}+10^{L_2/10}+\\dots\\right)$. مصدران متساويان يضيفان $3$ dB؛ ومضاعفة الضغط تضيف $6$ dB. ونضبط الضوضاء عند المصدر (الموازنة والعزل والتخميد) أو في المسار (الإحاطة والامتصاص) أو عند المتلقي."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can read a vibration measurement, choose FFT settings, link a spectrum peak to a likely fault, size a balance weight and work with decibels.",
+     "ar": "تستطيع قراءة قياس اهتزاز واختيار إعدادات FFT وربط قمة في الطيف بعطل محتمل وحساب كتلة موازنة والتعامل مع الديسيبل."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "An accelerometer of sensitivity $100$ mV/g reads $25$ mV peak on a motor at $2970$ rpm. Find the acceleration, the velocity at running speed, and the RMS velocity.",
+      "ar": "مقياس تسارع حساسيته $100$ mV/g يقرأ $25$ mV (قمة) على محرك يدور بسرعة $2970$ rpm. أوجد التسارع والسرعة عند سرعة الدوران والسرعة الفعالة RMS."
+     },
+     "steps": [
+      {
+       "en": "$a=\\frac{25}{100}=0.25\\,g=0.25\\times9.81=2.4525$ m/s$^2$.",
+       "ar": "نحسب: $a=\\frac{25}{100}=0.25\\,g=0.25\\times9.81=2.4525$ m/s$^2$."
+      },
+      {
+       "en": "Running frequency $f=\\frac{2970}{60}=49.5$ Hz, so $\\omega=2\\pi\\times49.5=311.0$ rad/s.",
+       "ar": "تردد الدوران $f=\\frac{2970}{60}=49.5$ Hz ومنه $\\omega=2\\pi\\times49.5=311.0$ rad/s."
+      },
+      {
+       "en": "Velocity peak $v=\\frac{a}{\\omega}=\\frac{2.4525}{311.0}=7.885\\times10^{-3}$ m/s $=7.89$ mm/s.",
+       "ar": "أقصى سرعة $v=\\frac{a}{\\omega}=\\frac{2.4525}{311.0}=7.885\\times10^{-3}$ m/s $=7.89$ mm/s."
+      },
+      {
+       "en": "RMS velocity $=\\frac{7.885}{\\sqrt2}=5.58$ mm/s. Compare with the severity limits of the standard your plant uses.",
+       "ar": "السرعة الفعالة RMS $=\\frac{7.885}{\\sqrt2}=5.58$ mm/s. قارنها بحدود الشدة في المعيار المعتمد في المصنع."
+      }
+     ],
+     "ans": {
+      "en": "$a=2.45$ m/s$^2$, $v_{peak}=7.89$ mm/s, $v_{rms}=5.58$ mm/s",
+      "ar": "$a=2.45$ m/s$^2$ و $v_{peak}=7.89$ mm/s و $v_{rms}=5.58$ mm/s"
+     }
+    },
+    {
+     "q": {
+      "en": "A signal is sampled at $f_s=5120$ Hz with $N=4096$ samples. Find the record length, the resolution, the Nyquist frequency and the usable top frequency. Where is the running-speed peak of the 2970 rpm motor, and which outer-race frequency does a bearing with $n=9$, $d=8$ mm, $D=40$ mm, $\\phi=0$ show on a shaft turning at $f_r=25$ Hz?",
+      "ar": "أُخذت عينات لإشارة بمعدل $f_s=5120$ Hz وعدد العينات $N=4096$. أوجد طول السجل والدقة وتردد نيكويست وأعلى تردد مفيد. أين تقع قمة سرعة الدوران لمحرك 2970 rpm؟ وما تردد الحلقة الخارجية لمحمل $n=9$ و $d=8$ mm و $D=40$ mm و $\\phi=0$ على عمود يدور بتردد $f_r=25$ Hz؟"
+     },
+     "steps": [
+      {
+       "en": "Record length $T=\\frac{N}{f_s}=\\frac{4096}{5120}=0.8$ s, so resolution $\\Delta f=\\frac{1}{0.8}=1.25$ Hz.",
+       "ar": "طول السجل $T=\\frac{N}{f_s}=\\frac{4096}{5120}=0.8$ s فتكون الدقة $\\Delta f=\\frac{1}{0.8}=1.25$ Hz."
+      },
+      {
+       "en": "Nyquist $=\\frac{f_s}{2}=2560$ Hz; usable top $\\frac{5120}{2.56}=2000$ Hz.",
+       "ar": "نيكويست $=\\frac{f_s}{2}=2560$ Hz؛ وأعلى تردد مفيد $\\frac{5120}{2.56}=2000$ Hz."
+      },
+      {
+       "en": "Running speed $\\frac{2970}{60}=49.5$ Hz, which is line $\\frac{49.5}{1.25}=39.6$: between lines 39 and 40, so use a window.",
+       "ar": "سرعة الدوران $\\frac{2970}{60}=49.5$ Hz وهي الخط $\\frac{49.5}{1.25}=39.6$ أي بين الخطين 39 و 40 فنستعمل نافذة."
+      },
+      {
+       "en": "With $f_r=25$ Hz: outer race $=\\frac{9}{2}\\times25\\times\\left(1-\\frac{8}{40}\\right)=112.5\\times0.8=90$ Hz (and inner race $112.5\\times1.2=135$ Hz).",
+       "ar": "مع $f_r=25$ Hz: الحلقة الخارجية $=\\frac{9}{2}\\times25\\times\\left(1-\\frac{8}{40}\\right)=112.5\\times0.8=90$ Hz (والحلقة الداخلية $112.5\\times1.2=135$ Hz)."
+      }
+     ],
+     "ans": {
+      "en": "$T=0.8$ s, $\\Delta f=1.25$ Hz, Nyquist $2560$ Hz, usable $2000$ Hz, peak at $49.5$ Hz, outer race $90$ Hz",
+      "ar": "$T=0.8$ s و $\\Delta f=1.25$ Hz ونيكويست $2560$ Hz ومفيد $2000$ Hz وقمة عند $49.5$ Hz والحلقة الخارجية $90$ Hz"
+     }
+    },
+    {
+     "q": {
+      "en": "(a) A sound pressure of $0.2$ Pa is measured. Find $L_p$. (b) Two machines make $85$ dB and $82$ dB at the same point. Find the combined level. (c) A rotor has $0.3$ kg of unbalance at radius $0.15$ m. Find the correction mass if it is fixed at radius $0.2$ m.",
+      "ar": "(أ) قيس ضغط صوت مقداره $0.2$ Pa. أوجد $L_p$. (ب) آلتان تصدران $85$ dB و $82$ dB عند النقطة نفسها. أوجد المستوى المشترك. (ج) دوّار فيه $0.3$ kg من اللااتزان عند نصف القطر $0.15$ m. أوجد كتلة التصحيح إذا ثُبّتت عند نصف القطر $0.2$ m."
+     },
+     "steps": [
+      {
+       "en": "(a) $L_p=20\\log_{10}\\frac{0.2}{20\\times10^{-6}}=20\\log_{10}10^4=80$ dB.",
+       "ar": "(أ) $L_p=20\\log_{10}\\frac{0.2}{20\\times10^{-6}}=20\\log_{10}10^4=80$ dB."
+      },
+      {
+       "en": "(b) $10^{8.5}=3.162\\times10^8$ and $10^{8.2}=1.585\\times10^8$; the sum is $4.747\\times10^8$.",
+       "ar": "(ب) $10^{8.5}=3.162\\times10^8$ و $10^{8.2}=1.585\\times10^8$؛ المجموع $4.747\\times10^8$."
+      },
+      {
+       "en": "$L=10\\log_{10}(4.747\\times10^8)=86.76$ dB. Not $167$ dB: decibels are never added directly.",
+       "ar": "$L=10\\log_{10}(4.747\\times10^8)=86.76$ dB. وليس $167$ dB: لا تُجمع الديسيبلات مباشرة أبدًا."
+      },
+      {
+       "en": "(c) $U=me=0.3\\times0.15=0.045$ kg$\\cdot$m, so $m_c=\\frac{0.045}{0.2}=0.225$ kg, placed $180^\\circ$ from the heavy spot.",
+       "ar": "(ج) $U=me=0.3\\times0.15=0.045$ kg$\\cdot$m ومنه $m_c=\\frac{0.045}{0.2}=0.225$ kg توضع بزاوية $180^\\circ$ عن النقطة الثقيلة."
+      }
+     ],
+     "ans": {
+      "en": "(a) $80$ dB; (b) $86.8$ dB; (c) $0.225$ kg opposite the heavy spot",
+      "ar": "(أ) $80$ dB؛ (ب) $86.8$ dB؛ (ج) $0.225$ kg مقابل النقطة الثقيلة"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I add decibels directly: $85+82=167$ dB.",
+      "ar": "أجمع الديسيبلات مباشرة: $85+82=167$ dB."
+     },
+     "cause": {
+      "en": "The numbers look like ordinary values.",
+      "ar": "تبدو الأرقام كقيم عادية."
+     },
+     "right": {
+      "en": "Decibels are logs. Convert each to power, add, then convert back. Two equal sources give only $+3$ dB.",
+      "ar": "الديسيبل لوغاريتم. حوّل كل قيمة إلى قدرة ثم اجمع ثم أعد التحويل. مصدران متساويان يعطيان $+3$ dB فقط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I say any peak in the spectrum at $1\\times$ is unbalance.",
+      "ar": "أقول إن أي قمة عند $1\\times$ في الطيف هي لااتزان."
+     },
+     "cause": {
+      "en": "The rule is memorised as a one-to-one match.",
+      "ar": "تُحفظ القاعدة كمطابقة واحد لواحد."
+     },
+     "right": {
+      "en": "A $1\\times$ peak suggests unbalance, but misalignment, a bent shaft or resonance can also show it. Check phase, direction and trend before deciding.",
+      "ar": "قمة $1\\times$ توحي باللااتزان لكن عدم المحاذاة أو العمود المنحني أو الرنين قد تظهرها أيضًا. افحص الطور والاتجاه والتغيّر عبر الزمن (Trend) قبل الحكم."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I choose a sampling rate of exactly twice the highest frequency.",
+      "ar": "أختار معدل أخذ العينات ضعف أعلى تردد تمامًا."
+     },
+     "cause": {
+      "en": "The Nyquist limit is remembered as an equality.",
+      "ar": "يُحفظ حد نيكويست كمساواة."
+     },
+     "right": {
+      "en": "Nyquist needs $f_s>2f_{max}$, and real analysers use about $2.56$ times to leave room for the anti-aliasing filter.",
+      "ar": "نيكويست يتطلب $f_s>2f_{max}$، والمحللات الفعلية تستعمل نحو $2.56$ مرة لترك مجال لمرشح منع التداخل."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "A part vibrates harmonically at 3000 rpm with a peak velocity of 25 mm/s. Find the frequency, displacement amplitude and peak acceleration in $g$.",
+    "ar": "جزء يهتز توافقيًا عند 3000 rpm وأقصى سرعة له 25 mm/s. أوجد التردد وسعة الإزاحة وأقصى تسارع بوحدة $g$."
+   },
+   "ans": {
+    "en": "$f=50$ Hz, $X=0.0796$ mm, $a_{max}=0.80\\,g$",
+    "ar": "$f=50$ Hz و $X=0.0796$ mm و $a_{max}=0.80\\,g$"
+   },
+   "sol": [
+    {
+     "en": "$f=\\frac{3000}{60}=50$ Hz, $\\omega=314.16$ rad/s.",
+     "ar": "$f=\\frac{3000}{60}=50$ Hz و $\\omega=314.16$ rad/s."
+    },
+    {
+     "en": "$X=\\frac{v}{\\omega}=\\frac{25}{314.16}=0.0796$ mm.",
+     "ar": "نحسب: $X=\\frac{v}{\\omega}=\\frac{25}{314.16}=0.0796$ mm."
+    },
+    {
+     "en": "$a=v\\omega=0.025\\times314.16=7.854$ m/s$^2$, which is $\\frac{7.854}{9.81}=0.80\\,g$.",
+     "ar": "$a=v\\omega=0.025\\times314.16=7.854$ m/s$^2$ أي $\\frac{7.854}{9.81}=0.80\\,g$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "Two $3000$ N/m springs are connected in series, and this pair is connected in parallel with a $2000$ N/m spring. Find $k_{eq}$.",
+    "ar": "نابضان $3000$ N/m على التوالي، وهذا الزوج على التوازي مع نابض $2000$ N/m. أوجد $k_{eq}$."
+   },
+   "ans": {
+    "en": "$3500$ N/m",
+    "ar": "الجواب: $3500$ N/m"
+   },
+   "sol": [
+    {
+     "en": "Series pair: $\\frac{3000\\times3000}{6000}=1500$ N/m.",
+     "ar": "الزوج على التوالي: $\\frac{3000\\times3000}{6000}=1500$ N/m."
+    },
+    {
+     "en": "Parallel with $2000$: $1500+2000=3500$ N/m.",
+     "ar": "على التوازي مع $2000$: $1500+2000=3500$ N/m."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "A $5$ kg mass hangs on a $2000$ N/m spring. Find $\\omega_n$, $f_n$ and the static deflection.",
+    "ar": "كتلة $5$ kg معلقة بنابض $2000$ N/m. أوجد $\\omega_n$ و $f_n$ والهبوط الساكن."
+   },
+   "ans": {
+    "en": "$\\omega_n=20$ rad/s, $f_n=3.18$ Hz, $\\delta_{st}=24.5$ mm",
+    "ar": "$\\omega_n=20$ rad/s و $f_n=3.18$ Hz و $\\delta_{st}=24.5$ mm"
+   },
+   "sol": [
+    {
+     "en": "$\\omega_n=\\sqrt{\\frac{2000}{5}}=20$ rad/s.",
+     "ar": "نحسب: $\\omega_n=\\sqrt{\\frac{2000}{5}}=20$ rad/s."
+    },
+    {
+     "en": "$f_n=\\frac{20}{2\\pi}=3.18$ Hz.",
+     "ar": "نحسب: $f_n=\\frac{20}{2\\pi}=3.18$ Hz."
+    },
+    {
+     "en": "$\\delta_{st}=\\frac{mg}{k}=\\frac{5\\times9.81}{2000}=0.0245$ m. Check: $\\sqrt{\\frac{g}{\\delta_{st}}}=20$.",
+     "ar": "$\\delta_{st}=\\frac{mg}{k}=\\frac{5\\times9.81}{2000}=0.0245$ m. تحقق: $\\sqrt{\\frac{g}{\\delta_{st}}}=20$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "For $m=5$ kg, $k=2000$ N/m and $c=40$ N$\\cdot$s/m, find $c_c$, $\\zeta$ and $\\omega_d$, and state the type of damping.",
+    "ar": "من أجل $m=5$ kg و $k=2000$ N/m و $c=40$ N$\\cdot$s/m أوجد $c_c$ و $\\zeta$ و $\\omega_d$ وبيّن نوع التخميد."
+   },
+   "ans": {
+    "en": "$c_c=200$, $\\zeta=0.2$, $\\omega_d=19.60$ rad/s, underdamped",
+    "ar": "$c_c=200$ و $\\zeta=0.2$ و $\\omega_d=19.60$ rad/s وناقص التخميد"
+   },
+   "sol": [
+    {
+     "en": "$c_c=2\\sqrt{2000\\times5}=2\\times100=200$ N$\\cdot$s/m.",
+     "ar": "نحسب: $c_c=2\\sqrt{2000\\times5}=2\\times100=200$ N$\\cdot$s/m."
+    },
+    {
+     "en": "$\\zeta=\\frac{40}{200}=0.2<1$, so underdamped.",
+     "ar": "$\\zeta=\\frac{40}{200}=0.2<1$ فهو ناقص التخميد."
+    },
+    {
+     "en": "$\\omega_d=20\\sqrt{1-0.04}=19.60$ rad/s.",
+     "ar": "نحسب: $\\omega_d=20\\sqrt{1-0.04}=19.60$ rad/s."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "The system of the last question ($m=5$, $k=2000$, $\\zeta=0.2$) is driven by $F_0=50$ N at $\\omega=10$ rad/s. Find the steady amplitude.",
+    "ar": "النظام في السؤال السابق ($m=5$ و $k=2000$ و $\\zeta=0.2$) تؤثر عليه قوة $F_0=50$ N عند $\\omega=10$ rad/s. أوجد السعة المستقرة."
+   },
+   "ans": {
+    "en": "$X=32.2$ mm",
+    "ar": "الجواب: $X=32.2$ mm"
+   },
+   "sol": [
+    {
+     "en": "$r=\\frac{10}{20}=0.5$, static deflection $\\frac{50}{2000}=0.025$ m.",
+     "ar": "$r=\\frac{10}{20}=0.5$ والهبوط الساكن $\\frac{50}{2000}=0.025$ m."
+    },
+    {
+     "en": "$M=\\frac{1}{\\sqrt{(1-0.25)^2+(2\\times0.2\\times0.5)^2}}=\\frac{1}{\\sqrt{0.5625+0.04}}=1.288$.",
+     "ar": "نحسب: $M=\\frac{1}{\\sqrt{(1-0.25)^2+(2\\times0.2\\times0.5)^2}}=\\frac{1}{\\sqrt{0.5625+0.04}}=1.288$."
+    },
+    {
+     "en": "$X=0.025\\times1.288=0.0322$ m $=32.2$ mm.",
+     "ar": "نحسب: $X=0.025\\times1.288=0.0322$ m $=32.2$ mm."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 6,
+   "q": {
+    "en": "A mount gives an undamped frequency ratio $r=4$. Find the transmissibility and isolation efficiency.",
+    "ar": "قاعدة تعطي نسبة تردد $r=4$ بلا تخميد. أوجد قابلية الانتقال وكفاءة العزل."
+   },
+   "ans": {
+    "en": "$TR=0.0667$, $\\eta=93.3$ percent",
+    "ar": "$TR=0.0667$ و $\\eta=93.3$ بالمئة"
+   },
+   "sol": [
+    {
+     "en": "$TR=\\frac{1}{r^2-1}=\\frac{1}{16-1}=0.0667$.",
+     "ar": "نحسب: $TR=\\frac{1}{r^2-1}=\\frac{1}{16-1}=0.0667$."
+    },
+    {
+     "en": "$\\eta=1-0.0667=0.933$, that is $93.3$ percent. Since $r=4>\\sqrt2$ the mount does isolate.",
+     "ar": "$\\eta=1-0.0667=0.933$ أي $93.3$ بالمئة. وبما أن $r=4>\\sqrt2$ فالقاعدة تعزل فعلًا."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 5,
+   "q": {
+    "en": "A machine of total mass $20$ kg on mounts $k=80000$ N/m (no damping) has unbalance $me=0.01$ kg$\\cdot$m. Find the amplitude when it runs at twice its natural frequency.",
+    "ar": "آلة كتلتها الكلية $20$ kg على قواعد $k=80000$ N/m (بلا تخميد) ولااتزانها $me=0.01$ kg$\\cdot$m. أوجد السعة عندما تدور بضعف ترددها الطبيعي."
+   },
+   "ans": {
+    "en": "$X=0.667$ mm",
+    "ar": "الجواب: $X=0.667$ mm"
+   },
+   "sol": [
+    {
+     "en": "$r=2$, so $r^2=4$ and $1-r^2=-3$.",
+     "ar": "$r=2$ ومنه $r^2=4$ و $1-r^2=-3$."
+    },
+    {
+     "en": "$X=\\frac{me}{M}\\frac{r^2}{|1-r^2|}=\\frac{0.01}{20}\\times\\frac{4}{3}$.",
+     "ar": "نحسب: $X=\\frac{me}{M}\\frac{r^2}{|1-r^2|}=\\frac{0.01}{20}\\times\\frac{4}{3}$."
+    },
+    {
+     "en": "$X=0.0005\\times1.333=6.67\\times10^{-4}$ m $=0.667$ mm.",
+     "ar": "نحسب: $X=0.0005\\times1.333=6.67\\times10^{-4}$ m $=0.667$ mm."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "A $2$ kg mass on a spring of $800$ N/m (undamped) at rest receives an impulse of $4$ N$\\cdot$s. Find the maximum velocity and the displacement amplitude.",
+    "ar": "كتلة $2$ kg على نابض $800$ N/m (بلا تخميد) وهي ساكنة تتلقى دفعًا $4$ N$\\cdot$s. أوجد أقصى سرعة وسعة الإزاحة."
+   },
+   "ans": {
+    "en": "$v_{max}=2$ m/s, $X=0.1$ m",
+    "ar": "$v_{max}=2$ m/s و $X=0.1$ m"
+   },
+   "sol": [
+    {
+     "en": "$v_0=\\frac{4}{2}=2$ m/s, and this is the maximum velocity because it occurs at the equilibrium position.",
+     "ar": "$v_0=\\frac{4}{2}=2$ m/s وهي أقصى سرعة لأنها تحدث عند موضع الاتزان."
+    },
+    {
+     "en": "$\\omega_n=\\sqrt{\\frac{800}{2}}=20$ rad/s.",
+     "ar": "نحسب: $\\omega_n=\\sqrt{\\frac{800}{2}}=20$ rad/s."
+    },
+    {
+     "en": "$X=\\frac{v_0}{\\omega_n}=\\frac{2}{20}=0.1$ m.",
+     "ar": "نحسب: $X=\\frac{v_0}{\\omega_n}=\\frac{2}{20}=0.1$ m."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "Two masses $m=1$ kg each are connected: wall-$k$-$m_1$-$k$-$m_2$ (free end) with $k=500$ N/m. Find the two natural frequencies and the mode shapes.",
+    "ar": "كتلتان $m=1$ kg لكل منهما موصولتان: جدار-$k$-$m_1$-$k$-$m_2$ (طرف حر) مع $k=500$ N/m. أوجد التردّدين الطبيعيين وشكلي النمطين."
+   },
+   "ans": {
+    "en": "$\\omega_1=13.82$ rad/s with $(1,1.618)$; $\\omega_2=36.18$ rad/s with $(1,-0.618)$",
+    "ar": "$\\omega_1=13.82$ rad/s بالشكل $(1,1.618)$؛ $\\omega_2=36.18$ rad/s بالشكل $(1,-0.618)$"
+   },
+   "sol": [
+    {
+     "en": "$[K]=\\begin{bmatrix}1000&-500\\\\-500&500\\end{bmatrix}$, $[M]=\\text{diag}(1,1)$.",
+     "ar": "$[K]=\\begin{bmatrix}1000&-500\\\\-500&500\\end{bmatrix}$ و $[M]=\\text{diag}(1,1)$."
+    },
+    {
+     "en": "$(1000-\\lambda)(500-\\lambda)-250000=0$ gives $\\lambda^2-1500\\lambda+250000=0$, so $\\lambda=\\frac{1500\\pm\\sqrt{1250000}}{2}=191.0,\\ 1309.0$.",
+     "ar": "المعادلة $(1000-\\lambda)(500-\\lambda)-250000=0$ تعطي $\\lambda^2-1500\\lambda+250000=0$ ومنه $\\lambda=\\frac{1500\\pm\\sqrt{1250000}}{2}=191.0,\\ 1309.0$."
+    },
+    {
+     "en": "$\\omega=13.82$ and $36.18$ rad/s. From the first row $\\frac{X_2}{X_1}=\\frac{1000-\\lambda}{500}=1.618$ and $-0.618$.",
+     "ar": "$\\omega=13.82$ و $36.18$ rad/s. ومن الصف الأول $\\frac{X_2}{X_1}=\\frac{1000-\\lambda}{500}=1.618$ و $-0.618$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "A $200$ kg machine is excited by $400$ N at $100$ rad/s. Design an undamped absorber with $\\mu=0.05$: find $m_2$, $k_2$ and the absorber amplitude.",
+    "ar": "آلة كتلتها $200$ kg تتأثر بقوة $400$ N عند $100$ rad/s. صمّم ماصًّا غير مخمد بنسبة $\\mu=0.05$: أوجد $m_2$ و $k_2$ وسعة الماصّ."
+   },
+   "ans": {
+    "en": "$m_2=10$ kg, $k_2=10^5$ N/m, $X_2=4$ mm",
+    "ar": "$m_2=10$ kg و $k_2=10^5$ N/m و $X_2=4$ mm"
+   },
+   "sol": [
+    {
+     "en": "$m_2=0.05\\times200=10$ kg.",
+     "ar": "نحسب: $m_2=0.05\\times200=10$ kg."
+    },
+    {
+     "en": "$k_2=m_2\\omega^2=10\\times100^2=10^5$ N/m.",
+     "ar": "نحسب: $k_2=m_2\\omega^2=10\\times100^2=10^5$ N/m."
+    },
+    {
+     "en": "$X_2=\\frac{F_0}{k_2}=\\frac{400}{10^5}=0.004$ m $=4$ mm, and the machine amplitude $X_1=0$.",
+     "ar": "$X_2=\\frac{F_0}{k_2}=\\frac{400}{10^5}=0.004$ m $=4$ mm وسعة الآلة $X_1=0$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "A steel bar (rod) of length $1.5$ m, fixed at one end and free at the other, vibrates longitudinally. With $E=200$ GPa and $\\rho=7850$ kg/m$^3$, find the first natural frequency.",
+    "ar": "قضيب فولاذي طوله $1.5$ m مثبت من طرف وحر من الآخر يهتز طوليًا. مع $E=200$ GPa و $\\rho=7850$ kg/m$^3$ أوجد التردد الطبيعي الأول."
+   },
+   "ans": {
+    "en": "$f_1=841$ Hz",
+    "ar": "الجواب: $f_1=841$ Hz"
+   },
+   "sol": [
+    {
+     "en": "$c=\\sqrt{\\frac{E}{\\rho}}=\\sqrt{\\frac{200\\times10^9}{7850}}=5047.5$ m/s.",
+     "ar": "نحسب: $c=\\sqrt{\\frac{E}{\\rho}}=\\sqrt{\\frac{200\\times10^9}{7850}}=5047.5$ m/s."
+    },
+    {
+     "en": "Fixed-free: $f_1=\\frac{c}{4L}=\\frac{5047.5}{6}=841$ Hz.",
+     "ar": "مثبت-حر: $f_1=\\frac{c}{4L}=\\frac{5047.5}{6}=841$ Hz."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "Three identical machines each make $70$ dB at a point. Find the combined level. Then find the sound pressure of one machine.",
+    "ar": "ثلاث آلات متطابقة تصدر كل منها $70$ dB عند نقطة. أوجد المستوى المشترك. ثم أوجد ضغط الصوت لآلة واحدة."
+   },
+   "ans": {
+    "en": "$74.8$ dB; $p=0.0632$ Pa",
+    "ar": "$74.8$ dB؛ $p=0.0632$ Pa"
+   },
+   "sol": [
+    {
+     "en": "$L=10\\log_{10}(3\\times10^7)=70+10\\log_{10}3=70+4.77=74.8$ dB.",
+     "ar": "نحسب: $L=10\\log_{10}(3\\times10^7)=70+10\\log_{10}3=70+4.77=74.8$ dB."
+    },
+    {
+     "en": "For one machine: $p=p_0\\times10^{70/20}=20\\times10^{-6}\\times3162=0.0632$ Pa.",
+     "ar": "لآلة واحدة: $p=p_0\\times10^{70/20}=20\\times10^{-6}\\times3162=0.0632$ Pa."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "A free vibration record shows the amplitude falling to $20$ percent of its first peak after $3$ full cycles. Find $\\delta$ and $\\zeta$, and the number of cycles needed to fall to $5$ percent.",
+    "ar": "سجل اهتزاز حر يبيّن أن السعة تنخفض إلى $20$ بالمئة من القمة الأولى بعد $3$ دورات كاملة. أوجد $\\delta$ و $\\zeta$ وعدد الدورات اللازمة للانخفاض إلى $5$ بالمئة."
+   },
+   "ans": {
+    "en": "$\\delta=0.536$, $\\zeta=0.0851$, about $5.6$ cycles",
+    "ar": "$\\delta=0.536$ و $\\zeta=0.0851$ ونحو $5.6$ دورة"
+   },
+   "sol": [
+    {
+     "en": "$\\delta=\\frac{1}{3}\\ln\\frac{1}{0.2}=\\frac{\\ln5}{3}=0.5365$.",
+     "ar": "نحسب: $\\delta=\\frac{1}{3}\\ln\\frac{1}{0.2}=\\frac{\\ln5}{3}=0.5365$."
+    },
+    {
+     "en": "$\\zeta=\\frac{0.5365}{\\sqrt{4\\pi^2+0.5365^2}}=\\frac{0.5365}{6.306}=0.0851$.",
+     "ar": "نحسب: $\\zeta=\\frac{0.5365}{\\sqrt{4\\pi^2+0.5365^2}}=\\frac{0.5365}{6.306}=0.0851$."
+    },
+    {
+     "en": "For $5$ percent: $n\\delta=\\ln20=2.996$, so $n=\\frac{2.996}{0.5365}=5.58$ cycles.",
+     "ar": "للوصول إلى $5$ بالمئة: $n\\delta=\\ln20=2.996$ ومنه $n=\\frac{2.996}{0.5365}=5.58$ دورة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "A frequency sweep of a structure shows a resonance peak at $20$ Hz with half-power points at $19$ Hz and $21$ Hz. Estimate $\\zeta$ and the magnification at resonance. If $\\frac{F_0}{k}=2$ mm, find the resonance amplitude.",
+    "ar": "مسح ترددي لمنشأ يبيّن قمة رنين عند $20$ Hz ونقطتي نصف القدرة عند $19$ Hz و $21$ Hz. قدّر $\\zeta$ ومعامل التكبير عند الرنين. وإذا كان $\\frac{F_0}{k}=2$ mm فأوجد سعة الرنين."
+   },
+   "ans": {
+    "en": "$\\zeta\\approx0.05$, $M\\approx10$, $X\\approx20$ mm",
+    "ar": "$\\zeta\\approx0.05$ و $M\\approx10$ و $X\\approx20$ mm"
+   },
+   "sol": [
+    {
+     "en": "$\\zeta\\approx\\frac{f_2-f_1}{2f_n}=\\frac{21-19}{2\\times20}=0.05$.",
+     "ar": "نحسب: $\\zeta\\approx\\frac{f_2-f_1}{2f_n}=\\frac{21-19}{2\\times20}=0.05$."
+    },
+    {
+     "en": "$M=\\frac{1}{2\\zeta}=\\frac{1}{0.1}=10$.",
+     "ar": "نحسب: $M=\\frac{1}{2\\zeta}=\\frac{1}{0.1}=10$."
+    },
+    {
+     "en": "$X=10\\times2=20$ mm.",
+     "ar": "نحسب: $X=10\\times2=20$ mm."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "A sensor of mass $2$ kg is mounted on a base moving with amplitude $1$ mm at $\\omega=2\\omega_n$. The damping ratio is $0.1$. Find the sensor's absolute amplitude and say whether it moves more or less than the base.",
+    "ar": "مستشعر كتلته $2$ kg مثبت على قاعدة تتحرك بسعة $1$ mm عند $\\omega=2\\omega_n$ ونسبة التخميد $0.1$. أوجد السعة المطلقة للمستشعر وبيّن هل يتحرك أكثر من القاعدة أو أقل."
+   },
+   "ans": {
+    "en": "$X=0.356$ mm, less than the base",
+    "ar": "$X=0.356$ mm أقل من القاعدة"
+   },
+   "sol": [
+    {
+     "en": "$r=2$, $2\\zeta r=0.4$, $(2\\zeta r)^2=0.16$, $1-r^2=-3$.",
+     "ar": "$r=2$ و $2\\zeta r=0.4$ و $(2\\zeta r)^2=0.16$ و $1-r^2=-3$."
+    },
+    {
+     "en": "$\\frac{X}{Y}=\\sqrt{\\frac{1+0.16}{9+0.16}}=\\sqrt{0.1266}=0.356$.",
+     "ar": "نحسب: $\\frac{X}{Y}=\\sqrt{\\frac{1+0.16}{9+0.16}}=\\sqrt{0.1266}=0.356$."
+    },
+    {
+     "en": "$X=0.356$ mm. Since $r=2>\\sqrt2$, the motion is reduced. The mass of the sensor does not matter here.",
+     "ar": "$X=0.356$ mm. وبما أن $r=2>\\sqrt2$ تتناقص الحركة. وكتلة المستشعر لا تؤثر هنا."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "An $80$ kg instrument must be isolated from floor vibration at $25$ Hz so that $TR=0.05$. Ignoring damping, find the required $\\omega_n$, the total mount stiffness and the static deflection. Is that static deflection practical for coil-spring mounts, and is it likely for rubber?",
+    "ar": "جهاز كتلته $80$ kg يجب عزله عن اهتزاز أرضية عند $25$ Hz بحيث تكون $TR=0.05$. بإهمال التخميد أوجد $\\omega_n$ المطلوب وصلابة القواعد الكلية والهبوط الساكن. وهل هذا الهبوط الساكن عملي لقواعد النوابض الحلزونية، وهل هو محتمل للمطاط؟"
+   },
+   "ans": {
+    "en": "$\\omega_n=34.3$ rad/s, $k=9.40\\times10^4$ N/m, $\\delta_{st}=8.35$ mm",
+    "ar": "$\\omega_n=34.3$ rad/s و $k=9.40\\times10^4$ N/m و $\\delta_{st}=8.35$ mm"
+   },
+   "sol": [
+    {
+     "en": "$TR=\\frac{1}{r^2-1}=0.05$, so $r^2=21$ and $r=4.583$.",
+     "ar": "$TR=\\frac{1}{r^2-1}=0.05$ ومنه $r^2=21$ و $r=4.583$."
+    },
+    {
+     "en": "$\\omega=2\\pi\\times25=157.08$ rad/s, so $\\omega_n=\\frac{157.08}{4.583}=34.28$ rad/s.",
+     "ar": "$\\omega=2\\pi\\times25=157.08$ rad/s ومنه $\\omega_n=\\frac{157.08}{4.583}=34.28$ rad/s."
+    },
+    {
+     "en": "$k=80\\times34.28^2=9.40\\times10^4$ N/m, and $\\delta_{st}=\\frac{9.81}{34.28^2}=0.00835$ m $=8.35$ mm.",
+     "ar": "$k=80\\times34.28^2=9.40\\times10^4$ N/m و $\\delta_{st}=\\frac{9.81}{34.28^2}=0.00835$ m $=8.35$ mm."
+    },
+    {
+     "en": "A static deflection of about 8 mm is practical for steel coil springs, but rubber mounts usually allow a smaller static deflection, so check the supplier's limits and the resonance on start-up.",
+     "ar": "هبوط ساكن بنحو 8 mm عملي لنوابض الفولاذ الحلزونية، أما القواعد المطاطية فهبوطها الساكن عادةً أصغر فراجع حدود المورّد والرنين عند التشغيل."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "$m=5$ kg, $k=2000$ N/m, $c=40$ N$\\cdot$s/m. A constant force $F_0=100$ N is suddenly applied. Find the final displacement, the peak displacement, the percent overshoot and the time to the peak.",
+    "ar": "$m=5$ kg و $k=2000$ N/m و $c=40$ N$\\cdot$s/m. تُطبَّق فجأة قوة ثابتة $F_0=100$ N. أوجد الإزاحة النهائية والإزاحة العظمى ونسبة التجاوز وزمن الذروة."
+   },
+   "ans": {
+    "en": "$50$ mm; $76.3$ mm; $52.7$ percent; $0.160$ s",
+    "ar": "$50$ mm؛ $76.3$ mm؛ $52.7$ بالمئة؛ $0.160$ s"
+   },
+   "sol": [
+    {
+     "en": "Final value $\\frac{F_0}{k}=\\frac{100}{2000}=0.05$ m. Here $\\zeta=0.2$, $\\omega_d=19.60$ rad/s.",
+     "ar": "القيمة النهائية $\\frac{F_0}{k}=\\frac{100}{2000}=0.05$ m. هنا $\\zeta=0.2$ و $\\omega_d=19.60$ rad/s."
+    },
+    {
+     "en": "Overshoot ratio $e^{-\\pi(0.2)/\\sqrt{0.96}}=e^{-0.6413}=0.5266$, that is $52.7$ percent.",
+     "ar": "نسبة التجاوز $e^{-\\pi(0.2)/\\sqrt{0.96}}=e^{-0.6413}=0.5266$ أي $52.7$ بالمئة."
+    },
+    {
+     "en": "Peak $=0.05(1+0.5266)=0.0763$ m $=76.3$ mm.",
+     "ar": "الذروة $=0.05(1+0.5266)=0.0763$ m $=76.3$ mm."
+    },
+    {
+     "en": "$t_p=\\frac{\\pi}{\\omega_d}=\\frac{\\pi}{19.60}=0.160$ s.",
+     "ar": "نحسب: $t_p=\\frac{\\pi}{\\omega_d}=\\frac{\\pi}{19.60}=0.160$ s."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 8,
+   "q": {
+    "en": "$m_1=4$ kg, $m_2=2$ kg, $k_1=400$ N/m, $k_2=200$ N/m in the chain wall-$k_1$-$m_1$-$k_2$-$m_2$. Find the natural frequencies and mode shapes and verify orthogonality.",
+    "ar": "$m_1=4$ kg و $m_2=2$ kg و $k_1=400$ N/m و $k_2=200$ N/m في السلسلة جدار-$k_1$-$m_1$-$k_2$-$m_2$. أوجد التردّدات الطبيعية وأشكال الأنماط وتحقق من التعامد."
+   },
+   "ans": {
+    "en": "$\\omega_1=7.07$ rad/s with $(1,2)$; $\\omega_2=14.14$ rad/s with $(1,-1)$",
+    "ar": "$\\omega_1=7.07$ rad/s بالشكل $(1,2)$؛ $\\omega_2=14.14$ rad/s بالشكل $(1,-1)$"
+   },
+   "sol": [
+    {
+     "en": "$[K]=\\begin{bmatrix}600&-200\\\\-200&200\\end{bmatrix}$, $[M]=\\text{diag}(4,2)$.",
+     "ar": "$[K]=\\begin{bmatrix}600&-200\\\\-200&200\\end{bmatrix}$ و $[M]=\\text{diag}(4,2)$."
+    },
+    {
+     "en": "$(600-4\\lambda)(200-2\\lambda)-200^2=0$ gives $8\\lambda^2-2000\\lambda+80000=0$, so $\\lambda^2-250\\lambda+10000=0$.",
+     "ar": "المعادلة $(600-4\\lambda)(200-2\\lambda)-200^2=0$ تعطي $8\\lambda^2-2000\\lambda+80000=0$ أي $\\lambda^2-250\\lambda+10000=0$."
+    },
+    {
+     "en": "$\\lambda=\\frac{250\\pm150}{2}=50,\\ 200$, so $\\omega_1=7.07$, $\\omega_2=14.14$ rad/s.",
+     "ar": "$\\lambda=\\frac{250\\pm150}{2}=50,\\ 200$ ومنه $\\omega_1=7.07$ و $\\omega_2=14.14$ rad/s."
+    },
+    {
+     "en": "Row 1: $(600-4\\lambda)X_1=200X_2$: $\\lambda=50$ gives $\\frac{X_2}{X_1}=2$; $\\lambda=200$ gives $-1$. Check $4(1)(1)+2(2)(-1)=0$.",
+     "ar": "الصف الأول: $(600-4\\lambda)X_1=200X_2$: عند $\\lambda=50$ يكون $\\frac{X_2}{X_1}=2$ وعند $\\lambda=200$ يكون $-1$. التحقق $4(1)(1)+2(2)(-1)=0$."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Dynamics (Engineering Dynamics): Newton's laws, kinetic energy, moment of inertia and rigid-body motion.",
+    "ar": "الديناميكا (Dynamics): قوانين نيوتن والطاقة الحركية وعزم القصور وحركة الجسم الصلب."
+   },
+   {
+    "en": "Differential equations, calculus and linear algebra (matrices and eigenvalues), plus strength of materials for beam stiffness.",
+    "ar": "المعادلات التفاضلية والتفاضل والتكامل والجبر الخطي (المصفوفات والقيم الذاتية) مع مقاومة المواد لصلابة العوارض."
+   }
+  ],
+  "after": [
+   {
+    "en": "Control systems and system dynamics: the same second-order equation appears in transfer functions and time response.",
+    "ar": "أنظمة التحكم وديناميكا الأنظمة: المعادلة نفسها من الرتبة الثانية تظهر في دوال التحويل والاستجابة الزمنية."
+   },
+   {
+    "en": "Machine design, rotordynamics and machinery condition monitoring, and finite element analysis for vibration of complex structures.",
+    "ar": "تصميم الآلات وديناميكا الدوّارات ومراقبة حالة الآلات وطريقة العناصر المحدودة لاهتزاز المنشآت المعقدة."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Natural frequency questions: convert to SI first, then $\\omega_n=\\sqrt{k/m}$, and give both rad/s and Hz when asked.",
+   "ar": "أسئلة التردد الطبيعي: حوّل إلى SI أولًا ثم $\\omega_n=\\sqrt{k/m}$ وأعطِ rad/s و Hz إذا طُلب ذلك."
+  },
+  {
+   "en": "Equivalent stiffness: draw the springs and ask 'same force or same displacement?' before adding.",
+   "ar": "الصلابة المكافئة: ارسم النوابض واسأل 'القوة نفسها أم الإزاحة نفسها؟' قبل الجمع."
+  },
+  {
+   "en": "Derivation questions: draw a free-body diagram at a displaced position, write Newton's law, and finish with $m\\ddot x+c\\dot x+kx=F(t)$ in standard form.",
+   "ar": "أسئلة الاشتقاق: ارسم مخطط الجسم الحر في وضع مزاح واكتب قانون نيوتن وانتهِ بالصيغة القياسية $m\\ddot x+c\\dot x+kx=F(t)$."
+  },
+  {
+   "en": "Damping questions: classify with $\\zeta$ first; use $\\delta=\\ln\\frac{x_1}{x_2}$ and $\\zeta=\\frac{\\delta}{\\sqrt{4\\pi^2+\\delta^2}}$ for measured decay.",
+   "ar": "أسئلة التخميد: صنّف بـ $\\zeta$ أولًا واستعمل $\\delta=\\ln\\frac{x_1}{x_2}$ و $\\zeta=\\frac{\\delta}{\\sqrt{4\\pi^2+\\delta^2}}$ للتناقص المقيس."
+  },
+  {
+   "en": "Forced vibration: compute $r$, then $M$, then $X=M\\frac{F_0}{k}$; give the phase between $0^\\circ$ and $180^\\circ$.",
+   "ar": "الاهتزاز القسري: احسب $r$ ثم $M$ ثم $X=M\\frac{F_0}{k}$ وأعطِ الطور بين $0^\\circ$ و $180^\\circ$."
+  },
+  {
+   "en": "Unbalance questions: the force is $me\\omega^2$ and the mass in $\\omega_n$ is the total mass $M$.",
+   "ar": "أسئلة اللااتزان: القوة $me\\omega^2$ والكتلة في $\\omega_n$ هي الكتلة الكلية $M$."
+  },
+  {
+   "en": "Isolation design: pick $r$ from the required $TR$, then $\\omega_n$, $k$ and the static deflection; check against practical limits.",
+   "ar": "تصميم العزل: اختر $r$ من $TR$ المطلوبة ثم $\\omega_n$ و $k$ والهبوط الساكن وتحقق من الحدود العملية."
+  },
+  {
+   "en": "Step and impulse: undamped step peak is $\\frac{2F_0}{k}$; the damped peak uses $e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$.",
+   "ar": "القفزة والدفع: ذروة القفزة غير المخمدة $\\frac{2F_0}{k}$ والمخمدة تستعمل $e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$."
+  },
+  {
+   "en": "Two-DOF: write $[M]$ and $[K]$, solve the quadratic in $\\omega^2$, then get the mode ratio from one row and check orthogonality.",
+   "ar": "درجتا الحرية: اكتب $[M]$ و $[K]$ وحل المعادلة التربيعية في $\\omega^2$ ثم استخرج نسبة النمط من صف واحد وتحقق من التعامد."
+  },
+  {
+   "en": "Absorber: tune $k_2=m_2\\omega^2$, then state both new resonances and the speeds to avoid.",
+   "ar": "الماصّ: اضبط $k_2=m_2\\omega^2$ ثم اذكر الرنينين الجديدين والسرعات التي تُتجنّب."
+  },
+  {
+   "en": "Conceptual short answers: define resonance, critical damping, transmissibility, node, aliasing; always add one sentence on why it matters.",
+   "ar": "الأسئلة المفاهيمية القصيرة: عرّف الرنين والتخميد الحرج وقابلية الانتقال والعقدة والتداخل الطيفي (Aliasing) وأضف دائمًا جملة عن أهميته."
+  },
+  {
+   "en": "Show units in every line and check that the answer is reasonable (for example $\\zeta$ below 1, $TR$ below 1 for isolation).",
+   "ar": "اكتب الوحدات في كل سطر وتحقق من معقولية الجواب (مثل $\\zeta$ أقل من 1 و $TR$ أقل من 1 في العزل)."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "$\\omega=2\\pi f$; $T=\\frac{1}{f}$; $f=\\frac{\\text{rpm}}{60}$; peak $v=X\\omega$, $a=X\\omega^2$; RMS $=\\frac{\\text{peak}}{\\sqrt2}$.",
+   "ar": "$\\omega=2\\pi f$؛ $T=\\frac{1}{f}$؛ $f=\\frac{\\text{rpm}}{60}$؛ $v=X\\omega$ و $a=X\\omega^2$ (قمة)؛ RMS $=\\frac{\\text{قمة}}{\\sqrt2}$."
+  },
+  {
+   "en": "Springs: parallel $k_1+k_2$; series $\\frac{1}{k_1}+\\frac{1}{k_2}$. Cantilever $\\frac{3EI}{L^3}$; simply supported centre $\\frac{48EI}{L^3}$; shaft $\\frac{GJ_p}{L}$.",
+   "ar": "النوابض: توازٍ $k_1+k_2$؛ توالٍ $\\frac{1}{k_1}+\\frac{1}{k_2}$. الكابولي $\\frac{3EI}{L^3}$؛ العارضة البسيطة في المنتصف $\\frac{48EI}{L^3}$؛ العمود $\\frac{GJ_p}{L}$."
+  },
+  {
+   "en": "Equivalent mass with a pulley: $m+\\frac{J}{r^2}$; spring mass adds $\\frac{m_s}{3}$.",
+   "ar": "الكتلة المكافئة مع بكرة: $m+\\frac{J}{r^2}$؛ وكتلة النابض تضيف $\\frac{m_s}{3}$."
+  },
+  {
+   "en": "$\\omega_n=\\sqrt{\\frac{k}{m}}=\\sqrt{\\frac{g}{\\delta_{st}}}$; torsional $\\sqrt{\\frac{k_t}{J}}$; pendulum $\\sqrt{\\frac{g}{L}}$.",
+   "ar": "$\\omega_n=\\sqrt{\\frac{k}{m}}=\\sqrt{\\frac{g}{\\delta_{st}}}$؛ الالتوائي $\\sqrt{\\frac{k_t}{J}}$؛ البندول $\\sqrt{\\frac{g}{L}}$."
+  },
+  {
+   "en": "$x=x_0\\cos\\omega_nt+\\frac{v_0}{\\omega_n}\\sin\\omega_nt$; amplitude $\\sqrt{x_0^2+(v_0/\\omega_n)^2}$.",
+   "ar": "$x=x_0\\cos\\omega_nt+\\frac{v_0}{\\omega_n}\\sin\\omega_nt$؛ السعة $\\sqrt{x_0^2+(v_0/\\omega_n)^2}$."
+  },
+  {
+   "en": "$c_c=2\\sqrt{km}$; $\\zeta=\\frac{c}{c_c}$; $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$; $\\zeta<1$ oscillates, $\\zeta\\ge1$ does not.",
+   "ar": "$c_c=2\\sqrt{km}$؛ $\\zeta=\\frac{c}{c_c}$؛ $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$؛ $\\zeta<1$ يتذبذب و $\\zeta\\ge1$ لا يتذبذب."
+  },
+  {
+   "en": "Log decrement $\\delta=\\ln\\frac{x_1}{x_2}=\\frac{2\\pi\\zeta}{\\sqrt{1-\\zeta^2}}$; $\\zeta=\\frac{\\delta}{\\sqrt{4\\pi^2+\\delta^2}}$.",
+   "ar": "التناقص اللوغاريتمي $\\delta=\\ln\\frac{x_1}{x_2}=\\frac{2\\pi\\zeta}{\\sqrt{1-\\zeta^2}}$؛ $\\zeta=\\frac{\\delta}{\\sqrt{4\\pi^2+\\delta^2}}$."
+  },
+  {
+   "en": "Forced: $r=\\frac{\\omega}{\\omega_n}$; $M=\\frac{1}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$; at $r=1$, $M=\\frac{1}{2\\zeta}$, phase $90^\\circ$.",
+   "ar": "القسري: $r=\\frac{\\omega}{\\omega_n}$؛ $M=\\frac{1}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$؛ عند $r=1$ يكون $M=\\frac{1}{2\\zeta}$ والطور $90^\\circ$."
+  },
+  {
+   "en": "Phase $\\phi=\\tan^{-1}\\frac{2\\zeta r}{1-r^2}$ in $0^\\circ$ to $180^\\circ$; half-power $\\zeta\\approx\\frac{\\omega_2-\\omega_1}{2\\omega_n}$.",
+   "ar": "الطور $\\phi=\\tan^{-1}\\frac{2\\zeta r}{1-r^2}$ بين $0^\\circ$ و $180^\\circ$؛ نصف القدرة $\\zeta\\approx\\frac{\\omega_2-\\omega_1}{2\\omega_n}$."
+  },
+  {
+   "en": "Unbalance: $X=\\frac{me}{M}\\frac{r^2}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$; base motion $\\frac{X}{Y}=\\sqrt{\\frac{1+(2\\zeta r)^2}{(1-r^2)^2+(2\\zeta r)^2}}$.",
+   "ar": "اللااتزان: $X=\\frac{me}{M}\\frac{r^2}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$؛ حركة القاعدة $\\frac{X}{Y}=\\sqrt{\\frac{1+(2\\zeta r)^2}{(1-r^2)^2+(2\\zeta r)^2}}$."
+  },
+  {
+   "en": "Isolation: $TR<1$ only if $r>\\sqrt2$; undamped $TR=\\frac{1}{r^2-1}$; $\\eta=1-TR$; $\\delta_{st}=\\frac{g}{\\omega_n^2}$.",
+   "ar": "العزل: $TR<1$ فقط إذا $r>\\sqrt2$؛ بلا تخميد $TR=\\frac{1}{r^2-1}$؛ $\\eta=1-TR$؛ $\\delta_{st}=\\frac{g}{\\omega_n^2}$."
+  },
+  {
+   "en": "Impulse: $x=\\frac{\\hat F}{m\\omega_d}e^{-\\zeta\\omega_nt}\\sin\\omega_dt$. Step overshoot $e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$; undamped peak $2\\frac{F_0}{k}$.",
+   "ar": "الدفع: $x=\\frac{\\hat F}{m\\omega_d}e^{-\\zeta\\omega_nt}\\sin\\omega_dt$. تجاوز القفزة $e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$؛ والذروة غير المخمدة $2\\frac{F_0}{k}$."
+  },
+  {
+   "en": "Duhamel: $x=\\int_0^tF(\\tau)h(t-\\tau)d\\tau$; Fourier: periodic load as a sum of harmonics, square wave $\\frac{4F_0}{n\\pi}$ for odd $n$.",
+   "ar": "دوهامل: $x=\\int_0^tF(\\tau)h(t-\\tau)d\\tau$؛ فورييه: الحمل الدوري مجموع توافقيات والموجة المربعة $\\frac{4F_0}{n\\pi}$ لـ $n$ فردي."
+  },
+  {
+   "en": "Two-DOF: $\\det([K]-\\omega^2[M])=0$; mode ratio from one row; orthogonality $\\{X_1\\}^T[M]\\{X_2\\}=0$.",
+   "ar": "درجتا حرية: $\\det([K]-\\omega^2[M])=0$؛ نسبة النمط من صف واحد؛ التعامد $\\{X_1\\}^T[M]\\{X_2\\}=0$."
+  },
+  {
+   "en": "Absorber: $k_2=m_2\\omega^2$ gives $X_1=0$, $X_2=\\frac{F_0}{k_2}$; new resonances from $r^4-(2+\\mu)r^2+1=0$.",
+   "ar": "الماصّ: $k_2=m_2\\omega^2$ يعطي $X_1=0$ و $X_2=\\frac{F_0}{k_2}$؛ الرنينان الجديدان من $r^4-(2+\\mu)r^2+1=0$."
+  },
+  {
+   "en": "String $f_n=\\frac{n}{2L}\\sqrt{\\frac{T}{\\mu}}$; bar fixed-free $\\frac{(2n-1)}{4L}\\sqrt{\\frac{E}{\\rho}}$; beam $\\omega_n=(\\beta_nL)^2\\sqrt{\\frac{EI}{\\rho AL^4}}$ with $\\pi^2$ (simply supported) or $1.875^2$ (cantilever).",
+   "ar": "الوتر $f_n=\\frac{n}{2L}\\sqrt{\\frac{T}{\\mu}}$؛ القضيب مثبت-حر $\\frac{(2n-1)}{4L}\\sqrt{\\frac{E}{\\rho}}$؛ العارضة $\\omega_n=(\\beta_nL)^2\\sqrt{\\frac{EI}{\\rho AL^4}}$ مع $\\pi^2$ (بسيطة الإسناد) أو $1.875^2$ (كابولي)."
+  },
+  {
+   "en": "FFT: $\\Delta f=\\frac{f_s}{N}=\\frac{1}{T}$; $f_s>2f_{max}$; $v=\\frac{a}{\\omega}$, $x=\\frac{a}{\\omega^2}$; $1\\times$ unbalance, $2\\times$ misalignment.",
+   "ar": "FFT: $\\Delta f=\\frac{f_s}{N}=\\frac{1}{T}$؛ $f_s>2f_{max}$؛ $v=\\frac{a}{\\omega}$ و $x=\\frac{a}{\\omega^2}$؛ $1\\times$ لااتزان و $2\\times$ عدم محاذاة."
+  },
+  {
+   "en": "Noise: $L_p=20\\log_{10}\\frac{p}{20\\ \\mu\\text{Pa}}$; sum $10\\log_{10}\\sum10^{L_i/10}$; two equal sources $+3$ dB; balance $m_cr_c=me$.",
+   "ar": "الضوضاء: $L_p=20\\log_{10}\\frac{p}{20\\ \\mu\\text{Pa}}$؛ المجموع $10\\log_{10}\\sum10^{L_i/10}$؛ مصدران متساويان $+3$ dB؛ الموازنة $m_cr_c=me$."
+  }
+ ]
+}

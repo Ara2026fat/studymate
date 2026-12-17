@@ -1,0 +1,2644 @@
+{
+ "id": "g_ml",
+ "v": 1,
+ "title": {
+  "en": "Machine Learning",
+  "ar": "تعلّم الآلة (Machine Learning)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Machine learning is how software improves from examples instead of from rules typed by a programmer. It decides which emails are spam, which transactions look like fraud, which products to recommend and which scan needs a doctor's attention. If you work with data in any field, you will build, buy or be judged by such models, so you must know what they can and cannot do.",
+    "ar": "تعلّم الآلة هو الطريقة التي يتحسن بها البرنامج من الأمثلة بدل القواعد التي يكتبها المبرمج. به يُقرَّر أي الرسائل مزعجة، وأي العمليات تشبه الاحتيال، وأي المنتجات تُقترح، وأي صورة أشعة تحتاج انتباه الطبيب. وإذا عملت بالبيانات في أي مجال فستبني مثل هذه النماذج أو تشتريها أو يُحكم عليك بها، فعليك أن تعرف ما تستطيعه وما لا تستطيعه."
+   },
+   {
+    "en": "This course teaches the small set of ideas behind almost every model: fit parameters by minimising a loss, measure on data the model has not seen, and balance a model that is too simple against one that memorises. Each method (regression, trees, k-nearest neighbours, SVM, clustering, neural networks) is shown with numbers small enough to compute by hand.",
+    "ar": "يعلّمك هذا المقرر المجموعة الصغيرة من الأفكار خلف كل نموذج تقريبًا: ضبط المعاملات بتصغير خسارة، والقياس على بيانات لم يرها النموذج، والموازنة بين نموذج بسيط جدًا ونموذج يحفظ. وتُعرض كل طريقة (الانحدار والأشجار والجيران الأقرب وSVM والعنقدة والشبكات العصبية) بأرقام صغيرة تُحسب يدويًا."
+   }
+  ],
+  "where": [
+   {
+    "en": "Business and finance: credit scoring, fraud detection, demand forecasting, customer segmentation. Health: diagnosis support, risk prediction. Industry and energy: predictive maintenance and process monitoring from sensor data.",
+    "ar": "الأعمال والمال: التصنيف الائتماني وكشف الاحتيال والتنبؤ بالطلب وتقسيم العملاء. الصحة: دعم التشخيص والتنبؤ بالمخاطر. الصناعة والطاقة: الصيانة التنبؤية ومراقبة العمليات من بيانات المستشعرات."
+   },
+   {
+    "en": "Technology and media: search, recommendation, translation, speech and image recognition. Education: learning analytics and personalised practice. Government and cities: traffic, planning and service demand.",
+    "ar": "التقنية والإعلام: البحث والتوصية والترجمة والتعرف على الكلام والصور. التعليم: تحليلات التعلّم والتدريب المخصص. الحكومة والمدن: المرور والتخطيط والطلب على الخدمات."
+   }
+  ],
+  "journey": [
+   {
+    "en": "Start with what learning from data means and how to test honestly (splits, cross-validation, bias and variance). Then meet the main supervised methods in order of difficulty: linear regression, regularisation, logistic regression, k-nearest neighbours, naive Bayes, trees and forests, SVM.",
+    "ar": "نبدأ بمعنى التعلّم من البيانات وكيف نختبر بصدق (التقسيم والتحقق المتقاطع والانحياز والتباين). ثم نتعرف على أهم الطرق الموجَّهة بالتدرج: الانحدار الخطي والتنظيم والانحدار اللوجستي والجيران الأقرب وبايز الساذج والأشجار والغابات وSVM."
+   },
+   {
+    "en": "Next come unsupervised learning (clustering and PCA), the metrics used to judge models, neural networks and backpropagation, and finally the habits of a careful practitioner: avoiding leakage, handling imbalance and thinking about fairness.",
+    "ar": "ثم يأتي التعلّم غير الموجَّه (العنقدة وPCA) والمقاييس التي تُحكم بها النماذج والشبكات العصبية والانتشار الخلفي، وأخيرًا عادات الممارس الحذر: تجنّب التسريب ومعالجة عدم التوازن والتفكير في العدالة."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Learning from data: supervised, unsupervised, reinforcement → the workflow of a project",
+   "ar": "التعلّم من البيانات: موجَّه وغير موجَّه ومعزَّز → خطوات المشروع"
+  },
+  {
+   "en": "Train, validation, test and cross-validation → over- and underfitting and the bias-variance trade-off",
+   "ar": "التدريب والتحقق والاختبار والتحقق المتقاطع → فرط ونقص التخصيص ومقايضة الانحياز والتباين"
+  },
+  {
+   "en": "Linear regression → normal equation and gradient descent",
+   "ar": "الانحدار الخطي → المعادلة الطبيعية والانحدار التدريجي"
+  },
+  {
+   "en": "Regularisation (ridge, lasso) → feature scaling and feature engineering",
+   "ar": "التنظيم (الحافة واللاسو) → قياس الخصائص وهندستها"
+  },
+  {
+   "en": "Logistic regression → sigmoid, decision boundary, cross-entropy",
+   "ar": "الانحدار اللوجستي → السيجمويد وحد القرار والإنتروبيا المتقاطعة"
+  },
+  {
+   "en": "k-nearest neighbours and naive Bayes → two simple classifiers with hand examples",
+   "ar": "الجيران الأقرب وبايز الساذج → مصنفان بسيطان بأمثلة يدوية"
+  },
+  {
+   "en": "Decision trees (entropy, Gini, information gain) → random forests",
+   "ar": "أشجار القرار (الإنتروبيا وجيني والكسب المعلوماتي) → الغابات العشوائية"
+  },
+  {
+   "en": "Support vector machines → margin, support vectors, kernels",
+   "ar": "آلات المتجهات الداعمة → الهامش والمتجهات الداعمة والنوى"
+  },
+  {
+   "en": "Clustering (k-means, hierarchical) → PCA for dimensionality reduction",
+   "ar": "العنقدة (k-means والهرمية) → PCA لتقليل الأبعاد"
+  },
+  {
+   "en": "Evaluation metrics → confusion matrix, precision, recall, F1, ROC and AUC, regression errors",
+   "ar": "مقاييس التقييم → مصفوفة الالتباس والدقة والاستدعاء وF1 وROC وAUC وأخطاء الانحدار"
+  },
+  {
+   "en": "Neural networks → perceptron, forward pass, backpropagation",
+   "ar": "الشبكات العصبية → البيرسبترون والتمرير الأمامي والانتشار الخلفي"
+  },
+  {
+   "en": "Pitfalls and ethics → leakage, class imbalance, fairness and monitoring",
+   "ar": "المزالق والأخلاقيات → التسريب وعدم توازن الفئات والعدالة والمراقبة"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Learning from data: types of learning and the workflow",
+    "ar": "التعلّم من البيانات وأنواعه وخطوات العمل (Learning from data)"
+   },
+   "idea": [
+    {
+     "en": "A child does not learn to tell a cat from a dog by reading a list of rules. The child sees many animals, a parent says 'cat' or 'dog', and after enough examples the child gets it right on animals never seen before. Machine learning copies this. Instead of a programmer writing the rules, we give the computer examples with answers and let it find the rules.",
+     "ar": "الطفل لا يتعلم التمييز بين القط والكلب من قائمة قواعد. بل يرى حيوانات كثيرة، ويقول له أحد والديه: هذا قط وهذا كلب، وبعد أمثلة كافية يصيب في حيوانات لم يرها من قبل. وتعلّم الآلة (Machine Learning) يقلّد ذلك. فبدل أن يكتب المبرمج القواعد نعطي الحاسوب أمثلة معها إجاباتها ونترك له أن يستخرج القواعد."
+    },
+    {
+     "en": "In the picture: the animals are the samples, what the child sees (size, ears, tail) are the features, the parent's word is the label, and the rule in the child's head is the model. Tom Mitchell's classic definition says a program learns from experience E for a task T with performance measure P if its performance on T, measured by P, improves with E. The analogy stops at understanding: a child knows what a cat is, but a model only finds patterns in the numbers we give it, and it can fail badly when new data looks different from the old.",
+     "ar": "في الصورة: الحيوانات هي العيّنات (samples)، وما يراه الطفل (الحجم والأذنان والذيل) هو الخصائص (features)، وكلمة الوالد هي الوسم (label)، والقاعدة في رأس الطفل هي النموذج (model). وتعريف توم ميتشل الكلاسيكي يقول: يتعلم البرنامج من خبرة E في مهمة T بمقياس أداء P إذا تحسّن أداؤه في T مقيسًا بـ P كلما زادت E. ويتوقف التشبيه عند الفهم: الطفل يعرف معنى القط، أما النموذج فيجد أنماطًا في الأرقام التي نعطيه إياها فقط، وقد يخطئ كثيرًا إذا اختلفت البيانات الجديدة عن القديمة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Vocabulary. A dataset is a table: each row is a sample, each column a feature, and in supervised learning one extra column is the label (target) $y$. A model is a function $\\hat y=f(x;\\theta)$. Parameters $\\theta$ are numbers the algorithm finds during training (for example the weights of a line). Hyperparameters are settings we choose before training (for example $k$ in k-nearest neighbours, tree depth, the learning rate). A loss function measures how wrong the predictions are, and training means finding the parameters that make the loss small.",
+     "ar": "المفردات. مجموعة البيانات (dataset) جدول: كل صف عيّنة، وكل عمود خاصية، وفي التعلّم الموجَّه يوجد عمود إضافي هو الوسم (label) أو الهدف $y$. والنموذج دالة $\\hat y=f(x;\\theta)$. أما المعاملات (parameters) $\\theta$ فهي أرقام تجدها الخوارزمية أثناء التدريب (مثل أوزان خط مستقيم). والمعاملات الفائقة (hyperparameters) إعدادات نختارها قبل التدريب (مثل $k$ في الجيران الأقرب أو عمق الشجرة أو معدل التعلّم). ودالة الخسارة (loss function) تقيس مقدار الخطأ في التنبؤات، والتدريب يعني إيجاد المعاملات التي تجعل الخسارة صغيرة."
+    },
+    {
+     "en": "Three families. Supervised learning has labels: regression predicts a number (price, temperature), classification predicts a category (spam or not, disease type). Unsupervised learning has no labels: clustering groups similar samples, dimensionality reduction compresses many features into a few. Reinforcement learning has an agent that acts in an environment, receives rewards, and learns a policy that collects the most reward over time. The workflow: (1) define the problem and the success metric, (2) collect and clean data, (3) split into train, validation and test, (4) build features, (5) train a model, (6) tune on the validation set, (7) report once on the test set, (8) deploy and monitor.",
+     "ar": "ثلاث عائلات. التعلّم الموجَّه (supervised learning) له وسوم: الانحدار (regression) يتنبأ برقم (سعر أو حرارة)، والتصنيف (classification) يتنبأ بفئة (بريد مزعج أو لا، نوع المرض). والتعلّم غير الموجَّه (unsupervised learning) بلا وسوم: العنقدة (clustering) تجمع العيّنات المتشابهة، وتقليل الأبعاد (dimensionality reduction) يضغط خصائص كثيرة في قليل منها. والتعلّم المعزَّز (reinforcement learning) فيه وكيل يتصرف في بيئة ويستلم مكافآت ويتعلم سياسة تجمع أكبر مكافأة على المدى الطويل. وخطوات العمل: (1) حدّد المشكلة ومقياس النجاح، (2) اجمع البيانات ونظّفها، (3) قسّمها إلى تدريب وتحقق واختبار، (4) ابنِ الخصائص، (5) درّب نموذجًا، (6) اضبطه على مجموعة التحقق، (7) أبلغ عن النتيجة مرة واحدة على الاختبار، (8) انشره وراقبه."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can look at any real problem and decide whether it is regression, classification, clustering or reinforcement learning, and what data you must collect first.",
+     "ar": "تستطيع أن تنظر إلى أي مشكلة واقعية وتحدد هل هي انحدار أم تصنيف أم عنقدة أم تعلّم معزَّز، وما البيانات التي يجب جمعها أولًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Name the type of learning (and regression or classification where it applies): (a) predict a house price from its area and district; (b) learn from 10000 emails marked spam or not spam; (c) group 5000 customers into segments with no labels; (d) a game agent that learns from its score; (e) reduce 100 features to 2 for plotting.",
+      "ar": "سمِّ نوع التعلّم (وانحدار أم تصنيف حيث ينطبق): (أ) التنبؤ بسعر بيت من مساحته وحيّه؛ (ب) التعلّم من 10000 رسالة موسومة بريدًا مزعجًا أو لا؛ (ج) تجميع 5000 عميل في شرائح بلا وسوم؛ (د) وكيل لعبة يتعلم من نتيجته؛ (هـ) تقليل 100 خاصية إلى 2 للرسم."
+     },
+     "steps": [
+      {
+       "en": "(a) The label is a price, a number, so this is supervised regression.",
+       "ar": "(أ) الوسم سعر أي رقم، فهو تعلّم موجَّه من نوع انحدار."
+      },
+      {
+       "en": "(b) The label is a category with two values, so this is supervised classification.",
+       "ar": "(ب) الوسم فئة بقيمتين، فهو تعلّم موجَّه من نوع تصنيف."
+      },
+      {
+       "en": "(c) No labels, the aim is groups: unsupervised clustering. (e) No labels, the aim is compression: unsupervised dimensionality reduction (for example PCA).",
+       "ar": "(ج) لا وسوم والهدف مجموعات: عنقدة غير موجَّهة. (هـ) لا وسوم والهدف الضغط: تقليل أبعاد غير موجَّه (مثل PCA)."
+      },
+      {
+       "en": "(d) An agent, actions and rewards: reinforcement learning.",
+       "ar": "(د) وكيل وأفعال ومكافآت: تعلّم معزَّز."
+      }
+     ],
+     "ans": {
+      "en": "(a) supervised regression; (b) supervised classification; (c) unsupervised clustering; (d) reinforcement learning; (e) unsupervised dimensionality reduction.",
+      "ar": "(أ) موجَّه انحدار؛ (ب) موجَّه تصنيف؛ (ج) عنقدة غير موجَّهة؛ (د) تعلّم معزَّز؛ (هـ) تقليل أبعاد غير موجَّه."
+     }
+    },
+    {
+     "q": {
+      "en": "Learn the simplest possible rule. Hours studied and result: (1,fail), (2,fail), (3,fail), (4,pass), (5,fail), (6,pass), (7,pass), (8,pass). The model is 'predict pass if hours $\\ge t$'. Find the best threshold $t$ and its training accuracy.",
+      "ar": "تعلّم أبسط قاعدة ممكنة. ساعات المذاكرة والنتيجة: (1،رسوب) (2،رسوب) (3،رسوب) (4،نجاح) (5،رسوب) (6،نجاح) (7،نجاح) (8،نجاح). النموذج هو: تنبأ بالنجاح إذا كانت الساعات $\\ge t$. أوجد أفضل عتبة $t$ ودقته على بيانات التدريب."
+     },
+     "steps": [
+      {
+       "en": "Try thresholds between neighbouring values. For $t=2.5$: samples with 3 or more hours are predicted pass. Errors: hours 3 (fail) and 5 (fail), so 2 errors.",
+       "ar": "نجرّب عتبات بين القيم المتجاورة. عند $t=2.5$ يُتنبأ بالنجاح لمن ساعاته 3 فأكثر. الأخطاء: الساعات 3 (رسوب) و5 (رسوب) أي خطآن."
+      },
+      {
+       "en": "For $t=3.5$: predicted pass from 4 hours. Only hours 5 (fail) is wrong: 1 error. For $t=4.5$: hours 4 (pass) and 5 (fail) are wrong: 2 errors.",
+       "ar": "عند $t=3.5$: يُتنبأ بالنجاح من 4 ساعات. الخطأ الوحيد عند 5 ساعات (رسوب): خطأ واحد. وعند $t=4.5$: يخطئ في 4 (نجاح) و5 (رسوب): خطآن."
+      },
+      {
+       "en": "For $t=5.5$: predicted pass from 6 hours. Only hours 4 (pass) is wrong: 1 error. Smaller or larger thresholds give 2 or more errors.",
+       "ar": "عند $t=5.5$: يُتنبأ بالنجاح من 6 ساعات. الخطأ الوحيد عند 4 ساعات (نجاح): خطأ واحد. وأي عتبات أصغر أو أكبر تعطي خطأين فأكثر."
+      },
+      {
+       "en": "The best training error is 1 out of 8, so the training accuracy is $7/8=87.5\\%$.",
+       "ar": "أقل خطأ تدريب هو 1 من 8، فدقة التدريب $7/8=87.5\\%$."
+      }
+     ],
+     "ans": {
+      "en": "$t=3.5$ or $t=5.5$ (a tie), with 1 error in 8 and training accuracy $87.5\\%$. No threshold is perfect because the point (5, fail) is noise for this one-feature model.",
+      "ar": "$t=3.5$ أو $t=5.5$ (تعادل) بخطأ واحد من 8 ودقة تدريب $87.5\\%$. لا توجد عتبة مثالية لأن النقطة (5، رسوب) تُعدّ ضوضاء لهذا النموذج ذي الخاصية الواحدة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Machine learning means the computer thinks and understands like a person.",
+      "ar": "تعلّم الآلة يعني أن الحاسوب يفكر ويفهم مثل الإنسان."
+     },
+     "cause": {
+      "en": "The word 'learning' and the media suggest human-like intelligence.",
+      "ar": "كلمة التعلّم والإعلام يوحيان بذكاء شبيه بالإنسان."
+     },
+     "right": {
+      "en": "A model is a function fitted to data. It finds statistical patterns, has no understanding, and works only where new data resembles the training data.",
+      "ar": "النموذج دالة مضبوطة على بيانات. يجد أنماطًا إحصائية بلا فهم، ولا يعمل جيدًا إلا حيث تشبه البيانات الجديدة بيانات التدريب."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Unsupervised learning means there is no data or no human involved.",
+      "ar": "التعلّم غير الموجَّه يعني عدم وجود بيانات أو عدم تدخل إنسان."
+     },
+     "cause": {
+      "en": "The word 'unsupervised' is read as 'without supervision of any kind'.",
+      "ar": "تُفهم كلمة غير موجَّه على أنها بلا إشراف من أي نوع."
+     },
+     "right": {
+      "en": "There is plenty of data; what is missing is the label column. Humans still choose the features, the algorithm and how to read the groups.",
+      "ar": "البيانات موجودة بكثرة والمفقود هو عمود الوسوم فقط. ويظل الإنسان هو من يختار الخصائص والخوارزمية ويفسّر المجموعات."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Logistic regression is a regression method because its name says regression.",
+      "ar": "الانحدار اللوجستي طريقة انحدار لأن اسمه فيه انحدار."
+     },
+     "cause": {
+      "en": "Mixing the name of a method with the type of its output.",
+      "ar": "الخلط بين اسم الطريقة ونوع مخرجها."
+     },
+     "right": {
+      "en": "Regression or classification depends on the label type. Logistic regression outputs a probability used to choose a class, so it is a classification method.",
+      "ar": "الانحدار أو التصنيف يتحدد بنوع الوسم. والانحدار اللوجستي يخرج احتمالًا يُستعمل لاختيار فئة، فهو طريقة تصنيف."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Generalisation: train, validation, test, cross-validation, bias and variance",
+    "ar": "التعميم: التدريب والتحقق والاختبار والتحقق المتقاطع والانحياز والتباين (Generalisation)"
+   },
+   "idea": [
+    {
+     "en": "Imagine two students before an exam. One memorises last year's paper word for word and gets 100 on it, but fails when the questions change. Another studies only chapter 1 and does badly on every paper. The first knows the old paper too well, the second knows too little. A good student understands the ideas and does well on any new paper.",
+     "ar": "تخيّل طالبين قبل الامتحان. الأول حفظ ورقة العام الماضي حرفيًا فنال عليها 100، لكنه رسب عندما تغيّرت الأسئلة. والثاني ذاكر الفصل الأول فقط فجاءت نتيجته ضعيفة في كل ورقة. الأول يعرف الورقة القديمة أكثر مما يجب، والثاني يعرف أقل مما يجب. أما الطالب الجيد فيفهم الأفكار وينجح في أي ورقة جديدة."
+    },
+    {
+     "en": "The old paper is the training set; the new paper is data the model has never seen. Memorising is overfitting: very low training error but high error on new data. Knowing too little is underfitting: high error everywhere. The ability to do well on new data is called generalisation. In statistics words: bias is the error that comes from assumptions that are too simple, and variance is how much the learned model changes when the training sample changes. The analogy stops here: a student feels they are memorising, but a model cannot know, so we must measure it with data held back.",
+     "ar": "الورقة القديمة هي مجموعة التدريب، والورقة الجديدة بيانات لم يرها النموذج. والحفظ هو فرط التخصيص (overfitting): خطأ تدريب صغير جدًا وخطأ كبير على البيانات الجديدة. وقلة المعرفة هي نقص التخصيص (underfitting): خطأ كبير في كل مكان. والقدرة على الأداء الجيد على بيانات جديدة تسمى التعميم (generalisation). وبلغة الإحصاء: الانحياز (bias) هو الخطأ الناتج عن افتراضات أبسط مما يجب، والتباين (variance) هو مقدار تغيّر النموذج المتعلَّم عند تغيّر عيّنة التدريب. ويتوقف التشبيه هنا: الطالب يشعر أنه يحفظ، أما النموذج فلا يعرف، لذلك نقيس ذلك ببيانات محجوزة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Splitting. Training set: used to fit the parameters. Validation set: used to compare models and choose hyperparameters. Test set: used once at the very end for an honest estimate. A common split is 70/15/15 or 60/20/20; there is no fixed law. For classification use a stratified split so each part keeps the same class proportions. The test set must never influence any decision.",
+     "ar": "التقسيم. مجموعة التدريب (training set) تُستعمل لضبط المعاملات. ومجموعة التحقق (validation set) تُستعمل للمقارنة بين النماذج واختيار المعاملات الفائقة. ومجموعة الاختبار (test set) تُستعمل مرة واحدة في النهاية لتقدير صادق. وتقسيم شائع هو 70/15/15 أو 60/20/20، ولا يوجد قانون ثابت. وفي التصنيف نستعمل تقسيمًا طبقيًا (stratified) ليحتفظ كل جزء بنسب الفئات نفسها. ويجب ألّا تؤثر مجموعة الاختبار في أي قرار."
+    },
+    {
+     "en": "k-fold cross-validation (CV): split the training data into $k$ equal folds; train on $k-1$ folds and validate on the remaining one; repeat $k$ times so each fold is the validation set once; average the $k$ errors. It wastes no data and gives a more stable estimate. Diagnosis: underfitting means high training error and high validation error (small gap); overfitting means low training error and much higher validation error (large gap). The squared error of a model splits into $\\text{bias}^2+\\text{variance}+\\sigma^2$, where $\\sigma^2$ is irreducible noise. More model complexity lowers bias and raises variance; the best model is at the bottom of the validation curve. Fixes for overfitting: more data, simpler model, regularisation, fewer features, early stopping, bagging. Fixes for underfitting: richer model, better features, less regularisation. Code:\nfrom sklearn.model_selection import cross_val_score\nscores = cross_val_score(model, X_train, y_train, cv=5)\nprint(scores.mean())",
+     "ar": "التحقق المتقاطع ذو k طيّة (k-fold cross-validation): نقسم بيانات التدريب إلى $k$ طيّات متساوية؛ ندرّب على $k-1$ طيّة ونتحقق على الباقية؛ ونكرر $k$ مرة بحيث تكون كل طيّة مجموعة التحقق مرة واحدة؛ ثم نأخذ متوسط الأخطاء. وهو لا يهدر البيانات ويعطي تقديرًا أثبت. التشخيص: نقص التخصيص يعني خطأ تدريب كبيرًا وخطأ تحقق كبيرًا (فرق صغير)؛ وفرط التخصيص يعني خطأ تدريب صغيرًا وخطأ تحقق أكبر بكثير (فرق كبير). والخطأ التربيعي لنموذج يتفكك إلى $\\text{bias}^2+\\text{variance}+\\sigma^2$ حيث $\\sigma^2$ ضوضاء لا يمكن إزالتها. زيادة تعقيد النموذج تخفض الانحياز وترفع التباين؛ وأفضل نموذج عند قاع منحنى التحقق. علاج فرط التخصيص: بيانات أكثر، نموذج أبسط، تنظيم (regularisation)، خصائص أقل، إيقاف مبكر، التجميع (bagging). وعلاج نقص التخصيص: نموذج أغنى، خصائص أفضل، تنظيم أقل. الشيفرة:\nfrom sklearn.model_selection import cross_val_score\nscores = cross_val_score(model, X_train, y_train, cv=5)\nprint(scores.mean())"
+    }
+   ],
+   "why": [
+    {
+     "en": "You can split data correctly, choose a model by validation rather than by hope, and read a pair of errors (train, validation) to say whether to simplify or enrich the model.",
+     "ar": "تستطيع تقسيم البيانات بشكل صحيح، واختيار نموذج بالتحقق بدل التخمين، وقراءة زوج الأخطاء (تدريب، تحقق) لتحدد هل تبسّط النموذج أم تثريه."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A dataset has 1000 samples. (a) How many samples go to train, validation and test with a 70/15/15 split? (b) In 5-fold CV on the 1000 samples, how many train and validate in each round? (c) The five fold errors are 0.20, 0.25, 0.15, 0.30, 0.10. Report the CV estimate and its spread.",
+      "ar": "مجموعة بيانات فيها 1000 عيّنة. (أ) كم عيّنة للتدريب والتحقق والاختبار بتقسيم 70/15/15؟ (ب) في تحقق متقاطع بخمس طيّات على الـ 1000 عيّنة كم للتدريب وكم للتحقق في كل جولة؟ (ج) أخطاء الطيّات الخمس: 0.20 و0.25 و0.15 و0.30 و0.10. أعطِ تقدير CV ومدى تشتته."
+     },
+     "steps": [
+      {
+       "en": "(a) $0.70\\times1000=700$ train, $0.15\\times1000=150$ validation, $150$ test.",
+       "ar": "(أ) $0.70\\times1000=700$ للتدريب، و$0.15\\times1000=150$ للتحقق، و$150$ للاختبار."
+      },
+      {
+       "en": "(b) Each fold has $1000/5=200$ samples. Each round trains on $4\\times200=800$ and validates on 200.",
+       "ar": "(ب) كل طيّة فيها $1000/5=200$ عيّنة. وفي كل جولة يكون التدريب على $4\\times200=800$ والتحقق على 200."
+      },
+      {
+       "en": "(c) Mean error $=(0.20+0.25+0.15+0.30+0.10)/5=1.00/5=0.20$.",
+       "ar": "(ج) متوسط الخطأ $=(0.20+0.25+0.15+0.30+0.10)/5=1.00/5=0.20$."
+      },
+      {
+       "en": "Deviations from 0.20 are $0,\\,0.05,\\,-0.05,\\,0.10,\\,-0.10$. Squares sum to $0.025$; the sample standard deviation is $\\sqrt{0.025/4}=\\sqrt{0.00625}\\approx0.079$.",
+       "ar": "الانحرافات عن 0.20 هي $0,\\,0.05,\\,-0.05,\\,0.10,\\,-0.10$. ومجموع مربعاتها $0.025$؛ فالانحراف المعياري للعيّنة $\\sqrt{0.025/4}=\\sqrt{0.00625}\\approx0.079$."
+      }
+     ],
+     "ans": {
+      "en": "(a) 700 / 150 / 150. (b) 800 train, 200 validation. (c) CV error $0.20\\pm0.079$ (mean and standard deviation).",
+      "ar": "(أ) 700 / 150 / 150. (ب) 800 تدريب و200 تحقق. (ج) خطأ CV يساوي $0.20\\pm0.079$ (المتوسط والانحراف المعياري)."
+     }
+    },
+    {
+     "q": {
+      "en": "A polynomial of degree $d$ is fitted to the same data. Mean squared errors: degree 1: train 9.0, validation 10.0; degree 2: train 4.0, validation 5.0; degree 3: train 2.0, validation 6.0; degree 6: train 0.5, validation 14.0. Which degree do you choose and why?",
+      "ar": "يُضبط كثير حدود من الدرجة $d$ على البيانات نفسها. متوسط مربعات الخطأ: الدرجة 1: تدريب 9.0 وتحقق 10.0؛ الدرجة 2: تدريب 4.0 وتحقق 5.0؛ الدرجة 3: تدريب 2.0 وتحقق 6.0؛ الدرجة 6: تدريب 0.5 وتحقق 14.0. أي درجة تختار ولماذا؟"
+     },
+     "steps": [
+      {
+       "en": "Training error always falls as degree rises (9.0, 4.0, 2.0, 0.5), so it cannot be used to choose the degree.",
+       "ar": "خطأ التدريب ينخفض دائمًا مع ارتفاع الدرجة (9.0 ثم 4.0 ثم 2.0 ثم 0.5) فلا يصلح لاختيار الدرجة."
+      },
+      {
+       "en": "Validation error: 10.0, 5.0, 6.0, 14.0. It falls and then rises. The lowest is 5.0 at degree 2.",
+       "ar": "خطأ التحقق: 10.0 ثم 5.0 ثم 6.0 ثم 14.0. ينخفض ثم يرتفع. وأقله 5.0 عند الدرجة 2."
+      },
+      {
+       "en": "Degree 1 underfits (both errors high). Degree 6 overfits (train 0.5 but validation 14.0, a gap of 13.5).",
+       "ar": "الدرجة 1 نقص تخصيص (الخطآن مرتفعان). والدرجة 6 فرط تخصيص (تدريب 0.5 وتحقق 14.0 بفرق 13.5)."
+      },
+      {
+       "en": "Choose degree 2. Only now refit if wanted and report the test error once.",
+       "ar": "نختار الدرجة 2. وبعد ذلك فقط نعيد التدريب إن أردنا ونبلغ عن خطأ الاختبار مرة واحدة."
+      }
+     ],
+     "ans": {
+      "en": "Degree 2, because it has the lowest validation error (5.0).",
+      "ar": "الدرجة 2 لأن لها أقل خطأ تحقق (5.0)."
+     }
+    },
+    {
+     "q": {
+      "en": "Diagnose each model and suggest a fix. A: train error 2%, validation error 25%. B: train error 30%, validation error 32%. C: train error 5%, validation error 6%.",
+      "ar": "شخّص كل نموذج واقترح علاجًا. A: خطأ التدريب 2% وخطأ التحقق 25%. B: خطأ التدريب 30% وخطأ التحقق 32%. C: خطأ التدريب 5% وخطأ التحقق 6%."
+     },
+     "steps": [
+      {
+       "en": "A: tiny training error, big gap (23 points). Overfitting, high variance.",
+       "ar": "A: خطأ تدريب صغير جدًا وفرق كبير (23 نقطة). فرط تخصيص وتباين عالٍ."
+      },
+      {
+       "en": "Fix A: more data, a simpler model, regularisation, fewer features.",
+       "ar": "علاج A: بيانات أكثر، نموذج أبسط، تنظيم، خصائص أقل."
+      },
+      {
+       "en": "B: both errors high and close (gap 2 points). Underfitting, high bias. Fix B: a richer model, more or better features, less regularisation.",
+       "ar": "B: الخطآن كبيران ومتقاربان (فرق نقطتين). نقص تخصيص وانحياز عالٍ. علاج B: نموذج أغنى، خصائص أكثر أو أفضل، تنظيم أقل."
+      },
+      {
+       "en": "C: both low and close. A good fit; stop tuning and check the test set once.",
+       "ar": "C: الخطآن صغيران ومتقاربان. ملاءمة جيدة؛ توقف عن الضبط وافحص مجموعة الاختبار مرة واحدة."
+      }
+     ],
+     "ans": {
+      "en": "A overfits (high variance), B underfits (high bias), C fits well.",
+      "ar": "A فرط تخصيص (تباين عالٍ)، وB نقص تخصيص (انحياز عالٍ)، وC ملاءمة جيدة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Try ten models on the test set and keep the one with the best test score.",
+      "ar": "جرّب عشرة نماذج على مجموعة الاختبار واحتفظ بأفضلها نتيجة."
+     },
+     "cause": {
+      "en": "Wanting the final number to look as good as possible.",
+      "ar": "الرغبة في أن يبدو الرقم النهائي أجمل ما يمكن."
+     },
+     "right": {
+      "en": "Choosing by the test set uses it for tuning, so the score is too optimistic. Choose on validation or CV, and use the test set once at the end.",
+      "ar": "الاختيار بمجموعة الاختبار يجعلها جزءًا من الضبط فتصبح النتيجة متفائلة. نختار بالتحقق أو CV ونستعمل الاختبار مرة واحدة في النهاية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The model has 100% training accuracy, so it is perfect.",
+      "ar": "النموذج دقته 100% على التدريب، إذن هو ممتاز."
+     },
+     "cause": {
+      "en": "Treating the training score as if it were the exam score.",
+      "ar": "اعتبار نتيجة التدريب كأنها نتيجة الامتحان."
+     },
+     "right": {
+      "en": "Perfect training accuracy often means memorisation. Only the score on unseen data tells how well the model generalises.",
+      "ar": "الدقة الكاملة على التدريب تعني غالبًا حفظًا. ولا يدل على جودة التعميم إلا الأداء على بيانات لم يرها النموذج."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Bias in machine learning means the model is unfair to some people.",
+      "ar": "الانحياز في تعلّم الآلة يعني أن النموذج ظالم لبعض الناس."
+     },
+     "cause": {
+      "en": "One word has two meanings, a statistical one and a social one.",
+      "ar": "كلمة واحدة لها معنيان: إحصائي واجتماعي."
+     },
+     "right": {
+      "en": "In the bias-variance trade-off, bias is the systematic error from too-simple assumptions. Unfairness toward groups is a separate topic (fairness), covered in the last topic.",
+      "ar": "في مقايضة الانحياز والتباين، الانحياز هو الخطأ المنهجي الناتج عن افتراضات أبسط مما يجب. أما الظلم تجاه فئات فموضوع مستقل (العدالة) نتناوله في الموضوع الأخير."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Linear regression: normal equation and gradient descent",
+    "ar": "الانحدار الخطي: المعادلة الطبيعية والانحدار التدريجي (Linear regression)"
+   },
+   "idea": [
+    {
+     "en": "Plot house size on the horizontal axis and price on the vertical axis. You get a cloud of dots rising to the right. Lay a ruler through the cloud so that it is as close to all the dots as possible. The vertical gap from each dot to the ruler is that dot's error. The best ruler is the one with the smallest total of squared gaps.",
+     "ar": "ارسم مساحة البيت على المحور الأفقي والسعر على المحور الرأسي. ستحصل على سحابة نقاط تصعد نحو اليمين. ضع مسطرة داخل السحابة بحيث تكون أقرب ما يمكن إلى كل النقاط. والمسافة الرأسية من كل نقطة إلى المسطرة هي خطأ تلك النقطة. وأفضل مسطرة هي التي يكون مجموع مربعات الفجوات عندها أصغر ما يمكن."
+    },
+    {
+     "en": "The ruler is the line $\\hat y=w_0+w_1x$: $w_1$ is the slope, $w_0$ the intercept, and 'smallest total of squared gaps' is the least-squares loss. There are two ways to find the best line. The normal equation calculates it directly with algebra. Gradient descent walks downhill on the loss, like a hiker in fog who always steps in the steepest downward direction. The analogy stops at the shape of the data: a straight ruler is right only if the relation is roughly linear, and it is unsafe far outside the range of the data.",
+     "ar": "المسطرة هي الخط $\\hat y=w_0+w_1x$: فـ $w_1$ الميل و$w_0$ الجزء المقطوع، و'أصغر مجموع لمربعات الفجوات' هو خسارة المربعات الصغرى (least squares). وهناك طريقتان لإيجاد أفضل خط. المعادلة الطبيعية (normal equation) تحسبه مباشرة بالجبر. أما الانحدار التدريجي (gradient descent) فيمشي هابطًا على سطح الخسارة، كمتسلق في الضباب يخطو دائمًا في أشد اتجاه نزولًا. ويتوقف التشبيه عند شكل البيانات: المسطرة المستقيمة صحيحة فقط إذا كانت العلاقة قريبة من الخطية، وغير آمنة بعيدًا عن مدى البيانات."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Model: $\\hat y=w_0+w_1x_1+\\dots+w_nx_n$. Add a column of ones to the data matrix $X$ so that $\\hat y=Xw$. Loss with $m$ samples: $J(w)=\\frac{1}{2m}\\sum_{i}(\\hat y_i-y_i)^2$ (the $\\frac12$ only simplifies the derivative; mean squared error MSE is $\\frac1m\\sum(\\hat y_i-y_i)^2$). Normal equation: $w=(X^TX)^{-1}X^Ty$. It needs $X^TX$ to be invertible (no feature is an exact copy or combination of the others) and becomes slow when the features number in the tens of thousands. For one feature: $w_1=\\frac{\\sum(x-\\bar x)(y-\\bar y)}{\\sum(x-\\bar x)^2}$ and $w_0=\\bar y-w_1\\bar x$.",
+     "ar": "النموذج: $\\hat y=w_0+w_1x_1+\\dots+w_nx_n$. نضيف عمودًا من الواحدات إلى مصفوفة البيانات $X$ فيصير $\\hat y=Xw$. والخسارة مع $m$ عيّنة: $J(w)=\\frac{1}{2m}\\sum_{i}(\\hat y_i-y_i)^2$ (العامل $\\frac12$ لتبسيط المشتقة فقط؛ أما متوسط مربعات الخطأ MSE فهو $\\frac1m\\sum(\\hat y_i-y_i)^2$). المعادلة الطبيعية: $w=(X^TX)^{-1}X^Ty$. تشترط أن تكون $X^TX$ قابلة للعكس (لا خاصية نسخة أو تركيبة تامة من غيرها) وتصبح بطيئة عند عشرات الآلاف من الخصائص. ولخاصية واحدة: $w_1=\\frac{\\sum(x-\\bar x)(y-\\bar y)}{\\sum(x-\\bar x)^2}$ و$w_0=\\bar y-w_1\\bar x$."
+    },
+    {
+     "en": "Gradient descent: $\\frac{\\partial J}{\\partial w_j}=\\frac1m\\sum_i(\\hat y_i-y_i)x_{ij}$ (with $x_{i0}=1$). Update all weights at the same time: $w_j\\leftarrow w_j-\\alpha\\,\\frac{\\partial J}{\\partial w_j}$, where $\\alpha$ is the learning rate. If $\\alpha$ is too small, learning is slow; if it is too large, the loss grows and diverges. Scale the features first. For linear regression with squared loss, $J$ has one valley (it is convex), so gradient descent reaches the same answer as the normal equation. Batch uses all samples per step, stochastic uses one, mini-batch uses a small group. The fit quality is $R^2=1-\\frac{SSE}{SST}$. Code:\nfrom sklearn.linear_model import LinearRegression\nm = LinearRegression().fit(X_train, y_train)\nprint(m.intercept_, m.coef_)",
+     "ar": "الانحدار التدريجي: $\\frac{\\partial J}{\\partial w_j}=\\frac1m\\sum_i(\\hat y_i-y_i)x_{ij}$ (مع $x_{i0}=1$). نحدّث كل الأوزان في الوقت نفسه: $w_j\\leftarrow w_j-\\alpha\\,\\frac{\\partial J}{\\partial w_j}$ حيث $\\alpha$ معدل التعلّم (learning rate). إذا كان $\\alpha$ صغيرًا جدًا كان التعلّم بطيئًا، وإذا كان كبيرًا جدًا ارتفعت الخسارة وتباعد. وقبل ذلك نقيس الخصائص بمقياس واحد. وفي الانحدار الخطي بخسارة المربعات يكون لـ $J$ وادٍ واحد (دالة محدبة)، فيصل الانحدار التدريجي إلى جواب المعادلة الطبيعية نفسه. والدفعة الكاملة (batch) تستعمل كل العيّنات في الخطوة، والعشوائي (stochastic) عيّنة واحدة، والدفعة الصغيرة (mini-batch) مجموعة صغيرة. وجودة الملاءمة $R^2=1-\\frac{SSE}{SST}$. الشيفرة:\nfrom sklearn.linear_model import LinearRegression\nm = LinearRegression().fit(X_train, y_train)\nprint(m.intercept_, m.coef_)"
+    }
+   ],
+   "why": [
+    {
+     "en": "You can fit a line by hand, say what the slope means, and carry out one gradient descent update with every number shown.",
+     "ar": "تستطيع ضبط خط يدويًا وتفسير معنى الميل، وتنفيذ تحديث واحد للانحدار التدريجي مع إظهار كل رقم."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Data: $x=1,2,3,4$ and $y=2,3,5,6$. Find the best line by the normal equation, predict $y$ at $x=5$, and check the residuals.",
+      "ar": "البيانات: $x=1,2,3,4$ و$y=2,3,5,6$. أوجد أفضل خط بالمعادلة الطبيعية، وتنبأ بـ $y$ عند $x=5$، وافحص البواقي."
+     },
+     "steps": [
+      {
+       "en": "$X^TX=\\begin{pmatrix}4&10\\\\10&30\\end{pmatrix}$ and $X^Ty=\\begin{pmatrix}16\\\\47\\end{pmatrix}$ (sums: $\\sum x=10$, $\\sum x^2=30$, $\\sum y=16$, $\\sum xy=2+6+15+24=47$).",
+       "ar": "$X^TX=\\begin{pmatrix}4&10\\\\10&30\\end{pmatrix}$ و$X^Ty=\\begin{pmatrix}16\\\\47\\end{pmatrix}$ (المجاميع: $\\sum x=10$ و$\\sum x^2=30$ و$\\sum y=16$ و$\\sum xy=2+6+15+24=47$)."
+      },
+      {
+       "en": "Determinant $=4\\cdot30-10\\cdot10=20$, inverse $=\\frac1{20}\\begin{pmatrix}30&-10\\\\-10&4\\end{pmatrix}$.",
+       "ar": "المحدد $=4\\cdot30-10\\cdot10=20$ والمعكوس $=\\frac1{20}\\begin{pmatrix}30&-10\\\\-10&4\\end{pmatrix}$."
+      },
+      {
+       "en": "$w_0=\\frac{30\\cdot16-10\\cdot47}{20}=\\frac{10}{20}=0.5$ and $w_1=\\frac{-10\\cdot16+4\\cdot47}{20}=\\frac{28}{20}=1.4$. So $\\hat y=0.5+1.4x$.",
+       "ar": "$w_0=\\frac{30\\cdot16-10\\cdot47}{20}=\\frac{10}{20}=0.5$ و$w_1=\\frac{-10\\cdot16+4\\cdot47}{20}=\\frac{28}{20}=1.4$. فالخط هو $\\hat y=0.5+1.4x$."
+      },
+      {
+       "en": "Fitted values $1.9,\\,3.3,\\,4.7,\\,6.1$; residuals $y-\\hat y=0.1,\\,-0.3,\\,0.3,\\,-0.1$, which sum to 0. $SSE=0.01+0.09+0.09+0.01=0.20$. At $x=5$: $\\hat y=0.5+7=7.5$.",
+       "ar": "القيم الملائمة $1.9,\\,3.3,\\,4.7,\\,6.1$؛ والبواقي $y-\\hat y=0.1,\\,-0.3,\\,0.3,\\,-0.1$ ومجموعها 0. و$SSE=0.01+0.09+0.09+0.01=0.20$. وعند $x=5$: $\\hat y=0.5+7=7.5$."
+      }
+     ],
+     "ans": {
+      "en": "$\\hat y=0.5+1.4x$; prediction at $x=5$ is $7.5$; $SSE=0.20$. Each extra unit of $x$ adds 1.4 to the prediction.",
+      "ar": "$\\hat y=0.5+1.4x$؛ والتنبؤ عند $x=5$ هو $7.5$؛ و$SSE=0.20$. كل وحدة زيادة في $x$ تضيف 1.4 إلى التنبؤ."
+     }
+    },
+    {
+     "q": {
+      "en": "Same data. Start from $w_0=0,\\,w_1=0$ with $\\alpha=0.1$ and do one gradient descent step. Compare the loss before and after.",
+      "ar": "البيانات نفسها. ابدأ من $w_0=0,\\,w_1=0$ ومعدل $\\alpha=0.1$ ونفّذ خطوة انحدار تدريجي واحدة. قارن الخسارة قبل الخطوة وبعدها."
+     },
+     "steps": [
+      {
+       "en": "Predictions are all 0, so the errors $\\hat y-y$ are $-2,-3,-5,-6$. Loss before: $J=\\frac{4+9+25+36}{2\\cdot4}=\\frac{74}{8}=9.25$.",
+       "ar": "كل التنبؤات 0 فأخطاء $\\hat y-y$ هي $-2,-3,-5,-6$. والخسارة قبل الخطوة: $J=\\frac{4+9+25+36}{2\\cdot4}=\\frac{74}{8}=9.25$."
+      },
+      {
+       "en": "$\\frac{\\partial J}{\\partial w_0}=\\frac{-2-3-5-6}{4}=-4$. $\\frac{\\partial J}{\\partial w_1}=\\frac{(-2)(1)+(-3)(2)+(-5)(3)+(-6)(4)}{4}=\\frac{-47}{4}=-11.75$.",
+       "ar": "$\\frac{\\partial J}{\\partial w_0}=\\frac{-2-3-5-6}{4}=-4$. و$\\frac{\\partial J}{\\partial w_1}=\\frac{(-2)(1)+(-3)(2)+(-5)(3)+(-6)(4)}{4}=\\frac{-47}{4}=-11.75$."
+      },
+      {
+       "en": "Update together: $w_0=0-0.1(-4)=0.4$ and $w_1=0-0.1(-11.75)=1.175$.",
+       "ar": "التحديث معًا: $w_0=0-0.1(-4)=0.4$ و$w_1=0-0.1(-11.75)=1.175$."
+      },
+      {
+       "en": "New predictions: $1.575,\\,2.75,\\,3.925,\\,5.1$. Errors: $-0.425,\\,-0.25,\\,-1.075,\\,-0.9$. $J=\\frac{0.1806+0.0625+1.1556+0.81}{8}\\approx0.276$.",
+       "ar": "التنبؤات الجديدة: $1.575,\\,2.75,\\,3.925,\\,5.1$. والأخطاء: $-0.425,\\,-0.25,\\,-1.075,\\,-0.9$. فـ $J=\\frac{0.1806+0.0625+1.1556+0.81}{8}\\approx0.276$."
+      }
+     ],
+     "ans": {
+      "en": "After one step $w=(0.4,\\,1.175)$ and the loss falls from $9.25$ to about $0.276$. More steps move $w$ toward $(0.5,\\,1.4)$.",
+      "ar": "بعد خطوة واحدة $w=(0.4,\\,1.175)$ وتنخفض الخسارة من $9.25$ إلى نحو $0.276$. وتقرّب الخطوات التالية $w$ من $(0.5,\\,1.4)$."
+     }
+    },
+    {
+     "q": {
+      "en": "Data: $x=0,2,4$ and $y=1,2,6$. Fit the line with the one-feature formulas and compute $R^2$.",
+      "ar": "البيانات: $x=0,2,4$ و$y=1,2,6$. اضبط الخط بصيغ الخاصية الواحدة واحسب $R^2$."
+     },
+     "steps": [
+      {
+       "en": "$\\bar x=2$, $\\bar y=3$. $\\sum(x-\\bar x)(y-\\bar y)=(-2)(-2)+0\\cdot(-1)+(2)(3)=4+0+6=10$. $\\sum(x-\\bar x)^2=4+0+4=8$.",
+       "ar": "$\\bar x=2$ و$\\bar y=3$. $\\sum(x-\\bar x)(y-\\bar y)=(-2)(-2)+0\\cdot(-1)+(2)(3)=4+0+6=10$. و$\\sum(x-\\bar x)^2=4+0+4=8$."
+      },
+      {
+       "en": "$w_1=10/8=1.25$ and $w_0=3-1.25\\cdot2=0.5$. Fitted: $0.5,\\,3,\\,5.5$.",
+       "ar": "$w_1=10/8=1.25$ و$w_0=3-1.25\\cdot2=0.5$. القيم الملائمة: $0.5,\\,3,\\,5.5$."
+      },
+      {
+       "en": "Residuals: $0.5,\\,-1,\\,0.5$. $SSE=0.25+1+0.25=1.5$. $SST=\\sum(y-3)^2=4+1+9=14$.",
+       "ar": "البواقي: $0.5,\\,-1,\\,0.5$. و$SSE=0.25+1+0.25=1.5$ و$SST=\\sum(y-3)^2=4+1+9=14$."
+      },
+      {
+       "en": "$R^2=1-1.5/14\\approx0.893$: the line explains about 89% of the variation in $y$.",
+       "ar": "$R^2=1-1.5/14\\approx0.893$: يفسّر الخط نحو 89% من تغيّر $y$."
+      }
+     ],
+     "ans": {
+      "en": "$\\hat y=0.5+1.25x$ and $R^2\\approx0.893$.",
+      "ar": "$\\hat y=0.5+1.25x$ و$R^2\\approx0.893$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "The residuals add up to zero, so the fit must be good.",
+      "ar": "مجموع البواقي صفر، إذن الملاءمة جيدة."
+     },
+     "cause": {
+      "en": "Not knowing that any least-squares line with an intercept has zero-sum residuals.",
+      "ar": "عدم معرفة أن بواقي أي خط مربعات صغرى له جزء مقطوع يكون مجموعها صفرًا."
+     },
+     "right": {
+      "en": "Residuals always sum to zero when the intercept is included, even for a bad fit. Judge the fit with $SSE$, MSE or $R^2$.",
+      "ar": "مجموع البواقي صفر دائمًا عند وجود الجزء المقطوع، حتى في ملاءمة سيئة. نحكم بـ $SSE$ أو MSE أو $R^2$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Update $w_0$ first, then use the new $w_0$ to compute the gradient of $w_1$.",
+      "ar": "أحدّث $w_0$ أولًا ثم أستعمل $w_0$ الجديد في حساب مشتقة $w_1$."
+     },
+     "cause": {
+      "en": "Writing the update as a code loop and forgetting that all gradients come from the same old weights.",
+      "ar": "كتابة التحديث كحلقة برمجية ونسيان أن كل المشتقات تُحسب من الأوزان القديمة نفسها."
+     },
+     "right": {
+      "en": "Compute all partial derivatives with the current weights, then update all weights together.",
+      "ar": "نحسب كل المشتقات الجزئية بالأوزان الحالية، ثم نحدّث كل الأوزان معًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Linear regression can fit only straight lines.",
+      "ar": "الانحدار الخطي لا يضبط إلا خطوطًا مستقيمة."
+     },
+     "cause": {
+      "en": "Confusing linear in the parameters with linear in $x$.",
+      "ar": "الخلط بين الخطية في المعاملات والخطية في $x$."
+     },
+     "right": {
+      "en": "The model must be linear in the weights. Adding features such as $x^2$ or $\\log x$ gives curves while it is still linear regression.",
+      "ar": "يجب أن يكون النموذج خطيًا في الأوزان. وإضافة خصائص مثل $x^2$ أو $\\log x$ تعطي منحنيات وهو ما يزال انحدارًا خطيًا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Regularisation, ridge, lasso, feature scaling and engineering",
+    "ar": "التنظيم والحافة واللاسو وقياس الخصائص وهندستها (Regularisation)"
+   },
+   "idea": [
+    {
+     "en": "Imagine a tax on big adjustments. A tailor can make a suit that follows every wrinkle of one particular day's posture. It fits that day perfectly and looks odd on every other day. If every extreme adjustment costs money, the tailor keeps the suit simple and it looks fine every day.",
+     "ar": "تخيّل ضريبة على التعديلات الكبيرة. يستطيع الخيّاط أن يصنع بدلة تتبع كل تجعيدة في وقفة يوم معيّن، فتلائم ذلك اليوم تمامًا وتبدو غريبة في بقية الأيام. وإذا كان كل تعديل متطرف يكلّف مالًا فسيبقي الخيّاط البدلة بسيطة وتبدو مقبولة كل يوم."
+    },
+    {
+     "en": "The tax is regularisation: the loss becomes (error on data) + $\\lambda\\times$(size of the weights). Large weights are what make a curve wiggle to catch noise, so shrinking them gives a smoother, simpler model. The strength $\\lambda$ is a hyperparameter. The analogy stops at one point: the penalty does not know which wiggles are noise, it only prefers small weights, and a too-large $\\lambda$ makes the model underfit.",
+     "ar": "الضريبة هي التنظيم (regularisation): تصبح الخسارة = (الخطأ على البيانات) + $\\lambda\\times$(حجم الأوزان). الأوزان الكبيرة هي التي تجعل المنحنى يتعرّج ليلتقط الضوضاء، وتصغيرها يعطي نموذجًا أنعم وأبسط. والقوة $\\lambda$ معامل فائق. ويتوقف التشبيه عند نقطة: العقوبة لا تعرف أي التعرجات ضوضاء، بل تفضّل الأوزان الصغيرة فقط، و$\\lambda$ الكبيرة جدًا تسبب نقص تخصيص."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Ridge (L2): $J=\\text{MSE}+\\lambda\\sum_{j\\ge1}w_j^2$. Closed form: $w=(X^TX+\\lambda I)^{-1}X^Ty$. It shrinks all weights toward zero smoothly but rarely makes one exactly zero. Lasso (L1): $J=\\text{MSE}+\\lambda\\sum_{j\\ge1}|w_j|$. It can set some weights exactly to zero, so it also selects features. For one feature without intercept, with the objective $\\frac12\\sum(y-wx)^2+\\lambda|w|$ and $a=\\sum xy$: ridge (with the penalty $\\frac12\\lambda w^2$) gives $w=\\frac{a}{\\sum x^2+\\lambda}$; lasso gives $w=\\frac{\\text{sign}(a)\\max(|a|-\\lambda,0)}{\\sum x^2}$. Elastic net mixes L1 and L2. The intercept $w_0$ is usually not penalised. Choose $\\lambda$ by validation; $\\lambda=0$ is ordinary least squares.",
+     "ar": "حافة ridge (L2): $J=\\text{MSE}+\\lambda\\sum_{j\\ge1}w_j^2$. وصيغتها المغلقة $w=(X^TX+\\lambda I)^{-1}X^Ty$. تقلّص كل الأوزان نحو الصفر بنعومة لكنها نادرًا ما تجعل وزنًا صفرًا تمامًا. واللاسو lasso (L1): $J=\\text{MSE}+\\lambda\\sum_{j\\ge1}|w_j|$. يستطيع جعل بعض الأوزان صفرًا تمامًا فيختار الخصائص أيضًا. ولخاصية واحدة بلا جزء مقطوع، والدالة $\\frac12\\sum(y-wx)^2+\\lambda|w|$ و$a=\\sum xy$: تعطي الحافة (بعقوبة $\\frac12\\lambda w^2$) $w=\\frac{a}{\\sum x^2+\\lambda}$، ويعطي اللاسو $w=\\frac{\\text{sign}(a)\\max(|a|-\\lambda,0)}{\\sum x^2}$. والشبكة المرنة (elastic net) تمزج L1 وL2. والجزء المقطوع $w_0$ لا يُعاقَب عادة. ونختار $\\lambda$ بالتحقق؛ و$\\lambda=0$ يعني المربعات الصغرى العادية."
+    },
+    {
+     "en": "Feature scaling. Penalties, gradient descent, k-nearest neighbours, SVM and PCA all depend on the size of the numbers, so a feature in the thousands would dominate one in the units. Standardisation: $z=\\frac{x-\\mu}{\\sigma}$ (mean 0, spread 1). Min-max: $x'=\\frac{x-\\min}{\\max-\\min}$ (range 0 to 1). Compute $\\mu,\\sigma,\\min,\\max$ on the training set only, then apply them to validation and test. Trees do not need scaling. Feature engineering: one-hot encoding turns a category into one 0/1 column per value (never code unordered categories as 1,2,3); add $x^2$ or products of features for curves and interactions; take $\\log$ of skewed values; fill missing values (for example with the median) using training data; split a date into month, weekday and so on. Code:\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge\nmodel = make_pipeline(StandardScaler(), Ridge(alpha=1.0))",
+     "ar": "قياس الخصائص (feature scaling). العقوبات والانحدار التدريجي والجيران الأقرب وSVM وPCA كلها تتأثر بحجم الأرقام، فخاصية بالآلاف تطغى على خاصية بالآحاد. التوحيد المعياري (standardisation): $z=\\frac{x-\\mu}{\\sigma}$ (متوسط 0 وانتشار 1). والقياس بين الحدين (min-max): $x'=\\frac{x-\\min}{\\max-\\min}$ (مدى من 0 إلى 1). نحسب $\\mu,\\sigma,\\min,\\max$ من مجموعة التدريب فقط ثم نطبقها على التحقق والاختبار. والأشجار لا تحتاج قياسًا. وهندسة الخصائص (feature engineering): الترميز الأحادي (one-hot) يحوّل الفئة إلى عمود 0/1 لكل قيمة (لا ترمّز فئات غير مرتبة بـ 1 و2 و3 أبدًا)؛ وأضف $x^2$ أو حاصل ضرب خصائص للمنحنيات والتفاعلات؛ وخذ $\\log$ للقيم الملتوية؛ واملأ القيم المفقودة (مثلًا بالوسيط) من بيانات التدريب؛ وقسّم التاريخ إلى شهر ويوم أسبوع وهكذا. الشيفرة:\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge\nmodel = make_pipeline(StandardScaler(), Ridge(alpha=1.0))"
+    }
+   ],
+   "why": [
+    {
+     "en": "You can choose between ridge and lasso, say what $\\lambda$ does, and prepare features correctly without leaking test information.",
+     "ar": "تستطيع الاختيار بين الحافة واللاسو، وبيان ما يفعله $\\lambda$، وتجهيز الخصائص بشكل صحيح دون تسريب معلومات الاختبار."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "One feature, no intercept: $x=1,2,3$ and $y=2,4,6$. Compute the ordinary, ridge ($\\lambda=7$) and lasso ($\\lambda=7$) weights, and then the lasso weight for $\\lambda=28$.",
+      "ar": "خاصية واحدة بلا جزء مقطوع: $x=1,2,3$ و$y=2,4,6$. احسب وزن المربعات الصغرى العادية والحافة ($\\lambda=7$) واللاسو ($\\lambda=7$)، ثم وزن اللاسو عند $\\lambda=28$."
+     },
+     "steps": [
+      {
+       "en": "$\\sum x^2=1+4+9=14$ and $a=\\sum xy=2+8+18=28$.",
+       "ar": "$\\sum x^2=1+4+9=14$ و$a=\\sum xy=2+8+18=28$."
+      },
+      {
+       "en": "Ordinary: $w=28/14=2$.",
+       "ar": "العادي: $w=28/14=2$."
+      },
+      {
+       "en": "Ridge $\\lambda=7$: $w=\\frac{28}{14+7}=\\frac{28}{21}\\approx1.333$. Lasso $\\lambda=7$: $w=\\frac{28-7}{14}=1.5$.",
+       "ar": "الحافة $\\lambda=7$: $w=\\frac{28}{14+7}=\\frac{28}{21}\\approx1.333$. واللاسو $\\lambda=7$: $w=\\frac{28-7}{14}=1.5$."
+      },
+      {
+       "en": "Lasso $\\lambda=28$: $|a|-\\lambda=0$ so $w=0$. The feature is removed completely. Ridge would only shrink it further, never to exactly 0.",
+       "ar": "اللاسو $\\lambda=28$: $|a|-\\lambda=0$ إذن $w=0$. تُحذف الخاصية تمامًا. أما الحافة فتقلصها أكثر دون أن تصل إلى صفر تمامًا."
+      }
+     ],
+     "ans": {
+      "en": "Ordinary 2; ridge 1.333; lasso 1.5; lasso at $\\lambda=28$ gives 0. Both penalties shrink the weight, only lasso reaches zero.",
+      "ar": "العادي 2؛ الحافة 1.333؛ اللاسو 1.5؛ واللاسو عند $\\lambda=28$ يعطي 0. كلتا العقوبتين تقلصان الوزن، واللاسو وحده يصل إلى الصفر."
+     }
+    },
+    {
+     "q": {
+      "en": "Heights in cm: 160, 170, 180, 190, 200. (a) Standardise 190. (b) Min-max scale 190. (c) A 'city' column has values Riyadh, Jeddah, Dammam. How do you encode it?",
+      "ar": "أطوال بالسنتيمتر: 160 و170 و180 و190 و200. (أ) وحّد معياريًا القيمة 190. (ب) طبّق min-max على 190. (ج) عمود 'المدينة' قيمه الرياض وجدة والدمام. كيف ترمّزه؟"
+     },
+     "steps": [
+      {
+       "en": "Mean $\\mu=900/5=180$. Population variance $=\\frac{400+100+0+100+400}{5}=200$, so $\\sigma=\\sqrt{200}\\approx14.14$.",
+       "ar": "المتوسط $\\mu=900/5=180$. والتباين $=\\frac{400+100+0+100+400}{5}=200$ فـ $\\sigma=\\sqrt{200}\\approx14.14$."
+      },
+      {
+       "en": "(a) $z=\\frac{190-180}{14.14}\\approx0.707$.",
+       "ar": "(أ) $z=\\frac{190-180}{14.14}\\approx0.707$."
+      },
+      {
+       "en": "(b) $x'=\\frac{190-160}{200-160}=\\frac{30}{40}=0.75$.",
+       "ar": "(ب) $x'=\\frac{190-160}{200-160}=\\frac{30}{40}=0.75$."
+      },
+      {
+       "en": "(c) One-hot: three 0/1 columns, so Riyadh is (1,0,0), Jeddah (0,1,0), Dammam (0,0,1). Coding them 1, 2, 3 would wrongly say Dammam is three times Riyadh.",
+       "ar": "(ج) ترميز أحادي: ثلاثة أعمدة 0/1 فتكون الرياض (1,0,0) وجدة (0,1,0) والدمام (0,0,1). وترميزها 1 و2 و3 يوحي خطأً بأن الدمام ثلاثة أضعاف الرياض."
+      }
+     ],
+     "ans": {
+      "en": "(a) 0.707; (b) 0.75; (c) three one-hot columns. The same $\\mu,\\sigma$ from the training set must be applied to validation and test data.",
+      "ar": "(أ) 0.707؛ (ب) 0.75؛ (ج) ثلاثة أعمدة أحادية الترميز. ويجب تطبيق $\\mu,\\sigma$ نفسيهما من التدريب على التحقق والاختبار."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A bigger $\\lambda$ is always safer because it prevents overfitting.",
+      "ar": "$\\lambda$ الأكبر أكثر أمانًا دائمًا لأنه يمنع فرط التخصيص."
+     },
+     "cause": {
+      "en": "Looking at one side of the trade-off only.",
+      "ar": "النظر إلى جانب واحد من المقايضة."
+     },
+     "right": {
+      "en": "A very large $\\lambda$ forces weights near zero and the model underfits. Pick $\\lambda$ with validation or CV.",
+      "ar": "$\\lambda$ الكبير جدًا يدفع الأوزان نحو الصفر فيحدث نقص تخصيص. نختار $\\lambda$ بالتحقق أو CV."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Compute the mean and standard deviation on the whole dataset, then split.",
+      "ar": "أحسب المتوسط والانحراف المعياري على كل البيانات ثم أقسّم."
+     },
+     "cause": {
+      "en": "It is quicker, and the leak is invisible.",
+      "ar": "أسرع، والتسريب غير ظاهر."
+     },
+     "right": {
+      "en": "Fit the scaler on training data only and reuse its numbers on validation and test. Otherwise test information leaks into training.",
+      "ar": "نضبط أداة القياس على التدريب فقط ونعيد استعمال أرقامها على التحقق والاختبار، وإلا تسربت معلومات الاختبار إلى التدريب."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Encode a category with 1, 2, 3 to save columns.",
+      "ar": "أرمّز الفئة بـ 1 و2 و3 لتوفير الأعمدة."
+     },
+     "cause": {
+      "en": "Treating labels as quantities.",
+      "ar": "معاملة الأسماء كأنها كميات."
+     },
+     "right": {
+      "en": "Unordered categories need one-hot columns, otherwise the model assumes an order and distances that do not exist.",
+      "ar": "الفئات غير المرتبة تحتاج أعمدة أحادية الترميز، وإلا افترض النموذج ترتيبًا ومسافات غير موجودة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Logistic regression: sigmoid, decision boundary and cross-entropy",
+    "ar": "الانحدار اللوجستي: السيجمويد وحد القرار والإنتروبيا المتقاطعة (Logistic regression)"
+   },
+   "idea": [
+    {
+     "en": "A doorman decides who enters a club. He does not say yes or no at once. He adds up clues (age, ticket, dress) into one score. A very low score means almost surely no, a very high score means almost surely yes, and a score near the middle means he is unsure. Then he turns the score into a chance between 0 and 1 and lets the person in if the chance is above one half.",
+     "ar": "حارس نادٍ يقرر من يدخل. هو لا يقول نعم أو لا فورًا، بل يجمع القرائن (العمر والتذكرة واللباس) في درجة واحدة. الدرجة المنخفضة جدًا تعني لا غالبًا، والعالية جدًا تعني نعم غالبًا، والقريبة من الوسط تعني تردده. ثم يحوّل الدرجة إلى احتمال بين 0 و1 ويُدخل الشخص إذا زاد الاحتمال على النصف."
+    },
+    {
+     "en": "The score is $z=w\\cdot x+b$ and it can be any real number. The sigmoid function $\\sigma(z)=\\frac{1}{1+e^{-z}}$ is the S-shaped curve that squeezes any $z$ into the range $(0,1)$, and the result is read as $P(y=1\\mid x)$. The analogy stops at the word chance: the number is a real probability only if the model is well calibrated, and the 0.5 cut-off is a choice, not a law. Despite its name, logistic regression is a classification method.",
+     "ar": "الدرجة هي $z=w\\cdot x+b$ ويمكن أن تكون أي عدد حقيقي. ودالة السيجمويد (sigmoid) $\\sigma(z)=\\frac{1}{1+e^{-z}}$ هي المنحنى على شكل حرف S الذي يضغط أي $z$ في المجال $(0,1)$، وتُقرأ النتيجة على أنها $P(y=1\\mid x)$. ويتوقف التشبيه عند كلمة احتمال: الرقم احتمال حقيقي فقط إذا كان النموذج معايَرًا جيدًا، والحد 0.5 اختيار وليس قانونًا. ورغم اسمه فالانحدار اللوجستي (logistic regression) طريقة تصنيف."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Model: $p=\\sigma(w\\cdot x+b)$. Facts to remember: $\\sigma(0)=0.5$, $\\sigma(z)+\\sigma(-z)=1$, $\\sigma(2)\\approx0.881$, $\\sigma(-2)\\approx0.119$, and the log-odds are linear: $\\ln\\frac{p}{1-p}=z$. Prediction: class 1 if $p\\ge0.5$, which is exactly when $z\\ge0$. So the decision boundary is the set where $w\\cdot x+b=0$, a straight line in two features and a plane in three. Moving the cut-off from 0.5 changes the balance between false alarms and misses.",
+     "ar": "النموذج: $p=\\sigma(w\\cdot x+b)$. حقائق للحفظ: $\\sigma(0)=0.5$ و$\\sigma(z)+\\sigma(-z)=1$ و$\\sigma(2)\\approx0.881$ و$\\sigma(-2)\\approx0.119$، ولوغاريتم الأرجحية (log-odds) خطي: $\\ln\\frac{p}{1-p}=z$. التنبؤ: الفئة 1 إذا $p\\ge0.5$ وهذا يتحقق تمامًا عندما $z\\ge0$. فحد القرار (decision boundary) هو المجموعة التي فيها $w\\cdot x+b=0$: خط مستقيم عند خاصيتين ومستوٍ عند ثلاث. وتغيير الحد عن 0.5 يغيّر التوازن بين الإنذارات الكاذبة والحالات الفائتة."
+    },
+    {
+     "en": "Loss: squared error is a poor choice with a sigmoid, so we use cross-entropy (log loss): $L=-\\big[y\\ln p+(1-y)\\ln(1-p)\\big]$ for one sample, averaged over the dataset. If $y=1$ the loss is $-\\ln p$; if $y=0$ it is $-\\ln(1-p)$. A confident wrong answer is punished heavily. The gradient is neat: $\\frac{\\partial L}{\\partial w_j}=(p-y)x_j$, the same shape as linear regression, and the update is $w_j\\leftarrow w_j-\\alpha\\frac1m\\sum(p_i-y_i)x_{ij}$. There is no closed form, so gradient descent (or a similar solver) is used. For more than two classes, softmax generalises the sigmoid. Code:\nfrom sklearn.linear_model import LogisticRegression\nclf = LogisticRegression(max_iter=200).fit(X_train, y_train)\nprint(clf.predict_proba(X_test[:3]))",
+     "ar": "الخسارة: خطأ المربعات اختيار سيئ مع السيجمويد، لذلك نستعمل الإنتروبيا المتقاطعة (cross-entropy أو log loss): $L=-\\big[y\\ln p+(1-y)\\ln(1-p)\\big]$ لعيّنة واحدة ثم نأخذ المتوسط على البيانات. إذا كان $y=1$ فالخسارة $-\\ln p$؛ وإذا كان $y=0$ فهي $-\\ln(1-p)$. والجواب الخاطئ الواثق يُعاقَب بشدة. والمشتقة أنيقة: $\\frac{\\partial L}{\\partial w_j}=(p-y)x_j$ وهي بصورة الانحدار الخطي نفسها، والتحديث $w_j\\leftarrow w_j-\\alpha\\frac1m\\sum(p_i-y_i)x_{ij}$. لا توجد صيغة مغلقة، فنستعمل الانحدار التدريجي أو حلًّا مشابهًا. ولأكثر من فئتين تعمّم دالة softmax السيجمويد. الشيفرة:\nfrom sklearn.linear_model import LogisticRegression\nclf = LogisticRegression(max_iter=200).fit(X_train, y_train)\nprint(clf.predict_proba(X_test[:3]))"
+    }
+   ],
+   "why": [
+    {
+     "en": "You can turn a score into a probability, read the decision boundary off the weights, and compute the cross-entropy and gradient by hand.",
+     "ar": "تستطيع تحويل الدرجة إلى احتمال، وقراءة حد القرار من الأوزان، وحساب الإنتروبيا المتقاطعة والمشتقة يدويًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A trained model has $b=-4$, $w_1=1$, $w_2=0.5$. Classify the points $(x_1,x_2)=(3,4)$ and $(2,2)$ and give the equation of the boundary.",
+      "ar": "نموذج مدرَّب فيه $b=-4$ و$w_1=1$ و$w_2=0.5$. صنّف النقطتين $(x_1,x_2)=(3,4)$ و$(2,2)$ واكتب معادلة الحد."
+     },
+     "steps": [
+      {
+       "en": "For $(3,4)$: $z=-4+1(3)+0.5(4)=-4+3+2=1$.",
+       "ar": "للنقطة $(3,4)$: $z=-4+1(3)+0.5(4)=-4+3+2=1$."
+      },
+      {
+       "en": "$p=\\sigma(1)=\\frac{1}{1+e^{-1}}\\approx0.731\\ge0.5$, so class 1 (odds $e^1\\approx2.72$ to 1).",
+       "ar": "$p=\\sigma(1)=\\frac{1}{1+e^{-1}}\\approx0.731\\ge0.5$ فالفئة 1 (الأرجحية $e^1\\approx2.72$ إلى 1)."
+      },
+      {
+       "en": "For $(2,2)$: $z=-4+2+1=-1$, $p=\\sigma(-1)\\approx0.269<0.5$, so class 0.",
+       "ar": "للنقطة $(2,2)$: $z=-4+2+1=-1$ و$p=\\sigma(-1)\\approx0.269<0.5$ فالفئة 0."
+      },
+      {
+       "en": "Boundary: $z=0$, that is $x_1+0.5x_2=4$. It crosses the axes at $(4,0)$ and $(0,8)$.",
+       "ar": "الحد: $z=0$ أي $x_1+0.5x_2=4$. ويقطع المحورين عند $(4,0)$ و$(0,8)$."
+      }
+     ],
+     "ans": {
+      "en": "$(3,4)$ is class 1 with $p\\approx0.731$; $(2,2)$ is class 0 with $p\\approx0.269$; boundary $x_1+0.5x_2=4$.",
+      "ar": "$(3,4)$ من الفئة 1 باحتمال $0.731$؛ و$(2,2)$ من الفئة 0 باحتمال $0.269$؛ والحد $x_1+0.5x_2=4$."
+     }
+    },
+    {
+     "q": {
+      "en": "Three samples have true labels and predicted probabilities of class 1: $(y=1,p=0.9)$, $(y=1,p=0.1)$, $(y=0,p=0.2)$. Compute the average cross-entropy.",
+      "ar": "ثلاث عيّنات أوسامها الحقيقية واحتمالات الفئة 1 المتنبأ بها: $(y=1,p=0.9)$ و$(y=1,p=0.1)$ و$(y=0,p=0.2)$. احسب متوسط الإنتروبيا المتقاطعة."
+     },
+     "steps": [
+      {
+       "en": "Sample 1: $y=1$, loss $=-\\ln0.9=0.105$.",
+       "ar": "العيّنة 1: $y=1$ والخسارة $=-\\ln0.9=0.105$."
+      },
+      {
+       "en": "Sample 2: $y=1$, loss $=-\\ln0.1=2.303$. A confident mistake costs a lot.",
+       "ar": "العيّنة 2: $y=1$ والخسارة $=-\\ln0.1=2.303$. الخطأ الواثق مكلف جدًا."
+      },
+      {
+       "en": "Sample 3: $y=0$, loss $=-\\ln(1-0.2)=-\\ln0.8=0.223$.",
+       "ar": "العيّنة 3: $y=0$ والخسارة $=-\\ln(1-0.2)=-\\ln0.8=0.223$."
+      },
+      {
+       "en": "Average $=(0.105+2.303+0.223)/3=2.631/3\\approx0.877$.",
+       "ar": "المتوسط $=(0.105+2.303+0.223)/3=2.631/3\\approx0.877$."
+      }
+     ],
+     "ans": {
+      "en": "Average cross-entropy $\\approx0.877$; sample 2 contributes most of it.",
+      "ar": "متوسط الإنتروبيا المتقاطعة $\\approx0.877$؛ والعيّنة 2 تسهم بمعظمها."
+     }
+    },
+    {
+     "q": {
+      "en": "One gradient step. A sample has inputs $(1,2)$ where the first 1 multiplies the bias, label $y=1$, and the model predicts $p=0.1$. With $\\alpha=0.5$, how do the weights $(b,w_1)$ change?",
+      "ar": "خطوة انحدار تدريجي واحدة. لعيّنة مدخلاتها $(1,2)$ حيث الرقم الأول 1 يضرب الانحياز $b$، ووسمها $y=1$، ويتنبأ النموذج بـ $p=0.1$. بمعدل $\\alpha=0.5$ كيف تتغير الأوزان $(b,w_1)$؟"
+     },
+     "steps": [
+      {
+       "en": "Error $p-y=0.1-1=-0.9$.",
+       "ar": "الخطأ $p-y=0.1-1=-0.9$."
+      },
+      {
+       "en": "Gradient $=(p-y)\\times\\text{input}=(-0.9)(1,2)=(-0.9,\\,-1.8)$.",
+       "ar": "المشتقة $=(p-y)\\times\\text{المدخل}=(-0.9)(1,2)=(-0.9,\\,-1.8)$."
+      },
+      {
+       "en": "Update: $\\Delta=-\\alpha\\times\\text{gradient}=-0.5\\times(-0.9,-1.8)=(+0.45,\\,+0.9)$.",
+       "ar": "التحديث: $\\Delta=-\\alpha\\times\\text{المشتقة}=-0.5\\times(-0.9,-1.8)=(+0.45,\\,+0.9)$."
+      },
+      {
+       "en": "Both weights rise, so $z$ rises and $p$ moves up toward the correct label 1.",
+       "ar": "يرتفع الوزنان فيرتفع $z$ ويتحرك $p$ صعودًا نحو الوسم الصحيح 1."
+      }
+     ],
+     "ans": {
+      "en": "$b$ increases by $0.45$ and $w_1$ increases by $0.9$.",
+      "ar": "يزيد $b$ بمقدار $0.45$ ويزيد $w_1$ بمقدار $0.9$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "If the model outputs $p=0.7$ it is right 70% of the time, so the class is 0.7.",
+      "ar": "إذا أخرج النموذج $p=0.7$ فهو يصيب بنسبة 70% والفئة هي 0.7."
+     },
+     "cause": {
+      "en": "Mixing the probability with the class label.",
+      "ar": "الخلط بين الاحتمال ووسم الفئة."
+     },
+     "right": {
+      "en": "$p$ is the estimated probability of class 1; the class is 1 only after applying a threshold (0.5 by default). The threshold can be changed to suit the cost of errors.",
+      "ar": "$p$ تقدير احتمال الفئة 1؛ وتصبح الفئة 1 فقط بعد تطبيق حد (0.5 افتراضيًا). ويمكن تغيير الحد بحسب كلفة الأخطاء."
+     }
+    },
+    {
+     "wrong": {
+      "en": "For a true label 1 and prediction 0.1 the loss is just the gap 0.9.",
+      "ar": "لوسم حقيقي 1 وتنبؤ 0.1 تكون الخسارة هي الفرق 0.9 فقط."
+     },
+     "cause": {
+      "en": "Using squared or absolute gap instead of the log.",
+      "ar": "استعمال فرق المربعات أو القيمة المطلقة بدل اللوغاريتم."
+     },
+     "right": {
+      "en": "Cross-entropy gives $-\\ln0.1=2.30$. Log loss grows without limit as the prediction approaches the wrong extreme.",
+      "ar": "تعطي الإنتروبيا المتقاطعة $-\\ln0.1=2.30$. وتنمو خسارة اللوغاريتم بلا حد كلما اقترب التنبؤ من الطرف الخاطئ."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Use ordinary linear regression on 0/1 labels for classification.",
+      "ar": "استعمل الانحدار الخطي العادي على وسوم 0/1 للتصنيف."
+     },
+     "cause": {
+      "en": "It seems simpler to reuse a method already known.",
+      "ar": "يبدو أبسط أن نعيد استعمال طريقة معروفة."
+     },
+     "right": {
+      "en": "A line gives values below 0 or above 1 and is pulled by far points. The sigmoid keeps outputs in $(0,1)$ and cross-entropy fits the task.",
+      "ar": "الخط يعطي قيمًا أقل من 0 أو أكبر من 1 وتجذبه النقاط البعيدة. أما السيجمويد فيبقي المخرجات في $(0,1)$ والإنتروبيا المتقاطعة تناسب المهمة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "k-nearest neighbours and naive Bayes",
+    "ar": "الجيران الأقرب وبايز الساذج (k-NN and naive Bayes)"
+   },
+   "idea": [
+    {
+     "en": "You move to a new city and want to choose a restaurant. You ask the three neighbours who live nearest to you, and you go where most of them recommend. That is k-nearest neighbours. Now a different picture: a doctor sees three symptoms. She asks, for each symptom, how common it is among sick people compared with healthy people, and combines the three answers as if each symptom spoke on its own. That is naive Bayes.",
+     "ar": "انتقلت إلى مدينة جديدة وتريد اختيار مطعم. تسأل الجيران الثلاثة الأقرب إليك وتذهب حيث يوصي أغلبهم. هذه هي طريقة الجيران الأقرب (k-nearest neighbours). وصورة أخرى: طبيبة ترى ثلاثة أعراض فتسأل عن كل عرض: ما مدى شيوعه عند المرضى مقارنة بالأصحاء؟ ثم تجمع الأجوبة الثلاثة كأن كل عرض يتكلم وحده. هذا هو بايز الساذج (naive Bayes)."
+    },
+    {
+     "en": "k-NN stores the data and does no training (a lazy learner). To classify a query it finds the $k$ closest samples and takes a majority vote (for regression, their average). Naive Bayes uses Bayes' theorem: the chance of a class given the clues is proportional to the class prior times the chance of each clue within that class. It is called naive because it assumes the clues are independent inside each class. The analogies stop in two places: in many dimensions the nearest neighbours may not be near at all, and real clues are often related, yet naive Bayes still works well, especially for text.",
+     "ar": "تخزّن k-NN البيانات ولا تتدرب (متعلّم كسول lazy learner). ولتصنيف استعلام تجد أقرب $k$ عيّنة وتأخذ تصويت الأغلبية (وفي الانحدار تأخذ متوسطها). أما بايز الساذج فيستعمل مبرهنة بايز: احتمال الفئة بعد معرفة القرائن يتناسب مع الاحتمال المسبق للفئة مضروبًا في احتمال كل قرينة داخل تلك الفئة. وسُمّي ساذجًا لأنه يفترض أن القرائن مستقلة داخل كل فئة. ويتوقف التشبيهان عند أمرين: في الأبعاد الكثيرة قد لا يكون الجيران الأقرب قريبين فعلًا، والقرائن الحقيقية غالبًا مترابطة، ومع ذلك يعمل بايز الساذج جيدًا خصوصًا مع النصوص."
+    }
+   ],
+   "rule": [
+    {
+     "en": "k-NN. Euclidean distance $d(x,q)=\\sqrt{\\sum_i(x_i-q_i)^2}$ (Manhattan uses $\\sum|x_i-q_i|$). Steps: compute the distance from the query to every sample, sort, take the $k$ nearest, vote. $k$ is a hyperparameter: $k=1$ has zero training error but is very sensitive to noise (high variance); a large $k$ smooths the boundary (high bias); $k=n$ always predicts the majority class. Use an odd $k$ for two classes to avoid ties, choose $k$ by validation, and scale the features first because the distance is dominated by features with big numbers. Prediction is slow for large data and the method suffers when there are many features (the curse of dimensionality).",
+     "ar": "k-NN. المسافة الإقليدية $d(x,q)=\\sqrt{\\sum_i(x_i-q_i)^2}$ (ومسافة مانهاتن $\\sum|x_i-q_i|$). الخطوات: احسب المسافة من الاستعلام إلى كل عيّنة، ورتّب، وخذ أقرب $k$، ثم صوّت. و$k$ معامل فائق: $k=1$ خطأ تدريبه صفر لكنه شديد الحساسية للضوضاء (تباين عالٍ)؛ و$k$ الكبير يملّس الحد (انحياز عالٍ)؛ و$k=n$ يتنبأ دائمًا بفئة الأغلبية. نستعمل $k$ فرديًا لفئتين لتجنب التعادل، ونختاره بالتحقق، ونقيس الخصائص أولًا لأن المسافة تهيمن عليها الخصائص ذات الأرقام الكبيرة. والتنبؤ بطيء للبيانات الكبيرة وتتأثر الطريقة عند كثرة الخصائص (لعنة الأبعاد curse of dimensionality)."
+    },
+    {
+     "en": "Naive Bayes. $P(C\\mid x_1,\\dots,x_n)\\propto P(C)\\prod_iP(x_i\\mid C)$. Compute this product for each class, then normalise: $P(C_1\\mid x)=\\frac{a}{a+b}$ where $a,b$ are the two products. Estimate $P(C)$ and $P(x_i\\mid C)$ by counting in the training data. Zero-frequency problem: a word never seen in a class would give a product of 0, so use Laplace smoothing; for a yes/no feature $P(x_i\\mid C)=\\frac{\\text{count}+1}{N_C+2}$ (for word counts, add 1 to the numerator and the vocabulary size to the denominator). Naive Bayes is fast, needs little data and gives a good first baseline. Code:\nfrom sklearn.neighbors import KNeighborsClassifier\nknn = KNeighborsClassifier(n_neighbors=3).fit(X_train, y_train)",
+     "ar": "بايز الساذج. $P(C\\mid x_1,\\dots,x_n)\\propto P(C)\\prod_iP(x_i\\mid C)$. نحسب هذا الجداء لكل فئة ثم نطبّع: $P(C_1\\mid x)=\\frac{a}{a+b}$ حيث $a,b$ جداءا الفئتين. ونقدّر $P(C)$ و$P(x_i\\mid C)$ بالعدّ في بيانات التدريب. مشكلة التكرار الصفري: كلمة لم تُرَ أبدًا في فئة تعطي جداء 0، فنستعمل تمليس لابلاس (Laplace smoothing)؛ وللخاصية نعم/لا $P(x_i\\mid C)=\\frac{\\text{العدد}+1}{N_C+2}$ (وفي عدّ الكلمات نضيف 1 إلى البسط وحجم المفردات إلى المقام). وبايز الساذج سريع ويحتاج بيانات قليلة ويصلح خط أساس جيدًا. الشيفرة:\nfrom sklearn.neighbors import KNeighborsClassifier\nknn = KNeighborsClassifier(n_neighbors=3).fit(X_train, y_train)"
+    }
+   ],
+   "why": [
+    {
+     "en": "You can classify a new point by hand with k-NN, see how $k$ changes the answer, and compute a naive Bayes posterior from counts.",
+     "ar": "تستطيع تصنيف نقطة جديدة يدويًا بـ k-NN، وملاحظة كيف يغيّر $k$ الجواب، وحساب احتمال بايز اللاحق من العدّ."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Training points: A(1,1) red, B(2,1) red, C(4,4) blue, D(5,4) blue, E(3,3) blue. Classify the query $q=(2,2.5)$ with $k=1$ and with $k=3$.",
+      "ar": "نقاط التدريب: A(1,1) أحمر، B(2,1) أحمر، C(4,4) أزرق، D(5,4) أزرق، E(3,3) أزرق. صنّف الاستعلام $q=(2,2.5)$ بـ $k=1$ وبـ $k=3$."
+     },
+     "steps": [
+      {
+       "en": "$d(A)=\\sqrt{1+2.25}=1.803$; $d(B)=\\sqrt{0+2.25}=1.5$; $d(C)=\\sqrt{4+2.25}=2.5$.",
+       "ar": "$d(A)=\\sqrt{1+2.25}=1.803$؛ $d(B)=\\sqrt{0+2.25}=1.5$؛ $d(C)=\\sqrt{4+2.25}=2.5$."
+      },
+      {
+       "en": "$d(D)=\\sqrt{9+2.25}=3.354$; $d(E)=\\sqrt{1+0.25}=1.118$.",
+       "ar": "$d(D)=\\sqrt{9+2.25}=3.354$؛ $d(E)=\\sqrt{1+0.25}=1.118$."
+      },
+      {
+       "en": "Sorted: E (1.118, blue), B (1.5, red), A (1.803, red), C (2.5, blue), D (3.354, blue).",
+       "ar": "الترتيب: E (1.118، أزرق) ثم B (1.5، أحمر) ثم A (1.803، أحمر) ثم C (2.5، أزرق) ثم D (3.354، أزرق)."
+      },
+      {
+       "en": "$k=1$: nearest is E, so blue. $k=3$: E, B, A give blue, red, red, so red wins 2 to 1.",
+       "ar": "$k=1$: الأقرب E فالنتيجة أزرق. $k=3$: E وB وA أزرق وأحمر وأحمر فيفوز الأحمر 2 مقابل 1."
+      }
+     ],
+     "ans": {
+      "en": "$k=1$ gives blue and $k=3$ gives red. The answer depends on $k$, so choose $k$ by validation.",
+      "ar": "$k=1$ يعطي أزرق و$k=3$ يعطي أحمر. فالجواب يتوقف على $k$، لذلك نختاره بالتحقق."
+     }
+    },
+    {
+     "q": {
+      "en": "Of 10 training emails, 4 are spam and 6 are not. The word 'free' appears in 3 of the 4 spam and 1 of the 6 non-spam. The word 'offer' appears in 2 of the 4 spam and 1 of the 6 non-spam. What is $P(\\text{spam}\\mid\\text{free, offer})$ for an email containing both?",
+      "ar": "من 10 رسائل تدريب، 4 مزعجة و6 غير مزعجة. الكلمة free ترد في 3 من الأربع المزعجة وفي 1 من الست غير المزعجة. والكلمة offer ترد في 2 من الأربع المزعجة وفي 1 من الست غير المزعجة. ما $P(\\text{spam}\\mid\\text{free, offer})$ لرسالة فيها الكلمتان؟"
+     },
+     "steps": [
+      {
+       "en": "Priors: $P(\\text{spam})=4/10=0.4$, $P(\\text{ham})=0.6$.",
+       "ar": "الاحتمالان المسبقان: $P(\\text{spam})=4/10=0.4$ و$P(\\text{ham})=0.6$."
+      },
+      {
+       "en": "Spam score: $a=0.4\\times\\frac34\\times\\frac24=0.4\\times0.75\\times0.5=0.15$.",
+       "ar": "درجة الفئة المزعجة: $a=0.4\\times\\frac34\\times\\frac24=0.4\\times0.75\\times0.5=0.15$."
+      },
+      {
+       "en": "Ham score: $b=0.6\\times\\frac16\\times\\frac16=0.6/36\\approx0.0167$.",
+       "ar": "درجة الفئة غير المزعجة: $b=0.6\\times\\frac16\\times\\frac16=0.6/36\\approx0.0167$."
+      },
+      {
+       "en": "Normalise: $P(\\text{spam}\\mid x)=\\frac{0.15}{0.15+0.0167}=0.90$.",
+       "ar": "التطبيع: $P(\\text{spam}\\mid x)=\\frac{0.15}{0.15+0.0167}=0.90$."
+      }
+     ],
+     "ans": {
+      "en": "$P(\\text{spam}\\mid\\text{free, offer})=0.90$, so classify as spam.",
+      "ar": "$P(\\text{spam}\\mid\\text{free, offer})=0.90$ فتُصنَّف الرسالة بريدًا مزعجًا."
+     }
+    },
+    {
+     "q": {
+      "en": "The word 'prize' appears in 0 of the 4 spam emails and in 0 of the 6 non-spam emails. Estimate $P(\\text{prize}\\mid\\text{spam})$ and $P(\\text{prize}\\mid\\text{ham})$ with Laplace smoothing, and say why smoothing is needed.",
+      "ar": "الكلمة prize لا ترد في أي من الرسائل الأربع المزعجة ولا في أي من الست غير المزعجة. قدّر $P(\\text{prize}\\mid\\text{spam})$ و$P(\\text{prize}\\mid\\text{ham})$ بتمليس لابلاس، وبيّن لماذا نحتاج التمليس."
+     },
+     "steps": [
+      {
+       "en": "Without smoothing both estimates are $0/4=0$ and $0/6=0$.",
+       "ar": "بدون تمليس يكون التقديران $0/4=0$ و$0/6=0$."
+      },
+      {
+       "en": "Then any email with 'prize' gets a product of 0 for both classes, and we cannot compare them.",
+       "ar": "فتحصل أي رسالة فيها prize على جداء 0 للفئتين ولا نستطيع المقارنة."
+      },
+      {
+       "en": "With smoothing: spam $\\frac{0+1}{4+2}=\\frac16\\approx0.167$; ham $\\frac{0+1}{6+2}=\\frac18=0.125$.",
+       "ar": "مع التمليس: للمزعجة $\\frac{0+1}{4+2}=\\frac16\\approx0.167$؛ وللعادية $\\frac{0+1}{6+2}=\\frac18=0.125$."
+      },
+      {
+       "en": "Now a single unseen word no longer wipes out the evidence of all the other words.",
+       "ar": "فلم تعد كلمة واحدة غير مرئية تمحو دليل كل الكلمات الأخرى."
+      }
+     ],
+     "ans": {
+      "en": "$P(\\text{prize}\\mid\\text{spam})=1/6$ and $P(\\text{prize}\\mid\\text{ham})=1/8$; smoothing avoids zero products.",
+      "ar": "$P(\\text{prize}\\mid\\text{spam})=1/6$ و$P(\\text{prize}\\mid\\text{ham})=1/8$؛ والتمليس يتفادى الجداءات الصفرية."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Use k-NN directly on age (20 to 60) and salary (3000 to 30000).",
+      "ar": "أستعمل k-NN مباشرة على العمر (20 إلى 60) والراتب (3000 إلى 30000)."
+     },
+     "cause": {
+      "en": "Forgetting that distance adds up raw numbers.",
+      "ar": "نسيان أن المسافة تجمع الأرقام الخام."
+     },
+     "right": {
+      "en": "The salary differences are thousands of times larger, so age is ignored. Scale both features first.",
+      "ar": "فروق الراتب أكبر بآلاف المرات فيُهمَل العمر. نقيس الخاصيتين أولًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "$k=1$ is the best because it makes no mistakes on the training data.",
+      "ar": "$k=1$ هو الأفضل لأنه لا يخطئ في بيانات التدريب."
+     },
+     "cause": {
+      "en": "Judging by training accuracy.",
+      "ar": "الحكم بدقة التدريب."
+     },
+     "right": {
+      "en": "With $k=1$ each training point is its own nearest neighbour, so training error is 0, but the model memorises noise. Compare values of $k$ on validation data.",
+      "ar": "عند $k=1$ تكون كل نقطة تدريب أقرب جار لنفسها فيكون خطأ التدريب 0 لكن النموذج يحفظ الضوضاء. نقارن قيم $k$ على بيانات التحقق."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Naive Bayes is useless unless the features are really independent.",
+      "ar": "بايز الساذج عديم النفع ما لم تكن الخصائص مستقلة فعلًا."
+     },
+     "cause": {
+      "en": "Taking the assumption as a requirement.",
+      "ar": "أخذ الافتراض على أنه شرط."
+     },
+     "right": {
+      "en": "The assumption is wrong in practice but the ranking of classes is often still right, so the model works well, although its probabilities may be too extreme.",
+      "ar": "الافتراض خاطئ عمليًا لكن ترتيب الفئات يبقى صحيحًا غالبًا فيعمل النموذج جيدًا، وإن كانت احتمالاته قد تكون متطرفة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Decision trees and random forests",
+    "ar": "أشجار القرار والغابات العشوائية (Decision trees and random forests)"
+   },
+   "idea": [
+    {
+     "en": "Think of the game of twenty questions. To find the animal you are thinking of, a good player first asks the question that cuts the possibilities most evenly, such as 'Is it a mammal?', and not 'Is it a zebra?'. The sequence of yes/no questions is a flow chart: start at the top, follow the answers, and reach a final guess.",
+     "ar": "فكّر في لعبة العشرين سؤالًا. لمعرفة الحيوان الذي في ذهنك يسأل اللاعب الجيد أولًا السؤال الذي يقسم الاحتمالات بأكثر توازن مثل: هل هو ثديي؟ وليس: هل هو حمار وحشي؟ وتسلسل أسئلة نعم/لا هو مخطط انسيابي: تبدأ من الأعلى وتتبع الإجابات وتصل إلى تخمين نهائي."
+    },
+    {
+     "en": "A decision tree is that flow chart learned from data: each internal node tests one feature, each branch is an outcome, each leaf gives a prediction. The algorithm is greedy: at every node it picks the question whose answers make the groups purest, and purity is measured by entropy or Gini impurity. A single deep tree memorises the data, so a random forest asks many different trees and takes a vote, like consulting many independent experts. The analogy stops at the questions: a tree can only cut the space with straight lines parallel to the axes, and small data changes can change a single tree a lot.",
+     "ar": "شجرة القرار (decision tree) هي هذا المخطط الانسيابي متعلَّمًا من البيانات: كل عقدة داخلية تختبر خاصية، وكل فرع نتيجة، وكل ورقة تعطي تنبؤًا. والخوارزمية جشعة (greedy): في كل عقدة تختار السؤال الذي تجعل إجاباته المجموعات أنقى، وتُقاس النقاوة بالإنتروبيا (entropy) أو شوائب جيني (Gini impurity). والشجرة العميقة الواحدة تحفظ البيانات، لذلك تسأل الغابة العشوائية (random forest) أشجارًا كثيرة مختلفة وتأخذ التصويت، كمن يستشير خبراء مستقلين كثيرين. ويتوقف التشبيه عند الأسئلة: الشجرة تقطع الفضاء بخطوط مستقيمة موازية للمحاور فقط، وتغيّر بسيط في البيانات قد يغيّر الشجرة الواحدة كثيرًا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Impurity of a node with class proportions $p_k$: entropy $H=-\\sum_kp_k\\log_2p_k$ (0 for a pure node, 1 for a 50/50 two-class node) and Gini $G=1-\\sum_kp_k^2$ (0 for pure, 0.5 for 50/50). Information gain of a split: $IG=H(\\text{parent})-\\sum_j\\frac{n_j}{n}H(\\text{child}_j)$; for Gini use the decrease in $G$ in the same way. Algorithm (ID3, C4.5, CART): at each node try the possible splits (for a numeric feature the thresholds between sorted values), choose the one with the largest gain, recurse, and stop when a node is pure, the maximum depth is reached or a node is too small. A leaf predicts the majority class (for a regression tree, the mean of its samples).",
+     "ar": "نقاوة عقدة نسب فئاتها $p_k$: الإنتروبيا $H=-\\sum_kp_k\\log_2p_k$ (صفر للعقدة النقية و1 لعقدة 50/50 بفئتين) وجيني $G=1-\\sum_kp_k^2$ (صفر للنقية و0.5 عند 50/50). والكسب المعلوماتي (information gain) لانقسام: $IG=H(\\text{الأب})-\\sum_j\\frac{n_j}{n}H(\\text{الابن}_j)$؛ وفي جيني نستعمل النقص في $G$ بالطريقة نفسها. الخوارزمية (ID3 وC4.5 وCART): في كل عقدة جرّب الانقسامات الممكنة (وفي الخاصية الرقمية العتبات بين القيم المرتبة) واختر الأكبر كسبًا، ثم كرر، وتوقف عندما تكون العقدة نقية أو يُبلغ أقصى عمق أو تكون العقدة صغيرة جدًا. وتتنبأ الورقة بفئة الأغلبية (وفي شجرة الانحدار بمتوسط عيّناتها)."
+    },
+    {
+     "en": "Overfitting control: limit max_depth, set a minimum samples per leaf, or prune the tree. Random forest = bagging + random features. Bagging: build each tree on a bootstrap sample (draw $n$ samples with replacement); about $63.2\\%$ of distinct samples enter each bag and the rest are out-of-bag (OOB) and give a free validation estimate. At each split only a random subset of features (often $\\sqrt p$ for classification) is considered, which makes the trees differ. Prediction: majority vote (average for regression). The forest has lower variance than one tree, rarely needs scaling, and gives feature importances, but it is less easy to read. Boosting (for example AdaBoost and gradient boosting) is a different idea: it builds trees one after another, each correcting the errors of the earlier ones; it mainly lowers bias and can overfit if run too long. Code:\nfrom sklearn.ensemble import RandomForestClassifier\nrf = RandomForestClassifier(n_estimators=100, random_state=0)\nrf.fit(X_train, y_train)",
+     "ar": "ضبط فرط التخصيص: حدّد أقصى عمق، وأقل عدد عيّنات في الورقة، أو قصّ الشجرة (pruning). الغابة العشوائية = التجميع (bagging) + خصائص عشوائية. التجميع: نبني كل شجرة على عيّنة بوتستراب (bootstrap) أي نسحب $n$ عيّنة مع الإرجاع؛ فيدخل نحو $63.2\\%$ من العيّنات المختلفة في كل حقيبة والباقي خارج الحقيبة (OOB) ويعطي تقدير تحقق مجانيًا. وفي كل انقسام تُنظر مجموعة جزئية عشوائية من الخصائص فقط (غالبًا $\\sqrt p$ في التصنيف) فتختلف الأشجار. التنبؤ: تصويت الأغلبية (والمتوسط في الانحدار). وللغابة تباين أقل من شجرة واحدة، ونادرًا ما تحتاج قياسًا، وتعطي أهمية الخصائص، لكنها أصعب قراءة. أما التعزيز (boosting) مثل AdaBoost والتعزيز التدرجي (gradient boosting) ففكرة مختلفة: يبني الأشجار واحدة بعد أخرى تصحح كل منها أخطاء السابقة؛ وهو يخفض الانحياز أساسًا وقد يفرط في التخصيص إن طال تشغيله. الشيفرة:\nfrom sklearn.ensemble import RandomForestClassifier\nrf = RandomForestClassifier(n_estimators=100, random_state=0)\nrf.fit(X_train, y_train)"
+    }
+   ],
+   "why": [
+    {
+     "en": "You can compute entropy, Gini and information gain by hand to choose the best split, and explain why a forest generalises better than one tree.",
+     "ar": "تستطيع حساب الإنتروبيا وجيني والكسب المعلوماتي يدويًا لاختيار أفضل انقسام، وتفسير لماذا تعمّم الغابة أفضل من شجرة واحدة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Fourteen days: 9 'play' and 5 'no play'. Splitting on Outlook gives Sunny (2 play, 3 no), Overcast (4 play, 0 no), Rain (3 play, 2 no). Compute the entropy of the parent and the information gain of the split.",
+      "ar": "أربعة عشر يومًا: 9 'لعب' و5 'لا لعب'. الانقسام على الطقس يعطي مشمس (2 لعب و3 لا) وغائم (4 لعب و0 لا) وماطر (3 لعب و2 لا). احسب إنتروبيا الأب والكسب المعلوماتي للانقسام."
+     },
+     "steps": [
+      {
+       "en": "Parent: $H=-\\frac9{14}\\log_2\\frac9{14}-\\frac5{14}\\log_2\\frac5{14}=0.940$.",
+       "ar": "الأب: $H=-\\frac9{14}\\log_2\\frac9{14}-\\frac5{14}\\log_2\\frac5{14}=0.940$."
+      },
+      {
+       "en": "Sunny: $H(2/5,3/5)=0.971$. Rain: $H(3/5,2/5)=0.971$. Overcast is pure: $H=0$.",
+       "ar": "المشمس: $H(2/5,3/5)=0.971$. الماطر: $H(3/5,2/5)=0.971$. الغائم نقي: $H=0$."
+      },
+      {
+       "en": "Weighted children: $\\frac5{14}(0.971)+\\frac4{14}(0)+\\frac5{14}(0.971)=0.694$.",
+       "ar": "متوسط الأبناء الموزون: $\\frac5{14}(0.971)+\\frac4{14}(0)+\\frac5{14}(0.971)=0.694$."
+      },
+      {
+       "en": "$IG=0.940-0.694=0.247$ bits.",
+       "ar": "$IG=0.940-0.694=0.247$ بت."
+      }
+     ],
+     "ans": {
+      "en": "Parent entropy $0.940$; information gain of Outlook $\\approx0.247$.",
+      "ar": "إنتروبيا الأب $0.940$؛ والكسب المعلوماتي للطقس $\\approx0.247$."
+     }
+    },
+    {
+     "q": {
+      "en": "Same data, using Gini impurity. Find the Gini of the parent and the Gini decrease of the Outlook split.",
+      "ar": "البيانات نفسها بشوائب جيني. أوجد جيني للأب والنقص في جيني للانقسام على الطقس."
+     },
+     "steps": [
+      {
+       "en": "Parent: $G=1-(9/14)^2-(5/14)^2=1-0.4133-0.1276=0.459$.",
+       "ar": "الأب: $G=1-(9/14)^2-(5/14)^2=1-0.4133-0.1276=0.459$."
+      },
+      {
+       "en": "Sunny: $G=1-0.4^2-0.6^2=0.48$. Rain: also $0.48$. Overcast: $G=0$.",
+       "ar": "المشمس: $G=1-0.4^2-0.6^2=0.48$. الماطر: $0.48$ أيضًا. الغائم: $G=0$."
+      },
+      {
+       "en": "Weighted: $\\frac5{14}(0.48)+0+\\frac5{14}(0.48)=0.343$.",
+       "ar": "الموزون: $\\frac5{14}(0.48)+0+\\frac5{14}(0.48)=0.343$."
+      },
+      {
+       "en": "Decrease $=0.459-0.343=0.116$.",
+       "ar": "النقص $=0.459-0.343=0.116$."
+      }
+     ],
+     "ans": {
+      "en": "Gini of the parent $0.459$; Gini decrease $\\approx0.116$. Entropy and Gini usually pick the same split.",
+      "ar": "جيني للأب $0.459$؛ والنقص في جيني $\\approx0.116$. وغالبًا تختار الإنتروبيا وجيني الانقسام نفسه."
+     }
+    },
+    {
+     "q": {
+      "en": "A dataset has $n=10$ samples. (a) What is the chance that one particular sample is not chosen in a bootstrap sample of 10 draws? (b) What does this say about out-of-bag samples? (c) What is the limit when $n$ is very large?",
+      "ar": "مجموعة بيانات فيها $n=10$ عيّنات. (أ) ما احتمال ألّا تُختار عيّنة معينة في عيّنة بوتستراب من 10 سحبات؟ (ب) ماذا يقول ذلك عن العيّنات خارج الحقيبة؟ (ج) ما النهاية عندما يكبر $n$ جدًا؟"
+     },
+     "steps": [
+      {
+       "en": "(a) In one draw the sample is missed with probability $1-\\frac1{10}=0.9$.",
+       "ar": "(أ) في سحبة واحدة يُفوَّت العنصر باحتمال $1-\\frac1{10}=0.9$."
+      },
+      {
+       "en": "The 10 draws are independent, so it is missed in all of them with probability $0.9^{10}=0.349$.",
+       "ar": "السحبات العشر مستقلة فيُفوَّت في جميعها باحتمال $0.9^{10}=0.349$."
+      },
+      {
+       "en": "(b) About 35% of the samples are out-of-bag for each tree, and about 65% are in the bag.",
+       "ar": "(ب) نحو 35% من العيّنات خارج الحقيبة لكل شجرة ونحو 65% داخلها."
+      },
+      {
+       "en": "(c) $\\left(1-\\frac1n\\right)^n\\to e^{-1}\\approx0.368$, so about 63.2% of distinct samples are in each bag.",
+       "ar": "(ج) $\\left(1-\\frac1n\\right)^n\\to e^{-1}\\approx0.368$ فيدخل نحو 63.2% من العيّنات المختلفة في كل حقيبة."
+      }
+     ],
+     "ans": {
+      "en": "(a) $0.349$; (b) about 35% are OOB; (c) $e^{-1}\\approx0.368$, so 63.2% are in the bag.",
+      "ar": "(أ) $0.349$؛ (ب) نحو 35% خارج الحقيبة؛ (ج) $e^{-1}\\approx0.368$ أي 63.2% داخل الحقيبة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A deeper tree is always a better tree.",
+      "ar": "الشجرة الأعمق أفضل دائمًا."
+     },
+     "cause": {
+      "en": "Looking only at training accuracy, which rises with depth.",
+      "ar": "النظر إلى دقة التدريب فقط وهي ترتفع مع العمق."
+     },
+     "right": {
+      "en": "A tree grown until every leaf is pure memorises noise. Limit depth or prune, and choose the size by validation.",
+      "ar": "الشجرة التي تنمو حتى تصير كل ورقة نقية تحفظ الضوضاء. نحدّ العمق أو نقصّ الشجرة ونختار الحجم بالتحقق."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Choose the split whose children have the highest entropy.",
+      "ar": "أختار الانقسام الذي أبناؤه أعلى إنتروبيا."
+     },
+     "cause": {
+      "en": "Mixing up impurity with gain.",
+      "ar": "الخلط بين الشوائب والكسب."
+     },
+     "right": {
+      "en": "Low child impurity is good. We choose the split with the largest information gain, that is, the largest drop from the parent's entropy.",
+      "ar": "شوائب الأبناء المنخفضة جيدة. ونختار الانقسام ذا أكبر كسب معلوماتي أي أكبر هبوط عن إنتروبيا الأب."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A random forest is the same tree repeated many times.",
+      "ar": "الغابة العشوائية هي الشجرة نفسها مكررة مرات كثيرة."
+     },
+     "cause": {
+      "en": "Not noticing the two sources of randomness.",
+      "ar": "عدم ملاحظة مصدري العشوائية."
+     },
+     "right": {
+      "en": "Each tree sees a different bootstrap sample and a random subset of features at each split, so the trees differ, and voting removes much of their individual errors.",
+      "ar": "كل شجرة ترى عيّنة بوتستراب مختلفة ومجموعة خصائص عشوائية في كل انقسام، فتختلف الأشجار، ويزيل التصويت جزءًا كبيرًا من أخطائها الفردية."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Support vector machines: margin and kernels",
+    "ar": "آلات المتجهات الداعمة: الهامش والنواة (Support vector machines)"
+   },
+   "idea": [
+    {
+     "en": "Two groups of houses stand on either side of an empty field. You must build a road that separates them. Any road between them works, but the best road is the widest one, so it is far from both groups and does not pass close to one side. Only the houses at the edge of the road decide where the road can go; the houses far away could move and nothing would change.",
+     "ar": "مجموعتان من البيوت على جانبي حقل فارغ، وعليك أن تبني طريقًا يفصل بينهما. أي طريق بينهما يصلح، لكن أفضل طريق هو الأعرض، فيبعد عن المجموعتين ولا يمر قريبًا من جانب واحد. والبيوت الواقعة عند حافة الطريق وحدها هي التي تحدد أين يمكن أن يمر؛ أما البيوت البعيدة فلو تحركت لم يتغير شيء."
+    },
+    {
+     "en": "The road centre line is the hyperplane $w\\cdot x+b=0$, the width of the road is the margin, and the houses on its edges are the support vectors. A support vector machine (SVM) chooses the line with the largest margin. When the groups cannot be separated by a straight line, a kernel lets the machine behave as if the points were moved into a higher dimension where a flat cut does work. The analogy stops at real data: classes usually overlap, so we allow some points inside or across the road and pay a price for them.",
+     "ar": "خط منتصف الطريق هو المستوي الفاصل $w\\cdot x+b=0$، وعرض الطريق هو الهامش (margin)، والبيوت على حافتيه هي المتجهات الداعمة (support vectors). وآلة المتجهات الداعمة (SVM) تختار الخط ذا أكبر هامش. وعندما لا يمكن فصل المجموعتين بخط مستقيم تتيح النواة (kernel) للآلة أن تتصرف كأن النقاط نُقلت إلى بُعد أعلى يصلح فيه القطع المستوي. ويتوقف التشبيه عند البيانات الحقيقية: الفئات غالبًا متداخلة، لذلك نسمح لبعض النقاط بالدخول في الطريق أو عبوره ونتحمل ثمنًا لها."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Classifier: predict $\\text{sign}(f(x))$ with $f(x)=w\\cdot x+b$, labels $y\\in\\{-1,+1\\}$. Hard margin (separable data): require $y_i(w\\cdot x_i+b)\\ge1$ for all points and minimise $\\frac12\\|w\\|^2$. The support vectors satisfy $y_i f(x_i)=1$ exactly. The margin width is $\\frac{2}{\\|w\\|}$, so minimising $\\|w\\|$ maximises the margin. The distance of a point from the boundary is $\\frac{|w\\cdot x+b|}{\\|w\\|}$. Only support vectors determine $w$ and $b$.",
+     "ar": "المصنِّف: نتنبأ بـ $\\text{sign}(f(x))$ حيث $f(x)=w\\cdot x+b$ والأوسمة $y\\in\\{-1,+1\\}$. الهامش الصلب (بيانات قابلة للفصل): نشترط $y_i(w\\cdot x_i+b)\\ge1$ لكل النقاط ونصغّر $\\frac12\\|w\\|^2$. والمتجهات الداعمة تحقق $y_i f(x_i)=1$ تمامًا. وعرض الهامش $\\frac{2}{\\|w\\|}$ فتصغير $\\|w\\|$ يكبّر الهامش. ومسافة نقطة عن الحد $\\frac{|w\\cdot x+b|}{\\|w\\|}$. والمتجهات الداعمة وحدها تحدد $w$ و$b$."
+    },
+    {
+     "en": "Soft margin: minimise $\\frac12\\|w\\|^2+C\\sum_i\\max(0,\\,1-y_if(x_i))$. The term $\\max(0,1-yf)$ is the hinge loss: 0 for a point on the correct side outside the margin, between 0 and 1 inside the margin, above 1 if misclassified. A large $C$ punishes errors strongly (narrow margin, risk of overfitting); a small $C$ allows more errors (wide margin, risk of underfitting). Kernel trick: replace $x\\cdot z$ by $K(x,z)=\\phi(x)\\cdot\\phi(z)$ without ever computing $\\phi$. Common kernels: linear $x\\cdot z$; polynomial $(x\\cdot z+1)^d$; RBF $\\exp(-\\gamma\\|x-z\\|^2)$, where a large $\\gamma$ gives a wiggly boundary that overfits. Scale the features first. SVM outputs a class, not a probability. Code:\nfrom sklearn.svm import SVC\nclf = SVC(kernel='rbf', C=1.0, gamma='scale').fit(X_train, y_train)",
+     "ar": "الهامش المرن (soft margin): نصغّر $\\frac12\\|w\\|^2+C\\sum_i\\max(0,\\,1-y_if(x_i))$. والحد $\\max(0,1-yf)$ هو خسارة المفصلة (hinge loss): صفر لنقطة في الجانب الصحيح خارج الهامش، وبين 0 و1 داخل الهامش، وأكبر من 1 إذا صُنّفت خطأً. و$C$ الكبير يعاقب الأخطاء بشدة (هامش ضيق وخطر فرط التخصيص)؛ و$C$ الصغير يسمح بأخطاء أكثر (هامش واسع وخطر نقص التخصيص). حيلة النواة (kernel trick): نستبدل $x\\cdot z$ بـ $K(x,z)=\\phi(x)\\cdot\\phi(z)$ دون حساب $\\phi$ أبدًا. نوى شائعة: الخطية $x\\cdot z$؛ وكثيرة الحدود $(x\\cdot z+1)^d$؛ وRBF وهي $\\exp(-\\gamma\\|x-z\\|^2)$ حيث $\\gamma$ الكبير يعطي حدًا متعرجًا يفرط في التخصيص. ونقيس الخصائص أولًا. وSVM يخرج فئة لا احتمالًا. الشيفرة:\nfrom sklearn.svm import SVC\nclf = SVC(kernel='rbf', C=1.0, gamma='scale').fit(X_train, y_train)"
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find a maximum-margin line for a tiny example, read the margin from $\\|w\\|$, and explain what $C$ and the kernel do.",
+     "ar": "تستطيع إيجاد خط أكبر هامش لمثال صغير، وقراءة الهامش من $\\|w\\|$، وتفسير ما يفعله $C$ والنواة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Two training points: $(3,3)$ with label $+1$ and $(1,1)$ with label $-1$. Both are support vectors. Find $w$ and $b$, the margin, and classify $(4,1)$.",
+      "ar": "نقطتا تدريب: $(3,3)$ بوسم $+1$ و$(1,1)$ بوسم $-1$ وكلتاهما متجه داعم. أوجد $w$ و$b$ والهامش وصنّف $(4,1)$."
+     },
+     "steps": [
+      {
+       "en": "By symmetry $w$ points from one point to the other, so $w=(a,a)$. The support vector equations: $6a+b=1$ and $2a+b=-1$.",
+       "ar": "بالتناظر يكون $w$ في اتجاه الخط الواصل بين النقطتين فـ $w=(a,a)$. ومعادلتا المتجهين الداعمين: $6a+b=1$ و$2a+b=-1$."
+      },
+      {
+       "en": "Subtract: $4a=2$, so $a=0.5$ and $b=1-3=-2$. So $w=(0.5,0.5)$, $b=-2$.",
+       "ar": "بالطرح: $4a=2$ فـ $a=0.5$ و$b=1-3=-2$. إذن $w=(0.5,0.5)$ و$b=-2$."
+      },
+      {
+       "en": "$\\|w\\|=\\sqrt{0.25+0.25}=0.7071$, margin $=\\frac{2}{0.7071}=2.828$, which equals the distance between the two points $\\sqrt{4+4}=2.828$.",
+       "ar": "$\\|w\\|=\\sqrt{0.25+0.25}=0.7071$ والهامش $=\\frac{2}{0.7071}=2.828$ وهو يساوي المسافة بين النقطتين $\\sqrt{4+4}=2.828$."
+      },
+      {
+       "en": "For $(4,1)$: $f=0.5(4)+0.5(1)-2=0.5>0$, so class $+1$, at distance $0.5/0.7071=0.707$ from the boundary.",
+       "ar": "للنقطة $(4,1)$: $f=0.5(4)+0.5(1)-2=0.5>0$ فالفئة $+1$ وتبعد $0.5/0.7071=0.707$ عن الحد."
+      }
+     ],
+     "ans": {
+      "en": "$w=(0.5,0.5)$, $b=-2$, margin $2.83$; $(4,1)$ is classified $+1$.",
+      "ar": "$w=(0.5,0.5)$ و$b=-2$ والهامش $2.83$؛ والنقطة $(4,1)$ تُصنَّف $+1$."
+     }
+    },
+    {
+     "q": {
+      "en": "In one dimension, class $+$ has $x=-1,0,1$ and class $-$ has $x=-3,3$. Show that no single threshold separates them, and find a mapping that does. Also compute an RBF kernel value with $\\gamma=0.5$ for $x=(1,2)$ and $z=(2,4)$.",
+      "ar": "في بُعد واحد: الفئة $+$ فيها $x=-1,0,1$ والفئة $-$ فيها $x=-3,3$. بيّن أنه لا توجد عتبة واحدة تفصلهما، وأوجد تحويلًا يفصلهما. واحسب أيضًا قيمة نواة RBF بـ $\\gamma=0.5$ للنقطتين $x=(1,2)$ و$z=(2,4)$."
+     },
+     "steps": [
+      {
+       "en": "On the line the order is $-3,\\,-1,\\,0,\\,1,\\,3$. The $-$ class is on both ends and the $+$ class in the middle, so no single cut works.",
+       "ar": "على الخط الترتيب هو $-3,\\,-1,\\,0,\\,1,\\,3$. فئة $-$ عند الطرفين وفئة $+$ في الوسط فلا يصلح قطع واحد."
+      },
+      {
+       "en": "Map $\\phi(x)=x^2$. Class $+$ goes to $1,0,1$; class $-$ goes to $9,9$.",
+       "ar": "نحوّل بـ $\\phi(x)=x^2$. فئة $+$ تصبح $1,0,1$ وفئة $-$ تصبح $9,9$."
+      },
+      {
+       "en": "In the new feature the threshold $x^2=5$ separates them perfectly: that is a flat cut in the mapped space and two cuts in the original line.",
+       "ar": "في الخاصية الجديدة تفصلهما العتبة $x^2=5$ تمامًا: قطع مستوٍ في الفضاء المحوَّل وقطعان في الخط الأصلي."
+      },
+      {
+       "en": "RBF: $\\|x-z\\|^2=(1-2)^2+(2-4)^2=1+4=5$, so $K=e^{-0.5\\times5}=e^{-2.5}\\approx0.082$. Near points give $K$ near 1, far points near 0.",
+       "ar": "RBF: $\\|x-z\\|^2=(1-2)^2+(2-4)^2=1+4=5$ فـ $K=e^{-0.5\\times5}=e^{-2.5}\\approx0.082$. النقاط القريبة تعطي $K$ قريبًا من 1 والبعيدة قريبًا من 0."
+      }
+     ],
+     "ans": {
+      "en": "Mapping $\\phi(x)=x^2$ with threshold $5$ separates the classes; $K\\approx0.082$.",
+      "ar": "التحويل $\\phi(x)=x^2$ مع العتبة $5$ يفصل الفئتين؛ و$K\\approx0.082$."
+     }
+    },
+    {
+     "q": {
+      "en": "A point with $y=+1$ has decision values $f=2$, $f=0.5$ and $f=-0.5$ in three cases. Compute the hinge loss in each and describe the position of the point.",
+      "ar": "نقطة وسمها $y=+1$ وقيم القرار في ثلاث حالات $f=2$ و$f=0.5$ و$f=-0.5$. احسب خسارة المفصلة في كل حالة وصف موضع النقطة."
+     },
+     "steps": [
+      {
+       "en": "$f=2$: $yf=2$, loss $=\\max(0,1-2)=0$. Correct side, outside the margin.",
+       "ar": "$f=2$: $yf=2$ والخسارة $=\\max(0,1-2)=0$. الجانب الصحيح وخارج الهامش."
+      },
+      {
+       "en": "$f=0.5$: $yf=0.5$, loss $=\\max(0,1-0.5)=0.5$. Correct side but inside the margin.",
+       "ar": "$f=0.5$: $yf=0.5$ والخسارة $=\\max(0,1-0.5)=0.5$. الجانب الصحيح لكن داخل الهامش."
+      },
+      {
+       "en": "$f=-0.5$: $yf=-0.5$, loss $=\\max(0,1+0.5)=1.5$. Wrong side: misclassified.",
+       "ar": "$f=-0.5$: $yf=-0.5$ والخسارة $=\\max(0,1+0.5)=1.5$. الجانب الخاطئ: مصنّف خطأ."
+      },
+      {
+       "en": "The loss grows linearly as the point goes further to the wrong side, and a total loss multiplied by $C$ is added to $\\frac12\\|w\\|^2$.",
+       "ar": "تنمو الخسارة خطيًا كلما ابتعدت النقطة في الجانب الخاطئ، ويُضرب مجموعها بـ $C$ ويُضاف إلى $\\frac12\\|w\\|^2$."
+      }
+     ],
+     "ans": {
+      "en": "Losses $0$, $0.5$ and $1.5$ respectively.",
+      "ar": "الخسائر $0$ و$0.5$ و$1.5$ على الترتيب."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Every training point affects the position of the SVM boundary.",
+      "ar": "كل نقطة تدريب تؤثر في موضع حد SVM."
+     },
+     "cause": {
+      "en": "Comparing with methods like regression where every point counts.",
+      "ar": "المقارنة بطرق كالانحدار حيث تُحسب كل نقطة."
+     },
+     "right": {
+      "en": "Only the support vectors fix $w$ and $b$. Moving or deleting a point far from the margin changes nothing.",
+      "ar": "المتجهات الداعمة وحدها تحدد $w$ و$b$. وتحريك نقطة بعيدة عن الهامش أو حذفها لا يغيّر شيئًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A larger $C$ is always better because it makes fewer training errors.",
+      "ar": "$C$ الأكبر أفضل دائمًا لأنه يقلل أخطاء التدريب."
+     },
+     "cause": {
+      "en": "Using the training error as the goal.",
+      "ar": "جعل خطأ التدريب هو الهدف."
+     },
+     "right": {
+      "en": "A very large $C$ shrinks the margin and chases noisy points. Choose $C$ and $\\gamma$ by cross-validation.",
+      "ar": "$C$ الكبير جدًا يضيّق الهامش ويطارد النقاط المشوشة. نختار $C$ و$\\gamma$ بالتحقق المتقاطع."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The kernel trick computes the new high-dimensional features and stores them.",
+      "ar": "حيلة النواة تحسب الخصائص الجديدة عالية الأبعاد وتخزنها."
+     },
+     "cause": {
+      "en": "Reading 'mapping' literally.",
+      "ar": "فهم كلمة التحويل حرفيًا."
+     },
+     "right": {
+      "en": "The kernel gives the dot product in the mapped space directly from the original points, so the mapped features are never built. This is why the RBF kernel (infinite dimensions) is usable.",
+      "ar": "تعطي النواة الجداء النقطي في الفضاء المحوَّل مباشرة من النقاط الأصلية فلا تُبنى الخصائص المحوَّلة أبدًا. ولهذا تصلح نواة RBF (أبعادها غير منتهية)."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Clustering and PCA: k-means, hierarchical clustering, principal components",
+    "ar": "العنقدة وتحليل المكونات الرئيسية (Clustering and PCA)"
+   },
+   "idea": [
+    {
+     "en": "You have a pile of photos with no captions and you must sort them into piles of similar photos. Nobody tells you the names of the piles. A simple method: pick a few photos as pile centres, put every photo in the pile with the closest centre, then move each centre to the middle of its pile, and repeat until nothing moves. For the second idea, think of the shadow of a 3D object on a wall: if you turn the wall to the right angle, the shadow keeps most of the shape in fewer dimensions.",
+     "ar": "عندك كومة صور بلا عناوين وعليك فرزها في أكوام من الصور المتشابهة، ولا أحد يخبرك بأسماء الأكوام. طريقة بسيطة: اختر بضع صور مراكز للأكوام، وضع كل صورة في الكومة ذات المركز الأقرب، ثم انقل كل مركز إلى منتصف كومته، وكرر حتى لا يتحرك شيء. وللفكرة الثانية تخيّل ظل جسم ثلاثي الأبعاد على جدار: إذا أدرت الجدار إلى الزاوية الصحيحة احتفظ الظل بمعظم الشكل في أبعاد أقل."
+    },
+    {
+     "en": "The piles method is k-means clustering. The 'middle' of a pile is its mean, called the centroid. Hierarchical clustering instead starts with every point alone and keeps merging the two closest groups, building a tree of merges. The shadow is principal component analysis (PCA): it finds the directions along which the data vary most and keeps only a few of them. The analogies stop in places: k-means needs you to choose $k$ and prefers round, similar-sized groups, and the PCA 'wall' is a straight (linear) direction found by the variance only, not by usefulness for any later task.",
+     "ar": "طريقة الأكوام هي العنقدة بـ k-means. و'منتصف' الكومة هو متوسطها ويسمى المركز (centroid). أما العنقدة الهرمية (hierarchical clustering) فتبدأ بكل نقطة وحدها وتدمج المجموعتين الأقرب باستمرار فتبني شجرة دمج. والظل هو تحليل المكونات الرئيسية (PCA): يجد الاتجاهات التي تتباين فيها البيانات أكثر ويحتفظ بقليل منها. ويتوقف التشبيهان عند أمور: k-means يحتاج أن تختار $k$ ويفضّل مجموعات مستديرة متقاربة الحجم، و'جدار' PCA اتجاه مستقيم (خطي) يُحدَّد بالتباين فقط وليس بفائدته لمهمة لاحقة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "k-means. (1) Choose $k$. (2) Pick $k$ starting centroids (random points, or k-means++ which spreads them out). (3) Assignment: put each point in the cluster of the nearest centroid. (4) Update: replace each centroid by the mean of its points. (5) Repeat 3 and 4 until the assignments stop changing. It minimises $SSE=\\sum_k\\sum_{x\\in C_k}\\|x-\\mu_k\\|^2$ but only reaches a local minimum, so run it several times from different starts and keep the lowest $SSE$. Choose $k$ with the elbow method (plot $SSE$ against $k$ and look for the bend) or the silhouette score. Scale the features first. It has no labels, so judge the clusters by use and by sense.",
+     "ar": "k-means. (1) اختر $k$. (2) اختر $k$ مركزًا ابتدائيًا (نقاط عشوائية، أو k-means++ الذي يباعد بينها). (3) الإسناد: ضع كل نقطة في عنقود أقرب مركز. (4) التحديث: استبدل كل مركز بمتوسط نقاطه. (5) كرر 3 و4 حتى يتوقف تغيّر الإسناد. وهو يصغّر $SSE=\\sum_k\\sum_{x\\in C_k}\\|x-\\mu_k\\|^2$ لكنه يصل إلى حد أدنى محلي فقط، لذلك نشغّله مرات من بدايات مختلفة ونحتفظ بأقل $SSE$. ونختار $k$ بطريقة الكوع (elbow): نرسم $SSE$ مقابل $k$ ونبحث عن الانحناء، أو بمعامل الصورة الظلية (silhouette). ونقيس الخصائص أولًا. ولا وسوم هنا، فنحكم على العناقيد بفائدتها ومعناها."
+    },
+    {
+     "en": "Hierarchical (agglomerative): start with $n$ clusters; repeatedly merge the two closest; the distance between clusters is set by the linkage: single (smallest pairwise distance), complete (largest), average. The result is a dendrogram; cutting it at a height gives clusters, so $k$ need not be fixed in advance. PCA: (1) centre the data (subtract the mean; scale if the units differ). (2) Compute the covariance matrix $C$. (3) Find its eigenvectors (the principal components, PC1, PC2, ...) and eigenvalues $\\lambda$ (the variance along each). (4) Sort by $\\lambda$; the explained variance ratio of PC$_i$ is $\\lambda_i/\\sum\\lambda$. (5) Project: $z=(x-\\mu)\\cdot v_i$. Keep enough components for about 90 to 95% of the variance. Code:\nfrom sklearn.cluster import KMeans\nkm = KMeans(n_clusters=3, n_init=10, random_state=0).fit(X)\nprint(km.labels_, km.inertia_)",
+     "ar": "العنقدة الهرمية التجميعية (agglomerative): نبدأ بـ $n$ عنقودًا؛ وندمج الأقرب فالأقرب؛ وتحدَّد المسافة بين العناقيد بنوع الربط (linkage): المفرد single (أصغر مسافة بين زوج)، والكامل complete (أكبر مسافة)، والمتوسط average. والناتج شجرة تفرّع (dendrogram)، وقطعها عند ارتفاع يعطي عناقيد فلا حاجة إلى تحديد $k$ مسبقًا. وPCA: (1) نمركز البيانات (نطرح المتوسط ونقيس إن اختلفت الوحدات). (2) نحسب مصفوفة التباين المشترك $C$. (3) نجد متجهاتها الذاتية (المكونات الرئيسية PC1 وPC2 ...) وقيمها الذاتية $\\lambda$ (التباين على كل منها). (4) نرتب بحسب $\\lambda$؛ ونسبة التباين المفسَّر للمكوّن $i$ هي $\\lambda_i/\\sum\\lambda$. (5) نسقط: $z=(x-\\mu)\\cdot v_i$. ونبقي ما يكفي من المكونات لنحو 90 إلى 95% من التباين. الشيفرة:\nfrom sklearn.cluster import KMeans\nkm = KMeans(n_clusters=3, n_init=10, random_state=0).fit(X)\nprint(km.labels_, km.inertia_)"
+    }
+   ],
+   "why": [
+    {
+     "en": "You can run k-means and hierarchical clustering by hand on a small set, and use eigenvalues to decide how many principal components to keep.",
+     "ar": "تستطيع تشغيل k-means والعنقدة الهرمية يدويًا على مجموعة صغيرة، واستعمال القيم الذاتية لتقرر كم مكونًا رئيسيًا تبقي."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "One-dimensional points $1,2,4,10,11,13$ and $k=2$ with starting centroids $c_1=1$ and $c_2=2$. Run k-means until it stops and give the final $SSE$.",
+      "ar": "نقاط في بُعد واحد $1,2,4,10,11,13$ و$k=2$ بمركزين ابتدائيين $c_1=1$ و$c_2=2$. شغّل k-means حتى يتوقف واحسب $SSE$ النهائي."
+     },
+     "steps": [
+      {
+       "en": "Round 1, assign: 1 is nearest to $c_1$ (distance 0 against 1); 2, 4, 10, 11, 13 are nearest to $c_2=2$. Update: $c_1=1$, $c_2=\\frac{2+4+10+11+13}{5}=8$.",
+       "ar": "الجولة 1، الإسناد: النقطة 1 أقرب إلى $c_1$ (المسافة 0 مقابل 1)؛ والنقاط 2 و4 و10 و11 و13 أقرب إلى $c_2=2$. التحديث: $c_1=1$ و$c_2=\\frac{2+4+10+11+13}{5}=8$."
+      },
+      {
+       "en": "Round 2, assign with $c=(1,8)$: 2 (distance 1 against 6) to $c_1$; 4 (3 against 4) to $c_1$; 10, 11, 13 to $c_2$. Clusters $\\{1,2,4\\}$ and $\\{10,11,13\\}$.",
+       "ar": "الجولة 2، الإسناد بـ $c=(1,8)$: النقطة 2 (المسافة 1 مقابل 6) إلى $c_1$؛ والنقطة 4 (3 مقابل 4) إلى $c_1$؛ و10 و11 و13 إلى $c_2$. العنقودان $\\{1,2,4\\}$ و$\\{10,11,13\\}$."
+      },
+      {
+       "en": "Update: $c_1=\\frac{7}{3}=2.333$, $c_2=\\frac{34}{3}=11.333$.",
+       "ar": "التحديث: $c_1=\\frac{7}{3}=2.333$ و$c_2=\\frac{34}{3}=11.333$."
+      },
+      {
+       "en": "Round 3, assign: 4 is 1.67 from $c_1$ and 7.33 from $c_2$, nothing changes, so stop. $SSE=(1.333^2+0.333^2+1.667^2)+(1.333^2+0.333^2+1.667^2)=4.667+4.667=9.333$.",
+       "ar": "الجولة 3، الإسناد: النقطة 4 تبعد 1.67 عن $c_1$ و7.33 عن $c_2$ فلا يتغير شيء ونتوقف. $SSE=(1.333^2+0.333^2+1.667^2)+(1.333^2+0.333^2+1.667^2)=4.667+4.667=9.333$."
+      }
+     ],
+     "ans": {
+      "en": "Clusters $\\{1,2,4\\}$ and $\\{10,11,13\\}$ with centroids $2.33$ and $11.33$; $SSE\\approx9.33$. A poor start (1 and 2) still led to the natural groups here, but this is not guaranteed.",
+      "ar": "العنقودان $\\{1,2,4\\}$ و$\\{10,11,13\\}$ بمركزين $2.33$ و$11.33$؛ و$SSE\\approx9.33$. وقد أدت بداية سيئة (1 و2) إلى المجموعتين الطبيعيتين هنا لكن ذلك غير مضمون."
+     }
+    },
+    {
+     "q": {
+      "en": "Points $1,2,6,8,15$ on a line. Build the agglomerative clustering with single linkage and with complete linkage. Give the merge order and the merge distances.",
+      "ar": "نقاط $1,2,6,8,15$ على خط. ابنِ العنقدة التجميعية بالربط المفرد وبالربط الكامل. أعطِ ترتيب الدمج ومسافاته."
+     },
+     "steps": [
+      {
+       "en": "Both start with the closest pair: $\\{1,2\\}$ at distance 1. Next closest: $\\{6,8\\}$ at distance 2.",
+       "ar": "يبدأ كلاهما بأقرب زوج: $\\{1,2\\}$ عند المسافة 1. ثم الأقرب: $\\{6,8\\}$ عند المسافة 2."
+      },
+      {
+       "en": "Single linkage: $\\{1,2\\}$ to $\\{6,8\\}$ is $\\min=6-2=4$; $\\{6,8\\}$ to 15 is $15-8=7$. Merge at 4, then 15 joins at 7.",
+       "ar": "الربط المفرد: بين $\\{1,2\\}$ و$\\{6,8\\}$ المسافة $\\min=6-2=4$؛ وبين $\\{6,8\\}$ و15 المسافة $15-8=7$. فيُدمجان عند 4 ثم تنضم 15 عند 7."
+      },
+      {
+       "en": "Complete linkage: $\\{1,2\\}$ to $\\{6,8\\}$ is $\\max=8-1=7$; $\\{6,8\\}$ to 15 is $15-6=9$; $\\{1,2\\}$ to 15 is 14. Merge at 7, then 15 joins at $15-1=14$.",
+       "ar": "الربط الكامل: بين $\\{1,2\\}$ و$\\{6,8\\}$ المسافة $\\max=8-1=7$؛ وبين $\\{6,8\\}$ و15 المسافة $15-6=9$؛ وبين $\\{1,2\\}$ و15 المسافة 14. فيُدمجان عند 7 ثم تنضم 15 عند $15-1=14$."
+      },
+      {
+       "en": "Cutting either tree at height 5 gives two clusters for single linkage ($\\{1,2,6,8\\}$ and $\\{15\\}$) and three for complete linkage ($\\{1,2\\}$, $\\{6,8\\}$, $\\{15\\}$).",
+       "ar": "قطع الشجرتين عند الارتفاع 5 يعطي عنقودين في الربط المفرد ($\\{1,2,6,8\\}$ و$\\{15\\}$) وثلاثة في الربط الكامل ($\\{1,2\\}$ و$\\{6,8\\}$ و$\\{15\\}$)."
+      }
+     ],
+     "ans": {
+      "en": "Single: merges at 1, 2, 4, 7. Complete: merges at 1, 2, 7, 14. The linkage changes the tree.",
+      "ar": "المفرد: الدمج عند 1 و2 و4 و7. الكامل: الدمج عند 1 و2 و7 و14. فنوع الربط يغيّر الشجرة."
+     }
+    },
+    {
+     "q": {
+      "en": "Four 2D points $(2,1),(3,4),(5,5),(6,8)$. The sample covariance matrix of the centred data is $\\begin{pmatrix}3.333&5\\\\5&8.333\\end{pmatrix}$, with eigenvalues $11.42$ and $0.243$. The unit eigenvector of the larger one is $(0.526,\\,0.851)$. What share of the variance does PC1 explain, and what is the PC1 score of $(2,1)$?",
+      "ar": "أربع نقاط ثنائية البعد $(2,1),(3,4),(5,5),(6,8)$. مصفوفة التباين المشترك للبيانات الممركزة (عيّنة) هي $\\begin{pmatrix}3.333&5\\\\5&8.333\\end{pmatrix}$ وقيمتاها الذاتيتان $11.42$ و$0.243$. والمتجه الذاتي الواحدي للأكبر هو $(0.526,\\,0.851)$. ما نسبة التباين التي يفسرها PC1 وما درجة PC1 للنقطة $(2,1)$؟"
+     },
+     "steps": [
+      {
+       "en": "Total variance $=3.333+8.333=11.667$ (the trace), which equals $11.42+0.243$.",
+       "ar": "التباين الكلي $=3.333+8.333=11.667$ (الأثر) وهو يساوي $11.42+0.243$."
+      },
+      {
+       "en": "Explained ratio of PC1 $=\\frac{11.42}{11.667}=0.979$, about 97.9%.",
+       "ar": "نسبة تفسير PC1 $=\\frac{11.42}{11.667}=0.979$ أي نحو 97.9%."
+      },
+      {
+       "en": "The mean is $(4,\\,4.5)$, so $(2,1)$ centres to $(-2,\\,-3.5)$.",
+       "ar": "المتوسط $(4,\\,4.5)$ فتتمركز النقطة $(2,1)$ إلى $(-2,\\,-3.5)$."
+      },
+      {
+       "en": "Score $=(-2)(0.526)+(-3.5)(0.851)=-1.052-2.979=-4.03$.",
+       "ar": "الدرجة $=(-2)(0.526)+(-3.5)(0.851)=-1.052-2.979=-4.03$."
+      }
+     ],
+     "ans": {
+      "en": "PC1 explains about 97.9% of the variance, so one number per point (here $-4.03$ for $(2,1)$) keeps almost everything.",
+      "ar": "يفسّر PC1 نحو 97.9% من التباين، فرقم واحد لكل نقطة (هنا $-4.03$ للنقطة $(2,1)$) يحفظ تقريبًا كل شيء."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "k-means finds the true groups, and I only need to run it once.",
+      "ar": "k-means يجد المجموعات الحقيقية ويكفي تشغيله مرة واحدة."
+     },
+     "cause": {
+      "en": "Believing the answer is unique.",
+      "ar": "الظن بأن الجواب وحيد."
+     },
+     "right": {
+      "en": "The result depends on the starting centroids and on $k$, and the algorithm stops at a local minimum. Use several starts, check $SSE$, and judge the groups by meaning.",
+      "ar": "النتيجة تتوقف على المراكز الابتدائية وعلى $k$ والخوارزمية تقف عند حد أدنى محلي. نستعمل بدايات عدة ونفحص $SSE$ ونحكم على المجموعات بمعناها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Cluster age (20 to 60) and income (3000 to 30000) as they are.",
+      "ar": "أعنقد العمر (20 إلى 60) والدخل (3000 إلى 30000) كما هما."
+     },
+     "cause": {
+      "en": "Forgetting that distance depends on the units.",
+      "ar": "نسيان أن المسافة تتوقف على الوحدات."
+     },
+     "right": {
+      "en": "Income would decide everything. Standardise the features first.",
+      "ar": "سيحسم الدخل كل شيء. نوحّد معياريًا الخصائص أولًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "PCA picks the most important original features and drops the others.",
+      "ar": "PCA يختار أهم الخصائص الأصلية ويحذف الباقي."
+     },
+     "cause": {
+      "en": "Thinking 'reduce dimensions' means 'select columns'.",
+      "ar": "الظن أن تقليل الأبعاد يعني اختيار أعمدة."
+     },
+     "right": {
+      "en": "Each principal component is a new axis, a weighted mix of all original features, chosen for variance. High variance does not always mean useful for prediction.",
+      "ar": "كل مكوّن رئيسي محور جديد هو خليط موزون من كل الخصائص الأصلية يُختار بحسب التباين. والتباين العالي لا يعني دائمًا الفائدة للتنبؤ."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Evaluation metrics: confusion matrix, precision, recall, F1, ROC and regression errors",
+    "ar": "مقاييس التقييم: مصفوفة الالتباس والدقة والاستدعاء وF1 وROC وأخطاء الانحدار (Evaluation metrics)"
+   },
+   "idea": [
+    {
+     "en": "A town has a smoke alarm. Fires are rare: 1 day in 1000. An alarm that never rings is correct on 999 days out of 1000, yet it is useless. We need to ask different questions: when the alarm rings, how often is there really a fire? Of all the real fires, how many did it catch?",
+     "ar": "في بلدة جهاز إنذار دخان. الحرائق نادرة: يوم واحد من كل 1000. وجهاز لا يدق أبدًا يصيب في 999 يومًا من 1000 لكنه عديم الفائدة. نحتاج إلى أسئلة مختلفة: عندما يدق الجهاز كم مرة يكون هناك حريق فعلًا؟ ومن كل الحرائق الحقيقية كم منها كشف؟"
+    },
+    {
+     "en": "Those two questions are precision and recall. Every prediction of a two-class model falls into one of four boxes (true positive, false positive, false negative, true negative) and each metric is a ratio built from the boxes. Which ratio matters depends on the cost of each kind of mistake. The analogy stops at a single threshold: most classifiers give a score, and moving the threshold trades precision for recall, which is what the ROC curve shows.",
+     "ar": "هذان السؤالان هما الدقة (precision) والاستدعاء (recall). فكل تنبؤ لنموذج ثنائي الفئات يقع في أحد أربعة صناديق (موجب صحيح وموجب كاذب وسالب كاذب وسالب صحيح) وكل مقياس نسبة مبنية من الصناديق. وأي نسبة تهم يتوقف على كلفة كل نوع من الخطأ. ويتوقف التشبيه عند حد واحد: أغلب المصنفات تعطي درجة، وتحريك الحد يبادل الدقة بالاستدعاء، وهذا ما يعرضه منحنى ROC."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Confusion matrix: TP (predicted positive, really positive), FP (predicted positive, really negative), FN (predicted negative, really positive), TN. With $n=TP+FP+FN+TN$: accuracy $=\\frac{TP+TN}{n}$; precision $=\\frac{TP}{TP+FP}$; recall (sensitivity, true positive rate) $=\\frac{TP}{TP+FN}$; specificity $=\\frac{TN}{TN+FP}$; false positive rate $FPR=\\frac{FP}{FP+TN}=1-\\text{specificity}$; $F_1=\\frac{2PR}{P+R}$, the harmonic mean of precision $P$ and recall $R$, which is low if either is low. Accuracy misleads when classes are very unequal. Lowering the threshold raises recall and usually lowers precision.",
+     "ar": "مصفوفة الالتباس (confusion matrix): TP (تنبأنا موجبًا وهو موجب فعلًا)، وFP (تنبأنا موجبًا وهو سالب فعلًا)، وFN (تنبأنا سالبًا وهو موجب فعلًا)، وTN. وبـ $n=TP+FP+FN+TN$: الدقة الكلية accuracy $=\\frac{TP+TN}{n}$؛ والدقة precision $=\\frac{TP}{TP+FP}$؛ والاستدعاء recall (الحساسية، معدل الموجب الصحيح) $=\\frac{TP}{TP+FN}$؛ والنوعية specificity $=\\frac{TN}{TN+FP}$؛ ومعدل الموجب الكاذب $FPR=\\frac{FP}{FP+TN}=1-\\text{specificity}$؛ و$F_1=\\frac{2PR}{P+R}$ وهو المتوسط التوافقي للدقة $P$ والاستدعاء $R$ ويكون منخفضًا إذا انخفض أحدهما. والدقة الكلية تضلل عندما تكون الفئات غير متساوية جدًا. وخفض الحد يرفع الاستدعاء وغالبًا يخفض الدقة."
+    },
+    {
+     "en": "ROC curve: plot $TPR$ (vertical) against $FPR$ (horizontal) for every threshold. A random model follows the diagonal; a perfect one reaches the top-left corner. AUC is the area under the curve. It equals the probability that a random positive gets a higher score than a random negative (ties count one half): 0.5 is random, 1 is perfect. Regression metrics, with errors $e_i=\\hat y_i-y_i$: $MSE=\\frac1n\\sum e_i^2$; $RMSE=\\sqrt{MSE}$ (same unit as $y$); $MAE=\\frac1n\\sum|e_i|$ (less sensitive to outliers); $R^2=1-\\frac{SSE}{SST}$ where $SST=\\sum(y_i-\\bar y)^2$; $R^2$ can be negative on new data if the model is worse than predicting the mean. For several classes, macro-average computes each class's metric and averages them. Code:\nfrom sklearn.metrics import classification_report, confusion_matrix\nprint(confusion_matrix(y_test, pred))\nprint(classification_report(y_test, pred))",
+     "ar": "منحنى ROC: نرسم $TPR$ (رأسيًا) مقابل $FPR$ (أفقيًا) لكل حد. النموذج العشوائي يتبع القطر، والمثالي يبلغ الزاوية العليا اليسرى. و AUC هي المساحة تحت المنحنى. وهي تساوي احتمال أن ينال موجب عشوائي درجة أعلى من سالب عشوائي (والتعادل يُحسب نصفًا): 0.5 عشوائي و1 مثالي. مقاييس الانحدار بأخطاء $e_i=\\hat y_i-y_i$: $MSE=\\frac1n\\sum e_i^2$؛ و$RMSE=\\sqrt{MSE}$ (بوحدة $y$ نفسها)؛ و$MAE=\\frac1n\\sum|e_i|$ (أقل حساسية للقيم الشاذة)؛ و$R^2=1-\\frac{SSE}{SST}$ حيث $SST=\\sum(y_i-\\bar y)^2$؛ وقد تكون $R^2$ سالبة على بيانات جديدة إذا كان النموذج أسوأ من التنبؤ بالمتوسط. ولعدة فئات يحسب المتوسط الكلي (macro) مقياس كل فئة ثم يأخذ متوسطها. الشيفرة:\nfrom sklearn.metrics import classification_report, confusion_matrix\nprint(confusion_matrix(y_test, pred))\nprint(classification_report(y_test, pred))"
+    }
+   ],
+   "why": [
+    {
+     "en": "You can compute every standard metric from a confusion matrix or from scores, and choose the right one for a given cost of mistakes.",
+     "ar": "تستطيع حساب كل مقياس قياسي من مصفوفة الالتباس أو من الدرجات، واختيار المناسب بحسب كلفة الأخطاء."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A classifier tested on 200 patients gives TP = 40, FP = 10, FN = 20, TN = 130. Compute accuracy, precision, recall, specificity and F1.",
+      "ar": "مصنِّف اختُبر على 200 مريض فأعطى TP = 40 وFP = 10 وFN = 20 وTN = 130. احسب الدقة الكلية والدقة والاستدعاء والنوعية وF1."
+     },
+     "steps": [
+      {
+       "en": "Check the total: $40+10+20+130=200$. Accuracy $=\\frac{40+130}{200}=0.85$.",
+       "ar": "نتحقق من المجموع: $40+10+20+130=200$. الدقة الكلية $=\\frac{40+130}{200}=0.85$."
+      },
+      {
+       "en": "Precision $=\\frac{40}{40+10}=0.80$. Recall $=\\frac{40}{40+20}=0.667$.",
+       "ar": "الدقة $=\\frac{40}{40+10}=0.80$. والاستدعاء $=\\frac{40}{40+20}=0.667$."
+      },
+      {
+       "en": "Specificity $=\\frac{130}{130+10}=0.929$.",
+       "ar": "النوعية $=\\frac{130}{130+10}=0.929$."
+      },
+      {
+       "en": "$F_1=\\frac{2(0.80)(0.667)}{0.80+0.667}=\\frac{1.0667}{1.4667}=0.727$.",
+       "ar": "الحساب: $F_1=\\frac{2(0.80)(0.667)}{0.80+0.667}=\\frac{1.0667}{1.4667}=0.727$."
+      }
+     ],
+     "ans": {
+      "en": "Accuracy 0.85, precision 0.80, recall 0.667, specificity 0.929, $F_1=0.727$. The model misses a third of the sick patients.",
+      "ar": "الدقة الكلية 0.85 والدقة 0.80 والاستدعاء 0.667 والنوعية 0.929 و$F_1=0.727$. يفوّت النموذج ثلث المرضى."
+     }
+    },
+    {
+     "q": {
+      "en": "Six samples with true class and model score: (+, 0.9), (-, 0.8), (+, 0.7), (+, 0.4), (-, 0.3), (-, 0.2). Compute the AUC by counting pairs and list the ROC points.",
+      "ar": "ست عيّنات بصنفها الحقيقي ودرجة النموذج: (+، 0.9) و(-، 0.8) و(+، 0.7) و(+، 0.4) و(-، 0.3) و(-، 0.2). احسب AUC بعدّ الأزواج واذكر نقاط ROC."
+     },
+     "steps": [
+      {
+       "en": "There are 3 positives and 3 negatives, so $3\\times3=9$ pairs.",
+       "ar": "عندنا 3 موجبات و3 سالبات فتوجد $3\\times3=9$ أزواج."
+      },
+      {
+       "en": "Positive 0.9 beats all 3 negatives (3). Positive 0.7 beats 0.3 and 0.2 but not 0.8 (2). Positive 0.4 beats 0.3 and 0.2 (2). Total 7 of 9.",
+       "ar": "الموجب 0.9 يتفوق على السالبات الثلاث (3). والموجب 0.7 يتفوق على 0.3 و0.2 لا على 0.8 (2). والموجب 0.4 يتفوق على 0.3 و0.2 (2). المجموع 7 من 9."
+      },
+      {
+       "en": "$AUC=7/9=0.778$.",
+       "ar": "الحساب: $AUC=7/9=0.778$."
+      },
+      {
+       "en": "ROC points $(FPR,TPR)$ as the threshold falls: $(0,0)$, $(0,\\frac13)$ at 0.9, $(\\frac13,\\frac13)$ at 0.8, $(\\frac13,\\frac23)$ at 0.7, $(\\frac13,1)$ at 0.4, $(\\frac23,1)$ at 0.3, $(1,1)$ at 0.2. The area is $\\frac13\\cdot\\frac13+\\frac13\\cdot1+\\frac13\\cdot1=0.778$, the same.",
+       "ar": "نقاط ROC $(FPR,TPR)$ مع نزول الحد: $(0,0)$ ثم $(0,\\frac13)$ عند 0.9 ثم $(\\frac13,\\frac13)$ عند 0.8 ثم $(\\frac13,\\frac23)$ عند 0.7 ثم $(\\frac13,1)$ عند 0.4 ثم $(\\frac23,1)$ عند 0.3 ثم $(1,1)$ عند 0.2. والمساحة $\\frac13\\cdot\\frac13+\\frac13\\cdot1+\\frac13\\cdot1=0.778$ وهي نفسها."
+      }
+     ],
+     "ans": {
+      "en": "$AUC=7/9\\approx0.778$: a random positive outranks a random negative 77.8% of the time.",
+      "ar": "$AUC=7/9\\approx0.778$: الموجب العشوائي يتفوق على السالب العشوائي في 77.8% من الحالات."
+     }
+    },
+    {
+     "q": {
+      "en": "Actual values $y=3,5,2,7$ and predictions $\\hat y=2.5,5,3,8$. Compute MSE, RMSE, MAE and $R^2$.",
+      "ar": "القيم الفعلية $y=3,5,2,7$ والتنبؤات $\\hat y=2.5,5,3,8$. احسب MSE وRMSE وMAE و$R^2$."
+     },
+     "steps": [
+      {
+       "en": "Errors $\\hat y-y$: $-0.5,\\,0,\\,1,\\,1$. Squares: $0.25,0,1,1$, so $SSE=2.25$.",
+       "ar": "الأخطاء $\\hat y-y$: $-0.5,\\,0,\\,1,\\,1$. المربعات: $0.25,0,1,1$ فـ $SSE=2.25$."
+      },
+      {
+       "en": "$MSE=2.25/4=0.5625$, $RMSE=\\sqrt{0.5625}=0.75$, $MAE=\\frac{0.5+0+1+1}{4}=0.625$.",
+       "ar": "$MSE=2.25/4=0.5625$ و$RMSE=\\sqrt{0.5625}=0.75$ و$MAE=\\frac{0.5+0+1+1}{4}=0.625$."
+      },
+      {
+       "en": "$\\bar y=17/4=4.25$. $SST=(-1.25)^2+0.75^2+(-2.25)^2+2.75^2=1.5625+0.5625+5.0625+7.5625=14.75$.",
+       "ar": "$\\bar y=17/4=4.25$. و$SST=(-1.25)^2+0.75^2+(-2.25)^2+2.75^2=1.5625+0.5625+5.0625+7.5625=14.75$."
+      },
+      {
+       "en": "$R^2=1-\\frac{2.25}{14.75}=0.847$.",
+       "ar": "الحساب: $R^2=1-\\frac{2.25}{14.75}=0.847$."
+      }
+     ],
+     "ans": {
+      "en": "$MSE=0.5625$, $RMSE=0.75$, $MAE=0.625$, $R^2\\approx0.847$.",
+      "ar": "$MSE=0.5625$ و$RMSE=0.75$ و$MAE=0.625$ و$R^2\\approx0.847$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "The model has 99% accuracy, so it is excellent.",
+      "ar": "دقة النموذج الكلية 99% إذن هو ممتاز."
+     },
+     "cause": {
+      "en": "Ignoring how rare the positive class is.",
+      "ar": "تجاهل مدى ندرة الفئة الموجبة."
+     },
+     "right": {
+      "en": "If only 1% of cases are positive, a model that always says negative scores 99%. Look at precision, recall and the confusion matrix.",
+      "ar": "إذا كانت 1% فقط من الحالات موجبة فإن نموذجًا يقول سالبًا دائمًا ينال 99%. ننظر إلى الدقة والاستدعاء ومصفوفة الالتباس."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Precision and recall are two names for the same thing.",
+      "ar": "الدقة والاستدعاء اسمان لشيء واحد."
+     },
+     "cause": {
+      "en": "Both have TP on top, so they look alike.",
+      "ar": "كلاهما يحمل TP في البسط فيبدوان متشابهين."
+     },
+     "right": {
+      "en": "They differ in the denominator. Precision divides by all predicted positives ($TP+FP$); recall divides by all real positives ($TP+FN$).",
+      "ar": "يختلفان في المقام. الدقة تقسم على كل المتنبأ بها موجبة ($TP+FP$)؛ والاستدعاء يقسم على كل الموجبات الحقيقية ($TP+FN$)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "$R^2$ is always between 0 and 1, and a high $R^2$ proves the model is good.",
+      "ar": "$R^2$ دائمًا بين 0 و1 وارتفاعها يثبت جودة النموذج."
+     },
+     "cause": {
+      "en": "Remembering only the training case.",
+      "ar": "تذكّر حالة التدريب فقط."
+     },
+     "right": {
+      "en": "On new data $R^2$ can be negative. A high $R^2$ on training data can come from overfitting, so compute it on validation or test data.",
+      "ar": "على بيانات جديدة قد تكون $R^2$ سالبة. و$R^2$ العالية على التدريب قد تأتي من فرط التخصيص، فنحسبها على التحقق أو الاختبار."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Neural networks: perceptron, forward pass and backpropagation",
+    "ar": "الشبكات العصبية: البيرسبترون والتمرير الأمامي والانتشار الخلفي (Neural networks)"
+   },
+   "idea": [
+    {
+     "en": "Picture a small committee. Each member listens to the inputs, trusts some of them more than others, adds up the weighted opinions and decides how strongly to speak up. A second row of members listens to the first row, and a final member gives the answer. When the answer is wrong, the blame is passed backward through the rows, and each member changes how much it trusts each input, a little, in proportion to its share of the blame.",
+     "ar": "تخيّل لجنة صغيرة. كل عضو يستمع إلى المدخلات ويثق ببعضها أكثر من بعض، ويجمع الآراء الموزونة ويقرر بأي قوة يتكلم. وصف ثانٍ من الأعضاء يستمع إلى الصف الأول، وعضو أخير يعطي الجواب. وإذا كان الجواب خاطئًا يُمرَّر اللوم إلى الخلف عبر الصفوف، ويغيّر كل عضو مقدار ثقته بكل مدخل قليلًا بنسبة حصته من اللوم."
+    },
+    {
+     "en": "A member is a neuron: $z=w\\cdot x+b$ then an activation $a=f(z)$. Rows are layers. Sending inputs through the layers is the forward pass; passing the blame back is backpropagation, which is just the chain rule of calculus applied to find $\\frac{\\partial L}{\\partial w}$ for every weight, followed by a gradient descent step. The analogy stops at the brain: artificial neurons are very simplified, deep networks need a lot of data and computing, and it is hard to explain exactly why they give an answer.",
+     "ar": "العضو هو عصبون (neuron): $z=w\\cdot x+b$ ثم دالة تنشيط (activation) $a=f(z)$. والصفوف طبقات (layers). وتمرير المدخلات عبر الطبقات هو التمرير الأمامي (forward pass)؛ وتمرير اللوم إلى الخلف هو الانتشار الخلفي (backpropagation) وهو ببساطة قاعدة السلسلة في التفاضل تُطبَّق لإيجاد $\\frac{\\partial L}{\\partial w}$ لكل وزن، تليها خطوة انحدار تدريجي. ويتوقف التشبيه عند الدماغ: العصبونات الاصطناعية مبسطة جدًا، والشبكات العميقة تحتاج بيانات وحوسبة كثيرة، ومن الصعب تفسير سبب جوابها بدقة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Perceptron: $\\hat y=1$ if $w\\cdot x+b>0$, else 0. Learning rule for each sample: $w\\leftarrow w+\\eta(y-\\hat y)x$ and $b\\leftarrow b+\\eta(y-\\hat y)$, where $\\eta$ is the learning rate. It converges if the classes are linearly separable. A single perceptron has a straight boundary, so it cannot learn XOR; a hidden layer can. Activations: sigmoid $\\frac{1}{1+e^{-z}}$ (output in 0 to 1), tanh (in $-1$ to 1), ReLU $\\max(0,z)$ (cheap, common in hidden layers), softmax for several classes. Without a non-linear activation, a stack of layers collapses into one linear map. Forward pass: $a^{(l)}=f\\big(W^{(l)}a^{(l-1)}+b^{(l)}\\big)$. Number of parameters in a layer: inputs $\\times$ units $+$ units (biases).",
+     "ar": "البيرسبترون (perceptron): $\\hat y=1$ إذا $w\\cdot x+b>0$ وإلا 0. قاعدة التعلّم لكل عيّنة: $w\\leftarrow w+\\eta(y-\\hat y)x$ و$b\\leftarrow b+\\eta(y-\\hat y)$ حيث $\\eta$ معدل التعلّم. ويتقارب إذا كانت الفئات قابلة للفصل خطيًا. والبيرسبترون الواحد حده مستقيم فلا يتعلم XOR؛ أما طبقة مخفية فتستطيع. دوال التنشيط: السيجمويد $\\frac{1}{1+e^{-z}}$ (مخرجه من 0 إلى 1)، وtanh (من $-1$ إلى 1)، وReLU وهي $\\max(0,z)$ (رخيصة وشائعة في الطبقات المخفية)، وsoftmax لعدة فئات. ودون تنشيط غير خطي تنهار كومة الطبقات إلى تحويل خطي واحد. التمرير الأمامي: $a^{(l)}=f\\big(W^{(l)}a^{(l-1)}+b^{(l)}\\big)$. وعدد معاملات طبقة: المدخلات $\\times$ الوحدات $+$ الوحدات (الانحيازات)."
+    },
+    {
+     "en": "Backpropagation for one sigmoid neuron with squared loss $L=\\frac12(a-y)^2$: $\\frac{\\partial L}{\\partial a}=a-y$; $\\frac{da}{dz}=a(1-a)$; so $\\delta=\\frac{\\partial L}{\\partial z}=(a-y)\\,a(1-a)$; then $\\frac{\\partial L}{\\partial w_i}=\\delta\\,x_i$ and $\\frac{\\partial L}{\\partial b}=\\delta$. Update $w_i\\leftarrow w_i-\\alpha\\delta x_i$. In a deeper network the error of a layer is $\\delta^{(l)}=\\big(W^{(l+1)T}\\delta^{(l+1)}\\big)\\odot f'(z^{(l)})$: it is passed back through the weights. Training repeats forward pass, loss, backward pass, update over mini-batches for many epochs (one epoch is a full pass over the training data). Fight overfitting with early stopping, regularisation, dropout and more data; scale the inputs. Code:\nfrom sklearn.neural_network import MLPClassifier\nnet = MLPClassifier(hidden_layer_sizes=(8,), max_iter=500, random_state=0)\nnet.fit(X_train_scaled, y_train)",
+     "ar": "الانتشار الخلفي لعصبون سيجمويد واحد بخسارة المربعات $L=\\frac12(a-y)^2$: $\\frac{\\partial L}{\\partial a}=a-y$؛ و$\\frac{da}{dz}=a(1-a)$؛ إذن $\\delta=\\frac{\\partial L}{\\partial z}=(a-y)\\,a(1-a)$؛ ثم $\\frac{\\partial L}{\\partial w_i}=\\delta\\,x_i$ و$\\frac{\\partial L}{\\partial b}=\\delta$. والتحديث $w_i\\leftarrow w_i-\\alpha\\delta x_i$. وفي شبكة أعمق يكون خطأ الطبقة $\\delta^{(l)}=\\big(W^{(l+1)T}\\delta^{(l+1)}\\big)\\odot f'(z^{(l)})$ أي يُمرَّر إلى الخلف عبر الأوزان. ويكرر التدريب التمرير الأمامي فالخسارة فالتمرير الخلفي فالتحديث على دفعات صغيرة ولعدة حقب (الحقبة epoch مرور كامل على بيانات التدريب). ونقاوم فرط التخصيص بالإيقاف المبكر والتنظيم وdropout وبيانات أكثر؛ ونقيس المدخلات. الشيفرة:\nfrom sklearn.neural_network import MLPClassifier\nnet = MLPClassifier(hidden_layer_sizes=(8,), max_iter=500, random_state=0)\nnet.fit(X_train_scaled, y_train)"
+    }
+   ],
+   "why": [
+    {
+     "en": "You can compute a neuron's output, run a perceptron update, push values through a small network, and do one backpropagation step by hand.",
+     "ar": "تستطيع حساب مخرج عصبون، وتنفيذ تحديث بيرسبترون، وتمرير قيم عبر شبكة صغيرة، وإجراء خطوة انتشار خلفي واحدة يدويًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Show that a perceptron with $w=(1,1)$ and $b=-1.5$ computes AND. Then do one learning update from $w=(0,0)$, $b=0$, $\\eta=1$ on the sample $x=(1,1)$ with $y=1$.",
+      "ar": "بيّن أن بيرسبترون بـ $w=(1,1)$ و$b=-1.5$ ينفذ AND. ثم نفّذ تحديث تعلّم واحدًا من $w=(0,0)$ و$b=0$ و$\\eta=1$ على العيّنة $x=(1,1)$ بوسم $y=1$."
+     },
+     "steps": [
+      {
+       "en": "$z=x_1+x_2-1.5$. For $(0,0)$: $-1.5$, output 0. For $(0,1)$ and $(1,0)$: $-0.5$, output 0.",
+       "ar": "$z=x_1+x_2-1.5$. للنقطة $(0,0)$: $-1.5$ والمخرج 0. وللنقطتين $(0,1)$ و$(1,0)$: $-0.5$ والمخرج 0."
+      },
+      {
+       "en": "For $(1,1)$: $z=0.5>0$, output 1. These four outputs are exactly AND.",
+       "ar": "للنقطة $(1,1)$: $z=0.5>0$ والمخرج 1. هذه المخرجات الأربعة هي AND تمامًا."
+      },
+      {
+       "en": "Learning: with $w=(0,0)$, $b=0$ we get $z=0$, not greater than 0, so $\\hat y=0$ but $y=1$. The error is $y-\\hat y=1$.",
+       "ar": "التعلّم: عند $w=(0,0)$ و$b=0$ نجد $z=0$ وهو ليس أكبر من 0 فـ $\\hat y=0$ بينما $y=1$. فالخطأ $y-\\hat y=1$."
+      },
+      {
+       "en": "Update: $w=(0,0)+1\\cdot1\\cdot(1,1)=(1,1)$ and $b=0+1\\cdot1=1$. Now $z=1+1+1=3>0$ and the sample is classified correctly.",
+       "ar": "التحديث: $w=(0,0)+1\\cdot1\\cdot(1,1)=(1,1)$ و$b=0+1\\cdot1=1$. صار $z=1+1+1=3>0$ وتُصنَّف العيّنة صحيحًا."
+      }
+     ],
+     "ans": {
+      "en": "AND is computed by the given weights; after the update $w=(1,1)$, $b=1$.",
+      "ar": "الأوزان المعطاة تنفذ AND؛ وبعد التحديث $w=(1,1)$ و$b=1$."
+     }
+    },
+    {
+     "q": {
+      "en": "A network has 2 inputs, 2 ReLU hidden units and 1 sigmoid output. Hidden weights: unit 1 has $(1,-1)$ and bias 0; unit 2 has $(0.5,0.5)$ and bias $-1$. Output weights $(2,1)$ and bias $0.5$. Compute the output for $x=(1,2)$ and count the parameters.",
+      "ar": "شبكة فيها مدخلان ووحدتان مخفيتان ReLU ومخرج سيجمويد واحد. أوزان الوحدة المخفية 1 هي $(1,-1)$ وانحيازها 0؛ والوحدة 2 أوزانها $(0.5,0.5)$ وانحيازها $-1$. وأوزان المخرج $(2,1)$ وانحيازه $0.5$. احسب المخرج عند $x=(1,2)$ واحسب عدد المعاملات."
+     },
+     "steps": [
+      {
+       "en": "Hidden 1: $z_1=1(1)+(-1)(2)+0=-1$, $h_1=\\max(0,-1)=0$.",
+       "ar": "المخفية 1: $z_1=1(1)+(-1)(2)+0=-1$ و$h_1=\\max(0,-1)=0$."
+      },
+      {
+       "en": "Hidden 2: $z_2=0.5(1)+0.5(2)-1=0.5$, $h_2=0.5$.",
+       "ar": "المخفية 2: $z_2=0.5(1)+0.5(2)-1=0.5$ و$h_2=0.5$."
+      },
+      {
+       "en": "Output: $z=2(0)+1(0.5)+0.5=1.0$, $a=\\sigma(1)=0.731$.",
+       "ar": "المخرج: $z=2(0)+1(0.5)+0.5=1.0$ و$a=\\sigma(1)=0.731$."
+      },
+      {
+       "en": "Parameters: hidden layer $2\\times2+2=6$, output layer $2\\times1+1=3$, total 9.",
+       "ar": "المعاملات: الطبقة المخفية $2\\times2+2=6$ وطبقة المخرج $2\\times1+1=3$ والمجموع 9."
+      }
+     ],
+     "ans": {
+      "en": "The output is $0.731$ and the network has 9 parameters.",
+      "ar": "المخرج $0.731$ وللشبكة 9 معاملات."
+     }
+    },
+    {
+     "q": {
+      "en": "One backpropagation step. A sigmoid neuron has $w=(0.5,-0.3)$, $b=0.1$, input $x=(1,2)$, target $y=1$, squared loss $L=\\frac12(a-y)^2$ and $\\alpha=0.8$. Compute the forward pass, all gradients, the updated weights and the new output.",
+      "ar": "خطوة انتشار خلفي واحدة. عصبون سيجمويد فيه $w=(0.5,-0.3)$ و$b=0.1$ والمدخل $x=(1,2)$ والهدف $y=1$ وخسارة المربعات $L=\\frac12(a-y)^2$ و$\\alpha=0.8$. احسب التمرير الأمامي وكل المشتقات والأوزان المحدَّثة والمخرج الجديد."
+     },
+     "steps": [
+      {
+       "en": "Forward: $z=0.5(1)-0.3(2)+0.1=0$, so $a=\\sigma(0)=0.5$ and $L=\\frac12(0.5-1)^2=0.125$.",
+       "ar": "الأمامي: $z=0.5(1)-0.3(2)+0.1=0$ فـ $a=\\sigma(0)=0.5$ و$L=\\frac12(0.5-1)^2=0.125$."
+      },
+      {
+       "en": "Backward: $\\frac{\\partial L}{\\partial a}=a-y=-0.5$; $\\frac{da}{dz}=0.5(0.5)=0.25$; $\\delta=-0.5\\times0.25=-0.125$.",
+       "ar": "الخلفي: $\\frac{\\partial L}{\\partial a}=a-y=-0.5$؛ و$\\frac{da}{dz}=0.5(0.5)=0.25$؛ و$\\delta=-0.5\\times0.25=-0.125$."
+      },
+      {
+       "en": "Gradients: $\\frac{\\partial L}{\\partial w_1}=\\delta x_1=-0.125$; $\\frac{\\partial L}{\\partial w_2}=\\delta x_2=-0.25$; $\\frac{\\partial L}{\\partial b}=-0.125$.",
+       "ar": "المشتقات: $\\frac{\\partial L}{\\partial w_1}=\\delta x_1=-0.125$؛ و$\\frac{\\partial L}{\\partial w_2}=\\delta x_2=-0.25$؛ و$\\frac{\\partial L}{\\partial b}=-0.125$."
+      },
+      {
+       "en": "Update: $w_1=0.5-0.8(-0.125)=0.6$; $w_2=-0.3-0.8(-0.25)=-0.1$; $b=0.1-0.8(-0.125)=0.2$. New $z=0.6-0.2+0.2=0.6$, $a=\\sigma(0.6)=0.646$, $L=\\frac12(0.354)^2=0.063$.",
+       "ar": "التحديث: $w_1=0.5-0.8(-0.125)=0.6$؛ و$w_2=-0.3-0.8(-0.25)=-0.1$؛ و$b=0.1-0.8(-0.125)=0.2$. فـ $z$ الجديد $=0.6-0.2+0.2=0.6$ و$a=\\sigma(0.6)=0.646$ و$L=\\frac12(0.354)^2=0.063$."
+      }
+     ],
+     "ans": {
+      "en": "New weights $(0.6,-0.1)$, $b=0.2$; the output rises from $0.5$ to $0.646$ and the loss falls from $0.125$ to $0.063$.",
+      "ar": "الأوزان الجديدة $(0.6,-0.1)$ و$b=0.2$؛ يرتفع المخرج من $0.5$ إلى $0.646$ وتنخفض الخسارة من $0.125$ إلى $0.063$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Stack many linear layers and the network can learn curves.",
+      "ar": "أكدّس طبقات خطية كثيرة فتتعلم الشبكة منحنيات."
+     },
+     "cause": {
+      "en": "Forgetting the activation function.",
+      "ar": "نسيان دالة التنشيط."
+     },
+     "right": {
+      "en": "Two linear layers equal one linear layer. Only a non-linear activation (ReLU, sigmoid, tanh) between them gives the network power to learn curves.",
+      "ar": "طبقتان خطيتان تساويان طبقة خطية واحدة. وحدها دالة تنشيط غير خطية (ReLU أو سيجمويد أو tanh) بينهما تمنح الشبكة قدرة تعلّم المنحنيات."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Backpropagation is a different learning algorithm from gradient descent.",
+      "ar": "الانتشار الخلفي خوارزمية تعلّم مختلفة عن الانحدار التدريجي."
+     },
+     "cause": {
+      "en": "The two names appear together and seem to compete.",
+      "ar": "الاسمان يردان معًا فيبدوان متنافسين."
+     },
+     "right": {
+      "en": "Backpropagation only computes the gradients efficiently with the chain rule. Gradient descent (or a variant such as Adam) then uses them to update the weights.",
+      "ar": "الانتشار الخلفي يحسب المشتقات بكفاءة بقاعدة السلسلة فقط. ثم يستعملها الانحدار التدريجي (أو نسخة منه مثل Adam) لتحديث الأوزان."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Start all weights at zero.",
+      "ar": "أبدأ كل الأوزان من الصفر."
+     },
+     "cause": {
+      "en": "Zero looks like a neutral start.",
+      "ar": "الصفر يبدو بداية محايدة."
+     },
+     "right": {
+      "en": "In a hidden layer, equal weights give every unit the same output and the same gradient, so they never become different. Start with small random weights.",
+      "ar": "في طبقة مخفية تعطي الأوزان المتساوية كل وحدة المخرج والمشتقة نفسيهما فلا تختلف الوحدات أبدًا. نبدأ بأوزان عشوائية صغيرة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Workflow pitfalls, class imbalance and ethics in ML",
+    "ar": "مزالق العمل وعدم توازن الفئات والأخلاقيات (Pitfalls and ethics)"
+   },
+   "idea": [
+    {
+     "en": "Imagine a student who sees the exam answers the night before. He scores 100, and the 100 tells you nothing about what he knows. Data leakage is the same: information that would not be available at prediction time sneaks into training, so the test score looks excellent and the real performance is poor. Now imagine a guard who says 'no thief today' every day: he is right on 999 days in 1000 and he is useless. That is the class imbalance problem.",
+     "ar": "تخيّل طالبًا رأى أجوبة الامتحان في الليلة السابقة. نال 100 وهذه الـ 100 لا تدل على ما يعرفه. وتسريب البيانات (data leakage) مثله: معلومات لا تتوفر وقت التنبؤ تتسلل إلى التدريب فتبدو نتيجة الاختبار ممتازة والأداء الحقيقي ضعيفًا. وتخيّل الآن حارسًا يقول كل يوم: لا لصوص اليوم. هو مصيب في 999 يومًا من 1000 وهو عديم الفائدة. هذه مشكلة عدم توازن الفئات (class imbalance)."
+    },
+    {
+     "en": "Both are about how honestly we measure. A model is judged on what it will face tomorrow, so the test must look like tomorrow: the data must be separate, in the same form, and measured by the metric that matches the cost of mistakes. A third pitfall is not statistical but human: a model learns from past data made by people, so it can copy their unfairness, and its mistakes may fall more on some groups. The analogies stop at ethics: no formula settles what is fair, so the choice has to be made openly with the people affected.",
+     "ar": "كلاهما يتعلق بصدق القياس. فالنموذج يُحكم عليه بما سيواجهه غدًا، فيجب أن يشبه الاختبار الغد: بيانات منفصلة وبالصورة نفسها وبمقياس يناسب كلفة الأخطاء. والمزلق الثالث ليس إحصائيًا بل بشري: النموذج يتعلم من بيانات الماضي التي صنعها الناس فقد ينسخ ظلمهم، وقد تقع أخطاؤه على فئات أكثر من غيرها. ويتوقف التشبيهان عند الأخلاق: لا معادلة تحسم ما هو عادل، فيجب اتخاذ القرار علنًا مع المتأثرين به."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Leakage: (1) Preprocessing before splitting: scalers, imputers, feature selection and PCA must be fitted on the training part only (a pipeline does this). (2) Target leakage: a feature that is created after the outcome or encodes it (for example 'treatment given' used to predict 'has the disease'). (3) Duplicates or the same person, device or customer in both train and test. (4) Time: with time-ordered data, train on the past and test on the future, not a random shuffle. Symptom: results that are too good to be true.",
+     "ar": "التسريب: (1) المعالجة قبل التقسيم: أدوات القياس وتعويض المفقود واختيار الخصائص وPCA يجب ضبطها على جزء التدريب فقط (وخط المعالجة pipeline يفعل ذلك). (2) تسريب الهدف: خاصية تُنشأ بعد النتيجة أو تحمل النتيجة نفسها (مثل 'أُعطي العلاج' للتنبؤ بـ 'مصاب بالمرض'). (3) تكرار العيّنة نفسها، أو الشخص أو الجهاز أو العميل نفسه، في التدريب والاختبار معًا. (4) الزمن: في بيانات مرتبة زمنيًا ندرّب على الماضي ونختبر على المستقبل لا بخلط عشوائي. والعَرَض: نتائج أجمل من أن تكون صحيحة."
+    },
+    {
+     "en": "Imbalance: when one class is rare, accuracy hides failure. Use a stratified split, report precision, recall and $F_1$ (or the precision-recall curve), and then act: class weights in the loss, oversampling the rare class or undersampling the common one (only on the training set, after splitting), and moving the decision threshold. Always compare with a baseline such as 'always predict the majority class'. Ethics and fairness: sources of harm are unrepresentative data, historical bias in labels, proxy features (a district can stand for ethnicity or income, so deleting the sensitive column is not enough), and uses beyond the original purpose. Check error rates by group: equal opportunity asks for equal true positive rates across groups; demographic parity asks for equal positive prediction rates; these can conflict. Also respect privacy and consent, explain decisions where people are affected, keep a human able to review and appeal, document the data and the limits of the model, and monitor it after deployment because data drifts. Code:\nfrom sklearn.linear_model import LogisticRegression\nclf = LogisticRegression(class_weight='balanced', max_iter=200)",
+     "ar": "عدم التوازن: عندما تكون فئة نادرة تخفي الدقة الكلية الفشل. نستعمل تقسيمًا طبقيًا ونبلغ عن الدقة والاستدعاء و$F_1$ (أو منحنى الدقة والاستدعاء) ثم نتصرف: أوزان للفئات في الخسارة، وتكثير الفئة النادرة (oversampling) أو تقليل الشائعة (undersampling) على مجموعة التدريب فقط وبعد التقسيم، وتحريك حد القرار. ونقارن دائمًا بخط أساس مثل 'تنبأ دائمًا بفئة الأغلبية'. الأخلاق والعدالة: مصادر الضرر هي بيانات غير ممثِّلة، وانحياز تاريخي في الأوسمة، وخصائص بديلة (proxy) (فالحي قد يدل على العرق أو الدخل فلا يكفي حذف العمود الحساس)، واستعمالات تتجاوز الغرض الأصلي. نفحص معدلات الخطأ بحسب الفئات: تكافؤ الفرص (equal opportunity) يطلب تساوي معدل الموجب الصحيح بين الفئات؛ والتكافؤ الديموغرافي (demographic parity) يطلب تساوي معدل التنبؤ الموجب؛ وقد يتعارضان. ونحترم الخصوصية والموافقة، ونفسّر القرارات التي تمس الناس، ونبقي إنسانًا قادرًا على المراجعة والاعتراض، ونوثّق البيانات وحدود النموذج، ونراقبه بعد النشر لأن البيانات تتغير. الشيفرة:\nfrom sklearn.linear_model import LogisticRegression\nclf = LogisticRegression(class_weight='balanced', max_iter=200)"
+    }
+   ],
+   "why": [
+    {
+     "en": "You can spot leakage in a pipeline, show with numbers why accuracy fails on rare events, and check a model for unequal error rates across groups.",
+     "ar": "تستطيع كشف التسريب في خط المعالجة، وإظهار لماذا تفشل الدقة الكلية في الأحداث النادرة بالأرقام، وفحص نموذج بحثًا عن تفاوت معدلات الخطأ بين الفئات."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Training values of a feature are $2,4,6,8$ and one test value is $100$. Standardise the test value (a) with the mean and standard deviation of the training values only, and (b) with the mean and standard deviation of all five values. Which is leakage and what does it hide?",
+      "ar": "قيم الخاصية في التدريب $2,4,6,8$ وقيمة اختبار واحدة $100$. وحّد معياريًا قيمة الاختبار (أ) بمتوسط قيم التدريب وانحرافها المعياري فقط، و(ب) بمتوسط القيم الخمس كلها وانحرافها المعياري. أيهما تسريب وماذا يخفي؟"
+     },
+     "steps": [
+      {
+       "en": "(a) Training mean $=5$, population standard deviation $=\\sqrt{5}=2.236$. $z=\\frac{100-5}{2.236}=42.5$.",
+       "ar": "(أ) متوسط التدريب $=5$ والانحراف المعياري $=\\sqrt{5}=2.236$. $z=\\frac{100-5}{2.236}=42.5$."
+      },
+      {
+       "en": "(b) All five: mean $=\\frac{120}{5}=24$, standard deviation $=38.05$. $z=\\frac{100-24}{38.05}=2.0$.",
+       "ar": "(ب) القيم الخمس: المتوسط $=\\frac{120}{5}=24$ والانحراف المعياري $=38.05$. $z=\\frac{100-24}{38.05}=2.0$."
+      },
+      {
+       "en": "(b) is leakage: the test value itself changed the mean and spread, so the extreme value looks only 2 standard deviations away.",
+       "ar": "(ب) تسريب: قيمة الاختبار نفسها غيّرت المتوسط والانتشار فبدت القيمة المتطرفة على بعد انحرافين معياريين فقط."
+      },
+      {
+       "en": "In real use the model will not know the future values, so (a) shows the truth: this input is far outside anything seen in training.",
+       "ar": "في الاستعمال الحقيقي لن يعرف النموذج القيم المستقبلية، فيُظهر (أ) الحقيقة: هذا المدخل بعيد جدًا عن كل ما رآه في التدريب."
+      }
+     ],
+     "ans": {
+      "en": "(a) $z\\approx42.5$ (correct); (b) $z\\approx2.0$ (leakage that hides the outlier). Fit the scaler on training data only.",
+      "ar": "(أ) $z\\approx42.5$ (صحيح)؛ (ب) $z\\approx2.0$ (تسريب يخفي القيمة الشاذة). نضبط أداة القياس على بيانات التدريب فقط."
+     }
+    },
+    {
+     "q": {
+      "en": "Among 2000 card transactions, 20 are fraud. Model A always predicts 'legitimate'. Model B flags 40 transactions, of which 15 are really fraud. Compute accuracy, precision and recall for both and say which you prefer.",
+      "ar": "من بين 2000 عملية بطاقة، 20 عملية احتيال. النموذج A يتنبأ دائمًا بأنها 'سليمة'. والنموذج B يعلّم 40 عملية منها 15 احتيال فعلًا. احسب الدقة الكلية والدقة والاستدعاء للنموذجين وبيّن أيهما تفضّل."
+     },
+     "steps": [
+      {
+       "en": "Model A: $TP=0$, $FP=0$, $FN=20$, $TN=1980$. Accuracy $=1980/2000=0.99$; recall $=0/20=0$; precision is undefined (nothing flagged).",
+       "ar": "النموذج A: $TP=0$ و$FP=0$ و$FN=20$ و$TN=1980$. الدقة الكلية $=1980/2000=0.99$؛ والاستدعاء $=0/20=0$؛ والدقة غير معرَّفة (لم يُعلَّم شيء)."
+      },
+      {
+       "en": "Model B: $TP=15$, $FP=40-15=25$, $FN=20-15=5$, $TN=2000-15-25-5=1955$.",
+       "ar": "النموذج B: $TP=15$ و$FP=40-15=25$ و$FN=20-15=5$ و$TN=2000-15-25-5=1955$."
+      },
+      {
+       "en": "Accuracy $=\\frac{15+1955}{2000}=0.985$; precision $=\\frac{15}{40}=0.375$; recall $=\\frac{15}{20}=0.75$; $F_1=\\frac{2(0.375)(0.75)}{1.125}=0.5$.",
+       "ar": "الدقة الكلية $=\\frac{15+1955}{2000}=0.985$؛ والدقة $=\\frac{15}{40}=0.375$؛ والاستدعاء $=\\frac{15}{20}=0.75$؛ و$F_1=\\frac{2(0.375)(0.75)}{1.125}=0.5$."
+      },
+      {
+       "en": "Model A has the higher accuracy (0.99) but catches no fraud. B catches 75% of fraud at the cost of 25 false alarms, which humans can check. Prefer B.",
+       "ar": "للنموذج A دقة كلية أعلى (0.99) لكنه لا يكشف أي احتيال. أما B فيكشف 75% من الاحتيال بكلفة 25 إنذارًا كاذبًا يستطيع الناس فحصها. نفضّل B."
+      }
+     ],
+     "ans": {
+      "en": "A: accuracy 0.99, recall 0. B: accuracy 0.985, precision 0.375, recall 0.75, $F_1=0.5$. Prefer B.",
+      "ar": "A: دقة كلية 0.99 واستدعاء 0. B: دقة كلية 0.985 ودقة 0.375 واستدعاء 0.75 و$F_1=0.5$. نفضّل B."
+     }
+    },
+    {
+     "q": {
+      "en": "A loan model uses one threshold for everyone. Among people who would in fact repay, it wrongly rejects 10 of 100 in group A and 30 of 100 in group B. What is being measured, what does it show, and what would you do?",
+      "ar": "نموذج قروض يستعمل حدًا واحدًا للجميع. من بين من كانوا سيسددون فعلًا يرفض خطأً 10 من 100 في المجموعة A و30 من 100 في المجموعة B. ماذا نقيس وماذا يُظهر وماذا تفعل؟"
+     },
+     "steps": [
+      {
+       "en": "This is the error rate on the people who deserved approval: the false negative rate for approval (equivalently $1-$TPR for approval).",
+       "ar": "هذا معدل الخطأ بين من يستحقون الموافقة: معدل السالب الكاذب للموافقة (أي $1-$ معدل الموجب الصحيح للموافقة)."
+      },
+      {
+       "en": "Group A: $10/100=10\\%$. Group B: $30/100=30\\%$. Group B is wrongly rejected three times as often.",
+       "ar": "المجموعة A: $10/100=10\\%$. والمجموعة B: $30/100=30\\%$. تُرفض المجموعة B خطأً ثلاثة أضعاف."
+      },
+      {
+       "en": "The overall accuracy can look fine while one group carries the harm, so the check must be done by group. This violates equal opportunity (equal true positive rates).",
+       "ar": "قد تبدو الدقة الكلية جيدة بينما تتحمل مجموعة واحدة الضرر، لذلك يجب إجراء الفحص بحسب المجموعة. وهذا يخالف تكافؤ الفرص (تساوي معدل الموجب الصحيح)."
+      },
+      {
+       "en": "Next steps: look for unrepresentative data or label bias, look for proxy features, consider group-aware evaluation or thresholds, involve the people affected, and monitor after release.",
+       "ar": "الخطوات التالية: فحص عدم تمثيل البيانات وانحياز الأوسمة، والبحث عن الخصائص البديلة، والنظر في تقييم أو حدود تراعي المجموعات، وإشراك المتأثرين، والمراقبة بعد الإطلاق."
+      }
+     ],
+     "ans": {
+      "en": "False rejection rates of 10% against 30%: an unequal error rate that must be investigated, not hidden by overall accuracy.",
+      "ar": "معدلا رفض خاطئ 10% مقابل 30%: تفاوت في معدل الخطأ يجب التحقيق فيه وعدم إخفائه بالدقة الكلية."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Remove the sensitive column (for example gender) and the model is fair.",
+      "ar": "أحذف العمود الحساس (مثل الجنس) فيصبح النموذج عادلًا."
+     },
+     "cause": {
+      "en": "Not seeing that other features can carry the same information.",
+      "ar": "عدم ملاحظة أن خصائص أخرى قد تحمل المعلومة نفسها."
+     },
+     "right": {
+      "en": "Proxy features such as district or job title can encode it, and historical labels can be biased. Measure error rates by group even if the column is not used.",
+      "ar": "قد تحملها خصائص بديلة مثل الحي أو المسمى الوظيفي، وقد تكون الأوسمة التاريخية متحيزة. نقيس معدلات الخطأ بحسب المجموعة حتى لو لم نستعمل العمود."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Oversample the rare class first, then split into train and test.",
+      "ar": "أكثّر الفئة النادرة أولًا ثم أقسّم إلى تدريب واختبار."
+     },
+     "cause": {
+      "en": "Thinking balancing is just data preparation.",
+      "ar": "اعتبار الموازنة تحضير بيانات فقط."
+     },
+     "right": {
+      "en": "Copies of the same sample then land in both parts, which is leakage and gives fake results. Split first, balance the training part only, and keep the test set natural.",
+      "ar": "فتقع نسخ من العيّنة نفسها في الجزأين وهذا تسريب يعطي نتائج وهمية. نقسّم أولًا ونوازن جزء التدريب فقط ونبقي الاختبار طبيعيًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Once the test score is high, the model stays good forever.",
+      "ar": "ما دامت نتيجة الاختبار عالية يبقى النموذج جيدًا للأبد."
+     },
+     "cause": {
+      "en": "Forgetting that the world changes.",
+      "ar": "نسيان أن العالم يتغير."
+     },
+     "right": {
+      "en": "Customers, prices and behaviour drift, so the data in use no longer matches the training data. Monitor the performance and retrain when it drops.",
+      "ar": "يتغير العملاء والأسعار والسلوك فلا تطابق البيانات المستعملة بيانات التدريب. نراقب الأداء ونعيد التدريب عند هبوطه."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "Name the type of learning: (a) predict tomorrow's temperature from past weather records; (b) group news articles by topic when no topic labels exist; (c) a robot is rewarded each time it reaches the door and learns a path.",
+    "ar": "سمِّ نوع التعلّم: (أ) التنبؤ بحرارة الغد من سجلات الطقس السابقة؛ (ب) تجميع مقالات إخبارية بحسب الموضوع دون وجود وسوم للموضوع؛ (ج) روبوت يُكافأ كلما بلغ الباب ويتعلم مسارًا."
+   },
+   "ans": {
+    "en": "(a) supervised regression; (b) unsupervised clustering; (c) reinforcement learning.",
+    "ar": "(أ) انحدار موجَّه؛ (ب) عنقدة غير موجَّهة؛ (ج) تعلّم معزَّز."
+   },
+   "sol": [
+    {
+     "en": "(a) The label (temperature) is a number known from history: supervised regression.",
+     "ar": "(أ) الوسم (الحرارة) رقم معروف من التاريخ: انحدار موجَّه."
+    },
+    {
+     "en": "(b) No labels, we want groups: unsupervised clustering.",
+     "ar": "(ب) لا وسوم ونريد مجموعات: عنقدة غير موجَّهة."
+    },
+    {
+     "en": "(c) An agent acts and receives rewards: reinforcement learning.",
+     "ar": "(ج) وكيل يتصرف ويستلم مكافآت: تعلّم معزَّز."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "A dataset has 2400 samples. (a) Split 60/20/20 into train, validation and test. (b) With 4-fold cross-validation on all 2400, how many samples are in each fold, and how many are used to train in each round?",
+    "ar": "مجموعة بيانات فيها 2400 عيّنة. (أ) قسّمها 60/20/20 إلى تدريب وتحقق واختبار. (ب) في تحقق متقاطع بأربع طيّات على الـ 2400 كم عيّنة في كل طيّة وكم للتدريب في كل جولة؟"
+   },
+   "ans": {
+    "en": "(a) 1440 / 480 / 480. (b) 600 per fold; 1800 train and 600 validate each round.",
+    "ar": "(أ) 1440 / 480 / 480. (ب) 600 في كل طيّة؛ و1800 للتدريب و600 للتحقق في كل جولة."
+   },
+   "sol": [
+    {
+     "en": "$0.6\\times2400=1440$, $0.2\\times2400=480$, and $480$ again.",
+     "ar": "$0.6\\times2400=1440$ و$0.2\\times2400=480$ و$480$ مرة أخرى."
+    },
+    {
+     "en": "Each fold has $2400/4=600$ samples.",
+     "ar": "كل طيّة فيها $2400/4=600$ عيّنة."
+    },
+    {
+     "en": "Each round trains on 3 folds $=1800$ and validates on 1 fold $=600$.",
+     "ar": "كل جولة تدرّب على 3 طيّات $=1800$ وتتحقق على طيّة واحدة $=600$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 1,
+   "q": {
+    "en": "Two models have expected squared error made of $\\text{bias}^2$, variance and noise $\\sigma^2=2$. Model A: $\\text{bias}^2=4$, variance $=1$. Model B: $\\text{bias}^2=1$, variance $=3$. Which has the lower expected error, which one is more likely to overfit, and what is the lowest error any model could reach?",
+    "ar": "لنموذجين خطأ تربيعي متوقع يتكون من $\\text{bias}^2$ والتباين والضوضاء $\\sigma^2=2$. النموذج A: $\\text{bias}^2=4$ والتباين $=1$. النموذج B: $\\text{bias}^2=1$ والتباين $=3$. أيهما أقل خطأ متوقعًا، وأيهما أرجح أن يفرط في التخصيص، وما أقل خطأ يمكن أن يبلغه أي نموذج؟"
+   },
+   "ans": {
+    "en": "A: $7$; B: $6$, so B is better. B (high variance) is more likely to overfit; A underfits. No model can go below $\\sigma^2=2$.",
+    "ar": "A: $7$؛ B: $6$ فـ B أفضل. وB (تباين عالٍ) أرجح أن يفرط في التخصيص؛ أما A فنقص تخصيص. ولا يستطيع أي نموذج النزول عن $\\sigma^2=2$."
+   },
+   "sol": [
+    {
+     "en": "Total error $=\\text{bias}^2+\\text{variance}+\\sigma^2$.",
+     "ar": "الخطأ الكلي $=\\text{bias}^2+\\text{variance}+\\sigma^2$."
+    },
+    {
+     "en": "A: $4+1+2=7$. B: $1+3+2=6$. B is lower.",
+     "ar": "A: $4+1+2=7$. B: $1+3+2=6$. فـ B أقل."
+    },
+    {
+     "en": "Variance is larger in B (3 against 1), so it changes more with the training sample: overfitting. A has the large bias, so it is too simple.",
+     "ar": "التباين أكبر في B (3 مقابل 1) فيتغير أكثر مع عيّنة التدريب: فرط تخصيص. وA له انحياز كبير فهو بسيط جدًا."
+    },
+    {
+     "en": "The noise term $\\sigma^2=2$ cannot be removed, so 2 is the floor.",
+     "ar": "حد الضوضاء $\\sigma^2=2$ لا يمكن إزالته فالحد الأدنى 2."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 2,
+   "q": {
+    "en": "Fit $\\hat y=w_0+w_1x$ to $x=1,2,3$ and $y=3,5,7$ with the normal equation. What is the prediction at $x=10$ and the $SSE$?",
+    "ar": "اضبط $\\hat y=w_0+w_1x$ على $x=1,2,3$ و$y=3,5,7$ بالمعادلة الطبيعية. ما التنبؤ عند $x=10$ وما $SSE$؟"
+   },
+   "ans": {
+    "en": "$w=(1,2)$, so $\\hat y=1+2x$; at $x=10$ it is $21$; $SSE=0$ (a perfect fit).",
+    "ar": "$w=(1,2)$ أي $\\hat y=1+2x$؛ وعند $x=10$ يساوي $21$؛ و$SSE=0$ (ملاءمة تامة)."
+   },
+   "sol": [
+    {
+     "en": "$X^TX=\\begin{pmatrix}3&6\\\\6&14\\end{pmatrix}$, $X^Ty=\\begin{pmatrix}15\\\\34\\end{pmatrix}$, determinant $=42-36=6$.",
+     "ar": "$X^TX=\\begin{pmatrix}3&6\\\\6&14\\end{pmatrix}$ و$X^Ty=\\begin{pmatrix}15\\\\34\\end{pmatrix}$ والمحدد $=42-36=6$."
+    },
+    {
+     "en": "$w_0=\\frac{14\\cdot15-6\\cdot34}{6}=\\frac{6}{6}=1$ and $w_1=\\frac{-6\\cdot15+3\\cdot34}{6}=\\frac{12}{6}=2$.",
+     "ar": "$w_0=\\frac{14\\cdot15-6\\cdot34}{6}=\\frac{6}{6}=1$ و$w_1=\\frac{-6\\cdot15+3\\cdot34}{6}=\\frac{12}{6}=2$."
+    },
+    {
+     "en": "Fitted values $3,5,7$ equal $y$, so $SSE=0$. At $x=10$: $1+20=21$.",
+     "ar": "القيم الملائمة $3,5,7$ تساوي $y$ فـ $SSE=0$. وعند $x=10$: $1+20=21$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 2,
+   "q": {
+    "en": "Same data ($x=1,2,3$; $y=3,5,7$). Start at $w_0=0,\\,w_1=0$ with $\\alpha=0.1$ and do one gradient descent step using $J=\\frac1{2m}\\sum(\\hat y-y)^2$. Give the new weights and the loss before and after.",
+    "ar": "البيانات نفسها ($x=1,2,3$ و$y=3,5,7$). ابدأ من $w_0=0,\\,w_1=0$ بمعدل $\\alpha=0.1$ ونفّذ خطوة انحدار تدريجي واحدة بالدالة $J=\\frac1{2m}\\sum(\\hat y-y)^2$. أعطِ الأوزان الجديدة والخسارة قبل الخطوة وبعدها."
+   },
+   "ans": {
+    "en": "$w_0=0.5$, $w_1\\approx1.133$; loss from $13.83$ to $\\approx2.744$.",
+    "ar": "$w_0=0.5$ و$w_1\\approx1.133$؛ والخسارة من $13.83$ إلى $\\approx2.744$."
+   },
+   "sol": [
+    {
+     "en": "Errors $\\hat y-y=-3,-5,-7$. Loss before: $\\frac{9+25+49}{6}=13.83$.",
+     "ar": "الأخطاء $\\hat y-y=-3,-5,-7$. والخسارة قبل الخطوة: $\\frac{9+25+49}{6}=13.83$."
+    },
+    {
+     "en": "$\\partial J/\\partial w_0=\\frac{-15}{3}=-5$; $\\partial J/\\partial w_1=\\frac{-3-10-21}{3}=-11.33$.",
+     "ar": "$\\partial J/\\partial w_0=\\frac{-15}{3}=-5$؛ و$\\partial J/\\partial w_1=\\frac{-3-10-21}{3}=-11.33$."
+    },
+    {
+     "en": "$w_0=0+0.1\\times5=0.5$; $w_1=0+0.1\\times11.33=1.133$.",
+     "ar": "$w_0=0+0.1\\times5=0.5$؛ و$w_1=0+0.1\\times11.33=1.133$."
+    },
+    {
+     "en": "Predictions $1.633,\\,2.767,\\,3.9$; errors $-1.367,-2.233,-3.1$; loss $=\\frac{1.868+4.988+9.61}{6}\\approx2.744$.",
+     "ar": "التنبؤات $1.633,\\,2.767,\\,3.9$؛ والأخطاء $-1.367,-2.233,-3.1$؛ والخسارة $=\\frac{1.868+4.988+9.61}{6}\\approx2.744$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "Prices are $10,20,30,40,50$. Min-max scale the value 30 and standardise the value 40 (use the population standard deviation).",
+    "ar": "الأسعار $10,20,30,40,50$. طبّق min-max على القيمة 30 ووحّد معياريًا القيمة 40 (استعمل الانحراف المعياري للمجتمع)."
+   },
+   "ans": {
+    "en": "Min-max of 30 is $0.5$; the $z$-score of 40 is $0.707$.",
+    "ar": "min-max للقيمة 30 هو $0.5$؛ ودرجة $z$ للقيمة 40 هي $0.707$."
+   },
+   "sol": [
+    {
+     "en": "Min-max: $\\frac{30-10}{50-10}=\\frac{20}{40}=0.5$.",
+     "ar": "الحساب: min-max: $\\frac{30-10}{50-10}=\\frac{20}{40}=0.5$."
+    },
+    {
+     "en": "Mean $=30$. Variance $=\\frac{400+100+0+100+400}{5}=200$, $\\sigma=14.14$.",
+     "ar": "المتوسط $=30$. والتباين $=\\frac{400+100+0+100+400}{5}=200$ و$\\sigma=14.14$."
+    },
+    {
+     "en": "$z=\\frac{40-30}{14.14}=0.707$.",
+     "ar": "الحساب: $z=\\frac{40-30}{14.14}=0.707$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "One feature, no intercept: $x=1,2$ and $y=3,5$. Compute the ordinary weight, the ridge weight with $\\lambda=5$, and the lasso weight (objective $\\frac12\\sum(y-wx)^2+\\lambda|w|$) with $\\lambda=5$ and with $\\lambda=13$.",
+    "ar": "خاصية واحدة بلا جزء مقطوع: $x=1,2$ و$y=3,5$. احسب الوزن العادي ووزن الحافة بـ $\\lambda=5$ ووزن اللاسو (الدالة $\\frac12\\sum(y-wx)^2+\\lambda|w|$) بـ $\\lambda=5$ وبـ $\\lambda=13$."
+   },
+   "ans": {
+    "en": "Ordinary $2.6$; ridge $1.3$; lasso $1.6$ at $\\lambda=5$ and $0$ at $\\lambda=13$.",
+    "ar": "العادي $2.6$؛ والحافة $1.3$؛ واللاسو $1.6$ عند $\\lambda=5$ و$0$ عند $\\lambda=13$."
+   },
+   "sol": [
+    {
+     "en": "$\\sum x^2=1+4=5$ and $a=\\sum xy=3+10=13$. Ordinary: $13/5=2.6$.",
+     "ar": "$\\sum x^2=1+4=5$ و$a=\\sum xy=3+10=13$. العادي: $13/5=2.6$."
+    },
+    {
+     "en": "Ridge: $\\frac{13}{5+5}=1.3$.",
+     "ar": "الحافة: $\\frac{13}{5+5}=1.3$."
+    },
+    {
+     "en": "Lasso $\\lambda=5$: $\\frac{13-5}{5}=1.6$. Lasso $\\lambda=13$: $\\frac{13-13}{5}=0$.",
+     "ar": "اللاسو $\\lambda=5$: $\\frac{13-5}{5}=1.6$. واللاسو $\\lambda=13$: $\\frac{13-13}{5}=0$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "A logistic model has $z=-3+2x$. Find $p=P(y=1\\mid x)$ for $x=2$ and for $x=0.5$, the predicted classes, and the value of $x$ on the decision boundary.",
+    "ar": "نموذج لوجستي فيه $z=-3+2x$. أوجد $p=P(y=1\\mid x)$ عند $x=2$ وعند $x=0.5$ والفئتين المتنبأ بهما وقيمة $x$ على حد القرار."
+   },
+   "ans": {
+    "en": "$x=2$: $z=1$, $p=0.731$, class 1. $x=0.5$: $z=-2$, $p=0.119$, class 0. Boundary at $x=1.5$.",
+    "ar": "$x=2$: $z=1$ و$p=0.731$ والفئة 1. $x=0.5$: $z=-2$ و$p=0.119$ والفئة 0. والحد عند $x=1.5$."
+   },
+   "sol": [
+    {
+     "en": "$x=2$: $z=-3+4=1$, $\\sigma(1)=0.731\\ge0.5$, class 1.",
+     "ar": "$x=2$: $z=-3+4=1$ و$\\sigma(1)=0.731\\ge0.5$ فالفئة 1."
+    },
+    {
+     "en": "$x=0.5$: $z=-3+1=-2$, $\\sigma(-2)=0.119<0.5$, class 0.",
+     "ar": "$x=0.5$: $z=-3+1=-2$ و$\\sigma(-2)=0.119<0.5$ فالفئة 0."
+    },
+    {
+     "en": "Boundary: $z=0$, so $2x=3$ and $x=1.5$.",
+     "ar": "الحد: $z=0$ فـ $2x=3$ و$x=1.5$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "Three samples have $(y,p)$: $(1,0.8)$, $(0,0.3)$, $(0,0.6)$. Compute the average cross-entropy and say which sample contributes most.",
+    "ar": "لثلاث عيّنات الأزواج $(y,p)$: $(1,0.8)$ و$(0,0.3)$ و$(0,0.6)$. احسب متوسط الإنتروبيا المتقاطعة وبيّن أي عيّنة تسهم أكثر."
+   },
+   "ans": {
+    "en": "Average $\\approx0.499$; the third sample contributes most ($0.916$).",
+    "ar": "المتوسط $\\approx0.499$؛ والعيّنة الثالثة تسهم أكثر ($0.916$)."
+   },
+   "sol": [
+    {
+     "en": "Sample 1: $-\\ln0.8=0.223$.",
+     "ar": "العيّنة 1: $-\\ln0.8=0.223$."
+    },
+    {
+     "en": "Sample 2: $-\\ln(1-0.3)=-\\ln0.7=0.357$. Sample 3: $-\\ln(1-0.6)=-\\ln0.4=0.916$.",
+     "ar": "العيّنة 2: $-\\ln(1-0.3)=-\\ln0.7=0.357$. العيّنة 3: $-\\ln(1-0.6)=-\\ln0.4=0.916$."
+    },
+    {
+     "en": "Average $=\\frac{0.223+0.357+0.916}{3}=\\frac{1.496}{3}=0.499$. Sample 3 is the biggest because the model gave 0.6 to class 1 when the truth was 0.",
+     "ar": "المتوسط $=\\frac{0.223+0.357+0.916}{3}=\\frac{1.496}{3}=0.499$. العيّنة 3 الأكبر لأن النموذج أعطى 0.6 للفئة 1 والحقيقة 0."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 5,
+   "q": {
+    "en": "Of 20 training emails, 8 are spam and 12 are not. 'win' appears in 6 spam and 3 non-spam emails; 'report' appears in 1 spam and 6 non-spam emails. Use naive Bayes to find $P(\\text{spam}\\mid\\text{win, report})$ for an email containing both words.",
+    "ar": "من 20 رسالة تدريب، 8 مزعجة و12 غير مزعجة. الكلمة win ترد في 6 رسائل مزعجة وفي 3 غير مزعجة؛ والكلمة report ترد في رسالة مزعجة واحدة وفي 6 غير مزعجة. استعمل بايز الساذج لإيجاد $P(\\text{spam}\\mid\\text{win, report})$ لرسالة فيها الكلمتان."
+   },
+   "ans": {
+    "en": "$\\frac13\\approx0.333$, so classify as not spam.",
+    "ar": "$\\frac13\\approx0.333$ فتُصنَّف غير مزعجة."
+   },
+   "sol": [
+    {
+     "en": "Priors: $P(\\text{spam})=8/20=0.4$, $P(\\text{ham})=0.6$.",
+     "ar": "الاحتمالان المسبقان: $P(\\text{spam})=8/20=0.4$ و$P(\\text{ham})=0.6$."
+    },
+    {
+     "en": "Spam: $0.4\\times\\frac68\\times\\frac18=0.4\\times0.75\\times0.125=0.0375$.",
+     "ar": "المزعجة: $0.4\\times\\frac68\\times\\frac18=0.4\\times0.75\\times0.125=0.0375$."
+    },
+    {
+     "en": "Ham: $0.6\\times\\frac3{12}\\times\\frac6{12}=0.6\\times0.25\\times0.5=0.075$.",
+     "ar": "غير المزعجة: $0.6\\times\\frac3{12}\\times\\frac6{12}=0.6\\times0.25\\times0.5=0.075$."
+    },
+    {
+     "en": "$P(\\text{spam}\\mid x)=\\frac{0.0375}{0.0375+0.075}=\\frac{0.0375}{0.1125}=0.333$.",
+     "ar": "الحساب: $P(\\text{spam}\\mid x)=\\frac{0.0375}{0.0375+0.075}=\\frac{0.0375}{0.1125}=0.333$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 6,
+   "q": {
+    "en": "Compute the entropy and the Gini impurity of a node with 3 positive and 1 negative sample, and of a node with 2 positive and 2 negative samples.",
+    "ar": "احسب الإنتروبيا وشوائب جيني لعقدة فيها 3 عيّنات موجبة وواحدة سالبة، ولعقدة فيها عيّنتان موجبتان وعيّنتان سالبتان."
+   },
+   "ans": {
+    "en": "3+/1-: $H=0.811$, $G=0.375$. 2+/2-: $H=1$, $G=0.5$.",
+    "ar": "3+/1-: $H=0.811$ و$G=0.375$. 2+/2-: $H=1$ و$G=0.5$."
+   },
+   "sol": [
+    {
+     "en": "Node 1: $p=(0.75,0.25)$. $H=-0.75\\log_20.75-0.25\\log_20.25=0.311+0.5=0.811$.",
+     "ar": "العقدة 1: $p=(0.75,0.25)$. $H=-0.75\\log_20.75-0.25\\log_20.25=0.311+0.5=0.811$."
+    },
+    {
+     "en": "$G=1-0.75^2-0.25^2=1-0.5625-0.0625=0.375$.",
+     "ar": "الحساب: $G=1-0.75^2-0.25^2=1-0.5625-0.0625=0.375$."
+    },
+    {
+     "en": "Node 2: $p=(0.5,0.5)$. $H=0.5+0.5=1$ and $G=1-0.25-0.25=0.5$, the maximum for two classes.",
+     "ar": "العقدة 2: $p=(0.5,0.5)$. $H=0.5+0.5=1$ و$G=1-0.25-0.25=0.5$ وهو الأقصى لفئتين."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "A node has 6 positive and 4 negative samples. Split A gives (4+,1-) and (2+,3-). Split B gives (4+,0-) and (2+,4-). Compute the information gain of each and choose the better split.",
+    "ar": "عقدة فيها 6 عيّنات موجبة و4 سالبة. الانقسام A يعطي (4+،1-) و(2+،3-). والانقسام B يعطي (4+،0-) و(2+،4-). احسب الكسب المعلوماتي لكل منهما واختر الأفضل."
+   },
+   "ans": {
+    "en": "$IG(A)\\approx0.125$ and $IG(B)\\approx0.420$, so choose B.",
+    "ar": "$IG(A)\\approx0.125$ و$IG(B)\\approx0.420$ فنختار B."
+   },
+   "sol": [
+    {
+     "en": "Parent: $H(0.6,0.4)=0.971$.",
+     "ar": "الأب: $H(0.6,0.4)=0.971$."
+    },
+    {
+     "en": "Split A: $H(0.8,0.2)=0.722$, $H(0.4,0.6)=0.971$. Weighted $=0.5(0.722)+0.5(0.971)=0.846$. $IG=0.971-0.846=0.125$.",
+     "ar": "الانقسام A: $H(0.8,0.2)=0.722$ و$H(0.4,0.6)=0.971$. الموزون $=0.5(0.722)+0.5(0.971)=0.846$. و$IG=0.971-0.846=0.125$."
+    },
+    {
+     "en": "Split B: left is pure, $H=0$; right $H(\\frac13,\\frac23)=0.918$. Weighted $=0.4(0)+0.6(0.918)=0.551$. $IG=0.971-0.551=0.420$.",
+     "ar": "الانقسام B: اليسار نقي $H=0$؛ واليمين $H(\\frac13,\\frac23)=0.918$. الموزون $=0.4(0)+0.6(0.918)=0.551$. و$IG=0.971-0.551=0.420$."
+    },
+    {
+     "en": "B has the larger gain: it creates a pure child.",
+     "ar": "B أكبر كسبًا: ينتج ابنًا نقيًا."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "An SVM has two support vectors: $(3,0)$ with label $+1$ and $(1,0)$ with label $-1$. Find $w$ and $b$, the margin, and classify $(2.5,5)$.",
+    "ar": "في SVM متجهان داعمان: $(3,0)$ بوسم $+1$ و$(1,0)$ بوسم $-1$. أوجد $w$ و$b$ والهامش وصنّف $(2.5,5)$."
+   },
+   "ans": {
+    "en": "$w=(1,0)$, $b=-2$, margin $2$; $(2.5,5)$ is class $+1$.",
+    "ar": "$w=(1,0)$ و$b=-2$ والهامش $2$؛ والنقطة $(2.5,5)$ من الفئة $+1$."
+   },
+   "sol": [
+    {
+     "en": "By symmetry $w=(a,0)$. Equations: $3a+b=1$ and $a+b=-1$.",
+     "ar": "بالتناظر $w=(a,0)$. المعادلتان: $3a+b=1$ و$a+b=-1$."
+    },
+    {
+     "en": "Subtract: $2a=2$, $a=1$, $b=-2$. Margin $=2/\\|w\\|=2/1=2$, equal to the distance between the points.",
+     "ar": "بالطرح: $2a=2$ فـ $a=1$ و$b=-2$. الهامش $=2/\\|w\\|=2/1=2$ وهو يساوي المسافة بين النقطتين."
+    },
+    {
+     "en": "$f(2.5,5)=1(2.5)+0(5)-2=0.5>0$, so class $+1$. The second coordinate does not matter.",
+     "ar": "$f(2.5,5)=1(2.5)+0(5)-2=0.5>0$ فالفئة $+1$. والإحداثي الثاني لا يؤثر."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "Run k-means with $k=2$ on the points $2,3,4,10,12,20$ starting from centroids $2$ and $12$. Give the final clusters, centroids and $SSE$.",
+    "ar": "شغّل k-means بـ $k=2$ على النقاط $2,3,4,10,12,20$ بمركزين ابتدائيين $2$ و$12$. أعطِ العنقودين النهائيين والمركزين و$SSE$."
+   },
+   "ans": {
+    "en": "Clusters $\\{2,3,4\\}$ and $\\{10,12,20\\}$; centroids $3$ and $14$; $SSE=58$.",
+    "ar": "العنقودان $\\{2,3,4\\}$ و$\\{10,12,20\\}$؛ والمركزان $3$ و$14$؛ و$SSE=58$."
+   },
+   "sol": [
+    {
+     "en": "Assign: 2, 3, 4 are nearer to 2 (for 4: distance 2 against 8); 10, 12, 20 are nearer to 12.",
+     "ar": "الإسناد: النقاط 2 و3 و4 أقرب إلى 2 (للنقطة 4: المسافة 2 مقابل 8)؛ والنقاط 10 و12 و20 أقرب إلى 12."
+    },
+    {
+     "en": "Update: $c_1=\\frac{2+3+4}{3}=3$, $c_2=\\frac{10+12+20}{3}=14$.",
+     "ar": "التحديث: $c_1=\\frac{2+3+4}{3}=3$ و$c_2=\\frac{10+12+20}{3}=14$."
+    },
+    {
+     "en": "Assign again: 4 (1 against 10) stays; 10 (7 against 4) stays with 14. No change, stop.",
+     "ar": "إسناد جديد: النقطة 4 (1 مقابل 10) تبقى؛ والنقطة 10 (7 مقابل 4) تبقى مع 14. لا تغيير فنتوقف."
+    },
+    {
+     "en": "$SSE=(1+0+1)+(16+4+36)=2+56=58$.",
+     "ar": "الحساب: $SSE=(1+0+1)+(16+4+36)=2+56=58$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 9,
+   "q": {
+    "en": "A test gives TP = 30, FP = 10, FN = 20, TN = 40. Compute accuracy, precision, recall and $F_1$.",
+    "ar": "اختبار أعطى TP = 30 وFP = 10 وFN = 20 وTN = 40. احسب الدقة الكلية والدقة والاستدعاء و$F_1$."
+   },
+   "ans": {
+    "en": "Accuracy $0.70$, precision $0.75$, recall $0.60$, $F_1=0.667$.",
+    "ar": "الدقة الكلية $0.70$ والدقة $0.75$ والاستدعاء $0.60$ و$F_1=0.667$."
+   },
+   "sol": [
+    {
+     "en": "$n=100$. Accuracy $=\\frac{30+40}{100}=0.70$.",
+     "ar": "$n=100$. الدقة الكلية $=\\frac{30+40}{100}=0.70$."
+    },
+    {
+     "en": "Precision $=\\frac{30}{40}=0.75$; recall $=\\frac{30}{50}=0.60$.",
+     "ar": "الدقة $=\\frac{30}{40}=0.75$؛ والاستدعاء $=\\frac{30}{50}=0.60$."
+    },
+    {
+     "en": "$F_1=\\frac{2(0.75)(0.60)}{1.35}=\\frac{0.9}{1.35}=0.667$.",
+     "ar": "الحساب: $F_1=\\frac{2(0.75)(0.60)}{1.35}=\\frac{0.9}{1.35}=0.667$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "Positive samples have scores $0.9,0.6,0.35,0.3$ and negative samples have scores $0.5,0.4,0.2$. Compute the AUC by counting pairs.",
+    "ar": "عيّنات موجبة بدرجات $0.9,0.6,0.35,0.3$ وعيّنات سالبة بدرجات $0.5,0.4,0.2$. احسب AUC بعدّ الأزواج."
+   },
+   "ans": {
+    "en": "$AUC=8/12=0.667$.",
+    "ar": "الجواب: $AUC=8/12=0.667$."
+   },
+   "sol": [
+    {
+     "en": "There are $4\\times3=12$ positive-negative pairs.",
+     "ar": "عدد أزواج موجب وسالب $4\\times3=12$."
+    },
+    {
+     "en": "Positive 0.9 beats all 3 negatives; 0.6 beats all 3; 0.35 beats only 0.2 (1); 0.3 beats only 0.2 (1).",
+     "ar": "الموجب 0.9 يتفوق على السالبات الثلاث؛ و0.6 يتفوق على الثلاث؛ و0.35 يتفوق على 0.2 فقط (1)؛ و0.3 يتفوق على 0.2 فقط (1)."
+    },
+    {
+     "en": "Wins $=3+3+1+1=8$, so $AUC=8/12=0.667$.",
+     "ar": "عدد الانتصارات $=3+3+1+1=8$ فـ $AUC=8/12=0.667$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 10,
+   "q": {
+    "en": "A sigmoid neuron has $w=0.25$, $b=0.5$, input $x=2$ and target $y=0$, with loss $L=\\frac12(a-y)^2$. Do one backpropagation step with $\\alpha=1$. Give $a$, $\\delta$, the new $w$ and $b$, and the new output.",
+    "ar": "عصبون سيجمويد فيه $w=0.25$ و$b=0.5$ والمدخل $x=2$ والهدف $y=0$ وخسارته $L=\\frac12(a-y)^2$. نفّذ خطوة انتشار خلفي واحدة بـ $\\alpha=1$. أعطِ $a$ و$\\delta$ والقيمتين الجديدتين لـ $w$ و$b$ والمخرج الجديد."
+   },
+   "ans": {
+    "en": "$a=0.731$, $\\delta=0.1437$, $w=-0.0375$, $b=0.3563$; new output $\\approx0.570$.",
+    "ar": "$a=0.731$ و$\\delta=0.1437$ و$w=-0.0375$ و$b=0.3563$؛ والمخرج الجديد $\\approx0.570$."
+   },
+   "sol": [
+    {
+     "en": "Forward: $z=0.25(2)+0.5=1$, $a=\\sigma(1)=0.7311$, $L=\\frac12(0.7311)^2=0.267$.",
+     "ar": "الأمامي: $z=0.25(2)+0.5=1$ و$a=\\sigma(1)=0.7311$ و$L=\\frac12(0.7311)^2=0.267$."
+    },
+    {
+     "en": "$\\delta=(a-y)a(1-a)=0.7311\\times0.7311\\times0.2689=0.1437$.",
+     "ar": "الحساب: $\\delta=(a-y)a(1-a)=0.7311\\times0.7311\\times0.2689=0.1437$."
+    },
+    {
+     "en": "$\\partial L/\\partial w=\\delta x=0.2875$ and $\\partial L/\\partial b=0.1437$. Update: $w=0.25-0.2875=-0.0375$, $b=0.5-0.1437=0.3563$.",
+     "ar": "$\\partial L/\\partial w=\\delta x=0.2875$ و$\\partial L/\\partial b=0.1437$. التحديث: $w=0.25-0.2875=-0.0375$ و$b=0.5-0.1437=0.3563$."
+    },
+    {
+     "en": "New $z=2(-0.0375)+0.3563=0.2813$, $a=0.570$, closer to the target 0.",
+     "ar": "$z$ الجديد $=2(-0.0375)+0.3563=0.2813$ و$a=0.570$ أقرب إلى الهدف 0."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "Among 10000 patients, 100 are sick. A model flags 120 patients and 80 of them are really sick. Compute accuracy, precision and recall. Compare the accuracy with a model that says 'healthy' for everyone.",
+    "ar": "من بين 10000 مريض، 100 مصاب. نموذج يعلّم 120 مريضًا منهم 80 مصابون فعلًا. احسب الدقة الكلية والدقة والاستدعاء. وقارن الدقة الكلية بنموذج يقول 'سليم' للجميع."
+   },
+   "ans": {
+    "en": "Accuracy $0.994$, precision $0.667$, recall $0.80$; the always-healthy model has accuracy $0.99$ and recall $0$.",
+    "ar": "الدقة الكلية $0.994$ والدقة $0.667$ والاستدعاء $0.80$؛ والنموذج الذي يقول سليم دائمًا دقته الكلية $0.99$ واستدعاؤه $0$."
+   },
+   "sol": [
+    {
+     "en": "$TP=80$, $FP=120-80=40$, $FN=100-80=20$, $TN=10000-80-40-20=9860$.",
+     "ar": "$TP=80$ و$FP=120-80=40$ و$FN=100-80=20$ و$TN=10000-80-40-20=9860$."
+    },
+    {
+     "en": "Accuracy $=\\frac{80+9860}{10000}=0.994$.",
+     "ar": "الدقة الكلية $=\\frac{80+9860}{10000}=0.994$."
+    },
+    {
+     "en": "Precision $=\\frac{80}{120}=0.667$; recall $=\\frac{80}{100}=0.80$.",
+     "ar": "الدقة $=\\frac{80}{120}=0.667$؛ والاستدعاء $=\\frac{80}{100}=0.80$."
+    },
+    {
+     "en": "Always-healthy: accuracy $=\\frac{9900}{10000}=0.99$ but recall $0$. The 0.4 point gap in accuracy hides a huge gap in usefulness.",
+     "ar": "النموذج سليم دائمًا: الدقة الكلية $=\\frac{9900}{10000}=0.99$ لكن الاستدعاء $0$. فرق 0.4 نقطة في الدقة الكلية يخفي فرقًا هائلًا في الفائدة."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Programming in Python: variables, loops, functions, lists, NumPy and pandas, enough to read the short code examples.",
+    "ar": "البرمجة بلغة بايثون: المتغيرات والحلقات والدوال والقوائم وNumPy وpandas بما يكفي لقراءة أمثلة الشيفرة القصيرة."
+   },
+   {
+    "en": "Linear algebra and calculus: vectors, matrices, inverses, eigenvalues, partial derivatives and the chain rule.",
+    "ar": "الجبر الخطي والتفاضل: المتجهات والمصفوفات والمعكوس والقيم الذاتية والمشتقات الجزئية وقاعدة السلسلة."
+   },
+   {
+    "en": "Probability and statistics: conditional probability, Bayes' theorem, mean, variance and distributions.",
+    "ar": "الاحتمال والإحصاء: الاحتمال الشرطي ومبرهنة بايز والمتوسط والتباين والتوزيعات."
+   },
+   {
+    "en": "Introduction to Artificial Intelligence: agents, search and reasoning, which sets the wider setting for learning.",
+    "ar": "مقدمة في الذكاء الاصطناعي: الوكلاء والبحث والاستدلال وهي الإطار الأوسع للتعلّم."
+   }
+  ],
+  "after": [
+   {
+    "en": "Deep learning: convolutional and recurrent networks, frameworks and large-scale training.",
+    "ar": "التعلّم العميق: الشبكات الالتفافية والتكرارية والأطر والتدريب واسع النطاق."
+   },
+   {
+    "en": "Data mining and big data analytics: association rules, large-scale pipelines and data warehouses.",
+    "ar": "تنقيب البيانات وتحليلات البيانات الضخمة: قواعد الارتباط وخطوط المعالجة واسعة النطاق ومستودعات البيانات."
+   },
+   {
+    "en": "Natural language processing and computer vision: text and image tasks built on these models.",
+    "ar": "معالجة اللغات الطبيعية والرؤية الحاسوبية: مهام النصوص والصور المبنية على هذه النماذج."
+   },
+   {
+    "en": "Reinforcement learning, AI ethics and data governance.",
+    "ar": "التعلّم المعزَّز وأخلاقيات الذكاء الاصطناعي وحوكمة البيانات."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Classify a described task as supervised (regression or classification), unsupervised (clustering, dimensionality reduction) or reinforcement learning, and justify it with the label and the goal.",
+   "ar": "صنّف مهمة موصوفة على أنها تعلّم موجَّه (انحدار أو تصنيف) أو غير موجَّه (عنقدة أو تقليل أبعاد) أو معزَّز، وعلّل بالوسم والهدف."
+  },
+  {
+   "en": "For a pair of train and validation errors, state underfitting or overfitting and give two remedies. Never choose a model with the test set.",
+   "ar": "لزوج خطأي التدريب والتحقق حدّد نقص التخصيص أو فرطه واذكر علاجين. ولا تختر نموذجًا بمجموعة الاختبار أبدًا."
+  },
+  {
+   "en": "Linear regression: write the normal equation matrices, solve a 2 by 2 system and predict. Show $X^TX$, $X^Ty$, the determinant and the inverse.",
+   "ar": "الانحدار الخطي: اكتب مصفوفات المعادلة الطبيعية وحل نظامًا 2 في 2 وتنبأ. أظهر $X^TX$ و$X^Ty$ والمحدد والمعكوس."
+  },
+  {
+   "en": "Gradient descent: compute the gradient with the current weights, update all weights together, and report the new loss. Write the formula before the numbers.",
+   "ar": "الانحدار التدريجي: احسب المشتقة بالأوزان الحالية وحدّث كل الأوزان معًا وأبلغ عن الخسارة الجديدة. اكتب الصيغة قبل الأرقام."
+  },
+  {
+   "en": "Explain ridge against lasso in one sentence each (squared penalty shrinks, absolute penalty can give exact zeros) and say how $\\lambda$ is chosen.",
+   "ar": "اشرح الحافة مقابل اللاسو بجملة لكل منهما (عقوبة المربعات تقلّص وعقوبة القيمة المطلقة قد تعطي أصفارًا تامة) وبيّن كيف يُختار $\\lambda$."
+  },
+  {
+   "en": "Logistic regression: compute $z$, then $p=\\sigma(z)$, compare with 0.5, and give the boundary $z=0$. Compute the cross-entropy with natural logs.",
+   "ar": "الانحدار اللوجستي: احسب $z$ ثم $p=\\sigma(z)$ وقارنه بـ 0.5 وأعطِ الحد $z=0$. واحسب الإنتروبيا المتقاطعة بلوغاريتم طبيعي."
+  },
+  {
+   "en": "k-NN: write every distance, sort them, take the $k$ nearest and vote; show how the answer changes with $k$. Naive Bayes: multiply prior and likelihoods for each class, then normalise.",
+   "ar": "k-NN: اكتب كل مسافة ورتّبها وخذ أقرب $k$ وصوّت؛ وبيّن كيف يتغير الجواب مع $k$. وبايز الساذج: اضرب الاحتمال المسبق والإمكانات لكل فئة ثم طبّع."
+  },
+  {
+   "en": "Decision tree: compute parent impurity, child impurities weighted by size, and the gain for each candidate split; choose the largest gain. Write the log base (2 for entropy).",
+   "ar": "شجرة القرار: احسب نقاوة الأب ونقاوة الأبناء موزونة بالحجم والكسب لكل انقسام مرشح؛ واختر الأكبر. واكتب أساس اللوغاريتم (2 للإنتروبيا)."
+  },
+  {
+   "en": "SVM: define margin, support vectors and the role of $C$ and the kernel; solve a two-point example for $w$, $b$ and margin $2/\\|w\\|$.",
+   "ar": "SVM: عرّف الهامش والمتجهات الداعمة ودور $C$ والنواة؛ وحل مثال نقطتين لإيجاد $w$ و$b$ والهامش $2/\\|w\\|$."
+  },
+  {
+   "en": "k-means: show each assignment and each centroid update in a table until nothing changes, then compute the $SSE$. For hierarchical clustering, say which linkage you use and list merge distances.",
+   "ar": "k-means: أظهر كل إسناد وكل تحديث للمراكز في جدول حتى لا يتغير شيء ثم احسب $SSE$. وفي العنقدة الهرمية اذكر نوع الربط ورتّب مسافات الدمج."
+  },
+  {
+   "en": "Metrics: draw the 2 by 2 confusion matrix first, then compute every ratio from it, and say which metric fits the cost of the mistake (recall for missed disease, precision for costly false alarms).",
+   "ar": "المقاييس: ارسم مصفوفة الالتباس 2 في 2 أولًا ثم احسب كل نسبة منها، وبيّن أي مقياس يناسب كلفة الخطأ (الاستدعاء للمرض الفائت والدقة للإنذارات الكاذبة المكلفة)."
+  },
+  {
+   "en": "Neural networks: do the forward pass layer by layer, then the backward pass using $\\delta=(a-y)a(1-a)$, and update with $w-\\alpha\\delta x$. Count parameters as inputs times units plus units.",
+   "ar": "الشبكات العصبية: نفّذ التمرير الأمامي طبقة بطبقة ثم الخلفي بـ $\\delta=(a-y)a(1-a)$ وحدّث بـ $w-\\alpha\\delta x$. وعدّ المعاملات: المدخلات في الوحدات زائد الوحدات."
+  },
+  {
+   "en": "Case questions on leakage, imbalance or fairness: name the problem, say why the reported score is wrong or unfair, and give the fix (split first, stratify, class weights, per-group error rates).",
+   "ar": "أسئلة الحالة عن التسريب أو عدم التوازن أو العدالة: سمِّ المشكلة وبيّن لماذا النتيجة المعلنة خاطئة أو غير عادلة وأعطِ العلاج (التقسيم أولًا والتقسيم الطبقي وأوزان الفئات ومعدلات الخطأ بحسب المجموعة)."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Supervised: labels (regression = number, classification = category). Unsupervised: no labels. Reinforcement: reward from actions.",
+   "ar": "موجَّه: له وسوم (انحدار = رقم وتصنيف = فئة). غير موجَّه: بلا وسوم. معزَّز: مكافأة من الأفعال."
+  },
+  {
+   "en": "Split: train (fit), validation (tune), test (once). $k$-fold CV: average of $k$ validation errors.",
+   "ar": "التقسيم: تدريب (ضبط) وتحقق (اختيار) واختبار (مرة واحدة). CV بـ $k$ طيّة: متوسط $k$ من أخطاء التحقق."
+  },
+  {
+   "en": "Error $=\\text{bias}^2+\\text{variance}+\\sigma^2$. Underfit: both errors high. Overfit: train low, validation high.",
+   "ar": "الخطأ $=\\text{bias}^2+\\text{variance}+\\sigma^2$. نقص التخصيص: الخطآن عاليان. فرط التخصيص: تدريب منخفض وتحقق عالٍ."
+  },
+  {
+   "en": "Normal equation: $w=(X^TX)^{-1}X^Ty$. One feature: $w_1=\\frac{\\sum(x-\\bar x)(y-\\bar y)}{\\sum(x-\\bar x)^2}$, $w_0=\\bar y-w_1\\bar x$.",
+   "ar": "المعادلة الطبيعية: $w=(X^TX)^{-1}X^Ty$. لخاصية واحدة: $w_1=\\frac{\\sum(x-\\bar x)(y-\\bar y)}{\\sum(x-\\bar x)^2}$ و$w_0=\\bar y-w_1\\bar x$."
+  },
+  {
+   "en": "Gradient descent: $w_j\\leftarrow w_j-\\alpha\\frac1m\\sum(\\hat y-y)x_j$, all weights together. $J=\\frac1{2m}\\sum(\\hat y-y)^2$.",
+   "ar": "الانحدار التدريجي: $w_j\\leftarrow w_j-\\alpha\\frac1m\\sum(\\hat y-y)x_j$ لكل الأوزان معًا. و$J=\\frac1{2m}\\sum(\\hat y-y)^2$."
+  },
+  {
+   "en": "Ridge: add $\\lambda\\sum w^2$ (shrinks). Lasso: add $\\lambda\\sum|w|$ (zeros). Scale features; fit the scaler on training data only.",
+   "ar": "الحافة: أضف $\\lambda\\sum w^2$ (تقلّص). واللاسو: أضف $\\lambda\\sum|w|$ (أصفار). نقيس الخصائص ونضبط الأداة على التدريب فقط."
+  },
+  {
+   "en": "Standardise $z=\\frac{x-\\mu}{\\sigma}$. Min-max $\\frac{x-\\min}{\\max-\\min}$. One-hot for unordered categories.",
+   "ar": "التوحيد المعياري $z=\\frac{x-\\mu}{\\sigma}$. وmin-max هو $\\frac{x-\\min}{\\max-\\min}$. والترميز الأحادي للفئات غير المرتبة."
+  },
+  {
+   "en": "Sigmoid $\\sigma(z)=\\frac1{1+e^{-z}}$; $\\sigma(0)=0.5$. Boundary $w\\cdot x+b=0$. Cross-entropy $-[y\\ln p+(1-y)\\ln(1-p)]$; gradient $(p-y)x$.",
+   "ar": "السيجمويد $\\sigma(z)=\\frac1{1+e^{-z}}$ و$\\sigma(0)=0.5$. الحد $w\\cdot x+b=0$. الإنتروبيا المتقاطعة $-[y\\ln p+(1-y)\\ln(1-p)]$ ومشتقتها $(p-y)x$."
+  },
+  {
+   "en": "k-NN: Euclidean distance, vote of $k$ nearest, scale features. Small $k$ = high variance; large $k$ = high bias.",
+   "ar": "k-NN: مسافة إقليدية وتصويت أقرب $k$ وقياس الخصائص. $k$ الصغير تباين عالٍ و$k$ الكبير انحياز عالٍ."
+  },
+  {
+   "en": "Naive Bayes: $P(C\\mid x)\\propto P(C)\\prod P(x_i\\mid C)$; normalise; Laplace $\\frac{\\text{count}+1}{N_C+2}$.",
+   "ar": "بايز الساذج: $P(C\\mid x)\\propto P(C)\\prod P(x_i\\mid C)$ ثم التطبيع؛ ولابلاس $\\frac{\\text{العدد}+1}{N_C+2}$."
+  },
+  {
+   "en": "Entropy $-\\sum p\\log_2p$; Gini $1-\\sum p^2$; gain $=$ parent minus weighted children. Forest = bagging + random features + vote.",
+   "ar": "الإنتروبيا $-\\sum p\\log_2p$؛ وجيني $1-\\sum p^2$؛ والكسب $=$ الأب ناقص الأبناء الموزونين. الغابة = تجميع + خصائص عشوائية + تصويت."
+  },
+  {
+   "en": "SVM: margin $=2/\\|w\\|$; support vectors have $y(w\\cdot x+b)=1$; hinge $\\max(0,1-yf)$; RBF $e^{-\\gamma\\|x-z\\|^2}$.",
+   "ar": "SVM: الهامش $=2/\\|w\\|$؛ والمتجهات الداعمة $y(w\\cdot x+b)=1$؛ والمفصلة $\\max(0,1-yf)$؛ وRBF هي $e^{-\\gamma\\|x-z\\|^2}$."
+  },
+  {
+   "en": "k-means: assign to nearest centroid, move centroid to the mean, repeat; $SSE=\\sum\\|x-\\mu\\|^2$. Single linkage = min distance, complete = max.",
+   "ar": "k-means: أسند إلى أقرب مركز وانقل المركز إلى المتوسط وكرر؛ و$SSE=\\sum\\|x-\\mu\\|^2$. الربط المفرد = أصغر مسافة والكامل = أكبرها."
+  },
+  {
+   "en": "PCA: centre, covariance, eigenvectors = components, explained ratio $\\lambda_i/\\sum\\lambda$.",
+   "ar": "PCA: مركزة ثم التباين المشترك والمتجهات الذاتية = المكونات ونسبة التفسير $\\lambda_i/\\sum\\lambda$."
+  },
+  {
+   "en": "Accuracy $\\frac{TP+TN}{n}$; precision $\\frac{TP}{TP+FP}$; recall $\\frac{TP}{TP+FN}$; $F_1=\\frac{2PR}{P+R}$; $FPR=\\frac{FP}{FP+TN}$.",
+   "ar": "الدقة الكلية $\\frac{TP+TN}{n}$؛ والدقة $\\frac{TP}{TP+FP}$؛ والاستدعاء $\\frac{TP}{TP+FN}$؛ و$F_1=\\frac{2PR}{P+R}$؛ و$FPR=\\frac{FP}{FP+TN}$."
+  },
+  {
+   "en": "AUC = chance a random positive scores above a random negative (0.5 random, 1 perfect). $R^2=1-SSE/SST$; RMSE $=\\sqrt{MSE}$.",
+   "ar": "AUC = احتمال أن يتفوق موجب عشوائي على سالب عشوائي (0.5 عشوائي و1 مثالي). و$R^2=1-SSE/SST$ وRMSE $=\\sqrt{MSE}$."
+  },
+  {
+   "en": "Neuron: $a=f(w\\cdot x+b)$. Perceptron update $w\\leftarrow w+\\eta(y-\\hat y)x$. Backprop: $\\delta=(a-y)a(1-a)$, $\\partial L/\\partial w=\\delta x$.",
+   "ar": "العصبون: $a=f(w\\cdot x+b)$. وتحديث البيرسبترون $w\\leftarrow w+\\eta(y-\\hat y)x$. والانتشار الخلفي: $\\delta=(a-y)a(1-a)$ و$\\partial L/\\partial w=\\delta x$."
+  },
+  {
+   "en": "Leakage: split before any fitting step. Imbalance: use precision, recall, $F_1$; weights; resample training only. Check error rates by group.",
+   "ar": "التسريب: قسّم قبل أي خطوة ضبط. عدم التوازن: استعمل الدقة والاستدعاء و$F_1$ والأوزان وأعد المعاينة في التدريب فقط. افحص معدلات الخطأ بحسب المجموعة."
+  }
+ ]
+}

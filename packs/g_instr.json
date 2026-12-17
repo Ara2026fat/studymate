@@ -1,0 +1,2848 @@
+{
+ "id": "g_instr",
+ "v": 1,
+ "title": {
+  "en": "Measurement and Instrumentation",
+  "ar": "القياسات والأجهزة (Measurement and Instrumentation)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Every engineering decision starts with a number: how hot, how fast, how much pressure, how much load. If the number is wrong, the design, the control system and the safety decision built on it are wrong too. Measurement is the skill of getting a number you can trust and knowing how far you can trust it.",
+    "ar": "كل قرار هندسي يبدأ برقم: كم الحرارة، كم السرعة، كم الضغط، كم الحِمل. وإذا كان الرقم خاطئًا فالتصميم ونظام التحكم وقرار السلامة المبنية عليه كلها خاطئة. القياس هو مهارة الحصول على رقم يمكن الوثوق به ومعرفة إلى أي حد نثق به."
+   },
+   {
+    "en": "The course teaches one habit: for every reading ask three questions. What does the sensor really respond to? How is the signal changed on its way to the display? How big is the possible error? A student who can answer these can read any datasheet and any exam question.",
+    "ar": "يعلّمك المقرر عادة واحدة: مع كل قراءة اسأل ثلاثة أسئلة. لأي شيء يستجيب الحساس فعلًا؟ وكيف تتغير الإشارة في طريقها إلى الشاشة؟ وما مقدار الخطأ المحتمل؟ ومن يجيب عن هذه الأسئلة يستطيع قراءة أي ورقة بيانات وأي سؤال امتحان."
+   }
+  ],
+  "where": [
+   {
+    "en": "Refineries, power and water plants, and factories run on thousands of instruments: temperature, pressure, flow and level transmitters send 4-20 mA signals to control rooms, and the operators and control loops trust them.",
+    "ar": "تعمل المصافي ومحطات الكهرباء والمياه والمصانع بآلاف الأجهزة: مرسِلات الحرارة والضغط والتدفق والمستوى ترسل إشارات 4-20 mA إلى غرف التحكم، ويثق بها المشغلون وحلقات التحكم."
+   },
+   {
+    "en": "Mechanical labs use strain gauges, load cells, accelerometers and encoders to test machines and structures. Electrical and electronics labs use the same ideas with data acquisition cards and filters. Maintenance teams calibrate and troubleshoot instruments every day.",
+    "ar": "تستخدم المختبرات الميكانيكية مقاييس الانفعال وخلايا الحِمل ومقاييس التسارع والمشفّرات لاختبار الآلات والمنشآت. وتستخدم المختبرات الكهربائية والإلكترونية الأفكار نفسها مع بطاقات اكتساب البيانات والمرشحات. وفرق الصيانة تعاير الأجهزة وتصلح أعطالها يوميًّا."
+   }
+  ],
+  "journey": [
+   {
+    "en": "Start with the measurement chain and the static properties of an instrument (range, accuracy, sensitivity). Then learn calibration, units and the statistics of error, so every number carries its uncertainty.",
+    "ar": "ابدأ بسلسلة القياس والخصائص الساكنة للجهاز (المدى والدقة والحساسية). ثم تعلّم المعايرة والوحدات وإحصاء الخطأ ليحمل كل رقم عدم اليقين الخاص به."
+   },
+   {
+    "en": "Next, learn how instruments behave in time (first and second order response), then the main sensors: strain gauges and bridges, temperature, pressure and flow, and level, position, force, speed and vibration.",
+    "ar": "بعد ذلك تعلّم سلوك الأجهزة مع الزمن (استجابة الرتبة الأولى والثانية)، ثم الحساسات الرئيسية: مقاييس الانفعال والجسور، ثم الحرارة، ثم الضغط والتدفق، ثم المستوى والموضع والقوة والسرعة والاهتزاز."
+   },
+   {
+    "en": "Finish with the electronics that carry the signal: amplifiers, filters, ADC and sampling, and the industrial 4-20 mA loop with P&ID symbols, maintenance and safety.",
+    "ar": "واختم بالإلكترونيات التي تحمل الإشارة: المضخمات والمرشحات والمحوّل التناظري الرقمي والتقطيع، ثم حلقة 4-20 mA الصناعية مع رموز P&ID والصيانة والسلامة."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "The measurement system: sensor, signal conditioning, display; loading effect",
+   "ar": "نظام القياس: الحساس ومعالجة الإشارة والعرض وأثر التحميل"
+  },
+  {
+   "en": "Static characteristics: range, span, accuracy, sensitivity, linearity, hysteresis",
+   "ar": "الخصائص الساكنة: المدى والمجال والدقة والحساسية والخطية والتخلف"
+  },
+  {
+   "en": "Units, standards and calibration",
+   "ar": "الوحدات والمعايير والمعايرة"
+  },
+  {
+   "en": "Errors and uncertainty: systematic, random, propagation",
+   "ar": "الأخطاء وعدم اليقين: المنتظمة والعشوائية وانتشار الخطأ"
+  },
+  {
+   "en": "Dynamic characteristics: first and second order response",
+   "ar": "الخصائص الديناميكية: استجابة الرتبة الأولى والثانية"
+  },
+  {
+   "en": "Strain gauges and the Wheatstone bridge",
+   "ar": "مقاييس الانفعال وجسر ويتستون"
+  },
+  {
+   "en": "Temperature sensors: thermocouple, RTD, thermistor",
+   "ar": "حساسات الحرارة: المزدوج الحراري وRTD والثرمستور"
+  },
+  {
+   "en": "Pressure and flow measurement",
+   "ar": "قياس الضغط والتدفق"
+  },
+  {
+   "en": "Level, displacement, force, torque, speed and vibration",
+   "ar": "المستوى والإزاحة والقوة والعزم والسرعة والاهتزاز"
+  },
+  {
+   "en": "Signal conditioning: amplifiers and filters",
+   "ar": "معالجة الإشارة: المضخمات والمرشحات"
+  },
+  {
+   "en": "ADC, sampling, aliasing and data acquisition",
+   "ar": "المحوّل التناظري الرقمي والتقطيع والتداخل واكتساب البيانات"
+  },
+  {
+   "en": "4-20 mA loops, P&ID symbols, maintenance and safety",
+   "ar": "حلقات 4-20 mA ورموز P&ID والصيانة والسلامة"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "The measurement system",
+    "ar": "نظام القياس (Measurement System)"
+   },
+   "idea": [
+    {
+     "en": "Think of a kitchen spring scale. You put rice on the pan. The spring stretches a little, a lever turns that small stretch into a bigger movement, and a needle moves over a dial. You read the number. Three jobs happened: something felt the weight, something reshaped the signal, and something showed it to you.",
+     "ar": "تخيّل ميزان مطبخ نابضيًّا. تضع الأرز على الكفة فيمتد النابض قليلًا، وتحوّل رافعة هذا الامتداد الصغير إلى حركة أكبر، ثم يتحرك مؤشر على قرص مدرّج فتقرأ الرقم. حدثت ثلاث مهام: شيء أحسّ بالوزن، وشيء أعاد تشكيل الإشارة، وشيء عرضها عليك."
+    },
+    {
+     "en": "Every instrument has the same three stages. The sensor (a device that responds to the quantity being measured, called the measurand) senses it. Signal conditioning (amplifying, filtering, converting) prepares the signal. The display or recorder (or a computer) presents it. The scale analogy stops where real systems begin: a real sensor also picks up noise, and connecting it can disturb the thing being measured, which a spring scale hardly does.",
+     "ar": "لكل جهاز قياس المراحل الثلاث نفسها. الحساس (Sensor) وهو عنصر يستجيب للكمية المراد قياسها وتسمى المقيسة (Measurand) يلتقطها. ومعالجة الإشارة (Signal conditioning) من تكبير وترشيح وتحويل تجهّز الإشارة. والعارض أو المسجّل أو الحاسوب يقدّمها. ويتوقف تشبيه الميزان عند بدء الأنظمة الحقيقية: فالحساس الحقيقي يلتقط الضجيج أيضًا، وتوصيله قد يُخلّ بالشيء المقيس، وهذا لا يحدث تقريبًا مع الميزان النابضي."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Definitions. Sensor: the part that responds directly to the measurand. Transducer: converts one form of energy into another, usually to an electrical signal (a thermocouple converts temperature to voltage). Transmitter: a sensor plus electronics that outputs a standard signal such as 4-20 mA for long cables. Active (self-generating) sensors, like a thermocouple, produce their own signal. Passive sensors, like a strain gauge or RTD, change a property such as resistance and need an excitation supply.",
+     "ar": "التعاريف. الحساس (Sensor): الجزء الذي يستجيب مباشرة للمقيسة. المحوّل (Transducer): يحوّل شكلًا من الطاقة إلى آخر وغالبًا إلى إشارة كهربائية (المزدوج الحراري يحوّل الحرارة إلى جهد). المرسِل (Transmitter): حساس مع إلكترونيات تعطي إشارة قياسية مثل 4-20 mA للكابلات الطويلة. الحساسات الفعّالة ذاتية التوليد (Active) مثل المزدوج الحراري تنتج إشارتها بنفسها. والحساسات المنفعلة (Passive) مثل مقياس الانفعال و RTD تغيّر خاصية كالمقاومة وتحتاج مصدر تغذية (Excitation)."
+    },
+    {
+     "en": "Methods. In the deflection method the output moves in proportion to the input (a pressure gauge needle). In the null method you adjust a known quantity until the difference is zero (a balanced bridge); it is usually more accurate. Loading effect: connecting an instrument takes energy from the source and changes the value. For a voltmeter reading a source with internal resistance $R_s$, the reading is $V_m=E\\,R_m/(R_m+R_s)$, so the meter resistance $R_m$ must be much larger than $R_s$.",
+     "ar": "الطرائق. في طريقة الانحراف (Deflection) يتحرك الخرج بالتناسب مع الدخل (مؤشر مقياس ضغط). وفي طريقة الصفر (Null) نضبط كمية معلومة حتى يصبح الفرق صفرًا (جسر متزن)، وهي غالبًا أدق. أثر التحميل (Loading effect): توصيل الجهاز يسحب طاقة من المصدر فيغيّر القيمة. فعند قراءة مصدر مقاومته الداخلية $R_s$ بفولتميتر تكون القراءة $V_m=E\\,R_m/(R_m+R_s)$، فيجب أن تكون مقاومة الجهاز $R_m$ أكبر بكثير من $R_s$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can draw the measurement chain of any instrument, name each block, and decide whether loading will spoil the reading.",
+     "ar": "تستطيع رسم سلسلة القياس لأي جهاز وتسمية كل كتلة وتقرير هل سيفسد التحميل القراءة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A load cell outputs $2\\ \\mathrm{mV/V}$ at its rated load of $5\\ \\mathrm{kN}$ with $10\\ \\mathrm{V}$ excitation. An amplifier of gain $500$ feeds a $12$-bit ADC with range $0$ to $5\\ \\mathrm{V}$. Follow a load of $2\\ \\mathrm{kN}$ through the chain.",
+      "ar": "خلية حِمل (Load cell) خرجها $2\\ \\mathrm{mV/V}$ عند حِملها المقنّن $5\\ \\mathrm{kN}$ مع تغذية $10\\ \\mathrm{V}$. مضخم كسبه $500$ يغذي محوّلًا رقميًّا 12 بت مداه $0$ إلى $5\\ \\mathrm{V}$. تتبّع حِملًا $2\\ \\mathrm{kN}$ عبر السلسلة."
+     },
+     "steps": [
+      {
+       "en": "Sensor stage: full-scale output $=2\\ \\mathrm{mV/V}\\times10\\ \\mathrm{V}=20\\ \\mathrm{mV}$ at $5\\ \\mathrm{kN}$, so sensitivity $=4\\ \\mathrm{mV/kN}$.",
+       "ar": "مرحلة الحساس: خرج المدى الكامل $=2\\ \\mathrm{mV/V}\\times10\\ \\mathrm{V}=20\\ \\mathrm{mV}$ عند $5\\ \\mathrm{kN}$ أي الحساسية $=4\\ \\mathrm{mV/kN}$."
+      },
+      {
+       "en": "At $2\\ \\mathrm{kN}$ the sensor gives $2\\times4=8\\ \\mathrm{mV}$.",
+       "ar": "عند $2\\ \\mathrm{kN}$ يعطي الحساس $2\\times4=8\\ \\mathrm{mV}$."
+      },
+      {
+       "en": "Conditioning: the amplifier gives $8\\ \\mathrm{mV}\\times500=4.0\\ \\mathrm{V}$.",
+       "ar": "المعالجة: المضخم يعطي $8\\ \\mathrm{mV}\\times500=4.0\\ \\mathrm{V}$."
+      },
+      {
+       "en": "ADC: $\\text{LSB}=5/4096=1.2207\\ \\mathrm{mV}$, so the code is $4.0/0.0012207\\approx3277$.",
+       "ar": "المحوّل: $\\text{LSB}=5/4096=1.2207\\ \\mathrm{mV}$ فالرمز الرقمي $4.0/0.0012207\\approx3277$."
+      },
+      {
+       "en": "Display: the computer converts the code back: $3277\\times1.2207\\ \\mathrm{mV}/500/(4\\ \\mathrm{mV/kN})\\approx2.0\\ \\mathrm{kN}$.",
+       "ar": "العرض: يعيد الحاسوب الرمز إلى حِمل: $3277\\times1.2207\\ \\mathrm{mV}/500/(4\\ \\mathrm{mV/kN})\\approx2.0\\ \\mathrm{kN}$."
+      }
+     ],
+     "ans": {
+      "en": "$8\\ \\mathrm{mV}\\to4.0\\ \\mathrm{V}\\to$ code $3277\\to2.0\\ \\mathrm{kN}$",
+      "ar": "$8\\ \\mathrm{mV}\\to4.0\\ \\mathrm{V}\\to$ الرمز $3277\\to2.0\\ \\mathrm{kN}$"
+     }
+    },
+    {
+     "q": {
+      "en": "A source of $E=10\\ \\mathrm{V}$ has internal resistance $R_s=100\\ \\mathrm{k\\Omega}$. What does a voltmeter of $R_m=1\\ \\mathrm{M\\Omega}$ read? What does one of $10\\ \\mathrm{M\\Omega}$ read? Give the percent error of each.",
+      "ar": "مصدر $E=10\\ \\mathrm{V}$ ومقاومته الداخلية $R_s=100\\ \\mathrm{k\\Omega}$. ماذا يقرأ فولتميتر مقاومته $R_m=1\\ \\mathrm{M\\Omega}$؟ وماذا يقرأ آخر مقاومته $10\\ \\mathrm{M\\Omega}$؟ احسب نسبة الخطأ لكل منهما."
+     },
+     "steps": [
+      {
+       "en": "Use the divider: $V_m=E\\,R_m/(R_m+R_s)$.",
+       "ar": "نستخدم المقسّم: $V_m=E\\,R_m/(R_m+R_s)$."
+      },
+      {
+       "en": "For $1\\ \\mathrm{M\\Omega}$: $V_m=10\\times1000/(1000+100)=9.09\\ \\mathrm{V}$ (resistances in $\\mathrm{k\\Omega}$).",
+       "ar": "للمقاومة $1\\ \\mathrm{M\\Omega}$: $V_m=10\\times1000/(1000+100)=9.09\\ \\mathrm{V}$ (المقاومات بوحدة $\\mathrm{k\\Omega}$)."
+      },
+      {
+       "en": "Error $=(9.09-10)/10=-9.1\\%$.",
+       "ar": "الخطأ $=(9.09-10)/10=-9.1\\%$."
+      },
+      {
+       "en": "For $10\\ \\mathrm{M\\Omega}$: $V_m=10\\times10000/10100=9.90\\ \\mathrm{V}$, error $=-1.0\\%$.",
+       "ar": "للمقاومة $10\\ \\mathrm{M\\Omega}$: $V_m=10\\times10000/10100=9.90\\ \\mathrm{V}$ والخطأ $=-1.0\\%$."
+      }
+     ],
+     "ans": {
+      "en": "$9.09\\ \\mathrm{V}$ ($-9.1\\%$) and $9.90\\ \\mathrm{V}$ ($-1.0\\%$)",
+      "ar": "$9.09\\ \\mathrm{V}$ ($-9.1\\%$) و $9.90\\ \\mathrm{V}$ ($-1.0\\%$)"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Use the words sensor, transducer and transmitter as if they were the same thing.",
+      "ar": "استخدام كلمات حساس ومحوّل ومرسِل كأنها شيء واحد."
+     },
+     "cause": {
+      "en": "In daily speech people mix them.",
+      "ar": "لأنها تختلط في الكلام اليومي."
+     },
+     "right": {
+      "en": "A sensor responds to the measurand, a transducer changes energy form, and a transmitter adds electronics to send a standard signal such as 4-20 mA.",
+      "ar": "الحساس يستجيب للمقيسة، والمحوّل يغيّر شكل الطاقة، والمرسِل يضيف إلكترونيات ليرسل إشارة قياسية مثل 4-20 mA."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Assume the instrument does not disturb the system being measured.",
+      "ar": "افتراض أن الجهاز لا يؤثر في النظام المقيس."
+     },
+     "cause": {
+      "en": "We trust the reading and forget the instrument takes energy.",
+      "ar": "نثق بالقراءة وننسى أن الجهاز يسحب طاقة."
+     },
+     "right": {
+      "en": "Every connection loads the source. Choose a meter resistance much larger than the source resistance, or a sensor that takes very little energy.",
+      "ar": "كل توصيل يحمّل المصدر. اختر مقاومة جهاز أكبر بكثير من مقاومة المصدر أو حساسًا يسحب طاقة قليلة جدًّا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Say the display value is the true value of the measurand.",
+      "ar": "القول إن القيمة المعروضة هي القيمة الحقيقية للمقيسة."
+     },
+     "cause": {
+      "en": "Digital numbers look exact.",
+      "ar": "الأرقام الرقمية تبدو دقيقة."
+     },
+     "right": {
+      "en": "The display shows only an estimate after sensing, conditioning and conversion, each of which adds some error. The true value is never known exactly.",
+      "ar": "العارض يُظهر تقديرًا فقط بعد الاستشعار والمعالجة والتحويل، وكلٌّ منها يضيف بعض الخطأ. والقيمة الحقيقية لا تُعرف بدقة تامة أبدًا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Static characteristics of instruments",
+    "ar": "الخصائص الساكنة للأجهزة (Static Characteristics)"
+   },
+   "idea": [
+    {
+     "en": "Imagine a bathroom scale. It shows weights from 0 to 150 kg. If you stand on it ten times and it shows 72.0, 72.1, 72.0, 71.9 ... it is consistent. If a person who really weighs 70 kg always reads 72, it is consistent but wrong. If it jumps in steps of 0.5 kg, you cannot read finer than that. Each complaint is a different property of the scale.",
+     "ar": "تخيّل ميزان حمّام يعرض أوزانًا من 0 إلى 150 كجم. إذا وقفت عليه عشر مرات وقرأ 72.0 ثم 72.1 ثم 72.0 ثم 71.9 فهو ثابت. وإذا كان شخص وزنه الحقيقي 70 كجم يقرأ دائمًا 72 فهو ثابت لكنه خاطئ. وإذا كان يقفز بخطوات 0.5 كجم فلا يمكنك القراءة بأدق من ذلك. وكل شكوى من هذه هي خاصية مختلفة في الميزان."
+    },
+    {
+     "en": "Static characteristics describe an instrument when the input changes very slowly or stays constant. They are accuracy (closeness to the true value), precision (closeness of repeated readings to each other), resolution (smallest change you can see), sensitivity (output change per input change), linearity, hysteresis, range and span. The scale analogy stops at one point: a real datasheet gives these as numbers, often as a percent of full scale, and you must know which percent.",
+     "ar": "تصف الخصائص الساكنة الجهاز عندما يتغير الدخل ببطء شديد أو يبقى ثابتًا. وهي الدقة (Accuracy) أي القرب من القيمة الحقيقية، والضبط (Precision) أي قرب القراءات المتكررة من بعضها، والتحليل (Resolution) أي أصغر تغيير يمكن رؤيته، والحساسية (Sensitivity) أي تغيّر الخرج لكل تغيّر في الدخل، والخطية والتخلف والمدى والمجال. ويتوقف تشبيه الميزان عند نقطة: ورقة البيانات الحقيقية تعطي هذه الخصائص أرقامًا، وغالبًا كنسبة من المدى الكامل، ويجب أن تعرف أي نسبة هي."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Range: the lowest to highest input the instrument is designed to measure (for example $0$ to $10$ bar). Span: highest minus lowest ($10$ bar). Sensitivity $S=\\Delta y/\\Delta x$ (slope of the output-input line, for example mA per bar). Resolution: the smallest input change that gives a visible output change; for a digital display it is one step of the last digit, and the reading uncertainty is half of that.",
+     "ar": "المدى (Range): أدنى إلى أعلى دخل صُمم الجهاز لقياسه (مثلًا $0$ إلى $10$ bar). والمجال (Span): الأعلى ناقص الأدنى ($10$ bar). الحساسية $S=\\Delta y/\\Delta x$ (ميل خط الخرج مع الدخل مثل mA لكل bar). والتحليل (Resolution): أصغر تغيير في الدخل يعطي تغييرًا ظاهرًا في الخرج؛ وفي العارض الرقمي هو خطوة الخانة الأخيرة، وعدم اليقين في القراءة نصف ذلك."
+    },
+    {
+     "en": "Accuracy is normally stated as the largest possible error: percent of full scale (FS), percent of reading, or an absolute value. Percent of FS means the same absolute error everywhere, so the relative error grows at low readings. Linearity error: largest deviation of the real curve from the best straight line, as percent of FS. Hysteresis: the largest difference between readings at the same input when the input is rising and when it is falling. Drift: slow change of the output with time with the input constant. Zero error shifts the whole line; span (sensitivity) error changes its slope.",
+     "ar": "تُذكر الدقة عادة كأكبر خطأ ممكن: نسبة من المدى الكامل (FS) أو من القراءة أو قيمة مطلقة. والنسبة من المدى الكامل تعني الخطأ المطلق نفسه في كل مكان، فيكبر الخطأ النسبي عند القراءات الصغيرة. خطأ الخطية: أكبر انحراف للمنحنى الحقيقي عن أفضل خط مستقيم كنسبة من FS. والتخلف (Hysteresis): أكبر فرق بين قراءتين عند الدخل نفسه عندما يكون الدخل صاعدًا وعندما يكون هابطًا. والانجراف (Drift): تغيّر بطيء في الخرج مع الزمن والدخل ثابت. خطأ الصفر يزيح الخط كله، وخطأ المجال (الحساسية) يغيّر ميله."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can read a datasheet, compute the worst error at any reading, and say whether an instrument is good enough for a job.",
+     "ar": "تستطيع قراءة ورقة البيانات وحساب أسوأ خطأ عند أي قراءة والحكم هل الجهاز يصلح للمهمة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A pressure transmitter has range $0$-$10$ bar and output $4$-$20$ mA. Find its span, its sensitivity, the output at $6.5$ bar, and the pressure when the output is $10$ mA.",
+      "ar": "مرسِل ضغط مداه $0$-$10$ bar وخرجه $4$-$20$ mA. أوجد مجاله وحساسيته والخرج عند $6.5$ bar والضغط عندما يكون الخرج $10$ mA."
+     },
+     "steps": [
+      {
+       "en": "Input span $=10-0=10$ bar; output span $=20-4=16$ mA.",
+       "ar": "مجال الدخل $=10-0=10$ bar ومجال الخرج $=20-4=16$ mA."
+      },
+      {
+       "en": "Sensitivity $S=16/10=1.6\\ \\mathrm{mA/bar}$.",
+       "ar": "الحساسية $S=16/10=1.6\\ \\mathrm{mA/bar}$."
+      },
+      {
+       "en": "At $6.5$ bar: $I=4+1.6\\times6.5=14.4\\ \\mathrm{mA}$.",
+       "ar": "عند $6.5$ bar: $I=4+1.6\\times6.5=14.4\\ \\mathrm{mA}$."
+      },
+      {
+       "en": "For $10$ mA: $P=(10-4)/1.6=3.75$ bar.",
+       "ar": "عند $10$ mA: $P=(10-4)/1.6=3.75$ bar."
+      }
+     ],
+     "ans": {
+      "en": "$S=1.6\\ \\mathrm{mA/bar}$; $14.4$ mA; $3.75$ bar",
+      "ar": "$S=1.6\\ \\mathrm{mA/bar}$؛ $14.4$ mA؛ $3.75$ bar"
+     }
+    },
+    {
+     "q": {
+      "en": "A thermometer of range $0$-$200\\ ^\\circ\\mathrm{C}$ has accuracy $\\pm0.5\\%$ of full scale. Find the largest error and the percent-of-reading error at readings of $40\\ ^\\circ\\mathrm{C}$ and $160\\ ^\\circ\\mathrm{C}$. What if the accuracy were $\\pm0.5\\%$ of reading?",
+      "ar": "مقياس حرارة مداه $0$-$200\\ ^\\circ\\mathrm{C}$ ودقته $\\pm0.5\\%$ من المدى الكامل. أوجد أكبر خطأ ونسبة الخطأ من القراءة عند $40\\ ^\\circ\\mathrm{C}$ و $160\\ ^\\circ\\mathrm{C}$. وماذا لو كانت الدقة $\\pm0.5\\%$ من القراءة؟"
+     },
+     "steps": [
+      {
+       "en": "Largest error $=0.005\\times200=\\pm1.0\\ ^\\circ\\mathrm{C}$ at every point of the scale.",
+       "ar": "أكبر خطأ $=0.005\\times200=\\pm1.0\\ ^\\circ\\mathrm{C}$ عند كل نقطة من المقياس."
+      },
+      {
+       "en": "At $40\\ ^\\circ\\mathrm{C}$: $1.0/40=2.5\\%$ of reading.",
+       "ar": "عند $40\\ ^\\circ\\mathrm{C}$: $1.0/40=2.5\\%$ من القراءة."
+      },
+      {
+       "en": "At $160\\ ^\\circ\\mathrm{C}$: $1.0/160=0.625\\%$ of reading.",
+       "ar": "عند $160\\ ^\\circ\\mathrm{C}$: $1.0/160=0.625\\%$ من القراءة."
+      },
+      {
+       "en": "If it were $\\pm0.5\\%$ of reading, the error would be $\\pm0.2\\ ^\\circ\\mathrm{C}$ at $40$ and $\\pm0.8\\ ^\\circ\\mathrm{C}$ at $160$.",
+       "ar": "ولو كانت $\\pm0.5\\%$ من القراءة لكان الخطأ $\\pm0.2\\ ^\\circ\\mathrm{C}$ عند $40$ و $\\pm0.8\\ ^\\circ\\mathrm{C}$ عند $160$."
+      }
+     ],
+     "ans": {
+      "en": "$\\pm1\\ ^\\circ\\mathrm{C}$ everywhere; $2.5\\%$ at $40$ and $0.625\\%$ at $160$",
+      "ar": "$\\pm1\\ ^\\circ\\mathrm{C}$ في كل مكان؛ $2.5\\%$ عند $40$ و $0.625\\%$ عند $160$"
+     }
+    },
+    {
+     "q": {
+      "en": "A $0$-$100\\ ^\\circ\\mathrm{C}$ sensor reads $49.6$ when the temperature rises to a true $50$ and $50.4$ when it falls to a true $50$. The largest deviation from the best straight line is $0.3$. Find the hysteresis and the nonlinearity as percent of full scale.",
+      "ar": "حساس مداه $0$-$100\\ ^\\circ\\mathrm{C}$ يقرأ $49.6$ عندما ترتفع الحرارة إلى $50$ حقيقية، ويقرأ $50.4$ عندما تهبط إلى $50$ حقيقية. وأكبر انحراف عن أفضل خط مستقيم $0.3$. أوجد التخلف وعدم الخطية كنسبة من المدى الكامل."
+     },
+     "steps": [
+      {
+       "en": "Hysteresis band $=50.4-49.6=0.8$.",
+       "ar": "نطاق التخلف $=50.4-49.6=0.8$."
+      },
+      {
+       "en": "As percent of FS ($100$): $0.8/100\\times100=0.8\\%$.",
+       "ar": "كنسبة من FS ($100$): $0.8/100\\times100=0.8\\%$."
+      },
+      {
+       "en": "Nonlinearity $=0.3/100\\times100=0.3\\%$ of FS.",
+       "ar": "عدم الخطية $=0.3/100\\times100=0.3\\%$ من FS."
+      },
+      {
+       "en": "Both are errors that calibration at one point cannot remove.",
+       "ar": "وكلاهما خطأ لا تزيله المعايرة عند نقطة واحدة."
+      }
+     ],
+     "ans": {
+      "en": "Hysteresis $0.8\\%$ FS; nonlinearity $0.3\\%$ FS",
+      "ar": "التخلف $0.8\\%$ FS؛ عدم الخطية $0.3\\%$ FS"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Say a precise instrument is accurate.",
+      "ar": "القول إن الجهاز المضبوط دقيق."
+     },
+     "cause": {
+      "en": "Both words sound like \"good\".",
+      "ar": "الكلمتان تبدوان كأنهما \"جيد\"."
+     },
+     "right": {
+      "en": "Precision is about repeatability. Accuracy is about closeness to the true value. A scale that always reads $2$ kg too high is precise but not accurate.",
+      "ar": "الضبط يتعلق بتكرار القراءات والدقة بالقرب من القيمة الحقيقية. ميزان يقرأ دائمًا أعلى بـ $2$ كجم مضبوط لكنه غير دقيق."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Apply percent of full scale error as if it were percent of reading.",
+      "ar": "تطبيق خطأ نسبة المدى الكامل كأنه نسبة من القراءة."
+     },
+     "cause": {
+      "en": "The word percent hides which base is used.",
+      "ar": "كلمة نسبة تُخفي القاعدة المستخدمة."
+     },
+     "right": {
+      "en": "Percent of FS gives one fixed absolute error. Dividing it by a small reading shows the relative error is large at the bottom of the range. Use the upper part of the range.",
+      "ar": "نسبة المدى الكامل تعطي خطأ مطلقًا ثابتًا، وقسمته على قراءة صغيرة يُظهر أن الخطأ النسبي كبير في أسفل المدى. استخدم الجزء الأعلى من المدى."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Confuse resolution with accuracy: a display with many digits must be accurate.",
+      "ar": "الخلط بين التحليل والدقة: العارض بخانات كثيرة لا بد أن يكون دقيقًا."
+     },
+     "cause": {
+      "en": "More digits look more serious.",
+      "ar": "الخانات الأكثر تبدو أكثر جدية."
+     },
+     "right": {
+      "en": "Resolution is only the smallest step shown. A display of $0.001$ can still be wrong by $0.5$. Always read the accuracy figure, not the number of digits.",
+      "ar": "التحليل هو أصغر خطوة معروضة فقط. عارض $0.001$ قد يخطئ بمقدار $0.5$. اقرأ دائمًا رقم الدقة لا عدد الخانات."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Units, standards and calibration",
+    "ar": "الوحدات والمعايير والمعايرة (Units, Standards, Calibration)"
+   },
+   "idea": [
+    {
+     "en": "Imagine every shop in a city using its own kilogram. You buy 1 kg of dates in one shop and 1 kg in another and get different amounts. To stop the confusion, everyone agrees on one reference kilogram, and every shop checks its weights against a copy of it. Calibration is that check for instruments.",
+     "ar": "تخيّل أن كل دكان في مدينة يستخدم كيلوجرامه الخاص. تشتري كيلو تمر من دكان وكيلو من آخر فتحصل على كميتين مختلفتين. ولوقف الفوضى يتفق الجميع على كيلوجرام مرجعي واحد، وكل دكان يفحص أوزانه مقابل نسخة منه. المعايرة هي هذا الفحص للأجهزة."
+    },
+    {
+     "en": "Calibration compares an instrument with a standard of known, higher accuracy, at several points across the range, and records the difference. The chain of comparisons back to the national standard is called traceability. The analogy stops here: a shop weight stays the same for years, but an instrument drifts, so calibration must be repeated at intervals set by the plant or lab procedure.",
+     "ar": "المعايرة (Calibration) تقارن الجهاز بمعيار معلوم الدقة وأعلى دقة عند عدة نقاط من المدى وتسجّل الفرق. وسلسلة المقارنات وصولًا إلى المعيار الوطني تسمى إمكانية التتبّع (Traceability). ويتوقف التشبيه هنا: وزن الدكان يبقى كما هو سنوات، أما الجهاز فينجرف، لذلك تتكرر المعايرة على فترات تحددها إجراءات المصنع أو المختبر."
+    }
+   ],
+   "rule": [
+    {
+     "en": "SI base units used in measurement: metre (m), kilogram (kg), second (s), ampere (A), kelvin (K). Derived units: newton $\\mathrm{N}=\\mathrm{kg\\,m/s^2}$, pascal $\\mathrm{Pa}=\\mathrm{N/m^2}$, joule, watt, hertz. Useful conversions: $1\\ \\mathrm{bar}=100\\ \\mathrm{kPa}$; $1\\ \\mathrm{psi}=6.894757\\ \\mathrm{kPa}$; $^\\circ\\mathrm{F}=1.8\\,^\\circ\\mathrm{C}+32$; $\\mathrm{K}=^\\circ\\mathrm{C}+273.15$. Always keep units in every line of a calculation.",
+     "ar": "الوحدات الأساسية في SI المستخدمة في القياس: المتر (m) والكيلوجرام (kg) والثانية (s) والأمبير (A) والكلفن (K). والوحدات المشتقة: النيوتن $\\mathrm{N}=\\mathrm{kg\\,m/s^2}$ والباسكال $\\mathrm{Pa}=\\mathrm{N/m^2}$ والجول والواط والهرتز. تحويلات مفيدة: $1\\ \\mathrm{bar}=100\\ \\mathrm{kPa}$؛ $1\\ \\mathrm{psi}=6.894757\\ \\mathrm{kPa}$؛ $^\\circ\\mathrm{F}=1.8\\,^\\circ\\mathrm{C}+32$؛ $\\mathrm{K}=^\\circ\\mathrm{C}+273.15$. اكتب الوحدات في كل سطر من الحساب."
+    },
+    {
+     "en": "Standards: primary (national laboratory), secondary (calibrated against the primary), working (used on the shop floor). The standard should be much better than the instrument under test, usually at least about four times (a test accuracy ratio of $4{:}1$ or more). Procedure: warm up, check the zero, apply known inputs at 5 or more points going up and then down, record readings, compute errors, adjust zero and span, repeat, and record as-found and as-left values. The correction at a point equals the standard value minus the reading.",
+     "ar": "المعايير: أولي (مختبر وطني) وثانوي (معاير مقابل الأولي) وعملي (يُستخدم في الورشة). ويجب أن يكون المعيار أدق بكثير من الجهاز المختبَر، وعادة بنحو أربع مرات على الأقل (نسبة دقة الاختبار $4{:}1$ أو أكثر). الإجراء: تسخين الجهاز وفحص الصفر ثم تطبيق دخول معلومة عند 5 نقاط أو أكثر صعودًا ثم نزولًا وتسجيل القراءات وحساب الأخطاء وضبط الصفر والمجال وإعادة الفحص وتسجيل قيم ما قبل الضبط وما بعده (as-found و as-left). التصحيح عند نقطة $=$ قيمة المعيار $-$ القراءة."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can convert units without slips, run a calibration table, and turn raw readings into corrected values.",
+     "ar": "تستطيع تحويل الوحدات بلا أخطاء وإجراء جدول معايرة وتحويل القراءات الخام إلى قيم مصحّحة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A gauge is rated $150\\ \\mathrm{psi}$. Express this in kPa and bar. Convert $100\\ ^\\circ\\mathrm{C}$ to $^\\circ\\mathrm{F}$ and kelvin.",
+      "ar": "مقياس سعته $150\\ \\mathrm{psi}$. عبّر عنها بـ kPa و bar. وحوّل $100\\ ^\\circ\\mathrm{C}$ إلى $^\\circ\\mathrm{F}$ والكلفن."
+     },
+     "steps": [
+      {
+       "en": "$150\\times6.894757=1034.2\\ \\mathrm{kPa}$.",
+       "ar": "نحسب: $150\\times6.894757=1034.2\\ \\mathrm{kPa}$."
+      },
+      {
+       "en": "$1034.2/100=10.34$ bar.",
+       "ar": "ثم: $1034.2/100=10.34$ bar."
+      },
+      {
+       "en": "$^\\circ\\mathrm{F}=1.8\\times100+32=212$.",
+       "ar": "إذن: $^\\circ\\mathrm{F}=1.8\\times100+32=212$."
+      },
+      {
+       "en": "$\\mathrm{K}=100+273.15=373.15$.",
+       "ar": "ثم: $\\mathrm{K}=100+273.15=373.15$."
+      }
+     ],
+     "ans": {
+      "en": "$1034.2$ kPa, $10.34$ bar, $212\\ ^\\circ\\mathrm{F}$, $373.15$ K",
+      "ar": "$1034.2$ kPa و $10.34$ bar و $212\\ ^\\circ\\mathrm{F}$ و $373.15$ K"
+     }
+    },
+    {
+     "q": {
+      "en": "A $0$-$10$ bar gauge is checked against a standard at $0, 2, 4, 6, 8, 10$ bar. It reads $0.05, 2.10, 4.12, 6.21, 8.18, 10.22$. Find the error at each point, the largest error as percent of span, and the correction to apply to a later reading of $6.21$.",
+      "ar": "يُفحص مقياس $0$-$10$ bar مقابل معيار عند $0$ و $2$ و $4$ و $6$ و $8$ و $10$ bar. قراءاته $0.05$ و $2.10$ و $4.12$ و $6.21$ و $8.18$ و $10.22$. أوجد الخطأ عند كل نقطة وأكبر خطأ كنسبة من المجال والتصحيح لقراءة لاحقة $6.21$."
+     },
+     "steps": [
+      {
+       "en": "Error $=\\text{reading}-\\text{standard}$: $0.05, 0.10, 0.12, 0.21, 0.18, 0.22$ bar.",
+       "ar": "الخطأ $=$ القراءة $-$ المعيار: $0.05$ و $0.10$ و $0.12$ و $0.21$ و $0.18$ و $0.22$ bar."
+      },
+      {
+       "en": "Largest error $=0.22$ bar at $10$ bar; as percent of span: $0.22/10=2.2\\%$.",
+       "ar": "أكبر خطأ $=0.22$ bar عند $10$ bar؛ كنسبة من المجال: $0.22/10=2.2\\%$."
+      },
+      {
+       "en": "At $6.21$ the true pressure is $6.00$, so the correction is $-0.21$ bar.",
+       "ar": "عند القراءة $6.21$ الضغط الحقيقي $6.00$ فالتصحيح $-0.21$ bar."
+      },
+      {
+       "en": "The errors grow with pressure, so most of it is span error: fit a line, get slope $1.017$ and zero offset $0.062$ bar. Adjust the span first, then the zero.",
+       "ar": "الأخطاء تزداد مع الضغط فأغلبها خطأ مجال: نطابق خطًّا مستقيمًا فنحصل على ميل $1.017$ وإزاحة صفر $0.062$ bar. نضبط المجال أولًا ثم الصفر."
+      }
+     ],
+     "ans": {
+      "en": "Largest error $0.22$ bar ($2.2\\%$ of span); correction $-0.21$ bar",
+      "ar": "أكبر خطأ $0.22$ bar ($2.2\\%$ من المجال)؛ التصحيح $-0.21$ bar"
+     }
+    },
+    {
+     "q": {
+      "en": "A gauge reads $0$ at $0$ bar and $5.15$ at a true $5.00$ bar, $10.30$ at a true $10.00$ bar. Find the true pressure when it reads $7.21$. What accuracy must a standard have to calibrate a $\\pm0.5\\%$ gauge with a $4{:}1$ ratio?",
+      "ar": "مقياس يقرأ $0$ عند $0$ bar و $5.15$ عند $5.00$ حقيقية و $10.30$ عند $10.00$ حقيقية. أوجد الضغط الحقيقي عندما يقرأ $7.21$. وما دقة المعيار اللازمة لمعايرة مقياس $\\pm0.5\\%$ بنسبة $4{:}1$؟"
+     },
+     "steps": [
+      {
+       "en": "The slope is $10.30/10.00=1.03$, so the span error is $+3\\%$ and the zero is correct.",
+       "ar": "الميل $10.30/10.00=1.03$ أي خطأ مجال $+3\\%$ والصفر صحيح."
+      },
+      {
+       "en": "True $=\\text{reading}/1.03=7.21/1.03=7.00$ bar.",
+       "ar": "الحقيقي $=$ القراءة$/1.03=7.21/1.03=7.00$ bar."
+      },
+      {
+       "en": "A $4{:}1$ ratio means the standard error is $\\le0.5/4=0.125\\%$.",
+       "ar": "نسبة $4{:}1$ تعني أن خطأ المعيار $\\le0.5/4=0.125\\%$."
+      },
+      {
+       "en": "So choose a standard with accuracy $\\pm0.125\\%$ or better.",
+       "ar": "فنختار معيارًا دقته $\\pm0.125\\%$ أو أفضل."
+      }
+     ],
+     "ans": {
+      "en": "True pressure $7.00$ bar; standard $\\pm0.125\\%$ or better",
+      "ar": "الضغط الحقيقي $7.00$ bar؛ معيار $\\pm0.125\\%$ أو أفضل"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Adjust only the zero and call the instrument calibrated.",
+      "ar": "ضبط الصفر فقط ثم اعتبار الجهاز معايرًا."
+     },
+     "cause": {
+      "en": "It is the quickest check.",
+      "ar": "لأنه أسرع فحص."
+     },
+     "right": {
+      "en": "Check at several points. A zero-only adjustment hides span error, so the reading is right at zero and wrong at the top.",
+      "ar": "افحص عند عدة نقاط. ضبط الصفر وحده يخفي خطأ المجال فتصح القراءة عند الصفر وتخطئ في الأعلى."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Calibrate a $\\pm0.5\\%$ gauge against another $\\pm0.5\\%$ gauge.",
+      "ar": "معايرة مقياس $\\pm0.5\\%$ مقابل مقياس آخر $\\pm0.5\\%$."
+     },
+     "cause": {
+      "en": "Students think any good gauge can be a reference.",
+      "ar": "يظن الطلاب أن أي مقياس جيد يصلح مرجعًا."
+     },
+     "right": {
+      "en": "The reference must be several times better (about $4{:}1$), otherwise you cannot tell whose error you are seeing.",
+      "ar": "يجب أن يكون المرجع أدق بعدة مرات (حوالي $4{:}1$) وإلا لا تعرف خطأ أيهما تراه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Mix kPa, bar and psi in one formula.",
+      "ar": "خلط kPa و bar و psi في قانون واحد."
+     },
+     "cause": {
+      "en": "The numbers look like pressures anyway.",
+      "ar": "الأرقام تبدو ضغوطًا على أي حال."
+     },
+     "right": {
+      "en": "Convert everything to one unit, preferably SI, before substituting, and carry the unit in each line.",
+      "ar": "حوّل كل شيء إلى وحدة واحدة ويفضل SI قبل التعويض واكتب الوحدة في كل سطر."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Errors and uncertainty",
+    "ar": "الأخطاء وعدم اليقين (Errors and Uncertainty)"
+   },
+   "idea": [
+    {
+     "en": "Imagine five friends throw darts at a board. If all darts land together but far from the centre, the thrower has a steady habit that is off. If the darts are spread all around the centre, the thrower is unsteady but aimed right on average. These are the two kinds of measurement error: one always pushes the same way, the other scatters.",
+     "ar": "تخيّل خمسة أصدقاء يرمون سهامًا على لوحة. إذا هبطت السهام معًا لكن بعيدًا عن المركز فللرامي عادة ثابتة منحرفة. وإذا انتشرت حول المركز فالرامي غير ثابت لكنه مصوّب جيدًا في المتوسط. هذان هما نوعا خطأ القياس: نوع يدفع دائمًا في الاتجاه نفسه ونوع يشتّت."
+    },
+    {
+     "en": "The first is systematic error (bias): same size and sign each time, like a gauge with a wrong zero; calibration can find and remove it. The second is random error: it changes from reading to reading and is reduced by averaging many readings. Statistics lets us say how large the random scatter is. The dart picture stops short of one thing: in real work we never see the centre (the true value), so we estimate the uncertainty instead of the exact error.",
+     "ar": "الأول خطأ منتظم (Systematic error أو Bias): بالحجم والإشارة نفسيهما في كل مرة مثل مقياس صفره خاطئ؛ والمعايرة تكشفه وتزيله. والثاني خطأ عشوائي (Random error): يتغير من قراءة لأخرى ويقل بأخذ متوسط عدة قراءات. ويتيح لنا الإحصاء قول مقدار التشتت العشوائي. وصورة السهام ناقصة في شيء: في العمل الحقيقي لا نرى المركز (القيمة الحقيقية) أبدًا، فنقدّر عدم اليقين (Uncertainty) بدل الخطأ الدقيق."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For $n$ readings $x_i$: mean $\\bar x=\\frac1n\\sum x_i$; sample standard deviation $s=\\sqrt{\\sum(x_i-\\bar x)^2/(n-1)}$; standard error of the mean $s/\\sqrt n$. For a normal (bell-shaped) scatter, about $68\\%$ of readings fall within $\\pm1s$, $95\\%$ within about $\\pm2s$ and $99.7\\%$ within $\\pm3s$. With a small sample use the Student $t$ value: the $95\\%$ interval for the true mean is $\\bar x\\pm t\\,s/\\sqrt n$, where $t=2.571$ for $n=6$ (5 degrees of freedom), and $t=2.306$ for $n=9$.",
+     "ar": "لـ $n$ قراءة $x_i$: المتوسط $\\bar x=\\frac1n\\sum x_i$؛ والانحراف المعياري للعينة $s=\\sqrt{\\sum(x_i-\\bar x)^2/(n-1)}$؛ والخطأ المعياري للمتوسط $s/\\sqrt n$. وفي التشتت الطبيعي (الجرسي) تقع حوالي $68\\%$ من القراءات ضمن $\\pm1s$ و $95\\%$ ضمن حوالي $\\pm2s$ و $99.7\\%$ ضمن $\\pm3s$. وللعينة الصغيرة نستخدم قيمة $t$ لستيودنت: فترة الثقة $95\\%$ للمتوسط الحقيقي $\\bar x\\pm t\\,s/\\sqrt n$ حيث $t=2.571$ عندما $n=6$ (5 درجات حرية) و $t=2.306$ عندما $n=9$."
+    },
+    {
+     "en": "Error propagation. If $R=f(x_1,x_2,\\ldots)$ and each $x_i$ has independent uncertainty $u_i$, then $u_R=\\sqrt{\\sum(\\frac{\\partial f}{\\partial x_i}u_i)^2}$ (root-sum-square, RSS). For products and quotients such as $R=x^a y^b$: $\\frac{u_R}{R}=\\sqrt{(a\\frac{u_x}{x})^2+(b\\frac{u_y}{y})^2}$. For sums and differences add the absolute uncertainties in quadrature. The worst case simply adds the absolute values, and is always larger. Bias and random parts combine as $u=\\sqrt{B^2+P^2}$.",
+     "ar": "انتشار الخطأ (Error propagation). إذا كانت $R=f(x_1,x_2,\\ldots)$ ولكل $x_i$ عدم يقين مستقل $u_i$ فإن $u_R=\\sqrt{\\sum(\\frac{\\partial f}{\\partial x_i}u_i)^2}$ (جذر مجموع المربعات RSS). وللضرب والقسمة مثل $R=x^a y^b$: $\\frac{u_R}{R}=\\sqrt{(a\\frac{u_x}{x})^2+(b\\frac{u_y}{y})^2}$. وللجمع والطرح تُجمع عدم اليقينات المطلقة بالتربيع. وأسوأ حالة تجمع القيم المطلقة مباشرة وهي دائمًا أكبر. ويتحد الجزء المنتظم $B$ والعشوائي $P$ كما يلي $u=\\sqrt{B^2+P^2}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can state a result as value plus uncertainty, and decide how many readings and which instruments you need to reach a target accuracy.",
+     "ar": "تستطيع كتابة النتيجة كقيمة مع عدم يقينها وتقرير عدد القراءات والأجهزة اللازمة لبلوغ دقة مطلوبة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Six readings of a voltage are $9.8, 10.1, 10.0, 9.9, 10.2, 10.0\\ \\mathrm{V}$. Find the mean, the sample standard deviation, the standard error and the $95\\%$ confidence interval ($t=2.571$).",
+      "ar": "ست قراءات لجهد: $9.8$ و $10.1$ و $10.0$ و $9.9$ و $10.2$ و $10.0\\ \\mathrm{V}$. أوجد المتوسط والانحراف المعياري للعينة والخطأ المعياري وفترة الثقة $95\\%$ (مع $t=2.571$)."
+     },
+     "steps": [
+      {
+       "en": "Mean $=(9.8+10.1+10.0+9.9+10.2+10.0)/6=60.0/6=10.00\\ \\mathrm{V}$.",
+       "ar": "المتوسط $=(9.8+10.1+10.0+9.9+10.2+10.0)/6=60.0/6=10.00\\ \\mathrm{V}$."
+      },
+      {
+       "en": "Deviations: $-0.2, 0.1, 0, -0.1, 0.2, 0$; squares sum $=0.04+0.01+0+0.01+0.04+0=0.10$.",
+       "ar": "الانحرافات: $-0.2$ و $0.1$ و $0$ و $-0.1$ و $0.2$ و $0$؛ مجموع المربعات $=0.04+0.01+0+0.01+0.04+0=0.10$."
+      },
+      {
+       "en": "$s=\\sqrt{0.10/5}=\\sqrt{0.02}=0.1414\\ \\mathrm{V}$.",
+       "ar": "نحسب: $s=\\sqrt{0.10/5}=\\sqrt{0.02}=0.1414\\ \\mathrm{V}$."
+      },
+      {
+       "en": "Standard error $=0.1414/\\sqrt6=0.0577\\ \\mathrm{V}$.",
+       "ar": "الخطأ المعياري $=0.1414/\\sqrt6=0.0577\\ \\mathrm{V}$."
+      },
+      {
+       "en": "$95\\%$ interval half-width $=2.571\\times0.0577=0.148\\ \\mathrm{V}$.",
+       "ar": "نصف عرض فترة الثقة $95\\%$ $=2.571\\times0.0577=0.148\\ \\mathrm{V}$."
+      }
+     ],
+     "ans": {
+      "en": "$10.00\\pm0.15\\ \\mathrm{V}$ (95%); $s=0.141\\ \\mathrm{V}$",
+      "ar": "$10.00\\pm0.15\\ \\mathrm{V}$ (بثقة 95%)؛ $s=0.141\\ \\mathrm{V}$"
+     }
+    },
+    {
+     "q": {
+      "en": "A resistance is found from $R=V/I$ with $V=12.0\\pm0.1\\ \\mathrm{V}$ and $I=2.00\\pm0.05\\ \\mathrm{A}$. Find $R$ and its uncertainty by RSS and by the worst case.",
+      "ar": "تُحسب مقاومة من $R=V/I$ مع $V=12.0\\pm0.1\\ \\mathrm{V}$ و $I=2.00\\pm0.05\\ \\mathrm{A}$. أوجد $R$ وعدم يقينها بطريقة RSS وبأسوأ حالة."
+     },
+     "steps": [
+      {
+       "en": "$R=12.0/2.00=6.00\\ \\Omega$.",
+       "ar": "ثم: $R=12.0/2.00=6.00\\ \\Omega$."
+      },
+      {
+       "en": "Relative uncertainties: $0.1/12=0.833\\%$ and $0.05/2=2.5\\%$.",
+       "ar": "عدم اليقين النسبي: $0.1/12=0.833\\%$ و $0.05/2=2.5\\%$."
+      },
+      {
+       "en": "RSS: $\\sqrt{0.833^2+2.5^2}=2.635\\%$, so $u_R=0.02635\\times6=0.158\\ \\Omega$.",
+       "ar": "RSS: $\\sqrt{0.833^2+2.5^2}=2.635\\%$ إذن $u_R=0.02635\\times6=0.158\\ \\Omega$."
+      },
+      {
+       "en": "Worst case: $0.833+2.5=3.33\\%$, so $\\pm0.200\\ \\Omega$.",
+       "ar": "أسوأ حالة: $0.833+2.5=3.33\\%$ أي $\\pm0.200\\ \\Omega$."
+      },
+      {
+       "en": "The current dominates, so improving the ammeter helps most.",
+       "ar": "التيار هو المسيطر فتحسين الأميتر يفيد أكثر."
+      }
+     ],
+     "ans": {
+      "en": "$R=6.00\\pm0.16\\ \\Omega$ (RSS); worst case $\\pm0.20\\ \\Omega$",
+      "ar": "$R=6.00\\pm0.16\\ \\Omega$ (RSS)؛ أسوأ حالة $\\pm0.20\\ \\Omega$"
+     }
+    },
+    {
+     "q": {
+      "en": "A scale has a known bias of $\\pm0.3\\ \\mathrm{kg}$ (from calibration) and a random scatter of $\\pm0.4\\ \\mathrm{kg}$. What is the total uncertainty? What does averaging many readings fix?",
+      "ar": "ميزان له انحياز معلوم $\\pm0.3\\ \\mathrm{kg}$ (من المعايرة) وتشتت عشوائي $\\pm0.4\\ \\mathrm{kg}$. ما عدم اليقين الكلي؟ وماذا يصلح المتوسط لعدة قراءات؟"
+     },
+     "steps": [
+      {
+       "en": "Combine in quadrature: $u=\\sqrt{0.3^2+0.4^2}$.",
+       "ar": "نجمع بالتربيع: $u=\\sqrt{0.3^2+0.4^2}$."
+      },
+      {
+       "en": "$=\\sqrt{0.09+0.16}=\\sqrt{0.25}=0.5\\ \\mathrm{kg}$.",
+       "ar": "إذن: $=\\sqrt{0.09+0.16}=\\sqrt{0.25}=0.5\\ \\mathrm{kg}$."
+      },
+      {
+       "en": "Averaging $n$ readings cuts the random part by $\\sqrt n$; with $n=16$ it becomes $0.4/4=0.1$.",
+       "ar": "متوسط $n$ قراءة يقلل الجزء العشوائي بالعامل $\\sqrt n$؛ ومع $n=16$ يصبح $0.4/4=0.1$."
+      },
+      {
+       "en": "The bias stays $0.3$, so the total is $\\sqrt{0.09+0.01}=0.32\\ \\mathrm{kg}$. Only calibration removes the bias.",
+       "ar": "يبقى الانحياز $0.3$ فيصبح الكلي $\\sqrt{0.09+0.01}=0.32\\ \\mathrm{kg}$. والمعايرة وحدها تزيل الانحياز."
+      }
+     ],
+     "ans": {
+      "en": "$0.5\\ \\mathrm{kg}$; averaging fixes random error only",
+      "ar": "$0.5\\ \\mathrm{kg}$؛ المتوسط يعالج العشوائي فقط"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Believe that averaging many readings removes all error.",
+      "ar": "الاعتقاد أن متوسط قراءات كثيرة يزيل كل خطأ."
+     },
+     "cause": {
+      "en": "Averaging works so well on scatter that students forget bias.",
+      "ar": "المتوسط ينجح مع التشتت لدرجة أن الطلاب ينسون الانحياز."
+     },
+     "right": {
+      "en": "Averaging reduces random error by $\\sqrt n$ but leaves systematic error untouched. Fix bias by calibration.",
+      "ar": "المتوسط يقلل الخطأ العشوائي بالعامل $\\sqrt n$ ويترك الخطأ المنتظم كما هو. يُعالج الانحياز بالمعايرة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Divide by $n$ instead of $n-1$ for the standard deviation of a small sample.",
+      "ar": "القسمة على $n$ بدل $n-1$ في الانحراف المعياري لعينة صغيرة."
+     },
+     "cause": {
+      "en": "The mean is divided by $n$, so students copy it.",
+      "ar": "المتوسط يُقسم على $n$ فينسخ الطلاب ذلك."
+     },
+     "right": {
+      "en": "A sample uses the mean already computed from the same data, so one degree of freedom is lost: divide by $n-1$.",
+      "ar": "العينة تستخدم المتوسط المحسوب من البيانات نفسها فتفقد درجة حرية واحدة: نقسم على $n-1$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Add uncertainties directly (worst case) and call it the standard answer.",
+      "ar": "جمع عدم اليقينات مباشرة (أسوأ حالة) واعتباره الجواب القياسي."
+     },
+     "cause": {
+      "en": "It is easier and feels safe.",
+      "ar": "لأنه أسهل ويبدو آمنًا."
+     },
+     "right": {
+      "en": "For independent random uncertainties use root-sum-square. Direct addition gives the extreme case and overstates the usual error.",
+      "ar": "للأخطاء العشوائية المستقلة نستخدم جذر مجموع المربعات. والجمع المباشر يعطي الحالة القصوى ويبالغ في الخطأ المعتاد."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Dynamic characteristics: first and second order response",
+    "ar": "الخصائص الديناميكية: استجابة الرتبة الأولى والثانية (Dynamic Response)"
+   },
+   "idea": [
+    {
+     "en": "Drop a cold glass thermometer into hot water. The reading does not jump to the water temperature. It climbs quickly at first, then slowly, until it settles. The thermometer needs time to warm up. A pressure gauge needle behaves differently: when pressure jumps, it may swing past and wobble before settling, like a door that closes with a bounce.",
+     "ar": "أسقط مقياس حرارة زجاجيًّا باردًا في ماء ساخن. لا تقفز القراءة إلى حرارة الماء، بل ترتفع بسرعة أولًا ثم ببطء حتى تستقر. فالمقياس يحتاج وقتًا ليسخن. أما مؤشر مقياس الضغط فيتصرف بشكل آخر: عند قفزة الضغط قد يتجاوز القيمة ويتذبذب قبل أن يستقر، مثل باب يُغلق فيرتد."
+    },
+    {
+     "en": "Dynamic characteristics describe how the output follows an input that changes with time. The thermometer is a first order system with one number, the time constant $\\tau$. The wobbling needle is a second order system with two numbers: natural frequency $\\omega_n$ and damping ratio $\\zeta$. The picture stops at one point: a real instrument may contain several lags, but the first or second order model is usually a good approximation.",
+     "ar": "تصف الخصائص الديناميكية كيف يتبع الخرج دخلًا يتغير مع الزمن. مقياس الحرارة نظام من الرتبة الأولى برقم واحد هو ثابت الزمن $\\tau$. والمؤشر المتذبذب نظام من الرتبة الثانية برقمين: التردد الطبيعي $\\omega_n$ ونسبة التخميد $\\zeta$. وتقف الصورة عند نقطة: الجهاز الحقيقي قد يحوي عدة تأخيرات، لكن نموذج الرتبة الأولى أو الثانية تقريب جيد عادة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "First order: $\\tau\\,\\dot y+y=Kx$. Step input of size $x_0$: $y(t)=Kx_0(1-e^{-t/\\tau})$. The output reaches $63.2\\%$ at $t=\\tau$, $86.5\\%$ at $2\\tau$, $95\\%$ at $3\\tau$, $98\\%$ at $4\\tau$. The $10\\%$-$90\\%$ rise time is $2.2\\tau$, the time to $90\\%$ is $2.303\\tau$. Ramp input of rate $r$: after the transient the output lags by $r\\tau$. Sine input at angular frequency $\\omega$: amplitude ratio $M=1/\\sqrt{1+(\\omega\\tau)^2}$, phase $=-\\arctan(\\omega\\tau)$.",
+     "ar": "الرتبة الأولى: $\\tau\\,\\dot y+y=Kx$. لدخل خطوة بحجم $x_0$: $y(t)=Kx_0(1-e^{-t/\\tau})$. يبلغ الخرج $63.2\\%$ عند $t=\\tau$ و $86.5\\%$ عند $2\\tau$ و $95\\%$ عند $3\\tau$ و $98\\%$ عند $4\\tau$. زمن الصعود من $10\\%$ إلى $90\\%$ هو $2.2\\tau$ والزمن حتى $90\\%$ هو $2.303\\tau$. ولدخل منحدر بمعدل $r$ يتأخر الخرج بعد الحالة العابرة بمقدار $r\\tau$. ولدخل جيبي بتردد زاوي $\\omega$: نسبة السعة $M=1/\\sqrt{1+(\\omega\\tau)^2}$ والطور $=-\\arctan(\\omega\\tau)$."
+    },
+    {
+     "en": "Second order: $\\ddot y/\\omega_n^2+2\\zeta\\dot y/\\omega_n+y=Kx$. For $\\zeta<1$ the step response oscillates at $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$. Percent overshoot $=100\\,e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$ ($\\zeta=0.4$: $25.4\\%$; $\\zeta=0.7$: $4.6\\%$). Peak time $t_p=\\pi/\\omega_d$. $2\\%$ settling time $\\approx4/(\\zeta\\omega_n)$. Frequency response: $M=1/\\sqrt{(1-r^2)^2+(2\\zeta r)^2}$ with $r=\\omega/\\omega_n$. A damping of about $\\zeta=0.7$ keeps $M$ flat to about $r=0.5$ and is the usual design aim. Use an instrument well below $\\omega_n$ (for example $r<0.2$).",
+     "ar": "الرتبة الثانية: $\\ddot y/\\omega_n^2+2\\zeta\\dot y/\\omega_n+y=Kx$. عندما $\\zeta<1$ تتذبذب استجابة الخطوة بتردد $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$. نسبة التجاوز $=100\\,e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$ ($\\zeta=0.4$: $25.4\\%$؛ $\\zeta=0.7$: $4.6\\%$). زمن الذروة $t_p=\\pi/\\omega_d$. وزمن الاستقرار $2\\%$ حوالي $4/(\\zeta\\omega_n)$. الاستجابة الترددية: $M=1/\\sqrt{(1-r^2)^2+(2\\zeta r)^2}$ مع $r=\\omega/\\omega_n$. وتخميد حوالي $\\zeta=0.7$ يُبقي $M$ شبه ثابت حتى $r=0.5$ تقريبًا وهو هدف التصميم المعتاد. استخدم الجهاز عند ترددات أقل بكثير من $\\omega_n$ (مثلًا $r<0.2$)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can compute how long a sensor needs to settle, how much it lags a changing signal, and when it is too slow or too ringing for the job.",
+     "ar": "تستطيع حساب الزمن الذي يحتاجه الحساس ليستقر ومقدار تأخره عن إشارة متغيرة ومتى يكون بطيئًا أو متذبذبًا أكثر من اللازم."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A thermometer with $\\tau=5\\ \\mathrm{s}$ at $20\\ ^\\circ\\mathrm{C}$ is plunged into water at $100\\ ^\\circ\\mathrm{C}$. Find its reading at $t=10\\ \\mathrm{s}$, the time to reach $90\\%$ of the change, and the time to settle within $2\\%$.",
+      "ar": "مقياس حرارة ثابت زمنه $\\tau=5\\ \\mathrm{s}$ عند $20\\ ^\\circ\\mathrm{C}$ يُغمر في ماء عند $100\\ ^\\circ\\mathrm{C}$. أوجد قراءته عند $t=10\\ \\mathrm{s}$ والزمن للوصول إلى $90\\%$ من التغير وزمن الاستقرار ضمن $2\\%$."
+     },
+     "steps": [
+      {
+       "en": "Step size $=100-20=80\\ ^\\circ\\mathrm{C}$. $T(t)=100-80e^{-t/5}$.",
+       "ar": "حجم الخطوة $=100-20=80\\ ^\\circ\\mathrm{C}$. و $T(t)=100-80e^{-t/5}$."
+      },
+      {
+       "en": "At $t=10$: $T=100-80e^{-2}=100-80\\times0.1353=89.2\\ ^\\circ\\mathrm{C}$.",
+       "ar": "عند $t=10$: $T=100-80e^{-2}=100-80\\times0.1353=89.2\\ ^\\circ\\mathrm{C}$."
+      },
+      {
+       "en": "Time to $90\\%$: $t=2.303\\tau=2.303\\times5=11.5\\ \\mathrm{s}$.",
+       "ar": "زمن $90\\%$: $t=2.303\\tau=2.303\\times5=11.5\\ \\mathrm{s}$."
+      },
+      {
+       "en": "Settling within $2\\%$: $e^{-t/\\tau}=0.02$ gives $t=3.912\\times5=19.6\\ \\mathrm{s}$ (about $4\\tau=20\\ \\mathrm{s}$).",
+       "ar": "الاستقرار ضمن $2\\%$: $e^{-t/\\tau}=0.02$ يعطي $t=3.912\\times5=19.6\\ \\mathrm{s}$ (حوالي $4\\tau=20\\ \\mathrm{s}$)."
+      }
+     ],
+     "ans": {
+      "en": "$89.2\\ ^\\circ\\mathrm{C}$; $11.5\\ \\mathrm{s}$; $19.6\\ \\mathrm{s}$",
+      "ar": "$89.2\\ ^\\circ\\mathrm{C}$؛ $11.5\\ \\mathrm{s}$؛ $19.6\\ \\mathrm{s}$"
+     }
+    },
+    {
+     "q": {
+      "en": "A sensor with $\\tau=3\\ \\mathrm{s}$ measures a temperature varying as a sine of frequency $0.05\\ \\mathrm{Hz}$. Find the amplitude ratio and phase lag. If the process is heated steadily at $2\\ ^\\circ\\mathrm{C/s}$, how much does the sensor lag?",
+      "ar": "حساس ثابت زمنه $\\tau=3\\ \\mathrm{s}$ يقيس حرارة تتغير جيبيًّا بتردد $0.05\\ \\mathrm{Hz}$. أوجد نسبة السعة وتأخر الطور. وإذا سُخّنت العملية بثبات بمعدل $2\\ ^\\circ\\mathrm{C/s}$ فكم يتأخر الحساس؟"
+     },
+     "steps": [
+      {
+       "en": "$\\omega=2\\pi\\times0.05=0.3142\\ \\mathrm{rad/s}$, so $\\omega\\tau=0.9425$.",
+       "ar": "$\\omega=2\\pi\\times0.05=0.3142\\ \\mathrm{rad/s}$ إذن $\\omega\\tau=0.9425$."
+      },
+      {
+       "en": "$M=1/\\sqrt{1+0.9425^2}=1/\\sqrt{1.888}=0.728$ (about $27\\%$ amplitude loss).",
+       "ar": "$M=1/\\sqrt{1+0.9425^2}=1/\\sqrt{1.888}=0.728$ (فقد سعة حوالي $27\\%$)."
+      },
+      {
+       "en": "Phase $=-\\arctan(0.9425)=-43.3^\\circ$.",
+       "ar": "الطور $=-\\arctan(0.9425)=-43.3^\\circ$."
+      },
+      {
+       "en": "Ramp lag $=r\\tau=2\\times3=6\\ ^\\circ\\mathrm{C}$ (the sensor reads $6\\ ^\\circ\\mathrm{C}$ behind the true value).",
+       "ar": "تأخر المنحدر $=r\\tau=2\\times3=6\\ ^\\circ\\mathrm{C}$ (يقرأ الحساس أقل من الحقيقي بـ $6\\ ^\\circ\\mathrm{C}$)."
+      }
+     ],
+     "ans": {
+      "en": "$M=0.728$, phase $-43.3^\\circ$, ramp lag $6\\ ^\\circ\\mathrm{C}$",
+      "ar": "$M=0.728$ والطور $-43.3^\\circ$ وتأخر المنحدر $6\\ ^\\circ\\mathrm{C}$"
+     }
+    },
+    {
+     "q": {
+      "en": "A pressure sensor is second order with $\\omega_n=100\\ \\mathrm{rad/s}$ and $\\zeta=0.4$. Find the overshoot, damped frequency, peak time and approximate $2\\%$ settling time. Find $M$ at $r=0.5$ for $\\zeta=0.7$.",
+      "ar": "حساس ضغط من الرتبة الثانية فيه $\\omega_n=100\\ \\mathrm{rad/s}$ و $\\zeta=0.4$. أوجد التجاوز والتردد المخمّد وزمن الذروة وزمن الاستقرار $2\\%$ التقريبي. وأوجد $M$ عند $r=0.5$ لـ $\\zeta=0.7$."
+     },
+     "steps": [
+      {
+       "en": "Overshoot $=100\\,e^{-\\pi(0.4)/\\sqrt{1-0.16}}=100\\,e^{-1.371}=25.4\\%$.",
+       "ar": "التجاوز $=100\\,e^{-\\pi(0.4)/\\sqrt{1-0.16}}=100\\,e^{-1.371}=25.4\\%$."
+      },
+      {
+       "en": "$\\omega_d=100\\sqrt{0.84}=91.65\\ \\mathrm{rad/s}$.",
+       "ar": "ثم: $\\omega_d=100\\sqrt{0.84}=91.65\\ \\mathrm{rad/s}$."
+      },
+      {
+       "en": "$t_p=\\pi/91.65=0.0343\\ \\mathrm{s}$; settling $\\approx4/(0.4\\times100)=0.10\\ \\mathrm{s}$.",
+       "ar": "$t_p=\\pi/91.65=0.0343\\ \\mathrm{s}$؛ والاستقرار $\\approx4/(0.4\\times100)=0.10\\ \\mathrm{s}$."
+      },
+      {
+       "en": "For $\\zeta=0.7$, $r=0.5$: $M=1/\\sqrt{(1-0.25)^2+(2\\times0.7\\times0.5)^2}=1/\\sqrt{0.5625+0.49}=0.975$, an error of only $-2.5\\%$.",
+       "ar": "لـ $\\zeta=0.7$ و $r=0.5$: $M=1/\\sqrt{(1-0.25)^2+(2\\times0.7\\times0.5)^2}=1/\\sqrt{0.5625+0.49}=0.975$ أي خطأ $-2.5\\%$ فقط."
+      }
+     ],
+     "ans": {
+      "en": "$25.4\\%$; $91.65$ rad/s; $0.0343$ s; $0.10$ s; $M=0.975$",
+      "ar": "$25.4\\%$؛ $91.65$ rad/s؛ $0.0343$ s؛ $0.10$ s؛ $M=0.975$"
+     }
+    },
+    {
+     "q": {
+      "en": "A first order sensor has $\\tau=2\\ \\mathrm{s}$. Up to what frequency does it measure sine signals with amplitude error no more than $5\\%$?",
+      "ar": "حساس من الرتبة الأولى فيه $\\tau=2\\ \\mathrm{s}$. حتى أي تردد يقيس الإشارات الجيبية بخطأ سعة لا يزيد على $5\\%$؟"
+     },
+     "steps": [
+      {
+       "en": "We need $M\\ge0.95$: $1/\\sqrt{1+(\\omega\\tau)^2}\\ge0.95$.",
+       "ar": "نحتاج $M\\ge0.95$: $1/\\sqrt{1+(\\omega\\tau)^2}\\ge0.95$."
+      },
+      {
+       "en": "So $(\\omega\\tau)^2\\le1/0.95^2-1=0.1080$, giving $\\omega\\tau\\le0.3287$.",
+       "ar": "إذن $(\\omega\\tau)^2\\le1/0.95^2-1=0.1080$ فيكون $\\omega\\tau\\le0.3287$."
+      },
+      {
+       "en": "$\\omega\\le0.3287/2=0.1643\\ \\mathrm{rad/s}$.",
+       "ar": "نحسب: $\\omega\\le0.3287/2=0.1643\\ \\mathrm{rad/s}$."
+      },
+      {
+       "en": "$f=\\omega/2\\pi=0.0262\\ \\mathrm{Hz}$, a period of about $38\\ \\mathrm{s}$. Faster changes are measured with more than $5\\%$ error.",
+       "ar": "$f=\\omega/2\\pi=0.0262\\ \\mathrm{Hz}$ أي دورة حوالي $38\\ \\mathrm{s}$. والتغيرات الأسرع تُقاس بخطأ أكبر من $5\\%$."
+      }
+     ],
+     "ans": {
+      "en": "$f\\le0.026\\ \\mathrm{Hz}$",
+      "ar": "الجواب: $f\\le0.026\\ \\mathrm{Hz}$"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Say a first order sensor reaches the final value at $t=\\tau$.",
+      "ar": "القول إن حساس الرتبة الأولى يبلغ القيمة النهائية عند $t=\\tau$."
+     },
+     "cause": {
+      "en": "The name time constant sounds like the settling time.",
+      "ar": "اسم ثابت الزمن يوحي بأنه زمن الاستقرار."
+     },
+     "right": {
+      "en": "At $t=\\tau$ it has only reached $63.2\\%$. Plan for about $4\\tau$ to get within $2\\%$.",
+      "ar": "عند $t=\\tau$ يبلغ $63.2\\%$ فقط. خطّط لحوالي $4\\tau$ للوصول إلى $2\\%$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Think more damping is always better.",
+      "ar": "الظن أن زيادة التخميد أفضل دائمًا."
+     },
+     "cause": {
+      "en": "Overshoot looks bad, so students want zero.",
+      "ar": "التجاوز يبدو سيئًا فيريد الطلاب صفرًا."
+     },
+     "right": {
+      "en": "An overdamped sensor ($\\zeta>1$) is slow. About $\\zeta=0.7$ gives a fast response with little overshoot and a flat frequency response.",
+      "ar": "الحساس زائد التخميد ($\\zeta>1$) بطيء. وحوالي $\\zeta=0.7$ يعطي استجابة سريعة بتجاوز صغير واستجابة ترددية مسطّحة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Use $f$ in hertz inside $\\omega\\tau$.",
+      "ar": "استخدام $f$ بالهرتز داخل $\\omega\\tau$."
+     },
+     "cause": {
+      "en": "The formula uses $\\omega$ but the question gives $f$.",
+      "ar": "القانون يستخدم $\\omega$ والسؤال يعطي $f$."
+     },
+     "right": {
+      "en": "Convert first: $\\omega=2\\pi f$ in rad/s. Using $f$ directly makes the lag and the amplitude error about $6$ times too small.",
+      "ar": "حوّل أولًا: $\\omega=2\\pi f$ بوحدة rad/s. استخدام $f$ مباشرة يجعل التأخر وخطأ السعة أصغر بحوالي $6$ مرات."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Strain gauges and the Wheatstone bridge",
+    "ar": "مقاييس الانفعال وجسر ويتستون (Strain Gauges and Wheatstone Bridge)"
+   },
+   "idea": [
+    {
+     "en": "Take a thin rubber band. When you stretch it, it gets longer and thinner. A thin wire does the same: stretched, it is longer and thinner, so it is harder for electric current to pass, and its resistance goes up. Press it and the resistance goes down. A strain gauge is a long thin wire folded back and forth and glued to a part. When the part stretches, the gauge stretches with it.",
+     "ar": "خذ شريطًا مطاطيًّا رفيعًا. عندما تشدّه يطول ويرقّ. والسلك الرفيع يفعل الشيء نفسه: عند شدّه يطول ويرقّ فيصعب مرور التيار وتزداد مقاومته. وعند ضغطه تقل المقاومة. مقياس الانفعال (Strain gauge) سلك طويل رفيع مطوي ذهابًا وإيابًا ومُلصق بقطعة. وعندما تمتد القطعة يمتد المقياس معها."
+    },
+    {
+     "en": "Strain $\\varepsilon=\\Delta L/L$ is the fractional change in length. The resistance change is tiny, only a fraction of an ohm, so we cannot read it with an ordinary ohmmeter. The Wheatstone bridge turns that small resistance change into a small voltage that we can amplify. The rubber-band picture stops at one point: real gauges also change resistance with temperature, so the bridge must cancel this.",
+     "ar": "الانفعال (Strain) $\\varepsilon=\\Delta L/L$ هو التغير الكسري في الطول. وتغير المقاومة صغير جدًّا، أجزاء من الأوم، فلا نقيسه بأوميتر عادي. فيحوّل جسر ويتستون (Wheatstone bridge) هذا التغير الصغير في المقاومة إلى جهد صغير نستطيع تكبيره. وتتوقف صورة المطاط عند نقطة: المقاييس الحقيقية تغيّر مقاومتها مع الحرارة أيضًا، فيجب أن يلغي الجسر هذا الأثر."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Gauge factor: $GF=\\dfrac{\\Delta R/R}{\\varepsilon}$, so $\\Delta R=GF\\cdot\\varepsilon\\cdot R$. Metal foil gauges have $GF\\approx2$ and common resistances of $120\\ \\Omega$ or $350\\ \\Omega$. Strain from stress (Hooke's law): $\\varepsilon=\\sigma/E$. Strain is often quoted in microstrain: $1\\ \\mu\\varepsilon=10^{-6}$.",
+     "ar": "معامل المقياس (Gauge factor): $GF=\\dfrac{\\Delta R/R}{\\varepsilon}$ إذن $\\Delta R=GF\\cdot\\varepsilon\\cdot R$. مقاييس الرقاقة المعدنية لها $GF\\approx2$ ومقاومات شائعة $120\\ \\Omega$ أو $350\\ \\Omega$. والانفعال من الإجهاد (قانون هوك): $\\varepsilon=\\sigma/E$. ويُذكر الانفعال كثيرًا بالميكروانفعال: $1\\ \\mu\\varepsilon=10^{-6}$."
+    },
+    {
+     "en": "Bridge with four arms and excitation $V_{ex}$. With one active gauge (quarter bridge) and three fixed resistors equal to $R$: $V_o=V_{ex}\\left[\\dfrac{R+\\Delta R}{2R+\\Delta R}-\\dfrac12\\right]\\approx\\dfrac{V_{ex}}{4}\\dfrac{\\Delta R}{R}=\\dfrac{V_{ex}\\,GF\\,\\varepsilon}{4}$. Balance (zero output) when the products of opposite arms are equal. Half bridge, two gauges with opposite strains (bending): $V_o=V_{ex}\\,GF\\,\\varepsilon/2$. Full bridge, four active gauges: $V_o=V_{ex}\\,GF\\,\\varepsilon$, with the best sensitivity and temperature compensation. A dummy gauge placed in the adjacent arm on unstrained material of the same type cancels temperature effects. Output is small (millivolts), so an amplifier follows. Long leads add resistance and need a 3-wire connection or a compensating arrangement.",
+     "ar": "جسر بأربعة أذرع وتغذية $V_{ex}$. مع مقياس فعّال واحد (ربع جسر) وثلاث مقاومات ثابتة تساوي $R$: $V_o=V_{ex}\\left[\\dfrac{R+\\Delta R}{2R+\\Delta R}-\\dfrac12\\right]\\approx\\dfrac{V_{ex}}{4}\\dfrac{\\Delta R}{R}=\\dfrac{V_{ex}\\,GF\\,\\varepsilon}{4}$. ويتزن الجسر (خرج صفر) عندما تتساوى حاصلات ضرب الأذرع المتقابلة. نصف جسر بمقياسين بانفعالين متعاكسين (انحناء): $V_o=V_{ex}\\,GF\\,\\varepsilon/2$. وجسر كامل بأربعة مقاييس فعّالة: $V_o=V_{ex}\\,GF\\,\\varepsilon$ وله أفضل حساسية وتعويض للحرارة. والمقياس الوهمي (Dummy) في الذراع المجاورة على مادة غير منفعلة من النوع نفسه يلغي أثر الحرارة. والخرج صغير (ميلي فولت) فيتبعه مضخم. والأسلاك الطويلة تضيف مقاومة وتحتاج توصيل 3 أسلاك أو ترتيبًا تعويضيًّا."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can predict the bridge voltage from a strain or a stress, and choose quarter, half or full bridge for a load cell or a test.",
+     "ar": "تستطيع توقع جهد الجسر من الانفعال أو الإجهاد واختيار ربع أو نصف أو جسر كامل لخلية حِمل أو اختبار."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A steel bar has a tensile stress of $100\\ \\mathrm{MPa}$, $E=200\\ \\mathrm{GPa}$. A gauge with $R=350\\ \\Omega$ and $GF=2.1$ is glued to it. Find the strain and the resistance change.",
+      "ar": "قضيب فولاذي عليه إجهاد شد $100\\ \\mathrm{MPa}$ و $E=200\\ \\mathrm{GPa}$. لُصق عليه مقياس $R=350\\ \\Omega$ و $GF=2.1$. أوجد الانفعال وتغير المقاومة."
+     },
+     "steps": [
+      {
+       "en": "$\\varepsilon=\\sigma/E=100\\times10^6/200\\times10^9=5\\times10^{-4}=500\\ \\mu\\varepsilon$.",
+       "ar": "إذن: $\\varepsilon=\\sigma/E=100\\times10^6/200\\times10^9=5\\times10^{-4}=500\\ \\mu\\varepsilon$."
+      },
+      {
+       "en": "$\\Delta R/R=GF\\,\\varepsilon=2.1\\times5\\times10^{-4}=1.05\\times10^{-3}$.",
+       "ar": "ثم: $\\Delta R/R=GF\\,\\varepsilon=2.1\\times5\\times10^{-4}=1.05\\times10^{-3}$."
+      },
+      {
+       "en": "$\\Delta R=1.05\\times10^{-3}\\times350=0.3675\\ \\Omega$.",
+       "ar": "نحسب: $\\Delta R=1.05\\times10^{-3}\\times350=0.3675\\ \\Omega$."
+      },
+      {
+       "en": "This is only $0.1\\%$ of $R$, so a bridge is needed to see it.",
+       "ar": "هذا $0.1\\%$ فقط من $R$ لذلك نحتاج جسرًا لرؤيته."
+      }
+     ],
+     "ans": {
+      "en": "$\\varepsilon=500\\ \\mu\\varepsilon$; $\\Delta R=0.3675\\ \\Omega$",
+      "ar": "$\\varepsilon=500\\ \\mu\\varepsilon$؛ $\\Delta R=0.3675\\ \\Omega$"
+     }
+    },
+    {
+     "q": {
+      "en": "A quarter bridge has four $120\\ \\Omega$ arms, $V_{ex}=5\\ \\mathrm{V}$, $GF=2.0$, strain $1000\\ \\mu\\varepsilon$ on the active gauge. Find $V_o$ exactly and by the approximation. What amplifier gain gives $2.5\\ \\mathrm{V}$ out?",
+      "ar": "جسر ربعي بأربعة أذرع $120\\ \\Omega$ و $V_{ex}=5\\ \\mathrm{V}$ و $GF=2.0$ وانفعال $1000\\ \\mu\\varepsilon$ على المقياس الفعّال. أوجد $V_o$ بدقة وبالتقريب. وما كسب المضخم الذي يعطي $2.5\\ \\mathrm{V}$؟"
+     },
+     "steps": [
+      {
+       "en": "$\\Delta R=GF\\,\\varepsilon\\,R=2.0\\times10^{-3}\\times120=0.24\\ \\Omega$.",
+       "ar": "ثم: $\\Delta R=GF\\,\\varepsilon\\,R=2.0\\times10^{-3}\\times120=0.24\\ \\Omega$."
+      },
+      {
+       "en": "Exact: $V_o=5\\left[\\dfrac{120.24}{240.24}-0.5\\right]=2.4975\\ \\mathrm{mV}$.",
+       "ar": "بدقة: $V_o=5\\left[\\dfrac{120.24}{240.24}-0.5\\right]=2.4975\\ \\mathrm{mV}$."
+      },
+      {
+       "en": "Approximation: $V_{ex}GF\\varepsilon/4=5\\times2\\times10^{-3}/4=2.5\\ \\mathrm{mV}$, a difference of only $0.1\\%$.",
+       "ar": "التقريب: $V_{ex}GF\\varepsilon/4=5\\times2\\times10^{-3}/4=2.5\\ \\mathrm{mV}$ والفرق $0.1\\%$ فقط."
+      },
+      {
+       "en": "Gain $=2.5\\ \\mathrm{V}/2.5\\ \\mathrm{mV}=1000$.",
+       "ar": "الكسب $=2.5\\ \\mathrm{V}/2.5\\ \\mathrm{mV}=1000$."
+      }
+     ],
+     "ans": {
+      "en": "$V_o\\approx2.5\\ \\mathrm{mV}$ (exact $2.4975$); gain $1000$",
+      "ar": "$V_o\\approx2.5\\ \\mathrm{mV}$ (بدقة $2.4975$)؛ الكسب $1000$"
+     }
+    },
+    {
+     "q": {
+      "en": "The same strain of $1000\\ \\mu\\varepsilon$ with $GF=2.0$ and $V_{ex}=5\\ \\mathrm{V}$ is measured with a half bridge and then a full bridge (all gauges active, strains of opposite signs arranged correctly). Compare the outputs. Why is a full bridge better for a load cell?",
+      "ar": "الانفعال نفسه $1000\\ \\mu\\varepsilon$ مع $GF=2.0$ و $V_{ex}=5\\ \\mathrm{V}$ يُقاس بنصف جسر ثم بجسر كامل (كل المقاييس فعّالة وبإشارات انفعال مرتبة صحيحًا). قارن الخرجين. ولماذا الجسر الكامل أفضل لخلية الحِمل؟"
+     },
+     "steps": [
+      {
+       "en": "Half bridge: $V_o=V_{ex}GF\\varepsilon/2=5\\times2.0\\times10^{-3}/2=5.0\\ \\mathrm{mV}$.",
+       "ar": "نصف جسر: $V_o=V_{ex}GF\\varepsilon/2=5\\times2.0\\times10^{-3}/2=5.0\\ \\mathrm{mV}$."
+      },
+      {
+       "en": "Full bridge: $V_o=V_{ex}GF\\varepsilon=5\\times2.0\\times10^{-3}=10.0\\ \\mathrm{mV}$.",
+       "ar": "جسر كامل: $V_o=V_{ex}GF\\varepsilon=5\\times2.0\\times10^{-3}=10.0\\ \\mathrm{mV}$."
+      },
+      {
+       "en": "Compared with the quarter bridge ($2.5\\ \\mathrm{mV}$), the outputs are $2\\times$ and $4\\times$ larger.",
+       "ar": "مقارنة بربع الجسر ($2.5\\ \\mathrm{mV}$) يكون الخرجان $2$ و $4$ أضعاف."
+      },
+      {
+       "en": "The full bridge also cancels temperature and bending effects between arms, and its output is exactly linear.",
+       "ar": "والجسر الكامل يلغي أيضًا أثر الحرارة والانحناء بين الأذرع وخرجه خطي تمامًا."
+      }
+     ],
+     "ans": {
+      "en": "$5.0\\ \\mathrm{mV}$ and $10.0\\ \\mathrm{mV}$",
+      "ar": "$5.0\\ \\mathrm{mV}$ و $10.0\\ \\mathrm{mV}$"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Use $V_o=V_{ex}\\,GF\\,\\varepsilon$ for a single gauge.",
+      "ar": "استخدام $V_o=V_{ex}\\,GF\\,\\varepsilon$ لمقياس واحد."
+     },
+     "cause": {
+      "en": "It is the simplest formula, so it is remembered first.",
+      "ar": "لأنه أبسط قانون فيُتذكر أولًا."
+     },
+     "right": {
+      "en": "A single active gauge is a quarter bridge: divide by $4$. Only a full bridge with four active gauges gives $V_{ex}GF\\varepsilon$.",
+      "ar": "المقياس الفعّال الواحد ربع جسر: نقسم على $4$. والجسر الكامل بأربعة مقاييس فعّالة وحده يعطي $V_{ex}GF\\varepsilon$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forget that temperature also changes the gauge resistance.",
+      "ar": "نسيان أن الحرارة تغيّر مقاومة المقياس أيضًا."
+     },
+     "cause": {
+      "en": "The question talks only about strain.",
+      "ar": "السؤال يتكلم عن الانفعال فقط."
+     },
+     "right": {
+      "en": "A temperature rise changes $R$ as much as a small strain. Put a dummy gauge in an adjacent arm or use a half or full bridge so the effect cancels.",
+      "ar": "ارتفاع الحرارة يغيّر $R$ بمقدار انفعال صغير. ضع مقياسًا وهميًّا في ذراع مجاورة أو استخدم نصف أو كامل الجسر ليلغى الأثر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Read the ohmmeter across the gauge to measure strain.",
+      "ar": "قراءة الأوميتر على المقياس لقياس الانفعال."
+     },
+     "cause": {
+      "en": "Resistance is the thing that changes.",
+      "ar": "لأن المقاومة هي ما يتغير."
+     },
+     "right": {
+      "en": "A change of $0.24\\ \\Omega$ in $120\\ \\Omega$ is $0.2\\%$ and is lost in lead and temperature drift. Use a bridge and an amplifier.",
+      "ar": "تغير $0.24\\ \\Omega$ في $120\\ \\Omega$ يساوي $0.2\\%$ وتضيع في الأسلاك وانجراف الحرارة. استخدم جسرًا ومضخمًا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Temperature sensors: thermocouple, RTD and thermistor",
+    "ar": "حساسات الحرارة: المزدوج الحراري وRTD والثرمستور (Temperature Sensors)"
+   },
+   "idea": [
+    {
+     "en": "There are three ways to feel temperature. Two different metals joined at a point make a tiny voltage that grows with temperature, like a small battery that depends on heat. A platinum wire gets harder for current to pass as it warms, like a road that gets more crowded. A small ceramic bead does the opposite and lets current pass much more easily when hot.",
+     "ar": "هناك ثلاث طرق لإحساس الحرارة. معدنان مختلفان موصولان عند نقطة يولّدان جهدًا صغيرًا يزداد مع الحرارة كأنه بطارية صغيرة تعتمد على الحرارة. وسلك البلاتين تزداد صعوبة مرور التيار فيه كلما سخن كطريق يزداد ازدحامًا. وخرزة خزفية صغيرة تفعل العكس فتمرر التيار بسهولة أكبر كثيرًا عندما تسخن."
+    },
+    {
+     "en": "The first is a thermocouple: wide range, fast, rugged, but only millivolts and it needs a reference. The second is an RTD (Resistance Temperature Detector): accurate and stable, medium range. The third is a thermistor (NTC, negative temperature coefficient): very sensitive over a short range but strongly nonlinear. The pictures stop at self-heating: any current through a resistive sensor warms it a little, which adds error.",
+     "ar": "الأول مزدوج حراري (Thermocouple): مدى واسع وسريع ومتين لكن خرجه ميلي فولت ويحتاج مرجعًا. والثاني RTD (كاشف حرارة مقاومي): دقيق ومستقر ومداه متوسط. والثالث ثرمستور (Thermistor) من نوع NTC أي معامل حرارة سالب: حساس جدًّا في مدى قصير لكنه غير خطي بشدة. وتقف الصور عند التسخين الذاتي: أي تيار يمر في حساس مقاومي يسخّنه قليلًا فيضيف خطأ."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Thermocouple (Seebeck effect): the EMF depends on the temperature difference between the measuring (hot) junction and the reference (cold) junction: $E_{meas}=E(T_{hot})-E(T_{ref})$. So add the reference-junction EMF, then read the temperature from the standard table. Modern instruments do this by cold-junction compensation (a sensor measures the terminal temperature). Use the correct extension wire and keep the polarity. Type K (nickel alloys) is the most common general-purpose type, with about $41\\ \\mu\\mathrm{V}/^\\circ\\mathrm{C}$ over its usual range. Read EMF values from the table in your course notes.",
+     "ar": "المزدوج الحراري (أثر سيبك): القوة الدافعة تعتمد على فرق الحرارة بين وصلة القياس الساخنة والوصلة المرجعية الباردة: $E_{meas}=E(T_{hot})-E(T_{ref})$. لذلك نضيف قوة الوصلة المرجعية ثم نقرأ الحرارة من الجدول القياسي. والأجهزة الحديثة تفعل ذلك بتعويض الوصلة الباردة (حساس يقيس حرارة الأطراف). نستخدم سلك التمديد الصحيح ونحافظ على القطبية. النوع K (سبائك النيكل) هو الأكثر شيوعًا للأغراض العامة وحساسيته حوالي $41\\ \\mu\\mathrm{V}/^\\circ\\mathrm{C}$ في مداه المعتاد. اقرأ قيم القوة الدافعة من الجدول في ملاحظات مقررك."
+    },
+    {
+     "en": "RTD: $R_T=R_0(1+\\alpha T)$ for a moderate range, where $R_0$ is the resistance at $0\\ ^\\circ\\mathrm{C}$ and $\\alpha\\approx0.00385\\ /^\\circ\\mathrm{C}$ for platinum. A Pt100 has $R_0=100\\ \\Omega$. The exact curve is slightly bent: $R_T=R_0(1+AT+BT^2)$ with $A=3.9083\\times10^{-3}$ and $B=-5.775\\times10^{-7}$ (for $T\\ge0$). Use a 3-wire or 4-wire connection to cancel lead resistance, and keep the measuring current small (about $1\\ \\mathrm{mA}$ or less). Thermistor (NTC): $R=R_0\\exp\\left[B\\left(\\dfrac1T-\\dfrac1{T_0}\\right)\\right]$ with $T$ in kelvin and $B$ about $3000$ to $4000\\ \\mathrm{K}$. Self-heating: $P=I^2R$ and the temperature rise is $P/\\delta$, where $\\delta$ is the dissipation constant in $\\mathrm{mW}/^\\circ\\mathrm{C}$.",
+     "ar": "RTD: $R_T=R_0(1+\\alpha T)$ في مدى معتدل حيث $R_0$ مقاومته عند $0\\ ^\\circ\\mathrm{C}$ و $\\alpha\\approx0.00385\\ /^\\circ\\mathrm{C}$ للبلاتين. و Pt100 له $R_0=100\\ \\Omega$. والمنحنى الدقيق منحنٍ قليلًا: $R_T=R_0(1+AT+BT^2)$ مع $A=3.9083\\times10^{-3}$ و $B=-5.775\\times10^{-7}$ (لـ $T\\ge0$). نستخدم توصيل 3 أو 4 أسلاك لإلغاء مقاومة الأسلاك ونُبقي تيار القياس صغيرًا (حوالي $1\\ \\mathrm{mA}$ أو أقل). الثرمستور (NTC): $R=R_0\\exp\\left[B\\left(\\dfrac1T-\\dfrac1{T_0}\\right)\\right]$ مع $T$ بالكلفن و $B$ حوالي $3000$ إلى $4000\\ \\mathrm{K}$. التسخين الذاتي: $P=I^2R$ وارتفاع الحرارة $P/\\delta$ حيث $\\delta$ ثابت التبديد بوحدة $\\mathrm{mW}/^\\circ\\mathrm{C}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can pick the right temperature sensor for a job and calculate the temperature from a measured resistance or EMF.",
+     "ar": "تستطيع اختيار حساس الحرارة المناسب لمهمة وحساب الحرارة من مقاومة أو قوة دافعة مقاسة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A Pt100 ($\\alpha=0.00385$) is at $150\\ ^\\circ\\mathrm{C}$. Find its resistance with the linear formula and with the quadratic formula.",
+      "ar": "حساس Pt100 ($\\alpha=0.00385$) عند $150\\ ^\\circ\\mathrm{C}$. أوجد مقاومته بالقانون الخطي وبالقانون التربيعي."
+     },
+     "steps": [
+      {
+       "en": "Linear: $R=100(1+0.00385\\times150)=100\\times1.5775=157.75\\ \\Omega$.",
+       "ar": "الخطي: $R=100(1+0.00385\\times150)=100\\times1.5775=157.75\\ \\Omega$."
+      },
+      {
+       "en": "Quadratic: $AT=3.9083\\times10^{-3}\\times150=0.58625$.",
+       "ar": "التربيعي: $AT=3.9083\\times10^{-3}\\times150=0.58625$."
+      },
+      {
+       "en": "$BT^2=-5.775\\times10^{-7}\\times22500=-0.01299$.",
+       "ar": "إذن: $BT^2=-5.775\\times10^{-7}\\times22500=-0.01299$."
+      },
+      {
+       "en": "$R=100(1+0.58625-0.01299)=157.33\\ \\Omega$. The linear formula is $0.42\\ \\Omega$ too high, about $1.1\\ ^\\circ\\mathrm{C}$.",
+       "ar": "$R=100(1+0.58625-0.01299)=157.33\\ \\Omega$. والخطي أعلى بـ $0.42\\ \\Omega$ أي حوالي $1.1\\ ^\\circ\\mathrm{C}$."
+      }
+     ],
+     "ans": {
+      "en": "Linear $157.75\\ \\Omega$; quadratic $157.33\\ \\Omega$",
+      "ar": "الخطي $157.75\\ \\Omega$؛ التربيعي $157.33\\ \\Omega$"
+     }
+    },
+    {
+     "q": {
+      "en": "A Pt100 reads $119.4\\ \\Omega$. Find the temperature with the linear formula. A thermistor with $R_0=10\\ \\mathrm{k\\Omega}$ at $25\\ ^\\circ\\mathrm{C}$ and $B=3950\\ \\mathrm{K}$: find its resistance at $50\\ ^\\circ\\mathrm{C}$.",
+      "ar": "حساس Pt100 يقرأ $119.4\\ \\Omega$. أوجد الحرارة بالقانون الخطي. وثرمستور فيه $R_0=10\\ \\mathrm{k\\Omega}$ عند $25\\ ^\\circ\\mathrm{C}$ و $B=3950\\ \\mathrm{K}$: أوجد مقاومته عند $50\\ ^\\circ\\mathrm{C}$."
+     },
+     "steps": [
+      {
+       "en": "$T=(R/R_0-1)/\\alpha=(1.194-1)/0.00385=50.4\\ ^\\circ\\mathrm{C}$ (the table gives $50\\ ^\\circ\\mathrm{C}$; the small difference is the bend of the curve).",
+       "ar": "$T=(R/R_0-1)/\\alpha=(1.194-1)/0.00385=50.4\\ ^\\circ\\mathrm{C}$ (الجدول يعطي $50\\ ^\\circ\\mathrm{C}$ والفرق الصغير سببه انحناء المنحنى)."
+      },
+      {
+       "en": "Thermistor: $T=323.15\\ \\mathrm{K}$, $T_0=298.15\\ \\mathrm{K}$.",
+       "ar": "الثرمستور: $T=323.15\\ \\mathrm{K}$ و $T_0=298.15\\ \\mathrm{K}$."
+      },
+      {
+       "en": "$1/T-1/T_0=0.0030945-0.0033540=-2.595\\times10^{-4}$.",
+       "ar": "ثم: $1/T-1/T_0=0.0030945-0.0033540=-2.595\\times10^{-4}$."
+      },
+      {
+       "en": "$R=10000\\,e^{3950\\times(-2.595\\times10^{-4})}=10000\\,e^{-1.025}=3588\\ \\Omega$.",
+       "ar": "نحسب: $R=10000\\,e^{3950\\times(-2.595\\times10^{-4})}=10000\\,e^{-1.025}=3588\\ \\Omega$."
+      }
+     ],
+     "ans": {
+      "en": "$50.4\\ ^\\circ\\mathrm{C}$; $3.59\\ \\mathrm{k\\Omega}$",
+      "ar": "$50.4\\ ^\\circ\\mathrm{C}$؛ $3.59\\ \\mathrm{k\\Omega}$"
+     }
+    },
+    {
+     "q": {
+      "en": "A type K thermocouple reads $9.10\\ \\mathrm{mV}$ total, where the reference junction was at $25\\ ^\\circ\\mathrm{C}$. Use the table values $E(25\\ ^\\circ\\mathrm{C})=1.000\\ \\mathrm{mV}$, $E(200\\ ^\\circ\\mathrm{C})=8.138\\ \\mathrm{mV}$, $E(250\\ ^\\circ\\mathrm{C})=10.153\\ \\mathrm{mV}$. Find the hot-junction temperature.",
+      "ar": "مزدوج حراري نوع K يعطي $9.10\\ \\mathrm{mV}$ ووصلته المرجعية عند $25\\ ^\\circ\\mathrm{C}$. استخدم قيم الجدول $E(25\\ ^\\circ\\mathrm{C})=1.000\\ \\mathrm{mV}$ و $E(200\\ ^\\circ\\mathrm{C})=8.138\\ \\mathrm{mV}$ و $E(250\\ ^\\circ\\mathrm{C})=10.153\\ \\mathrm{mV}$. أوجد حرارة الوصلة الساخنة."
+     },
+     "steps": [
+      {
+       "en": "The reading equals $E(T_{hot})-E(25\\ ^\\circ\\mathrm{C})$, so add the reference EMF: $E(T_{hot})=9.10+1.000=10.10\\ \\mathrm{mV}$.",
+       "ar": "نضيف قوة المرجع: القراءة $9.10$ هي أصلًا $E(T_{hot})-E(25)$ لذلك $E(T_{hot})=9.10+1.000=10.10\\ \\mathrm{mV}$."
+      },
+      {
+       "en": "The value $10.10$ lies between $8.138$ ($200\\ ^\\circ\\mathrm{C}$) and $10.153$ ($250\\ ^\\circ\\mathrm{C}$).",
+       "ar": "القيمة $10.10$ تقع بين $8.138$ ($200\\ ^\\circ\\mathrm{C}$) و $10.153$ ($250\\ ^\\circ\\mathrm{C}$)."
+      },
+      {
+       "en": "Interpolate: $T=200+\\dfrac{10.10-8.138}{10.153-8.138}\\times50=200+\\dfrac{1.962}{2.015}\\times50=248.7\\ ^\\circ\\mathrm{C}$.",
+       "ar": "نستكمل خطيًّا: $T=200+\\dfrac{10.10-8.138}{10.153-8.138}\\times50=200+\\dfrac{1.962}{2.015}\\times50=248.7\\ ^\\circ\\mathrm{C}$."
+      },
+      {
+       "en": "If we forgot the reference correction we would read $9.10$ and get $224\\ ^\\circ\\mathrm{C}$, an error of about $25\\ ^\\circ\\mathrm{C}$, the reference temperature.",
+       "ar": "ولو نسينا تصحيح المرجع لقرأنا $9.10$ وحصلنا على $224\\ ^\\circ\\mathrm{C}$ أي خطأ حوالي $25\\ ^\\circ\\mathrm{C}$ وهو حرارة المرجع."
+      }
+     ],
+     "ans": {
+      "en": "About $248.7\\ ^\\circ\\mathrm{C}$",
+      "ar": "حوالي $248.7\\ ^\\circ\\mathrm{C}$"
+     }
+    },
+    {
+     "q": {
+      "en": "A thermistor of $10\\ \\mathrm{k\\Omega}$ carries a measuring current of $1\\ \\mathrm{mA}$ and has a dissipation constant of $2\\ \\mathrm{mW}/^\\circ\\mathrm{C}$. A Pt100 carries $1\\ \\mathrm{mA}$ with a dissipation constant of $5\\ \\mathrm{mW}/^\\circ\\mathrm{C}$. Find the self-heating error of each.",
+      "ar": "ثرمستور $10\\ \\mathrm{k\\Omega}$ يمر فيه تيار قياس $1\\ \\mathrm{mA}$ وثابت تبديده $2\\ \\mathrm{mW}/^\\circ\\mathrm{C}$. و Pt100 يمر فيه $1\\ \\mathrm{mA}$ وثابت تبديده $5\\ \\mathrm{mW}/^\\circ\\mathrm{C}$. أوجد خطأ التسخين الذاتي لكل منهما."
+     },
+     "steps": [
+      {
+       "en": "Thermistor power: $P=I^2R=(10^{-3})^2\\times10^4=10^{-2}\\ \\mathrm{W}=10\\ \\mathrm{mW}$.",
+       "ar": "قدرة الثرمستور: $P=I^2R=(10^{-3})^2\\times10^4=10^{-2}\\ \\mathrm{W}=10\\ \\mathrm{mW}$."
+      },
+      {
+       "en": "Rise $=10/2=5\\ ^\\circ\\mathrm{C}$, a big error.",
+       "ar": "الارتفاع $=10/2=5\\ ^\\circ\\mathrm{C}$ وهو خطأ كبير."
+      },
+      {
+       "en": "Pt100 power: $(10^{-3})^2\\times100=10^{-4}\\ \\mathrm{W}=0.1\\ \\mathrm{mW}$.",
+       "ar": "قدرة Pt100: $(10^{-3})^2\\times100=10^{-4}\\ \\mathrm{W}=0.1\\ \\mathrm{mW}$."
+      },
+      {
+       "en": "Rise $=0.1/5=0.02\\ ^\\circ\\mathrm{C}$. Lower the thermistor current to cut the error ($I^2$ law: a tenth of the current gives a hundredth of the error).",
+       "ar": "الارتفاع $=0.1/5=0.02\\ ^\\circ\\mathrm{C}$. نقلل تيار الثرمستور لخفض الخطأ (قانون $I^2$: عُشر التيار يعطي جزءًا من مئة من الخطأ)."
+      }
+     ],
+     "ans": {
+      "en": "Thermistor $5\\ ^\\circ\\mathrm{C}$; Pt100 $0.02\\ ^\\circ\\mathrm{C}$",
+      "ar": "الثرمستور $5\\ ^\\circ\\mathrm{C}$؛ Pt100 $0.02\\ ^\\circ\\mathrm{C}$"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Read the thermocouple table directly with the measured millivolts and ignore the reference junction.",
+      "ar": "قراءة جدول المزدوج الحراري مباشرة بالميلي فولت المقاس وتجاهل الوصلة المرجعية."
+     },
+     "cause": {
+      "en": "The table looks like a simple converter.",
+      "ar": "الجدول يبدو محوّلًا بسيطًا."
+     },
+     "right": {
+      "en": "The table is referenced to $0\\ ^\\circ\\mathrm{C}$. Add the EMF of the reference junction temperature first.",
+      "ar": "الجدول مرجعه $0\\ ^\\circ\\mathrm{C}$. أضف أولًا قوة الوصلة المرجعية لحرارتها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Say the thermistor gives temperature from a straight line.",
+      "ar": "القول إن الثرمستور يعطي الحرارة من خط مستقيم."
+     },
+     "cause": {
+      "en": "The RTD formula is linear, so students copy it.",
+      "ar": "قانون RTD خطي فينسخه الطلاب."
+     },
+     "right": {
+      "en": "The NTC thermistor is strongly nonlinear and its resistance falls as temperature rises. Use the exponential $B$ equation or the table.",
+      "ar": "ثرمستور NTC غير خطي بشدة وتقل مقاومته بارتفاع الحرارة. استخدم معادلة $B$ الأسية أو الجدول."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Use a two-wire connection for a Pt100 on a long cable and trust the reading.",
+      "ar": "استخدام توصيل سلكين لـ Pt100 على كابل طويل والوثوق بالقراءة."
+     },
+     "cause": {
+      "en": "Lead resistance seems too small to matter.",
+      "ar": "مقاومة السلك تبدو صغيرة لا تهم."
+     },
+     "right": {
+      "en": "The leads add resistance in series: $1\\ \\Omega$ of lead resistance reads about $2.6\\ ^\\circ\\mathrm{C}$ too high. Use 3-wire or 4-wire connection.",
+      "ar": "السلكان يضيفان مقاومة على التوالي: $1\\ \\Omega$ من مقاومة السلك يرفع القراءة حوالي $2.6\\ ^\\circ\\mathrm{C}$. استخدم توصيل 3 أو 4 أسلاك."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Pressure and flow measurement",
+    "ar": "قياس الضغط والتدفق (Pressure and Flow)"
+   },
+   "idea": [
+    {
+     "en": "Pressure is the push of a fluid on each square metre of a wall, like the push you feel on your ears when you dive. The deeper you go, the more water sits above you, and the push grows. A U-shaped tube of liquid is the simplest gauge: the liquid is pushed down on one side and rises on the other, and the height difference tells the pressure difference.",
+     "ar": "الضغط هو دفع المائع على كل متر مربع من الجدار، مثل الضغط الذي تشعر به في أذنيك عند الغوص. وكلما نزلت أعمق زاد الماء فوقك فيزداد الدفع. وأبسط مقياس أنبوب على شكل حرف U فيه سائل: يُدفع السائل للأسفل في جهة ويرتفع في الجهة الأخرى، وفرق الارتفاع يدل على فرق الضغط."
+    },
+    {
+     "en": "Flow can be measured with the same idea. When water is squeezed through a narrow opening (an orifice plate), it speeds up and its pressure drops. The faster the flow, the bigger the drop. So a pressure difference measures a flow. The analogy stops at one point: the relation is not a straight line; the flow is proportional to the square root of the pressure difference.",
+     "ar": "ويمكن قياس التدفق بالفكرة نفسها. عندما يُدفع الماء عبر فتحة ضيقة (لوحة فتحة Orifice plate) يزداد سرعةً ويقل ضغطه. وكلما زاد التدفق زاد الهبوط. فيقيس فرق الضغط التدفق. ويتوقف التشبيه عند نقطة: العلاقة ليست خطًّا مستقيمًا؛ بل التدفق يتناسب مع الجذر التربيعي لفرق الضغط."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Pressure types: absolute (measured from vacuum), gauge (measured from atmosphere), differential (difference between two points). $P_{abs}=P_{gauge}+P_{atm}$, with $P_{atm}\\approx101.3\\ \\mathrm{kPa}$ at sea level. Manometer: $\\Delta P=\\rho g h$. Mechanical elements: Bourdon tube (a curved tube that straightens as pressure grows), diaphragm and bellows. Electrical pressure transducers: a diaphragm with strain gauges or a capacitive or piezoelectric element, giving a voltage or 4-20 mA. A differential-pressure (DP) transmitter measures the difference between its two sides.",
+     "ar": "أنواع الضغط: مطلق (يُقاس من الفراغ) ومقاس Gauge (يُقاس من الجو) وفرقي (الفرق بين نقطتين). $P_{abs}=P_{gauge}+P_{atm}$ مع $P_{atm}\\approx101.3\\ \\mathrm{kPa}$ عند مستوى البحر. المانومتر: $\\Delta P=\\rho g h$. العناصر الميكانيكية: أنبوب بوردون (أنبوب منحنٍ يستقيم بزيادة الضغط) والغشاء والمنفاخ. والمحولات الكهربائية للضغط: غشاء مع مقاييس انفعال أو عنصر سعوي أو بيزوكهربي ويعطي جهدًا أو 4-20 mA. ومرسِل الضغط الفرقي (DP) يقيس الفرق بين جانبيه."
+    },
+    {
+     "en": "Flow meters. Differential-pressure meters (orifice, venturi, flow nozzle): $Q=C_d\\,A_2\\sqrt{\\dfrac{2\\Delta P}{\\rho\\,(1-\\beta^4)}}$, where $A_2$ is the throat area, $\\beta=d/D$ the diameter ratio and $C_d$ the discharge coefficient (about $0.6$ for a sharp orifice, about $0.98$ for a venturi). So $Q\\propto\\sqrt{\\Delta P}$. A square-root extractor makes the signal linear in flow. Other meters: turbine (pulse frequency $f=K\\,Q$), electromagnetic (induced voltage $e=B\\,D\\,v$, works only with conducting liquids), ultrasonic (transit time or Doppler), Coriolis (mass flow), positive displacement. Volume flow $Q=v\\,A$.",
+     "ar": "عدادات التدفق. عدادات فرق الضغط (الفتحة والفنتوري والفوهة): $Q=C_d\\,A_2\\sqrt{\\dfrac{2\\Delta P}{\\rho\\,(1-\\beta^4)}}$ حيث $A_2$ مساحة الاختناق و $\\beta=d/D$ نسبة القطرين و $C_d$ معامل التفريغ (حوالي $0.6$ للفتحة الحادة وحوالي $0.98$ للفنتوري). إذن $Q\\propto\\sqrt{\\Delta P}$. ويجعل مستخرج الجذر التربيعي الإشارة خطية مع التدفق. وعدادات أخرى: التوربيني (تردد النبضات $f=K\\,Q$) والكهرومغناطيسي (الجهد المحثوث $e=B\\,D\\,v$ ويعمل مع السوائل الموصلة فقط) والفوق صوتي (زمن العبور أو دوبلر) وكوريوليس (التدفق الكتلي) والإزاحة الموجبة. والتدفق الحجمي $Q=v\\,A$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can compute pressure from a liquid column, convert gauge to absolute, and size or read a differential-pressure flow meter.",
+     "ar": "تستطيع حساب الضغط من عمود سائل وتحويل المقاس إلى مطلق وتصميم أو قراءة عداد تدفق بفرق الضغط."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A water manometer shows a height difference of $0.25\\ \\mathrm{m}$. A mercury barometer ($\\rho=13600\\ \\mathrm{kg/m^3}$) reads $0.76\\ \\mathrm{m}$. Find the two pressures. A tank gauge reads $250\\ \\mathrm{kPa}$; what is the absolute pressure?",
+      "ar": "مانومتر ماء يعطي فرق ارتفاع $0.25\\ \\mathrm{m}$. وباروميتر زئبقي ($\\rho=13600\\ \\mathrm{kg/m^3}$) يقرأ $0.76\\ \\mathrm{m}$. أوجد الضغطين. ومقياس خزان يقرأ $250\\ \\mathrm{kPa}$ فما الضغط المطلق؟"
+     },
+     "steps": [
+      {
+       "en": "Water: $\\Delta P=1000\\times9.81\\times0.25=2452.5\\ \\mathrm{Pa}\\approx2.45\\ \\mathrm{kPa}$.",
+       "ar": "الماء: $\\Delta P=1000\\times9.81\\times0.25=2452.5\\ \\mathrm{Pa}\\approx2.45\\ \\mathrm{kPa}$."
+      },
+      {
+       "en": "Mercury: $P=13600\\times9.81\\times0.76=101396\\ \\mathrm{Pa}\\approx101.4\\ \\mathrm{kPa}$ (atmospheric pressure).",
+       "ar": "الزئبق: $P=13600\\times9.81\\times0.76=101396\\ \\mathrm{Pa}\\approx101.4\\ \\mathrm{kPa}$ (الضغط الجوي)."
+      },
+      {
+       "en": "Absolute $=250+101.3=351.3\\ \\mathrm{kPa}$.",
+       "ar": "المطلق $=250+101.3=351.3\\ \\mathrm{kPa}$."
+      },
+      {
+       "en": "Mercury is used for high pressures because the column would be $13.6$ times shorter than water for the same pressure.",
+       "ar": "نستخدم الزئبق للضغوط العالية لأن العمود يكون أقصر بـ $13.6$ مرة من الماء للضغط نفسه."
+      }
+     ],
+     "ans": {
+      "en": "$2.45$ kPa; $101.4$ kPa; $351.3$ kPa absolute",
+      "ar": "$2.45$ kPa؛ $101.4$ kPa؛ $351.3$ kPa مطلق"
+     }
+    },
+    {
+     "q": {
+      "en": "An orifice plate of $d=50\\ \\mathrm{mm}$ is in a $D=100\\ \\mathrm{mm}$ water pipe. The differential pressure is $20\\ \\mathrm{kPa}$ and $C_d=0.61$. Find the flow rate. What is the flow if the pressure difference falls to $5\\ \\mathrm{kPa}$?",
+      "ar": "لوحة فتحة قطرها $d=50\\ \\mathrm{mm}$ في أنبوب ماء $D=100\\ \\mathrm{mm}$. فرق الضغط $20\\ \\mathrm{kPa}$ و $C_d=0.61$. أوجد معدل التدفق. وما التدفق إذا هبط فرق الضغط إلى $5\\ \\mathrm{kPa}$؟"
+     },
+     "steps": [
+      {
+       "en": "$\\beta=0.5$, $\\beta^4=0.0625$, $A_2=\\pi(0.05)^2/4=1.9635\\times10^{-3}\\ \\mathrm{m^2}$.",
+       "ar": "$\\beta=0.5$ و $\\beta^4=0.0625$ و $A_2=\\pi(0.05)^2/4=1.9635\\times10^{-3}\\ \\mathrm{m^2}$."
+      },
+      {
+       "en": "$\\sqrt{2\\times20000/[1000\\times(1-0.0625)]}=\\sqrt{42.67}=6.532\\ \\mathrm{m/s}$.",
+       "ar": "ثم: $\\sqrt{2\\times20000/[1000\\times(1-0.0625)]}=\\sqrt{42.67}=6.532\\ \\mathrm{m/s}$."
+      },
+      {
+       "en": "$Q=0.61\\times1.9635\\times10^{-3}\\times6.532=7.82\\times10^{-3}\\ \\mathrm{m^3/s}=7.82\\ \\mathrm{L/s}\\approx469\\ \\mathrm{L/min}$.",
+       "ar": "إذن: $Q=0.61\\times1.9635\\times10^{-3}\\times6.532=7.82\\times10^{-3}\\ \\mathrm{m^3/s}=7.82\\ \\mathrm{L/s}\\approx469\\ \\mathrm{L/min}$."
+      },
+      {
+       "en": "The pressure is divided by $4$ ($20\\to5$), so the flow is divided by $\\sqrt4=2$: $3.91\\ \\mathrm{L/s}$.",
+       "ar": "الضغط قُسم على $4$ ($20\\to5$) فيُقسم التدفق على $\\sqrt4=2$: $3.91\\ \\mathrm{L/s}$."
+      }
+     ],
+     "ans": {
+      "en": "$7.82$ L/s ($469$ L/min); $3.91$ L/s",
+      "ar": "$7.82$ L/s ($469$ L/min)؛ $3.91$ L/s"
+     }
+    },
+    {
+     "q": {
+      "en": "A DP transmitter spans $0$-$25\\ \\mathrm{kPa}$ for $4$-$20\\ \\mathrm{mA}$ across an orifice. At $\\Delta P=10\\ \\mathrm{kPa}$, find the output current and the flow as a percent of maximum. What current would a square-root extractor give?",
+      "ar": "مرسِل DP مجاله $0$-$25\\ \\mathrm{kPa}$ لـ $4$-$20\\ \\mathrm{mA}$ على فتحة تدفق. عند $\\Delta P=10\\ \\mathrm{kPa}$ أوجد تيار الخرج والتدفق كنسبة من الأقصى. وما التيار الذي يعطيه مستخرج الجذر التربيعي؟"
+     },
+     "steps": [
+      {
+       "en": "Linear output: $I=4+16\\times10/25=10.4\\ \\mathrm{mA}$.",
+       "ar": "الخرج الخطي: $I=4+16\\times10/25=10.4\\ \\mathrm{mA}$."
+      },
+      {
+       "en": "Flow fraction $=\\sqrt{10/25}=\\sqrt{0.4}=0.632$, which is $63.2\\%$ of maximum flow.",
+       "ar": "نسبة التدفق $=\\sqrt{10/25}=\\sqrt{0.4}=0.632$ أي $63.2\\%$ من أقصى تدفق."
+      },
+      {
+       "en": "With a square-root extractor the current is linear in flow: $I=4+16\\times0.632=14.12\\ \\mathrm{mA}$.",
+       "ar": "مع مستخرج الجذر يصبح التيار خطيًّا مع التدفق: $I=4+16\\times0.632=14.12\\ \\mathrm{mA}$."
+      },
+      {
+       "en": "The linear DP signal of $10.4\\ \\mathrm{mA}$ would be read wrongly as $40\\%$ flow, a large error.",
+       "ar": "وقراءة $10.4\\ \\mathrm{mA}$ الخطية للضغط كأنها تدفق تعطي $40\\%$ خطأً كبيرًا."
+      }
+     ],
+     "ans": {
+      "en": "$10.4$ mA; $63.2\\%$ flow; $14.12$ mA after square root",
+      "ar": "$10.4$ mA؛ تدفق $63.2\\%$؛ $14.12$ mA بعد الجذر"
+     }
+    },
+    {
+     "q": {
+      "en": "A turbine meter has $K=500$ pulses per litre and gives $250\\ \\mathrm{Hz}$. A magnetic flowmeter has $B=5\\ \\mathrm{mT}$ and $D=0.1\\ \\mathrm{m}$ and reads $e=1.0\\ \\mathrm{mV}$. Find the flow of each.",
+      "ar": "عداد توربيني فيه $K=500$ نبضة لكل لتر ويعطي $250\\ \\mathrm{Hz}$. وعداد مغناطيسي فيه $B=5\\ \\mathrm{mT}$ و $D=0.1\\ \\mathrm{m}$ ويقرأ $e=1.0\\ \\mathrm{mV}$. أوجد تدفق كل منهما."
+     },
+     "steps": [
+      {
+       "en": "Turbine: $Q=f/K=250/500=0.5\\ \\mathrm{L/s}=30\\ \\mathrm{L/min}$.",
+       "ar": "التوربيني: $Q=f/K=250/500=0.5\\ \\mathrm{L/s}=30\\ \\mathrm{L/min}$."
+      },
+      {
+       "en": "Magnetic: $v=e/(BD)=10^{-3}/(5\\times10^{-3}\\times0.1)=2.0\\ \\mathrm{m/s}$.",
+       "ar": "المغناطيسي: $v=e/(BD)=10^{-3}/(5\\times10^{-3}\\times0.1)=2.0\\ \\mathrm{m/s}$."
+      },
+      {
+       "en": "Area $=\\pi(0.05)^2=7.854\\times10^{-3}\\ \\mathrm{m^2}$.",
+       "ar": "المساحة $=\\pi(0.05)^2=7.854\\times10^{-3}\\ \\mathrm{m^2}$."
+      },
+      {
+       "en": "$Q=vA=2.0\\times7.854\\times10^{-3}=0.01571\\ \\mathrm{m^3/s}=15.7\\ \\mathrm{L/s}$.",
+       "ar": "ثم: $Q=vA=2.0\\times7.854\\times10^{-3}=0.01571\\ \\mathrm{m^3/s}=15.7\\ \\mathrm{L/s}$."
+      }
+     ],
+     "ans": {
+      "en": "Turbine $30$ L/min; magnetic $15.7$ L/s",
+      "ar": "التوربيني $30$ L/min؛ المغناطيسي $15.7$ L/s"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Treat flow as proportional to the pressure drop.",
+      "ar": "اعتبار التدفق متناسبًا مع هبوط الضغط."
+     },
+     "cause": {
+      "en": "Many sensors are linear, so the habit carries over.",
+      "ar": "كثير من الحساسات خطي فتنتقل العادة."
+     },
+     "right": {
+      "en": "For orifice and venturi meters $Q\\propto\\sqrt{\\Delta P}$. Doubling the flow needs four times the differential pressure.",
+      "ar": "في الفتحة والفنتوري $Q\\propto\\sqrt{\\Delta P}$. ومضاعفة التدفق تحتاج أربعة أضعاف فرق الضغط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Add atmospheric pressure to a pressure that is already absolute.",
+      "ar": "إضافة الضغط الجوي إلى ضغط هو أصلًا مطلق."
+     },
+     "cause": {
+      "en": "The word pressure alone does not say which type it is.",
+      "ar": "كلمة ضغط وحدها لا تقول أي نوع هو."
+     },
+     "right": {
+      "en": "Check the type: gauge pressure is relative to the atmosphere. Absolute $=$ gauge $+101.3$ kPa only when you start from a gauge value.",
+      "ar": "تحقق من النوع: الضغط المقاس نسبة للجو. والمطلق $=$ المقاس $+101.3$ kPa فقط عندما تبدأ من قيمة مقاسة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Use an electromagnetic flowmeter for any fluid.",
+      "ar": "استخدام عداد كهرومغناطيسي لأي مائع."
+     },
+     "cause": {
+      "en": "It has no moving parts and looks universal.",
+      "ar": "ليس له أجزاء متحركة فيبدو عامًّا."
+     },
+     "right": {
+      "en": "It needs a conducting liquid (water-based). It does not work with oils, gases or pure hydrocarbons.",
+      "ar": "يحتاج سائلًا موصلًا (مائيًّا). ولا يعمل مع الزيوت والغازات والهيدروكربونات النقية."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Level, displacement, force, speed and vibration",
+    "ar": "المستوى والإزاحة والقوة والسرعة والاهتزاز (Level, Position, Force, Speed, Vibration)"
+   },
+   "idea": [
+    {
+     "en": "Picture a swimming pool. The deeper the water, the higher the pressure at the bottom, so a pressure reading at the bottom tells you the water level. A door handle on a sliding door slides along a track, and where it sits tells you how open the door is. A wheel with spokes passing a mark tells you speed if you count the spokes per second. Different quantities, but each is turned into a signal we can read.",
+     "ar": "تخيّل مسبحًا. كلما زاد عمق الماء زاد الضغط في القاع فتدل قراءة الضغط في القاع على مستوى الماء. ومقبض باب منزلق يتحرك على مسار ومكانه يدل على مقدار فتح الباب. وعجلة ذات أسلاك تمر أمام علامة تدل على السرعة إذا عددنا الأسلاك في الثانية. كميات مختلفة لكن كلًّا منها يتحول إلى إشارة نقرؤها."
+    },
+    {
+     "en": "The key sensors are: pressure-based and float sensors for level; potentiometer, LVDT and encoder for position; strain-gauge load cell for force; tachometer or pulse counting for speed; accelerometer for vibration. The pictures stop at accuracy: real sensors have range limits, resolution limits and mounting effects, so each needs its own rule.",
+     "ar": "الحساسات الرئيسية هي: الضغط والعوامة للمستوى، والمقاومة المنزلقة (Potentiometer) و LVDT والمشفّر (Encoder) للموضع، وخلية الحِمل بمقياس الانفعال للقوة، والتاكوميتر أو عدّ النبضات للسرعة، ومقياس التسارع (Accelerometer) للاهتزاز. وتقف الصور عند الدقة: للحساسات الحقيقية حدود مدى وتحليل وأثر تركيب، ولكل منها قاعدته."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Level. Hydrostatic: $P=\\rho g h$ so $h=P/(\\rho g)$ (the density must be known). Other methods: float, capacitance, ultrasonic or radar (time of flight), and DP across a tank. Position. Potentiometer: $V_o=V_s\\,x/L$. LVDT (Linear Variable Differential Transformer): a moving core changes the output of two secondary coils; the output amplitude is proportional to the displacement and its phase gives the direction. Encoder: incremental (counts pulses) or absolute (code per position). Resolution per revolution with quadrature decoding $=4\\times$ lines.",
+     "ar": "المستوى. هيدروستاتيكي: $P=\\rho g h$ إذن $h=P/(\\rho g)$ (يجب معرفة الكثافة). وطرق أخرى: العوامة والسعوي والفوق صوتي أو الرادار (زمن الرحلة) وفرق الضغط عبر الخزان. الموضع. المقاومة المنزلقة: $V_o=V_s\\,x/L$. و LVDT (محوّل تفاضلي خطي متغير) قلب متحرك يغيّر خرج ملفين ثانويين؛ وسعة الخرج تتناسب مع الإزاحة وطوره يعطي الاتجاه. المشفّر: تزايدي (يعدّ النبضات) أو مطلق (رمز لكل موضع). والتحليل لكل دورة مع فك التربيع $=4\\times$ عدد الخطوط."
+    },
+    {
+     "en": "Force and torque. A load cell has strain gauges on a metal body in a full bridge; output is rated in $\\mathrm{mV/V}$ at full load. Torque is measured with strain gauges on a shaft, and mechanical power is $P=T\\omega=T\\cdot2\\pi N/60$ with $N$ in rpm. Speed. A toothed wheel with $z$ teeth and a pickup gives frequency $f$; $N=60f/z$ in rpm. Vibration. A piezoelectric accelerometer gives a charge or voltage proportional to acceleration; sensitivity in $\\mathrm{mV/g}$ with $g=9.81\\ \\mathrm{m/s^2}$. For a sine motion of frequency $f$: $a=\\omega^2x$ and $v=\\omega x$ with $\\omega=2\\pi f$. Use the accelerometer well below its resonance (about one third of it or less) and mount it rigidly.",
+     "ar": "القوة والعزم. خلية الحِمل مقاييس انفعال على جسم معدني في جسر كامل؛ ويُقدَّر خرجها بـ $\\mathrm{mV/V}$ عند الحِمل الكامل. ويقاس العزم بمقاييس انفعال على عمود والقدرة الميكانيكية $P=T\\omega=T\\cdot2\\pi N/60$ مع $N$ بالدورة في الدقيقة. السرعة. عجلة مسننة بعدد أسنان $z$ ومستشعر يعطي تردد $f$؛ و $N=60f/z$ بالدورة في الدقيقة. الاهتزاز. مقياس التسارع البيزوكهربي يعطي شحنة أو جهدًا يتناسب مع التسارع؛ وحساسيته بوحدة $\\mathrm{mV/g}$ مع $g=9.81\\ \\mathrm{m/s^2}$. وللحركة الجيبية بتردد $f$: $a=\\omega^2x$ و $v=\\omega x$ مع $\\omega=2\\pi f$. استخدم مقياس التسارع أقل بكثير من رنينه (ثلث الرنين أو أقل تقريبًا) وثبّته بإحكام."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can turn a pressure into a level, count pulses into position or speed, and convert an accelerometer signal into acceleration and displacement.",
+     "ar": "تستطيع تحويل ضغط إلى مستوى وعدّ النبضات إلى موضع أو سرعة وتحويل إشارة مقياس التسارع إلى تسارع وإزاحة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A pressure sensor at the bottom of an open tank reads $20\\ \\mathrm{kPa}$ (gauge). Find the level for water ($1000\\ \\mathrm{kg/m^3}$) and for oil ($800\\ \\mathrm{kg/m^3}$). A potentiometer of $L=100\\ \\mathrm{mm}$ with $V_s=10\\ \\mathrm{V}$ reads $3.2\\ \\mathrm{V}$; find $x$.",
+      "ar": "حساس ضغط في قاع خزان مفتوح يقرأ $20\\ \\mathrm{kPa}$ (مقاس). أوجد المستوى للماء ($1000\\ \\mathrm{kg/m^3}$) وللزيت ($800\\ \\mathrm{kg/m^3}$). ومقاومة منزلقة $L=100\\ \\mathrm{mm}$ و $V_s=10\\ \\mathrm{V}$ تقرأ $3.2\\ \\mathrm{V}$؛ أوجد $x$."
+     },
+     "steps": [
+      {
+       "en": "Water: $h=20000/(1000\\times9.81)=2.04\\ \\mathrm{m}$.",
+       "ar": "الماء: $h=20000/(1000\\times9.81)=2.04\\ \\mathrm{m}$."
+      },
+      {
+       "en": "Oil: $h=20000/(800\\times9.81)=2.55\\ \\mathrm{m}$ (lighter liquid, taller column for the same pressure).",
+       "ar": "الزيت: $h=20000/(800\\times9.81)=2.55\\ \\mathrm{m}$ (سائل أخف فعمود أطول للضغط نفسه)."
+      },
+      {
+       "en": "Potentiometer: $x=L\\,V_o/V_s=100\\times3.2/10=32\\ \\mathrm{mm}$.",
+       "ar": "المقاومة المنزلقة: $x=L\\,V_o/V_s=100\\times3.2/10=32\\ \\mathrm{mm}$."
+      },
+      {
+       "en": "A wrong density gives a wrong level, so the density must be known and constant.",
+       "ar": "الكثافة الخاطئة تعطي مستوى خاطئًا، لذا يجب أن تكون الكثافة معلومة وثابتة."
+      }
+     ],
+     "ans": {
+      "en": "$2.04$ m (water); $2.55$ m (oil); $32$ mm",
+      "ar": "$2.04$ m (ماء)؛ $2.55$ m (زيت)؛ $32$ mm"
+     }
+    },
+    {
+     "q": {
+      "en": "An incremental encoder has $1024$ lines per revolution and is read in quadrature mode. Find the angular resolution. The encoder drives a lead screw of pitch $5\\ \\mathrm{mm}$ per revolution; find the linear resolution.",
+      "ar": "مشفّر تزايدي فيه $1024$ خطًّا لكل دورة ويُقرأ بنمط التربيع. أوجد التحليل الزاوي. ويدير المشفّر برغيًّا خطوته $5\\ \\mathrm{mm}$ لكل دورة؛ أوجد التحليل الخطي."
+     },
+     "steps": [
+      {
+       "en": "Quadrature decoding gives $4\\times1024=4096$ counts per revolution.",
+       "ar": "فك التربيع يعطي $4\\times1024=4096$ نبضة عدّ في الدورة."
+      },
+      {
+       "en": "Angular resolution $=360/4096=0.0879^\\circ$.",
+       "ar": "التحليل الزاوي $=360/4096=0.0879^\\circ$."
+      },
+      {
+       "en": "Linear resolution $=5/4096=1.22\\times10^{-3}\\ \\mathrm{mm}=1.22\\ \\mu\\mathrm{m}$.",
+       "ar": "التحليل الخطي $=5/4096=1.22\\times10^{-3}\\ \\mathrm{mm}=1.22\\ \\mu\\mathrm{m}$."
+      },
+      {
+       "en": "This is the resolution, not the accuracy: screw errors and backlash add to it.",
+       "ar": "هذا هو التحليل لا الدقة: أخطاء البرغي والخلوص تُضاف إليه."
+      }
+     ],
+     "ans": {
+      "en": "$0.0879^\\circ$; $1.22\\ \\mu\\mathrm{m}$",
+      "ar": "$0.0879^\\circ$؛ $1.22\\ \\mu\\mathrm{m}$"
+     }
+    },
+    {
+     "q": {
+      "en": "A toothed wheel with $60$ teeth gives $1200\\ \\mathrm{Hz}$. Find the speed. A motor delivers $50\\ \\mathrm{N\\,m}$ at that speed; find the power. A load cell of $2\\ \\mathrm{mV/V}$ at $20\\ \\mathrm{kN}$ with $10\\ \\mathrm{V}$ excitation carries $15\\ \\mathrm{kN}$; find its output.",
+      "ar": "عجلة مسننة بـ $60$ سنًّا تعطي $1200\\ \\mathrm{Hz}$. أوجد السرعة. ومحرك يعطي $50\\ \\mathrm{N\\,m}$ عند تلك السرعة؛ أوجد القدرة. وخلية حِمل $2\\ \\mathrm{mV/V}$ عند $20\\ \\mathrm{kN}$ مع تغذية $10\\ \\mathrm{V}$ تحمل $15\\ \\mathrm{kN}$؛ أوجد خرجها."
+     },
+     "steps": [
+      {
+       "en": "$N=60f/z=60\\times1200/60=1200\\ \\mathrm{rpm}$.",
+       "ar": "نحسب: $N=60f/z=60\\times1200/60=1200\\ \\mathrm{rpm}$."
+      },
+      {
+       "en": "$\\omega=2\\pi\\times1200/60=125.66\\ \\mathrm{rad/s}$; $P=T\\omega=50\\times125.66=6283\\ \\mathrm{W}$.",
+       "ar": "$\\omega=2\\pi\\times1200/60=125.66\\ \\mathrm{rad/s}$؛ $P=T\\omega=50\\times125.66=6283\\ \\mathrm{W}$."
+      },
+      {
+       "en": "Full-scale output $=2\\times10=20\\ \\mathrm{mV}$ at $20\\ \\mathrm{kN}$.",
+       "ar": "خرج المدى الكامل $=2\\times10=20\\ \\mathrm{mV}$ عند $20\\ \\mathrm{kN}$."
+      },
+      {
+       "en": "At $15\\ \\mathrm{kN}$: $20\\times15/20=15\\ \\mathrm{mV}$.",
+       "ar": "عند $15\\ \\mathrm{kN}$: $20\\times15/20=15\\ \\mathrm{mV}$."
+      }
+     ],
+     "ans": {
+      "en": "$1200$ rpm; $6.28$ kW; $15$ mV",
+      "ar": "$1200$ rpm؛ $6.28$ kW؛ $15$ mV"
+     }
+    },
+    {
+     "q": {
+      "en": "An accelerometer of sensitivity $100\\ \\mathrm{mV/g}$ on a machine at $50\\ \\mathrm{Hz}$ gives a sine of amplitude $250\\ \\mathrm{mV}$. Find the acceleration amplitude and the displacement amplitude.",
+      "ar": "مقياس تسارع حساسيته $100\\ \\mathrm{mV/g}$ على آلة عند $50\\ \\mathrm{Hz}$ يعطي إشارة جيبية سعتها $250\\ \\mathrm{mV}$. أوجد سعة التسارع وسعة الإزاحة."
+     },
+     "steps": [
+      {
+       "en": "$a=250/100=2.5\\ \\mathrm{g}=2.5\\times9.81=24.5\\ \\mathrm{m/s^2}$.",
+       "ar": "ثم: $a=250/100=2.5\\ \\mathrm{g}=2.5\\times9.81=24.5\\ \\mathrm{m/s^2}$."
+      },
+      {
+       "en": "$\\omega=2\\pi\\times50=314.16\\ \\mathrm{rad/s}$.",
+       "ar": "إذن: $\\omega=2\\pi\\times50=314.16\\ \\mathrm{rad/s}$."
+      },
+      {
+       "en": "$x=a/\\omega^2=24.525/98696=2.485\\times10^{-4}\\ \\mathrm{m}$.",
+       "ar": "ثم: $x=a/\\omega^2=24.525/98696=2.485\\times10^{-4}\\ \\mathrm{m}$."
+      },
+      {
+       "en": "So the displacement amplitude is about $0.25\\ \\mathrm{mm}$.",
+       "ar": "إذن سعة الإزاحة حوالي $0.25\\ \\mathrm{mm}$."
+      }
+     ],
+     "ans": {
+      "en": "$2.5$ g ($24.5\\ \\mathrm{m/s^2}$); $0.25$ mm",
+      "ar": "$2.5$ g ($24.5\\ \\mathrm{m/s^2}$)؛ $0.25$ mm"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Use the water density for every liquid level.",
+      "ar": "استخدام كثافة الماء لأي سائل."
+     },
+     "cause": {
+      "en": "Water is the usual example.",
+      "ar": "الماء هو المثال المعتاد."
+     },
+     "right": {
+      "en": "The pressure method measures $\\rho g h$. If $\\rho$ is different, the level calculated is wrong by the same ratio.",
+      "ar": "طريقة الضغط تقيس $\\rho g h$. وإذا اختلفت $\\rho$ كان المستوى المحسوب خاطئًا بالنسبة نفسها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Say an encoder of $1024$ lines has a resolution of $1024$ counts per revolution in quadrature.",
+      "ar": "القول إن مشفّر $1024$ خطًّا تحليله $1024$ نبضة عدّ لكل دورة في نمط التربيع."
+     },
+     "cause": {
+      "en": "Students forget that both channels and both edges are counted.",
+      "ar": "ينسى الطلاب أن القناتين والحافتين تُعدّان."
+     },
+     "right": {
+      "en": "Quadrature decoding multiplies by $4$: $4096$ counts per revolution.",
+      "ar": "فك التربيع يضرب في $4$: $4096$ نبضة عدّ لكل دورة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Mix up $g$ and $\\mathrm{m/s^2}$ when converting accelerometer output.",
+      "ar": "الخلط بين $g$ و $\\mathrm{m/s^2}$ عند تحويل خرج مقياس التسارع."
+     },
+     "cause": {
+      "en": "Sensitivity is quoted in mV per g, not per m/s².",
+      "ar": "الحساسية تُذكر بـ mV لكل g لا لكل m/s²."
+     },
+     "right": {
+      "en": "Divide the voltage by the sensitivity to get $g$, then multiply by $9.81$ for $\\mathrm{m/s^2}$. Displacement uses $a/\\omega^2$ with $a$ in $\\mathrm{m/s^2}$.",
+      "ar": "اقسم الجهد على الحساسية لتحصل على $g$ ثم اضرب في $9.81$ لتحصل على $\\mathrm{m/s^2}$. والإزاحة تستخدم $a/\\omega^2$ مع $a$ بوحدة $\\mathrm{m/s^2}$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Signal conditioning: amplifiers and filters",
+    "ar": "معالجة الإشارة: المضخمات والمرشحات (Signal Conditioning)"
+   },
+   "idea": [
+    {
+     "en": "A sensor signal is like a quiet voice at a noisy party. It is weak, and noise is all around it. To hear it you do three things: speak louder (amplify), block the noise you do not want (filter), and listen only to the difference between two ears, ignoring sounds that reach both equally (differential input). Signal conditioning is all of this before the signal reaches the display or the computer.",
+     "ar": "إشارة الحساس مثل صوت خافت في حفل صاخب. فهي ضعيفة والضجيج حولها من كل جانب. ولسماعها تفعل ثلاثة أشياء: ترفع الصوت (تضخيم) وتحجب الضجيج غير المطلوب (ترشيح) وتصغي إلى الفرق بين الأذنين وتتجاهل الأصوات التي تصل إلى الاثنتين بالتساوي (دخل تفاضلي). ومعالجة الإشارة هي هذا كله قبل وصول الإشارة إلى العارض أو الحاسوب."
+    },
+    {
+     "en": "The tools are the operational amplifier (op-amp), the instrumentation amplifier (a precise differential amplifier with high input resistance and high CMRR) and RC filters. The picture stops at one point: amplifying also amplifies noise, so you filter and shield before and after gain, and the gain must keep the signal inside the range of the next stage.",
+     "ar": "الأدوات هي المضخم العملياتي (Op-amp) ومضخم الأجهزة (Instrumentation amplifier) وهو مضخم تفاضلي دقيق بمقاومة دخل عالية و CMRR عالية، ومرشحات RC. وتتوقف الصورة عند نقطة: التضخيم يضخم الضجيج أيضًا، لذلك نرشح ونحجب قبل التضخيم وبعده، ويجب أن يُبقي الكسب الإشارة داخل مدى المرحلة التالية."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Op-amp gains. Non-inverting: $G=1+R_f/R_g$ (high input resistance, positive gain). Inverting: $G=-R_f/R_{in}$. Voltage follower (buffer): $G=1$, used to avoid loading. Instrumentation amplifier (three op-amps): $G=1+2R/R_g$ for the usual form, set by one gain resistor $R_g$; it amplifies the difference $V_2-V_1$ and rejects the common-mode voltage. CMRR (common-mode rejection ratio) in decibels: $\\mathrm{CMRR_{dB}}=20\\log_{10}(A_d/A_{cm})$; a CMRR of $100\\ \\mathrm{dB}$ means a ratio of $10^5$.",
+     "ar": "كسب المضخم العملياتي. غير العاكس: $G=1+R_f/R_g$ (مقاومة دخل عالية وكسب موجب). العاكس: $G=-R_f/R_{in}$. والتابع الجهدي (Buffer): $G=1$ ويُستخدم لتجنب التحميل. ومضخم الأجهزة (ثلاثة مضخمات): $G=1+2R/R_g$ في الشكل المعتاد، ويُضبط بمقاومة كسب واحدة $R_g$؛ وهو يضخم الفرق $V_2-V_1$ ويرفض الجهد المشترك. ونسبة رفض النمط المشترك CMRR بالديسيبل: $\\mathrm{CMRR_{dB}}=20\\log_{10}(A_d/A_{cm})$؛ فـ $100\\ \\mathrm{dB}$ تعني نسبة $10^5$."
+    },
+    {
+     "en": "Filters remove unwanted frequencies. A first-order RC low-pass filter has cutoff $f_c=\\dfrac1{2\\pi RC}$, where the output is $0.707$ of the input ($-3\\ \\mathrm{dB}$). Its amplitude ratio is $1/\\sqrt{1+(f/f_c)^2}$, falling by $20\\ \\mathrm{dB}$ per decade above $f_c$. A high-pass filter blocks slow drift and DC. A band-pass keeps a band, and a notch (band-stop) filter removes one frequency such as mains hum ($60\\ \\mathrm{Hz}$ in Saudi Arabia). Use shielded twisted-pair cables, a single ground point and short leads to reduce noise.",
+     "ar": "تزيل المرشحات الترددات غير المرغوبة. مرشح RC من الرتبة الأولى تمرير منخفض له تردد القطع $f_c=\\dfrac1{2\\pi RC}$ حيث يصبح الخرج $0.707$ من الدخل ($-3\\ \\mathrm{dB}$). ونسبة سعته $1/\\sqrt{1+(f/f_c)^2}$ وتهبط $20\\ \\mathrm{dB}$ لكل عقد فوق $f_c$. ومرشح التمرير العالي يحجب الانجراف البطيء والتيار المستمر. ومرشح تمرير النطاق يُبقي نطاقًا، ومرشح الشق (Notch) يزيل تردّدًا واحدًا مثل طنين الشبكة ($60\\ \\mathrm{Hz}$ في السعودية). نستخدم كابلات مزدوجة ملتوية محجوبة ونقطة تأريض واحدة وأسلاكًا قصيرة لتقليل الضجيج."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can choose the gain and filter that bring a weak sensor signal to the ADC clean and in range.",
+     "ar": "تستطيع اختيار الكسب والمرشح اللذين يوصلان إشارة حساس ضعيفة إلى المحوّل نظيفة وضمن المدى."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A non-inverting amplifier has $R_g=1\\ \\mathrm{k\\Omega}$ and $R_f=99\\ \\mathrm{k\\Omega}$. Find the gain and the output for a $2.5\\ \\mathrm{mV}$ input. What $R_f$ gives a gain of $250$ with the same $R_g$?",
+      "ar": "مضخم غير عاكس فيه $R_g=1\\ \\mathrm{k\\Omega}$ و $R_f=99\\ \\mathrm{k\\Omega}$. أوجد الكسب والخرج لدخل $2.5\\ \\mathrm{mV}$. وما قيمة $R_f$ التي تعطي كسبًا $250$ بالمقاومة $R_g$ نفسها؟"
+     },
+     "steps": [
+      {
+       "en": "$G=1+99/1=100$.",
+       "ar": "نحسب: $G=1+99/1=100$."
+      },
+      {
+       "en": "Output $=100\\times2.5\\ \\mathrm{mV}=250\\ \\mathrm{mV}=0.25\\ \\mathrm{V}$.",
+       "ar": "الخرج $=100\\times2.5\\ \\mathrm{mV}=250\\ \\mathrm{mV}=0.25\\ \\mathrm{V}$."
+      },
+      {
+       "en": "For $G=250$: $R_f/R_g=249$.",
+       "ar": "لكسب $250$: $R_f/R_g=249$."
+      },
+      {
+       "en": "So $R_f=249\\times1\\ \\mathrm{k\\Omega}=249\\ \\mathrm{k\\Omega}$.",
+       "ar": "إذن $R_f=249\\times1\\ \\mathrm{k\\Omega}=249\\ \\mathrm{k\\Omega}$."
+      }
+     ],
+     "ans": {
+      "en": "$G=100$; $0.25$ V; $R_f=249\\ \\mathrm{k\\Omega}$",
+      "ar": "$G=100$؛ $0.25$ V؛ $R_f=249\\ \\mathrm{k\\Omega}$"
+     }
+    },
+    {
+     "q": {
+      "en": "An instrumentation amplifier has $G=1+2R/R_g$ with $R=25\\ \\mathrm{k\\Omega}$ and $R_g=500\\ \\Omega$. Find $G$. If the CMRR is $100\\ \\mathrm{dB}$ and $1\\ \\mathrm{V}$ of common-mode noise is present, what error does it add at the input?",
+      "ar": "مضخم أجهزة فيه $G=1+2R/R_g$ مع $R=25\\ \\mathrm{k\\Omega}$ و $R_g=500\\ \\Omega$. أوجد $G$. وإذا كانت CMRR تساوي $100\\ \\mathrm{dB}$ ويوجد ضجيج مشترك $1\\ \\mathrm{V}$ فما الخطأ الذي يضيفه عند الدخل؟"
+     },
+     "steps": [
+      {
+       "en": "$G=1+2\\times25000/500=1+100=101$.",
+       "ar": "ثم: $G=1+2\\times25000/500=1+100=101$."
+      },
+      {
+       "en": "CMRR ratio $=10^{100/20}=10^5$.",
+       "ar": "نسبة CMRR $=10^{100/20}=10^5$."
+      },
+      {
+       "en": "Equivalent input error $=1\\ \\mathrm{V}/10^5=10\\ \\mu\\mathrm{V}$.",
+       "ar": "خطأ الدخل المكافئ $=1\\ \\mathrm{V}/10^5=10\\ \\mu\\mathrm{V}$."
+      },
+      {
+       "en": "For a bridge signal of $2.5\\ \\mathrm{mV}$ this is $0.4\\%$ of the signal, so a high CMRR is essential.",
+       "ar": "وبالنسبة لإشارة جسر $2.5\\ \\mathrm{mV}$ هذا $0.4\\%$ من الإشارة، فالـ CMRR العالية ضرورية."
+      }
+     ],
+     "ans": {
+      "en": "$G=101$; $10\\ \\mu\\mathrm{V}$",
+      "ar": "$G=101$؛ $10\\ \\mu\\mathrm{V}$"
+     }
+    },
+    {
+     "q": {
+      "en": "A low-pass RC filter has $R=1.59\\ \\mathrm{k\\Omega}$ and $C=100\\ \\mathrm{nF}$. Find $f_c$. Find the amplitude ratio and the attenuation in dB at $5\\ \\mathrm{kHz}$. What does the filter do to a $60\\ \\mathrm{Hz}$ signal?",
+      "ar": "مرشح RC تمرير منخفض فيه $R=1.59\\ \\mathrm{k\\Omega}$ و $C=100\\ \\mathrm{nF}$. أوجد $f_c$. وأوجد نسبة السعة والتوهين بالديسيبل عند $5\\ \\mathrm{kHz}$. وماذا يفعل المرشح بإشارة $60\\ \\mathrm{Hz}$؟"
+     },
+     "steps": [
+      {
+       "en": "$f_c=1/(2\\pi\\times1590\\times10^{-7})=1001\\ \\mathrm{Hz}\\approx1\\ \\mathrm{kHz}$.",
+       "ar": "إذن: $f_c=1/(2\\pi\\times1590\\times10^{-7})=1001\\ \\mathrm{Hz}\\approx1\\ \\mathrm{kHz}$."
+      },
+      {
+       "en": "At $5\\ \\mathrm{kHz}$: ratio $=1/\\sqrt{1+25}=0.196$.",
+       "ar": "عند $5\\ \\mathrm{kHz}$: النسبة $=1/\\sqrt{1+25}=0.196$."
+      },
+      {
+       "en": "Attenuation $=20\\log_{10}(0.196)=-14.2\\ \\mathrm{dB}$.",
+       "ar": "التوهين $=20\\log_{10}(0.196)=-14.2\\ \\mathrm{dB}$."
+      },
+      {
+       "en": "At $60\\ \\mathrm{Hz}$ the ratio is $1/\\sqrt{1+(0.06)^2}=0.998$: the signal passes almost unchanged.",
+       "ar": "عند $60\\ \\mathrm{Hz}$ النسبة $1/\\sqrt{1+(0.06)^2}=0.998$: تمر الإشارة بلا تغيير تقريبًا."
+      }
+     ],
+     "ans": {
+      "en": "$f_c\\approx1\\ \\mathrm{kHz}$; $0.196$ ($-14.2$ dB); $60$ Hz passes",
+      "ar": "$f_c\\approx1\\ \\mathrm{kHz}$؛ $0.196$ ($-14.2$ dB)؛ إشارة $60$ Hz تمر"
+     }
+    },
+    {
+     "q": {
+      "en": "A thermocouple signal changes slowly (below $5\\ \\mathrm{Hz}$) but picks up $60\\ \\mathrm{Hz}$ hum. A first-order filter with $f_c=15.9\\ \\mathrm{Hz}$ is used ($R=10\\ \\mathrm{k\\Omega}$, $C=1\\ \\mu\\mathrm{F}$). How much of the hum remains, and how much does it change a $5\\ \\mathrm{Hz}$ signal?",
+      "ar": "إشارة مزدوج حراري تتغير ببطء (أقل من $5\\ \\mathrm{Hz}$) لكنها تلتقط طنين $60\\ \\mathrm{Hz}$. استُخدم مرشح من الرتبة الأولى فيه $f_c=15.9\\ \\mathrm{Hz}$ ($R=10\\ \\mathrm{k\\Omega}$ و $C=1\\ \\mu\\mathrm{F}$). كم يبقى من الطنين وكم يغيّر إشارة $5\\ \\mathrm{Hz}$؟"
+     },
+     "steps": [
+      {
+       "en": "Check $f_c=1/(2\\pi\\times10^4\\times10^{-6})=15.92\\ \\mathrm{Hz}$.",
+       "ar": "نتحقق: $f_c=1/(2\\pi\\times10^4\\times10^{-6})=15.92\\ \\mathrm{Hz}$."
+      },
+      {
+       "en": "Hum: $1/\\sqrt{1+(60/15.92)^2}=1/\\sqrt{15.2}=0.256$, so $-11.8\\ \\mathrm{dB}$ ($25.6\\%$ remains).",
+       "ar": "الطنين: $1/\\sqrt{1+(60/15.92)^2}=1/\\sqrt{15.2}=0.256$ أي $-11.8\\ \\mathrm{dB}$ (يبقى $25.6\\%$)."
+      },
+      {
+       "en": "Signal at $5\\ \\mathrm{Hz}$: $1/\\sqrt{1+(5/15.92)^2}=0.954$, a $4.6\\%$ loss.",
+       "ar": "الإشارة عند $5\\ \\mathrm{Hz}$: $1/\\sqrt{1+(5/15.92)^2}=0.954$ أي فقد $4.6\\%$."
+      },
+      {
+       "en": "One RC stage is not enough here; a higher-order or notch filter at $60\\ \\mathrm{Hz}$ would remove more hum with less signal loss.",
+       "ar": "مرحلة RC واحدة لا تكفي هنا؛ ومرشح من رتبة أعلى أو مرشح شق عند $60\\ \\mathrm{Hz}$ يزيل طنينًا أكثر بفقد إشارة أقل."
+      }
+     ],
+     "ans": {
+      "en": "Hum $25.6\\%$ remains; $5$ Hz signal loses $4.6\\%$",
+      "ar": "يبقى $25.6\\%$ من الطنين؛ وإشارة $5$ Hz تفقد $4.6\\%$"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Use $G=R_f/R_g$ for a non-inverting amplifier.",
+      "ar": "استخدام $G=R_f/R_g$ لمضخم غير عاكس."
+     },
+     "cause": {
+      "en": "It is the inverting formula without the sign.",
+      "ar": "هو قانون العاكس بلا إشارة."
+     },
+     "right": {
+      "en": "Non-inverting gain is $1+R_f/R_g$. The $1$ matters when the gain is small.",
+      "ar": "كسب غير العاكس $1+R_f/R_g$. والعدد $1$ مهم عندما يكون الكسب صغيرًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Say a $-3\\ \\mathrm{dB}$ point means the signal is cut in half.",
+      "ar": "القول إن نقطة $-3\\ \\mathrm{dB}$ تعني أن الإشارة صارت النصف."
+     },
+     "cause": {
+      "en": "Students think of power halving and amplitude halving as the same.",
+      "ar": "يخلط الطلاب بين نصف القدرة ونصف السعة."
+     },
+     "right": {
+      "en": "At $-3\\ \\mathrm{dB}$ the amplitude is $0.707$ and the power is half. Halving the amplitude is $-6\\ \\mathrm{dB}$.",
+      "ar": "عند $-3\\ \\mathrm{dB}$ تكون السعة $0.707$ والقدرة النصف. ونصف السعة هو $-6\\ \\mathrm{dB}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Put the filter cutoff exactly at the highest signal frequency.",
+      "ar": "وضع تردد قطع المرشح عند أعلى تردد في الإشارة تمامًا."
+     },
+     "cause": {
+      "en": "It seems to keep all of the signal.",
+      "ar": "يبدو أنه يُبقي الإشارة كلها."
+     },
+     "right": {
+      "en": "At $f_c$ the signal is already reduced by $3\\ \\mathrm{dB}$ ($29\\%$). Put $f_c$ well above the signal band, and well below the noise.",
+      "ar": "عند $f_c$ تكون الإشارة قد قلّت $3\\ \\mathrm{dB}$ ($29\\%$). ضع $f_c$ فوق نطاق الإشارة بوضوح وتحت الضجيج بوضوح."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "ADC, sampling, aliasing and data acquisition",
+    "ar": "المحوّل التناظري الرقمي والتقطيع والتداخل واكتساب البيانات (ADC and Sampling)"
+   },
+   "idea": [
+    {
+     "en": "Think of measuring the height of a child with a ruler marked only in whole centimetres. You can only write whole centimetres, so your answer is rounded. A ruler with finer marks gives a finer answer. That is an ADC (analog-to-digital converter): it divides a voltage range into steps and writes the step number.",
+     "ar": "تخيّل قياس طول طفل بمسطرة مدرّجة بالسنتيمترات الكاملة فقط. لا تستطيع كتابة غير سنتيمترات كاملة فيكون جوابك مقرّبًا. ومسطرة بعلامات أدق تعطي جوابًا أدق. هذا هو المحوّل التناظري الرقمي (ADC): يقسم مدى الجهد إلى خطوات ويكتب رقم الخطوة."
+    },
+    {
+     "en": "Now imagine taking a photo of a spinning wheel every second. If the wheel turns almost one full turn between photos, it looks as if it turns slowly or even backwards. This false slow motion is aliasing. To avoid it you must photograph fast enough. The analogy stops at one point: in electronics there are two separate limits, resolution (number of bits) and speed (sampling rate), and each causes its own error.",
+     "ar": "والآن تخيّل تصوير عجلة تدور كل ثانية. إذا كانت العجلة تكمل تقريبًا دورة كاملة بين الصورتين فستبدو كأنها تدور ببطء أو حتى للخلف. هذه الحركة البطيئة الكاذبة هي التداخل (Aliasing). ولتجنبها يجب التصوير بسرعة كافية. وتتوقف المقارنة عند نقطة: في الإلكترونيات حدّان منفصلان هما التحليل (عدد البتات) والسرعة (معدل التقطيع) ولكلٍّ خطؤه."
+    }
+   ],
+   "rule": [
+    {
+     "en": "An $N$-bit ADC has $2^N$ levels. Step size (LSB) $=V_{FS}/2^N$. Quantisation error is at most $\\pm\\text{LSB}/2$. Ideal signal-to-noise ratio $\\text{SNR}\\approx6.02N+1.76\\ \\mathrm{dB}$. The code for an input $V$ is $\\text{round}(V/\\text{LSB})$. To get a required resolution $\\Delta x$ over a span $X$, you need $2^N\\ge X/\\Delta x$, so $N=\\lceil\\log_2(X/\\Delta x)\\rceil$. Use the full input range of the ADC by choosing the amplifier gain well: a small signal in a big range wastes bits.",
+     "ar": "محوّل $N$ بتًّا له $2^N$ مستوى. حجم الخطوة (LSB) $=V_{FS}/2^N$. وخطأ التكميم (Quantisation) أقصاه $\\pm\\text{LSB}/2$. ونسبة الإشارة للضجيج المثالية $\\text{SNR}\\approx6.02N+1.76\\ \\mathrm{dB}$. والرمز لدخل $V$ هو $\\text{round}(V/\\text{LSB})$. وللحصول على تحليل مطلوب $\\Delta x$ على مجال $X$ نحتاج $2^N\\ge X/\\Delta x$ أي $N=\\lceil\\log_2(X/\\Delta x)\\rceil$. واستخدم كامل مدى دخل المحوّل باختيار كسب المضخم جيدًا: إشارة صغيرة في مدى كبير تهدر البتات."
+    },
+    {
+     "en": "Sampling theorem (Nyquist): the sampling frequency must exceed twice the highest frequency in the signal, $f_s>2f_{max}$. A component at frequency $f$ above $f_s/2$ appears falsely at $f_a=|f-kf_s|$, where $k$ is the integer that puts $f_a$ in $0$ to $f_s/2$. Prevent aliasing with an analog anti-aliasing low-pass filter before the ADC, with cutoff below $f_s/2$. A data acquisition (DAQ) system has sensors, conditioning, a multiplexer (switch that connects channels one by one), a sample-and-hold, the ADC, and a computer. With $M$ channels scanned in turn at total rate $f_{tot}$, each channel is sampled at $f_{tot}/M$. Data rate $=$ samples per second $\\times$ bytes per sample.",
+     "ar": "نظرية التقطيع (نايكويست): يجب أن يزيد تردد التقطيع على ضعف أعلى تردد في الإشارة $f_s>2f_{max}$. والمركّبة عند تردد $f$ فوق $f_s/2$ تظهر خطأً عند $f_a=|f-kf_s|$ حيث $k$ العدد الصحيح الذي يضع $f_a$ بين $0$ و $f_s/2$. ونمنع التداخل بمرشح تمرير منخفض تناظري مانع للتداخل قبل المحوّل وتردد قطعه تحت $f_s/2$. ونظام اكتساب البيانات (DAQ) فيه حساسات ومعالجة ومجمِّع قنوات (Multiplexer: مفتاح يوصل القنوات واحدة بعد أخرى) ودائرة التقاط وتثبيت ومحوّل وحاسوب. ومع $M$ قناة تُمسح بالتتابع بمعدل كلي $f_{tot}$ تُقطَّع كل قناة بمعدل $f_{tot}/M$. ومعدل البيانات $=$ عدد العينات في الثانية $\\times$ عدد البايتات لكل عينة."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can choose the number of bits and the sampling rate for a job, and spot when a computer reading is a false alias.",
+     "ar": "تستطيع اختيار عدد البتات ومعدل التقطيع لمهمة وتكتشف متى تكون قراءة الحاسوب ترددًا كاذبًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A $0$-$10\\ \\mathrm{V}$ ADC has $12$ bits. Find the LSB, the maximum quantisation error and the ideal SNR. Compare with $16$ bits. What code does $3.75\\ \\mathrm{V}$ give at $12$ bits?",
+      "ar": "محوّل $0$-$10\\ \\mathrm{V}$ بدقة $12$ بتًّا. أوجد LSB وأقصى خطأ تكميم ونسبة الإشارة للضجيج المثالية. وقارن مع $16$ بتًّا. وما الرمز الذي يعطيه $3.75\\ \\mathrm{V}$ عند $12$ بتًّا؟"
+     },
+     "steps": [
+      {
+       "en": "$12$ bits: $\\text{LSB}=10/4096=2.441\\ \\mathrm{mV}$; error $\\pm1.22\\ \\mathrm{mV}$.",
+       "ar": "$12$ بتًّا: $\\text{LSB}=10/4096=2.441\\ \\mathrm{mV}$؛ والخطأ $\\pm1.22\\ \\mathrm{mV}$."
+      },
+      {
+       "en": "SNR $=6.02\\times12+1.76=74.0\\ \\mathrm{dB}$.",
+       "ar": "ثم: SNR $=6.02\\times12+1.76=74.0\\ \\mathrm{dB}$."
+      },
+      {
+       "en": "$16$ bits: $\\text{LSB}=10/65536=0.1526\\ \\mathrm{mV}$ (error $\\pm0.076\\ \\mathrm{mV}$); SNR $=98.1\\ \\mathrm{dB}$.",
+       "ar": "$16$ بتًّا: $\\text{LSB}=10/65536=0.1526\\ \\mathrm{mV}$ (الخطأ $\\pm0.076\\ \\mathrm{mV}$)؛ و SNR $=98.1\\ \\mathrm{dB}$."
+      },
+      {
+       "en": "Code for $3.75\\ \\mathrm{V}$ at $12$ bits $=3.75/10\\times4096=1536$.",
+       "ar": "الرمز لـ $3.75\\ \\mathrm{V}$ عند $12$ بتًّا $=3.75/10\\times4096=1536$."
+      }
+     ],
+     "ans": {
+      "en": "$2.441$ mV; $\\pm1.22$ mV; $74$ dB; code $1536$",
+      "ar": "$2.441$ mV؛ $\\pm1.22$ mV؛ $74$ dB؛ الرمز $1536$"
+     }
+    },
+    {
+     "q": {
+      "en": "A temperature of $0$-$200\\ ^\\circ\\mathrm{C}$ must be read to a resolution of $0.1\\ ^\\circ\\mathrm{C}$. How many bits are needed? Check with $11$ and $12$ bits.",
+      "ar": "يجب قراءة حرارة $0$-$200\\ ^\\circ\\mathrm{C}$ بتحليل $0.1\\ ^\\circ\\mathrm{C}$. كم بتًّا نحتاج؟ تحقق مع $11$ و $12$ بتًّا."
+     },
+     "steps": [
+      {
+       "en": "Number of steps needed $=200/0.1=2000$.",
+       "ar": "عدد الخطوات المطلوب $=200/0.1=2000$."
+      },
+      {
+       "en": "$\\log_2(2000)=10.97$, so $N=11$ bits ($2^{11}=2048$).",
+       "ar": "$\\log_2(2000)=10.97$ إذن $N=11$ بتًّا ($2^{11}=2048$)."
+      },
+      {
+       "en": "With $11$ bits the step is $200/2048=0.0977\\ ^\\circ\\mathrm{C}$, just below $0.1$.",
+       "ar": "مع $11$ بتًّا الخطوة $200/2048=0.0977\\ ^\\circ\\mathrm{C}$ أي أقل من $0.1$ بقليل."
+      },
+      {
+       "en": "With $12$ bits the step is $200/4096=0.0488\\ ^\\circ\\mathrm{C}$, which leaves room for amplifier error and noise.",
+       "ar": "ومع $12$ بتًّا الخطوة $200/4096=0.0488\\ ^\\circ\\mathrm{C}$ وتترك هامشًا لخطأ المضخم والضجيج."
+      }
+     ],
+     "ans": {
+      "en": "$11$ bits minimum (a $12$-bit ADC is safer)",
+      "ar": "$11$ بتًّا كحد أدنى (و $12$ بتًّا أسلم)"
+     }
+    },
+    {
+     "q": {
+      "en": "A signal contains a component at $900\\ \\mathrm{Hz}$ and is sampled at $f_s=1000\\ \\mathrm{Hz}$. What frequency appears? Mains hum at $60\\ \\mathrm{Hz}$ is sampled at $50\\ \\mathrm{Hz}$. What frequency appears? What is the minimum $f_s$ for a $330\\ \\mathrm{Hz}$ signal?",
+      "ar": "تحتوي إشارة على مركّبة عند $900\\ \\mathrm{Hz}$ وتُقطَّع بـ $f_s=1000\\ \\mathrm{Hz}$. أي تردد يظهر؟ وطنين الشبكة $60\\ \\mathrm{Hz}$ يُقطَّع بـ $50\\ \\mathrm{Hz}$. أي تردد يظهر؟ وما أصغر $f_s$ لإشارة $330\\ \\mathrm{Hz}$؟"
+     },
+     "steps": [
+      {
+       "en": "For $900$ at $f_s=1000$: nearest multiple $k=1$, $f_a=|900-1000|=100\\ \\mathrm{Hz}$.",
+       "ar": "لـ $900$ عند $f_s=1000$: أقرب مضاعف $k=1$ و $f_a=|900-1000|=100\\ \\mathrm{Hz}$."
+      },
+      {
+       "en": "For $60$ at $f_s=50$: $k=1$, $f_a=|60-50|=10\\ \\mathrm{Hz}$ (a slow false wave).",
+       "ar": "لـ $60$ عند $f_s=50$: $k=1$ و $f_a=|60-50|=10\\ \\mathrm{Hz}$ (موجة بطيئة كاذبة)."
+      },
+      {
+       "en": "Nyquist for $330\\ \\mathrm{Hz}$: $f_s>2\\times330=660\\ \\mathrm{Hz}$.",
+       "ar": "نايكويست لإشارة $330\\ \\mathrm{Hz}$: $f_s>2\\times330=660\\ \\mathrm{Hz}$."
+      },
+      {
+       "en": "In practice use $5$ to $10$ times the signal frequency, for example $2000\\ \\mathrm{Hz}$ or more, and an anti-aliasing filter.",
+       "ar": "وعمليًّا نستخدم $5$ إلى $10$ أضعاف تردد الإشارة، مثل $2000\\ \\mathrm{Hz}$ أو أكثر، مع مرشح مانع للتداخل."
+      }
+     ],
+     "ans": {
+      "en": "$100$ Hz; $10$ Hz; $f_s>660$ Hz",
+      "ar": "$100$ Hz؛ $10$ Hz؛ $f_s>660$ Hz"
+     }
+    },
+    {
+     "q": {
+      "en": "A DAQ card scans $8$ channels with a total rate of $8000$ samples/s, $2$ bytes per sample. Find the rate per channel, the data rate and the highest signal frequency allowed on each channel.",
+      "ar": "بطاقة DAQ تمسح $8$ قنوات بمعدل كلي $8000$ عينة/ث وكل عينة $2$ بايت. أوجد معدل كل قناة ومعدل البيانات وأعلى تردد للإشارة مسموح به على كل قناة."
+     },
+     "steps": [
+      {
+       "en": "Per channel: $8000/8=1000\\ \\mathrm{samples/s}$.",
+       "ar": "لكل قناة: $8000/8=1000\\ \\mathrm{samples/s}$."
+      },
+      {
+       "en": "Data rate $=8000\\times2=16000\\ \\mathrm{bytes/s}=16\\ \\mathrm{kB/s}$.",
+       "ar": "معدل البيانات $=8000\\times2=16000\\ \\mathrm{bytes/s}=16\\ \\mathrm{kB/s}$."
+      },
+      {
+       "en": "Nyquist limit per channel $=1000/2=500\\ \\mathrm{Hz}$ (the signal must be below this).",
+       "ar": "حد نايكويست لكل قناة $=1000/2=500\\ \\mathrm{Hz}$ (يجب أن تقل الإشارة عنه)."
+      },
+      {
+       "en": "A practical limit is about $100$ to $200\\ \\mathrm{Hz}$ so that the waveform can be drawn smoothly.",
+       "ar": "والحد العملي حوالي $100$ إلى $200\\ \\mathrm{Hz}$ لرسم الموجة بسلاسة."
+      }
+     ],
+     "ans": {
+      "en": "$1000$ samples/s per channel; $16$ kB/s; below $500$ Hz",
+      "ar": "$1000$ عينة/ث لكل قناة؛ $16$ kB/s؛ أقل من $500$ Hz"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Believe that more bits always means more accuracy.",
+      "ar": "الاعتقاد أن البتات الأكثر تعني دقة أكبر دائمًا."
+     },
+     "cause": {
+      "en": "Resolution and accuracy are confused again.",
+      "ar": "يتكرر الخلط بين التحليل والدقة."
+     },
+     "right": {
+      "en": "More bits give finer steps. Accuracy is limited by the sensor, the amplifier, noise and the reference voltage. Extra bits below the noise level are wasted.",
+      "ar": "البتات الأكثر تعطي خطوات أدق. والدقة تحدّها الحساسات والمضخم والضجيج وجهد المرجع. والبتات الإضافية تحت مستوى الضجيج مهدورة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Sample at exactly twice the signal frequency and call it safe.",
+      "ar": "التقطيع عند ضعف تردد الإشارة تمامًا واعتباره آمنًا."
+     },
+     "cause": {
+      "en": "The theorem says greater than twice, and students read it as equal to.",
+      "ar": "النظرية تقول أكبر من الضعف فيقرؤها الطلاب يساوي."
+     },
+     "right": {
+      "en": "The rate must be greater than twice, and in practice $5$ to $10$ times, with an anti-aliasing filter. Equal to twice may miss the peaks entirely.",
+      "ar": "يجب أن يكون المعدل أكبر من الضعف وعمليًّا $5$ إلى $10$ أضعاف مع مرشح مانع للتداخل. والضعف تمامًا قد يفوّت القمم كليًّا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Filter the signal after the ADC to remove aliasing.",
+      "ar": "ترشيح الإشارة بعد المحوّل لإزالة التداخل."
+     },
+     "cause": {
+      "en": "Digital filters are easy, so students use them for everything.",
+      "ar": "المرشحات الرقمية سهلة فيستخدمها الطلاب لكل شيء."
+     },
+     "right": {
+      "en": "Once aliasing has happened the false frequency cannot be told from a real one. The filter must be analog and placed before the ADC.",
+      "ar": "بعد حدوث التداخل لا يمكن تمييز التردد الكاذب عن الحقيقي. يجب أن يكون المرشح تناظريًّا وقبل المحوّل."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "4-20 mA loops, P&ID symbols, maintenance and safety",
+    "ar": "حلقات 4-20 mA ورموز P&ID والصيانة والسلامة (Loops, P&ID, Maintenance, Safety)"
+   },
+   "idea": [
+    {
+     "en": "Picture a water pipe with a tap at one end and a flow meter at the other. If you always keep a small trickle running, then when the flow meter shows only that trickle you know the pipe is full of water and the tap is open (the real flow is zero). If the trickle stops completely, something is broken. The 4-20 mA loop works like this: $4\\ \\mathrm{mA}$ means a true zero, $20\\ \\mathrm{mA}$ means the top of the range, and $0\\ \\mathrm{mA}$ means a broken wire.",
+     "ar": "تخيّل أنبوب ماء في أحد طرفيه صنبور وفي الآخر عدّاد تدفق. إذا أبقيت دائمًا خيطًا رفيعًا من الماء جاريًا، فعندما لا يظهر العدّاد إلا هذا الخيط الرفيع تعرف أن الأنبوب ممتلئ والصنبور مفتوح (التدفق الحقيقي صفر). وإذا توقف الخيط تمامًا فهناك عطل. وحلقة 4-20 mA تعمل هكذا: $4\\ \\mathrm{mA}$ تعني صفرًا حقيقيًّا و $20\\ \\mathrm{mA}$ تعني أعلى المدى و $0\\ \\mathrm{mA}$ تعني سلكًا مقطوعًا."
+    },
+    {
+     "en": "In a plant, thousands of instruments send their readings as currents on a pair of wires to a control room, and are drawn on a P&ID (Piping and Instrumentation Diagram) with standard symbols and tag names. The picture stops at maintenance: instruments live in heat, vibration and dirt, so they drift and fail, and safe, ordered troubleshooting is part of the job.",
+     "ar": "في المصنع ترسل آلاف الأجهزة قراءاتها كتيارات على زوج أسلاك إلى غرفة التحكم، وتُرسم على مخطط P&ID (مخطط الأنابيب والأجهزة) برموز قياسية وأسماء وسوم. وتقف الصورة عند الصيانة: الأجهزة تعيش في الحرارة والاهتزاز والأوساخ فتنجرف وتعطل، والتشخيص الآمن المرتب جزء من العمل."
+    }
+   ],
+   "rule": [
+    {
+     "en": "4-20 mA live-zero current loop: $I=4+16\\,\\dfrac{PV-LRV}{URV-LRV}$ mA, where PV is the process value and LRV and URV are the lower and upper range values. So $PV=LRV+(I-4)/16\\times(URV-LRV)$. Current is the same everywhere in a series loop, so cable resistance does not change the reading. A two-wire transmitter takes its power from the same loop (typically $24\\ \\mathrm{V}$ supply). A resistor of $250\\ \\Omega$ turns $4$-$20\\ \\mathrm{mA}$ into $1$-$5\\ \\mathrm{V}$. The maximum loop resistance is $R_{max}=(V_{supply}-V_{min,transmitter})/0.02\\ \\mathrm{A}$; the transmitter minimum voltage is in its datasheet. A reading below about $3.6\\ \\mathrm{mA}$ usually flags a fault. A HART signal can be superimposed on the same wires for configuration and diagnostics.",
+     "ar": "حلقة تيار 4-20 mA ذات الصفر الحي: $I=4+16\\,\\dfrac{PV-LRV}{URV-LRV}$ mA حيث PV قيمة العملية و LRV و URV القيمتان الدنيا والعليا للمدى. إذن $PV=LRV+(I-4)/16\\times(URV-LRV)$. والتيار نفسه في كل مكان في حلقة تسلسلية فلا تغيّر مقاومة الكابل القراءة. والمرسِل ثنائي الأسلاك يأخذ قدرته من الحلقة نفسها (عادة تغذية $24\\ \\mathrm{V}$). ومقاومة $250\\ \\Omega$ تحوّل $4$-$20\\ \\mathrm{mA}$ إلى $1$-$5\\ \\mathrm{V}$. وأقصى مقاومة للحلقة $R_{max}=(V_{supply}-V_{min,transmitter})/0.02\\ \\mathrm{A}$؛ والجهد الأدنى للمرسِل في ورقة بياناته. والقراءة تحت حوالي $3.6\\ \\mathrm{mA}$ تدل عادة على عطل. ويمكن فرض إشارة HART على الأسلاك نفسها للضبط والتشخيص."
+    },
+    {
+     "en": "P&ID tags follow ISA practice: the first letter is the measured variable (T temperature, P pressure, F flow, L level), the next letters give the function (E element, T transmitter, I indicator, C controller, R recorder, S switch, A alarm, V valve). Examples: TT-101 temperature transmitter, FIC-205 flow indicating controller, LSH-310 level switch high, PSV-402 pressure safety valve. Maintenance and troubleshooting order: make the area safe, check the power supply, check the wiring and loop current, check the sensor and the process connection (blocked impulse line, air in a liquid line), then calibrate and record as-found and as-left. Safety: follow the permit-to-work and lock-out/tag-out, depressurise and isolate before removing an instrument, wear the required protective equipment, and use only certified equipment in hazardous areas (intrinsically safe or explosion-proof). Follow your plant procedures.",
+     "ar": "تتبع وسوم P&ID ممارسة ISA: الحرف الأول هو المتغير المقيس (T حرارة و P ضغط و F تدفق و L مستوى) والحروف التالية تعطي الوظيفة (E عنصر و T مرسِل و I مؤشر و C متحكم و R مسجّل و S مفتاح و A إنذار و V صمام). أمثلة: TT-101 مرسِل حرارة و FIC-205 متحكم مؤشر تدفق و LSH-310 مفتاح مستوى عالٍ و PSV-402 صمام أمان ضغط. وترتيب الصيانة وتتبع الأعطال: تأمين المنطقة ثم فحص التغذية ثم فحص التوصيلات وتيار الحلقة ثم فحص الحساس ووصلة العملية (خط نبض مسدود أو هواء في خط سائل) ثم المعايرة وتسجيل ما قبل الضبط وما بعده. السلامة: اتبع تصريح العمل والقفل والوسم (Lock-out/Tag-out) وخفّف الضغط وعزل قبل فك الجهاز والبس معدات الوقاية المطلوبة واستخدم معدات معتمدة فقط في المناطق الخطرة (آمنة ذاتيًّا أو مانعة للانفجار). واتبع إجراءات مصنعك."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can convert any 4-20 mA reading to a process value, read a P&ID tag, and troubleshoot a loop in a safe, ordered way.",
+     "ar": "تستطيع تحويل أي قراءة 4-20 mA إلى قيمة عملية وقراءة وسم P&ID وتتبع عطل حلقة بطريقة آمنة مرتبة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A temperature transmitter is ranged $0$-$150\\ ^\\circ\\mathrm{C}$ for $4$-$20\\ \\mathrm{mA}$. Find the current at $52.5\\ ^\\circ\\mathrm{C}$ and the temperature when the current is $9.6\\ \\mathrm{mA}$. What does $0\\ \\mathrm{mA}$ mean?",
+      "ar": "مرسِل حرارة مداه $0$-$150\\ ^\\circ\\mathrm{C}$ لـ $4$-$20\\ \\mathrm{mA}$. أوجد التيار عند $52.5\\ ^\\circ\\mathrm{C}$ والحرارة عندما يكون التيار $9.6\\ \\mathrm{mA}$. وماذا تعني $0\\ \\mathrm{mA}$؟"
+     },
+     "steps": [
+      {
+       "en": "Fraction at $52.5$: $52.5/150=0.35$.",
+       "ar": "الكسر عند $52.5$: $52.5/150=0.35$."
+      },
+      {
+       "en": "$I=4+16\\times0.35=9.6\\ \\mathrm{mA}$.",
+       "ar": "نحسب: $I=4+16\\times0.35=9.6\\ \\mathrm{mA}$."
+      },
+      {
+       "en": "From $9.6\\ \\mathrm{mA}$: $PV=(9.6-4)/16\\times150=52.5\\ ^\\circ\\mathrm{C}$ (it is the same point).",
+       "ar": "من $9.6\\ \\mathrm{mA}$: $PV=(9.6-4)/16\\times150=52.5\\ ^\\circ\\mathrm{C}$ (النقطة نفسها)."
+      },
+      {
+       "en": "$0\\ \\mathrm{mA}$ is outside the valid range: broken wire or dead transmitter, not a temperature of $-37.5\\ ^\\circ\\mathrm{C}$.",
+       "ar": "$0\\ \\mathrm{mA}$ خارج المدى الصحيح: سلك مقطوع أو مرسِل ميت، وليست حرارة $-37.5\\ ^\\circ\\mathrm{C}$."
+      }
+     ],
+     "ans": {
+      "en": "$9.6$ mA; $52.5\\ ^\\circ\\mathrm{C}$; $0$ mA is a fault",
+      "ar": "$9.6$ mA؛ $52.5\\ ^\\circ\\mathrm{C}$؛ $0$ mA عطل"
+     }
+    },
+    {
+     "q": {
+      "en": "A $250\\ \\Omega$ resistor converts the loop current to voltage. Find the voltage at $4$, $12$ and $20\\ \\mathrm{mA}$. A level transmitter is ranged $0$-$200\\ \\mathrm{cm}$ and the voltage reads $3.4\\ \\mathrm{V}$. Find the level.",
+      "ar": "مقاومة $250\\ \\Omega$ تحوّل تيار الحلقة إلى جهد. أوجد الجهد عند $4$ و $12$ و $20\\ \\mathrm{mA}$. ومرسِل مستوى مداه $0$-$200\\ \\mathrm{cm}$ والجهد يقرأ $3.4\\ \\mathrm{V}$. أوجد المستوى."
+     },
+     "steps": [
+      {
+       "en": "$V=IR$: $0.004\\times250=1\\ \\mathrm{V}$; $0.012\\times250=3\\ \\mathrm{V}$; $0.020\\times250=5\\ \\mathrm{V}$.",
+       "ar": "$V=IR$: $0.004\\times250=1\\ \\mathrm{V}$؛ $0.012\\times250=3\\ \\mathrm{V}$؛ $0.020\\times250=5\\ \\mathrm{V}$."
+      },
+      {
+       "en": "Current for $3.4\\ \\mathrm{V}$: $3.4/250=13.6\\ \\mathrm{mA}$.",
+       "ar": "التيار لـ $3.4\\ \\mathrm{V}$: $3.4/250=13.6\\ \\mathrm{mA}$."
+      },
+      {
+       "en": "Fraction $=(13.6-4)/16=0.6$.",
+       "ar": "الكسر $=(13.6-4)/16=0.6$."
+      },
+      {
+       "en": "Level $=0.6\\times200=120\\ \\mathrm{cm}$.",
+       "ar": "المستوى $=0.6\\times200=120\\ \\mathrm{cm}$."
+      }
+     ],
+     "ans": {
+      "en": "$1, 3, 5\\ \\mathrm{V}$; level $120$ cm",
+      "ar": "$1$ و $3$ و $5\\ \\mathrm{V}$؛ المستوى $120$ cm"
+     }
+    },
+    {
+     "q": {
+      "en": "A loop has a $24\\ \\mathrm{V}$ supply and a transmitter that needs at least $12\\ \\mathrm{V}$ (assumed from its datasheet). A $250\\ \\Omega$ input resistor is used. What is the maximum resistance of the cable?",
+      "ar": "حلقة فيها تغذية $24\\ \\mathrm{V}$ ومرسِل يحتاج $12\\ \\mathrm{V}$ على الأقل (مفترضة من ورقة البيانات). ومقاومة دخل $250\\ \\Omega$. ما أقصى مقاومة للكابل؟"
+     },
+     "steps": [
+      {
+       "en": "Total allowed loop resistance $=(24-12)/0.02=600\\ \\Omega$.",
+       "ar": "أقصى مقاومة كلية للحلقة $=(24-12)/0.02=600\\ \\Omega$."
+      },
+      {
+       "en": "Subtract the input resistor: $600-250=350\\ \\Omega$ for the cable.",
+       "ar": "نطرح مقاومة الدخل: $600-250=350\\ \\Omega$ للكابل."
+      },
+      {
+       "en": "Check: at $20\\ \\mathrm{mA}$ the drop is $0.02\\times(250+350)=12\\ \\mathrm{V}$, leaving $12\\ \\mathrm{V}$ for the transmitter. Correct.",
+       "ar": "تحقق: عند $20\\ \\mathrm{mA}$ الهبوط $0.02\\times(250+350)=12\\ \\mathrm{V}$ ويبقى $12\\ \\mathrm{V}$ للمرسِل. صحيح."
+      },
+      {
+       "en": "A longer cable would starve the transmitter at the top of the range, so the signal would flatten near $20\\ \\mathrm{mA}$.",
+       "ar": "كابل أطول يحرم المرسِل من الجهد عند أعلى المدى فتسطّح الإشارة قرب $20\\ \\mathrm{mA}$."
+      }
+     ],
+     "ans": {
+      "en": "$350\\ \\Omega$ of cable",
+      "ar": "$350\\ \\Omega$ للكابل"
+     }
+    },
+    {
+     "q": {
+      "en": "A transmitter ranged $0$-$10$ bar is checked at $50\\%$ of range. The calibrator applies $5.00$ bar and the output is $12.10\\ \\mathrm{mA}$. Find the as-found error in mA and as percent of span. Decode the tags PT-210 and LAH-305.",
+      "ar": "مرسِل مداه $0$-$10$ bar يُفحص عند $50\\%$ من المدى. تضغط المعايِرة $5.00$ bar والخرج $12.10\\ \\mathrm{mA}$. أوجد خطأ ما قبل الضبط (as-found) بـ mA وكنسبة من المجال. وفسّر الوسمين PT-210 و LAH-305."
+     },
+     "steps": [
+      {
+       "en": "Expected current at $50\\%$: $4+16\\times0.5=12.00\\ \\mathrm{mA}$.",
+       "ar": "التيار المتوقع عند $50\\%$: $4+16\\times0.5=12.00\\ \\mathrm{mA}$."
+      },
+      {
+       "en": "As-found error $=12.10-12.00=+0.10\\ \\mathrm{mA}$.",
+       "ar": "خطأ as-found $=12.10-12.00=+0.10\\ \\mathrm{mA}$."
+      },
+      {
+       "en": "As percent of span: $0.10/16=0.625\\%$. Compare it with the allowed tolerance in the procedure and adjust if it is outside.",
+       "ar": "كنسبة من المجال: $0.10/16=0.625\\%$. قارنه بالتسامح المسموح في الإجراء واضبط إن كان خارجه."
+      },
+      {
+       "en": "PT-210 is a pressure transmitter. LAH-305 is a level alarm, high (L level, A alarm, H high).",
+       "ar": "PT-210 مرسِل ضغط. و LAH-305 إنذار مستوى عالٍ (L مستوى و A إنذار و H عالٍ)."
+      }
+     ],
+     "ans": {
+      "en": "$+0.10$ mA ($0.625\\%$ of span); pressure transmitter; high level alarm",
+      "ar": "$+0.10$ mA ($0.625\\%$ من المجال)؛ مرسِل ضغط؛ إنذار مستوى عالٍ"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Read $4\\ \\mathrm{mA}$ as a fault because it is close to zero.",
+      "ar": "اعتبار $4\\ \\mathrm{mA}$ عطلًا لأنها قريبة من الصفر."
+     },
+     "cause": {
+      "en": "Students expect zero signal for zero measurement.",
+      "ar": "يتوقع الطلاب إشارة صفرًا لقياس صفر."
+     },
+     "right": {
+      "en": "$4\\ \\mathrm{mA}$ is the lower range value, the live zero. A fault is about $0\\ \\mathrm{mA}$ (or below $3.6\\ \\mathrm{mA}$).",
+      "ar": "$4\\ \\mathrm{mA}$ هي القيمة الدنيا للمدى أي الصفر الحي. والعطل عند حوالي $0\\ \\mathrm{mA}$ (أو تحت $3.6\\ \\mathrm{mA}$)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Compute $I=20\\times$ fraction instead of $4+16\\times$ fraction.",
+      "ar": "حساب $I=20\\times$ الكسر بدل $4+16\\times$ الكسر."
+     },
+     "cause": {
+      "en": "They treat the scale as starting at zero.",
+      "ar": "يعاملون المقياس كأنه يبدأ من الصفر."
+     },
+     "right": {
+      "en": "The span of the current is $16\\ \\mathrm{mA}$ starting at $4$. At $50\\%$ the current is $12\\ \\mathrm{mA}$, not $10\\ \\mathrm{mA}$.",
+      "ar": "مجال التيار $16\\ \\mathrm{mA}$ يبدأ من $4$. عند $50\\%$ التيار $12\\ \\mathrm{mA}$ لا $10\\ \\mathrm{mA}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Start by calibrating when a loop reads wrong.",
+      "ar": "البدء بالمعايرة عندما تقرأ الحلقة خطأً."
+     },
+     "cause": {
+      "en": "Calibration feels like the instrument job.",
+      "ar": "المعايرة تبدو عمل فني الأجهزة."
+     },
+     "right": {
+      "en": "Check safety, power and wiring first. A loose terminal, a blown fuse or a blocked impulse line is more common than a drifted sensor. Calibrate only after the simple faults are excluded.",
+      "ar": "افحص السلامة والتغذية والتوصيلات أولًا. فطرف مرتخٍ أو فيوز محترق أو خط نبض مسدود أشيع من حساس منجرف. عاير فقط بعد استبعاد الأعطال البسيطة."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "A $12\\ \\mathrm{V}$ source has internal resistance $200\\ \\mathrm{k\\Omega}$. A voltmeter of $800\\ \\mathrm{k\\Omega}$ is connected across it. What does it read and what is the percent error?",
+    "ar": "مصدر $12\\ \\mathrm{V}$ ومقاومته الداخلية $200\\ \\mathrm{k\\Omega}$. يُوصل عليه فولتميتر $800\\ \\mathrm{k\\Omega}$. ماذا يقرأ وما نسبة الخطأ؟"
+   },
+   "ans": {
+    "en": "$9.6\\ \\mathrm{V}$; error $-20\\%$",
+    "ar": "$9.6\\ \\mathrm{V}$؛ الخطأ $-20\\%$"
+   },
+   "sol": [
+    {
+     "en": "Use $V_m=E\\,R_m/(R_m+R_s)$.",
+     "ar": "نستخدم $V_m=E\\,R_m/(R_m+R_s)$."
+    },
+    {
+     "en": "$V_m=12\\times800/(800+200)=9.6\\ \\mathrm{V}$.",
+     "ar": "ثم: $V_m=12\\times800/(800+200)=9.6\\ \\mathrm{V}$."
+    },
+    {
+     "en": "Error $=(9.6-12)/12=-20\\%$. The meter loads the source too much.",
+     "ar": "الخطأ $=(9.6-12)/12=-20\\%$. فالجهاز يحمّل المصدر كثيرًا."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "A temperature sensor has range $0$-$100\\ ^\\circ\\mathrm{C}$ and output $0$-$10\\ \\mathrm{V}$. Find its sensitivity and the output at $37\\ ^\\circ\\mathrm{C}$. What temperature gives $2.5\\ \\mathrm{V}$?",
+    "ar": "حساس حرارة مداه $0$-$100\\ ^\\circ\\mathrm{C}$ وخرجه $0$-$10\\ \\mathrm{V}$. أوجد حساسيته والخرج عند $37\\ ^\\circ\\mathrm{C}$. وما الحرارة التي تعطي $2.5\\ \\mathrm{V}$؟"
+   },
+   "ans": {
+    "en": "$0.1\\ \\mathrm{V/^\\circ C}$; $3.7\\ \\mathrm{V}$; $25\\ ^\\circ\\mathrm{C}$",
+    "ar": "$0.1\\ \\mathrm{V/^\\circ C}$؛ $3.7\\ \\mathrm{V}$؛ $25\\ ^\\circ\\mathrm{C}$"
+   },
+   "sol": [
+    {
+     "en": "$S=10\\ \\mathrm{V}/100\\ ^\\circ\\mathrm{C}=0.1\\ \\mathrm{V/^\\circ C}$.",
+     "ar": "إذن: $S=10\\ \\mathrm{V}/100\\ ^\\circ\\mathrm{C}=0.1\\ \\mathrm{V/^\\circ C}$."
+    },
+    {
+     "en": "At $37$: $0.1\\times37=3.7\\ \\mathrm{V}$.",
+     "ar": "عند $37$: $0.1\\times37=3.7\\ \\mathrm{V}$."
+    },
+    {
+     "en": "For $2.5\\ \\mathrm{V}$: $2.5/0.1=25\\ ^\\circ\\mathrm{C}$.",
+     "ar": "لـ $2.5\\ \\mathrm{V}$: $2.5/0.1=25\\ ^\\circ\\mathrm{C}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "Convert $3.5\\ \\mathrm{bar}$ to kPa and to psi. Convert $37\\ ^\\circ\\mathrm{C}$ to kelvin.",
+    "ar": "حوّل $3.5\\ \\mathrm{bar}$ إلى kPa وإلى psi. وحوّل $37\\ ^\\circ\\mathrm{C}$ إلى كلفن."
+   },
+   "ans": {
+    "en": "$350$ kPa; $50.76$ psi; $310.15$ K",
+    "ar": "$350$ kPa؛ $50.76$ psi؛ $310.15$ K"
+   },
+   "sol": [
+    {
+     "en": "$3.5\\times100=350\\ \\mathrm{kPa}$.",
+     "ar": "ثم: $3.5\\times100=350\\ \\mathrm{kPa}$."
+    },
+    {
+     "en": "psi $=350/6.894757=50.76$.",
+     "ar": "نحسب: psi $=350/6.894757=50.76$."
+    },
+    {
+     "en": "$\\mathrm{K}=37+273.15=310.15$.",
+     "ar": "ثم: $\\mathrm{K}=37+273.15=310.15$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "Five readings of a length are $4.9, 5.1, 5.0, 5.2, 4.8\\ \\mathrm{mm}$. Find the mean and the sample standard deviation.",
+    "ar": "خمس قراءات لطول: $4.9$ و $5.1$ و $5.0$ و $5.2$ و $4.8\\ \\mathrm{mm}$. أوجد المتوسط والانحراف المعياري للعينة."
+   },
+   "ans": {
+    "en": "Mean $5.00\\ \\mathrm{mm}$; $s=0.158\\ \\mathrm{mm}$",
+    "ar": "المتوسط $5.00\\ \\mathrm{mm}$؛ $s=0.158\\ \\mathrm{mm}$"
+   },
+   "sol": [
+    {
+     "en": "Mean $=25.0/5=5.00\\ \\mathrm{mm}$.",
+     "ar": "المتوسط $=25.0/5=5.00\\ \\mathrm{mm}$."
+    },
+    {
+     "en": "Squared deviations: $0.01+0.01+0+0.04+0.04=0.10$.",
+     "ar": "مربعات الانحرافات: $0.01+0.01+0+0.04+0.04=0.10$."
+    },
+    {
+     "en": "$s=\\sqrt{0.10/4}=\\sqrt{0.025}=0.158\\ \\mathrm{mm}$.",
+     "ar": "إذن: $s=\\sqrt{0.10/4}=\\sqrt{0.025}=0.158\\ \\mathrm{mm}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "A first order sensor has $\\tau=4\\ \\mathrm{s}$. How long after a step change does it take to reach $63.2\\%$ and about $98\\%$ of the final value?",
+    "ar": "حساس من الرتبة الأولى فيه $\\tau=4\\ \\mathrm{s}$. كم يستغرق بعد تغيّر خطوة ليبلغ $63.2\\%$ وحوالي $98\\%$ من القيمة النهائية؟"
+   },
+   "ans": {
+    "en": "$4\\ \\mathrm{s}$ and about $16\\ \\mathrm{s}$ ($15.6\\ \\mathrm{s}$)",
+    "ar": "$4\\ \\mathrm{s}$ وحوالي $16\\ \\mathrm{s}$ ($15.6\\ \\mathrm{s}$)"
+   },
+   "sol": [
+    {
+     "en": "At $t=\\tau$ the output is $63.2\\%$, so $t=4\\ \\mathrm{s}$.",
+     "ar": "عند $t=\\tau$ يبلغ الخرج $63.2\\%$ إذن $t=4\\ \\mathrm{s}$."
+    },
+    {
+     "en": "For $2\\%$ remaining: $e^{-t/\\tau}=0.02$, so $t=3.912\\tau$.",
+     "ar": "لبقاء $2\\%$: $e^{-t/\\tau}=0.02$ إذن $t=3.912\\tau$."
+    },
+    {
+     "en": "$t=3.912\\times4=15.6\\ \\mathrm{s}\\approx4\\tau=16\\ \\mathrm{s}$.",
+     "ar": "ثم: $t=3.912\\times4=15.6\\ \\mathrm{s}\\approx4\\tau=16\\ \\mathrm{s}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 5,
+   "q": {
+    "en": "A strain gauge has $R=350\\ \\Omega$ and $GF=2$. Find $\\Delta R$ for a strain of $800\\ \\mu\\varepsilon$.",
+    "ar": "مقياس انفعال فيه $R=350\\ \\Omega$ و $GF=2$. أوجد $\\Delta R$ لانفعال $800\\ \\mu\\varepsilon$."
+   },
+   "ans": {
+    "en": "$\\Delta R=0.56\\ \\Omega$",
+    "ar": "الجواب: $\\Delta R=0.56\\ \\Omega$"
+   },
+   "sol": [
+    {
+     "en": "$\\Delta R/R=GF\\,\\varepsilon=2\\times800\\times10^{-6}=1.6\\times10^{-3}$.",
+     "ar": "ثم: $\\Delta R/R=GF\\,\\varepsilon=2\\times800\\times10^{-6}=1.6\\times10^{-3}$."
+    },
+    {
+     "en": "$\\Delta R=1.6\\times10^{-3}\\times350=0.56\\ \\Omega$.",
+     "ar": "إذن: $\\Delta R=1.6\\times10^{-3}\\times350=0.56\\ \\Omega$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "A Pt100 ($\\alpha=0.00385$) reads $123.1\\ \\Omega$. Find the temperature with the linear formula. What current-heating power appears if $1\\ \\mathrm{mA}$ flows through it?",
+    "ar": "حساس Pt100 ($\\alpha=0.00385$) يقرأ $123.1\\ \\Omega$. أوجد الحرارة بالقانون الخطي. وما قدرة التسخين إذا مرّ فيه $1\\ \\mathrm{mA}$؟"
+   },
+   "ans": {
+    "en": "$60\\ ^\\circ\\mathrm{C}$; $0.123\\ \\mathrm{mW}$",
+    "ar": "$60\\ ^\\circ\\mathrm{C}$؛ $0.123\\ \\mathrm{mW}$"
+   },
+   "sol": [
+    {
+     "en": "$T=(123.1/100-1)/0.00385=0.231/0.00385=60\\ ^\\circ\\mathrm{C}$.",
+     "ar": "ثم: $T=(123.1/100-1)/0.00385=0.231/0.00385=60\\ ^\\circ\\mathrm{C}$."
+    },
+    {
+     "en": "$P=I^2R=(10^{-3})^2\\times123.1=1.231\\times10^{-4}\\ \\mathrm{W}$.",
+     "ar": "نحسب: $P=I^2R=(10^{-3})^2\\times123.1=1.231\\times10^{-4}\\ \\mathrm{W}$."
+    },
+    {
+     "en": "That is $0.123\\ \\mathrm{mW}$, very small, so the self-heating error is negligible.",
+     "ar": "أي $0.123\\ \\mathrm{mW}$ وهي صغيرة جدًّا فخطأ التسخين الذاتي مهمل."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "A pressure sensor at a depth of $6\\ \\mathrm{m}$ in open water ($1000\\ \\mathrm{kg/m^3}$). Find the gauge pressure and the absolute pressure.",
+    "ar": "حساس ضغط على عمق $6\\ \\mathrm{m}$ في ماء مفتوح ($1000\\ \\mathrm{kg/m^3}$). أوجد الضغط المقاس والضغط المطلق."
+   },
+   "ans": {
+    "en": "$58.86\\ \\mathrm{kPa}$ gauge; $160.2\\ \\mathrm{kPa}$ absolute",
+    "ar": "$58.86\\ \\mathrm{kPa}$ مقاس؛ $160.2\\ \\mathrm{kPa}$ مطلق"
+   },
+   "sol": [
+    {
+     "en": "$P_{gauge}=\\rho g h=1000\\times9.81\\times6=58860\\ \\mathrm{Pa}=58.86\\ \\mathrm{kPa}$.",
+     "ar": "ثم: $P_{gauge}=\\rho g h=1000\\times9.81\\times6=58860\\ \\mathrm{Pa}=58.86\\ \\mathrm{kPa}$."
+    },
+    {
+     "en": "$P_{abs}=58.86+101.325=160.2\\ \\mathrm{kPa}$.",
+     "ar": "إذن: $P_{abs}=58.86+101.325=160.2\\ \\mathrm{kPa}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "An encoder has $2500$ lines per revolution, read with quadrature decoding, and drives a lead screw of pitch $4\\ \\mathrm{mm}$ per revolution. Find the counts per revolution and the linear resolution.",
+    "ar": "مشفّر فيه $2500$ خط لكل دورة ويُقرأ بفك التربيع ويدير برغيًّا خطوته $4\\ \\mathrm{mm}$ لكل دورة. أوجد نبضات العدّ لكل دورة والتحليل الخطي."
+   },
+   "ans": {
+    "en": "$10000$ counts/rev; $0.4\\ \\mu\\mathrm{m}$",
+    "ar": "$10000$ نبضة عدّ/دورة؛ $0.4\\ \\mu\\mathrm{m}$"
+   },
+   "sol": [
+    {
+     "en": "Counts per revolution $=4\\times2500=10000$.",
+     "ar": "العدّات في الدورة $=4\\times2500=10000$."
+    },
+    {
+     "en": "Linear resolution $=4\\ \\mathrm{mm}/10000=4\\times10^{-4}\\ \\mathrm{mm}=0.4\\ \\mu\\mathrm{m}$.",
+     "ar": "التحليل الخطي $=4\\ \\mathrm{mm}/10000=4\\times10^{-4}\\ \\mathrm{mm}=0.4\\ \\mu\\mathrm{m}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "A RC low-pass filter has $R=10\\ \\mathrm{k\\Omega}$ and $C=1\\ \\mu\\mathrm{F}$. Find $f_c$ and the amplitude ratio at $60\\ \\mathrm{Hz}$ and at $1\\ \\mathrm{kHz}$.",
+    "ar": "مرشح RC تمرير منخفض فيه $R=10\\ \\mathrm{k\\Omega}$ و $C=1\\ \\mu\\mathrm{F}$. أوجد $f_c$ ونسبة السعة عند $60\\ \\mathrm{Hz}$ وعند $1\\ \\mathrm{kHz}$."
+   },
+   "ans": {
+    "en": "$f_c=15.9\\ \\mathrm{Hz}$; $0.256$ at $60$ Hz; $0.0159$ at $1$ kHz",
+    "ar": "$f_c=15.9\\ \\mathrm{Hz}$؛ $0.256$ عند $60$ Hz؛ $0.0159$ عند $1$ kHz"
+   },
+   "sol": [
+    {
+     "en": "$f_c=1/(2\\pi\\times10^4\\times10^{-6})=15.9\\ \\mathrm{Hz}$.",
+     "ar": "ثم: $f_c=1/(2\\pi\\times10^4\\times10^{-6})=15.9\\ \\mathrm{Hz}$."
+    },
+    {
+     "en": "At $60\\ \\mathrm{Hz}$: $1/\\sqrt{1+(60/15.9)^2}=0.256$.",
+     "ar": "عند $60\\ \\mathrm{Hz}$: $1/\\sqrt{1+(60/15.9)^2}=0.256$."
+    },
+    {
+     "en": "At $1\\ \\mathrm{kHz}$: $1/\\sqrt{1+(1000/15.9)^2}=0.0159$ (about $-36\\ \\mathrm{dB}$).",
+     "ar": "عند $1\\ \\mathrm{kHz}$: $1/\\sqrt{1+(1000/15.9)^2}=0.0159$ (حوالي $-36\\ \\mathrm{dB}$)."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "A $14$-bit ADC has an input range of $0$-$5\\ \\mathrm{V}$. Find the LSB and the maximum quantisation error.",
+    "ar": "محوّل $14$ بتًّا مدى دخله $0$-$5\\ \\mathrm{V}$. أوجد LSB وأقصى خطأ تكميم."
+   },
+   "ans": {
+    "en": "$0.305\\ \\mathrm{mV}$; $\\pm0.153\\ \\mathrm{mV}$",
+    "ar": "$0.305\\ \\mathrm{mV}$؛ $\\pm0.153\\ \\mathrm{mV}$"
+   },
+   "sol": [
+    {
+     "en": "$2^{14}=16384$ levels.",
+     "ar": "$2^{14}=16384$ مستوى."
+    },
+    {
+     "en": "$\\text{LSB}=5/16384=0.3052\\ \\mathrm{mV}$.",
+     "ar": "نحسب: $\\text{LSB}=5/16384=0.3052\\ \\mathrm{mV}$."
+    },
+    {
+     "en": "Maximum error $=\\text{LSB}/2=0.1526\\ \\mathrm{mV}$.",
+     "ar": "أقصى خطأ $=\\text{LSB}/2=0.1526\\ \\mathrm{mV}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "A pressure transmitter is ranged $0$-$10$ bar for $4$-$20\\ \\mathrm{mA}$. The loop current is $16\\ \\mathrm{mA}$. Find the pressure and the voltage across a $250\\ \\Omega$ resistor.",
+    "ar": "مرسِل ضغط مداه $0$-$10$ bar لـ $4$-$20\\ \\mathrm{mA}$. تيار الحلقة $16\\ \\mathrm{mA}$. أوجد الضغط والجهد على مقاومة $250\\ \\Omega$."
+   },
+   "ans": {
+    "en": "$7.5$ bar; $4.0\\ \\mathrm{V}$",
+    "ar": "$7.5$ bar؛ $4.0\\ \\mathrm{V}$"
+   },
+   "sol": [
+    {
+     "en": "Fraction $=(16-4)/16=0.75$.",
+     "ar": "الكسر $=(16-4)/16=0.75$."
+    },
+    {
+     "en": "Pressure $=0.75\\times10=7.5$ bar.",
+     "ar": "الضغط $=0.75\\times10=7.5$ bar."
+    },
+    {
+     "en": "$V=0.016\\times250=4.0\\ \\mathrm{V}$.",
+     "ar": "ثم: $V=0.016\\times250=4.0\\ \\mathrm{V}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "A full-bridge load cell is rated $2\\ \\mathrm{mV/V}$ at $20\\ \\mathrm{kN}$ and powered with $10\\ \\mathrm{V}$. An amplifier of gain $250$ feeds a $12$-bit ADC with range $0$-$10\\ \\mathrm{V}$. For a load of $15\\ \\mathrm{kN}$ find the cell output, the amplifier output and the ADC code. What load change does one ADC step represent?",
+    "ar": "خلية حِمل بجسر كامل مقنّنة $2\\ \\mathrm{mV/V}$ عند $20\\ \\mathrm{kN}$ وتغذيتها $10\\ \\mathrm{V}$. يغذي مضخم كسبه $250$ محوّلًا 12 بتًّا مداه $0$-$10\\ \\mathrm{V}$. لحِمل $15\\ \\mathrm{kN}$ أوجد خرج الخلية وخرج المضخم ورمز المحوّل. وما تغير الحِمل الذي تمثله خطوة محوّل واحدة؟"
+   },
+   "ans": {
+    "en": "$15\\ \\mathrm{mV}$; $3.75\\ \\mathrm{V}$; code $1536$; about $9.8\\ \\mathrm{N}$ per step",
+    "ar": "$15\\ \\mathrm{mV}$؛ $3.75\\ \\mathrm{V}$؛ الرمز $1536$؛ حوالي $9.8\\ \\mathrm{N}$ لكل خطوة"
+   },
+   "sol": [
+    {
+     "en": "Full-scale output $=2\\times10=20\\ \\mathrm{mV}$ at $20\\ \\mathrm{kN}$, so $1\\ \\mathrm{mV/kN}$. At $15\\ \\mathrm{kN}$: $15\\ \\mathrm{mV}$.",
+     "ar": "خرج المدى الكامل $=2\\times10=20\\ \\mathrm{mV}$ عند $20\\ \\mathrm{kN}$ أي $1\\ \\mathrm{mV/kN}$. وعند $15\\ \\mathrm{kN}$: $15\\ \\mathrm{mV}$."
+    },
+    {
+     "en": "Amplifier: $15\\ \\mathrm{mV}\\times250=3.75\\ \\mathrm{V}$.",
+     "ar": "المضخم: $15\\ \\mathrm{mV}\\times250=3.75\\ \\mathrm{V}$."
+    },
+    {
+     "en": "$\\text{LSB}=10/4096=2.441\\ \\mathrm{mV}$; code $=3.75/10\\times4096=1536$.",
+     "ar": "$\\text{LSB}=10/4096=2.441\\ \\mathrm{mV}$؛ الرمز $=3.75/10\\times4096=1536$."
+    },
+    {
+     "en": "One LSB at the input of the amplifier is $2.441/250=9.77\\ \\mu\\mathrm{V}$, which is $9.77\\ \\mu\\mathrm{V}/(1\\ \\mathrm{mV/kN})=0.00977\\ \\mathrm{kN}=9.8\\ \\mathrm{N}$.",
+     "ar": "LSB عند دخل المضخم $2.441/250=9.77\\ \\mu\\mathrm{V}$ وهي $9.77\\ \\mu\\mathrm{V}/(1\\ \\mathrm{mV/kN})=0.00977\\ \\mathrm{kN}=9.8\\ \\mathrm{N}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "The power in a heater is $P=I^2R$ with $I=3.00\\pm0.03\\ \\mathrm{A}$ and $R=10.0\\pm0.1\\ \\Omega$ (independent). Find $P$ and its uncertainty by RSS.",
+    "ar": "قدرة سخّان $P=I^2R$ مع $I=3.00\\pm0.03\\ \\mathrm{A}$ و $R=10.0\\pm0.1\\ \\Omega$ (مستقلان). أوجد $P$ وعدم يقينها بطريقة RSS."
+   },
+   "ans": {
+    "en": "$P=90\\ \\mathrm{W}$, $u_P=2.0\\ \\mathrm{W}$ (about $2.2\\%$)",
+    "ar": "$P=90\\ \\mathrm{W}$ و $u_P=2.0\\ \\mathrm{W}$ (حوالي $2.2\\%$)"
+   },
+   "sol": [
+    {
+     "en": "$P=3.00^2\\times10.0=90\\ \\mathrm{W}$.",
+     "ar": "إذن: $P=3.00^2\\times10.0=90\\ \\mathrm{W}$."
+    },
+    {
+     "en": "Relative uncertainties: $I$ appears squared, so $2\\times0.03/3=2.0\\%$; $R$: $0.1/10=1.0\\%$.",
+     "ar": "عدم اليقين النسبي: $I$ مربّعة فنأخذ $2\\times0.03/3=2.0\\%$؛ و $R$: $0.1/10=1.0\\%$."
+    },
+    {
+     "en": "RSS: $\\sqrt{2.0^2+1.0^2}=2.236\\%$.",
+     "ar": "ثم: RSS: $\\sqrt{2.0^2+1.0^2}=2.236\\%$."
+    },
+    {
+     "en": "$u_P=0.02236\\times90=2.01\\ \\mathrm{W}$.",
+     "ar": "نحسب: $u_P=0.02236\\times90=2.01\\ \\mathrm{W}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "A seismic accelerometer has $\\omega_n=2\\pi\\times5000\\ \\mathrm{rad/s}$ and $\\zeta=0.7$. Find the amplitude ratio at $1000\\ \\mathrm{Hz}$ and at $2500\\ \\mathrm{Hz}$. Which frequency range is flat within about $3\\%$?",
+    "ar": "مقياس تسارع زلزالي فيه $\\omega_n=2\\pi\\times5000\\ \\mathrm{rad/s}$ و $\\zeta=0.7$. أوجد نسبة السعة عند $1000\\ \\mathrm{Hz}$ وعند $2500\\ \\mathrm{Hz}$. وأي مدى ترددي مسطّح ضمن حوالي $3\\%$؟"
+   },
+   "ans": {
+    "en": "$M=1.000$ at $1000$ Hz; $M=0.975$ at $2500$ Hz; flat up to about $2500$ Hz",
+    "ar": "$M=1.000$ عند $1000$ Hz؛ $M=0.975$ عند $2500$ Hz؛ مسطّح حتى حوالي $2500$ Hz"
+   },
+   "sol": [
+    {
+     "en": "At $1000\\ \\mathrm{Hz}$: $r=0.2$. $M=1/\\sqrt{(1-0.04)^2+(2\\times0.7\\times0.2)^2}=1/\\sqrt{0.9216+0.0784}=1.000$.",
+     "ar": "عند $1000\\ \\mathrm{Hz}$: $r=0.2$. $M=1/\\sqrt{(1-0.04)^2+(2\\times0.7\\times0.2)^2}=1/\\sqrt{0.9216+0.0784}=1.000$."
+    },
+    {
+     "en": "At $2500\\ \\mathrm{Hz}$: $r=0.5$. $M=1/\\sqrt{0.5625+0.49}=0.975$.",
+     "ar": "عند $2500\\ \\mathrm{Hz}$: $r=0.5$. $M=1/\\sqrt{0.5625+0.49}=0.975$."
+    },
+    {
+     "en": "The error at $r=0.5$ is $2.5\\%$, inside $3\\%$, so the flat band reaches about $r=0.5$, that is $2500\\ \\mathrm{Hz}$ (the practical rule of $1/3$ of resonance, about $1700\\ \\mathrm{Hz}$, is more cautious).",
+     "ar": "الخطأ عند $r=0.5$ هو $2.5\\%$ ضمن $3\\%$ فالنطاق المسطّح يبلغ حوالي $r=0.5$ أي $2500\\ \\mathrm{Hz}$ (وقاعدة ثلث الرنين حوالي $1700\\ \\mathrm{Hz}$ أكثر تحفظًا)."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "An orifice plate has $d=40\\ \\mathrm{mm}$ in a pipe of $D=80\\ \\mathrm{mm}$, $C_d=0.62$, water, and $\\Delta P=10\\ \\mathrm{kPa}$. Find the flow in L/s and L/min. By what factor must $\\Delta P$ change to double the flow?",
+    "ar": "لوحة فتحة قطرها $d=40\\ \\mathrm{mm}$ في أنبوب $D=80\\ \\mathrm{mm}$ و $C_d=0.62$ والمائع ماء و $\\Delta P=10\\ \\mathrm{kPa}$. أوجد التدفق بـ L/s و L/min. وبأي عامل يجب أن يتغير $\\Delta P$ لمضاعفة التدفق؟"
+   },
+   "ans": {
+    "en": "$3.60\\ \\mathrm{L/s}$ ($216\\ \\mathrm{L/min}$); $\\Delta P$ times $4$",
+    "ar": "$3.60\\ \\mathrm{L/s}$ ($216\\ \\mathrm{L/min}$)؛ يُضرب $\\Delta P$ في $4$"
+   },
+   "sol": [
+    {
+     "en": "$\\beta=0.5$, $A_2=\\pi(0.04)^2/4=1.2566\\times10^{-3}\\ \\mathrm{m^2}$.",
+     "ar": "$\\beta=0.5$ و $A_2=\\pi(0.04)^2/4=1.2566\\times10^{-3}\\ \\mathrm{m^2}$."
+    },
+    {
+     "en": "$\\sqrt{2\\times10000/(1000\\times0.9375)}=\\sqrt{21.33}=4.619\\ \\mathrm{m/s}$.",
+     "ar": "ثم: $\\sqrt{2\\times10000/(1000\\times0.9375)}=\\sqrt{21.33}=4.619\\ \\mathrm{m/s}$."
+    },
+    {
+     "en": "$Q=0.62\\times1.2566\\times10^{-3}\\times4.619=3.60\\times10^{-3}\\ \\mathrm{m^3/s}=3.60\\ \\mathrm{L/s}=216\\ \\mathrm{L/min}$.",
+     "ar": "إذن: $Q=0.62\\times1.2566\\times10^{-3}\\times4.619=3.60\\times10^{-3}\\ \\mathrm{m^3/s}=3.60\\ \\mathrm{L/s}=216\\ \\mathrm{L/min}$."
+    },
+    {
+     "en": "$Q\\propto\\sqrt{\\Delta P}$, so doubling $Q$ needs $\\Delta P\\times4$ ($40\\ \\mathrm{kPa}$).",
+     "ar": "$Q\\propto\\sqrt{\\Delta P}$ فمضاعفة $Q$ تحتاج $\\Delta P\\times4$ ($40\\ \\mathrm{kPa}$)."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 10,
+   "q": {
+    "en": "A $330\\ \\mathrm{Hz}$ vibration signal is sampled at $500\\ \\mathrm{Hz}$. What frequency does the computer show? Why is this wrong, and what two things fix it?",
+    "ar": "إشارة اهتزاز $330\\ \\mathrm{Hz}$ تُقطَّع بـ $500\\ \\mathrm{Hz}$. أي تردد يعرضه الحاسوب؟ ولماذا هذا خطأ، وما الأمران اللذان يصلحانه؟"
+   },
+   "ans": {
+    "en": "$170\\ \\mathrm{Hz}$ (alias); raise $f_s$ above $660\\ \\mathrm{Hz}$ and add an anti-aliasing filter",
+    "ar": "$170\\ \\mathrm{Hz}$ (تداخل)؛ ارفع $f_s$ فوق $660\\ \\mathrm{Hz}$ وأضف مرشحًا مانعًا للتداخل"
+   },
+   "sol": [
+    {
+     "en": "$f_s/2=250\\ \\mathrm{Hz}$ and $330$ is above it, so aliasing occurs.",
+     "ar": "$f_s/2=250\\ \\mathrm{Hz}$ و $330$ فوقها فيحدث التداخل."
+    },
+    {
+     "en": "$f_a=|330-500|=170\\ \\mathrm{Hz}$, inside $0$-$250$.",
+     "ar": "$f_a=|330-500|=170\\ \\mathrm{Hz}$ وهو داخل $0$-$250$."
+    },
+    {
+     "en": "Fix 1: sample faster than $2\\times330=660\\ \\mathrm{Hz}$, preferably $5$ to $10$ times ($1650$ to $3300\\ \\mathrm{Hz}$).",
+     "ar": "الإصلاح 1: التقطيع بأسرع من $2\\times330=660\\ \\mathrm{Hz}$ ويفضل $5$ إلى $10$ أضعاف ($1650$ إلى $3300\\ \\mathrm{Hz}$)."
+    },
+    {
+     "en": "Fix 2: put an analog low-pass anti-aliasing filter before the ADC.",
+     "ar": "الإصلاح 2: وضع مرشح تمرير منخفض تناظري مانع للتداخل قبل المحوّل."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 11,
+   "q": {
+    "en": "A flow transmitter is ranged $0$-$200\\ \\mathrm{m^3/h}$ for $4$-$20\\ \\mathrm{mA}$ with a $24\\ \\mathrm{V}$ supply, a $250\\ \\Omega$ input resistor, and a minimum transmitter voltage of $12\\ \\mathrm{V}$. Find the current and the resistor voltage at $120\\ \\mathrm{m^3/h}$, and the maximum cable resistance.",
+    "ar": "مرسِل تدفق مداه $0$-$200\\ \\mathrm{m^3/h}$ لـ $4$-$20\\ \\mathrm{mA}$ مع تغذية $24\\ \\mathrm{V}$ ومقاومة دخل $250\\ \\Omega$ وجهد أدنى للمرسِل $12\\ \\mathrm{V}$. أوجد التيار وجهد المقاومة عند $120\\ \\mathrm{m^3/h}$ وأقصى مقاومة للكابل."
+   },
+   "ans": {
+    "en": "$13.6\\ \\mathrm{mA}$; $3.4\\ \\mathrm{V}$; $350\\ \\Omega$",
+    "ar": "$13.6\\ \\mathrm{mA}$؛ $3.4\\ \\mathrm{V}$؛ $350\\ \\Omega$"
+   },
+   "sol": [
+    {
+     "en": "Fraction $=120/200=0.6$; $I=4+16\\times0.6=13.6\\ \\mathrm{mA}$.",
+     "ar": "الكسر $=120/200=0.6$؛ $I=4+16\\times0.6=13.6\\ \\mathrm{mA}$."
+    },
+    {
+     "en": "$V=0.0136\\times250=3.4\\ \\mathrm{V}$.",
+     "ar": "ثم: $V=0.0136\\times250=3.4\\ \\mathrm{V}$."
+    },
+    {
+     "en": "Allowed total resistance $=(24-12)/0.02=600\\ \\Omega$, so cable $=600-250=350\\ \\Omega$.",
+     "ar": "أقصى مقاومة كلية $=(24-12)/0.02=600\\ \\Omega$ فالكابل $=600-250=350\\ \\Omega$."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Physics 1 and Physics 2: force, pressure, heat, electricity and basic circuits (voltage dividers, Ohm's law).",
+    "ar": "الفيزياء 1 والفيزياء 2: القوة والضغط والحرارة والكهرباء والدوائر الأساسية (مقسّم الجهد وقانون أوم)."
+   },
+   {
+    "en": "Statics, mechanics of materials (stress and strain) and Calculus / Differential Equations for first and second order systems.",
+    "ar": "الاستاتيكا ومقاومة المواد (الإجهاد والانفعال) والتفاضل والتكامل والمعادلات التفاضلية للأنظمة من الرتبة الأولى والثانية."
+   }
+  ],
+  "after": [
+   {
+    "en": "Automatic Control / Process Control: the sensor and transmitter you learned here become the feedback element of the loop.",
+    "ar": "التحكم الآلي / التحكم في العمليات: الحساس والمرسِل اللذان درستهما هنا يصبحان عنصر التغذية الراجعة في الحلقة."
+   },
+   {
+    "en": "Industrial Electronics, PLC and SCADA, Mechanical Vibrations and Experimental Methods / Laboratory courses.",
+    "ar": "الإلكترونيات الصناعية والمتحكمات المنطقية PLC وأنظمة SCADA واهتزازات الآلات والمختبرات والطرق التجريبية."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Definition questions: write the definition in one clear sentence, then add one example with a unit. For accuracy, precision and resolution, always contrast the three.",
+   "ar": "أسئلة التعريف: اكتب التعريف في جملة واضحة ثم مثالًا بوحدة. وفي الدقة (Accuracy) والضبط (Precision) والتحليل (Resolution) قارن بينها دائمًا."
+  },
+  {
+   "en": "For any calculation, write the formula first, then substitute with units, then the answer with units. Marks are given for each of these three lines.",
+   "ar": "في أي مسألة اكتب القانون أولًا ثم عوّض مع الوحدات ثم الجواب بوحدته. تُمنح الدرجات على كل سطر من هذه الثلاثة."
+  },
+  {
+   "en": "Percent of full scale and percent of reading are different. Check which one the question gives before computing the error at a given reading.",
+   "ar": "النسبة من المدى الكامل (% of full scale) تختلف عن النسبة من القراءة (% of reading). تحقق مما يعطيه السؤال قبل حساب الخطأ عند قراءة معينة."
+  },
+  {
+   "en": "Error propagation: use root-sum-square for independent random uncertainties and the straight sum for the worst case. Say which one you used.",
+   "ar": "انتشار الخطأ: استخدم الجذر التربيعي لمجموع المربعات للأخطاء العشوائية المستقلة والجمع المباشر لأسوأ حالة. واذكر أيهما استخدمت."
+  },
+  {
+   "en": "For first order response remember $63.2\\%$ at $t=\\tau$, about $90\\%$ at $2.3\\tau$ and about $98\\%$ at $4\\tau$. Most time-response questions are solved with these three numbers.",
+   "ar": "في استجابة الرتبة الأولى تذكر أن $63.2\\%$ عند $t=\\tau$ وحوالي $90\\%$ عند $2.3\\tau$ وحوالي $98\\%$ عند $4\\tau$. معظم أسئلة الاستجابة الزمنية تُحل بهذه الأرقام الثلاثة."
+  },
+  {
+   "en": "Wheatstone bridge: write which arms are active and whether the output is quarter, half or full bridge. Then use the matching formula.",
+   "ar": "جسر ويتستون: اكتب أي الأذرع فعّالة وهل هو ربع أو نصف أو جسر كامل، ثم استخدم القانون المناسب."
+  },
+  {
+   "en": "Temperature questions: say which sensor, state the formula ($R=R_0(1+\\alpha T)$ for RTD) and remember the thermocouple needs cold-junction compensation.",
+   "ar": "أسئلة الحرارة: حدد الحساس واكتب القانون ($R=R_0(1+\\alpha T)$ لـ RTD) وتذكر أن المزدوج الحراري يحتاج تعويض الوصلة الباردة."
+  },
+  {
+   "en": "Flow with an orifice: flow is proportional to the square root of the differential pressure. Doubling the flow needs four times the pressure difference.",
+   "ar": "التدفق بالفتحة: التدفق يتناسب مع الجذر التربيعي لفرق الضغط، فمضاعفة التدفق تحتاج أربعة أضعاف فرق الضغط."
+  },
+  {
+   "en": "ADC questions: LSB $=V_{FS}/2^N$ and the maximum quantisation error is half an LSB. For aliasing, apply $f_s>2f_{max}$ and compute the false frequency.",
+   "ar": "أسئلة ADC: LSB $=V_{FS}/2^N$ وأقصى خطأ تكميم نصف LSB. وفي التداخل (Aliasing) طبّق $f_s>2f_{max}$ واحسب التردد الكاذب."
+  },
+  {
+   "en": "For a 4-20 mA signal, use the straight line $I=4+16\\cdot\\%/100$. A reading below about 4 mA means a wire or device fault, not a zero measurement.",
+   "ar": "لإشارة 4-20 mA استخدم الخط المستقيم $I=4+16\\cdot\\%/100$. والقراءة تحت 4 mA تقريبًا تعني عطلًا في السلك أو الجهاز لا قياسًا صفريًّا."
+  },
+  {
+   "en": "Troubleshooting questions: answer in a fixed order: safety first, then power, then wiring and loop current, then the sensor, then calibration.",
+   "ar": "أسئلة تتبع الأعطال: أجب بترتيب ثابت: السلامة أولًا ثم التغذية ثم التوصيلات وتيار الحلقة ثم الحساس ثم المعايرة."
+  },
+  {
+   "en": "Draw a small block diagram or sketch whenever a question allows. A labelled sketch of the measurement chain earns marks even when the numbers go wrong.",
+   "ar": "ارسم مخططًا صندوقيًّا أو رسمًا صغيرًا كلما سمح السؤال. الرسم المسمّى لسلسلة القياس يكسبك درجات حتى لو أخطأت في الأرقام."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Sensitivity $S=\\Delta\\text{output}/\\Delta\\text{input}$; span $=$ max $-$ min of the range.",
+   "ar": "الحساسية $S=\\Delta\\text{output}/\\Delta\\text{input}$؛ والمجال (Span) $=$ الأعلى $-$ الأدنى للمدى."
+  },
+  {
+   "en": "Percent of full scale error $=\\text{error}/\\text{FS}\\times100$; percent of reading $=\\text{error}/\\text{reading}\\times100$.",
+   "ar": "نسبة الخطأ من المدى الكامل $=$ الخطأ$/$FS$\\times100$؛ ومن القراءة $=$ الخطأ$/$القراءة$\\times100$."
+  },
+  {
+   "en": "Mean $\\bar x=\\sum x/n$; sample standard deviation $s=\\sqrt{\\sum(x-\\bar x)^2/(n-1)}$; standard error $s/\\sqrt n$.",
+   "ar": "المتوسط $\\bar x=\\sum x/n$؛ الانحراف المعياري للعينة $s=\\sqrt{\\sum(x-\\bar x)^2/(n-1)}$؛ والخطأ المعياري $s/\\sqrt n$."
+  },
+  {
+   "en": "Independent errors: $u_R=\\sqrt{\\sum(\\partial R/\\partial x_i\\,u_i)^2}$; for products and quotients add relative errors in quadrature.",
+   "ar": "الأخطاء المستقلة: $u_R=\\sqrt{\\sum(\\partial R/\\partial x_i\\,u_i)^2}$؛ وللضرب والقسمة تُجمع الأخطاء النسبية بالتربيع."
+  },
+  {
+   "en": "First order step response: $y=y_\\infty(1-e^{-t/\\tau})$; $t_{90}=2.303\\tau$; $t_{98}\\approx4\\tau$; ramp lag $=\\text{rate}\\times\\tau$.",
+   "ar": "استجابة الرتبة الأولى للخطوة: $y=y_\\infty(1-e^{-t/\\tau})$؛ $t_{90}=2.303\\tau$؛ $t_{98}\\approx4\\tau$؛ وتأخر المنحدر $=$ المعدل$\\times\\tau$."
+  },
+  {
+   "en": "First order frequency response: $M=1/\\sqrt{1+(\\omega\\tau)^2}$, phase $=-\\arctan(\\omega\\tau)$.",
+   "ar": "استجابة التردد للرتبة الأولى: $M=1/\\sqrt{1+(\\omega\\tau)^2}$ والطور $=-\\arctan(\\omega\\tau)$."
+  },
+  {
+   "en": "Second order: overshoot $=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$; $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$; best damping about $\\zeta=0.7$.",
+   "ar": "الرتبة الثانية: التجاوز $=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$؛ $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$؛ وأفضل تخميد حوالي $\\zeta=0.7$."
+  },
+  {
+   "en": "Strain gauge: $\\Delta R/R=GF\\cdot\\varepsilon$; $\\varepsilon=\\sigma/E$.",
+   "ar": "مقياس الانفعال: $\\Delta R/R=GF\\cdot\\varepsilon$؛ و$\\varepsilon=\\sigma/E$."
+  },
+  {
+   "en": "Bridge output: quarter $\\approx V_{ex}GF\\varepsilon/4$; half $=V_{ex}GF\\varepsilon/2$; full $=V_{ex}GF\\varepsilon$.",
+   "ar": "خرج الجسر: ربع $\\approx V_{ex}GF\\varepsilon/4$؛ نصف $=V_{ex}GF\\varepsilon/2$؛ كامل $=V_{ex}GF\\varepsilon$."
+  },
+  {
+   "en": "RTD: $R_T=R_0(1+\\alpha T)$ with $\\alpha\\approx0.00385\\ /^\\circ\\mathrm{C}$ for Pt100 ($R_0=100\\ \\Omega$).",
+   "ar": "RTD: $R_T=R_0(1+\\alpha T)$ مع $\\alpha\\approx0.00385\\ /^\\circ\\mathrm{C}$ لـ Pt100 ($R_0=100\\ \\Omega$)."
+  },
+  {
+   "en": "Thermocouple: $E_{measured}=E(T_{hot})-E(T_{cold})$, so add the cold-junction EMF before reading the table.",
+   "ar": "المزدوج الحراري: $E_{measured}=E(T_{hot})-E(T_{cold})$ فنضيف قوة الوصلة الباردة قبل قراءة الجدول."
+  },
+  {
+   "en": "Thermistor (NTC): $R=R_0\\exp[B(1/T-1/T_0)]$ with $T$ in kelvin.",
+   "ar": "الثرمستور (NTC): $R=R_0\\exp[B(1/T-1/T_0)]$ مع $T$ بالكلفن."
+  },
+  {
+   "en": "Hydrostatic pressure $P=\\rho g h$; absolute $=$ gauge $+$ atmospheric ($\\approx101.3$ kPa).",
+   "ar": "الضغط الهيدروستاتي $P=\\rho g h$؛ المطلق $=$ المقاس $+$ الجوي ($\\approx101.3$ kPa)."
+  },
+  {
+   "en": "Differential-pressure flow: $Q=C_dA_2\\sqrt{2\\Delta P/[\\rho(1-\\beta^4)]}$; $Q\\propto\\sqrt{\\Delta P}$.",
+   "ar": "التدفق بفرق الضغط: $Q=C_dA_2\\sqrt{2\\Delta P/[\\rho(1-\\beta^4)]}$؛ و$Q\\propto\\sqrt{\\Delta P}$."
+  },
+  {
+   "en": "Magnetic flowmeter: $e=BDv$; turbine: $f=K\\cdot Q$.",
+   "ar": "مقياس التدفق المغناطيسي: $e=BDv$؛ والتوربيني: $f=K\\cdot Q$."
+  },
+  {
+   "en": "Op-amp non-inverting gain $1+R_f/R_g$; inverting $-R_f/R_{in}$; RC filter $f_c=1/(2\\pi RC)$.",
+   "ar": "كسب المضخم غير العاكس $1+R_f/R_g$؛ والعاكس $-R_f/R_{in}$؛ وتردد قطع مرشح RC هو $f_c=1/(2\\pi RC)$."
+  },
+  {
+   "en": "ADC: $\\text{LSB}=V_{FS}/2^N$; quantisation error $\\pm\\text{LSB}/2$; ideal SNR $=6.02N+1.76$ dB.",
+   "ar": "ADC: $\\text{LSB}=V_{FS}/2^N$؛ خطأ التكميم $\\pm\\text{LSB}/2$؛ ونسبة الإشارة للضجيج المثالية $=6.02N+1.76$ dB."
+  },
+  {
+   "en": "Sampling: $f_s>2f_{max}$; a signal at $f$ above $f_s/2$ appears at $|f-kf_s|$.",
+   "ar": "التقطيع: $f_s>2f_{max}$؛ والإشارة عند $f$ فوق $f_s/2$ تظهر عند $|f-kf_s|$."
+  },
+  {
+   "en": "4-20 mA: $I=4+16\\,(PV-LRV)/(URV-LRV)$; 250 ohm resistor gives 1-5 V.",
+   "ar": "4-20 mA: $I=4+16\\,(PV-LRV)/(URV-LRV)$؛ ومقاومة 250 أوم تعطي 1-5 V."
+  },
+  {
+   "en": "Calibrate against a standard at least about four times better; record as-found and as-left readings.",
+   "ar": "عاير مقابل معيار أدق بنحو أربع مرات على الأقل؛ وسجّل قراءات ما قبل المعايرة وما بعدها (as-found و as-left)."
+  }
+ ]
+}

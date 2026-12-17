@@ -1,0 +1,2728 @@
+{
+ "id": "g_dl",
+ "v": 1,
+ "title": {
+  "en": "Deep Learning",
+  "ar": "التعلّم العميق (Deep Learning)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Deep learning is the engine behind modern image recognition, speech recognition, translation and chat assistants. Instead of a programmer writing rules, a many-layered network learns its own rules from examples. If you understand how that learning works (forward pass, loss, backpropagation, optimiser), the field stops being magic and becomes a short list of ideas repeated in different shapes.",
+    "ar": "التعلم العميق هو المحرك وراء التعرف الحديث على الصور والكلام والترجمة ومساعدات المحادثة. فبدل أن يكتب المبرمج القواعد تتعلم شبكة متعددة الطبقات قواعدها من الأمثلة. وحين تفهم كيف يجري هذا التعلم (الانتشار الأمامي والخسارة والانتشار الخلفي والمحسِّن) يتوقف المجال عن كونه سحراً ويصبح قائمة قصيرة من الأفكار تتكرر بأشكال مختلفة."
+   },
+   {
+    "en": "It also teaches you to judge results honestly: why a model with 99% training accuracy can still fail, why data and splits matter more than fancy layers, and why fairness, privacy and energy are part of engineering, not extras.",
+    "ar": "وهو يعلّمك أيضاً أن تحكم على النتائج بأمانة: لماذا قد يفشل نموذج دقته 99% في التدريب، ولماذا تهم البيانات والتقسيم أكثر من الطبقات المتقدمة، ولماذا العدالة والخصوصية والطاقة جزء من الهندسة لا إضافات."
+   }
+  ],
+  "where": [
+   {
+    "en": "Computer vision (medical images, quality inspection, number-plate and face recognition), language (translation, summarising, search, assistants), speech, recommendation, forecasting from sensor data, and anomaly detection in industry and energy plants.",
+    "ar": "الرؤية الحاسوبية (الصور الطبية وفحص الجودة والتعرف على لوحات السيارات والوجوه) واللغة (الترجمة والتلخيص والبحث والمساعدات) والكلام والتوصية والتنبؤ من بيانات المستشعرات وكشف الشذوذ في الصناعة ومحطات الطاقة."
+   },
+   {
+    "en": "The course is taught in data science and AI programmes, for example as Deep Learning (DS482) in an undergraduate data science plan and as Deep Learning Techniques (DS660) at graduate level. The usual tools are Python with PyTorch or TensorFlow/Keras, run on a GPU.",
+    "ar": "يُدرَّس المقرر في برامج علم البيانات والذكاء الاصطناعي، مثل مقرر التعلم العميق (DS482) في خطة بكالوريوس علم البيانات ومقرر تقنيات التعلم العميق (DS660) في الدراسات العليا. والأدوات المعتادة بايثون مع PyTorch أو TensorFlow/Keras وتعمل على وحدة GPU."
+   }
+  ],
+  "journey": [
+   {
+    "en": "The path: the neuron and activations, the forward pass and loss, backpropagation and optimisers, then what goes wrong and how to fix it (initialisation, vanishing gradients, regularisation). Next the architectures: convolutional networks and their classics, recurrent networks, attention and transformers. Last come reuse and generation (transfer learning, autoencoders, generative models) and the practical and ethical side.",
+    "ar": "المسار: العصبون ودوال التنشيط، ثم الانتشار الأمامي والخسارة، ثم الانتشار الخلفي والمحسِّنات، ثم ما قد يسوء وكيف يُعالج (التهيئة وتلاشي التدرجات والتنظيم). بعدها البنى: الشبكات الالتفافية وكلاسيكياتها والشبكات التكرارية والانتباه والمحوّلات. وفي الأخير إعادة الاستعمال والتوليد (التعلم بالنقل والمشفّرات الذاتية والنماذج التوليدية) والجانبان العملي والأخلاقي."
+   },
+   {
+    "en": "How to study: redo every worked number with a pencil before looking at the steps, especially forward pass, backpropagation, convolution and attention, because exams ask for exactly these small calculations. Keep a one-page list of formulas (see the cheat sheet) and check shapes whenever you multiply matrices. This pack assumes you have met gradient descent and logistic regression in the Machine Learning course.",
+    "ar": "كيف تذاكر: أعد كل حساب محلول بالقلم قبل النظر إلى الخطوات، وخاصة الانتشار الأمامي والخلفي والالتفاف والانتباه، فالامتحانات تسأل عن هذه الحسابات الصغيرة بعينها. واحتفظ بورقة واحدة للقوانين (انظر ورقة الغش) وتحقق من الأبعاد كلما ضربت مصفوفات. وتفترض هذه الحزمة أنك مررت بنزول التدرج والانحدار اللوجستي في مقرر تعلم الآلة."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Neurons, layers and activation functions: sigmoid, tanh, ReLU, softmax.",
+   "ar": "العصبونات والطبقات ودوال التنشيط: السيغمويد وtanh وReLU والسوفتماكس."
+  },
+  {
+   "en": "Forward pass by hand and the loss functions: MSE and cross-entropy.",
+   "ar": "الانتشار الأمامي يدوياً ودوال الخسارة: MSE والإنتروبيا المتقاطعة."
+  },
+  {
+   "en": "Backpropagation by the chain rule, checked numerically.",
+   "ar": "الانتشار الخلفي بقاعدة السلسلة مع التحقق العددي."
+  },
+  {
+   "en": "Optimisers: SGD, momentum and Adam, batches and epochs.",
+   "ar": "المحسِّنات: SGD والزخم وآدم والدفعات والحقب."
+  },
+  {
+   "en": "Initialisation, vanishing and exploding gradients.",
+   "ar": "التهيئة وتلاشي التدرجات وانفجارها."
+  },
+  {
+   "en": "Regularisation: L2, dropout, early stopping, batch normalisation.",
+   "ar": "التنظيم: L2 والإسقاط والإيقاف المبكر والتطبيع الدفعي."
+  },
+  {
+   "en": "Convolutional networks: convolution, padding, stride, pooling, sizes, parameters.",
+   "ar": "الشبكات الالتفافية: الالتفاف والحشو والخطوة والتجميع والأحجام والمعاملات."
+  },
+  {
+   "en": "Classic architectures: LeNet, AlexNet, VGG, Inception, ResNet and lighter designs.",
+   "ar": "البنى الكلاسيكية: LeNet وAlexNet وVGG وInception وResNet والتصاميم الأخف."
+  },
+  {
+   "en": "Recurrent networks, LSTM and GRU for sequences.",
+   "ar": "الشبكات التكرارية وLSTM وGRU للتسلسلات."
+  },
+  {
+   "en": "Attention and transformers.",
+   "ar": "الانتباه والمحوّلات."
+  },
+  {
+   "en": "Transfer learning, autoencoders and generative models.",
+   "ar": "التعلم بالنقل والمشفّرات الذاتية والنماذج التوليدية."
+  },
+  {
+   "en": "Training workflow, GPUs, and ethics, bias, energy and responsible use.",
+   "ar": "سير التدريب ووحدات GPU والأخلاقيات والتحيز والطاقة والاستعمال المسؤول."
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Neurons, layers and activation functions",
+    "ar": "الخلايا العصبية والطبقات ودوال التنشيط"
+   },
+   "idea": [
+    {
+     "en": "Picture a committee member who must decide whether to say yes. Several advisers give opinions (the inputs). The member trusts some advisers more than others (the weights), has a personal leaning before hearing anyone (the bias), adds everything up into one score, and then answers through a dimmer switch that turns the score into how loudly to say yes (the activation function). A layer is a row of such members who all read the same advisers. A network is rows stacked: each row reads the report of the row before it.",
+     "ar": "تخيّل عضو لجنة عليه أن يقرر هل يقول نعم. يعطيه عدة مستشارين آراءهم (المدخلات). ويثق ببعضهم أكثر من بعض (الأوزان)، وله ميل شخصي قبل أن يسمع أحداً (الانحياز Bias)، فيجمع كل ذلك في درجة واحدة، ثم يجيب عبر مفتاح تعتيم يحوّل الدرجة إلى قوة الـ«نعم» (دالة التنشيط Activation function). والطبقة (Layer) صف من هؤلاء الأعضاء يقرؤون المستشارين أنفسهم. والشبكة صفوف متراكمة، كل صف يقرأ تقرير الصف الذي قبله."
+    },
+    {
+     "en": "In the picture, advisers = inputs $x$, trust = weights $w$, leaning = bias $b$, score = $z$, dimmer = activation $f$. The picture stops being accurate in two places. A real brain cell is far more complicated; an artificial neuron is only a short formula. And nobody sets the trust values by hand: the computer learns all the weights and biases from data, which is the whole point of deep learning (training a many-layered network).",
+     "ar": "في الصورة: المستشارون = المدخلات $x$، والثقة = الأوزان $w$، والميل = الانحياز $b$، والدرجة = $z$، ومفتاح التعتيم = دالة التنشيط $f$. وتخرج الصورة عن الدقة في موضعين. الخلية العصبية الحقيقية أعقد بكثير، أما الخلية الاصطناعية فمجرد معادلة قصيرة. ولا أحد يضبط قيم الثقة يدوياً: الحاسوب يتعلم كل الأوزان والانحيازات من البيانات، وهذا هو جوهر التعلم العميق (Deep Learning)، أي تدريب شبكة متعددة الطبقات."
+    }
+   ],
+   "rule": [
+    {
+     "en": "One neuron: $z = w_1x_1 + w_2x_2 + \\dots + w_nx_n + b = \\mathbf{w}\\cdot\\mathbf{x} + b$, then output $a = f(z)$. A whole layer with $n_{in}$ inputs and $n_{out}$ neurons is $\\mathbf{a} = f(W\\mathbf{x} + \\mathbf{b})$, where $W$ has shape $n_{out}\\times n_{in}$. Parameters in the layer: $n_{out}(n_{in}+1)$, the +1 being the bias of each neuron. Layers: input layer (just the data), hidden layers (everything in between), output layer (the answer). Depth = number of layers; width = neurons per layer.",
+     "ar": "العصبون الواحد: $z = w_1x_1 + w_2x_2 + \\dots + w_nx_n + b = \\mathbf{w}\\cdot\\mathbf{x} + b$ ثم المخرج $a = f(z)$. والطبقة الكاملة بها $n_{in}$ مدخلاً و$n_{out}$ عصبوناً هي $\\mathbf{a} = f(W\\mathbf{x} + \\mathbf{b})$ حيث شكل $W$ هو $n_{out}\\times n_{in}$. عدد معاملات الطبقة (Parameters): $n_{out}(n_{in}+1)$، والـ 1 هو انحياز كل عصبون. الطبقات: طبقة المدخلات (البيانات فقط)، والطبقات المخفية (Hidden layers) وهي كل ما بينهما، وطبقة المخرجات. العمق = عدد الطبقات، والعرض = عدد العصبونات في الطبقة."
+    },
+    {
+     "en": "Why we need an activation: if $f$ is the identity, two layers give $W_2(W_1\\mathbf{x}) = (W_2W_1)\\mathbf{x}$, which is just one linear layer. Stacking linear layers adds nothing. A nonlinear $f$ lets the network bend its decision boundary. Main functions: sigmoid $\\sigma(z)=1/(1+e^{-z})$, range (0,1), derivative $\\sigma(1-\\sigma)$ with maximum 0.25; tanh, range (-1,1), derivative $1-\\tanh^2$ with maximum 1; ReLU $=\\max(0,z)$, range $[0,\\infty)$, derivative 1 for $z>0$ and 0 for $z<0$; Leaky ReLU keeps a small slope (such as 0.01) for $z<0$.",
+     "ar": "لماذا نحتاج دالة تنشيط: لو كانت $f$ دالة الهوية لأعطت طبقتان $W_2(W_1\\mathbf{x}) = (W_2W_1)\\mathbf{x}$ وهذه طبقة خطية واحدة. فتكديس الطبقات الخطية لا يضيف شيئاً. أما $f$ غير الخطية فتسمح للشبكة بثني حدّ القرار. أهم الدوال: السيغمويد (Sigmoid) $\\sigma(z)=1/(1+e^{-z})$ مداه (0,1) ومشتقته $\\sigma(1-\\sigma)$ وأعلى قيمة لها 0.25؛ والظل الزائدي (tanh) مداه (-1,1) ومشتقته $1-\\tanh^2$ وأعلاها 1؛ والريلو (ReLU) $=\\max(0,z)$ مداها $[0,\\infty)$ ومشتقتها 1 إذا $z>0$ و0 إذا $z<0$؛ وLeaky ReLU تبقي ميلاً صغيراً (مثل 0.01) عندما $z<0$."
+    },
+    {
+     "en": "Softmax turns a list of scores (logits) into probabilities: $\\mathrm{softmax}(z_i)=e^{z_i}/\\sum_j e^{z_j}$. All outputs are positive and add to 1. Choosing the output: regression uses no activation (linear); two classes use sigmoid (one probability); many exclusive classes use softmax; hidden layers use ReLU by default. The universal approximation idea: even one wide hidden layer can approximate any reasonable continuous function, but deep networks reach the same accuracy with far fewer neurons, which is why we stack layers.",
+     "ar": "السوفتماكس (Softmax) يحوّل قائمة درجات خام (Logits) إلى احتمالات: $\\mathrm{softmax}(z_i)=e^{z_i}/\\sum_j e^{z_j}$. كل المخرجات موجبة ومجموعها 1. اختيار طبقة المخرجات: الانحدار (Regression) بلا تنشيط (خطي)؛ وفئتان بسيغمويد (احتمال واحد)؛ وفئات كثيرة متنافية بسوفتماكس؛ والطبقات المخفية تستعمل ReLU افتراضياً. وفكرة التقريب الشامل (Universal approximation): حتى طبقة مخفية واحدة عريضة تقرّب أي دالة متصلة معقولة، لكن الشبكات العميقة تبلغ الدقة نفسها بعصبونات أقل بكثير، ولهذا نكدّس الطبقات."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now read any network diagram, count its parameters, and pick the right activation for the hidden and output layers.",
+     "ar": "صار بإمكانك قراءة أي مخطط شبكة وحساب معاملاتها واختيار دالة التنشيط المناسبة للطبقات المخفية وطبقة المخرجات."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A neuron has inputs $x=(1,2)$, weights $w=(0.5,-1)$ and bias $b=0.5$. Find $z$ and the output with sigmoid, tanh and ReLU.",
+      "ar": "لعصبون مدخلاته $x=(1,2)$ وأوزانه $w=(0.5,-1)$ وانحيازه $b=0.5$. أوجد $z$ والمخرج بالسيغمويد وtanh وReLU."
+     },
+     "steps": [
+      {
+       "en": "Weighted sum: $z = 0.5\\times1 + (-1)\\times2 + 0.5$.",
+       "ar": "المجموع الموزون: $z = 0.5\\times1 + (-1)\\times2 + 0.5$."
+      },
+      {
+       "en": "$z = 0.5 - 2 + 0.5 = -1$.",
+       "ar": "الحساب: $z = 0.5 - 2 + 0.5 = -1$."
+      },
+      {
+       "en": "Sigmoid: $1/(1+e^{1}) = 1/3.7183 = 0.2689$. Tanh: $\\tanh(-1) = -0.7616$.",
+       "ar": "السيغمويد: $1/(1+e^{1}) = 1/3.7183 = 0.2689$. و tanh: $\\tanh(-1) = -0.7616$."
+      },
+      {
+       "en": "ReLU: $\\max(0,-1) = 0$ (the neuron is silent).",
+       "ar": "الريلو: $\\max(0,-1) = 0$ (العصبون صامت)."
+      }
+     ],
+     "ans": {
+      "en": "$z=-1$; sigmoid 0.2689; tanh -0.7616; ReLU 0.",
+      "ar": "$z=-1$؛ السيغمويد 0.2689؛ و tanh تساوي -0.7616؛ والريلو 0."
+     }
+    },
+    {
+     "q": {
+      "en": "Apply softmax to the logits $z=(2,1,0)$.",
+      "ar": "طبّق السوفتماكس على الدرجات الخام $z=(2,1,0)$."
+     },
+     "steps": [
+      {
+       "en": "Exponentials: $e^2=7.389$, $e^1=2.718$, $e^0=1$.",
+       "ar": "الأسّيات: $e^2=7.389$ و$e^1=2.718$ و$e^0=1$."
+      },
+      {
+       "en": "Sum $=7.389+2.718+1=11.107$.",
+       "ar": "المجموع $=7.389+2.718+1=11.107$."
+      },
+      {
+       "en": "Divide: $7.389/11.107=0.6652$; $2.718/11.107=0.2447$; $1/11.107=0.0900$.",
+       "ar": "القسمة: $7.389/11.107=0.6652$ و$2.718/11.107=0.2447$ و$1/11.107=0.0900$."
+      },
+      {
+       "en": "Check: $0.6652+0.2447+0.0900=0.9999\\approx1$ (rounding). The biggest logit gets the biggest probability.",
+       "ar": "التحقق: $0.6652+0.2447+0.0900=0.9999\\approx1$ (تقريب). وأكبر درجة خام تنال أكبر احتمال."
+      }
+     ],
+     "ans": {
+      "en": "(0.6652, 0.2447, 0.0900).",
+      "ar": "(0.6652، 0.2447، 0.0900)."
+     }
+    },
+    {
+     "q": {
+      "en": "An image classifier flattens a 28x28 image (784 inputs), has one hidden layer of 128 neurons and 10 outputs. Count the parameters.",
+      "ar": "مصنّف صور يسطّح صورة 28x28 (784 مدخلاً) وفيه طبقة مخفية من 128 عصبوناً و10 مخرجات. احسب عدد المعاملات."
+     },
+     "steps": [
+      {
+       "en": "Hidden layer: $128\\times(784+1)=128\\times785=100{,}480$.",
+       "ar": "الطبقة المخفية: $128\\times(784+1)=128\\times785=100{,}480$."
+      },
+      {
+       "en": "Output layer: $10\\times(128+1)=1{,}290$.",
+       "ar": "طبقة المخرجات: $10\\times(128+1)=1{,}290$."
+      },
+      {
+       "en": "Total $=100{,}480+1{,}290=101{,}770$.",
+       "ar": "المجموع $=100{,}480+1{,}290=101{,}770$."
+      },
+      {
+       "en": "Each of these 101,770 numbers is learned from data.",
+       "ar": "كل رقم من هذه الأرقام الـ 101,770 يُتعلَّم من البيانات."
+      }
+     ],
+     "ans": {
+      "en": "101,770 parameters.",
+      "ar": "101,770 معاملاً."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Making the network deeper without any activation function makes it more powerful.",
+      "ar": "زيادة عمق الشبكة بلا دوال تنشيط تجعلها أقوى."
+     },
+     "cause": {
+      "en": "Matrix products feel like new computation, so students assume extra layers must add ability.",
+      "ar": "حاصل ضرب المصفوفات يبدو حسابا جديدا فيظن الطالب أن الطبقات الإضافية تزيد القدرة."
+     },
+     "right": {
+      "en": "Without a nonlinearity, any number of layers equals one linear layer: $W_2W_1$ is just another matrix.",
+      "ar": "بلا لا خطية تساوي أي عدد من الطبقات طبقة خطية واحدة: فالمصفوفة $W_2W_1$ مجرد مصفوفة أخرى."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Softmax of (2,1,0) gives probabilities in the ratio 2:1:0.",
+      "ar": "السوفتماكس لـ (2,1,0) يعطي احتمالات بنسبة 2:1:0."
+     },
+     "cause": {
+      "en": "Students think softmax just divides by the sum of the scores.",
+      "ar": "يظن الطلاب أن السوفتماكس مجرد قسمة على مجموع الدرجات."
+     },
+     "right": {
+      "en": "Softmax first exponentiates, so the ratio is $e^2:e^1:e^0 = 7.39:2.72:1$. Differences between logits, not their ratios, matter.",
+      "ar": "السوفتماكس يرفع أولاً إلى الأس، فالنسبة $e^2:e^1:e^0 = 7.39:2.72:1$. المهم هو فروق الدرجات الخام لا نسبها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Parameters of a layer = inputs x neurons.",
+      "ar": "معاملات الطبقة = المدخلات x العصبونات."
+     },
+     "cause": {
+      "en": "The bias is forgotten because it is not drawn as a line in the diagram.",
+      "ar": "يُنسى الانحياز لأنه لا يُرسم كخط في المخطط."
+     },
+     "right": {
+      "en": "Every neuron has its own bias: parameters $=n_{out}(n_{in}+1)$.",
+      "ar": "لكل عصبون انحيازه الخاص: المعاملات $=n_{out}(n_{in}+1)$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Forward pass and loss functions",
+    "ar": "الانتشار الأمامي ودوال الخسارة"
+   },
+   "idea": [
+    {
+     "en": "Think of a factory assembly line. Raw material enters at one end, each station transforms it and hands it on, and a finished product leaves at the other end. That trip is the forward pass (forward propagation). At the end an inspector compares the product with the order and gives a single number: how far off it is. That number is the loss. Training is the process of making that number small.",
+     "ar": "فكّر في خط تجميع في مصنع. تدخل المادة الخام من طرف، وكل محطة تحوّلها وتمررها، ويخرج المنتج النهائي من الطرف الآخر. هذه الرحلة هي الانتشار الأمامي (Forward pass). وفي النهاية يقارن مفتش المنتج بالطلب ويعطي رقماً واحداً: كم ابتعد عنه. هذا الرقم هو الخسارة (Loss). والتدريب هو جعل هذا الرقم صغيراً."
+    },
+    {
+     "en": "In the network, stations are layers, the product is the prediction $\\hat y$ (read: y-hat), the order is the true label $y$, and the inspector is the loss function. The picture stops being accurate because a real inspector only judges; here the loss number is also used to send corrections back down the line (backpropagation, the next topic). Also, the loss must be a smooth number so that small changes in weights give small changes in loss.",
+     "ar": "في الشبكة: المحطات هي الطبقات، والمنتج هو التنبؤ $\\hat y$ (يُقرأ واي-هات)، والطلب هو التسمية الحقيقية $y$، والمفتش هو دالة الخسارة (Loss function). وتخرج الصورة عن الدقة لأن المفتش الحقيقي يحكم فقط، أما هنا فيُستعمل رقم الخسارة أيضاً لإرسال التصحيحات عائدة على الخط (الانتشار الخلفي Backpropagation وهو الموضوع التالي). كما يجب أن تكون الخسارة رقماً سلساً بحيث يعطي تغيير صغير في الأوزان تغييراً صغيراً في الخسارة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Forward pass, layer by layer: $\\mathbf{z}^{[l]} = W^{[l]}\\mathbf{a}^{[l-1]} + \\mathbf{b}^{[l]}$, $\\mathbf{a}^{[l]} = f(\\mathbf{z}^{[l]})$, starting with $\\mathbf{a}^{[0]}=\\mathbf{x}$. Always write the shape of each result to catch mistakes: $W^{[l]}$ is (neurons in layer $l$) by (neurons in layer $l-1$). Keep every $\\mathbf{z}$ and $\\mathbf{a}$ you compute, because backpropagation reuses them.",
+     "ar": "الانتشار الأمامي طبقة بعد طبقة: $\\mathbf{z}^{[l]} = W^{[l]}\\mathbf{a}^{[l-1]} + \\mathbf{b}^{[l]}$ و$\\mathbf{a}^{[l]} = f(\\mathbf{z}^{[l]})$ بدءاً من $\\mathbf{a}^{[0]}=\\mathbf{x}$. اكتب دائماً شكل كل ناتج لتكتشف الأخطاء: $W^{[l]}$ أبعادها (عصبونات الطبقة $l$) × (عصبونات الطبقة $l-1$). واحتفظ بكل $\\mathbf{z}$ و$\\mathbf{a}$ تحسبها لأن الانتشار الخلفي يعيد استعمالها."
+    },
+    {
+     "en": "Regression loss: mean squared error $\\mathrm{MSE}=\\frac{1}{N}\\sum (y_i-\\hat y_i)^2$. It punishes big errors heavily. Binary cross-entropy for one example: $L=-[y\\ln\\hat y+(1-y)\\ln(1-\\hat y)]$; with $y=1$ this is $-\\ln\\hat y$. Multi-class cross-entropy with softmax: $L=-\\ln p_c$, where $p_c$ is the probability given to the true class $c$. Cross-entropy is huge when the model is confident and wrong, and near 0 when it is confident and right.",
+     "ar": "خسارة الانحدار: متوسط مربعات الخطأ $\\mathrm{MSE}=\\frac{1}{N}\\sum (y_i-\\hat y_i)^2$ وهي تعاقب الأخطاء الكبيرة بشدة. والإنتروبيا المتقاطعة الثنائية (Binary cross-entropy) لمثال واحد: $L=-[y\\ln\\hat y+(1-y)\\ln(1-\\hat y)]$ وعندما $y=1$ تصبح $-\\ln\\hat y$. والإنتروبيا المتقاطعة متعددة الفئات مع السوفتماكس: $L=-\\ln p_c$ حيث $p_c$ احتمال الفئة الصحيحة $c$. وهي ضخمة حين يكون النموذج واثقاً ومخطئاً، وقريبة من 0 حين يكون واثقاً ومصيباً."
+    },
+    {
+     "en": "Useful fact: for softmax followed by cross-entropy, the gradient of the loss with respect to the logits is simply $\\mathbf{p}-\\mathbf{y}$ (probabilities minus the one-hot label). Frameworks combine the two for numerical stability, so in PyTorch you give raw logits to the cross-entropy loss and do not apply softmax yourself. Rule of choice: MSE for numbers, cross-entropy for classes. The loss over a data set is the average of per-example losses.",
+     "ar": "حقيقة مفيدة: عند السوفتماكس متبوعاً بالإنتروبيا المتقاطعة يكون تدرج الخسارة بالنسبة للدرجات الخام ببساطة $\\mathbf{p}-\\mathbf{y}$ (الاحتمالات ناقص التسمية أحادية الترميز One-hot). وتدمج المكتبات الاثنين لثبات الحساب، ففي PyTorch تعطي دالة الخسارة الدرجات الخام ولا تطبّق السوفتماكس بنفسك. قاعدة الاختيار: MSE للأرقام، والإنتروبيا المتقاطعة للفئات. وخسارة مجموعة البيانات هي متوسط خسائر الأمثلة."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can push an input through a small network by hand and measure how wrong the result is with the correct loss for the task.",
+     "ar": "تستطيع تمرير مدخل عبر شبكة صغيرة يدوياً وقياس خطأ النتيجة بدالة الخسارة الصحيحة للمهمة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Network 2-2-1, all sigmoid. $x=(1,2)$. Hidden weights $W_1=\\begin{pmatrix}0.1&0.3\\\\0.2&-0.1\\end{pmatrix}$, $b_1=(0,0.1)$. Output weights $W_2=(0.4,-0.2)$, $b_2=0.1$. Compute $\\hat y$.",
+      "ar": "شبكة 2-2-1 كلها سيغمويد. $x=(1,2)$. أوزان المخفية $W_1=\\begin{pmatrix}0.1&0.3\\\\0.2&-0.1\\end{pmatrix}$ و$b_1=(0,0.1)$. وأوزان المخرج $W_2=(0.4,-0.2)$ و$b_2=0.1$. احسب $\\hat y$."
+     },
+     "steps": [
+      {
+       "en": "$z_1 = W_1x+b_1$: first $0.1(1)+0.3(2)+0=0.7$; second $0.2(1)-0.1(2)+0.1=0.1$.",
+       "ar": "$z_1 = W_1x+b_1$: الأول $0.1(1)+0.3(2)+0=0.7$؛ والثاني $0.2(1)-0.1(2)+0.1=0.1$."
+      },
+      {
+       "en": "$h=\\sigma(z_1)=(\\sigma(0.7),\\sigma(0.1))=(0.6682,0.5250)$.",
+       "ar": "الحساب: $h=\\sigma(z_1)=(\\sigma(0.7),\\sigma(0.1))=(0.6682,0.5250)$."
+      },
+      {
+       "en": "$z_2 = 0.4(0.6682)-0.2(0.5250)+0.1 = 0.2673-0.1050+0.1=0.2623$.",
+       "ar": "الحساب: $z_2 = 0.4(0.6682)-0.2(0.5250)+0.1 = 0.2673-0.1050+0.1=0.2623$."
+      },
+      {
+       "en": "$\\hat y=\\sigma(0.2623)=0.5652$.",
+       "ar": "الحساب: $\\hat y=\\sigma(0.2623)=0.5652$."
+      }
+     ],
+     "ans": {
+      "en": "$\\hat y\\approx0.5652$ (we reuse this network in the next topic).",
+      "ar": "$\\hat y\\approx0.5652$ (سنعيد استعمال هذه الشبكة في الموضوع التالي)."
+     }
+    },
+    {
+     "q": {
+      "en": "True values $y=(3,5,2)$, predictions $\\hat y=(2.5,5.5,4)$. Find the MSE. Then the binary cross-entropy for $y=1$ when $\\hat y=0.8$ and when $\\hat y=0.1$.",
+      "ar": "القيم الحقيقية $y=(3,5,2)$ والتنبؤات $\\hat y=(2.5,5.5,4)$. أوجد MSE. ثم الإنتروبيا المتقاطعة الثنائية عندما $y=1$ و$\\hat y=0.8$ وعندما $\\hat y=0.1$."
+     },
+     "steps": [
+      {
+       "en": "Errors: $0.5,\\,-0.5,\\,-2$. Squares: $0.25,\\,0.25,\\,4$.",
+       "ar": "الأخطاء: $0.5$ و$-0.5$ و$-2$. مربعاتها: $0.25$ و$0.25$ و$4$."
+      },
+      {
+       "en": "MSE $=(0.25+0.25+4)/3=4.5/3=1.5$.",
+       "ar": "الحساب: MSE $=(0.25+0.25+4)/3=4.5/3=1.5$."
+      },
+      {
+       "en": "$\\hat y=0.8$: $L=-\\ln0.8=0.2231$.",
+       "ar": "عند $\\hat y=0.8$: $L=-\\ln0.8=0.2231$."
+      },
+      {
+       "en": "$\\hat y=0.1$: $L=-\\ln0.1=2.3026$. Same label, confident and wrong costs about ten times more.",
+       "ar": "عند $\\hat y=0.1$: $L=-\\ln0.1=2.3026$. التسمية نفسها، والخطأ الواثق يكلف نحو عشرة أضعاف."
+      }
+     ],
+     "ans": {
+      "en": "MSE $=1.5$; cross-entropy 0.2231 and 2.3026.",
+      "ar": "MSE $=1.5$؛ والإنتروبيا المتقاطعة 0.2231 و2.3026."
+     }
+    },
+    {
+     "q": {
+      "en": "Logits $(2,1,0)$ and the true class is class 0. Find the cross-entropy loss and the gradient with respect to the logits.",
+      "ar": "الدرجات الخام $(2,1,0)$ والفئة الصحيحة هي الفئة 0. أوجد خسارة الإنتروبيا المتقاطعة وتدرجها بالنسبة للدرجات."
+     },
+     "steps": [
+      {
+       "en": "Softmax gives $p=(0.6652,0.2447,0.0900)$.",
+       "ar": "السوفتماكس يعطي $p=(0.6652,0.2447,0.0900)$."
+      },
+      {
+       "en": "$L=-\\ln0.6652=0.4077$.",
+       "ar": "الحساب: $L=-\\ln0.6652=0.4077$."
+      },
+      {
+       "en": "One-hot label $y=(1,0,0)$.",
+       "ar": "التسمية أحادية الترميز $y=(1,0,0)$."
+      },
+      {
+       "en": "Gradient $p-y=(0.6652-1,\\,0.2447,\\,0.0900)=(-0.3348,\\,0.2447,\\,0.0900)$. It pushes the true logit up and the others down.",
+       "ar": "التدرج $p-y=(0.6652-1,\\,0.2447,\\,0.0900)=(-0.3348,\\,0.2447,\\,0.0900)$. وهو يرفع الدرجة الصحيحة ويخفض غيرها."
+      }
+     ],
+     "ans": {
+      "en": "$L\\approx0.4077$; gradient $(-0.3348,0.2447,0.0900)$.",
+      "ar": "$L\\approx0.4077$؛ والتدرج $(-0.3348,0.2447,0.0900)$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using MSE with a softmax classifier because 'error is error'.",
+      "ar": "استعمال MSE مع مصنّف سوفتماكس لأن «الخطأ هو الخطأ»."
+     },
+     "cause": {
+      "en": "MSE is the loss students meet first, so they use it everywhere.",
+      "ar": "MSE أول خسارة يلقاها الطالب فيستعملها في كل مكان."
+     },
+     "right": {
+      "en": "For probabilities use cross-entropy: it gives strong gradients when the model is confidently wrong, whereas MSE gives weak ones.",
+      "ar": "للاحتمالات استعمل الإنتروبيا المتقاطعة: فهي تعطي تدرجات قوية حين يخطئ النموذج بثقة، بينما يعطي MSE تدرجات ضعيفة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Applying softmax and then a cross-entropy loss that already includes softmax.",
+      "ar": "تطبيق السوفتماكس ثم دالة إنتروبيا متقاطعة تتضمن السوفتماكس أصلاً."
+     },
+     "cause": {
+      "en": "The formula is written in two steps, so students code two steps.",
+      "ar": "الصيغة مكتوبة على خطوتين فيبرمجها الطالب على خطوتين."
+     },
+     "right": {
+      "en": "In PyTorch, CrossEntropyLoss takes raw logits. Apply softmax only when you want to display probabilities.",
+      "ar": "في PyTorch تأخذ CrossEntropyLoss الدرجات الخام. طبّق السوفتماكس فقط حين تريد عرض الاحتمالات."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting the order of matrix shapes, writing $\\mathbf{x}W$ in one place and $W\\mathbf{x}$ in another.",
+      "ar": "خلط ترتيب أبعاد المصفوفات بكتابة $\\mathbf{x}W$ في موضع و$W\\mathbf{x}$ في آخر."
+     },
+     "cause": {
+      "en": "Books differ: some store inputs as rows, others as columns.",
+      "ar": "الكتب تختلف: بعضها يخزن المدخلات صفوفاً وبعضها أعمدة."
+     },
+     "right": {
+      "en": "Pick one convention and check shapes. With $W$ as (out x in) use $W\\mathbf{x}$; the inner sizes must match.",
+      "ar": "اختر اصطلاحاً واحداً وتحقق من الأبعاد. مع $W$ بأبعاد (خارج × داخل) استعمل $W\\mathbf{x}$ ويجب أن تتطابق الأبعاد الداخلية."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Backpropagation by hand",
+    "ar": "الانتشار الخلفي بالحل اليدوي"
+   },
+   "idea": [
+    {
+     "en": "Imagine a relay of workers passing a bucket of paint and the final colour is wrong. The manager at the end says: too dark by this much. The last worker asks: how much of that was my fault? Then he tells the worker before him how much of the blame is theirs, and so on back to the start. Everybody then adjusts a little in proportion to their blame. That is backpropagation (backprop): it passes the blame backwards, layer by layer.",
+     "ar": "تخيّل عمالاً يتناقلون دلو طلاء والنتيجة النهائية لونها خطأ. يقول المدير في النهاية: داكن بمقدار كذا. يسأل آخر عامل: كم من هذا خطئي أنا؟ ثم يخبر العامل الذي قبله بنصيبه من اللوم، وهكذا حتى البداية. ثم يعدّل كل واحد قليلاً بنسبة لومه. هذا هو الانتشار الخلفي (Backpropagation): يمرر اللوم إلى الخلف طبقة بعد طبقة."
+    },
+    {
+     "en": "The blame is a derivative: $\\partial L/\\partial w$ says how much the loss changes if weight $w$ changes by a tiny amount. Passing blame back is exactly the chain rule of calculus: if $L$ depends on $a$, and $a$ depends on $w$, then $\\partial L/\\partial w = (\\partial L/\\partial a)(\\partial a/\\partial w)$. The picture stops being accurate because real blame is never negative, while a gradient can be negative or positive; its sign tells which direction to move the weight.",
+     "ar": "اللوم هنا مشتقة: $\\partial L/\\partial w$ تبيّن كم تتغير الخسارة إذا تغير الوزن $w$ تغيراً ضئيلاً. وتمرير اللوم إلى الخلف هو قاعدة السلسلة (Chain rule) في التفاضل: إذا كانت $L$ تعتمد على $a$ وكانت $a$ تعتمد على $w$ فإن $\\partial L/\\partial w = (\\partial L/\\partial a)(\\partial a/\\partial w)$. وتخرج الصورة عن الدقة لأن اللوم الحقيقي لا يكون سالباً، أما التدرج (Gradient) فقد يكون سالباً أو موجباً، وإشارته تدلّ على الاتجاه الذي نحرك فيه الوزن."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Gradient descent in two lines: compute the gradient $\\nabla_w L$ (the direction in which the loss rises fastest); step the opposite way: $w \\leftarrow w - \\eta\\,\\partial L/\\partial w$, where $\\eta$ is the learning rate. Repeat. Backprop is only the method that computes all the $\\partial L/\\partial w$ cheaply, in one backward sweep that costs about the same as one forward pass.",
+     "ar": "نزول التدرج (Gradient descent) في سطرين: احسب التدرج $\\nabla_w L$ (الاتجاه الذي ترتفع فيه الخسارة أسرع ما يمكن)؛ ثم تحرك عكسه: $w \\leftarrow w - \\eta\\,\\partial L/\\partial w$ حيث $\\eta$ معدل التعلم (Learning rate). كرر. والانتشار الخلفي مجرد طريقة لحساب كل $\\partial L/\\partial w$ بتكلفة قليلة في مسح خلفي واحد يكلف نحو ما يكلفه انتشار أمامي واحد."
+    },
+    {
+     "en": "Recipe for a 2-layer network with sigmoid units and $L=\\tfrac12(\\hat y-y)^2$. (1) Forward pass, keep $h$ and $\\hat y$. (2) Output error: $\\delta_2=(\\hat y-y)\\,\\hat y(1-\\hat y)$. (3) Output weights: $\\partial L/\\partial W_2=\\delta_2\\,h$, and $\\partial L/\\partial b_2=\\delta_2$. (4) Send the error back: $\\partial L/\\partial h=\\delta_2\\,W_2$. (5) Hidden error: $\\delta_1=(\\partial L/\\partial h)\\odot h(1-h)$, where $\\odot$ is element-wise multiplication. (6) Hidden weights: $\\partial L/\\partial W_1=\\delta_1\\,x^{T}$ and $\\partial L/\\partial b_1=\\delta_1$. (7) Update every parameter by $-\\eta\\times$ its gradient.",
+     "ar": "وصفة لشبكة من طبقتين بوحدات سيغمويد و$L=\\tfrac12(\\hat y-y)^2$. (1) انتشار أمامي واحتفظ بـ $h$ و$\\hat y$. (2) خطأ المخرج: $\\delta_2=(\\hat y-y)\\,\\hat y(1-\\hat y)$. (3) أوزان المخرج: $\\partial L/\\partial W_2=\\delta_2\\,h$ و$\\partial L/\\partial b_2=\\delta_2$. (4) أرسل الخطأ إلى الخلف: $\\partial L/\\partial h=\\delta_2\\,W_2$. (5) خطأ المخفية: $\\delta_1=(\\partial L/\\partial h)\\odot h(1-h)$ حيث $\\odot$ ضرب عنصراً بعنصر. (6) أوزان المخفية: $\\partial L/\\partial W_1=\\delta_1\\,x^{T}$ و$\\partial L/\\partial b_1=\\delta_1$. (7) حدّث كل معامل بمقدار $-\\eta\\times$ تدرجه."
+    },
+    {
+     "en": "Always verify with the gradient check: nudge one weight by $\\pm\\varepsilon$ (say $10^{-6}$), recompute the loss, and compare $(L_+-L_-)/(2\\varepsilon)$ with your backprop value. They should agree to several digits. In frameworks this is automatic (autograd builds the computation graph in the forward pass and walks it backwards), but you must be able to do it by hand for a small network in the exam. Training loop: forward, loss, backward, update, repeat over mini-batches.",
+     "ar": "تحقّق دائماً بفحص التدرج: حرّك وزناً واحداً بمقدار $\\pm\\varepsilon$ (مثلاً $10^{-6}$) وأعد حساب الخسارة وقارن $(L_+-L_-)/(2\\varepsilon)$ بقيمة الانتشار الخلفي. يجب أن تتطابقا في عدة منازل. وفي المكتبات يحدث هذا آلياً (يبني autograd رسم الحساب أثناء الانتشار الأمامي ثم يمشي فيه عكسياً)، لكن عليك أن تحسبه يدوياً لشبكة صغيرة في الامتحان. حلقة التدريب: انتشار أمامي ثم خسارة ثم انتشار خلفي ثم تحديث، وتكرار على دفعات صغيرة (Mini-batches)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can compute every gradient of a small network by the chain rule, check it numerically, and apply one learning step.",
+     "ar": "تستطيع حساب كل تدرجات شبكة صغيرة بقاعدة السلسلة والتحقق منها عددياً وتطبيق خطوة تعلّم واحدة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Use the network from the last topic ($x=(1,2)$, $y=1$, forward values $h=(0.6682,0.5250)$, $\\hat y=0.5652$). Find the loss $L=\\tfrac12(\\hat y-y)^2$ and all the gradients.",
+      "ar": "استعمل شبكة الموضوع السابق ($x=(1,2)$ و$y=1$ وقيم الانتشار الأمامي $h=(0.6682,0.5250)$ و$\\hat y=0.5652$). أوجد الخسارة $L=\\tfrac12(\\hat y-y)^2$ وكل التدرجات."
+     },
+     "steps": [
+      {
+       "en": "$L=\\tfrac12(0.5652-1)^2=\\tfrac12(0.1891)=0.0945$.",
+       "ar": "الحساب: $L=\\tfrac12(0.5652-1)^2=\\tfrac12(0.1891)=0.0945$."
+      },
+      {
+       "en": "$\\delta_2=(-0.4348)(0.5652)(0.4348)=-0.1069$. So $\\partial L/\\partial W_2=-0.1069\\times(0.6682,0.5250)=(-0.0714,-0.0561)$ and $\\partial L/\\partial b_2=-0.1069$.",
+       "ar": "$\\delta_2=(-0.4348)(0.5652)(0.4348)=-0.1069$. إذن $\\partial L/\\partial W_2=-0.1069\\times(0.6682,0.5250)=(-0.0714,-0.0561)$ و$\\partial L/\\partial b_2=-0.1069$."
+      },
+      {
+       "en": "$\\partial L/\\partial h=-0.1069\\times(0.4,-0.2)=(-0.0427,0.0214)$. Multiply by $h(1-h)=(0.2217,0.2494)$: $\\delta_1=(-0.00947,0.00534)$.",
+       "ar": "$\\partial L/\\partial h=-0.1069\\times(0.4,-0.2)=(-0.0427,0.0214)$. نضرب في $h(1-h)=(0.2217,0.2494)$ فيكون $\\delta_1=(-0.00947,0.00534)$."
+      },
+      {
+       "en": "$\\partial L/\\partial W_1=\\delta_1x^T=\\begin{pmatrix}-0.0095&-0.0190\\\\0.0053&0.0107\\end{pmatrix}$ and $\\partial L/\\partial b_1=\\delta_1$. Gradient check on $W_1[1,1]$: the numerical value is $-0.009476$, matching $-0.0095$.",
+       "ar": "$\\partial L/\\partial W_1=\\delta_1x^T=\\begin{pmatrix}-0.0095&-0.0190\\\\0.0053&0.0107\\end{pmatrix}$ و$\\partial L/\\partial b_1=\\delta_1$. فحص التدرج على $W_1[1,1]$: القيمة العددية $-0.009476$ وتطابق $-0.0095$."
+      }
+     ],
+     "ans": {
+      "en": "$L=0.0945$; $\\partial L/\\partial W_2=(-0.0714,-0.0561)$; $\\delta_1=(-0.0095,0.0053)$.",
+      "ar": "$L=0.0945$؛ و$\\partial L/\\partial W_2=(-0.0714,-0.0561)$؛ و$\\delta_1=(-0.0095,0.0053)$."
+     }
+    },
+    {
+     "q": {
+      "en": "Apply one gradient step with $\\eta=0.5$ to the network above and show the loss goes down.",
+      "ar": "طبّق خطوة تدرج واحدة بـ $\\eta=0.5$ على الشبكة أعلاه وبيّن أن الخسارة تنقص."
+     },
+     "steps": [
+      {
+       "en": "$W_2\\leftarrow(0.4,-0.2)-0.5(-0.0714,-0.0561)=(0.4357,-0.1720)$; $b_2\\leftarrow0.1+0.0534=0.1534$.",
+       "ar": "$W_2\\leftarrow(0.4,-0.2)-0.5(-0.0714,-0.0561)=(0.4357,-0.1720)$؛ و$b_2\\leftarrow0.1+0.0534=0.1534$."
+      },
+      {
+       "en": "$W_1\\leftarrow\\begin{pmatrix}0.1047&0.3095\\\\0.1973&-0.1053\\end{pmatrix}$, $b_1\\leftarrow(0.0047,0.0973)$.",
+       "ar": "$W_1\\leftarrow\\begin{pmatrix}0.1047&0.3095\\\\0.1973&-0.1053\\end{pmatrix}$ و$b_1\\leftarrow(0.0047,0.0973)$."
+      },
+      {
+       "en": "New forward pass gives $\\hat y=0.5885$.",
+       "ar": "الانتشار الأمامي الجديد يعطي $\\hat y=0.5885$."
+      },
+      {
+       "en": "New loss $=\\tfrac12(0.5885-1)^2=0.0847$, lower than 0.0945.",
+       "ar": "الخسارة الجديدة $=\\tfrac12(0.5885-1)^2=0.0847$ وهي أقل من 0.0945."
+      }
+     ],
+     "ans": {
+      "en": "Loss falls from 0.0945 to 0.0847; $\\hat y$ moves from 0.5652 to 0.5885, closer to 1.",
+      "ar": "تنخفض الخسارة من 0.0945 إلى 0.0847، ويتحرك $\\hat y$ من 0.5652 إلى 0.5885 أقرب إلى 1."
+     }
+    },
+    {
+     "q": {
+      "en": "Single neuron, $x=2$, $w=0.5$, $b=0$, sigmoid, target $y=1$, loss $L=\\tfrac12(a-y)^2$. Find $\\partial L/\\partial w$ by the chain rule.",
+      "ar": "عصبون واحد $x=2$ و$w=0.5$ و$b=0$ بسيغمويد، الهدف $y=1$، والخسارة $L=\\tfrac12(a-y)^2$. أوجد $\\partial L/\\partial w$ بقاعدة السلسلة."
+     },
+     "steps": [
+      {
+       "en": "$z=wx+b=1$, $a=\\sigma(1)=0.7311$.",
+       "ar": "$z=wx+b=1$ و$a=\\sigma(1)=0.7311$."
+      },
+      {
+       "en": "$\\partial L/\\partial a=a-y=-0.2689$.",
+       "ar": "الحساب: $\\partial L/\\partial a=a-y=-0.2689$."
+      },
+      {
+       "en": "$\\partial a/\\partial z=a(1-a)=0.1966$; $\\partial z/\\partial w=x=2$.",
+       "ar": "$\\partial a/\\partial z=a(1-a)=0.1966$ و$\\partial z/\\partial w=x=2$."
+      },
+      {
+       "en": "Product: $-0.2689\\times0.1966\\times2=-0.1057$. Negative gradient: raising $w$ lowers the loss.",
+       "ar": "الجداء: $-0.2689\\times0.1966\\times2=-0.1057$. التدرج سالب: رفع $w$ يخفض الخسارة."
+      }
+     ],
+     "ans": {
+      "en": "$\\partial L/\\partial w\\approx-0.1057$.",
+      "ar": "الجواب: $\\partial L/\\partial w\\approx-0.1057$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the new weights while still computing the backward pass of other layers (updating $W_2$ before computing $\\partial L/\\partial h$).",
+      "ar": "استعمال الأوزان الجديدة أثناء إكمال المسح الخلفي (تحديث $W_2$ قبل حساب $\\partial L/\\partial h$)."
+     },
+     "cause": {
+      "en": "The update looks like the end of each line of working, so students apply it immediately.",
+      "ar": "يبدو التحديث نهاية كل سطر في الحل فيطبّقه الطالب فوراً."
+     },
+     "right": {
+      "en": "Compute all gradients with the old weights first. Update every parameter only after the backward pass is complete.",
+      "ar": "احسب كل التدرجات بالأوزان القديمة أولاً. ثم حدّث كل المعاملات بعد اكتمال المسح الخلفي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting the derivative of the activation, so $\\delta_1=\\partial L/\\partial h$ directly.",
+      "ar": "نسيان مشتقة دالة التنشيط فيصير $\\delta_1=\\partial L/\\partial h$ مباشرة."
+     },
+     "cause": {
+      "en": "The chain has several links and one is easy to skip.",
+      "ar": "السلسلة فيها حلقات كثيرة وسهل أن تسقط إحداها."
+     },
+     "right": {
+      "en": "Every layer contributes one factor $f'(z)$. For sigmoid it is $a(1-a)$; skipping it gives wrong gradients. The gradient check catches this.",
+      "ar": "كل طبقة تسهم بعامل $f'(z)$. وللسيغمويد هو $a(1-a)$، وإهماله يعطي تدرجات خاطئة. وفحص التدرج يكشف ذلك."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Adding the learning rate into the gradient, or moving along $+\\partial L/\\partial w$.",
+      "ar": "إدخال معدل التعلم في التدرج أو التحرك في اتجاه $+\\partial L/\\partial w$."
+     },
+     "cause": {
+      "en": "The gradient is the direction of increase, which students forget.",
+      "ar": "التدرج هو اتجاه الزيادة وينساه الطلاب."
+     },
+     "right": {
+      "en": "Descent means subtract: $w\\leftarrow w-\\eta\\,\\partial L/\\partial w$. A negative gradient therefore increases $w$.",
+      "ar": "النزول يعني الطرح: $w\\leftarrow w-\\eta\\,\\partial L/\\partial w$. فالتدرج السالب يزيد $w$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Optimisers: SGD, momentum and Adam",
+    "ar": "المحسِّنات: SGD والزخم وآدم"
+   },
+   "idea": [
+    {
+     "en": "You are walking down a foggy hill and want the valley. You feel the slope under your feet and step downhill. That is gradient descent. If you look at only a small handful of the data each time, your slope estimate is rough but cheap: that is stochastic gradient descent (SGD). Now picture a heavy ball instead of a walker: it keeps rolling in the direction it was already going, which smooths the zig-zags. That is momentum. Adam is a ball that also adapts its step size separately for each direction.",
+     "ar": "أنت تمشي في تلة ضبابية وتريد الوادي. تحس بالانحدار تحت قدميك فتخطو نحو الأسفل. هذا هو نزول التدرج. وإذا نظرت في كل مرة إلى حفنة صغيرة فقط من البيانات فإن تقديرك للانحدار خشن لكنه رخيص: هذا هو نزول التدرج العشوائي (Stochastic Gradient Descent - SGD). الآن تخيّل كرة ثقيلة بدل الماشي: تواصل التدحرج في الاتجاه الذي كانت فيه، فتخفف التعرجات. هذا هو الزخم (Momentum). وآدم (Adam) كرة تضبط كذلك طول خطوتها لكل اتجاه على حدة."
+    },
+    {
+     "en": "The mapping is the update rule: step size = learning rate $\\eta$; foggy slope = mini-batch gradient; rolling ball = a running average of past gradients. The picture stops being accurate because the real loss surface has millions of dimensions, with flat plateaus and saddle points (flat in some directions, curved in others) more often than true bad valleys, so the goal is a good valley, not necessarily the global best.",
+     "ar": "الربط هو قاعدة التحديث: طول الخطوة = معدل التعلم $\\eta$؛ والانحدار الضبابي = تدرج الدفعة الصغيرة؛ والكرة المتدحرجة = متوسط جارٍ للتدرجات السابقة. وتخرج الصورة عن الدقة لأن سطح الخسارة الحقيقي له ملايين الأبعاد، وفيه هضاب مسطحة ونقاط سرج (مسطحة في اتجاهات ومنحنية في أخرى) أكثر مما فيه أودية سيئة حقيقية، فالهدف وادٍ جيد لا بالضرورة الأفضل على الإطلاق."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Batches: full-batch uses all $N$ examples per step; SGD uses 1; mini-batch uses $B$ examples (commonly 32 to 256). One epoch = one pass over the data = $\\lceil N/B\\rceil$ iterations. Plain update: $w\\leftarrow w-\\eta g$. Momentum (the PyTorch form): $v\\leftarrow\\mu v+g$, then $w\\leftarrow w-\\eta v$, with $\\mu$ around 0.9. A too-large $\\eta$ makes the loss bounce or explode; a too-small one makes training crawl. The learning rate is the most important hyperparameter, and schedules usually lower it as training goes on.",
+     "ar": "الدفعات (Batches): الدفعة الكاملة تستعمل كل الأمثلة الـ $N$ في الخطوة؛ وSGD يستعمل مثالاً واحداً؛ والدفعة الصغيرة تستعمل $B$ مثالاً (عادة 32 إلى 256). الحقبة (Epoch) = مرور واحد على البيانات = $\\lceil N/B\\rceil$ تكراراً. التحديث البسيط: $w\\leftarrow w-\\eta g$. والزخم (بصيغة PyTorch): $v\\leftarrow\\mu v+g$ ثم $w\\leftarrow w-\\eta v$ مع $\\mu$ نحو 0.9. معدل التعلم الكبير جداً يجعل الخسارة تقفز أو تنفجر، والصغير جداً يجعل التدريب بطيئاً. ومعدل التعلم أهم معامل فائق (Hyperparameter)، وتخفضه الجداول عادة مع تقدم التدريب."
+    },
+    {
+     "en": "Adam keeps two running averages of the gradient $g$: $m\\leftarrow\\beta_1m+(1-\\beta_1)g$ (the direction, like momentum) and $v\\leftarrow\\beta_2v+(1-\\beta_2)g^2$ (the typical size). Both start at 0, so they are corrected: $\\hat m=m/(1-\\beta_1^t)$ and $\\hat v=v/(1-\\beta_2^t)$. The step is $w\\leftarrow w-\\eta\\,\\hat m/(\\sqrt{\\hat v}+\\epsilon)$. Defaults: $\\beta_1=0.9$, $\\beta_2=0.999$, $\\epsilon=10^{-8}$. Dividing by $\\sqrt{\\hat v}$ gives each weight its own step size, so rarely-updated weights move faster. In practice: Adam is the easy default; SGD with momentum often generalises well when tuned carefully.",
+     "ar": "يحتفظ آدم بمتوسطين جاريين للتدرج $g$: $m\\leftarrow\\beta_1m+(1-\\beta_1)g$ (الاتجاه كالزخم) و$v\\leftarrow\\beta_2v+(1-\\beta_2)g^2$ (الحجم المعتاد). يبدآن من 0 فيُصحَّحان: $\\hat m=m/(1-\\beta_1^t)$ و$\\hat v=v/(1-\\beta_2^t)$. والخطوة $w\\leftarrow w-\\eta\\,\\hat m/(\\sqrt{\\hat v}+\\epsilon)$. القيم الافتراضية: $\\beta_1=0.9$ و$\\beta_2=0.999$ و$\\epsilon=10^{-8}$. والقسمة على $\\sqrt{\\hat v}$ تعطي كل وزن طول خطوة خاصاً به فتتحرك الأوزان قليلة التحديث أسرع. عملياً: آدم الخيار الافتراضي السهل، أما SGD مع الزخم فكثيراً ما يعمّم جيداً إذا ضُبط بعناية."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can choose batch size and optimiser sensibly, and compute update steps by hand for SGD, momentum and Adam.",
+     "ar": "تستطيع اختيار حجم الدفعة والمحسِّن بحكمة وحساب خطوات التحديث يدوياً لـ SGD والزخم وآدم."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Minimise $f(w)=w^2$ from $w_0=4$ with $\\eta=0.1$. Do two steps of plain gradient descent and two of momentum ($\\mu=0.9$). Gradient is $2w$.",
+      "ar": "صغّر $f(w)=w^2$ بدءاً من $w_0=4$ بمعدل $\\eta=0.1$. نفّذ خطوتين من نزول التدرج البسيط وخطوتين بالزخم ($\\mu=0.9$). التدرج $2w$."
+     },
+     "steps": [
+      {
+       "en": "Plain step 1: $g=8$, $w=4-0.8=3.2$. Step 2: $g=6.4$, $w=3.2-0.64=2.56$.",
+       "ar": "البسيط الخطوة 1: $g=8$ و$w=4-0.8=3.2$. الخطوة 2: $g=6.4$ و$w=3.2-0.64=2.56$."
+      },
+      {
+       "en": "Momentum step 1: $g=8$, $v=0.9(0)+8=8$, $w=4-0.1(8)=3.2$.",
+       "ar": "الزخم الخطوة 1: $g=8$ و$v=0.9(0)+8=8$ و$w=4-0.1(8)=3.2$."
+      },
+      {
+       "en": "Momentum step 2: $g=6.4$, $v=0.9(8)+6.4=13.6$, $w=3.2-0.1(13.6)=1.84$.",
+       "ar": "الزخم الخطوة 2: $g=6.4$ و$v=0.9(8)+6.4=13.6$ و$w=3.2-0.1(13.6)=1.84$."
+      },
+      {
+       "en": "After two steps momentum is at 1.84, plain descent at 2.56: momentum builds speed along a steady slope.",
+       "ar": "بعد خطوتين يصل الزخم إلى 1.84 والبسيط إلى 2.56: الزخم يكتسب سرعة على منحدر ثابت."
+      }
+     ],
+     "ans": {
+      "en": "Plain: 3.2 then 2.56. Momentum: 3.2 then 1.84.",
+      "ar": "البسيط: 3.2 ثم 2.56. الزخم: 3.2 ثم 1.84."
+     }
+    },
+    {
+     "q": {
+      "en": "Do the first Adam step on $f(w)=w^2$ from $w_0=4$ with $\\eta=0.1$, $\\beta_1=0.9$, $\\beta_2=0.999$.",
+      "ar": "نفّذ أول خطوة آدم على $f(w)=w^2$ من $w_0=4$ بمعدل $\\eta=0.1$ و$\\beta_1=0.9$ و$\\beta_2=0.999$."
+     },
+     "steps": [
+      {
+       "en": "$g=2w=8$.",
+       "ar": "الحساب: $g=2w=8$."
+      },
+      {
+       "en": "$m=0.9(0)+0.1(8)=0.8$; $v=0.999(0)+0.001(64)=0.064$.",
+       "ar": "$m=0.9(0)+0.1(8)=0.8$ و$v=0.999(0)+0.001(64)=0.064$."
+      },
+      {
+       "en": "Correction at $t=1$: $\\hat m=0.8/0.1=8$; $\\hat v=0.064/0.001=64$.",
+       "ar": "التصحيح عند $t=1$: $\\hat m=0.8/0.1=8$ و$\\hat v=0.064/0.001=64$."
+      },
+      {
+       "en": "Step: $0.1\\times8/(\\sqrt{64}+10^{-8})=0.1\\times8/8=0.1$. So $w=4-0.1=3.9$. The first Adam step has size about $\\eta$, whatever the gradient size.",
+       "ar": "الخطوة: $0.1\\times8/(\\sqrt{64}+10^{-8})=0.1\\times8/8=0.1$. إذن $w=4-0.1=3.9$. أول خطوة في آدم حجمها نحو $\\eta$ مهما كان حجم التدرج."
+      }
+     ],
+     "ans": {
+      "en": "$w_1=3.9$.",
+      "ar": "الجواب: $w_1=3.9$."
+     }
+    },
+    {
+     "q": {
+      "en": "A data set has $N=1000$ examples and batch size 32. How many iterations per epoch, and how many weight updates in 10 epochs?",
+      "ar": "مجموعة بيانات فيها $N=1000$ مثال وحجم الدفعة 32. كم تكراراً في الحقبة الواحدة وكم تحديثاً للأوزان في 10 حقب؟"
+     },
+     "steps": [
+      {
+       "en": "$1000/32=31.25$.",
+       "ar": "الحساب: $1000/32=31.25$."
+      },
+      {
+       "en": "The last batch is smaller (8 examples), so round up: 32 iterations per epoch.",
+       "ar": "الدفعة الأخيرة أصغر (8 أمثلة) فنقرّب إلى الأعلى: 32 تكراراً في الحقبة."
+      },
+      {
+       "en": "Updates in 10 epochs: $32\\times10=320$.",
+       "ar": "التحديثات في 10 حقب: $32\\times10=320$."
+      },
+      {
+       "en": "If the last small batch were dropped there would be 31 per epoch.",
+       "ar": "ولو أُسقطت الدفعة الأخيرة الصغيرة لكانت 31 في الحقبة."
+      }
+     ],
+     "ans": {
+      "en": "32 iterations per epoch; 320 updates.",
+      "ar": "32 تكراراً في الحقبة؛ و320 تحديثاً."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "An epoch is one weight update.",
+      "ar": "الحقبة هي تحديث واحد للأوزان."
+     },
+     "cause": {
+      "en": "The words epoch, iteration and batch are used loosely in casual talk.",
+      "ar": "الكلمات حقبة وتكرار ودفعة تُستعمل بتساهل في الحديث العابر."
+     },
+     "right": {
+      "en": "An epoch is one full pass over all training data; an iteration is one update on one batch. Iterations per epoch $=\\lceil N/B\\rceil$.",
+      "ar": "الحقبة مرور كامل على كل بيانات التدريب؛ والتكرار تحديث واحد على دفعة واحدة. التكرارات في الحقبة $=\\lceil N/B\\rceil$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Raising the learning rate always speeds up training.",
+      "ar": "رفع معدل التعلم يسرّع التدريب دائماً."
+     },
+     "cause": {
+      "en": "Bigger steps seem faster.",
+      "ar": "الخطوات الأكبر تبدو أسرع."
+     },
+     "right": {
+      "en": "Past a limit the steps overshoot the valley and the loss rises or becomes NaN. If the loss explodes, lower $\\eta$; if it falls very slowly, raise it a little.",
+      "ar": "بعد حدّ معين تتجاوز الخطوات الوادي فترتفع الخسارة أو تصير NaN. إذا انفجرت الخسارة فخفّض $\\eta$، وإذا هبطت ببطء شديد فارفعه قليلاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Thinking Adam needs no learning rate tuning at all.",
+      "ar": "ظن أن آدم لا يحتاج ضبط معدل التعلم إطلاقاً."
+     },
+     "cause": {
+      "en": "The word 'adaptive' sounds like automatic.",
+      "ar": "كلمة «تكيّفي» توحي بأنه آلي."
+     },
+     "right": {
+      "en": "Adam adapts the step per weight, but $\\eta$ still sets the overall scale (a common start is 0.001) and still matters.",
+      "ar": "آدم يكيّف الخطوة لكل وزن لكن $\\eta$ ما زال يحدد المقياس العام (بداية شائعة 0.001) وما زال مهماً."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Initialisation and vanishing or exploding gradients",
+    "ar": "التهيئة وتلاشي التدرجات أو انفجارها"
+   },
+   "idea": [
+    {
+     "en": "Whisper a message down a line of 20 people. If each person repeats only half the volume, the last person hears nothing: the signal vanishes. If each person shouts at double volume, the last person is deafened: the signal explodes. Backpropagation sends a message (the gradient) backwards through many layers, and at every layer it is multiplied by a number. Many numbers below 1 multiplied together shrink to zero; many above 1 grow without limit.",
+     "ar": "اهمس برسالة في صف من 20 شخصاً. إذا كرر كل واحد نصف الصوت فقط فلن يسمع الأخير شيئاً: الإشارة تتلاشى. وإذا صاح كل واحد بضعف الصوت فسيصم الأخير: الإشارة تنفجر. الانتشار الخلفي يرسل رسالة (التدرج) إلى الخلف عبر طبقات كثيرة، وفي كل طبقة تُضرب برقم. أرقام كثيرة أقل من 1 حين تُضرب معاً تتقلص إلى الصفر، وأرقام كثيرة أكبر من 1 تنمو بلا حدّ."
+    },
+    {
+     "en": "The multiplying numbers are weights and activation derivatives. Early layers then learn very slowly (vanishing gradient) or wildly (exploding gradient). The picture stops being accurate because the damage is not only from depth: it depends on the choice of activation and on how big the starting weights were, and both are under our control.",
+     "ar": "الأرقام التي تُضرب هي الأوزان ومشتقات التنشيط. فتتعلم الطبقات الأولى ببطء شديد (تلاشي التدرج Vanishing gradient) أو بجموح (انفجار التدرج Exploding gradient). وتخرج الصورة عن الدقة لأن الضرر لا يأتي من العمق وحده: فهو يعتمد على اختيار دالة التنشيط وعلى حجم الأوزان الابتدائية، وكلاهما في أيدينا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Why sigmoid is risky: its derivative is at most 0.25. Through $L$ layers the activation factor alone is at most $0.25^L$; for 10 layers $0.25^{10}=9.5\\times10^{-7}$. Tanh has derivative up to 1 but is below 1 away from zero. ReLU has derivative exactly 1 for positive inputs, which is a main reason it replaced sigmoid in hidden layers. For weights of typical size $r$, the weight factor is about $r^L$: $1.5^{10}=57.7$ explodes, $0.5^{10}=0.00098$ vanishes.",
+     "ar": "لماذا السيغمويد خطر: مشتقته لا تتجاوز 0.25. عبر $L$ طبقة يكون عامل التنشيط وحده أقل من $0.25^L$؛ ففي 10 طبقات $0.25^{10}=9.5\\times10^{-7}$. و tanh مشتقتها حتى 1 لكنها دون 1 بعيداً عن الصفر. أما ReLU فمشتقتها 1 تماماً للمدخلات الموجبة، وهذا سبب رئيسي لحلولها محل السيغمويد في الطبقات المخفية. وللأوزان ذات الحجم المعتاد $r$ يكون عامل الأوزان نحو $r^L$: فـ $1.5^{10}=57.7$ ينفجر و$0.5^{10}=0.00098$ يتلاشى."
+    },
+    {
+     "en": "Initialisation rules. Never start all weights at 0 (or all equal): every neuron in a layer then computes the same thing and receives the same gradient, so they stay identical forever (the symmetry problem). Use small random numbers whose spread depends on the layer size. Xavier/Glorot (for tanh and sigmoid): $\\mathrm{Var}(w)=2/(n_{in}+n_{out})$. He (for ReLU): $\\mathrm{Var}(w)=2/n_{in}$. Biases can start at 0. The aim is that the signal's variance stays about the same from layer to layer.",
+     "ar": "قواعد التهيئة (Initialisation). لا تبدأ أبداً بكل الأوزان صفراً (أو متساوية): فكل عصبون في الطبقة يحسب الشيء نفسه ويتلقى التدرج نفسه فيبقون متطابقين إلى الأبد (مشكلة التماثل Symmetry). استعمل أعداداً عشوائية صغيرة يعتمد انتشارها على حجم الطبقة. زافيير/غلورو (لـ tanh والسيغمويد): $\\mathrm{Var}(w)=2/(n_{in}+n_{out})$. وطريقة كايمينغ هي (He) لـ ReLU: $\\mathrm{Var}(w)=2/n_{in}$. ويمكن أن تبدأ الانحيازات من 0. والهدف أن يبقى تباين الإشارة نحو نفسه من طبقة إلى أخرى."
+    },
+    {
+     "en": "Remedies. Right activation (ReLU, Leaky ReLU, GELU) and He/Xavier initialisation; batch normalisation (next topic) to keep values well scaled; skip connections as in ResNet, whose gradient has a direct path because $d(x+F(x))/dx=1+F'(x)$; gradient clipping for exploding gradients: if the gradient norm exceeds a threshold $c$, rescale it to norm $c$; for recurrent networks, gated cells such as LSTM. A ReLU neuron whose input is always negative outputs 0 and has gradient 0 forever: a dead ReLU, usually caused by a too-large learning rate.",
+     "ar": "العلاجات. دالة تنشيط مناسبة (ReLU أو Leaky ReLU أو GELU) وتهيئة He/Xavier؛ والتطبيع الدفعي (Batch normalisation، في الموضوع التالي) لإبقاء القيم مضبوطة المقياس؛ والوصلات التجاوزية (Skip connections) كما في ResNet فتدرجها له مسار مباشر لأن $d(x+F(x))/dx=1+F'(x)$؛ وقصّ التدرج (Gradient clipping) للانفجار: إذا تجاوز معيار التدرج حداً $c$ أعدنا قياسه إلى المعيار $c$؛ وفي الشبكات التكرارية خلايا ببوابات مثل LSTM. وعصبون ReLU الذي مدخله سالب دائماً يخرج 0 وتدرجه 0 للأبد: ReLU ميت (Dead ReLU)، وسببه عادة معدل تعلم كبير جداً."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can explain why deep networks failed to train for years, choose an initialisation to match the activation, and name the fixes.",
+     "ar": "تستطيع تفسير سبب فشل تدريب الشبكات العميقة سنوات، واختيار تهيئة تناسب دالة التنشيط، وتسمية الحلول."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A layer has 256 inputs and 128 outputs. Give the Xavier and He standard deviations for its weights.",
+      "ar": "طبقة لها 256 مدخلاً و128 مخرجاً. أعطِ الانحراف المعياري للأوزان بطريقتي زافيير و He."
+     },
+     "steps": [
+      {
+       "en": "Xavier: $\\mathrm{Var}=2/(256+128)=2/384=0.005208$.",
+       "ar": "زافيير: $\\mathrm{Var}=2/(256+128)=2/384=0.005208$."
+      },
+      {
+       "en": "Standard deviation $=\\sqrt{0.005208}=0.0722$.",
+       "ar": "الانحراف المعياري $=\\sqrt{0.005208}=0.0722$."
+      },
+      {
+       "en": "He: $\\mathrm{Var}=2/256=0.0078125$.",
+       "ar": "الحساب: He: $\\mathrm{Var}=2/256=0.0078125$."
+      },
+      {
+       "en": "Standard deviation $=\\sqrt{0.0078125}=0.0884$ (larger, to compensate for ReLU zeroing half the values).",
+       "ar": "الانحراف المعياري $=\\sqrt{0.0078125}=0.0884$ (أكبر، لتعويض أن ReLU تصفّر نصف القيم)."
+      }
+     ],
+     "ans": {
+      "en": "Xavier std 0.0722; He std 0.0884.",
+      "ar": "زافيير 0.0722؛ وHe 0.0884."
+     }
+    },
+    {
+     "q": {
+      "en": "A 10-layer sigmoid network: bound the factor that activation derivatives give to the gradient reaching layer 1. Compare with a chain of ReLU units that are all active.",
+      "ar": "شبكة سيغمويد من 10 طبقات: حدّد العامل الذي تعطيه مشتقات التنشيط للتدرج الواصل إلى الطبقة 1. وقارنه بسلسلة وحدات ReLU كلها فعّالة."
+     },
+     "steps": [
+      {
+       "en": "Sigmoid derivative $\\le0.25$ at each layer.",
+       "ar": "مشتقة السيغمويد $\\le0.25$ في كل طبقة."
+      },
+      {
+       "en": "Ten layers: $\\le0.25^{10}=9.54\\times10^{-7}$.",
+       "ar": "عشر طبقات: $\\le0.25^{10}=9.54\\times10^{-7}$."
+      },
+      {
+       "en": "ReLU active units have derivative 1: factor $1^{10}=1$.",
+       "ar": "وحدات ReLU الفعّالة مشتقتها 1: العامل $1^{10}=1$."
+      },
+      {
+       "en": "So the sigmoid gradient is about one millionth, and the early layers barely learn.",
+       "ar": "فتدرج السيغمويد نحو جزء من المليون وتكاد الطبقات الأولى لا تتعلم."
+      }
+     ],
+     "ans": {
+      "en": "At most $9.5\\times10^{-7}$ for sigmoid, versus 1 for active ReLU.",
+      "ar": "على الأكثر $9.5\\times10^{-7}$ للسيغمويد مقابل 1 لـ ReLU الفعّالة."
+     }
+    },
+    {
+     "q": {
+      "en": "Gradient clipping by norm with threshold $c=5$ is applied to the gradient $(30,-40)$. What is the clipped gradient?",
+      "ar": "طُبّق قصّ التدرج بالمعيار بحد $c=5$ على التدرج $(30,-40)$. ما التدرج بعد القصّ؟"
+     },
+     "steps": [
+      {
+       "en": "Norm $=\\sqrt{30^2+40^2}=\\sqrt{2500}=50$.",
+       "ar": "المعيار $=\\sqrt{30^2+40^2}=\\sqrt{2500}=50$."
+      },
+      {
+       "en": "50 exceeds 5, so rescale by $5/50=0.1$.",
+       "ar": "50 يتجاوز 5 فنعيد القياس بالعامل $5/50=0.1$."
+      },
+      {
+       "en": "Clipped gradient $=(3,-4)$.",
+       "ar": "التدرج المقصوص $=(3,-4)$."
+      },
+      {
+       "en": "Its norm is 5 and its direction is unchanged.",
+       "ar": "معياره 5 واتجاهه لم يتغير."
+      }
+     ],
+     "ans": {
+      "en": "$(3,-4)$.",
+      "ar": "الجواب: $(3,-4)$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Initialising all weights to 0 is safe because it is neutral.",
+      "ar": "تهيئة كل الأوزان إلى 0 آمنة لأنها محايدة."
+     },
+     "cause": {
+      "en": "Zero feels like 'no bias'.",
+      "ar": "الصفر يبدو «بلا تحيّز»."
+     },
+     "right": {
+      "en": "Zero gives identical neurons with identical gradients: the layer behaves like one neuron. Break the symmetry with random values.",
+      "ar": "الصفر يعطي عصبونات متطابقة بتدرجات متطابقة فتتصرف الطبقة كعصبون واحد. اكسر التماثل بقيم عشوائية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the same initialisation scale for every network.",
+      "ar": "استعمال مقياس التهيئة نفسه لكل الشبكات."
+     },
+     "cause": {
+      "en": "A single 'small random number' rule is easy to remember.",
+      "ar": "قاعدة «رقم عشوائي صغير» الواحدة سهلة الحفظ."
+     },
+     "right": {
+      "en": "The right scale depends on layer width and activation: He for ReLU, Xavier for tanh and sigmoid.",
+      "ar": "المقياس الصحيح يعتمد على عرض الطبقة ودالة التنشيط: He للـ ReLU وزافيير لـ tanh والسيغمويد."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Gradient clipping fixes vanishing gradients.",
+      "ar": "قصّ التدرج يعالج تلاشي التدرجات."
+     },
+     "cause": {
+      "en": "Both problems are called 'gradient problems'.",
+      "ar": "المشكلتان تُسميان «مشاكل التدرج»."
+     },
+     "right": {
+      "en": "Clipping only caps large gradients. It cannot make tiny gradients bigger; for vanishing use ReLU, good initialisation, normalisation and skip connections.",
+      "ar": "القصّ يحدّ التدرجات الكبيرة فقط ولا يكبّر الصغيرة. وللتلاشي استعمل ReLU وتهيئة جيدة وتطبيعاً ووصلات تجاوزية."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Regularisation: L2, dropout, early stopping, batch normalisation",
+    "ar": "التنظيم: L2 والإسقاط والإيقاف المبكر والتطبيع الدفعي"
+   },
+   "idea": [
+    {
+     "en": "A student who memorises last year's exam answers word for word scores 100% on that paper and fails a new one. A student who understood the ideas scores well on both. A network with millions of parameters can memorise its training set in the same way: this is overfitting (training error low, error on new data high). Regularisation means every trick that stops memorising and pushes towards understanding.",
+     "ar": "طالب يحفظ إجابات امتحان العام الماضي حرفياً ينال 100% في تلك الورقة ويرسب في ورقة جديدة. أما الطالب الذي فهم الأفكار فينجح في الاثنتين. والشبكة ذات الملايين من المعاملات تستطيع حفظ بيانات تدريبها بالطريقة نفسها: هذا هو الإفراط في الملاءمة (Overfitting) حيث يكون خطأ التدريب منخفضاً وخطأ البيانات الجديدة مرتفعاً. والتنظيم (Regularisation) هو كل حيلة تمنع الحفظ وتدفع نحو الفهم."
+    },
+    {
+     "en": "Mapping: the training set is last year's paper; validation or test data is the new paper; the gap between their errors is the sign of overfitting. The picture stops being accurate in one way: underfitting is the opposite problem (both errors high, the model too weak), and regularising an underfitted model makes it worse, so first diagnose which problem you have.",
+     "ar": "الربط: مجموعة التدريب هي ورقة العام الماضي؛ وبيانات التحقق أو الاختبار هي الورقة الجديدة؛ والفجوة بين خطأيهما علامة الإفراط في الملاءمة. وتخرج الصورة عن الدقة في أمر: ضعف الملاءمة (Underfitting) هو المشكلة المعاكسة (الخطآن كلاهما مرتفع لأن النموذج أضعف من اللازم)، والتنظيم يزيده سوءاً، فشخّص أولاً أي المشكلتين عندك."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Diagnosis: train error low and validation error high means overfitting (use more data, augmentation, regularisation, a smaller model). Both high means underfitting (use a bigger model, train longer, better features). L2 regularisation (weight decay) adds a penalty: $L_{total}=L+\\tfrac{\\lambda}{2}\\sum w^2$. The extra gradient is $\\lambda w$, so each update becomes $w\\leftarrow(1-\\eta\\lambda)w-\\eta g$: the weights shrink a little every step. Small weights make smoother functions. L1 uses $\\lambda\\sum|w|$ and pushes many weights exactly to 0 (sparsity).",
+     "ar": "التشخيص: خطأ تدريب منخفض وخطأ تحقق مرتفع يعني إفراطاً في الملاءمة (زد البيانات أو الزيادة الاصطناعية أو التنظيم أو صغّر النموذج). وخطآن مرتفعان يعني ضعف ملاءمة (نموذج أكبر أو تدريب أطول أو خصائص أفضل). تنظيم L2 (اضمحلال الأوزان Weight decay) يضيف عقوبة: $L_{total}=L+\\tfrac{\\lambda}{2}\\sum w^2$. والتدرج الإضافي هو $\\lambda w$ فيصير كل تحديث $w\\leftarrow(1-\\eta\\lambda)w-\\eta g$: تنكمش الأوزان قليلاً في كل خطوة. والأوزان الصغيرة تعطي دوال أنعم. أما L1 فيستعمل $\\lambda\\sum|w|$ ويدفع كثيراً من الأوزان إلى الصفر تماماً (التفرّق Sparsity)."
+    },
+    {
+     "en": "Dropout: during training, each neuron is switched off at random with probability $p$ (for example 0.5) in every step, so the network cannot rely on any single neuron and behaves like an average of many smaller networks. Inverted dropout multiplies the kept values by $1/(1-p)$ during training so that the expected value stays the same; at test time dropout is off and nothing is rescaled. In PyTorch this is the difference between model.train() and model.eval(). Early stopping: watch the validation loss each epoch; stop when it has not improved for a set number of epochs (the patience), and restore the best weights.",
+     "ar": "الإسقاط (Dropout): أثناء التدريب يُطفأ كل عصبون عشوائياً باحتمال $p$ (مثل 0.5) في كل خطوة، فلا تعتمد الشبكة على عصبون واحد وتتصرف كمتوسط شبكات أصغر كثيرة. والإسقاط المعكوس (Inverted) يضرب القيم المتبقية في $1/(1-p)$ أثناء التدريب لتبقى القيمة المتوقعة كما هي؛ وفي الاختبار يُلغى الإسقاط دون أي إعادة قياس. وفي PyTorch هذا هو الفرق بين model.train() وmodel.eval(). الإيقاف المبكر (Early stopping): راقب خسارة التحقق في كل حقبة؛ وتوقف إذا لم تتحسن خلال عدد محدد من الحقب (الصبر Patience) واستعد أفضل الأوزان."
+    },
+    {
+     "en": "Batch normalisation (BatchNorm) normalises the values going into a layer, using the mini-batch: $\\hat x=(x-\\mu_B)/\\sqrt{\\sigma_B^2+\\epsilon}$, then $y=\\gamma\\hat x+\\beta$ with learnable $\\gamma$ and $\\beta$. It keeps values well scaled, allows larger learning rates, eases the vanishing-gradient problem, and has a mild regularising effect. At test time it uses running averages of $\\mu$ and $\\sigma^2$ collected in training, not the test batch. Other tools: data augmentation (next topics), more data, smaller models, and weight decay together with Adam written as AdamW.",
+     "ar": "التطبيع الدفعي (Batch normalisation) يطبّع القيم الداخلة إلى طبقة باستعمال الدفعة الصغيرة: $\\hat x=(x-\\mu_B)/\\sqrt{\\sigma_B^2+\\epsilon}$ ثم $y=\\gamma\\hat x+\\beta$ بمعاملين قابلين للتعلم $\\gamma$ و$\\beta$. وهو يبقي القيم مضبوطة المقياس ويسمح بمعدلات تعلم أكبر ويخفف تلاشي التدرجات وله أثر تنظيمي خفيف. وفي الاختبار يستعمل متوسطات جارية لـ $\\mu$ و$\\sigma^2$ جُمعت أثناء التدريب لا دفعة الاختبار. وأدوات أخرى: الزيادة الاصطناعية للبيانات (Data augmentation) وزيادة البيانات وتصغير النموذج واضمحلال الأوزان مع آدم بصيغة AdamW."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can diagnose overfitting from two curves and choose, apply and compute the standard remedies.",
+     "ar": "تستطيع تشخيص الإفراط في الملاءمة من منحنيين واختيار العلاجات المعيارية وتطبيقها وحسابها."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Weights $w=(3,-4)$, $\\lambda=0.1$. Find the L2 penalty $\\tfrac{\\lambda}{2}\\sum w^2$, the extra gradient, and the weights after one step with $\\eta=0.1$ if the data gradient is zero.",
+      "ar": "الأوزان $w=(3,-4)$ و$\\lambda=0.1$. أوجد عقوبة L2 وهي $\\tfrac{\\lambda}{2}\\sum w^2$ والتدرج الإضافي والأوزان بعد خطوة بـ $\\eta=0.1$ إذا كان تدرج البيانات صفراً."
+     },
+     "steps": [
+      {
+       "en": "$\\sum w^2=9+16=25$.",
+       "ar": "الحساب: $\\sum w^2=9+16=25$."
+      },
+      {
+       "en": "Penalty $=0.05\\times25=1.25$.",
+       "ar": "العقوبة $=0.05\\times25=1.25$."
+      },
+      {
+       "en": "Extra gradient $\\lambda w=(0.3,-0.4)$.",
+       "ar": "التدرج الإضافي $\\lambda w=(0.3,-0.4)$."
+      },
+      {
+       "en": "Update: factor $1-\\eta\\lambda=0.99$, so $w=(2.97,-3.96)$.",
+       "ar": "التحديث: العامل $1-\\eta\\lambda=0.99$ فيصير $w=(2.97,-3.96)$."
+      }
+     ],
+     "ans": {
+      "en": "Penalty 1.25; extra gradient $(0.3,-0.4)$; new weights $(2.97,-3.96)$.",
+      "ar": "العقوبة 1.25؛ والتدرج الإضافي $(0.3,-0.4)$؛ والأوزان الجديدة $(2.97,-3.96)$."
+     }
+    },
+    {
+     "q": {
+      "en": "Validation losses over 8 epochs: 0.90, 0.70, 0.58, 0.52, 0.50, 0.51, 0.53, 0.56. With patience 2, when does early stopping end training and which epoch's weights are kept?",
+      "ar": "خسائر التحقق في 8 حقب: 0.90 و0.70 و0.58 و0.52 و0.50 و0.51 و0.53 و0.56. بصبر قدره 2 متى ينتهي التدريب بالإيقاف المبكر وأي حقبة تُحفظ أوزانها؟"
+     },
+     "steps": [
+      {
+       "en": "The loss falls until epoch 5 (0.50), the best so far.",
+       "ar": "الخسارة تنخفض حتى الحقبة 5 (0.50) وهي الأفضل حتى الآن."
+      },
+      {
+       "en": "Epoch 6 (0.51) is worse: 1 epoch without improvement.",
+       "ar": "الحقبة 6 (0.51) أسوأ: حقبة واحدة بلا تحسن."
+      },
+      {
+       "en": "Epoch 7 (0.53) is also worse: 2 epochs without improvement, equal to the patience, so stop.",
+       "ar": "الحقبة 7 (0.53) أسوأ أيضاً: حقبتان بلا تحسن وهذا يساوي الصبر، فنتوقف."
+      },
+      {
+       "en": "Restore the weights saved at epoch 5.",
+       "ar": "نستعيد الأوزان المحفوظة عند الحقبة 5."
+      }
+     ],
+     "ans": {
+      "en": "Stop after epoch 7; keep epoch 5.",
+      "ar": "التوقف بعد الحقبة 7؛ وتُحفظ أوزان الحقبة 5."
+     }
+    },
+    {
+     "q": {
+      "en": "Dropout with $p=0.5$ (inverted) is applied to activations $(1,2,3,4)$ with the random mask $(1,0,1,0)$. Give the output in training. Then batch-normalise the batch $(1,2,3,6)$ with $\\gamma=1$, $\\beta=0$ ($\\epsilon=10^{-5}$).",
+      "ar": "طُبّق إسقاط بـ $p=0.5$ (معكوس) على التنشيطات $(1,2,3,4)$ بالقناع العشوائي $(1,0,1,0)$. أعطِ المخرج في التدريب. ثم طبّع الدفعة $(1,2,3,6)$ بـ $\\gamma=1$ و$\\beta=0$ (و$\\epsilon=10^{-5}$)."
+     },
+     "steps": [
+      {
+       "en": "Keep factor $1/(1-0.5)=2$. Output $=(1,0,3,0)\\times2=(2,0,6,0)$.",
+       "ar": "عامل الاحتفاظ $1/(1-0.5)=2$. المخرج $=(1,0,3,0)\\times2=(2,0,6,0)$."
+      },
+      {
+       "en": "BatchNorm mean $\\mu=(1+2+3+6)/4=3$.",
+       "ar": "متوسط التطبيع الدفعي $\\mu=(1+2+3+6)/4=3$."
+      },
+      {
+       "en": "Variance $=((-2)^2+(-1)^2+0^2+3^2)/4=14/4=3.5$; $\\sqrt{3.5+10^{-5}}=1.8708$.",
+       "ar": "التباين $=((-2)^2+(-1)^2+0^2+3^2)/4=14/4=3.5$ و$\\sqrt{3.5+10^{-5}}=1.8708$."
+      },
+      {
+       "en": "Normalised values: $-2/1.8708=-1.069$, $-0.5345$, $0$, $3/1.8708=1.6036$. Mean 0, variance about 1.",
+       "ar": "القيم المطبّعة: $-2/1.8708=-1.069$ و$-0.5345$ و$0$ و$3/1.8708=1.6036$. المتوسط 0 والتباين نحو 1."
+      }
+     ],
+     "ans": {
+      "en": "Dropout output $(2,0,6,0)$; BatchNorm output $(-1.069,-0.5345,0,1.6036)$.",
+      "ar": "مخرج الإسقاط $(2,0,6,0)$؛ ومخرج التطبيع الدفعي $(-1.069,-0.5345,0,1.6036)$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Leaving dropout on when evaluating the model.",
+      "ar": "ترك الإسقاط يعمل عند تقييم النموذج."
+     },
+     "cause": {
+      "en": "The mode switch is forgotten, so predictions are random and noisy.",
+      "ar": "يُنسى مفتاح الوضع فتصبح التنبؤات عشوائية مشوشة."
+     },
+     "right": {
+      "en": "Call model.eval() before validation and testing. Dropout and BatchNorm behave differently in train and eval modes.",
+      "ar": "استدعِ model.eval() قبل التحقق والاختبار. فالإسقاط والتطبيع الدفعي يتصرفان بشكل مختلف في وضعي التدريب والتقييم."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Stopping when the training loss stops improving.",
+      "ar": "التوقف عندما تتوقف خسارة التدريب عن التحسن."
+     },
+     "cause": {
+      "en": "Training loss almost always keeps falling while the model memorises.",
+      "ar": "خسارة التدريب تواصل الهبوط تقريباً دائماً بينما يحفظ النموذج."
+     },
+     "right": {
+      "en": "Early stopping watches the validation loss, which turns upward when overfitting begins.",
+      "ar": "الإيقاف المبكر يراقب خسارة التحقق وهي التي ترتفع حين يبدأ الإفراط في الملاءمة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Adding regularisation whenever accuracy is low.",
+      "ar": "إضافة تنظيم كلما كانت الدقة منخفضة."
+     },
+     "cause": {
+      "en": "Low accuracy is assumed to mean overfitting.",
+      "ar": "يُفترض أن انخفاض الدقة يعني الإفراط في الملاءمة."
+     },
+     "right": {
+      "en": "Check the gap first. If training accuracy is also low the model underfits and needs more capacity or training, not more regularisation.",
+      "ar": "افحص الفجوة أولاً. فإذا كانت دقة التدريب منخفضة أيضاً فالنموذج ضعيف الملاءمة ويحتاج سعة أو تدريباً أكثر لا تنظيماً أكثر."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Convolutional neural networks (CNN)",
+    "ar": "الشبكات الالتفافية (CNN)"
+   },
+   "idea": [
+    {
+     "en": "To find a face in a photo you do not need a separate expert for every pixel position. You slide one small magnifying glass over the picture. The glass is trained to notice one small pattern, say a vertical edge, and reports how strongly the pattern appears at each position. Several different glasses notice different patterns (edges, corners, colours). Deeper layers then combine those reports into bigger things: an eye, a face. That is a convolutional network.",
+     "ar": "لتجد وجهاً في صورة لا تحتاج خبيراً مستقلاً لكل موضع بكسل. أنت تمرر عدسة مكبرة صغيرة واحدة فوق الصورة. العدسة مدرَّبة على ملاحظة نمط صغير واحد، لنقل حافة رأسية، وتبلّغ بمدى ظهوره في كل موضع. وعدسات أخرى تلاحظ أنماطاً أخرى (حواف وزوايا وألواناً). ثم تجمع الطبقات الأعمق هذه التقارير في أشياء أكبر: عين ثم وجه. هذه هي الشبكة الالتفافية (Convolutional Neural Network - CNN)."
+    },
+    {
+     "en": "The magnifying glass is a kernel (also called a filter), a small grid of weights. Sliding it is convolution, and using the same weights at every position is weight sharing. This gives a huge saving in parameters compared with a dense layer. The picture stops being accurate on one detail: in deep learning libraries the operation is actually cross-correlation (the kernel is not flipped), but everybody still calls it convolution, and since the weights are learned the difference does not matter.",
+     "ar": "العدسة المكبرة هي النواة (Kernel) وتسمى أيضاً المرشّح (Filter)، وهي شبكة صغيرة من الأوزان. وتمريرها هو الالتفاف (Convolution)، واستعمال الأوزان نفسها في كل موضع هو مشاركة الأوزان (Weight sharing). وهذا يوفر عدداً هائلاً من المعاملات مقارنة بالطبقة الكثيفة. وتخرج الصورة عن الدقة في تفصيل: العملية في مكتبات التعلم العميق هي فعلاً ترابط تقاطعي (لا تُقلب النواة) لكن الجميع يسميها التفافاً، وبما أن الأوزان تُتعلم فلا يهم الفرق."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Convolution by hand: place the $k\\times k$ kernel on the top-left of the input, multiply element by element, add everything to get one output number, slide by the stride $s$, repeat. Pooling takes a fixed window (often $2\\times2$, stride 2) and keeps the maximum (max pooling) or the average; it has no weights, shrinks the map, and makes the result less sensitive to small shifts. Padding $p$ adds a border of zeros so edges are not lost and size can be kept.",
+     "ar": "الالتفاف يدوياً: ضع النواة $k\\times k$ على أعلى يسار المدخل، واضرب عنصراً بعنصر، واجمع الكل لتحصل على رقم مخرج واحد، ثم انزلق بمقدار الخطوة $s$ (Stride) وكرر. التجميع (Pooling) يأخذ نافذة ثابتة (غالباً $2\\times2$ بخطوة 2) ويحتفظ بالقيمة العظمى (Max pooling) أو بالمتوسط؛ وهو بلا أوزان ويصغّر الخريطة ويقلل حساسية النتيجة للإزاحات الصغيرة. والحشو (Padding) $p$ يضيف إطاراً من الأصفار كي لا تضيع الحواف ويمكن إبقاء الحجم."
+    },
+    {
+     "en": "Output size for input $n$, kernel $k$, padding $p$, stride $s$: $\\text{out}=\\lfloor(n+2p-k)/s\\rfloor+1$. With stride 1 and $p=(k-1)/2$ (for odd $k$) the size is unchanged ('same' padding); $p=0$ is 'valid'. Parameters of a conv layer with $C_{in}$ input channels, $C_{out}$ filters, kernel $k\\times k$: $(k\\cdot k\\cdot C_{in}+1)\\,C_{out}$. Pooling layers have 0 parameters. Each filter spans all input channels and produces one output channel; the number of filters is the number of output channels.",
+     "ar": "حجم المخرج لمدخل $n$ ونواة $k$ وحشو $p$ وخطوة $s$: $\\text{out}=\\lfloor(n+2p-k)/s\\rfloor+1$. بخطوة 1 و$p=(k-1)/2$ (لـ $k$ فردي) يبقى الحجم كما هو (حشو «same»)، وبـ $p=0$ يسمى «valid». ومعاملات طبقة التفاف فيها $C_{in}$ قناة مدخلة و$C_{out}$ مرشحاً ونواة $k\\times k$: $(k\\cdot k\\cdot C_{in}+1)\\,C_{out}$. وطبقات التجميع بلا معاملات. كل مرشح يمتد على كل قنوات المدخل وينتج قناة مخرج واحدة، وعدد المرشحات هو عدد قنوات المخرج."
+    },
+    {
+     "en": "Typical design: [convolution, ReLU, pooling] repeated, with the spatial size shrinking and the number of channels growing, then flatten and dense layers ending in softmax. Receptive field = the region of the original image that one output value can see; it grows with depth. Three ideas to name in exams: local connectivity (each output looks at a small patch), weight sharing, and translation equivariance (shift the object and the feature map shifts the same way). A $1\\times1$ convolution mixes channels and is used to reduce or expand the channel count.",
+     "ar": "التصميم المعتاد: [التفاف ثم ReLU ثم تجميع] يتكرر، فيتقلص الحجم المكاني وتزيد القنوات، ثم تسطيح (Flatten) وطبقات كثيفة تنتهي بسوفتماكس. والحقل الاستقبالي (Receptive field) هو منطقة الصورة الأصلية التي تراها قيمة مخرج واحدة، ويكبر مع العمق. ثلاث أفكار تُذكر في الامتحان: الاتصال المحلي (كل مخرج ينظر إلى رقعة صغيرة) ومشاركة الأوزان والتكافؤ مع الإزاحة (Translation equivariance) فإذا أزحت الجسم أُزيحت خريطة الخصائص بالطريقة نفسها. والالتفاف $1\\times1$ يمزج القنوات ويُستعمل لتقليل عدد القنوات أو زيادتها."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can run a convolution and pooling by hand, predict output sizes, and count the parameters of a CNN.",
+     "ar": "تستطيع تنفيذ الالتفاف والتجميع يدوياً وتوقع أحجام المخرجات وعد معاملات الشبكة الالتفافية."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Input $I=\\begin{pmatrix}1&2&0&1\\\\0&1&3&1\\\\2&1&0&2\\\\1&0&1&3\\end{pmatrix}$, kernel $K=\\begin{pmatrix}1&0&-1\\\\1&0&-1\\\\1&0&-1\\end{pmatrix}$ (a vertical-edge detector), stride 1, no padding. Find the output.",
+      "ar": "المدخل $I=\\begin{pmatrix}1&2&0&1\\\\0&1&3&1\\\\2&1&0&2\\\\1&0&1&3\\end{pmatrix}$ والنواة $K=\\begin{pmatrix}1&0&-1\\\\1&0&-1\\\\1&0&-1\\end{pmatrix}$ (كاشف حواف رأسية) والخطوة 1 بلا حشو. أوجد المخرج."
+     },
+     "steps": [
+      {
+       "en": "Size: $(4-3)/1+1=2$, so the output is $2\\times2$.",
+       "ar": "الحجم: $(4-3)/1+1=2$ فالمخرج $2\\times2$."
+      },
+      {
+       "en": "Top-left window: rows $(1,2,0),(0,1,3),(2,1,0)$. Each row gives first minus third: $1-0=1$, $0-3=-3$, $2-0=2$; total $0$.",
+       "ar": "النافذة العليا اليسرى: الصفوف $(1,2,0)$ و$(0,1,3)$ و$(2,1,0)$. كل صف يعطي الأول ناقص الثالث: $1-0=1$ و$0-3=-3$ و$2-0=2$ والمجموع $0$."
+      },
+      {
+       "en": "Top-right: rows $(2,0,1),(1,3,1),(1,0,2)$: $1+0-1=0$. Bottom-left: rows $(0,1,3),(2,1,0),(1,0,1)$: $-3+2+0=-1$.",
+       "ar": "العليا اليمنى: الصفوف $(2,0,1)$ و$(1,3,1)$ و$(1,0,2)$: $1+0-1=0$. السفلى اليسرى: الصفوف $(0,1,3)$ و$(2,1,0)$ و$(1,0,1)$: $-3+2+0=-1$."
+      },
+      {
+       "en": "Bottom-right: rows $(1,3,1),(1,0,2),(0,1,3)$: $0-1-3=-4$.",
+       "ar": "السفلى اليمنى: الصفوف $(1,3,1)$ و$(1,0,2)$ و$(0,1,3)$: $0-1-3=-4$."
+      }
+     ],
+     "ans": {
+      "en": "$\\begin{pmatrix}0&0\\\\-1&-4\\end{pmatrix}$.",
+      "ar": "الجواب: $\\begin{pmatrix}0&0\\\\-1&-4\\end{pmatrix}$."
+     }
+    },
+    {
+     "q": {
+      "en": "Find the output size for: (a) $n=28$, $k=5$, $p=0$, $s=1$; (b) $n=32$, $k=3$, $p=1$, $s=1$; (c) $n=224$, $k=7$, $p=3$, $s=2$. Then apply $2\\times2$ max pooling (stride 2) to the matrix $I$ of the previous example.",
+      "ar": "أوجد حجم المخرج في: (أ) $n=28$ و$k=5$ و$p=0$ و$s=1$؛ (ب) $n=32$ و$k=3$ و$p=1$ و$s=1$؛ (ج) $n=224$ و$k=7$ و$p=3$ و$s=2$. ثم طبّق تجميعاً أعظمياً $2\\times2$ بخطوة 2 على المصفوفة $I$ من المثال السابق."
+     },
+     "steps": [
+      {
+       "en": "(a) $\\lfloor(28-5)/1\\rfloor+1=24$.",
+       "ar": "(أ) $\\lfloor(28-5)/1\\rfloor+1=24$."
+      },
+      {
+       "en": "(b) $\\lfloor(32+2-3)/1\\rfloor+1=32$ (same padding keeps the size).",
+       "ar": "(ب) $\\lfloor(32+2-3)/1\\rfloor+1=32$ (حشو same يبقي الحجم)."
+      },
+      {
+       "en": "(c) $\\lfloor(224+6-7)/2\\rfloor+1=\\lfloor111.5\\rfloor+1=112$.",
+       "ar": "(ج) $\\lfloor(224+6-7)/2\\rfloor+1=\\lfloor111.5\\rfloor+1=112$."
+      },
+      {
+       "en": "Pooling blocks of $I$: $(1,2;0,1)\\to2$, $(0,1;3,1)\\to3$, $(2,1;1,0)\\to2$, $(0,2;1,3)\\to3$. Result $\\begin{pmatrix}2&3\\\\2&3\\end{pmatrix}$.",
+       "ar": "كتل $I$ للتجميع: $(1,2;0,1)\\to2$ و$(0,1;3,1)\\to3$ و$(2,1;1,0)\\to2$ و$(0,2;1,3)\\to3$. النتيجة $\\begin{pmatrix}2&3\\\\2&3\\end{pmatrix}$."
+      }
+     ],
+     "ans": {
+      "en": "24, 32, 112; pooled matrix $\\begin{pmatrix}2&3\\\\2&3\\end{pmatrix}$.",
+      "ar": "24 و32 و112؛ والمصفوفة المجمّعة $\\begin{pmatrix}2&3\\\\2&3\\end{pmatrix}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A conv layer takes a $32\\times32\\times3$ image and uses 16 filters of size $3\\times3$ with padding 1. Count its parameters and its output shape. Compare with a dense layer from the flattened image to 1000 neurons.",
+      "ar": "طبقة التفاف تأخذ صورة $32\\times32\\times3$ وتستعمل 16 مرشحاً بحجم $3\\times3$ وحشو 1. احسب معاملاتها وشكل مخرجها. وقارنها بطبقة كثيفة من الصورة المسطحة إلى 1000 عصبون."
+     },
+     "steps": [
+      {
+       "en": "Each filter: $3\\times3\\times3=27$ weights plus 1 bias $=28$.",
+       "ar": "كل مرشح: $3\\times3\\times3=27$ وزناً وانحياز واحد $=28$."
+      },
+      {
+       "en": "16 filters: $28\\times16=448$ parameters.",
+       "ar": "16 مرشحاً: $28\\times16=448$ معاملاً."
+      },
+      {
+       "en": "Output shape: $32\\times32\\times16$ (same padding, 16 channels).",
+       "ar": "شكل المخرج: $32\\times32\\times16$ (حشو same و16 قناة)."
+      },
+      {
+       "en": "Dense: $32\\times32\\times3=3072$ inputs, so $3072\\times1000+1000=3{,}073{,}000$ parameters, about 6,860 times more.",
+       "ar": "الكثيفة: $32\\times32\\times3=3072$ مدخلاً فتكون $3072\\times1000+1000=3{,}073{,}000$ معامل، أي نحو 6,860 ضعفاً."
+      }
+     ],
+     "ans": {
+      "en": "448 parameters; output $32\\times32\\times16$; the dense layer needs 3,073,000.",
+      "ar": "448 معاملاً؛ والمخرج $32\\times32\\times16$؛ وتحتاج الكثيفة 3,073,000."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Forgetting padding or the floor, so $(224-7)/2+1=109.5$.",
+      "ar": "نسيان الحشو أو الدالة الأرضية (Floor) فيخرج $(224-7)/2+1=109.5$."
+     },
+     "cause": {
+      "en": "Students plug numbers into only part of the formula.",
+      "ar": "يعوّض الطالب في جزء من الصيغة فقط."
+     },
+     "right": {
+      "en": "Use $\\lfloor(n+2p-k)/s\\rfloor+1$ with all four numbers. The answer is always a whole number.",
+      "ar": "استعمل $\\lfloor(n+2p-k)/s\\rfloor+1$ بالأرقام الأربعة كلها. والجواب دائماً عدد صحيح."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Counting only $k\\times k$ weights per filter and ignoring the input channels and the bias.",
+      "ar": "عدّ $k\\times k$ وزناً فقط لكل مرشح مع إهمال قنوات المدخل والانحياز."
+     },
+     "cause": {
+      "en": "The kernel is drawn as a flat square.",
+      "ar": "النواة تُرسم مربعاً مسطحاً."
+     },
+     "right": {
+      "en": "A kernel is $k\\times k\\times C_{in}$ plus one bias. Parameters $=(k^2C_{in}+1)C_{out}$.",
+      "ar": "النواة $k\\times k\\times C_{in}$ مع انحياز واحد. المعاملات $=(k^2C_{in}+1)C_{out}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Saying pooling layers are learned or have weights.",
+      "ar": "القول إن طبقات التجميع تُتعلم أو لها أوزان."
+     },
+     "cause": {
+      "en": "Pooling sits between layers that do have weights.",
+      "ar": "التجميع يقع بين طبقات لها أوزان."
+     },
+     "right": {
+      "en": "Max and average pooling are fixed operations with 0 parameters. Their only job is to shrink the map and add some shift tolerance.",
+      "ar": "التجميع الأعظمي والمتوسط عمليتان ثابتتان بلا معاملات. ووظيفتهما تصغير الخريطة وإضافة تحمل للإزاحة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Classic CNN architectures",
+    "ar": "البنى الالتفافية الكلاسيكية"
+   },
+   "idea": [
+    {
+     "en": "Think of the history of building bridges. First came a small, simple design that worked (the first stone arch). Then engineers built bigger ones, found that bigger alone starts to fail, and invented a new trick (a support in the middle) that allowed far bigger bridges. The famous image networks follow the same story: a small one that proved the idea, bigger ones that scaled it, then a trick that made very deep networks trainable.",
+     "ar": "فكّر في تاريخ بناء الجسور. جاء أولاً تصميم صغير بسيط ينجح (القوس الحجري الأول). ثم بنى المهندسون جسوراً أكبر ووجدوا أن التكبير وحده يبدأ بالفشل فاخترعوا حيلة جديدة (دعامة في الوسط) سمحت بجسور أكبر بكثير. وشبكات الصور الشهيرة تتبع القصة نفسها: شبكة صغيرة أثبتت الفكرة، ثم أكبر منها وسّعتها، ثم حيلة جعلت تدريب الشبكات العميقة جداً ممكناً."
+    },
+    {
+     "en": "Mapping: the first design is LeNet, the bigger ones are AlexNet and VGG, the clever support is the residual connection in ResNet. The picture stops being accurate because there is no single 'best' network: each one is a trade-off between accuracy, number of parameters, memory and speed, and newer designs (MobileNet, EfficientNet) are chosen for phones and servers for those reasons.",
+     "ar": "الربط: التصميم الأول هو LeNet، والأكبر منه AlexNet وVGG، والدعامة الذكية هي الوصلة المتبقية (Residual connection) في ResNet. وتخرج الصورة عن الدقة لأنه لا توجد شبكة «أفضل» وحيدة: كل واحدة موازنة بين الدقة وعدد المعاملات والذاكرة والسرعة، وتُختار التصاميم الأحدث (MobileNet وEfficientNet) للهواتف والخوادم لهذه الأسباب."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Timeline and idea of each. LeNet-5 (LeCun et al., 1998): reads handwritten digits; convolution and pooling followed by dense layers; about 60 thousand parameters. AlexNet (2012): won the ImageNet image-recognition challenge by a wide margin; deeper, used ReLU, dropout and training on GPUs; it started the deep learning boom. VGG (2014): only $3\\times3$ convolutions stacked in blocks, 16 or 19 layers; simple but very large (VGG-16 has about 138 million parameters). GoogLeNet/Inception (2014): the inception module runs $1\\times1$, $3\\times3$, $5\\times5$ convolutions and pooling in parallel and joins them; $1\\times1$ convolutions cut the cost; far fewer parameters than VGG.",
+     "ar": "التسلسل الزمني وفكرة كل شبكة. LeNet-5 (لوكون وآخرون 1998): تقرأ الأرقام المكتوبة بخط اليد؛ التفاف وتجميع ثم طبقات كثيفة؛ نحو 60 ألف معامل. AlexNet (2012): فازت بتحدي ImageNet للتعرف على الصور بفارق كبير؛ أعمق، واستعملت ReLU والإسقاط والتدريب على وحدات GPU؛ وأطلقت طفرة التعلم العميق. VGG (2014): التفافات $3\\times3$ فقط مكدسة في كتل بعمق 16 أو 19 طبقة؛ بسيطة لكنها ضخمة جداً (VGG-16 فيها نحو 138 مليون معامل). GoogLeNet/Inception (2014): وحدة inception تشغّل التفافات $1\\times1$ و$3\\times3$ و$5\\times5$ وتجميعاً بالتوازي ثم تضمها؛ والالتفافات $1\\times1$ تقلل الكلفة؛ ومعاملاتها أقل بكثير من VGG."
+    },
+    {
+     "en": "ResNet (He et al., 2015): the residual block computes $y=F(x)+x$, where $F$ is a few convolutions and $x$ is carried over a skip connection. The block only has to learn the change $F(x)$, and if the best change is nothing, $F\\to0$ gives $y=x$. The gradient also gets a direct path, $\\partial y/\\partial x=F'(x)+1$, so networks of 50, 101, 152 layers (and more) train well. Before ResNet, adding layers beyond a point made training error worse (the degradation problem). Later families: DenseNet (each layer connects to all earlier ones), MobileNet (depthwise separable convolutions for phones), EfficientNet (scales depth, width and image size together), and the Vision Transformer (2020) that applies the transformer to image patches.",
+     "ar": "ResNet (هي وآخرون 2015): الكتلة المتبقية تحسب $y=F(x)+x$ حيث $F$ بضعة التفافات و$x$ يُحمل عبر وصلة تجاوزية. فالكتلة لا تتعلم إلا التغيير $F(x)$، وإذا كان أفضل تغيير هو لا شيء فإن $F\\to0$ تعطي $y=x$. والتدرج يحصل على مسار مباشر $\\partial y/\\partial x=F'(x)+1$ فتتدرب شبكات من 50 و101 و152 طبقة (وأكثر) جيداً. وقبل ResNet كانت إضافة طبقات بعد حد معين تزيد خطأ التدريب (مشكلة التدهور Degradation). وعائلات لاحقة: DenseNet (كل طبقة تتصل بكل ما قبلها) وMobileNet (التفافات منفصلة عمقياً للهواتف) وEfficientNet (تكبّر العمق والعرض وحجم الصورة معاً) ومحوّل الرؤية Vision Transformer (2020) الذي يطبق المحوّل على رقع الصورة."
+    },
+    {
+     "en": "Parameter tricks to be able to calculate. Stacking two $3\\times3$ layers sees a $5\\times5$ region (receptive field 5) with $2\\times9C^2=18C^2$ weights, against $25C^2$ for one $5\\times5$ layer. A bottleneck block uses $1\\times1$ to reduce channels, $3\\times3$ on the small number, then $1\\times1$ to expand. A depthwise separable convolution splits a convolution into a per-channel $k\\times k$ filter plus a $1\\times1$ mixing step, needing $k^2C_{in}+C_{in}C_{out}$ weights instead of $k^2C_{in}C_{out}$.",
+     "ar": "حيل المعاملات التي ينبغي أن تحسبها. تكديس طبقتي $3\\times3$ يرى منطقة $5\\times5$ (حقل استقبالي 5) بـ $2\\times9C^2=18C^2$ وزناً مقابل $25C^2$ لطبقة $5\\times5$ واحدة. وكتلة عنق الزجاجة (Bottleneck) تستعمل $1\\times1$ لتقليل القنوات ثم $3\\times3$ على العدد الصغير ثم $1\\times1$ للتوسيع. والالتفاف المنفصل عمقياً (Depthwise separable) يقسم الالتفاف إلى مرشح $k\\times k$ لكل قناة ثم خطوة دمج $1\\times1$ فيحتاج $k^2C_{in}+C_{in}C_{out}$ وزناً بدل $k^2C_{in}C_{out}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can name each landmark network, say what idea it added, and compare designs by their parameter counts.",
+     "ar": "تستطيع تسمية كل شبكة معلمية وذكر الفكرة التي أضافتها ومقارنة التصاميم بعدد معاملاتها."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "With $C=64$ channels in and out (ignore biases) compare one $5\\times5$ conv with two stacked $3\\times3$ convs.",
+      "ar": "بـ $C=64$ قناة دخلاً وخرجاً (أهمل الانحيازات) قارن التفافاً واحداً $5\\times5$ مع التفافين $3\\times3$ متتاليين."
+     },
+     "steps": [
+      {
+       "en": "One $5\\times5$: $25\\times64\\times64=102{,}400$ weights.",
+       "ar": "التفاف $5\\times5$ واحد: $25\\times64\\times64=102{,}400$ وزن."
+      },
+      {
+       "en": "Two $3\\times3$: $2\\times9\\times64\\times64=73{,}728$ weights.",
+       "ar": "التفافان $3\\times3$: $2\\times9\\times64\\times64=73{,}728$ وزن."
+      },
+      {
+       "en": "Both see a $5\\times5$ region.",
+       "ar": "كلاهما يرى منطقة $5\\times5$."
+      },
+      {
+       "en": "Saving: $1-73{,}728/102{,}400=28\\%$, plus an extra ReLU between the two layers adds more nonlinearity.",
+       "ar": "التوفير: $1-73{,}728/102{,}400=28\\%$ ويضيف الـ ReLU الإضافي بين الطبقتين لا خطية أكثر."
+      }
+     ],
+     "ans": {
+      "en": "102,400 versus 73,728 weights (28% fewer).",
+      "ar": "102,400 مقابل 73,728 وزناً (أقل بنسبة 28%)."
+     }
+    },
+    {
+     "q": {
+      "en": "A $3\\times3$ conv maps 256 channels to 256 channels (no biases). Compare with the bottleneck $1\\times1$ (256 to 64), $3\\times3$ (64 to 64), $1\\times1$ (64 to 256).",
+      "ar": "التفاف $3\\times3$ يحوّل 256 قناة إلى 256 قناة (بلا انحيازات). قارنه بعنق الزجاجة: $1\\times1$ (256 إلى 64) ثم $3\\times3$ (64 إلى 64) ثم $1\\times1$ (64 إلى 256)."
+     },
+     "steps": [
+      {
+       "en": "Direct: $3\\times3\\times256\\times256=589{,}824$.",
+       "ar": "المباشر: $3\\times3\\times256\\times256=589{,}824$."
+      },
+      {
+       "en": "First $1\\times1$: $256\\times64=16{,}384$.",
+       "ar": "أول $1\\times1$: $256\\times64=16{,}384$."
+      },
+      {
+       "en": "Middle $3\\times3$: $9\\times64\\times64=36{,}864$; last $1\\times1$: $64\\times256=16{,}384$.",
+       "ar": "الوسط $3\\times3$: $9\\times64\\times64=36{,}864$؛ وآخر $1\\times1$: $64\\times256=16{,}384$."
+      },
+      {
+       "en": "Bottleneck total $=16{,}384+36{,}864+16{,}384=69{,}632$, about 8.5 times fewer.",
+       "ar": "مجموع عنق الزجاجة $=16{,}384+36{,}864+16{,}384=69{,}632$، أي أقل بنحو 8.5 مرة."
+      }
+     ],
+     "ans": {
+      "en": "589,824 versus 69,632.",
+      "ar": "589,824 مقابل 69,632."
+     }
+    },
+    {
+     "q": {
+      "en": "A residual block has input $x=(1,2)$ and $F(x)=(0.5,-1)$. Find the output. If the gradient $\\partial L/\\partial y$ equals 0.2 and $F'(x)=0.05$ at one component, what is $\\partial L/\\partial x$? Also compare a standard $3\\times3$ conv 64 to 128 with a depthwise separable one.",
+      "ar": "كتلة متبقية مدخلها $x=(1,2)$ و$F(x)=(0.5,-1)$. أوجد المخرج. وإذا كان $\\partial L/\\partial y=0.2$ و$F'(x)=0.05$ في مكوّن ما فما $\\partial L/\\partial x$؟ وقارن أيضاً التفافاً عادياً $3\\times3$ من 64 إلى 128 بآخر منفصل عمقياً."
+     },
+     "steps": [
+      {
+       "en": "Output $y=F(x)+x=(1.5,1)$.",
+       "ar": "المخرج $y=F(x)+x=(1.5,1)$."
+      },
+      {
+       "en": "$\\partial L/\\partial x=0.2\\times(F'(x)+1)=0.2\\times1.05=0.21$. Without the skip it would be $0.2\\times0.05=0.01$.",
+       "ar": "$\\partial L/\\partial x=0.2\\times(F'(x)+1)=0.2\\times1.05=0.21$. وبدون الوصلة التجاوزية يكون $0.2\\times0.05=0.01$."
+      },
+      {
+       "en": "Standard: $9\\times64\\times128=73{,}728$.",
+       "ar": "العادي: $9\\times64\\times128=73{,}728$."
+      },
+      {
+       "en": "Separable: $9\\times64+64\\times128=576+8{,}192=8{,}768$, about 8.4 times fewer.",
+       "ar": "المنفصل: $9\\times64+64\\times128=576+8{,}192=8{,}768$، أي أقل بنحو 8.4 مرة."
+      }
+     ],
+     "ans": {
+      "en": "$y=(1.5,1)$; $\\partial L/\\partial x=0.21$; 73,728 versus 8,768.",
+      "ar": "$y=(1.5,1)$؛ و$\\partial L/\\partial x=0.21$؛ و73,728 مقابل 8,768."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "ResNet is better because it is deeper.",
+      "ar": "ResNet أفضل لأنه أعمق."
+     },
+     "cause": {
+      "en": "Depth is the number everybody quotes.",
+      "ar": "العمق هو الرقم الذي يتداوله الجميع."
+     },
+     "right": {
+      "en": "Depth alone failed before ResNet. The skip connection is what made depth trainable: $y=F(x)+x$ keeps a gradient path of 1.",
+      "ar": "العمق وحده فشل قبل ResNet. والوصلة التجاوزية هي التي جعلت العمق قابلاً للتدريب: $y=F(x)+x$ تبقي مساراً للتدرج بقيمة 1."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Believing the skip connection multiplies $x$ by a weight.",
+      "ar": "الظن أن الوصلة التجاوزية تضرب $x$ في وزن."
+     },
+     "cause": {
+      "en": "Most connections in a network carry weights.",
+      "ar": "معظم الوصلات في الشبكة تحمل أوزاناً."
+     },
+     "right": {
+      "en": "The identity skip adds $x$ unchanged. (When shapes differ, a $1\\times1$ conv projects $x$ to the right size.)",
+      "ar": "الوصلة التجاوزية تضيف $x$ كما هو. (وعند اختلاف الأشكال يحوّل التفاف $1\\times1$ الـ $x$ إلى الحجم المناسب.)"
+     }
+    },
+    {
+     "wrong": {
+      "en": "Mixing up which year or which idea belongs to which network.",
+      "ar": "الخلط في سنة كل شبكة أو فكرتها."
+     },
+     "cause": {
+      "en": "Lists of names are memorised without a hook.",
+      "ar": "قوائم الأسماء تُحفظ بلا خطّاف يُعين."
+     },
+     "right": {
+      "en": "Hook: LeNet = digits, AlexNet = GPUs and ReLU, VGG = only $3\\times3$, Inception = parallel branches, ResNet = skip connections.",
+      "ar": "الخطّاف: LeNet أرقام، AlexNet وحدات GPU وReLU، VGG التفافات $3\\times3$ فقط، Inception فروع متوازية، ResNet وصلات تجاوزية."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Recurrent networks, LSTM and GRU",
+    "ar": "الشبكات التكرارية وLSTM وGRU"
+   },
+   "idea": [
+    {
+     "en": "When you read a sentence you do not start from zero at every word. You carry a running memory of what you have read so far and update it with each new word. A recurrent network works the same way on a sequence (text, speech, sensor readings, prices over time): at each step it reads one input, mixes it with its memory from the previous step, and writes a new memory. The same weights are used at every step, just as the same reader reads every word.",
+     "ar": "حين تقرأ جملة لا تبدأ من الصفر عند كل كلمة. أنت تحمل ذاكرة جارية لما قرأته وتحدّثها مع كل كلمة جديدة. والشبكة التكرارية (Recurrent Neural Network - RNN) تعمل بالطريقة نفسها على تسلسل (نص أو كلام أو قراءات مستشعرات أو أسعار عبر الزمن): في كل خطوة تقرأ مدخلاً واحداً وتمزجه بذاكرتها من الخطوة السابقة وتكتب ذاكرة جديدة. والأوزان نفسها تُستعمل في كل خطوة كما أن القارئ نفسه يقرأ كل الكلمات."
+    },
+    {
+     "en": "The memory is the hidden state $h_t$. The weakness is in the picture: a plain RNN's memory is rewritten completely at every step, so after 30 or 50 steps the early words are almost gone. Training must send the gradient back through all those steps (backpropagation through time), and the repeated multiplication makes it vanish or explode, exactly as in a very deep network. LSTM and GRU fix this with gates, which are like valves that decide what to keep, what to write and what to forget.",
+     "ar": "الذاكرة هي الحالة المخفية $h_t$. ونقطة الضعف في الصورة: ذاكرة الشبكة التكرارية العادية تُعاد كتابتها كلها في كل خطوة، فبعد 30 أو 50 خطوة تكاد الكلمات الأولى تختفي. ويتطلب التدريب إرسال التدرج عائداً عبر كل تلك الخطوات (الانتشار الخلفي عبر الزمن Backpropagation through time) والضرب المتكرر يجعله يتلاشى أو ينفجر تماماً كما في شبكة عميقة جداً. وتعالج LSTM وGRU ذلك ببوابات (Gates) تشبه صمامات تقرر ما يُحفظ وما يُكتب وما يُنسى."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Vanilla RNN: $h_t=\\tanh(W_xx_t+W_hh_{t-1}+b)$, with $h_0=0$. Output at each step, or only at the last step, comes from $h_t$ through a dense layer. Uses: one output for the whole sequence (sentiment), one output per step (tagging), or sequence to sequence (translation, with an encoder and a decoder). The gradient reaching step $t-k$ contains the factor $(W_h)^k$ times tanh derivatives, so with $|W_h|<1$ it shrinks like $0.8^{20}=0.0115$ and with $|W_h|>1$ it grows like $1.2^{20}=38$.",
+     "ar": "الشبكة التكرارية البسيطة: $h_t=\\tanh(W_xx_t+W_hh_{t-1}+b)$ مع $h_0=0$. ويخرج المخرج في كل خطوة أو في الخطوة الأخيرة فقط من $h_t$ عبر طبقة كثيفة. الاستعمالات: مخرج واحد للتسلسل كله (تحليل المشاعر) أو مخرج لكل خطوة (الوسم) أو تسلسل إلى تسلسل (الترجمة بمرمّز Encoder وفاكّ Decoder). والتدرج الواصل إلى الخطوة $t-k$ يحوي العامل $(W_h)^k$ مضروباً في مشتقات tanh، فإذا كان $|W_h|<1$ تقلص مثل $0.8^{20}=0.0115$، وإذا كان $|W_h|>1$ نما مثل $1.2^{20}=38$."
+    },
+    {
+     "en": "LSTM (Long Short-Term Memory) adds a cell state $c_t$, a conveyor belt that runs through time with only small, controlled changes. Three gates, each a sigmoid between 0 and 1, control it: forget gate $f_t$, input gate $i_t$, output gate $o_t$. With the candidate $g_t=\\tanh(\\cdot)$: $c_t=f_t\\odot c_{t-1}+i_t\\odot g_t$ and $h_t=o_t\\odot\\tanh(c_t)$. When $f_t\\approx1$ the memory passes almost untouched, giving the gradient a clear path through time. Each gate has its own weights acting on $[h_{t-1},x_t]$.",
+     "ar": "الـ LSTM (الذاكرة الطويلة قصيرة المدى) تضيف حالة الخلية $c_t$ وهي حزام ناقل يسير عبر الزمن بتغييرات صغيرة محكومة. ثلاث بوابات، كل واحدة سيغمويد بين 0 و1، تتحكم فيه: بوابة النسيان $f_t$ وبوابة الإدخال $i_t$ وبوابة الإخراج $o_t$. ومع المرشح $g_t=\\tanh(\\cdot)$ يكون: $c_t=f_t\\odot c_{t-1}+i_t\\odot g_t$ و$h_t=o_t\\odot\\tanh(c_t)$. وحين تكون $f_t\\approx1$ تمر الذاكرة دون مساس تقريباً فيجد التدرج طريقاً واضحاً عبر الزمن. ولكل بوابة أوزانها التي تعمل على $[h_{t-1},x_t]$."
+    },
+    {
+     "en": "GRU (Gated Recurrent Unit) is a lighter version with two gates: update gate $z_t$ and reset gate $r_t$, and no separate cell state. The new memory blends old and new: $h_t=(1-z_t)\\odot h_{t-1}+z_t\\odot\\tilde h_t$. Parameter counts, with input size $d$ and hidden size $m$: RNN $m(m+d)+m$; GRU 3 times that; LSTM 4 times that (one bias per gate). GRU is smaller and faster; LSTM is often slightly stronger on long sequences. Both are now mostly replaced by transformers for language, but still appear in small and streaming tasks and are always in the syllabus.",
+     "ar": "الـ GRU (الوحدة التكرارية ذات البوابات) نسخة أخف ببوابتين: بوابة التحديث $z_t$ وبوابة إعادة الضبط $r_t$ ولا حالة خلية منفصلة. تمزج الذاكرة الجديدة القديم بالجديد: $h_t=(1-z_t)\\odot h_{t-1}+z_t\\odot\\tilde h_t$. وأعداد المعاملات بحجم مدخل $d$ وحجم مخفي $m$: الشبكة التكرارية $m(m+d)+m$؛ وGRU ثلاثة أمثالها؛ وLSTM أربعة أمثالها (انحياز واحد لكل بوابة). والـ GRU أصغر وأسرع، وLSTM أقوى قليلاً غالباً في التسلسلات الطويلة. وقد حلّت المحوّلات محلهما في معظم اللغة لكنهما ما زالا في المهام الصغيرة والمتدفقة ودائماً في المنهج."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can unroll a recurrent network by hand, explain why plain RNNs forget, and explain how gates keep memory.",
+     "ar": "تستطيع فرد شبكة تكرارية يدوياً وتفسير نسيان الشبكات البسيطة وكيف تحفظ البوابات الذاكرة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A scalar RNN has $W_x=0.5$, $W_h=0.8$, $b=0$, $h_0=0$. Inputs are $x=(1,-1,2)$. Compute $h_1,h_2,h_3$.",
+      "ar": "شبكة تكرارية عددية فيها $W_x=0.5$ و$W_h=0.8$ و$b=0$ و$h_0=0$. المدخلات $x=(1,-1,2)$. احسب $h_1,h_2,h_3$."
+     },
+     "steps": [
+      {
+       "en": "$h_1=\\tanh(0.5\\times1+0.8\\times0)=\\tanh(0.5)=0.4621$.",
+       "ar": "الحساب: $h_1=\\tanh(0.5\\times1+0.8\\times0)=\\tanh(0.5)=0.4621$."
+      },
+      {
+       "en": "$h_2=\\tanh(0.5\\times(-1)+0.8\\times0.4621)=\\tanh(-0.5+0.3697)=\\tanh(-0.1303)=-0.1296$.",
+       "ar": "الحساب: $h_2=\\tanh(0.5\\times(-1)+0.8\\times0.4621)=\\tanh(-0.5+0.3697)=\\tanh(-0.1303)=-0.1296$."
+      },
+      {
+       "en": "$h_3=\\tanh(0.5\\times2+0.8\\times(-0.1296))=\\tanh(1-0.1037)=\\tanh(0.8963)=0.7145$.",
+       "ar": "الحساب: $h_3=\\tanh(0.5\\times2+0.8\\times(-0.1296))=\\tanh(1-0.1037)=\\tanh(0.8963)=0.7145$."
+      },
+      {
+       "en": "The same $W_x$ and $W_h$ were used at all three steps.",
+       "ar": "استُعملت $W_x$ و$W_h$ نفسهما في الخطوات الثلاث."
+      }
+     ],
+     "ans": {
+      "en": "$h=(0.4621,-0.1296,0.7145)$.",
+      "ar": "الجواب: $h=(0.4621,-0.1296,0.7145)$."
+     }
+    },
+    {
+     "q": {
+      "en": "One LSTM step for a single unit: $c_{t-1}=2$, forget gate $f=0.9$, input gate $i=0.5$, candidate $g=0.6$, output gate $o=0.7$. Find $c_t$ and $h_t$.",
+      "ar": "خطوة LSTM واحدة لوحدة واحدة: $c_{t-1}=2$ وبوابة النسيان $f=0.9$ وبوابة الإدخال $i=0.5$ والمرشح $g=0.6$ وبوابة الإخراج $o=0.7$. أوجد $c_t$ و$h_t$."
+     },
+     "steps": [
+      {
+       "en": "$c_t=f\\,c_{t-1}+i\\,g=0.9\\times2+0.5\\times0.6$.",
+       "ar": "الحساب: $c_t=f\\,c_{t-1}+i\\,g=0.9\\times2+0.5\\times0.6$."
+      },
+      {
+       "en": "$c_t=1.8+0.3=2.1$: 90% of the old memory is kept and a little new content is added.",
+       "ar": "$c_t=1.8+0.3=2.1$: يُحفظ 90% من الذاكرة القديمة ويُضاف قليل من المحتوى الجديد."
+      },
+      {
+       "en": "$\\tanh(2.1)=0.9705$.",
+       "ar": "الحساب: $\\tanh(2.1)=0.9705$."
+      },
+      {
+       "en": "$h_t=o\\tanh(c_t)=0.7\\times0.9705=0.6794$.",
+       "ar": "الحساب: $h_t=o\\tanh(c_t)=0.7\\times0.9705=0.6794$."
+      }
+     ],
+     "ans": {
+      "en": "$c_t=2.1$, $h_t\\approx0.6794$.",
+      "ar": "$c_t=2.1$ و$h_t\\approx0.6794$."
+     }
+    },
+    {
+     "q": {
+      "en": "Input size $d=10$, hidden size $m=20$. Count the parameters of an RNN layer, a GRU layer and an LSTM layer. Also a GRU step with $z=0.3$, $h_{t-1}=0.5$, candidate $\\tilde h=0.8$.",
+      "ar": "حجم المدخل $d=10$ والحجم المخفي $m=20$. احسب معاملات طبقة RNN وطبقة GRU وطبقة LSTM. وكذلك خطوة GRU بـ $z=0.3$ و$h_{t-1}=0.5$ والمرشح $\\tilde h=0.8$."
+     },
+     "steps": [
+      {
+       "en": "RNN: $m(m+d)+m=20\\times30+20=620$.",
+       "ar": "الحساب: RNN: $m(m+d)+m=20\\times30+20=620$."
+      },
+      {
+       "en": "GRU: $3\\times620=1{,}860$. LSTM: $4\\times620=2{,}480$.",
+       "ar": "GRU: $3\\times620=1{,}860$. وLSTM: $4\\times620=2{,}480$."
+      },
+      {
+       "en": "GRU memory: $h_t=(1-0.3)\\times0.5+0.3\\times0.8$.",
+       "ar": "ذاكرة GRU: $h_t=(1-0.3)\\times0.5+0.3\\times0.8$."
+      },
+      {
+       "en": "$=0.35+0.24=0.59$.",
+       "ar": "الحساب: $=0.35+0.24=0.59$."
+      }
+     ],
+     "ans": {
+      "en": "620, 1,860, 2,480 parameters; $h_t=0.59$.",
+      "ar": "620 و1,860 و2,480 معاملاً؛ و$h_t=0.59$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Thinking an RNN has a separate set of weights for every time step.",
+      "ar": "الظن أن للشبكة التكرارية مجموعة أوزان مستقلة لكل خطوة زمنية."
+     },
+     "cause": {
+      "en": "The unrolled diagram draws a box for each step.",
+      "ar": "الرسم المفرود يرسم مربعاً لكل خطوة."
+     },
+     "right": {
+      "en": "The boxes are copies sharing the same weights, so the parameter count does not grow with sequence length.",
+      "ar": "المربعات نسخ تتشارك الأوزان نفسها، فلا يزيد عدد المعاملات بزيادة طول التسلسل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "An LSTM can never have vanishing gradients.",
+      "ar": "LSTM لا يمكن أن تعاني من تلاشي التدرجات أبداً."
+     },
+     "cause": {
+      "en": "Textbooks say the gates 'solve' the problem.",
+      "ar": "تقول الكتب إن البوابات «تحل» المشكلة."
+     },
+     "right": {
+      "en": "Gates make it much easier to keep information over long spans, but very long sequences are still hard, which is one reason attention was invented.",
+      "ar": "تجعل البوابات حفظ المعلومات عبر مدى طويل أسهل بكثير، لكن التسلسلات الطويلة جداً تبقى صعبة، وهذا أحد أسباب اختراع الانتباه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Confusing the hidden state $h_t$ with the cell state $c_t$.",
+      "ar": "الخلط بين الحالة المخفية $h_t$ وحالة الخلية $c_t$."
+     },
+     "cause": {
+      "en": "Both are 'memory' in casual descriptions.",
+      "ar": "كلتاهما «ذاكرة» في الأوصاف العابرة."
+     },
+     "right": {
+      "en": "$c_t$ is the long-term conveyor belt; $h_t=o\\odot\\tanh(c_t)$ is the filtered view that goes to the next layer and the next step.",
+      "ar": "$c_t$ هو الحزام طويل الأمد؛ و$h_t=o\\odot\\tanh(c_t)$ هو النظرة المرشّحة التي تذهب إلى الطبقة التالية والخطوة التالية."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Attention and transformers",
+    "ar": "الانتباه والمحوّلات"
+   },
+   "idea": [
+    {
+     "en": "You are in a library with a question in your head. Each book has a label on its spine (a key) and its content inside (a value). You compare your question with every label, decide how relevant each book is, then read a blend of the books, taking more from the relevant ones. You did not read the books one by one in order; you looked at all of them at once and weighted them. That is attention: query, keys, values.",
+     "ar": "أنت في مكتبة وفي ذهنك سؤال. لكل كتاب عنوان على ظهره (مفتاح Key) ومحتوى بداخله (قيمة Value). تقارن سؤالك (استعلام Query) بكل عنوان وتقرر مدى صلة كل كتاب ثم تقرأ مزيجاً من الكتب آخذاً أكثر من ذات الصلة. لم تقرأ الكتب واحداً بعد آخر بالترتيب، بل نظرت إليها كلها دفعة واحدة ووزنتها. هذا هو الانتباه (Attention)."
+    },
+    {
+     "en": "In a sentence, each word makes a query, and every word offers a key and a value. A word's new representation is a weighted mix of all words' values, with weights from how well its query matches their keys. In self-attention the queries, keys and values all come from the same sentence, so each word looks at every other word. The picture stops being accurate because the library labels are learned, not given: the network learns what to ask and what to advertise. Attention was first added to RNN translation models and then the 2017 paper 'Attention Is All You Need' (Vaswani et al.) built the transformer from attention alone.",
+     "ar": "في الجملة تصنع كل كلمة استعلاماً وتقدم كل كلمة مفتاحاً وقيمة. وتمثيل الكلمة الجديد مزيج موزون من قيم كل الكلمات بأوزان تأتي من مدى تطابق استعلامها مع مفاتيحها. وفي الانتباه الذاتي (Self-attention) تأتي الاستعلامات والمفاتيح والقيم كلها من الجملة نفسها فتنظر كل كلمة إلى كل كلمة. وتخرج الصورة عن الدقة لأن عناوين المكتبة تُتعلم ولا تُعطى: تتعلم الشبكة ماذا تسأل وماذا تعلن. أُضيف الانتباه أولاً إلى نماذج الترجمة التكرارية، ثم بنت ورقة 2017 «Attention Is All You Need» (فاسواني وآخرون) المحوّل (Transformer) من الانتباه وحده."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Scaled dot-product attention: $\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}\\!\\left(\\dfrac{QK^{T}}{\\sqrt{d_k}}\\right)V$. Steps: (1) scores $=QK^T$, one dot product for each query-key pair; (2) divide by $\\sqrt{d_k}$; (3) softmax on each row, so each row of weights sums to 1; (4) multiply by $V$ to mix the values. Here $Q$, $K$, $V$ come from the input $X$ by learned matrices: $Q=XW_Q$, $K=XW_K$, $V=XW_V$. The division by $\\sqrt{d_k}$ matters: dot products of $d_k$-dimensional vectors have spread about $\\sqrt{d_k}$, and large scores make softmax almost one-hot with tiny gradients.",
+     "ar": "الانتباه بالجداء النقطي المقيّس: $\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}\\!\\left(\\dfrac{QK^{T}}{\\sqrt{d_k}}\\right)V$. الخطوات: (1) الدرجات $=QK^T$ جداء نقطي لكل زوج استعلام-مفتاح؛ (2) القسمة على $\\sqrt{d_k}$؛ (3) سوفتماكس على كل صف فيكون مجموع كل صف من الأوزان 1؛ (4) الضرب في $V$ لمزج القيم. وتأتي $Q$ و$K$ و$V$ من المدخل $X$ بمصفوفات متعلَّمة: $Q=XW_Q$ و$K=XW_K$ و$V=XW_V$. والقسمة على $\\sqrt{d_k}$ مهمة: فالجداء النقطي لمتجهات ببعد $d_k$ يكون انتشاره نحو $\\sqrt{d_k}$، والدرجات الكبيرة تجعل السوفتماكس شبه أحادي الترميز بتدرجات ضئيلة."
+    },
+    {
+     "en": "Multi-head attention runs $h$ attentions in parallel, each with its own $W_Q,W_K,W_V$ and a smaller size $d_k=d_{model}/h$ (for example 512/8=64), then concatenates the results and applies an output matrix $W_O$. Different heads can learn different relations. Attention has no sense of order by itself, so positional encoding adds position information to the word vectors (sine and cosine patterns in the original paper, learned vectors in many later models). A causal mask hides future words (sets their scores to $-\\infty$ before softmax) so that a text-generating model cannot cheat.",
+     "ar": "الانتباه متعدد الرؤوس (Multi-head) يشغّل $h$ انتباهاً بالتوازي، لكل رأس $W_Q,W_K,W_V$ خاصة به وحجم أصغر $d_k=d_{model}/h$ (مثلاً 512/8=64) ثم تُضم النتائج وتُطبَّق مصفوفة إخراج $W_O$. وقد تتعلم الرؤوس المختلفة علاقات مختلفة. والانتباه لا يعرف الترتيب بذاته، فيضيف الترميز الموضعي (Positional encoding) معلومات الموضع إلى متجهات الكلمات (أنماط جيب وجيب تمام في الورقة الأصلية ومتجهات متعلَّمة في نماذج كثيرة لاحقة). والقناع السببي (Causal mask) يخفي الكلمات المستقبلية (يجعل درجاتها $-\\infty$ قبل السوفتماكس) كي لا يغش نموذج يولّد النص."
+    },
+    {
+     "en": "A transformer block = multi-head attention, then a small dense network applied to each position, each wrapped with a residual connection and layer normalisation. Stack many blocks. Encoder-only models (BERT type) read the whole text and suit understanding tasks; decoder-only models (GPT type) predict the next token with a causal mask and suit text generation; encoder-decoder models suit translation. Strengths: every word sees every other word in one step, and the computation parallelises well on GPUs (an RNN must go step by step). Weakness: the cost grows with the square of the sequence length, $n^2$ scores per head. Large language models are huge decoder transformers trained on enormous text; their size and exact figures change quickly, so check your course notes.",
+     "ar": "كتلة المحوّل = انتباه متعدد الرؤوس ثم شبكة كثيفة صغيرة تُطبَّق على كل موضع، وكل منهما ملفوف بوصلة متبقية وتطبيع للطبقة (Layer normalisation). وتُكدَّس كتل كثيرة. نماذج المرمّز فقط (نوع BERT) تقرأ النص كله وتناسب مهام الفهم؛ ونماذج الفاكّ فقط (نوع GPT) تتنبأ بالرمز التالي بقناع سببي وتناسب توليد النص؛ ونماذج المرمّز-الفاكّ تناسب الترجمة. المزايا: كل كلمة ترى كل كلمة في خطوة واحدة، والحساب يتوازى جيداً على وحدات GPU (أما الشبكة التكرارية فتسير خطوة خطوة). العيب: تنمو الكلفة بمربع طول التسلسل، أي $n^2$ درجة لكل رأس. والنماذج اللغوية الكبيرة (LLMs) محوّلات فاكّة ضخمة تُدرَّب على نصوص هائلة؛ وأحجامها وأرقامها الدقيقة تتغير بسرعة فراجع ملاحظات مقررك."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can compute attention by hand, explain each part of the formula, and say why transformers replaced recurrent networks for language.",
+     "ar": "تستطيع حساب الانتباه يدوياً وشرح كل جزء من الصيغة وبيان سبب حلول المحوّلات محل الشبكات التكرارية في اللغة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Two tokens, $d_k=2$. $Q=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$, $K=\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}$, $V=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$. Compute the attention output.",
+      "ar": "كلمتان و$d_k=2$. $Q=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$ و$K=\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}$ و$V=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$. احسب مخرج الانتباه."
+     },
+     "steps": [
+      {
+       "en": "$QK^T$: query 1 $(1,0)$ with keys $(1,0)$ and $(1,1)$ gives $(1,1)$; query 2 $(0,1)$ gives $(0,1)$. So the scores are $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$.",
+       "ar": "$QK^T$: الاستعلام 1 $(1,0)$ مع المفتاحين $(1,0)$ و$(1,1)$ يعطي $(1,1)$؛ والاستعلام 2 $(0,1)$ يعطي $(0,1)$. فالدرجات $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$."
+      },
+      {
+       "en": "Divide by $\\sqrt2=1.4142$: $\\begin{pmatrix}0.7071&0.7071\\\\0&0.7071\\end{pmatrix}$.",
+       "ar": "نقسم على $\\sqrt2=1.4142$: $\\begin{pmatrix}0.7071&0.7071\\\\0&0.7071\\end{pmatrix}$."
+      },
+      {
+       "en": "Row softmax: row 1 equal scores gives $(0.5,0.5)$; row 2: $e^0=1$, $e^{0.7071}=2.0281$, sum 3.0281, weights $(0.3302,0.6698)$.",
+       "ar": "سوفتماكس الصفوف: الصف 1 درجتان متساويتان فيعطي $(0.5,0.5)$؛ والصف 2: $e^0=1$ و$e^{0.7071}=2.0281$ والمجموع 3.0281 فالأوزان $(0.3302,0.6698)$."
+      },
+      {
+       "en": "Output: row 1 $=0.5(1,2)+0.5(3,4)=(2,3)$; row 2 $=0.3302(1,2)+0.6698(3,4)=(2.3395,3.3395)$.",
+       "ar": "المخرج: الصف 1 $=0.5(1,2)+0.5(3,4)=(2,3)$؛ والصف 2 $=0.3302(1,2)+0.6698(3,4)=(2.3395,3.3395)$."
+      }
+     ],
+     "ans": {
+      "en": "$\\begin{pmatrix}2&3\\\\2.3395&3.3395\\end{pmatrix}$.",
+      "ar": "الجواب: $\\begin{pmatrix}2&3\\\\2.3395&3.3395\\end{pmatrix}$."
+     }
+    },
+    {
+     "q": {
+      "en": "Why divide by $\\sqrt{d_k}$? Take $d_k=64$ and two scores $(8,0)$ before scaling. Compare the softmax weights with and without the division.",
+      "ar": "لماذا نقسم على $\\sqrt{d_k}$؟ خذ $d_k=64$ ودرجتين $(8,0)$ قبل القياس. قارن أوزان السوفتماكس مع القسمة وبدونها."
+     },
+     "steps": [
+      {
+       "en": "Without scaling: $e^8/(e^8+e^0)=2981/2982=0.99966$. Almost all weight on one word.",
+       "ar": "بدون قياس: $e^8/(e^8+e^0)=2981/2982=0.99966$. كل الوزن تقريباً على كلمة واحدة."
+      },
+      {
+       "en": "$\\sqrt{64}=8$, so scaled scores are $(1,0)$.",
+       "ar": "$\\sqrt{64}=8$ فالدرجات المقيّسة $(1,0)$."
+      },
+      {
+       "en": "With scaling: $e/(e+1)=0.7311$ and $0.2689$. The weights are spread, and the gradient through softmax is healthy.",
+       "ar": "مع القياس: $e/(e+1)=0.7311$ و$0.2689$. الأوزان موزعة وتدرج السوفتماكس سليم."
+      },
+      {
+       "en": "With the near one-hot weights the softmax gradient is tiny, so learning would stall.",
+       "ar": "ومع الأوزان القريبة من أحادية الترميز يكون تدرج السوفتماكس ضئيلاً فيتوقف التعلم."
+      }
+     ],
+     "ans": {
+      "en": "0.99966 without scaling; 0.7311 with it.",
+      "ar": "0.99966 بدون قياس؛ و0.7311 معه."
+     }
+    },
+    {
+     "q": {
+      "en": "A transformer layer has $d_{model}=512$ and $h=8$ heads. Give $d_k$, and the number of weights in $W_Q,W_K,W_V,W_O$ together (no biases). For a sequence of $n=1000$ tokens, how many attention scores per head?",
+      "ar": "طبقة محوّل فيها $d_{model}=512$ و$h=8$ رؤوس. أعطِ $d_k$ وعدد الأوزان في $W_Q,W_K,W_V,W_O$ معاً (بلا انحيازات). ولتسلسل من $n=1000$ رمز كم درجة انتباه لكل رأس؟"
+     },
+     "steps": [
+      {
+       "en": "$d_k=512/8=64$.",
+       "ar": "الحساب: $d_k=512/8=64$."
+      },
+      {
+       "en": "Each of the four matrices combined over all heads is $512\\times512=262{,}144$.",
+       "ar": "كل مصفوفة من الأربع مجمّعة على كل الرؤوس حجمها $512\\times512=262{,}144$."
+      },
+      {
+       "en": "Total $=4\\times262{,}144=1{,}048{,}576$ weights.",
+       "ar": "المجموع $=4\\times262{,}144=1{,}048{,}576$ وزناً."
+      },
+      {
+       "en": "Scores per head $=n^2=1000^2=1{,}000{,}000$, which is why long inputs are expensive.",
+       "ar": "الدرجات لكل رأس $=n^2=1000^2=1{,}000{,}000$ ولهذا كانت المدخلات الطويلة مكلفة."
+      }
+     ],
+     "ans": {
+      "en": "$d_k=64$; 1,048,576 weights; $10^6$ scores per head.",
+      "ar": "$d_k=64$؛ و1,048,576 وزناً؛ و$10^6$ درجة لكل رأس."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "The softmax in attention is taken over the columns or over the whole matrix.",
+      "ar": "السوفتماكس في الانتباه يؤخذ على الأعمدة أو على المصفوفة كلها."
+     },
+     "cause": {
+      "en": "The matrix form hides which index is summed.",
+      "ar": "الصيغة المصفوفية تخفي أي فهرس يُجمع."
+     },
+     "right": {
+      "en": "Softmax is applied along each row: each query gets weights over all keys that sum to 1.",
+      "ar": "يُطبَّق السوفتماكس على كل صف: كل استعلام ينال أوزاناً على كل المفاتيح مجموعها 1."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Believing a transformer knows word order automatically.",
+      "ar": "الظن أن المحوّل يعرف ترتيب الكلمات تلقائياً."
+     },
+     "cause": {
+      "en": "RNNs get order for free from their step-by-step design.",
+      "ar": "الشبكات التكرارية تأخذ الترتيب مجاناً من تصميمها خطوة بخطوة."
+     },
+     "right": {
+      "en": "Attention treats the input as a set. Order must be added with positional encodings.",
+      "ar": "الانتباه يعامل المدخل كمجموعة. ويجب إضافة الترتيب بالترميز الموضعي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Saying attention is cheaper than an RNN for long inputs.",
+      "ar": "القول إن الانتباه أرخص من الشبكة التكرارية للمدخلات الطويلة."
+     },
+     "cause": {
+      "en": "It is faster to train because it is parallel, which is confused with being cheaper in total.",
+      "ar": "هو أسرع تدريباً لأنه متوازٍ فيُخلط ذلك بكونه أرخص إجمالاً."
+     },
+     "right": {
+      "en": "Attention parallelises well but its cost is $n^2$ in the length; an RNN is $n$ steps but sequential.",
+      "ar": "الانتباه يتوازى جيداً لكن كلفته $n^2$ بالنسبة للطول، والشبكة التكرارية $n$ خطوة لكنها متتابعة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Transfer learning, autoencoders and generative models",
+    "ar": "التعلم بالنقل والمشفّرات الذاتية والنماذج التوليدية"
+   },
+   "idea": [
+    {
+     "en": "A new employee who is already a good driver does not learn driving again to become a delivery driver. She keeps the driving skill and only learns the routes. Transfer learning does the same: take a network trained on a huge data set (like ImageNet), keep its general skills (edges, shapes, textures), and teach it only your small task. An autoencoder is a different idea: a person asked to describe a picture in ten words and then redraw it from those words; the ten words are the compressed essence. A generative model goes a step further: it learns the essence well enough to invent new pictures.",
+     "ar": "موظفة جديدة سائقة ماهرة لا تعيد تعلم القيادة لتصبح سائقة توصيل؛ تحتفظ بمهارة القيادة وتتعلم الطرق فقط. والتعلم بالنقل (Transfer learning) يفعل ذلك: خذ شبكة دُرّبت على بيانات ضخمة (مثل ImageNet) واحتفظ بمهاراتها العامة (حواف وأشكال وملمس) وعلّمها مهمتك الصغيرة فقط. أما المشفّر الذاتي (Autoencoder) فهو فكرة مختلفة: شخص يُطلب منه وصف صورة بعشر كلمات ثم رسمها من جديد من هذه الكلمات؛ والكلمات العشر هي الخلاصة المضغوطة. والنموذج التوليدي (Generative model) يخطو أبعد: يتعلم الخلاصة جيداً حتى يستطيع ابتكار صور جديدة."
+    },
+    {
+     "en": "Mapping: the driving skill is the early layers of a pretrained network (general features); the routes are the new final layers (task features). The ten words are the code in the bottleneck layer of the autoencoder. The picture stops being accurate in one place: transfer works well only if the old and new tasks share low-level features. A network trained on photos helps with medical X-rays far less than with other photos, though it often still helps.",
+     "ar": "الربط: مهارة القيادة هي الطبقات الأولى في الشبكة المدربة مسبقاً (خصائص عامة)؛ والطرق هي الطبقات الأخيرة الجديدة (خصائص المهمة). والكلمات العشر هي الشفرة في طبقة عنق الزجاجة للمشفّر الذاتي. وتخرج الصورة عن الدقة في موضع: ينجح النقل جيداً فقط إذا اشترك المهمتان القديمة والجديدة في الخصائص المنخفضة المستوى. فالشبكة المدربة على الصور الفوتوغرافية تفيد أشعة X الطبية أقل بكثير مما تفيد صوراً فوتوغرافية أخرى، وإن كانت تفيد غالباً."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Two ways to reuse a pretrained network. Feature extraction: freeze all pretrained layers (their weights do not change), replace the last layer with a new one for your classes, and train only the new layer. Fine-tuning: start from the pretrained weights, replace the head, and then train some or all layers with a small learning rate (for example 10 to 100 times smaller than for the new head) so the useful features are adjusted, not destroyed. Rule of thumb: little data, similar task: freeze and train only the head; more data, or a different domain: fine-tune more layers. Early layers hold general features, later layers hold task-specific ones.",
+     "ar": "طريقتان لإعادة استعمال شبكة مدربة مسبقاً. استخراج الخصائص (Feature extraction): جمّد كل الطبقات المدربة (لا تتغير أوزانها) واستبدل الطبقة الأخيرة بطبقة جديدة لفئاتك ودرّب الطبقة الجديدة وحدها. والضبط الدقيق (Fine-tuning): ابدأ من الأوزان المدربة مسبقاً واستبدل الرأس ثم درّب بعض الطبقات أو كلها بمعدل تعلم صغير (مثلاً أصغر 10 إلى 100 مرة من معدل الرأس الجديد) كي تُعدَّل الخصائص النافعة ولا تُدمَّر. قاعدة تقريبية: بيانات قليلة ومهمة مشابهة: جمّد ودرّب الرأس فقط؛ وبيانات أكثر أو مجال مختلف: اضبط طبقات أكثر. والطبقات الأولى تحمل خصائص عامة والمتأخرة تحمل خصائص المهمة."
+    },
+    {
+     "en": "Autoencoder: an encoder compresses the input $x$ into a short code $z$ (the bottleneck), and a decoder rebuilds $\\hat x$ from $z$. Loss = reconstruction error, such as MSE between $x$ and $\\hat x$. It needs no labels (unsupervised or self-supervised). Uses: compression, noise removal (denoising autoencoder: feed noisy input, target the clean one), anomaly detection (a poor reconstruction means an unusual input). If the code is as large as the input, the network can just copy; the narrow bottleneck forces it to learn structure.",
+     "ar": "المشفّر الذاتي: مرمّز يضغط المدخل $x$ إلى شفرة قصيرة $z$ (عنق الزجاجة) وفاكّ يعيد بناء $\\hat x$ من $z$. والخسارة = خطأ إعادة البناء مثل MSE بين $x$ و$\\hat x$. ولا يحتاج تسميات (تعلم غير خاضع للإشراف أو ذاتي الإشراف). الاستعمالات: الضغط وإزالة الضوضاء (مشفّر إزالة الضوضاء: مدخل مشوّش والهدف النظيف) وكشف الشذوذ (إعادة بناء رديئة تعني مدخلاً غير معتاد). ولو كانت الشفرة بحجم المدخل لنسخ الشبكة فقط؛ فعنق الزجاجة الضيق يجبرها على تعلم البنية."
+    },
+    {
+     "en": "Generative models learn the distribution of the data so they can produce new samples. VAE (variational autoencoder): the encoder outputs a mean $\\mu$ and spread $\\sigma$, the code is sampled as $z=\\mu+\\sigma\\varepsilon$ with $\\varepsilon\\sim N(0,1)$ (the reparameterisation trick, which keeps backprop possible), and the loss is reconstruction error plus a KL-divergence term that keeps codes near a standard normal; generate by decoding random $z$. GAN (generative adversarial network): a generator makes fakes, a discriminator tells real from fake; they train against each other. Diffusion model: add noise to images step by step, then train a network to remove noise one step at a time; generate by starting from pure noise and denoising. Autoregressive models (language models) generate one token at a time from the previous ones. Generated output can be wrong or invented, so it needs checking.",
+     "ar": "النماذج التوليدية تتعلم توزيع البيانات لتنتج عينات جديدة. المشفّر الذاتي التبايني (VAE): يخرج المرمّز متوسطاً $\\mu$ وانتشاراً $\\sigma$ وتؤخذ الشفرة عينة $z=\\mu+\\sigma\\varepsilon$ مع $\\varepsilon\\sim N(0,1)$ (حيلة إعادة التعيين Reparameterisation التي تبقي الانتشار الخلفي ممكناً) والخسارة = خطأ إعادة البناء + حد تباعد KL يبقي الشفرات قرب التوزيع الطبيعي المعياري؛ ونولّد بفك شفرة $z$ عشوائية. والشبكة التوليدية التخاصمية (GAN): مولّد يصنع مزيفات ومميّز يفرّق الحقيقي من المزيف؛ يتدربان ضد بعضهما. ونموذج الانتشار (Diffusion): نضيف الضوضاء إلى الصور خطوة خطوة ثم ندرّب شبكة على إزالة الضوضاء خطوة خطوة؛ ونولّد بالبدء من ضوضاء خالصة وإزالتها. والنماذج ذاتية الانحدار (النماذج اللغوية) تولّد رمزاً واحداً في كل مرة من الرموز السابقة. وقد يكون الناتج المولَّد خاطئاً أو مختلقاً فيحتاج تدقيقاً."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can choose between feature extraction and fine-tuning, size an autoencoder, and explain how VAEs, GANs, diffusion and language models generate.",
+     "ar": "تستطيع الاختيار بين استخراج الخصائص والضبط الدقيق وتحديد حجم مشفّر ذاتي وشرح طريقة التوليد في VAE وGAN والانتشار والنماذج اللغوية."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A pretrained network ends with a 2048-feature vector. You want 5 classes and have only 800 images. Count the parameters you train with feature extraction and say which strategy fits.",
+      "ar": "شبكة مدربة مسبقاً تنتهي بمتجه من 2048 خاصية. تريد 5 فئات ولديك 800 صورة فقط. احسب المعاملات التي تدربها باستخراج الخصائص وبيّن الاستراتيجية المناسبة."
+     },
+     "steps": [
+      {
+       "en": "New head: $2048\\times5$ weights $+5$ biases $=10{,}240+5=10{,}245$.",
+       "ar": "الرأس الجديد: $2048\\times5$ وزناً $+5$ انحيازات $=10{,}240+5=10{,}245$."
+      },
+      {
+       "en": "All the pretrained layers are frozen: they stay unchanged and need no gradients.",
+       "ar": "كل الطبقات المدربة مجمدة: تبقى دون تغيير ولا تحتاج تدرجات."
+      },
+      {
+       "en": "With 800 images, training millions of weights would overfit.",
+       "ar": "مع 800 صورة سيؤدي تدريب ملايين الأوزان إلى إفراط في الملاءمة."
+      },
+      {
+       "en": "So feature extraction (train only the head) is the safer choice; fine-tune later layers only if validation results stop improving.",
+       "ar": "فاستخراج الخصائص (تدريب الرأس فقط) هو الخيار الأسلم؛ ولا تضبط الطبقات المتأخرة إلا إذا توقف تحسن نتائج التحقق."
+      }
+     ],
+     "ans": {
+      "en": "10,245 trainable parameters; use feature extraction.",
+      "ar": "10,245 معاملاً قابلاً للتدريب؛ والمناسب استخراج الخصائص."
+     }
+    },
+    {
+     "q": {
+      "en": "An autoencoder maps 784 inputs to a code of 32 and back to 784 (one dense layer each way). Count its parameters and the compression ratio. Then find the reconstruction MSE for $x=(0.2,0.8,0.5)$, $\\hat x=(0.1,0.9,0.5)$.",
+      "ar": "مشفّر ذاتي يحوّل 784 مدخلاً إلى شفرة من 32 ثم يعيدها إلى 784 (طبقة كثيفة في كل اتجاه). احسب معاملاته ونسبة الضغط. ثم أوجد MSE لإعادة البناء عندما $x=(0.2,0.8,0.5)$ و$\\hat x=(0.1,0.9,0.5)$."
+     },
+     "steps": [
+      {
+       "en": "Encoder: $784\\times32+32=25{,}120$.",
+       "ar": "المرمّز: $784\\times32+32=25{,}120$."
+      },
+      {
+       "en": "Decoder: $32\\times784+784=25{,}872$. Total $=50{,}992$.",
+       "ar": "الفاكّ: $32\\times784+784=25{,}872$. المجموع $=50{,}992$."
+      },
+      {
+       "en": "Compression ratio $=784/32=24.5$.",
+       "ar": "نسبة الضغط $=784/32=24.5$."
+      },
+      {
+       "en": "MSE: errors $0.1,-0.1,0$; squares $0.01,0.01,0$; mean $0.02/3=0.00667$.",
+       "ar": "MSE: الأخطاء $0.1$ و$-0.1$ و$0$؛ مربعاتها $0.01$ و$0.01$ و$0$؛ والمتوسط $0.02/3=0.00667$."
+      }
+     ],
+     "ans": {
+      "en": "50,992 parameters; 24.5 times compression; MSE 0.00667.",
+      "ar": "50,992 معاملاً؛ وضغط 24.5 مرة؛ و MSE تساوي 0.00667."
+     }
+    },
+    {
+     "q": {
+      "en": "Match each task to the model type: (a) generate realistic faces by turning noise into images step by step; (b) flag unusual machine sensor readings using reconstruction error; (c) continue a text one token at a time; (d) two networks compete, one forging and one detecting.",
+      "ar": "طابق كل مهمة بنوع النموذج: (أ) توليد وجوه واقعية بتحويل الضوضاء إلى صور خطوة خطوة؛ (ب) تمييز قراءات مستشعرات غير معتادة بخطأ إعادة البناء؛ (ج) إكمال نص رمزاً رمزاً؛ (د) شبكتان تتنافسان إحداهما تزوّر والأخرى تكشف."
+     },
+     "steps": [
+      {
+       "en": "(a) turning noise into an image by repeated denoising is a diffusion model.",
+       "ar": "(أ) تحويل الضوضاء إلى صورة بإزالتها المتكررة هو نموذج انتشار."
+      },
+      {
+       "en": "(b) reconstruction error as an anomaly score is an autoencoder.",
+       "ar": "(ب) خطأ إعادة البناء كدرجة شذوذ هو مشفّر ذاتي."
+      },
+      {
+       "en": "(c) one token at a time from the previous ones is an autoregressive language model (a decoder transformer).",
+       "ar": "(ج) رمز واحد في كل مرة من السابقة هو نموذج لغوي ذاتي الانحدار (محوّل فاكّ)."
+      },
+      {
+       "en": "(d) forger versus detective is a GAN: generator and discriminator.",
+       "ar": "(د) المزوّر مقابل المحقق هو GAN: مولّد ومميّز."
+      }
+     ],
+     "ans": {
+      "en": "(a) diffusion, (b) autoencoder, (c) language model, (d) GAN.",
+      "ar": "(أ) الانتشار، (ب) المشفّر الذاتي، (ج) النموذج اللغوي، (د) GAN."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Fine-tuning with the same large learning rate as training from scratch.",
+      "ar": "الضبط الدقيق بمعدل التعلم الكبير نفسه المستعمل في التدريب من الصفر."
+     },
+     "cause": {
+      "en": "The code looks the same, so the setting is copied.",
+      "ar": "الشيفرة تبدو واحدة فيُنسخ الإعداد."
+     },
+     "right": {
+      "en": "A large rate wrecks the pretrained features (catastrophic forgetting). Use a small rate for pretrained layers.",
+      "ar": "المعدل الكبير يحطم الخصائص المدربة مسبقاً (النسيان الكارثي). استعمل معدلاً صغيراً للطبقات المدربة مسبقاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using an autoencoder bottleneck as big as the input and calling it compression.",
+      "ar": "استعمال عنق زجاجة بحجم المدخل نفسه وتسميته ضغطاً."
+     },
+     "cause": {
+      "en": "The network trains well, so it looks successful.",
+      "ar": "الشبكة تتدرب جيداً فيبدو أنها نجحت."
+     },
+     "right": {
+      "en": "It can learn the identity (copying) and learns nothing useful. The code must be smaller (or regularised).",
+      "ar": "قد تتعلم دالة الهوية (النسخ) ولا تتعلم شيئاً مفيداً. يجب أن تكون الشفرة أصغر (أو منظَّمة)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Assuming generated text or images are true or original.",
+      "ar": "افتراض أن النص أو الصور المولَّدة صحيحة أو أصلية."
+     },
+     "cause": {
+      "en": "Output looks fluent and confident.",
+      "ar": "المخرج يبدو سلساً وواثقاً."
+     },
+     "right": {
+      "en": "Generative models produce what is statistically likely, not what is verified. Check facts, and respect copyright and privacy.",
+      "ar": "النماذج التوليدية تنتج ما هو محتمل إحصائياً لا ما هو مثبت. تحقق من الوقائع واحترم حقوق النشر والخصوصية."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Training workflow, GPUs and responsible use",
+    "ar": "سير التدريب ووحدات GPU والاستعمال المسؤول"
+   },
+   "idea": [
+    {
+     "en": "Cooking a good meal for guests is not only the recipe. You taste while cooking, you keep the final dish for the guests and do not nibble it first, and you think about who is eating (allergies, taste). Training a network is the same. You split your data so that you can taste (validation) and keep a final sealed portion (test). You adjust the heat and the time (hyperparameters). And you think about who will be affected by the dish before you serve it.",
+     "ar": "إعداد وجبة جيدة للضيوف ليس وصفة فقط. أنت تتذوق أثناء الطهي، وتحتفظ بالطبق النهائي للضيوف ولا تنقر منه قبلهم، وتفكر فيمن سيأكل (الحساسية والذوق). وتدريب الشبكة كذلك. فأنت تقسم بياناتك لتتذوق (التحقق Validation) وتحتفظ بحصة نهائية مختومة (الاختبار Test). وتضبط الحرارة والزمن (المعاملات الفائقة Hyperparameters). وتفكر فيمن سيتأثر بالطبق قبل أن تقدمه."
+    },
+    {
+     "en": "The three-way split matches the picture: training data teaches the weights, validation data guides your choices (architecture, learning rate, when to stop), test data is touched once at the very end to report honest performance. If you tune on the test set it stops being a fair judge. The picture stops being accurate for responsible use: unlike a meal, a model can keep affecting people for years, in ways you cannot taste in advance, which is why fairness, privacy and honesty checks are part of the workflow, not an extra.",
+     "ar": "التقسيم الثلاثي يطابق الصورة: بيانات التدريب تعلّم الأوزان، وبيانات التحقق توجّه اختياراتك (البنية ومعدل التعلم ووقت التوقف)، وبيانات الاختبار تُلمس مرة واحدة في النهاية لتقرير أداء صادق. وإذا ضبطتَ على مجموعة الاختبار لم تعد حكماً عادلاً. وتخرج الصورة عن الدقة في الاستعمال المسؤول: فخلافاً للوجبة قد يستمر النموذج في التأثير على الناس سنوات بطرق لا تتذوقها مسبقاً، ولهذا كانت فحوص العدالة والخصوصية والأمانة جزءاً من سير العمل لا إضافة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Workflow. (1) Define the task and the metric (accuracy, F1, MSE). (2) Collect and clean data; split before any processing that learns from data (train 60 to 80%, validation 10 to 20%, test 10 to 20%; for time series split by time, never at random). (3) Compute normalisation statistics (mean, standard deviation) on the training set only; using the whole data set leaks information from test into training (data leakage). (4) Build a simple baseline first. (5) Sanity check: the model should be able to overfit one tiny batch; if it cannot, there is a bug. (6) Train, watching training and validation curves. (7) Tune hyperparameters on validation. (8) Evaluate once on test. Data augmentation creates modified copies (flip, crop, small rotation, colour change for images) to fight overfitting; keep label-preserving only (flipping a handwritten 6 may produce something else).",
+     "ar": "سير العمل. (1) حدّد المهمة والمقياس (الدقة أو F1 أو MSE). (2) اجمع البيانات ونظّفها وقسّمها قبل أي معالجة تتعلم من البيانات (تدريب 60 إلى 80% وتحقق 10 إلى 20% واختبار 10 إلى 20%؛ وفي السلاسل الزمنية قسّم بحسب الزمن لا عشوائياً). (3) احسب إحصاءات التطبيع (المتوسط والانحراف المعياري) من مجموعة التدريب وحدها؛ فاستعمال البيانات كلها يسرّب معلومات من الاختبار إلى التدريب (تسرّب البيانات Data leakage). (4) ابنِ أولاً نموذجاً أساسياً بسيطاً (Baseline). (5) فحص السلامة: يجب أن يتمكن النموذج من الإفراط في ملاءمة دفعة صغيرة واحدة؛ فإن لم يستطع ففي الشيفرة خطأ. (6) درّب وراقب منحنيي التدريب والتحقق. (7) اضبط المعاملات الفائقة على التحقق. (8) قيّم مرة واحدة على الاختبار. والزيادة الاصطناعية (Data augmentation) تصنع نسخاً معدلة (قلب وقص وتدوير صغير وتغيير لون للصور) لمحاربة الإفراط في الملاءمة؛ وأبقِ على ما يحفظ التسمية فقط (فقلب الرقم 6 المكتوب بخط اليد قد يعطي شيئاً آخر)."
+    },
+    {
+     "en": "Hyperparameters to tune, roughly in order of importance: learning rate, batch size, number of epochs (use early stopping), model depth and width, dropout rate, weight decay $\\lambda$, optimiser. Random search usually beats grid search for the same budget. Change one thing at a time and record each run. GPUs (graphics processing units) have thousands of simple cores that do many multiplications at once, ideal for the matrix products in a network, so a GPU trains many times faster than a CPU. Memory limits the model and batch size: for float32 each parameter takes 4 bytes; training with Adam also stores gradients and two moment values, so about $4\\times$ the weight memory, plus activations that grow with batch size. Mixed precision (16-bit numbers) cuts memory and time.",
+     "ar": "المعاملات الفائقة التي تُضبط، تقريباً بحسب الأهمية: معدل التعلم وحجم الدفعة وعدد الحقب (واستعمل الإيقاف المبكر) وعمق النموذج وعرضه ومعدل الإسقاط واضمحلال الأوزان $\\lambda$ والمحسِّن. والبحث العشوائي يتفوق عادة على البحث الشبكي بالميزانية نفسها. غيّر شيئاً واحداً في المرة وسجّل كل تجربة. ووحدات GPU (معالجات الرسوميات) فيها آلاف النوى البسيطة التي تجري ضرباً كثيراً دفعة واحدة وهو مثالي لضرب المصفوفات في الشبكة، فتدرّب أسرع من وحدة CPU بمرات كثيرة. والذاكرة تحدّ حجم النموذج والدفعة: في float32 يأخذ كل معامل 4 بايت؛ والتدريب بآدم يخزن أيضاً التدرجات وقيمتي عزم، فنحو $4\\times$ ذاكرة الأوزان، إضافة إلى التنشيطات التي تنمو مع حجم الدفعة. والدقة المختلطة (أرقام 16 بت) تخفض الذاكرة والزمن."
+    },
+    {
+     "en": "Responsible use. Bias: a model learns the patterns in its data, including unfair ones; if the data under-represents a group, errors are higher for that group. Check performance per group, not only on average. Privacy: models can memorise personal data; collect only what is needed, with consent. Explainability: people affected by a decision may need a reason; use tools that show which inputs mattered and keep a human in the loop for important decisions. Misuse: deepfakes and automated misinformation. Energy: training large models uses a lot of electricity, so prefer reusing pretrained models, smaller models and efficient training (check current figures in your course notes). Document the data and the model (data sheets and model cards: purpose, data, limits). Follow your organisation's and the country's AI rules; in Saudi Arabia SDAIA publishes national AI ethics guidance, so check the current text in your course notes.",
+     "ar": "الاستعمال المسؤول. التحيّز (Bias): يتعلم النموذج الأنماط في بياناته ومنها الظالمة؛ فإذا قلّ تمثيل فئة في البيانات ارتفعت الأخطاء عليها. افحص الأداء لكل فئة لا بالمتوسط فقط. الخصوصية: قد تحفظ النماذج بيانات شخصية؛ فاجمع ما يلزم فقط وبموافقة. قابلية التفسير: من تتأثر بقرار قد يحتاج سبباً؛ فاستعمل أدوات تبيّن أي المدخلات كانت مهمة وأبقِ إنساناً في الحلقة في القرارات المهمة. إساءة الاستعمال: التزييف العميق (Deepfakes) والتضليل الآلي. الطاقة: تدريب النماذج الكبيرة يستهلك كهرباء كثيرة، ففضّل إعادة استعمال النماذج المدربة والنماذج الأصغر والتدريب الكفء (وراجع الأرقام الحالية في ملاحظات مقررك). ووثّق البيانات والنموذج (بطاقات البيانات والنموذج: الغرض والبيانات والحدود). والتزم بقواعد مؤسستك وبلدك في الذكاء الاصطناعي؛ وفي السعودية تنشر سدايا (SDAIA) إرشادات وطنية لأخلاقيات الذكاء الاصطناعي، فراجع النص الحالي في ملاحظات مقررك."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can set up a clean, honest training workflow, write the training loop, estimate memory, and name the main ethical checks.",
+     "ar": "تستطيع تنظيم سير تدريب نظيف وصادق وكتابة حلقة التدريب وتقدير الذاكرة وتسمية الفحوص الأخلاقية الرئيسة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A data set has 10,000 labelled examples. Split 70/15/15 and find the iterations per epoch with batch size 64. A model has 10 million float32 parameters: estimate the memory for weights, gradients and Adam states.",
+      "ar": "مجموعة بيانات فيها 10,000 مثال مسمّى. قسّمها 70/15/15 واحسب التكرارات في الحقبة بحجم دفعة 64. ونموذج فيه 10 ملايين معامل float32: قدّر ذاكرة الأوزان والتدرجات وحالات آدم."
+     },
+     "steps": [
+      {
+       "en": "Split: train $0.70\\times10{,}000=7000$, validation 1500, test 1500.",
+       "ar": "التقسيم: التدريب $0.70\\times10{,}000=7000$ والتحقق 1500 والاختبار 1500."
+      },
+      {
+       "en": "Iterations: $7000/64=109.4$, round up to 110 per epoch.",
+       "ar": "التكرارات: $7000/64=109.4$ فنقرّب إلى 110 في الحقبة."
+      },
+      {
+       "en": "Weights: $10^7\\times4$ bytes $=40$ MB. Gradients: 40 MB.",
+       "ar": "الأوزان: $10^7\\times4$ بايت $=40$ ميغابايت. التدرجات: 40 ميغابايت."
+      },
+      {
+       "en": "Adam stores two more copies (m and v): 80 MB. Total $=160$ MB, before counting activations.",
+       "ar": "يخزن آدم نسختين أخريين (m وv): 80 ميغابايت. المجموع $=160$ ميغابايت قبل حساب التنشيطات."
+      }
+     ],
+     "ans": {
+      "en": "7000/1500/1500; 110 iterations; about 160 MB.",
+      "ar": "7000/1500/1500؛ و110 تكرارات؛ ونحو 160 ميغابايت."
+     }
+    },
+    {
+     "q": {
+      "en": "Write a PyTorch training loop for one epoch and the validation step, using Adam and cross-entropy.",
+      "ar": "اكتب حلقة تدريب PyTorch لحقبة واحدة وخطوة التحقق باستعمال آدم والإنتروبيا المتقاطعة."
+     },
+     "steps": [
+      {
+       "en": "Set up the model, loss and optimiser. The loss takes raw logits:\nmodel = nn.Sequential(nn.Linear(784, 128), nn.ReLU(), nn.Dropout(0.2), nn.Linear(128, 10))\nloss_fn = nn.CrossEntropyLoss()\nopt = torch.optim.Adam(model.parameters(), lr=1e-3)",
+       "ar": "جهّز النموذج والخسارة والمحسِّن. الخسارة تأخذ الدرجات الخام:\nmodel = nn.Sequential(nn.Linear(784, 128), nn.ReLU(), nn.Dropout(0.2), nn.Linear(128, 10))\nloss_fn = nn.CrossEntropyLoss()\nopt = torch.optim.Adam(model.parameters(), lr=1e-3)"
+      },
+      {
+       "en": "Training mode and the four-line core of every loop (clear gradients, forward, backward, step):\nmodel.train()\nfor xb, yb in train_loader:\n    opt.zero_grad()\n    loss = loss_fn(model(xb), yb)\n    loss.backward()\n    opt.step()",
+       "ar": "وضع التدريب والأسطر الأربعة الأساسية في كل حلقة (تصفير التدرجات ثم انتشار أمامي ثم خلفي ثم خطوة):\nmodel.train()\nfor xb, yb in train_loader:\n    opt.zero_grad()\n    loss = loss_fn(model(xb), yb)\n    loss.backward()\n    opt.step()"
+      },
+      {
+       "en": "Validation: evaluation mode and no gradient tracking:\nmodel.eval()\nwith torch.no_grad():\n    for xb, yb in val_loader:\n        val_loss = loss_fn(model(xb), yb)",
+       "ar": "التحقق: وضع التقييم بلا تتبع للتدرجات:\nmodel.eval()\nwith torch.no_grad():\n    for xb, yb in val_loader:\n        val_loss = loss_fn(model(xb), yb)"
+      },
+      {
+       "en": "The same model in Keras, with early stopping:\nmodel = keras.Sequential([layers.Input(shape=(784,)), layers.Dense(128, activation=\"relu\"), layers.Dropout(0.2), layers.Dense(10, activation=\"softmax\")])\nmodel.compile(optimizer=\"adam\", loss=\"sparse_categorical_crossentropy\", metrics=[\"accuracy\"])\nmodel.fit(x_train, y_train, validation_data=(x_val, y_val), epochs=50, callbacks=[keras.callbacks.EarlyStopping(patience=3, restore_best_weights=True)])",
+       "ar": "النموذج نفسه في Keras مع الإيقاف المبكر:\nmodel = keras.Sequential([layers.Input(shape=(784,)), layers.Dense(128, activation=\"relu\"), layers.Dropout(0.2), layers.Dense(10, activation=\"softmax\")])\nmodel.compile(optimizer=\"adam\", loss=\"sparse_categorical_crossentropy\", metrics=[\"accuracy\"])\nmodel.fit(x_train, y_train, validation_data=(x_val, y_val), epochs=50, callbacks=[keras.callbacks.EarlyStopping(patience=3, restore_best_weights=True)])"
+      }
+     ],
+     "ans": {
+      "en": "zero_grad, forward, backward, step; eval and no_grad for validation.",
+      "ar": "zero_grad ثم الانتشار الأمامي ثم الخلفي ثم step؛ وeval مع no_grad للتحقق."
+     }
+    },
+    {
+     "q": {
+      "en": "A loan-approval model has 97.55% accuracy overall, with 99% for group A and 70% for group B (group B is 5% of the data). What is wrong with reporting only the overall figure, and what should you do?",
+      "ar": "نموذج للموافقة على القروض دقته 97.55% إجمالاً، وهي 99% للفئة A و70% للفئة B (والفئة B تمثل 5% من البيانات). ما الخطأ في الاكتفاء بالرقم الإجمالي وماذا ينبغي فعله؟"
+     },
+     "steps": [
+      {
+       "en": "Check the average: $0.95\\times99+0.05\\times70=94.05+3.5=97.55\\%$. The overall number looks excellent.",
+       "ar": "تحقق من المتوسط: $0.95\\times99+0.05\\times70=94.05+3.5=97.55\\%$. الرقم الإجمالي يبدو ممتازاً."
+      },
+      {
+       "en": "But the gap is $99-70=29$ points: group B is treated much worse, a fairness problem that one overall number hides because B is small.",
+       "ar": "لكن الفجوة $99-70=29$ نقطة: الفئة B تعامل أسوأ بكثير، وهي مشكلة عدالة يخفيها الرقم الإجمالي لأن B صغيرة."
+      },
+      {
+       "en": "Report accuracy (and error types) per group, and look for the cause: too little data for B, biased labels or features that act as proxies.",
+       "ar": "أبلغ عن الدقة (وأنواع الأخطاء) لكل فئة وابحث عن السبب: بيانات قليلة للفئة B أو تسميات متحيزة أو خصائص تعمل كبدائل."
+      },
+      {
+       "en": "Remedies: collect more representative data, rebalance or reweight, set fairness checks before deployment, keep human review for borderline cases and document the limits.",
+       "ar": "العلاجات: جمع بيانات أكثر تمثيلاً وإعادة الموازنة أو الترجيح ووضع فحوص عدالة قبل النشر وإبقاء مراجعة بشرية للحالات الحدّية وتوثيق الحدود."
+      }
+     ],
+     "ans": {
+      "en": "Report per-group performance, investigate the cause, fix the data and keep human oversight.",
+      "ar": "أبلغ عن الأداء لكل فئة وابحث عن السبب وأصلح البيانات وأبقِ إشرافاً بشرياً."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Normalising with the mean and standard deviation of the whole data set before splitting.",
+      "ar": "التطبيع بمتوسط وانحراف البيانات كلها قبل التقسيم."
+     },
+     "cause": {
+      "en": "It is simpler to do preprocessing once at the start.",
+      "ar": "أبسط أن تُجرى المعالجة المسبقة مرة واحدة في البداية."
+     },
+     "right": {
+      "en": "This is data leakage. Split first, compute statistics from the training set only, and apply them to validation and test.",
+      "ar": "هذا تسرّب بيانات. قسّم أولاً واحسب الإحصاءات من التدريب وحده وطبّقها على التحقق والاختبار."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Tuning hyperparameters on the test set until the score is good.",
+      "ar": "ضبط المعاملات الفائقة على مجموعة الاختبار حتى تتحسن النتيجة."
+     },
+     "cause": {
+      "en": "The test score is the number everybody wants to improve.",
+      "ar": "درجة الاختبار هي الرقم الذي يريد الجميع تحسينه."
+     },
+     "right": {
+      "en": "Then the test score no longer estimates performance on new data. Tune on validation; touch test once.",
+      "ar": "حينئذ لا تعود درجة الاختبار تقدّر الأداء على بيانات جديدة. اضبط على التحقق ولا تلمس الاختبار إلا مرة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting optimizer.zero_grad(), so gradients add up across batches, or forgetting model.eval() at test time.",
+      "ar": "نسيان optimizer.zero_grad() فتتراكم التدرجات عبر الدفعات، أو نسيان model.eval() وقت الاختبار."
+     },
+     "cause": {
+      "en": "PyTorch accumulates gradients by design, and the training/eval mode is silent.",
+      "ar": "PyTorch يراكم التدرجات بالتصميم، ووضعا التدريب والتقييم لا يعلنان عن نفسيهما."
+     },
+     "right": {
+      "en": "Clear gradients at the start of every step, and switch to eval mode with no_grad for validation and testing.",
+      "ar": "صفّر التدرجات في بداية كل خطوة، وانتقل إلى وضع eval مع no_grad للتحقق والاختبار."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "A neuron has inputs $x=(2,-1,3)$, weights $w=(1,0.5,-2)$ and bias $b=1$. Find $z$, the ReLU output and the sigmoid output.",
+    "ar": "لعصبون مدخلاته $x=(2,-1,3)$ وأوزانه $w=(1,0.5,-2)$ وانحيازه $b=1$. أوجد $z$ ومخرج ReLU ومخرج السيغمويد."
+   },
+   "ans": {
+    "en": "$z=-3.5$; ReLU 0; sigmoid 0.0293.",
+    "ar": "$z=-3.5$؛ و ReLU تعطي 0؛ والسيغمويد 0.0293."
+   },
+   "sol": [
+    {
+     "en": "$z=1(2)+0.5(-1)+(-2)(3)+1=2-0.5-6+1=-3.5$.",
+     "ar": "الحساب: $z=1(2)+0.5(-1)+(-2)(3)+1=2-0.5-6+1=-3.5$."
+    },
+    {
+     "en": "ReLU: $\\max(0,-3.5)=0$.",
+     "ar": "الحساب: ReLU: $\\max(0,-3.5)=0$."
+    },
+    {
+     "en": "Sigmoid: $1/(1+e^{3.5})=1/34.115=0.0293$.",
+     "ar": "السيغمويد: $1/(1+e^{3.5})=1/34.115=0.0293$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "True values $y=(1,0,2)$ and predictions $\\hat y=(0.5,0.5,1)$. Find the MSE.",
+    "ar": "القيم الحقيقية $y=(1,0,2)$ والتنبؤات $\\hat y=(0.5,0.5,1)$. أوجد MSE."
+   },
+   "ans": {
+    "en": "MSE $=0.5$.",
+    "ar": "الجواب: MSE $=0.5$."
+   },
+   "sol": [
+    {
+     "en": "Errors: $0.5,\\,-0.5,\\,1$.",
+     "ar": "الأخطاء: $0.5$ و$-0.5$ و$1$."
+    },
+    {
+     "en": "Squares: $0.25,\\,0.25,\\,1$; sum $=1.5$.",
+     "ar": "المربعات: $0.25$ و$0.25$ و$1$؛ والمجموع $=1.5$."
+    },
+    {
+     "en": "Mean: $1.5/3=0.5$.",
+     "ar": "المتوسط: $1.5/3=0.5$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "There are $N=2500$ training examples and the batch size is 100. How many iterations in one epoch and how many weight updates in 4 epochs?",
+    "ar": "عدد أمثلة التدريب $N=2500$ وحجم الدفعة 100. كم تكراراً في الحقبة الواحدة وكم تحديثاً للأوزان في 4 حقب؟"
+   },
+   "ans": {
+    "en": "25 iterations per epoch; 100 updates.",
+    "ar": "25 تكراراً في الحقبة؛ و100 تحديث."
+   },
+   "sol": [
+    {
+     "en": "Iterations per epoch $=\\lceil2500/100\\rceil=25$.",
+     "ar": "التكرارات في الحقبة $=\\lceil2500/100\\rceil=25$."
+    },
+    {
+     "en": "Each iteration is one weight update.",
+     "ar": "كل تكرار هو تحديث واحد للأوزان."
+    },
+    {
+     "en": "In 4 epochs: $25\\times4=100$ updates.",
+     "ar": "في 4 حقب: $25\\times4=100$ تحديث."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 6,
+   "q": {
+    "en": "A $64\\times64$ image goes through a conv layer with kernel 5, padding 2, stride 1, then $2\\times2$ max pooling with stride 2. Give the output size after each.",
+    "ar": "صورة $64\\times64$ تمر عبر طبقة التفاف بنواة 5 وحشو 2 وخطوة 1 ثم تجميع أعظمي $2\\times2$ بخطوة 2. أعطِ حجم المخرج بعد كل منهما."
+   },
+   "ans": {
+    "en": "$64\\times64$ after the conv; $32\\times32$ after pooling.",
+    "ar": "$64\\times64$ بعد الالتفاف؛ و$32\\times32$ بعد التجميع."
+   },
+   "sol": [
+    {
+     "en": "Conv: $\\lfloor(64+4-5)/1\\rfloor+1=63+1=64$.",
+     "ar": "الالتفاف: $\\lfloor(64+4-5)/1\\rfloor+1=63+1=64$."
+    },
+    {
+     "en": "Padding 2 with kernel 5 is 'same' padding, so the size is unchanged.",
+     "ar": "الحشو 2 مع نواة 5 هو حشو same فيبقى الحجم."
+    },
+    {
+     "en": "Pooling: $\\lfloor(64-2)/2\\rfloor+1=32$.",
+     "ar": "التجميع: $\\lfloor(64-2)/2\\rfloor+1=32$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 8,
+   "q": {
+    "en": "A scalar RNN has $W_x=1$, $W_h=0.5$, $b=0$. At one step $h_{t-1}=0.4$ and $x_t=0.3$. Find $h_t$.",
+    "ar": "شبكة تكرارية عددية فيها $W_x=1$ و$W_h=0.5$ و$b=0$. في خطوة ما $h_{t-1}=0.4$ و$x_t=0.3$. أوجد $h_t$."
+   },
+   "ans": {
+    "en": "$h_t=\\tanh(0.5)=0.4621$.",
+    "ar": "الجواب: $h_t=\\tanh(0.5)=0.4621$."
+   },
+   "sol": [
+    {
+     "en": "$h_t=\\tanh(W_xx_t+W_hh_{t-1}+b)$.",
+     "ar": "الحساب: $h_t=\\tanh(W_xx_t+W_hh_{t-1}+b)$."
+    },
+    {
+     "en": "Inside: $1\\times0.3+0.5\\times0.4+0=0.5$.",
+     "ar": "الداخل: $1\\times0.3+0.5\\times0.4+0=0.5$."
+    },
+    {
+     "en": "$\\tanh(0.5)=0.4621$.",
+     "ar": "الحساب: $\\tanh(0.5)=0.4621$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 11,
+   "q": {
+    "en": "12,000 images are split 80/10/10 into train, validation and test. Give the three sizes and say which set is used to choose the learning rate.",
+    "ar": "قُسّمت 12,000 صورة بنسبة 80/10/10 إلى تدريب وتحقق واختبار. أعطِ الأحجام الثلاثة وبيّن أي مجموعة تُستعمل لاختيار معدل التعلم."
+   },
+   "ans": {
+    "en": "9,600 / 1,200 / 1,200; the validation set.",
+    "ar": "9,600 / 1,200 / 1,200؛ ومجموعة التحقق."
+   },
+   "sol": [
+    {
+     "en": "Train: $0.8\\times12{,}000=9600$.",
+     "ar": "التدريب: $0.8\\times12{,}000=9600$."
+    },
+    {
+     "en": "Validation and test: $0.1\\times12{,}000=1200$ each.",
+     "ar": "التحقق والاختبار: $0.1\\times12{,}000=1200$ لكل منهما."
+    },
+    {
+     "en": "Hyperparameters such as the learning rate are chosen on the validation set; the test set is used once at the end.",
+     "ar": "المعاملات الفائقة مثل معدل التعلم تُختار على مجموعة التحقق؛ ومجموعة الاختبار تُستعمل مرة واحدة في النهاية."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 2,
+   "q": {
+    "en": "A single sigmoid neuron has $x=1$, $w=2$, $b=-1$, target $y=0$ and loss $L=\\tfrac12(a-y)^2$. Find $\\partial L/\\partial w$ by the chain rule.",
+    "ar": "لعصبون سيغمويد واحد $x=1$ و$w=2$ و$b=-1$ والهدف $y=0$ والخسارة $L=\\tfrac12(a-y)^2$. أوجد $\\partial L/\\partial w$ بقاعدة السلسلة."
+   },
+   "ans": {
+    "en": "$\\partial L/\\partial w\\approx0.1437$.",
+    "ar": "الجواب: $\\partial L/\\partial w\\approx0.1437$."
+   },
+   "sol": [
+    {
+     "en": "$z=2(1)-1=1$; $a=\\sigma(1)=0.7311$.",
+     "ar": "$z=2(1)-1=1$ و$a=\\sigma(1)=0.7311$."
+    },
+    {
+     "en": "$\\partial L/\\partial a=a-y=0.7311$; $\\partial a/\\partial z=a(1-a)=0.1966$; $\\partial z/\\partial w=x=1$.",
+     "ar": "$\\partial L/\\partial a=a-y=0.7311$ و$\\partial a/\\partial z=a(1-a)=0.1966$ و$\\partial z/\\partial w=x=1$."
+    },
+    {
+     "en": "Product: $0.7311\\times0.1966\\times1=0.1437$. Positive, so lowering $w$ lowers the loss.",
+     "ar": "الجداء: $0.7311\\times0.1966\\times1=0.1437$. موجب، فخفض $w$ يخفض الخسارة."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 4,
+   "q": {
+    "en": "A layer has 100 inputs. Give the He standard deviation. For a tanh layer with 100 inputs and 50 outputs give the Xavier standard deviation.",
+    "ar": "لطبقة 100 مدخل. أعطِ الانحراف المعياري بطريقة He. ولطبقة tanh فيها 100 مدخل و50 مخرجاً أعطِ الانحراف المعياري بطريقة زافيير."
+   },
+   "ans": {
+    "en": "He: 0.1414; Xavier: 0.1155.",
+    "ar": "He: 0.1414؛ وزافيير: 0.1155."
+   },
+   "sol": [
+    {
+     "en": "He: $\\mathrm{Var}=2/100=0.02$, std $=\\sqrt{0.02}=0.1414$.",
+     "ar": "He: $\\mathrm{Var}=2/100=0.02$ والانحراف $=\\sqrt{0.02}=0.1414$."
+    },
+    {
+     "en": "Xavier: $\\mathrm{Var}=2/(100+50)=0.01333$.",
+     "ar": "زافيير: $\\mathrm{Var}=2/(100+50)=0.01333$."
+    },
+    {
+     "en": "Std $=\\sqrt{0.01333}=0.1155$.",
+     "ar": "الانحراف $=\\sqrt{0.01333}=0.1155$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 5,
+   "q": {
+    "en": "Weights $w=(2,-1,2)$ with $\\lambda=0.2$: find the L2 penalty $\\tfrac{\\lambda}{2}\\sum w^2$. Also inverted dropout with $p=0.2$ keeps the activations $(4,8)$: what are the values during training?",
+    "ar": "الأوزان $w=(2,-1,2)$ مع $\\lambda=0.2$: أوجد عقوبة L2 وهي $\\tfrac{\\lambda}{2}\\sum w^2$. وإسقاط معكوس بـ $p=0.2$ أبقى التنشيطين $(4,8)$: ما قيمتاهما أثناء التدريب؟"
+   },
+   "ans": {
+    "en": "Penalty 0.9; values $(5,10)$.",
+    "ar": "العقوبة 0.9؛ والقيمتان $(5,10)$."
+   },
+   "sol": [
+    {
+     "en": "$\\sum w^2=4+1+4=9$.",
+     "ar": "الحساب: $\\sum w^2=4+1+4=9$."
+    },
+    {
+     "en": "Penalty $=0.1\\times9=0.9$.",
+     "ar": "العقوبة $=0.1\\times9=0.9$."
+    },
+    {
+     "en": "Inverted dropout scale $1/(1-0.2)=1.25$.",
+     "ar": "معامل الإسقاط المعكوس $1/(1-0.2)=1.25$."
+    },
+    {
+     "en": "$4\\times1.25=5$ and $8\\times1.25=10$.",
+     "ar": "$4\\times1.25=5$ و$8\\times1.25=10$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "A separable $3\\times3$ convolution maps 32 channels to 64. Count its weights (no biases) and compare with a standard $3\\times3$ convolution of the same shape.",
+    "ar": "التفاف منفصل عمقياً $3\\times3$ يحوّل 32 قناة إلى 64. احسب أوزانه (بلا انحيازات) وقارنه بالتفاف عادي $3\\times3$ بالشكل نفسه."
+   },
+   "ans": {
+    "en": "2,336 versus 18,432 (about 7.9 times fewer).",
+    "ar": "2,336 مقابل 18,432 (أقل بنحو 7.9 مرة)."
+   },
+   "sol": [
+    {
+     "en": "Depthwise part: $9\\times32=288$.",
+     "ar": "الجزء العمقي: $9\\times32=288$."
+    },
+    {
+     "en": "Pointwise $1\\times1$ part: $32\\times64=2048$. Total $=2336$.",
+     "ar": "جزء $1\\times1$ النقطي: $32\\times64=2048$. المجموع $=2336$."
+    },
+    {
+     "en": "Standard: $9\\times32\\times64=18{,}432$.",
+     "ar": "العادي: $9\\times32\\times64=18{,}432$."
+    },
+    {
+     "en": "Ratio $18{,}432/2336=7.9$.",
+     "ar": "النسبة $18{,}432/2336=7.9$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "One query $q=(1,0)$, keys $k_1=(1,0)$ and $k_2=(0,1)$, values $v_1=(2,0)$ and $v_2=(0,4)$, $d_k=2$. Compute the attention output.",
+    "ar": "استعلام واحد $q=(1,0)$ ومفتاحان $k_1=(1,0)$ و$k_2=(0,1)$ وقيمتان $v_1=(2,0)$ و$v_2=(0,4)$ و$d_k=2$. احسب مخرج الانتباه."
+   },
+   "ans": {
+    "en": "Weights $(0.6698,0.3302)$; output $(1.3395,1.3210)$.",
+    "ar": "الأوزان $(0.6698,0.3302)$؛ والمخرج $(1.3395,1.3210)$."
+   },
+   "sol": [
+    {
+     "en": "Scores: $q\\cdot k_1=1$, $q\\cdot k_2=0$; divide by $\\sqrt2$: $(0.7071,0)$.",
+     "ar": "الدرجات: $q\\cdot k_1=1$ و$q\\cdot k_2=0$؛ وبالقسمة على $\\sqrt2$: $(0.7071,0)$."
+    },
+    {
+     "en": "Softmax: $e^{0.7071}=2.0281$, $e^0=1$, sum 3.0281; weights $(0.6698,0.3302)$.",
+     "ar": "السوفتماكس: $e^{0.7071}=2.0281$ و$e^0=1$ والمجموع 3.0281؛ فالأوزان $(0.6698,0.3302)$."
+    },
+    {
+     "en": "Output $=0.6698(2,0)+0.3302(0,4)=(1.3395,1.3210)$.",
+     "ar": "المخرج $=0.6698(2,0)+0.3302(0,4)=(1.3395,1.3210)$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "A pretrained network gives a 512-feature vector and you add a new dense head for 10 classes. How many parameters does the head have? Why freeze the rest when you have few examples?",
+    "ar": "شبكة مدربة مسبقاً تعطي متجه 512 خاصية وأضفت رأساً كثيفاً جديداً لـ 10 فئات. كم معاملاً في الرأس؟ ولماذا نجمّد الباقي حين تكون الأمثلة قليلة؟"
+   },
+   "ans": {
+    "en": "$512\\times10+10=5130$ parameters; freezing avoids overfitting and keeps the good general features.",
+    "ar": "$512\\times10+10=5130$ معاملاً؛ والتجميد يتجنب الإفراط في الملاءمة ويحفظ الخصائص العامة الجيدة."
+   },
+   "sol": [
+    {
+     "en": "Weights: $512\\times10=5120$.",
+     "ar": "الأوزان: $512\\times10=5120$."
+    },
+    {
+     "en": "Biases: 10; total $5130$.",
+     "ar": "الانحيازات: 10؛ والمجموع $5130$."
+    },
+    {
+     "en": "Few examples cannot support millions of free weights without overfitting, and the pretrained layers already hold general features.",
+     "ar": "الأمثلة القليلة لا تدعم ملايين الأوزان الحرة دون إفراط في الملاءمة، والطبقات المدربة مسبقاً تحمل خصائص عامة أصلاً."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 2,
+   "q": {
+    "en": "Network: $x=(1,2)$, $W_1=\\begin{pmatrix}0.5&-1\\\\1&0.5\\end{pmatrix}$, $b_1=0$, ReLU hidden layer, linear output $\\hat y=W_2h$ with $W_2=(1,0.5)$, target $y=3$, $L=\\tfrac12(\\hat y-y)^2$. Find $\\hat y$, $L$, $\\partial L/\\partial W_2$ and $\\partial L/\\partial W_1$.",
+    "ar": "الشبكة: $x=(1,2)$ و$W_1=\\begin{pmatrix}0.5&-1\\\\1&0.5\\end{pmatrix}$ و$b_1=0$ وطبقة مخفية ReLU وخرج خطي $\\hat y=W_2h$ مع $W_2=(1,0.5)$ والهدف $y=3$ و$L=\\tfrac12(\\hat y-y)^2$. أوجد $\\hat y$ و$L$ و$\\partial L/\\partial W_2$ و$\\partial L/\\partial W_1$."
+   },
+   "ans": {
+    "en": "$\\hat y=1$, $L=2$, $\\partial L/\\partial W_2=(0,-4)$, $\\partial L/\\partial W_1=\\begin{pmatrix}0&0\\\\-1&-2\\end{pmatrix}$.",
+    "ar": "$\\hat y=1$ و$L=2$ و$\\partial L/\\partial W_2=(0,-4)$ و$\\partial L/\\partial W_1=\\begin{pmatrix}0&0\\\\-1&-2\\end{pmatrix}$."
+   },
+   "sol": [
+    {
+     "en": "$z_1=W_1x=(0.5-2,\\,1+1)=(-1.5,2)$; $h=\\mathrm{ReLU}=(0,2)$; $\\hat y=1(0)+0.5(2)=1$; $L=\\tfrac12(1-3)^2=2$.",
+     "ar": "$z_1=W_1x=(0.5-2,\\,1+1)=(-1.5,2)$ و$h=\\mathrm{ReLU}=(0,2)$ و$\\hat y=1(0)+0.5(2)=1$ و$L=\\tfrac12(1-3)^2=2$."
+    },
+    {
+     "en": "Output error (linear output, so no activation factor): $\\delta_2=\\hat y-y=-2$. $\\partial L/\\partial W_2=\\delta_2h=(0,-4)$.",
+     "ar": "خطأ المخرج (الخرج خطي فلا عامل تنشيط): $\\delta_2=\\hat y-y=-2$. و$\\partial L/\\partial W_2=\\delta_2h=(0,-4)$."
+    },
+    {
+     "en": "$\\partial L/\\partial h=\\delta_2W_2=(-2,-1)$. ReLU derivative at $z_1=(-1.5,2)$ is $(0,1)$, so $\\delta_1=(0,-1)$.",
+     "ar": "$\\partial L/\\partial h=\\delta_2W_2=(-2,-1)$. ومشتقة ReLU عند $z_1=(-1.5,2)$ هي $(0,1)$ فيكون $\\delta_1=(0,-1)$."
+    },
+    {
+     "en": "$\\partial L/\\partial W_1=\\delta_1x^T=\\begin{pmatrix}0&0\\\\-1&-2\\end{pmatrix}$. The first hidden neuron is dead for this input, so its weights get no gradient.",
+     "ar": "$\\partial L/\\partial W_1=\\delta_1x^T=\\begin{pmatrix}0&0\\\\-1&-2\\end{pmatrix}$. العصبون المخفي الأول ميت لهذا المدخل فلا تتلقى أوزانه تدرجاً."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "With learning rate 0.01, compare the size of the first update of plain SGD and of Adam when the gradient is $g=0.5$ and when $g=50$. What does it show?",
+    "ar": "بمعدل تعلم 0.01 قارن حجم أول تحديث في SGD العادي وفي آدم حين يكون التدرج $g=0.5$ وحين يكون $g=50$. ماذا يبين ذلك؟"
+   },
+   "ans": {
+    "en": "SGD: 0.005 and 0.5. Adam: about 0.01 in both cases. Adam's step does not depend on the gradient's scale.",
+    "ar": "SGD: 0.005 و0.5. وآدم: نحو 0.01 في الحالتين. فخطوة آدم لا تعتمد على مقياس التدرج."
+   },
+   "sol": [
+    {
+     "en": "SGD step $=\\eta g$: $0.01\\times0.5=0.005$ and $0.01\\times50=0.5$.",
+     "ar": "خطوة SGD $=\\eta g$: $0.01\\times0.5=0.005$ و$0.01\\times50=0.5$."
+    },
+    {
+     "en": "Adam at $t=1$: $\\hat m=g$ and $\\hat v=g^2$, so the step is $\\eta g/(|g|+\\epsilon)\\approx\\eta$.",
+     "ar": "آدم عند $t=1$: $\\hat m=g$ و$\\hat v=g^2$ فالخطوة $\\eta g/(|g|+\\epsilon)\\approx\\eta$."
+    },
+    {
+     "en": "Both give 0.01 (for $g=0.5$: $0.01\\times0.5/0.5$; for $g=50$: $0.01\\times50/50$).",
+     "ar": "كلاهما يعطي 0.01 (لـ $g=0.5$: $0.01\\times0.5/0.5$ ولـ $g=50$: $0.01\\times50/50$)."
+    },
+    {
+     "en": "So Adam is much less sensitive to the gradient's scale, while SGD's step grows 100 times with a 100 times bigger gradient.",
+     "ar": "فآدم أقل حساسية بكثير لمقياس التدرج، بينما تكبر خطوة SGD 100 مرة مع تدرج أكبر 100 مرة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "LeNet-style network on a $28\\times28\\times1$ image: conv 5x5 with 6 filters (no padding), $2\\times2$ max pool, conv 5x5 with 16 filters, $2\\times2$ max pool, flatten, dense to 10 classes. Give each output shape and the total parameters.",
+    "ar": "شبكة بنمط LeNet على صورة $28\\times28\\times1$: التفاف 5x5 بـ 6 مرشحات (بلا حشو) ثم تجميع أعظمي $2\\times2$ ثم التفاف 5x5 بـ 16 مرشحاً ثم تجميع أعظمي $2\\times2$ ثم تسطيح ثم طبقة كثيفة إلى 10 فئات. أعطِ شكل كل مخرج وإجمالي المعاملات."
+   },
+   "ans": {
+    "en": "Shapes $24\\times24\\times6$, $12\\times12\\times6$, $8\\times8\\times16$, $4\\times4\\times16$, 256; total 5,142 parameters.",
+    "ar": "الأشكال $24\\times24\\times6$ و$12\\times12\\times6$ و$8\\times8\\times16$ و$4\\times4\\times16$ و256؛ والإجمالي 5,142 معاملاً."
+   },
+   "sol": [
+    {
+     "en": "Conv1: $28-5+1=24$, so $24\\times24\\times6$; parameters $(25\\cdot1+1)6=156$. Pool: $12\\times12\\times6$.",
+     "ar": "التفاف 1: $28-5+1=24$ فالشكل $24\\times24\\times6$؛ والمعاملات $(25\\cdot1+1)6=156$. التجميع: $12\\times12\\times6$."
+    },
+    {
+     "en": "Conv2: $12-5+1=8$, so $8\\times8\\times16$; parameters $(25\\cdot6+1)16=2416$. Pool: $4\\times4\\times16$.",
+     "ar": "التفاف 2: $12-5+1=8$ فالشكل $8\\times8\\times16$؛ والمعاملات $(25\\cdot6+1)16=2416$. التجميع: $4\\times4\\times16$."
+    },
+    {
+     "en": "Flatten: $4\\cdot4\\cdot16=256$. Dense: $256\\times10+10=2570$.",
+     "ar": "التسطيح: $4\\cdot4\\cdot16=256$. والكثيفة: $256\\times10+10=2570$."
+    },
+    {
+     "en": "Total $=156+2416+2570=5142$ (pooling has none).",
+     "ar": "المجموع $=156+2416+2570=5142$ (والتجميع بلا معاملات)."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "Batch-normalise the batch $(2,4,6,8)$ (use $\\epsilon\\approx0$), then apply $\\gamma=0.5$ and $\\beta=1$. Give the mean and variance first.",
+    "ar": "طبّع الدفعة $(2,4,6,8)$ (استعمل $\\epsilon\\approx0$) ثم طبّق $\\gamma=0.5$ و$\\beta=1$. أعطِ المتوسط والتباين أولاً."
+   },
+   "ans": {
+    "en": "Mean 5, variance 5; normalised $(-1.342,-0.447,0.447,1.342)$; output $(0.329,0.776,1.224,1.671)$.",
+    "ar": "المتوسط 5 والتباين 5؛ والمطبّعة $(-1.342,-0.447,0.447,1.342)$؛ والمخرج $(0.329,0.776,1.224,1.671)$."
+   },
+   "sol": [
+    {
+     "en": "Mean $=(2+4+6+8)/4=5$.",
+     "ar": "المتوسط $=(2+4+6+8)/4=5$."
+    },
+    {
+     "en": "Variance $=(9+1+1+9)/4=5$; std $=\\sqrt5=2.236$.",
+     "ar": "التباين $=(9+1+1+9)/4=5$ والانحراف $=\\sqrt5=2.236$."
+    },
+    {
+     "en": "Normalised: $(-3,-1,1,3)/2.236=(-1.342,-0.447,0.447,1.342)$.",
+     "ar": "المطبّعة: $(-3,-1,1,3)/2.236=(-1.342,-0.447,0.447,1.342)$."
+    },
+    {
+     "en": "Scale and shift: $0.5\\times\\text{value}+1=(0.329,0.776,1.224,1.671)$.",
+     "ar": "القياس والإزاحة: $0.5\\times\\text{القيمة}+1=(0.329,0.776,1.224,1.671)$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 8,
+   "q": {
+    "en": "An LSTM unit has $c_{t-1}=1$, forget gate 0.5, input gate 0.8, candidate $-0.5$, output gate 0.9. Find $c_t$ and $h_t$. What does a forget gate near 1 do for the gradient?",
+    "ar": "وحدة LSTM فيها $c_{t-1}=1$ وبوابة نسيان 0.5 وبوابة إدخال 0.8 ومرشح $-0.5$ وبوابة إخراج 0.9. أوجد $c_t$ و$h_t$. وماذا تفعل بوابة نسيان قريبة من 1 للتدرج؟"
+   },
+   "ans": {
+    "en": "$c_t=0.1$; $h_t=0.0897$. A forget gate near 1 passes memory and gradient almost unchanged.",
+    "ar": "$c_t=0.1$؛ و$h_t=0.0897$. وبوابة النسيان القريبة من 1 تمرر الذاكرة والتدرج دون تغيير تقريباً."
+   },
+   "sol": [
+    {
+     "en": "$c_t=0.5\\times1+0.8\\times(-0.5)=0.5-0.4=0.1$.",
+     "ar": "الحساب: $c_t=0.5\\times1+0.8\\times(-0.5)=0.5-0.4=0.1$."
+    },
+    {
+     "en": "$\\tanh(0.1)=0.0997$; $h_t=0.9\\times0.0997=0.0897$.",
+     "ar": "$\\tanh(0.1)=0.0997$ و$h_t=0.9\\times0.0997=0.0897$."
+    },
+    {
+     "en": "The cell update is $c_t=f\\,c_{t-1}+\\dots$, so $\\partial c_t/\\partial c_{t-1}=f$.",
+     "ar": "تحديث الخلية $c_t=f\\,c_{t-1}+\\dots$ فـ $\\partial c_t/\\partial c_{t-1}=f$."
+    },
+    {
+     "en": "When $f\\approx1$ the factor is about 1 at every step, so the gradient does not shrink along the cell path.",
+     "ar": "حين $f\\approx1$ يكون العامل نحو 1 في كل خطوة فلا يتقلص التدرج على مسار الخلية."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "Self-attention on two tokens with $Q=K=V=X=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$ and $d_k=2$. Find the output (a) normally and (b) with a causal mask that stops token 1 from seeing token 2.",
+    "ar": "انتباه ذاتي على كلمتين مع $Q=K=V=X=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$ و$d_k=2$. أوجد المخرج (أ) عادياً و(ب) بقناع سببي يمنع الكلمة 1 من رؤية الكلمة 2."
+   },
+   "ans": {
+    "en": "(a) $\\begin{pmatrix}0.6698&0.3302\\\\0.3302&0.6698\\end{pmatrix}$; (b) $\\begin{pmatrix}1&0\\\\0.3302&0.6698\\end{pmatrix}$.",
+    "ar": "(أ) $\\begin{pmatrix}0.6698&0.3302\\\\0.3302&0.6698\\end{pmatrix}$؛ (ب) $\\begin{pmatrix}1&0\\\\0.3302&0.6698\\end{pmatrix}$."
+   },
+   "sol": [
+    {
+     "en": "Scores $XX^T=I$; divided by $\\sqrt2$: diagonal 0.7071, off-diagonal 0.",
+     "ar": "الدرجات $XX^T=I$؛ وبالقسمة على $\\sqrt2$: القطر 0.7071 وخارجه 0."
+    },
+    {
+     "en": "Row softmax: $e^{0.7071}=2.0281$ and $1$; weights $2.0281/3.0281=0.6698$ and $0.3302$. Row 1 $=(0.6698,0.3302)$, row 2 $=(0.3302,0.6698)$. Since $V=I$, the output equals the weights.",
+     "ar": "سوفتماكس الصفوف: $e^{0.7071}=2.0281$ و$1$؛ والأوزان $2.0281/3.0281=0.6698$ و$0.3302$. الصف 1 $=(0.6698,0.3302)$ والصف 2 $=(0.3302,0.6698)$. وبما أن $V=I$ فالمخرج يساوي الأوزان."
+    },
+    {
+     "en": "Causal mask: the score of (token 1, token 2) becomes $-\\infty$, so its weight is 0 and token 1 gets weight 1 on itself.",
+     "ar": "القناع السببي: درجة (الكلمة 1، الكلمة 2) تصير $-\\infty$ فيكون وزنها 0 وتنال الكلمة 1 وزناً 1 على نفسها."
+    },
+    {
+     "en": "Row 1 becomes $(1,0)$; row 2 is unchanged because token 2 may see both tokens.",
+     "ar": "يصير الصف 1 $(1,0)$؛ ويبقى الصف 2 دون تغيير لأن الكلمة 2 يحق لها رؤية الكلمتين."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Machine Learning (regression, logistic regression, gradient descent, evaluation metrics) and its one-neuron backpropagation introduction.",
+    "ar": "تعلم الآلة (Machine Learning): الانحدار والانحدار اللوجستي ونزول التدرج ومقاييس التقييم ومدخل الانتشار الخلفي لعصبون واحد."
+   },
+   {
+    "en": "Linear algebra, calculus (the chain rule and partial derivatives), probability and statistics, and programming in Python (NumPy).",
+    "ar": "الجبر الخطي والتفاضل (قاعدة السلسلة والمشتقات الجزئية) والاحتمالات والإحصاء والبرمجة بلغة بايثون (NumPy)."
+   }
+  ],
+  "after": [
+   {
+    "en": "Deep Learning Techniques (graduate level), natural language processing and computer vision courses, and reinforcement learning.",
+    "ar": "تقنيات التعلم العميق (دراسات عليا) ومقررات معالجة اللغات الطبيعية والرؤية الحاسوبية والتعلم المعزز."
+   },
+   {
+    "en": "Capstone or graduation project, big data and cloud computing, and AI ethics and governance.",
+    "ar": "مشروع التخرج والبيانات الضخمة والحوسبة السحابية وأخلاقيات الذكاء الاصطناعي وحوكمته."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Forward pass by hand: write each layer as $z=Wx+b$ then $a=f(z)$, show the shape of every result, and keep 3 or 4 decimals. Marks are given for each correct intermediate step.",
+   "ar": "الانتشار الأمامي يدوياً: اكتب كل طبقة $z=Wx+b$ ثم $a=f(z)$ وبيّن شكل كل ناتج واحتفظ بـ 3 أو 4 منازل عشرية. تُمنح الدرجات على كل خطوة وسيطة صحيحة."
+  },
+  {
+   "en": "Backpropagation question: list the chain-rule factors in order (loss, activation, weights), compute $\\delta$ at the output first, then send it back, and update only after all gradients are done.",
+   "ar": "سؤال الانتشار الخلفي: اذكر عوامل قاعدة السلسلة بالترتيب (الخسارة ثم التنشيط ثم الأوزان) واحسب $\\delta$ عند المخرج أولاً ثم أرسله للخلف، وحدّث بعد اكتمال كل التدرجات فقط."
+  },
+  {
+   "en": "Choice of loss and output: numbers use MSE with a linear output; two classes use binary cross-entropy with sigmoid; many classes use softmax with cross-entropy. Always say why.",
+   "ar": "اختيار الخسارة والمخرج: الأرقام MSE مع مخرج خطي؛ وفئتان إنتروبيا ثنائية مع سيغمويد؛ وفئات كثيرة سوفتماكس مع إنتروبيا متقاطعة. اذكر السبب دائماً."
+  },
+  {
+   "en": "Compare-and-contrast questions (SGD vs momentum vs Adam, sigmoid vs ReLU, LSTM vs GRU, CNN vs RNN vs transformer): answer in a small table of 3 or 4 points, each with a reason.",
+   "ar": "أسئلة المقارنة (SGD والزخم وآدم، السيغمويد وReLU، وLSTM وGRU، وCNN وRNN والمحوّل): أجب بجدول صغير من 3 أو 4 نقاط لكل منها سبب."
+  },
+  {
+   "en": "Vanishing gradient: state the cause (many factors below 1, such as sigmoid derivative $\\le0.25$), give a number such as $0.25^{10}$, and name two fixes (ReLU, He initialisation, batch norm, skip connections).",
+   "ar": "تلاشي التدرج: اذكر السبب (عوامل كثيرة أقل من 1 مثل مشتقة السيغمويد $\\le0.25$) وأعطِ رقماً مثل $0.25^{10}$ وسمِّ علاجين (ReLU وتهيئة He والتطبيع الدفعي والوصلات التجاوزية)."
+  },
+  {
+   "en": "Overfitting questions: read the two curves, say train low and validation high means overfitting, then list remedies (more data, augmentation, L2, dropout, early stopping, smaller model).",
+   "ar": "أسئلة الإفراط في الملاءمة: اقرأ المنحنيين وقل إن تدريباً منخفضاً وتحققاً مرتفعاً يعني إفراطاً في الملاءمة ثم اذكر العلاجات (بيانات أكثر وزيادة اصطناعية وL2 وإسقاط وإيقاف مبكر ونموذج أصغر)."
+  },
+  {
+   "en": "Convolution questions: write the output-size formula first, substitute all four numbers, and for parameters use $(k^2C_{in}+1)C_{out}$. Draw the small grid and show each window product.",
+   "ar": "أسئلة الالتفاف: اكتب صيغة حجم المخرج أولاً وعوّض بالأرقام الأربعة، وللمعاملات استعمل $(k^2C_{in}+1)C_{out}$. وارسم الشبكة الصغيرة وأظهر ضرب كل نافذة."
+  },
+  {
+   "en": "Know the classic networks by one idea each: LeNet digits, AlexNet GPUs and ReLU, VGG $3\\times3$ stacks, Inception parallel branches, ResNet skip connections. Be ready to explain $y=F(x)+x$.",
+   "ar": "اعرف الشبكات الكلاسيكية بفكرة لكل منها: LeNet أرقام، وAlexNet وحدات GPU وReLU، وVGG تكديس $3\\times3$، وInception فروع متوازية، وResNet وصلات تجاوزية. وكن مستعداً لشرح $y=F(x)+x$."
+  },
+  {
+   "en": "Attention: write $\\mathrm{softmax}(QK^T/\\sqrt{d_k})V$, explain Q, K, V in one sentence each, say why divide by $\\sqrt{d_k}$, and mention positional encoding and the $n^2$ cost.",
+   "ar": "الانتباه: اكتب $\\mathrm{softmax}(QK^T/\\sqrt{d_k})V$ واشرح Q وK وV بجملة لكل منها وبيّن سبب القسمة على $\\sqrt{d_k}$ واذكر الترميز الموضعي وكلفة $n^2$."
+  },
+  {
+   "en": "Recurrent networks: unroll the RNN, state the shared weights, explain forgetting over long spans, then explain the LSTM gates with $c_t=f\\odot c_{t-1}+i\\odot g$.",
+   "ar": "الشبكات التكرارية: افرد الشبكة واذكر الأوزان المشتركة وفسّر النسيان عبر المدى الطويل ثم اشرح بوابات LSTM بـ $c_t=f\\odot c_{t-1}+i\\odot g$."
+  },
+  {
+   "en": "Code questions: know the PyTorch loop order (zero_grad, forward, loss, backward, step) and the eval/no_grad rule for testing. Know that CrossEntropyLoss takes logits.",
+   "ar": "أسئلة الشيفرة: اعرف ترتيب حلقة PyTorch (zero_grad ثم الانتشار الأمامي ثم الخسارة ثم backward ثم step) وقاعدة eval وno_grad للاختبار. واعلم أن CrossEntropyLoss تأخذ الدرجات الخام."
+  },
+  {
+   "en": "Ethics questions: give a concrete example (bias in data, privacy, deepfakes, energy), the harm, and a safeguard (per-group evaluation, consent, human oversight, documentation). Do not quote statistics you are not sure of.",
+   "ar": "أسئلة الأخلاقيات: أعطِ مثالاً ملموساً (تحيز في البيانات أو الخصوصية أو التزييف العميق أو الطاقة) والضرر ووسيلة وقاية (تقييم لكل فئة وموافقة وإشراف بشري وتوثيق). ولا تذكر إحصاءات لست متأكداً منها."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Neuron: $z=w\\cdot x+b$, $a=f(z)$. Layer parameters $=n_{out}(n_{in}+1)$.",
+   "ar": "العصبون: $z=w\\cdot x+b$ و$a=f(z)$. معاملات الطبقة $=n_{out}(n_{in}+1)$."
+  },
+  {
+   "en": "Sigmoid $1/(1+e^{-z})$, derivative $a(1-a)\\le0.25$. Tanh range $(-1,1)$, derivative $1-a^2$. ReLU $\\max(0,z)$, derivative 1 or 0.",
+   "ar": "السيغمويد $1/(1+e^{-z})$ ومشتقته $a(1-a)\\le0.25$. و tanh مداها $(-1,1)$ ومشتقتها $1-a^2$. وReLU تساوي $\\max(0,z)$ ومشتقتها 1 أو 0."
+  },
+  {
+   "en": "Softmax $e^{z_i}/\\sum e^{z_j}$; outputs positive, sum to 1. Softmax with cross-entropy has gradient $p-y$.",
+   "ar": "السوفتماكس $e^{z_i}/\\sum e^{z_j}$؛ المخرجات موجبة ومجموعها 1. ومع الإنتروبيا المتقاطعة يكون التدرج $p-y$."
+  },
+  {
+   "en": "MSE $=\\frac1N\\sum(y-\\hat y)^2$. Binary cross-entropy $-[y\\ln\\hat y+(1-y)\\ln(1-\\hat y)]$. Multi-class $-\\ln p_{true}$.",
+   "ar": "MSE $=\\frac1N\\sum(y-\\hat y)^2$. والإنتروبيا الثنائية $-[y\\ln\\hat y+(1-y)\\ln(1-\\hat y)]$. ومتعددة الفئات $-\\ln p_{true}$."
+  },
+  {
+   "en": "Backprop (sigmoid, $\\tfrac12$MSE): $\\delta_2=(\\hat y-y)\\hat y(1-\\hat y)$; $\\partial L/\\partial W_2=\\delta_2h$; $\\delta_1=\\delta_2W_2\\odot h(1-h)$; $\\partial L/\\partial W_1=\\delta_1x^T$.",
+   "ar": "الانتشار الخلفي (سيغمويد و$\\tfrac12$MSE): $\\delta_2=(\\hat y-y)\\hat y(1-\\hat y)$؛ و$\\partial L/\\partial W_2=\\delta_2h$؛ و$\\delta_1=\\delta_2W_2\\odot h(1-h)$؛ و$\\partial L/\\partial W_1=\\delta_1x^T$."
+  },
+  {
+   "en": "Gradient descent: $w\\leftarrow w-\\eta\\,\\partial L/\\partial w$. Momentum: $v\\leftarrow\\mu v+g$, $w\\leftarrow w-\\eta v$. Iterations per epoch $=\\lceil N/B\\rceil$.",
+   "ar": "نزول التدرج: $w\\leftarrow w-\\eta\\,\\partial L/\\partial w$. الزخم: $v\\leftarrow\\mu v+g$ و$w\\leftarrow w-\\eta v$. التكرارات في الحقبة $=\\lceil N/B\\rceil$."
+  },
+  {
+   "en": "Adam: $m,v$ averages of $g,g^2$ with $\\beta_1=0.9$, $\\beta_2=0.999$; bias-correct; step $\\eta\\hat m/(\\sqrt{\\hat v}+\\epsilon)$. First step is about $\\eta$.",
+   "ar": "آدم: متوسطان $m,v$ لـ $g,g^2$ مع $\\beta_1=0.9$ و$\\beta_2=0.999$؛ ثم تصحيح الانحياز؛ والخطوة $\\eta\\hat m/(\\sqrt{\\hat v}+\\epsilon)$. وأول خطوة نحو $\\eta$."
+  },
+  {
+   "en": "Init: Xavier $\\mathrm{Var}=2/(n_{in}+n_{out})$ for tanh/sigmoid; He $\\mathrm{Var}=2/n_{in}$ for ReLU. Never all zeros. Clip exploding gradients by norm.",
+   "ar": "التهيئة: زافيير $\\mathrm{Var}=2/(n_{in}+n_{out})$ لـ tanh/السيغمويد؛ وHe $\\mathrm{Var}=2/n_{in}$ لـ ReLU. لا تبدأ بأصفار أبداً. وقصّ التدرجات المنفجرة بالمعيار."
+  },
+  {
+   "en": "L2: loss $+\\tfrac\\lambda2\\sum w^2$, update $w\\leftarrow(1-\\eta\\lambda)w-\\eta g$. Dropout: inverted, scale by $1/(1-p)$, off at test.",
+   "ar": "L2: الخسارة $+\\tfrac\\lambda2\\sum w^2$ والتحديث $w\\leftarrow(1-\\eta\\lambda)w-\\eta g$. الإسقاط: معكوس، يُضرب في $1/(1-p)$ ويُلغى في الاختبار."
+  },
+  {
+   "en": "BatchNorm: $\\hat x=(x-\\mu_B)/\\sqrt{\\sigma_B^2+\\epsilon}$, $y=\\gamma\\hat x+\\beta$; test time uses running averages. Early stopping watches validation loss.",
+   "ar": "التطبيع الدفعي: $\\hat x=(x-\\mu_B)/\\sqrt{\\sigma_B^2+\\epsilon}$ و$y=\\gamma\\hat x+\\beta$؛ وفي الاختبار متوسطات جارية. والإيقاف المبكر يراقب خسارة التحقق."
+  },
+  {
+   "en": "Conv output size $\\lfloor(n+2p-k)/s\\rfloor+1$. Conv parameters $(k^2C_{in}+1)C_{out}$. Pooling has 0 parameters.",
+   "ar": "حجم مخرج الالتفاف $\\lfloor(n+2p-k)/s\\rfloor+1$. ومعاملات الالتفاف $(k^2C_{in}+1)C_{out}$. والتجميع بلا معاملات."
+  },
+  {
+   "en": "Classics: LeNet 1998 digits; AlexNet 2012 GPUs, ReLU, dropout; VGG $3\\times3$ stacks; Inception parallel branches and $1\\times1$; ResNet $y=F(x)+x$.",
+   "ar": "الكلاسيكيات: LeNet عام 1998 للأرقام؛ وAlexNet عام 2012 مع GPU وReLU وإسقاط؛ وVGG تكديس $3\\times3$؛ وInception فروع متوازية و$1\\times1$؛ وResNet $y=F(x)+x$."
+  },
+  {
+   "en": "RNN: $h_t=\\tanh(W_xx_t+W_hh_{t-1}+b)$. LSTM: $c_t=f\\odot c_{t-1}+i\\odot g$, $h_t=o\\odot\\tanh(c_t)$. GRU: $h_t=(1-z)h_{t-1}+z\\tilde h$.",
+   "ar": "RNN: $h_t=\\tanh(W_xx_t+W_hh_{t-1}+b)$. وLSTM: $c_t=f\\odot c_{t-1}+i\\odot g$ و$h_t=o\\odot\\tanh(c_t)$. وGRU: $h_t=(1-z)h_{t-1}+z\\tilde h$."
+  },
+  {
+   "en": "Recurrent parameters with input $d$, hidden $m$: RNN $m(m+d)+m$; GRU 3 times; LSTM 4 times.",
+   "ar": "معاملات التكرارية بمدخل $d$ ومخفي $m$: RNN $m(m+d)+m$؛ وGRU ثلاثة أمثالها؛ وLSTM أربعة أمثالها."
+  },
+  {
+   "en": "Attention $=\\mathrm{softmax}(QK^T/\\sqrt{d_k})V$; $d_k=d_{model}/h$; cost $n^2$; add positional encoding; causal mask for generation.",
+   "ar": "الانتباه $=\\mathrm{softmax}(QK^T/\\sqrt{d_k})V$؛ و$d_k=d_{model}/h$؛ والكلفة $n^2$؛ ويُضاف الترميز الموضعي؛ والقناع السببي للتوليد."
+  },
+  {
+   "en": "Transfer: freeze and train the head with little data; fine-tune with a small learning rate when you have more data. Autoencoder loss $=$ reconstruction error; VAE adds KL.",
+   "ar": "النقل: جمّد ودرّب الرأس مع البيانات القليلة؛ واضبط بدقة بمعدل تعلم صغير مع بيانات أكثر. وخسارة المشفّر الذاتي $=$ خطأ إعادة البناء؛ وVAE تضيف KL."
+  },
+  {
+   "en": "Split train/validation/test; compute normalisation on train only; tune on validation; test once. Memory with Adam is about 4 times the weights (float32: 4 bytes each).",
+   "ar": "قسّم إلى تدريب/تحقق/اختبار؛ واحسب التطبيع من التدريب وحده؛ واضبط على التحقق؛ واختبر مرة واحدة. وذاكرة آدم نحو 4 أمثال الأوزان (float32: 4 بايت لكل معامل)."
+  },
+  {
+   "en": "PyTorch loop: zero_grad, forward, loss, backward, step; use model.eval() and torch.no_grad() to test. Check fairness per group, privacy, and energy use.",
+   "ar": "حلقة PyTorch: zero_grad ثم الانتشار الأمامي ثم الخسارة ثم backward ثم step؛ واستعمل model.eval() وtorch.no_grad() للاختبار. وافحص العدالة لكل فئة والخصوصية واستهلاك الطاقة."
+  }
+ ]
+}

@@ -1,0 +1,2392 @@
+{
+ "id": "g_structan",
+ "v": 1,
+ "title": {
+  "en": "Structural Analysis",
+  "ar": "التحليل الإنشائي (Structural Analysis)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Every building, bridge and crane must carry its loads without breaking and without moving too much. Structural analysis is the step that tells the designer, before anything is built, what forces act inside each member and how much the structure moves. Without those numbers, no beam, column or truss can be sized.",
+    "ar": "كل مبنى وجسر ورافعة يجب أن يحمل أحماله دون أن ينكسر ودون أن يتحرك أكثر من اللازم. والتحليل الإنشائي هو الخطوة التي تخبر المصمم، قبل أن يُبنى أي شيء، بالقوى الداخلية في كل عنصر وبمقدار حركة المنشأ. ومن دون هذه الأرقام لا يمكن تحديد أبعاد أي جسر أو عمود أو جمالون."
+   },
+   {
+    "en": "The course trains one habit: draw a simple model of the real structure, write the equilibrium equations, and when equilibrium is not enough add the deformation (compatibility). All methods, from reactions to the moment distribution method, are variations of these two ideas.",
+    "ar": "يدرّب المقرر عادة واحدة: ارسم نموذجا بسيطا للمنشأ الحقيقي، واكتب معادلات الاتزان، وعندما لا يكفي الاتزان أضف التشوه (التوافق). وكل الطرق، من ردود الأفعال إلى توزيع العزوم، تنويعات على هاتين الفكرتين."
+   }
+  ],
+  "where": [
+   {
+    "en": "Civil and construction engineers use it for buildings, bridges, towers and tanks. Mechanical and industrial engineers use the same ideas for pipe racks, crane runways, support frames and equipment skids in plants and refineries.",
+    "ar": "يستعمله المهندسون المدنيون ومهندسو التشييد للمباني والجسور والأبراج والخزانات. ويستعمل المهندسون الميكانيكيون والصناعيون الأفكار نفسها لحوامل الأنابيب ومسارات الرافعات وهياكل الدعم ومنصات المعدات في المصانع والمصافي."
+   },
+   {
+    "en": "Computer programs for structural analysis are built on the stiffness method. Knowing the hand methods lets you judge whether the computer output is reasonable, which is one of the most important skills of a young engineer.",
+    "ar": "برامج التحليل الإنشائي الحاسوبية مبنية على طريقة الجساءة. ومعرفة الطرق اليدوية تتيح لك الحكم على معقولية مخرجات الحاسوب، وهذه من أهم مهارات المهندس الشاب."
+   }
+  ],
+  "journey": [
+   {
+    "en": "We start with loads, supports and the model, then with determinacy and reactions. Next come the shear force and bending moment diagrams of beams and frames, and the forces in trusses, cables and arches. These need only equilibrium.",
+    "ar": "نبدأ بالأحمال والركائز والنموذج ثم بالتحديد الستاتيكي وردود الأفعال. بعد ذلك مخططات قوى القص وعزوم الانحناء للجسور والإطارات، وقوى الجمالونات والكابلات والأقواس. وهذه كلها تحتاج الاتزان فقط."
+   },
+   {
+    "en": "Then we move to movement: influence lines for moving loads, deflection of beams by integration, moment-area and conjugate beam, and virtual work. Finally, with deflection in hand, we solve indeterminate structures by the force method, slope-deflection and moment distribution, and meet the stiffness-matrix and approximate methods. The sign convention used here may differ from your course: always use your instructor's.",
+    "ar": "ثم ننتقل إلى الحركة: خطوط التأثير للأحمال المتحركة، وانحراف الجسور بالتكامل ومساحة العزم والجسر المرافق، والشغل الافتراضي. وأخيرا، ومعنا الانحراف، نحل المنشآت غير المحددة بطريقة القوى والميل والانحراف وتوزيع العزوم، ونتعرف على مصفوفة الجساءة والطرق التقريبية. واصطلاح الإشارة المستعمل هنا قد يختلف عن مقررك: استعمل دائما اصطلاح مدرّسك."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Loads, supports and the structural model",
+   "ar": "الأحمال والركائز والنموذج الإنشائي"
+  },
+  {
+   "en": "Equilibrium, reactions, stability and degree of indeterminacy",
+   "ar": "الاتزان وردود الأفعال والاستقرار ودرجة عدم التحديد"
+  },
+  {
+   "en": "Beams: $V(x)$ and $M(x)$ diagrams with $dM/dx=V$",
+   "ar": "الجسور: مخططا $V(x)$ و $M(x)$ مع $dM/dx=V$"
+  },
+  {
+   "en": "Frames: $N$, $V$, $M$ on the tension side; hinges",
+   "ar": "الإطارات: $N$ و $V$ و $M$ على جانب الشد؛ المفاصل"
+  },
+  {
+   "en": "Trusses: joints, sections, zero-force bars",
+   "ar": "الجمالونات: العقد والمقاطع والقضبان صفرية القوة"
+  },
+  {
+   "en": "Cables and arches: funicular shape and thrust",
+   "ar": "الكابلات والأقواس: الشكل الحبلي والدفع الأفقي"
+  },
+  {
+   "en": "Influence lines and moving loads",
+   "ar": "خطوط التأثير والأحمال المتحركة"
+  },
+  {
+   "en": "Deflection: integration, moment-area, conjugate beam",
+   "ar": "الانحراف: التكامل ومساحة العزم والجسر المرافق"
+  },
+  {
+   "en": "Virtual work: $\\Delta=\\sum nNL/AE$ and $\\int mM/EI\\,dx$",
+   "ar": "الشغل الافتراضي: $\\Delta=\\sum nNL/AE$ و $\\int mM/EI\\,dx$"
+  },
+  {
+   "en": "Force method: compatibility $\\Delta_{10}+f_{11}X_1=0$",
+   "ar": "طريقة القوى: التوافق $\\Delta_{10}+f_{11}X_1=0$"
+  },
+  {
+   "en": "Slope-deflection method",
+   "ar": "طريقة الميل والانحراف"
+  },
+  {
+   "en": "Moment distribution, stiffness matrix idea, approximate analysis",
+   "ar": "توزيع العزوم وفكرة مصفوفة الجساءة والتحليل التقريبي"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Structures, loads, supports and idealisation",
+    "ar": "المنشآت والأحمال والركائز وتبسيط النموذج"
+   },
+   "idea": [
+    {
+     "en": "Think of a bookshelf. The books push down on the shelf. The shelf passes the push to the brackets. The brackets pass it into the wall. The wall passes it into the building and finally into the ground. A real structure works the same way: every load must travel along a continuous path (the load path) until it reaches the soil. A floor slab hands its load to a beam, the beam hands it to a girder, the girder to a column, the column to a footing, and the footing to the ground.",
+     "ar": "تخيل رفّ كتب. الكتب تضغط على الرف إلى الأسفل، والرف ينقل الضغط إلى الحوامل، والحوامل تنقله إلى الجدار، ثم إلى المبنى وأخيرا إلى التربة. المنشأ الحقيقي يعمل بالطريقة نفسها: كل حمل يجب أن يسلك مسارا متصلا (مسار الحمل، load path) حتى يصل إلى التربة. البلاطة (slab) تعطي حملها للجسر (beam)، والجسر يعطيه للجسر الرئيسي (girder)، ثم للعمود (column)، ثم للأساس (footing)، ثم للأرض."
+    },
+    {
+     "en": "Structural analysis answers three questions about this path: what are the support reactions, what are the internal forces in every member, and how much does the structure move. The analyst does not draw the real building; he draws a simple model (idealisation): lines for members, symbols for supports, arrows for loads. The picture of the shelf stops being accurate in one place: a real shelf and real loads are never exactly known, so the model is a careful choice, and a good engineer states the choice (for example: this joint is a pin, that support is fixed).",
+     "ar": "التحليل الإنشائي (structural analysis) يجيب عن ثلاثة أسئلة حول هذا المسار: ما ردود أفعال الركائز (reactions)، وما القوى الداخلية في كل عنصر، وكم يتحرك المنشأ (deflection). والمحلل لا يرسم المبنى الحقيقي، بل نموذجا مبسطا (idealisation): خطوط للعناصر ورموز للركائز وأسهم للأحمال. وتصوير الرف يتوقف عن الدقة في نقطة: الرف والأحمال الحقيقية لا تُعرف بدقة تامة، فالنموذج اختيار مدروس، والمهندس الجيد يصرّح بخياره (هذه وصلة مفصلية وتلك ركيزة مثبتة)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Loads. Dead load (D) is the weight of the structure itself and of things fixed to it (finishes, partitions): it never moves. Live load (L) is people, furniture and movable equipment: it changes with time and place. Wind load (W) is pressure and suction on the building envelope. Seismic load (E) comes from ground shaking, which makes the mass of the building push on itself (an inertia force). Other loads: snow, soil and water pressure, temperature change and support settlement. Without code factors, a basic check combines them as D+L, D+W and D+L+W. The building code of your course (in Saudi Arabia, the Saudi Building Code) gives the real values and factors: check your course notes for them.",
+     "ar": "الأحمال. الحمل الميت (dead load, D) هو وزن المنشأ نفسه وما يثبت عليه (التشطيبات والقواطع)، وهو لا يتحرك. الحمل الحي (live load, L) هو الأشخاص والأثاث والمعدات المتحركة، ويتغير مع الزمن والمكان. حمل الرياح (wind, W) ضغط وشفط على غلاف المبنى. الحمل الزلزالي (seismic, E) ناتج عن اهتزاز الأرض فتدفع كتلة المبنى نفسها (قوة قصور ذاتي). وهناك أحمال أخرى: الثلج وضغط التربة والماء وتغير الحرارة وهبوط الركائز. ومن دون معاملات الكود يكون الفحص الأساسي بالتراكيب D+L و D+W و D+L+W. أما القيم والمعاملات الحقيقية فتأتي من الكود المعتمد في مقررك (في السعودية كود البناء السعودي): راجع ملاحظات المقرر."
+    },
+    {
+     "en": "Converting loads and drawing the model. An area load (pressure) in kPa = kN/m$^2$ becomes a line load on a beam by multiplying by the tributary width (the strip of floor the beam supports): $w=p\\times s$. Weight of a slab = thickness $\\times$ unit weight (concrete is about $24\\,\\text{kN/m}^3$; check your notes). Supports: a roller gives 1 reaction (perpendicular to the surface); a pin gives 2 (horizontal and vertical); a fixed support gives 3 (horizontal, vertical and a moment). A pin joint transmits force but no moment; a rigid joint also transmits moment. We assume small deflections and linear elastic material, so superposition works: the effect of two loads together is the sum of their separate effects. Sign conventions differ between books and courses, so use your instructor's convention in the exam.",
+     "ar": "تحويل الأحمال ورسم النموذج. الحمل المساحي (ضغط) بوحدة kPa = kN/m$^2$ يصبح حملا خطيا على الجسر بضربه في العرض الرافد (tributary width) أي شريط البلاطة الذي يحمله الجسر: $w=p\\times s$. ووزن البلاطة = السماكة $\\times$ الوزن النوعي (الخرسانة نحو $24\\,\\text{kN/m}^3$؛ راجع ملاحظاتك). الركائز: المتحرك (roller) يعطي رد فعل واحدا عموديا على السطح؛ والمفصلي (pin) يعطي اثنين (أفقي ورأسي)؛ والمثبت (fixed) يعطي ثلاثة (أفقي ورأسي وعزم). الوصلة المفصلية تنقل القوة ولا تنقل العزم، والوصلة الجاسئة (rigid joint) تنقل العزم أيضا. نفترض انحرافات صغيرة ومادة مرنة خطية فيصح التراكب (superposition): أثر حملين معا يساوي مجموع أثريهما منفصلين. واصطلاحات الإشارة تختلف بين الكتب والمقررات، فاستعمل اصطلاح مدرّسك في الامتحان."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can turn a real floor drawing into loads on a beam or a column, state the support reactions the model needs, and know which assumptions your answer depends on.",
+     "ar": "تستطيع أن تحول مخطط طابق حقيقي إلى أحمال على جسر أو عمود، وأن تحدد ردود الأفعال التي يحتاجها النموذج، وأن تعرف الافتراضات التي تعتمد عليها إجابتك."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A one-way floor slab is $150\\,\\text{mm}$ thick reinforced concrete ($24\\,\\text{kN/m}^3$). Finishes add $1.0\\,\\text{kPa}$ and the live load is $2.0\\,\\text{kPa}$. Beams are $3\\,\\text{m}$ apart and span $6\\,\\text{m}$. Find the dead and live line loads on one beam, their sum, and the end reaction of the simply supported beam.",
+      "ar": "بلاطة طابق باتجاه واحد سماكتها $150\\,\\text{mm}$ من الخرسانة المسلحة ($24\\,\\text{kN/m}^3$). التشطيبات تضيف $1.0\\,\\text{kPa}$ والحمل الحي $2.0\\,\\text{kPa}$. المسافة بين الجسور $3\\,\\text{m}$ وحر كل جسر $6\\,\\text{m}$. أوجد الحمل الميت والحي الخطيين على جسر واحد ومجموعهما وردّ الفعل عند طرف الجسر البسيط."
+     },
+     "steps": [
+      {
+       "en": "Slab weight: $0.15\\times24=3.6\\,\\text{kPa}$. Dead pressure: $3.6+1.0=4.6\\,\\text{kPa}$.",
+       "ar": "وزن البلاطة: $0.15\\times24=3.6\\,\\text{kPa}$. الضغط الميت: $3.6+1.0=4.6\\,\\text{kPa}$."
+      },
+      {
+       "en": "Tributary width $s=3\\,\\text{m}$, so dead line load $w_D=4.6\\times3=13.8\\,\\text{kN/m}$.",
+       "ar": "العرض الرافد $s=3\\,\\text{m}$ فالحمل الميت الخطي $w_D=4.6\\times3=13.8\\,\\text{kN/m}$."
+      },
+      {
+       "en": "Live line load $w_L=2.0\\times3=6.0\\,\\text{kN/m}$. Sum (no factors): $w=13.8+6.0=19.8\\,\\text{kN/m}$.",
+       "ar": "الحمل الحي الخطي $w_L=2.0\\times3=6.0\\,\\text{kN/m}$. المجموع (بلا معاملات): $w=13.8+6.0=19.8\\,\\text{kN/m}$."
+      },
+      {
+       "en": "Simply supported beam: each end reaction is $\\frac{wL}{2}=\\frac{19.8\\times6}{2}=59.4\\,\\text{kN}$.",
+       "ar": "جسر بسيط الإسناد: كل ردّ فعل طرفي $\\frac{wL}{2}=\\frac{19.8\\times6}{2}=59.4\\,\\text{kN}$."
+      }
+     ],
+     "ans": {
+      "en": "$w_D=13.8\\,\\text{kN/m}$, $w_L=6.0\\,\\text{kN/m}$, $w=19.8\\,\\text{kN/m}$, end reaction $59.4\\,\\text{kN}$ (this goes to the girder or column next).",
+      "ar": "$w_D=13.8\\,\\text{kN/m}$ و $w_L=6.0\\,\\text{kN/m}$ و $w=19.8\\,\\text{kN/m}$ وردّ الفعل الطرفي $59.4\\,\\text{kN}$ (وهو ينتقل بعد ذلك إلى الجسر الرئيسي أو العمود)."
+     }
+    },
+    {
+     "q": {
+      "en": "An interior column supports a floor panel of $6\\,\\text{m}\\times5\\,\\text{m}$ on each of 3 floors. The unfactored floor load (dead plus live) is $8\\,\\text{kPa}$ on every floor. Find the axial load at the base, ignoring the column's own weight.",
+      "ar": "عمود داخلي يحمل بلاطة أبعادها $6\\,\\text{m}\\times5\\,\\text{m}$ في كل طابق من 3 طوابق. حمل الطابق (ميت + حي) بلا معاملات $8\\,\\text{kPa}$ لكل طابق. أوجد الحمل المحوري عند قاعدة العمود مع إهمال وزن العمود."
+     },
+     "steps": [
+      {
+       "en": "Tributary area of the column: $6\\times5=30\\,\\text{m}^2$.",
+       "ar": "المساحة الرافدة للعمود: $6\\times5=30\\,\\text{m}^2$."
+      },
+      {
+       "en": "Load from one floor: $8\\times30=240\\,\\text{kN}$.",
+       "ar": "الحمل من طابق واحد: $8\\times30=240\\,\\text{kN}$."
+      },
+      {
+       "en": "The column carries the load of all 3 floors above its base: $3\\times240=720\\,\\text{kN}$.",
+       "ar": "العمود يحمل أحمال الطوابق الثلاثة فوق قاعدته: $3\\times240=720\\,\\text{kN}$."
+      },
+      {
+       "en": "This is the load path: slab $\\rightarrow$ beam $\\rightarrow$ girder $\\rightarrow$ column. Real codes allow a reduction of live load on many floors; check your course notes. This simple sum is the starting estimate.",
+       "ar": "هذا هو مسار الحمل: بلاطة $\\rightarrow$ جسر $\\rightarrow$ جسر رئيسي $\\rightarrow$ عمود. والكودات الحقيقية تسمح بتخفيض الحمل الحي في الطوابق الكثيرة؛ راجع ملاحظات المقرر. وهذا المجموع البسيط هو التقدير الأولي."
+      }
+     ],
+     "ans": {
+      "en": "Axial load at the base $=720\\,\\text{kN}$.",
+      "ar": "الحمل المحوري عند القاعدة $=720\\,\\text{kN}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Beam load is $4.6\\,\\text{kPa}$ because the slab pressure is already a line load.",
+      "ar": "حمل الجسر $4.6\\,\\text{kPa}$ لأن ضغط البلاطة هو أصلا حمل خطي."
+     },
+     "cause": {
+      "en": "The units are not checked: kPa is force per area, not force per length.",
+      "ar": "لم تُفحص الوحدات: kPa قوة لكل مساحة وليست قوة لكل طول."
+     },
+     "right": {
+      "en": "Multiply the pressure by the tributary width: $w=p\\times s$, giving kN/m.",
+      "ar": "اضرب الضغط في العرض الرافد: $w=p\\times s$ فتحصل على kN/m."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A roller can resist a horizontal force, so one pin and one roller can carry any load.",
+      "ar": "المتحرك يقاوم قوة أفقية، لذا فمفصلي واحد ومتحرك واحد يحملان أي حمل."
+     },
+     "cause": {
+      "en": "The student remembers the number of reactions but not their directions.",
+      "ar": "يتذكر الطالب عدد ردود الأفعال ولا يتذكر اتجاهاتها."
+     },
+     "right": {
+      "en": "A roller reacts only perpendicular to its rolling surface. Horizontal forces must be resisted by the pin.",
+      "ar": "المتحرك يعطي رد فعل عموديا على سطح حركته فقط. والقوى الأفقية يقاومها المفصلي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Self weight and finishes can be ignored because only the live load moves.",
+      "ar": "يمكن إهمال الوزن الذاتي والتشطيبات لأن الحمل الحي وحده هو المتحرك."
+     },
+     "cause": {
+      "en": "Confusing 'varies' with 'unimportant'. In most buildings the dead load is the larger part.",
+      "ar": "الخلط بين 'يتغير' و'غير مهم'. في معظم المباني يكون الحمل الميت هو الجزء الأكبر."
+     },
+     "right": {
+      "en": "Always include dead load. Live and wind loads are added on top, and the combination D+L (and others) is checked.",
+      "ar": "ضمّن الحمل الميت دائما. والأحمال الحية والرياح تضاف فوقه ويُفحص التركيب D+L وغيره."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Reactions, stability and determinacy",
+    "ar": "ردود الأفعال والاستقرار والتحديد الستاتيكي"
+   },
+   "idea": [
+    {
+     "en": "A table with three legs never wobbles, and the load on each leg can be found from balance alone. A table with two legs falls over. A table with four legs does not wobble, but you cannot say how the weight splits between the legs from balance alone: if one leg is a little shorter, the others carry more. The three-leg table is the picture of a statically determinate structure, the two-leg table of an unstable one, and the four-leg table of an indeterminate one.",
+     "ar": "طاولة بثلاث أرجل لا تهتز، ويمكن إيجاد الحمل على كل رجل من الاتزان وحده. وطاولة برجلين تسقط. وطاولة بأربع أرجل لا تهتز، لكن لا يمكنك معرفة كيف يتوزع الوزن بين الأرجل من الاتزان وحده: فإذا كانت رجل أقصر قليلا حملت الأرجل الأخرى أكثر. طاولة الأرجل الثلاث صورة المنشأ المحدد ستاتيكيا (statically determinate)، وطاولة الرجلين صورة المنشأ غير المستقر (unstable)، وطاولة الأربع صورة المنشأ غير المحدد (indeterminate)."
+    },
+    {
+     "en": "In a plane structure we have three equations of equilibrium: $\\sum F_x=0$, $\\sum F_y=0$, $\\sum M=0$. If the unknown reactions equal the equations and are arranged well, balance alone finds them. If there are more unknowns, we also need the deformation of the structure (compatibility), which depends on the material and the section. The table picture stops being accurate here: a structure with extra supports is not 'wobbly'. It is stable, usually stiffer, and has spare strength.",
+     "ar": "في المنشأ المستوي لدينا ثلاث معادلات اتزان: $\\sum F_x=0$ و $\\sum F_y=0$ و $\\sum M=0$. فإذا ساوى عدد ردود الأفعال المجهولة عدد المعادلات وكان ترتيبها جيدا أمكن إيجادها بالاتزان وحده. وإن زادت المجاهيل احتجنا أيضا إلى تشوه المنشأ (التوافق، compatibility) وهو يعتمد على المادة والمقطع. وصورة الطاولة تتوقف هنا عن الدقة: المنشأ ذو الركائز الزائدة ليس 'مهتزا'، بل هو مستقر وغالبا أشد صلابة وفيه قوة احتياطية."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Counting rules (plane structures). Let $r$ = number of reaction components, $m$ = number of members, $j$ = number of joints (including supports and free ends), $c$ = number of equations of condition (an internal hinge joining two members gives 1; joining three members gives 2). Beams and frames: degree of indeterminacy $i=3m+r-3j-c$. Trusses: $i=m+r-2j$. For one rigid body (a single beam): $i=r-3$. If $i=0$ the structure is statically determinate (if it is also stable), $i>0$ it is indeterminate of degree $i$, and $i<0$ it is unstable.",
+     "ar": "قواعد العدّ (المنشآت المستوية). ليكن $r$ عدد مركبات ردود الأفعال، و $m$ عدد العناصر، و $j$ عدد العقد (بما فيها الركائز والأطراف الحرة)، و $c$ عدد معادلات الشرط (equations of condition): المفصل الداخلي الذي يربط عنصرين يعطي 1، والذي يربط ثلاثة عناصر يعطي 2. الجسور والإطارات: درجة عدم التحديد $i=3m+r-3j-c$. الجمالونات (trusses): $i=m+r-2j$. وللجسم الجاسئ الواحد (جسر واحد): $i=r-3$. إذا كان $i=0$ فالمنشأ محدد ستاتيكيا (إن كان مستقرا أيضا)، وإذا كان $i>0$ فهو غير محدد من الدرجة $i$، وإذا كان $i<0$ فهو غير مستقر."
+    },
+    {
+     "en": "The count is only the first test. Geometry can still make a structure unstable: reactions that are all parallel (a horizontal load cannot be resisted), reactions that all pass through one point (a moment cannot be resisted), or a truss part that is not made of triangles. To find reactions: draw the free-body diagram, replace each support by its reaction, take moments about the point where two unknown forces cross (so each equation has one unknown), then check with a third equation. For a determinate structure the reactions do not depend on the material or the section ($E$, $I$, $A$). For an indeterminate structure they do.",
+     "ar": "العدّ هو الاختبار الأول فقط. فالهندسة قد تجعل المنشأ غير مستقر: ردود أفعال كلها متوازية (لا تقاوم حملا أفقيا)، أو تمر كلها بنقطة واحدة (لا تقاوم عزما)، أو جزء من الجمالون ليس مكونا من مثلثات. ولإيجاد ردود الأفعال: ارسم مخطط الجسم الحر (free-body diagram)، واستبدل كل ركيزة برد فعلها، وخذ العزوم حول النقطة التي يتقاطع عندها مجهولان (فتحتوي كل معادلة على مجهول واحد)، ثم تحقق بمعادلة ثالثة. وفي المنشأ المحدد لا تعتمد ردود الأفعال على المادة أو المقطع ($E$ و $I$ و $A$)، أما في غير المحدد فتعتمد عليها."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can classify any beam, frame or truss as unstable, determinate or indeterminate before spending time on a method, and you can find reactions without making the equations coupled.",
+     "ar": "تستطيع أن تصنف أي جسر أو إطار أو جمالون بأنه غير مستقر أو محدد أو غير محدد قبل أن تضيع الوقت في طريقة حل، وأن تجد ردود الأفعال دون معادلات متشابكة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Find the degree of indeterminacy: (a) propped cantilever (fixed at A, roller at B); (b) two-span continuous beam (pin at A, rollers at B and C); (c) portal frame fixed at both bases; (d) three-hinged portal frame (pins at both bases and a hinge at the crown); (e) truss with 6 joints, 9 members, pin plus roller supports.",
+      "ar": "أوجد درجة عدم التحديد: (أ) كابولي مسنود (مثبت عند A ومتحرك عند B)؛ (ب) جسر مستمر بحرين (مفصلي عند A ومتحركان عند B و C)؛ (ج) إطار بوابة مثبت القاعدتين؛ (د) إطار بوابة بثلاثة مفاصل (مفصلان عند القاعدتين ومفصل في القمة)؛ (هـ) جمالون بـ 6 عقد و 9 عناصر ومسنده مفصلي ومتحرك."
+     },
+     "steps": [
+      {
+       "en": "(a) One member: $r=3+1=4$, so $i=4-3=1$.",
+       "ar": "(أ) عنصر واحد: $r=3+1=4$ فيكون $i=4-3=1$."
+      },
+      {
+       "en": "(b) $m=2$, $j=3$, $r=2+1+1=4$: $i=3(2)+4-3(3)=1$.",
+       "ar": "(ب) $m=2$ و $j=3$ و $r=2+1+1=4$: $i=3(2)+4-3(3)=1$."
+      },
+      {
+       "en": "(c) $m=3$, $j=4$, $r=3+3=6$: $i=9+6-12=3$.",
+       "ar": "(ج) $m=3$ و $j=4$ و $r=3+3=6$: $i=9+6-12=3$."
+      },
+      {
+       "en": "(d) The hinge is a joint in the beam, so $m=4$, $j=5$, $r=4$, $c=1$: $i=12+4-15-1=0$. (e) $m=9$, $j=6$, $r=3$: $i=9+3-12=0$.",
+       "ar": "(د) المفصل عقدة في الجسر فيكون $m=4$ و $j=5$ و $r=4$ و $c=1$: $i=12+4-15-1=0$. (هـ) $m=9$ و $j=6$ و $r=3$: $i=9+3-12=0$."
+      }
+     ],
+     "ans": {
+      "en": "(a) 1, (b) 1, (c) 3, (d) 0 (determinate), (e) 0 (determinate, if the members form triangles).",
+      "ar": "(أ) 1، (ب) 1، (ج) 3، (د) 0 (محدد)، (هـ) 0 (محدد إذا شكلت العناصر مثلثات)."
+     }
+    },
+    {
+     "q": {
+      "en": "A simply supported beam of span $8\\,\\text{m}$ (pin at A, roller at B) carries an inclined load of $50\\,\\text{kN}$ at $4\\,\\text{m}$ from A. The load makes a 3-4-5 slope: its components are $30\\,\\text{kN}$ horizontal (to the right) and $40\\,\\text{kN}$ downward. Find the reactions. Then say what happens if A is also a roller.",
+      "ar": "جسر بسيط بحر $8\\,\\text{m}$ (مفصلي عند A ومتحرك عند B) يحمل حملا مائلا $50\\,\\text{kN}$ على بعد $4\\,\\text{m}$ من A. ميل الحمل 3-4-5 فمركبتاه $30\\,\\text{kN}$ أفقية (نحو اليمين) و $40\\,\\text{kN}$ رأسية للأسفل. أوجد ردود الأفعال. ثم بيّن ماذا يحدث لو كان A متحركا أيضا."
+     },
+     "steps": [
+      {
+       "en": "Horizontal equilibrium: only the pin at A can resist, so $A_x=30\\,\\text{kN}$ (to the left).",
+       "ar": "اتزان القوى الأفقية: المفصلي عند A وحده يقاوم فيكون $A_x=30\\,\\text{kN}$ (نحو اليسار)."
+      },
+      {
+       "en": "Moments about A: $B_y(8)=40(4)$, so $B_y=20\\,\\text{kN}$ upward.",
+       "ar": "العزوم حول A: $B_y(8)=40(4)$ فيكون $B_y=20\\,\\text{kN}$ للأعلى."
+      },
+      {
+       "en": "Vertical equilibrium: $A_y=40-20=20\\,\\text{kN}$ upward. Check by moments about B: $A_y(8)=40(4)$, so $A_y=20$. Correct.",
+       "ar": "الاتزان الرأسي: $A_y=40-20=20\\,\\text{kN}$ للأعلى. تحقق بالعزوم حول B: $A_y(8)=40(4)$ فيكون $A_y=20$. صحيح."
+      },
+      {
+       "en": "If A is also a roller, there are only $r=2$ reactions, both vertical, so $r<3$ and the count itself says unstable: nothing can resist the horizontal $30\\,\\text{kN}$, and the beam slides. (Even with $r=3$, if all three reactions were parallel or concurrent it would still be unstable: the count alone is not enough.)",
+       "ar": "إذا كان A متحركا أيضا فلا يوجد إلا $r=2$ من ردود الأفعال وكلاهما رأسي، أي $r<3$ فيقول العدّ نفسه إن المنشأ غير مستقر: لا شيء يقاوم الـ $30\\,\\text{kN}$ الأفقية فينزلق الجسر. (وحتى مع $r=3$ لو كانت الردود الثلاثة متوازية أو متقاطعة في نقطة لبقي غير مستقر: العدّ وحده لا يكفي.)"
+      }
+     ],
+     "ans": {
+      "en": "$A_x=30\\,\\text{kN}$ (left), $A_y=20\\,\\text{kN}$ (up), $B_y=20\\,\\text{kN}$ (up). With two rollers ($r=2$) the beam is unstable.",
+      "ar": "$A_x=30\\,\\text{kN}$ (يسارا) و $A_y=20\\,\\text{kN}$ (للأعلى) و $B_y=20\\,\\text{kN}$ (للأعلى). ومع متحركين ($r=2$) يكون الجسر غير مستقر."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "$r=3$ for a beam means it is always stable and determinate.",
+      "ar": "$r=3$ لجسر يعني أنه دائما مستقر ومحدد."
+     },
+     "cause": {
+      "en": "Counting without looking at directions of the reactions.",
+      "ar": "العدّ دون النظر إلى اتجاهات ردود الأفعال."
+     },
+     "right": {
+      "en": "The count is necessary, not sufficient: check that the reactions are not all parallel or concurrent.",
+      "ar": "العدّ شرط لازم وليس كافيا: تأكد أن ردود الأفعال ليست كلها متوازية أو متقاطعة في نقطة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting $c$ in $i=3m+r-3j-c$ for a frame with an internal hinge.",
+      "ar": "نسيان $c$ في $i=3m+r-3j-c$ لإطار فيه مفصل داخلي."
+     },
+     "cause": {
+      "en": "The hinge looks like an ordinary joint, but it releases the moment.",
+      "ar": "المفصل يشبه عقدة عادية لكنه يحرر العزم."
+     },
+     "right": {
+      "en": "Each hinge gives an extra equation ($M=0$ at the hinge): subtract 1 for a hinge joining two members.",
+      "ar": "كل مفصل يعطي معادلة إضافية ($M=0$ عند المفصل): اطرح 1 لمفصل يربط عنصرين."
+     }
+    },
+    {
+     "wrong": {
+      "en": "An indeterminate structure is weaker or unsafe.",
+      "ar": "المنشأ غير المحدد أضعف أو غير آمن."
+     },
+     "cause": {
+      "en": "The word 'indeterminate' sounds like a defect.",
+      "ar": "كلمة 'غير محدد' توحي بأنها عيب."
+     },
+     "right": {
+      "en": "It only means balance alone is not enough. Such structures are usually stiffer and have spare supports, but they need compatibility to analyse.",
+      "ar": "تعني فقط أن الاتزان وحده لا يكفي. وهذه المنشآت غالبا أشد صلابة ولها ركائز احتياطية، لكنها تحتاج التوافق لتحليلها."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Shear force and bending moment diagrams for beams",
+    "ar": "مخططات قوة القص وعزم الانحناء للجسور"
+   },
+   "idea": [
+    {
+     "en": "Hold a plastic ruler at both ends and press down in the middle. Now imagine you cut the ruler with a thin knife at any point and ask: what must the cut face do to keep the left piece in balance? It must push up or down (shear force $V$) and it must resist a bending twist (bending moment $M$). The diagrams simply plot $V$ and $M$ along the beam, so you can see at a glance where the beam is most loaded.",
+     "ar": "أمسك مسطرة بلاستيكية من طرفيها واضغط في منتصفها. تخيل الآن أنك قطعت المسطرة بسكين رفيع عند أي نقطة وسألت: ماذا يجب أن يفعل الوجه المقطوع ليبقى الجزء الأيسر متزنا؟ يجب أن يدفع للأعلى أو للأسفل (قوة القص shear force $V$) وأن يقاوم التواء الانحناء (عزم الانحناء bending moment $M$). والمخططات تمثل $V$ و $M$ على طول الجسر، فنرى بنظرة واحدة أين يكون الجسر أكثر تحميلا."
+    },
+    {
+     "en": "Design uses the largest $|M|$ for bending and the largest $|V|$ for shear, so finding where they occur is the whole point. The ruler picture stops being accurate in one place: a ruler is flexible, so its shape changes a lot. In analysis we treat the beam as stiff enough that the loads and lengths do not change when it bends.",
+     "ar": "التصميم يستعمل أكبر قيمة $|M|$ للانحناء وأكبر قيمة $|V|$ للقص، فمعرفة موضعهما هي لب الموضوع. وصورة المسطرة تتوقف عن الدقة في نقطة: المسطرة مرنة فيتغير شكلها كثيرا، أما في التحليل فنعتبر الجسر صلبا بما يكفي بحيث لا تتغير الأحمال والأطوال عندما ينحني."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Sign convention used in this pack (yours may differ): $x$ is measured from the left end; positive $V$ is an upward force on the left face of a cut (it tends to turn the piece clockwise); positive $M$ is sagging (the beam curves like a smile: compression at the top, tension at the bottom). Procedure: (1) find the reactions; (2) cut the beam in each region between loads and write $V(x)$ and $M(x)$ from the left piece; (3) plot, checking that $V$ and $M$ return to the right values at the right end.",
+     "ar": "اصطلاح الإشارة في هذه الحزمة (واصطلاحك قد يختلف): يُقاس $x$ من الطرف الأيسر؛ و $V$ الموجبة قوة للأعلى على الوجه الأيسر للمقطع (تدير الجزء مع عقارب الساعة)؛ و $M$ الموجب هو الانحناء المقعّر للأعلى (sagging) أي ضغط في الأعلى وشد في الأسفل. الخطوات: (1) أوجد ردود الأفعال؛ (2) اقطع الجسر في كل منطقة بين الأحمال واكتب $V(x)$ و $M(x)$ من الجزء الأيسر؛ (3) ارسم، وتحقق أن $V$ و $M$ يعودان إلى القيمة الصحيحة عند الطرف الأيمن."
+    },
+    {
+     "en": "Relations. With the distributed load $w(x)$ taken positive upward: $\\frac{dV}{dx}=w$ and $\\frac{dM}{dx}=V$. For a downward load of intensity $q$ this is $\\frac{dV}{dx}=-q$. So the slope of the shear diagram is the load, the slope of the moment diagram is the shear, and $M_B-M_A$ is the area under the shear diagram between A and B. A point load makes $V$ jump by the load (a downward load makes $V$ drop). A clockwise applied couple makes $M$ jump up by the couple; $V$ does not change. Shapes: uniform load gives straight sloping $V$ and a parabola in $M$; between point loads $V$ is constant and $M$ is a straight line. $M_{max}$ occurs where $V=0$ (or changes sign). Points where $M=0$ and changes sign are points of contraflexure (inflection points).",
+     "ar": "العلاقات. بأخذ الحمل الموزع $w(x)$ موجبا للأعلى: $\\frac{dV}{dx}=w$ و $\\frac{dM}{dx}=V$. ولحمل للأسفل شدته $q$ تصبح $\\frac{dV}{dx}=-q$. إذن ميل مخطط القص هو الحمل، وميل مخطط العزم هو القص، والفرق $M_B-M_A$ يساوي المساحة تحت مخطط القص بين A و B. الحمل المركز يجعل $V$ يقفز بمقدار الحمل (والحمل للأسفل يجعل $V$ ينخفض). والعزم المركّز مع عقارب الساعة يجعل $M$ يقفز للأعلى بمقداره ولا يتغير $V$. الأشكال: الحمل المنتظم يعطي $V$ خطا مائلا و $M$ قطعا مكافئا؛ وبين الأحمال المركزة يكون $V$ ثابتا و $M$ خطا مستقيما. ويقع $M_{max}$ حيث $V=0$ (أو تتغير إشارته). ونقاط انعدام العزم مع تغير إشارته هي نقاط الانقلاب (points of contraflexure)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can draw $V$ and $M$ diagrams quickly, find the section that controls design, and check your diagram by the slope and area relations.",
+     "ar": "تستطيع رسم مخططي $V$ و $M$ بسرعة، وإيجاد المقطع الحاكم للتصميم، والتحقق من مخططك بعلاقات الميل والمساحة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A simply supported beam of span $8\\,\\text{m}$ carries a uniform load $10\\,\\text{kN/m}$ over the whole span and a $16\\,\\text{kN}$ point load at $2\\,\\text{m}$ from the left support A. Find the reactions, the position and value of the maximum moment.",
+      "ar": "جسر بسيط الإسناد حره $8\\,\\text{m}$ يحمل حملا منتظما $10\\,\\text{kN/m}$ على كامل الحر وحملا مركزا $16\\,\\text{kN}$ على بعد $2\\,\\text{m}$ من الركيزة اليسرى A. أوجد ردود الأفعال وموضع وقيمة أكبر عزم."
+     },
+     "steps": [
+      {
+       "en": "Moments about A: $R_B(8)=10(8)(4)+16(2)=352$, so $R_B=44\\,\\text{kN}$. Then $R_A=80+16-44=52\\,\\text{kN}$.",
+       "ar": "العزوم حول A: $R_B(8)=10(8)(4)+16(2)=352$ فيكون $R_B=44\\,\\text{kN}$. ثم $R_A=80+16-44=52\\,\\text{kN}$."
+      },
+      {
+       "en": "Shear: just right of A, $V=52$. Left of the point load ($x=2$): $V=52-10(2)=32$. Right of it: $V=32-16=16$. At B: $V=52-80-16=-44$, matching $-R_B$.",
+       "ar": "القص: على يمين A مباشرة $V=52$. على يسار الحمل المركز ($x=2$): $V=52-10(2)=32$. وعلى يمينه: $V=32-16=16$. عند B: $V=52-80-16=-44$ وهو يطابق $-R_B$."
+      },
+      {
+       "en": "$V=0$ in the region $x>2$: $16-10(x-2)=0$, so $x=3.6\\,\\text{m}$.",
+       "ar": "يكون $V=0$ في المنطقة $x>2$: $16-10(x-2)=0$ فيكون $x=3.6\\,\\text{m}$."
+      },
+      {
+       "en": "$M(x)=52x-10\\frac{x^2}{2}-16(x-2)$ for $x>2$. At $x=3.6$: $187.2-64.8-25.6=96.8\\,\\text{kN·m}$. Check $M(8)=416-320-96=0$.",
+       "ar": "$M(x)=52x-10\\frac{x^2}{2}-16(x-2)$ عندما $x>2$. عند $x=3.6$: $187.2-64.8-25.6=96.8\\,\\text{kN·m}$. تحقق: $M(8)=416-320-96=0$."
+      }
+     ],
+     "ans": {
+      "en": "$R_A=52\\,\\text{kN}$, $R_B=44\\,\\text{kN}$, $M_{max}=96.8\\,\\text{kN·m}$ at $x=3.6\\,\\text{m}$ (not at the load: at the load $M=84$).",
+      "ar": "$R_A=52\\,\\text{kN}$ و $R_B=44\\,\\text{kN}$ و $M_{max}=96.8\\,\\text{kN·m}$ عند $x=3.6\\,\\text{m}$ (وليس عند الحمل: عند الحمل $M=84$)."
+     }
+    },
+    {
+     "q": {
+      "en": "A beam is supported at A ($x=0$) and B ($x=6\\,\\text{m}$) and overhangs to a free end C at $x=8\\,\\text{m}$. It carries $8\\,\\text{kN/m}$ on AB and a $24\\,\\text{kN}$ downward point load at C. Find the reactions, $M_{max}$ in AB, $M_B$, and the point of contraflexure.",
+      "ar": "جسر مسنود عند A ($x=0$) وعند B ($x=6\\,\\text{m}$) وله بروز إلى طرف حر C عند $x=8\\,\\text{m}$. يحمل $8\\,\\text{kN/m}$ على AB وحملا مركزا $24\\,\\text{kN}$ للأسفل عند C. أوجد ردود الأفعال و $M_{max}$ في AB و $M_B$ ونقطة الانقلاب."
+     },
+     "steps": [
+      {
+       "en": "Moments about A: $R_B(6)=8(6)(3)+24(8)=336$, so $R_B=56\\,\\text{kN}$; $R_A=48+24-56=16\\,\\text{kN}$.",
+       "ar": "العزوم حول A: $R_B(6)=8(6)(3)+24(8)=336$ فيكون $R_B=56\\,\\text{kN}$؛ و $R_A=48+24-56=16\\,\\text{kN}$."
+      },
+      {
+       "en": "In AB: $V=16-8x$, zero at $x=2\\,\\text{m}$. $M=16x-4x^2$, so $M_{max}=32-16=16\\,\\text{kN·m}$ at $x=2$.",
+       "ar": "في AB: $V=16-8x$ ويساوي صفرا عند $x=2\\,\\text{m}$. $M=16x-4x^2$ فيكون $M_{max}=32-16=16\\,\\text{kN·m}$ عند $x=2$."
+      },
+      {
+       "en": "At B: $M_B=16(6)-4(36)=-48\\,\\text{kN·m}$ (hogging). Check from the right: $-24\\times2=-48$. In BC, $V=+24$ (it jumps up by $R_B=56$ from $-32$ to $+24$).",
+       "ar": "عند B: $M_B=16(6)-4(36)=-48\\,\\text{kN·m}$ (انحناء سالب hogging). تحقق من اليمين: $-24\\times2=-48$. وفي BC يكون $V=+24$ (يقفز للأعلى بمقدار $R_B=56$ من $-32$ إلى $+24$)."
+      },
+      {
+       "en": "$M=0$: $16x-4x^2=0$ gives $x=4\\,\\text{m}$. So $M$ changes from sagging to hogging at $x=4\\,\\text{m}$.",
+       "ar": "$M=0$: المعادلة $16x-4x^2=0$ تعطي $x=4\\,\\text{m}$. فيتحول $M$ من موجب إلى سالب عند $x=4\\,\\text{m}$."
+      }
+     ],
+     "ans": {
+      "en": "$R_A=16\\,\\text{kN}$, $R_B=56\\,\\text{kN}$, $M_{max}=+16\\,\\text{kN·m}$ at $x=2$, $M_B=-48\\,\\text{kN·m}$, contraflexure at $x=4\\,\\text{m}$.",
+      "ar": "$R_A=16\\,\\text{kN}$ و $R_B=56\\,\\text{kN}$ و $M_{max}=+16\\,\\text{kN·m}$ عند $x=2$ و $M_B=-48\\,\\text{kN·m}$ ونقطة الانقلاب عند $x=4\\,\\text{m}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "The maximum moment is always at midspan.",
+      "ar": "أكبر عزم دائما في منتصف الحر."
+     },
+     "cause": {
+      "en": "True only for symmetric loading. Students remember the formula $\\frac{wL^2}{8}$ and apply it everywhere.",
+      "ar": "يصح فقط في التحميل المتماثل. يتذكر الطلاب الصيغة $\\frac{wL^2}{8}$ ويطبقونها في كل حالة."
+     },
+     "right": {
+      "en": "Find where $V=0$ and compute $M$ there. Also check the support moments of overhangs, which can be larger.",
+      "ar": "أوجد موضع $V=0$ واحسب $M$ عنده. وافحص أيضا عزوم الركائز في الجسور ذات البروز فقد تكون أكبر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The shear diagram does not jump at a point load.",
+      "ar": "مخطط القص لا يقفز عند الحمل المركز."
+     },
+     "cause": {
+      "en": "Treating all loads like distributed loads.",
+      "ar": "معاملة كل الأحمال كأنها موزعة."
+     },
+     "right": {
+      "en": "A point load makes $V$ jump by exactly the load; a point couple makes $M$ jump, not $V$.",
+      "ar": "الحمل المركز يجعل $V$ يقفز بمقداره تماما، والعزم المركّز يجعل $M$ يقفز لا $V$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The diagram does not close at the right end, but the student keeps going.",
+      "ar": "المخطط لا يغلق عند الطرف الأيمن لكن الطالب يكمل."
+     },
+     "cause": {
+      "en": "An arithmetic or reaction error is hidden; no check was made.",
+      "ar": "خطأ حسابي أو في ردود الأفعال مخفي ولم يُجرَ أي فحص."
+     },
+     "right": {
+      "en": "At a free end or a simple end, $V$ and $M$ must equal the end loads ($M=0$ at a pin or free end). If they do not, recheck the reactions.",
+      "ar": "عند الطرف الحر أو البسيط يجب أن يساوي $V$ و $M$ الأحمال الطرفية ($M=0$ عند مفصل أو طرف حر). وإن لم يكن كذلك فأعد فحص ردود الأفعال."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Statically determinate frames",
+    "ar": "الإطارات المحددة ستاتيكيا"
+   },
+   "idea": [
+    {
+     "en": "Bend your arm and hold a bag in your hand. The forearm is like a beam, but the upper arm also feels the bag: it is pulled down along its length and it is bent at the elbow. A frame is the same. Its members are joined rigidly at corners, so each member can carry three internal actions at once: an axial force $N$ along the member, a shear force $V$ across it, and a bending moment $M$. And the corner passes the moment from one member to the next.",
+     "ar": "اثنِ ذراعك وأمسك حقيبة بيدك. الساعد يشبه جسرا، لكن العضد يشعر بالحقيبة أيضا: فهو يُشدّ للأسفل على طول محوره ويُثنى عند المرفق. والإطار (frame) كذلك. عناصره متصلة بجساءة عند الأركان، فيحمل كل عنصر ثلاثة أفعال داخلية معا: قوة محورية $N$ على طول العنصر، وقوة قص $V$ عرضه، وعزم انحناء $M$. والركن ينقل العزم من عنصر إلى الذي يليه."
+    },
+    {
+     "en": "So a frame is analysed as a set of beams, each with its own axis, joined at corners where forces and moments must balance. The arm picture stops being accurate in one thing: in a frame we need a clear drawing rule, because there is no 'up' for a column. We do not give $M$ a sign; we draw it on the tension side of the member.",
+     "ar": "فيُحلل الإطار كمجموعة جسور لكل منها محوره، تتصل في أركان يجب أن تتزن عندها القوى والعزوم. وصورة الذراع تتوقف عن الدقة في أمر واحد: نحتاج في الإطار قاعدة رسم واضحة لأنه لا يوجد 'أعلى' للعمود. لذلك لا نعطي $M$ إشارة، بل نرسمه على جانب الشد من العنصر."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Procedure: (1) check determinacy ($i=0$); (2) find the support reactions from the whole frame; (3) cut each member and treat it as a beam: $N$ along its axis, $V$ perpendicular, $M$ about the cut; (4) at each corner check that the forces and the moment balance; (5) draw $M$ on the tension side. At a rigid corner joining two members with no external moment, the moment is the same in both members and the tension side is on the same side of the corner: both on the outside or both on the inside. $N$ is positive in tension. Always check a corner joint with equilibrium.",
+     "ar": "الخطوات: (1) تحقق من التحديد ($i=0$)؛ (2) أوجد ردود الأفعال من الإطار كله؛ (3) اقطع كل عنصر وعامله كجسر: $N$ على محوره و $V$ عموديا عليه و $M$ حول المقطع؛ (4) عند كل ركن تحقق أن القوى والعزم يتزنان؛ (5) ارسم $M$ على جانب الشد. وعند ركن جاسئ يربط عنصرين بلا عزم خارجي يكون العزم نفسه في العنصرين، وجانب الشد على الجهة نفسها من الركن: كلاهما خارجي أو كلاهما داخلي. و $N$ موجبة في الشد. وافحص دائما الركن بالاتزان."
+    },
+    {
+     "en": "Hinged frames. A hinge cannot carry moment, so $M=0$ there. This gives one extra equation, which allows 4 reactions in a three-hinged frame (two pins at the bases and a hinge at the crown). Take the whole frame for the vertical reactions and the moment of one half about the hinge for the horizontal reaction (the thrust $H$). A frame that spreads outward under load is held by its thrust: with $H$ pulling the bases inward, the beam bends less.",
+     "ar": "الإطارات المفصلية. المفصل لا يحمل عزما أي $M=0$ عنده. وهذا يعطي معادلة إضافية تسمح بأربعة ردود أفعال في إطار ذي ثلاثة مفاصل (مفصلان عند القاعدتين ومفصل في القمة). خذ الإطار كله للحصول على الردود الرأسية، وخذ عزم أحد النصفين حول المفصل للحصول على الرد الأفقي (الدفع الأفقي thrust، $H$). والإطار الذي يميل إلى الانفراج تحت الحمل يمسكه الدفع: فعندما يشد $H$ القاعدتين نحو الداخل ينحني الجسر أقل."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find reactions and draw $N$, $V$ and $M$ for a portal or a three-hinged frame, and you can check every corner for balance.",
+     "ar": "تستطيع إيجاد ردود الأفعال ورسم $N$ و $V$ و $M$ لإطار بوابة أو إطار بثلاثة مفاصل، والتحقق من اتزان كل ركن."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A portal frame has columns AB (left) and DC (right), each $4\\,\\text{m}$ high, and beam BC of span $6\\,\\text{m}$. A is a pin, D is a roller. A horizontal load $15\\,\\text{kN}$ acts to the right at B, and a uniform load $12\\,\\text{kN/m}$ acts downward on BC. Find the reactions, the column moments, and $M_{max}$ in the beam.",
+      "ar": "إطار بوابة عموداه AB (يسار) و DC (يمين) ارتفاع كل منهما $4\\,\\text{m}$، والجسر BC حره $6\\,\\text{m}$. A مفصلي و D متحرك. حمل أفقي $15\\,\\text{kN}$ يؤثر نحو اليمين عند B، وحمل منتظم $12\\,\\text{kN/m}$ للأسفل على BC. أوجد ردود الأفعال وعزوم العمودين وأكبر عزم في الجسر."
+     },
+     "steps": [
+      {
+       "en": "Moments about A: $V_D(6)=15(4)+12(6)(3)=276$, so $V_D=46\\,\\text{kN}$. Vertical: $V_A=72-46=26\\,\\text{kN}$. Horizontal: $H_A=15\\,\\text{kN}$ to the left.",
+       "ar": "العزوم حول A: $V_D(6)=15(4)+12(6)(3)=276$ فيكون $V_D=46\\,\\text{kN}$. رأسيا: $V_A=72-46=26\\,\\text{kN}$. أفقيا: $H_A=15\\,\\text{kN}$ نحو اليسار."
+      },
+      {
+       "en": "Column AB: $N=-26\\,\\text{kN}$ (compression), $V=15\\,\\text{kN}$, $M=15y$, so $M_B=60\\,\\text{kN·m}$ with tension on the inside. Column DC: only $N=-46\\,\\text{kN}$ (compression), $V=0$, $M=0$ because the roller gives no horizontal force.",
+       "ar": "العمود AB: $N=-26\\,\\text{kN}$ (ضغط) و $V=15\\,\\text{kN}$ و $M=15y$ فيكون $M_B=60\\,\\text{kN·m}$ والشد على الجهة الداخلية. العمود DC: فقط $N=-46\\,\\text{kN}$ (ضغط) و $V=0$ و $M=0$ لأن المتحرك لا يعطي قوة أفقية."
+      },
+      {
+       "en": "Corner B: the beam receives $M_B=60$ (tension at the bottom, inside) and $V=26$ upward. So in BC from B: $M=60+26x-6x^2$, and at C: $60+156-216=0$ as it must be.",
+       "ar": "الركن B: يستلم الجسر $M_B=60$ (شد في الأسفل أي داخل الإطار) و $V=26$ للأعلى. فمن B في الجسر: $M=60+26x-6x^2$ وعند C: $60+156-216=0$ كما يجب."
+      },
+      {
+       "en": "Beam shear is $V=26-12x=0$ at $x=2.167\\,\\text{m}$, so $M_{max}=60+26(2.167)-6(2.167)^2=88.17\\,\\text{kN·m}$.",
+       "ar": "قص الجسر $V=26-12x=0$ عند $x=2.167\\,\\text{m}$ فيكون $M_{max}=60+26(2.167)-6(2.167)^2=88.17\\,\\text{kN·m}$."
+      }
+     ],
+     "ans": {
+      "en": "$H_A=15\\,\\text{kN}$ (left), $V_A=26\\,\\text{kN}$, $V_D=46\\,\\text{kN}$; $M_B=60\\,\\text{kN·m}$, $M_C=0$, $M_D=0$; $M_{max}=88.17\\,\\text{kN·m}$ in the beam at $2.167\\,\\text{m}$ from B.",
+      "ar": "$H_A=15\\,\\text{kN}$ (يسارا) و $V_A=26\\,\\text{kN}$ و $V_D=46\\,\\text{kN}$؛ $M_B=60\\,\\text{kN·m}$ و $M_C=0$ و $M_D=0$؛ $M_{max}=88.17\\,\\text{kN·m}$ في الجسر على بعد $2.167\\,\\text{m}$ من B."
+     }
+    },
+    {
+     "q": {
+      "en": "A three-hinged portal frame has pins at the bases A and E and a hinge at the crown C. Columns are $4\\,\\text{m}$ high, the beam is $8\\,\\text{m}$ long (hinge at its middle) and carries $10\\,\\text{kN/m}$ over the whole length. Find the reactions and the moment at the top corner B of the left column.",
+      "ar": "إطار بوابة بثلاثة مفاصل: مفصلان عند القاعدتين A و E ومفصل في القمة C. ارتفاع العمودين $4\\,\\text{m}$ والجسر طوله $8\\,\\text{m}$ (والمفصل في منتصفه) ويحمل $10\\,\\text{kN/m}$ على كامل طوله. أوجد ردود الأفعال والعزم عند الركن العلوي B للعمود الأيسر."
+     },
+     "steps": [
+      {
+       "en": "Symmetry: $V_A=V_E=\\frac{10(8)}{2}=40\\,\\text{kN}$.",
+       "ar": "التماثل: $V_A=V_E=\\frac{10(8)}{2}=40\\,\\text{kN}$."
+      },
+      {
+       "en": "The hinge cannot carry moment. Take the left half, moments about C ($4\\,\\text{m}$ right of A and $4\\,\\text{m}$ up): $V_A(4)-H(4)-10(4)(2)=0$.",
+       "ar": "المفصل لا يحمل عزما. نأخذ النصف الأيسر والعزوم حول C (على بعد $4\\,\\text{m}$ يمين A و $4\\,\\text{m}$ للأعلى): $V_A(4)-H(4)-10(4)(2)=0$."
+      },
+      {
+       "en": "$160-4H-80=0$, so $H=20\\,\\text{kN}$ at each base, pointing inward (the thrust).",
+       "ar": "$160-4H-80=0$ فيكون $H=20\\,\\text{kN}$ عند كل قاعدة نحو الداخل (الدفع)."
+      },
+      {
+       "en": "Column moment: $M=Hy$, so $M_B=20(4)=80\\,\\text{kN·m}$ with tension on the outside. In the beam $M=40x-80-5x^2=-5(x-4)^2$: zero at the hinge, $-80$ at B.",
+       "ar": "عزم العمود: $M=Hy$ فيكون $M_B=20(4)=80\\,\\text{kN·m}$ والشد على الجهة الخارجية. وفي الجسر $M=40x-80-5x^2=-5(x-4)^2$: صفر عند المفصل و $-80$ عند B."
+      }
+     ],
+     "ans": {
+      "en": "$V_A=V_E=40\\,\\text{kN}$, $H=20\\,\\text{kN}$ at each base, $M_B=80\\,\\text{kN·m}$ (tension outside); the whole beam is hogging.",
+      "ar": "$V_A=V_E=40\\,\\text{kN}$ و $H=20\\,\\text{kN}$ عند كل قاعدة و $M_B=80\\,\\text{kN·m}$ (شد خارجي)؛ والجسر كله في انحناء سالب."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Column AB carries only shear and moment, no axial force.",
+      "ar": "العمود AB يحمل قصا وعزما فقط ولا قوة محورية."
+     },
+     "cause": {
+      "en": "Treating the column as a beam and forgetting that vertical reactions travel down it.",
+      "ar": "معاملة العمود كجسر ونسيان أن الردود الرأسية تنتقل خلاله."
+     },
+     "right": {
+      "en": "Every member can carry $N$, $V$ and $M$. The column carries the vertical reaction as an axial force.",
+      "ar": "كل عنصر يمكن أن يحمل $N$ و $V$ و $M$. والعمود يحمل الرد الرأسي كقوة محورية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The moment diagram is drawn on the wrong side or does not match at the corner.",
+      "ar": "مخطط العزم مرسوم على الجانب الخطأ أو لا يتطابق عند الركن."
+     },
+     "cause": {
+      "en": "Using a beam sign convention on a vertical member.",
+      "ar": "استعمال إشارة الجسور على عنصر رأسي."
+     },
+     "right": {
+      "en": "Draw $M$ on the tension side. At a two-member rigid corner with no applied couple, the two moments are equal and have tension on the same side (both inside or both outside).",
+      "ar": "ارسم $M$ على جانب الشد. وعند ركن جاسئ يربط عنصرين بلا عزم مؤثر يتساوى العزمان ويكون الشد على الجهة نفسها (كلاهما داخلي أو كلاهما خارجي)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "In a three-hinged frame the horizontal reaction is found from $\\sum F_x=0$ of the whole frame.",
+      "ar": "في إطار بثلاثة مفاصل نجد الرد الأفقي من $\\sum F_x=0$ للإطار كله."
+     },
+     "cause": {
+      "en": "For vertical loads that equation only says $H_A=H_E$, not their value.",
+      "ar": "مع الأحمال الرأسية تعطي هذه المعادلة $H_A=H_E$ فقط لا قيمتهما."
+     },
+     "right": {
+      "en": "Use $M=0$ at the hinge on one half of the frame to find $H$.",
+      "ar": "استعمل $M=0$ عند المفصل لنصف الإطار لإيجاد $H$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Trusses: joints, sections and zero-force members",
+    "ar": "الجمالونات: العقد والمقاطع والعناصر صفرية القوة"
+   },
+   "idea": [
+    {
+     "en": "Think of a bicycle frame or a crane arm made of straight bars joined at the ends. A four-bar rectangle can fold into a parallelogram, but a triangle cannot change shape unless a bar changes length. So a truss is a chain of triangles. If the loads are applied at the joints only, each bar is just pulled (tension) or pushed (compression) along its length: a bar like a rope or a strut, with no bending.",
+     "ar": "فكّر في هيكل دراجة أو ذراع رافعة مصنوعة من قضبان مستقيمة متصلة عند أطرافها. المستطيل ذو الأربعة قضبان يمكن أن ينطوي إلى متوازي أضلاع، أما المثلث فلا يغير شكله ما دام طول القضبان ثابتا. فالجمالون (truss) سلسلة من المثلثات. وإذا أُثّرت الأحمال عند العقد فقط فإن كل قضيب إما يُشدّ (tension) أو يُضغط (compression) على طول محوره: كحبل أو كدعامة بلا انحناء."
+    },
+    {
+     "en": "So we need only one number for each bar, its axial force, and the whole truss is found by balance of forces at joints or on cut pieces. The picture stops being accurate in two places. Real joints are welded, bolted or gusseted, not frictionless pins, so there are small secondary moments. And a load applied on a bar between joints bends that bar, which breaks the assumption.",
+     "ar": "إذن نحتاج رقما واحدا لكل قضيب هو قوته المحورية، ونجد الجمالون كله باتزان القوى عند العقد أو على أجزاء مقطوعة. وتتوقف الصورة عن الدقة في موضعين: العقد الحقيقية ملحومة أو مبرغاة وليست مفاصل عديمة الاحتكاك فتظهر عزوم ثانوية صغيرة. وإذا أُثّر حمل على قضيب بين عقدتين انحنى القضيب وهذا يخالف الافتراض."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Assumptions: pin joints, loads and reactions at joints only, straight members, member weight neglected. Sign: tension is positive. Check: $m+r=2j$ (and triangulated) for a determinate truss. Method of joints: pick a joint with at most 2 unknown bars, assume every unknown is in tension, write $\\sum F_x=0$ and $\\sum F_y=0$ using the slope of each bar (a bar of rise $a$ and run $b$ has components $\\frac{b}{\\ell}$ and $\\frac{a}{\\ell}$ with $\\ell=\\sqrt{a^2+b^2}$); a negative answer means compression; move to the next joint carrying the known forces. Always keep the same convention: a bar in tension pulls the joint towards the bar.",
+     "ar": "الافتراضات: عقد مفصلية، والأحمال وردود الأفعال عند العقد فقط، وقضبان مستقيمة، وإهمال وزن القضبان. الإشارة: الشد موجب. الفحص: $m+r=2j$ (مع التثليث) للجمالون المحدد. طريقة العقد (method of joints): اختر عقدة فيها قضيبان مجهولان على الأكثر، وافرض أن كل مجهول شد، واكتب $\\sum F_x=0$ و $\\sum F_y=0$ بدلالة ميل كل قضيب (قضيب ارتفاعه $a$ وامتداده الأفقي $b$ مركباته $\\frac{b}{\\ell}$ و $\\frac{a}{\\ell}$ حيث $\\ell=\\sqrt{a^2+b^2}$)؛ والجواب السالب يعني ضغطا؛ ثم انتقل إلى العقدة التالية بالقوى المعلومة. والتزم بالقاعدة: القضيب المشدود يجذب العقدة نحوه."
+    },
+    {
+     "en": "Zero-force members: (1) at an unloaded joint where only two non-collinear bars meet, both are zero; (2) at an unloaded joint with three bars, two of them collinear, the third is zero. Method of sections: cut the truss into two pieces through at most 3 bars that are not all parallel or concurrent, then apply 3 equilibrium equations to one piece. Take moments about the point where two cut bars meet: the equation then has one unknown. Use $\\sum F_y$ for a diagonal when the other two cut bars are horizontal. Sections are the fast way to get one member force in a long truss.",
+     "ar": "العناصر صفرية القوة: (1) عند عقدة غير محملة يلتقي فيها قضيبان فقط وليسا على استقامة واحدة فكلاهما صفر؛ (2) عند عقدة غير محملة فيها ثلاثة قضبان اثنان منها على استقامة واحدة فالثالث صفر. طريقة المقاطع (method of sections): اقطع الجمالون إلى جزأين عبر ثلاثة قضبان على الأكثر ليست كلها متوازية أو متقاطعة في نقطة، ثم طبق ثلاث معادلات اتزان على أحد الجزأين. وخذ العزوم حول النقطة التي يلتقي عندها قضيبان مقطوعان فتحتوي المعادلة مجهولا واحدا. واستعمل $\\sum F_y$ للقطري عندما يكون القضيبان الآخران المقطوعان أفقيين. والمقاطع هي الطريقة السريعة لإيجاد قوة قضيب واحد في جمالون طويل."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find every bar force by joints, find any one bar force by a section, and spot zero-force bars before starting.",
+     "ar": "تستطيع إيجاد قوة كل قضيب بطريقة العقد، وإيجاد قوة أي قضيب بطريقة المقاطع، وملاحظة القضبان الصفرية قبل البدء."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A truss has pin A at $(0,0)$, roller C at $(8,0)$, bottom joint B at $(4,0)$ and top joint D at $(4,3)$. Bars: AB, BC, AD, DC, BD. Loads: $24\\,\\text{kN}$ down at B and $12\\,\\text{kN}$ down at D. Find all bar forces.",
+      "ar": "جمالون: مفصل A عند $(0,0)$ ومتحرك C عند $(8,0)$ وعقدة سفلية B عند $(4,0)$ وعقدة علوية D عند $(4,3)$. القضبان: AB و BC و AD و DC و BD. الأحمال: $24\\,\\text{kN}$ للأسفل عند B و $12\\,\\text{kN}$ للأسفل عند D. أوجد قوى القضبان كلها."
+     },
+     "steps": [
+      {
+       "en": "Check: $m+r=5+3=8=2j=8$. Reactions: total load $36$, symmetric, so $R_A=R_C=18\\,\\text{kN}$.",
+       "ar": "فحص: $m+r=5+3=8=2j=8$. ردود الأفعال: الحمل الكلي $36$ والتماثل يعطي $R_A=R_C=18\\,\\text{kN}$."
+      },
+      {
+       "en": "Joint A (AD has run 4, rise 3, length 5): $\\sum F_y$: $18+0.6F_{AD}=0$, so $F_{AD}=-30\\,\\text{kN}$ (compression). $\\sum F_x$: $F_{AB}+0.8F_{AD}=0$, so $F_{AB}=+24\\,\\text{kN}$.",
+       "ar": "العقدة A (القضيب AD امتداده 4 وارتفاعه 3 وطوله 5): $\\sum F_y$: $18+0.6F_{AD}=0$ فيكون $F_{AD}=-30\\,\\text{kN}$ (ضغط). $\\sum F_x$: $F_{AB}+0.8F_{AD}=0$ فيكون $F_{AB}=+24\\,\\text{kN}$."
+      },
+      {
+       "en": "Joint B: AB and BC are collinear and equal ($24$ each by symmetry), so vertically $F_{BD}-24=0$, so $F_{BD}=+24\\,\\text{kN}$ (tension).",
+       "ar": "العقدة B: القضيبان AB و BC على استقامة واحدة ومتساويان ($24$ لكل منهما بالتماثل) فرأسيا $F_{BD}-24=0$ فيكون $F_{BD}=+24\\,\\text{kN}$ (شد)."
+      },
+      {
+       "en": "Joint D check: vertical: AD and DC push up $2(0.6)(30)=36$, BD pulls down $24$, load down $12$: $36-24-12=0$. Correct.",
+       "ar": "فحص العقدة D: رأسيا: AD و DC يدفعان للأعلى $2(0.6)(30)=36$ و BD يشد للأسفل $24$ والحمل للأسفل $12$: $36-24-12=0$. صحيح."
+      }
+     ],
+     "ans": {
+      "en": "$F_{AB}=F_{BC}=+24\\,\\text{kN}$ (T), $F_{AD}=F_{DC}=-30\\,\\text{kN}$ (C), $F_{BD}=+24\\,\\text{kN}$ (T).",
+      "ar": "$F_{AB}=F_{BC}=+24\\,\\text{kN}$ (شد) و $F_{AD}=F_{DC}=-30\\,\\text{kN}$ (ضغط) و $F_{BD}=+24\\,\\text{kN}$ (شد)."
+     }
+    },
+    {
+     "q": {
+      "en": "A Pratt truss has bottom joints L0 $(0,0)$, L1 $(4,0)$, L2 $(8,0)$, L3 $(12,0)$ and top joints U1 $(4,3)$, U2 $(8,3)$. L0 is a pin and L3 a roller. A single load $36\\,\\text{kN}$ acts down at L1. Using a section through bars U1U2, U1L2 and L1L2, find their forces.",
+      "ar": "جمالون من نوع برات (Pratt) عقده السفلية L0 $(0,0)$ و L1 $(4,0)$ و L2 $(8,0)$ و L3 $(12,0)$ والعلوية U1 $(4,3)$ و U2 $(8,3)$. L0 مفصلي و L3 متحرك. حمل واحد $36\\,\\text{kN}$ للأسفل عند L1. باستعمال مقطع يمر بالقضبان U1U2 و U1L2 و L1L2 أوجد قواها."
+     },
+     "steps": [
+      {
+       "en": "Reactions: moments about L3: $R_{L0}(12)=36(8)$, so $R_{L0}=24\\,\\text{kN}$; $R_{L3}=12\\,\\text{kN}$.",
+       "ar": "ردود الأفعال: العزوم حول L3: $R_{L0}(12)=36(8)$ فيكون $R_{L0}=24\\,\\text{kN}$ و $R_{L3}=12\\,\\text{kN}$."
+      },
+      {
+       "en": "Section between L1 and L2; keep the left piece (it contains the load at L1 and the reaction at L0). $\\sum F_y=0$: $24-36-0.6F_{U1L2}=0$, so $F_{U1L2}=-20\\,\\text{kN}$ (compression).",
+       "ar": "المقطع بين L1 و L2 ونحتفظ بالجزء الأيسر (فيه الحمل عند L1 والرد عند L0). $\\sum F_y=0$: $24-36-0.6F_{U1L2}=0$ فيكون $F_{U1L2}=-20\\,\\text{kN}$ (ضغط)."
+      },
+      {
+       "en": "Moments about L2 (counter-clockwise positive; the diagonal and bottom chord pass through L2; the top chord acts $3\\,\\text{m}$ above L2 pointing right when in tension): $-24(8)+36(4)-3F_{U1U2}=0$, so $F_{U1U2}=-16\\,\\text{kN}$ (compression).",
+       "ar": "العزوم حول L2 (عكس عقارب الساعة موجب؛ القطري والحزام السفلي يمران بـ L2؛ والحزام العلوي يؤثر على ارتفاع $3\\,\\text{m}$ فوق L2 ويتجه لليمين عند الشد): $-24(8)+36(4)-3F_{U1U2}=0$ فيكون $F_{U1U2}=-16\\,\\text{kN}$ (ضغط)."
+      },
+      {
+       "en": "Moments about U1 $(4,3)$ (the top chord and diagonal pass through U1; the bottom chord is $3\\,\\text{m}$ below it): $-24(4)+3F_{L1L2}=0$, so $F_{L1L2}=+32\\,\\text{kN}$ (tension). Check $\\sum F_x$: $-16+32+0.8(-20)=0$.",
+       "ar": "العزوم حول U1 $(4,3)$ (الحزام العلوي والقطري يمران بـ U1؛ والحزام السفلي على بعد $3\\,\\text{m}$ تحتها): $-24(4)+3F_{L1L2}=0$ فيكون $F_{L1L2}=+32\\,\\text{kN}$ (شد). تحقق بـ $\\sum F_x$: $-16+32+0.8(-20)=0$."
+      }
+     ],
+     "ans": {
+      "en": "$F_{U1U2}=-16\\,\\text{kN}$ (C), $F_{U1L2}=-20\\,\\text{kN}$ (C), $F_{L1L2}=+32\\,\\text{kN}$ (T).",
+      "ar": "$F_{U1U2}=-16\\,\\text{kN}$ (ضغط) و $F_{U1L2}=-20\\,\\text{kN}$ (ضغط) و $F_{L1L2}=+32\\,\\text{kN}$ (شد)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A bar that gives a negative result in a joint is 'wrong' and the student flips the arrow and reuses it as positive in the next joint.",
+      "ar": "قضيب يعطي نتيجة سالبة في عقدة يُعتبر 'خطأ' فيقلب الطالب السهم ويعيد استعماله موجبا في العقدة التالية."
+     },
+     "cause": {
+      "en": "Mixing the assumed direction with the real direction.",
+      "ar": "الخلط بين الاتجاه المفروض والاتجاه الحقيقي."
+     },
+     "right": {
+      "en": "Keep the assumption 'all bars in tension'. A negative number is simply compression, and the number keeps its sign in every joint.",
+      "ar": "التزم بفرض 'كل القضبان شد'. الرقم السالب ضغط ببساطة، ويحتفظ الرقم بإشارته في كل العقد."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A zero-force member can be removed from the truss.",
+      "ar": "العنصر صفري القوة يمكن حذفه من الجمالون."
+     },
+     "cause": {
+      "en": "It carries no force under this load, so it looks useless.",
+      "ar": "لا يحمل قوة تحت هذا الحمل فيبدو بلا فائدة."
+     },
+     "right": {
+      "en": "Under another load case it may carry force; it also keeps long compression bars from buckling and keeps the truss stable.",
+      "ar": "قد يحمل قوة تحت حالة تحميل أخرى؛ كما أنه يمنع التحدب في القضبان الطويلة المضغوطة ويحفظ استقرار الجمالون."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Cutting through four unknown bars and still using only the 3 equilibrium equations.",
+      "ar": "القطع عبر أربعة قضبان مجهولة مع استعمال ثلاث معادلات اتزان فقط."
+     },
+     "cause": {
+      "en": "Trying to cut the truss anywhere without planning.",
+      "ar": "محاولة قطع الجمالون في أي مكان دون تخطيط."
+     },
+     "right": {
+      "en": "Cut at most 3 unknown bars; or cut through 4 only if one of them is already known or the equations allow.",
+      "ar": "اقطع ثلاثة قضبان مجهولة على الأكثر؛ أو أربعة فقط إذا كان أحدها معلوما من قبل."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Cables and arches (concept)",
+    "ar": "الكابلات والأقواس (مفهوم)"
+   },
+   "idea": [
+    {
+     "en": "A washing line with a wet shirt in the middle hangs in two straight pieces. If you hang many small clothes along it, it bends into a smooth curve. The line cannot resist bending: it simply takes the shape that lets every part be in pure tension. Now flip the picture upside down. A chain hung between two points and frozen, turned upside down, is the ideal arch: every part is pushed (compression) and nothing bends.",
+     "ar": "حبل غسيل عليه قميص مبلول في وسطه يتدلى على قطعتين مستقيمتين. وإذا علّقت عليه ملابس صغيرة كثيرة انحنى بمنحنى ناعم. الحبل لا يقاوم الانحناء، فهو يتخذ الشكل الذي يجعل كل جزء فيه في شد خالص. اقلب الصورة الآن: سلسلة معلقة بين نقطتين ثم جُمّدت وقُلبت رأسا على عقب تصبح القوس المثالي (arch): كل جزء فيه في ضغط ولا شيء ينحني."
+    },
+    {
+     "en": "So a cable is a structure whose shape is decided by the load (a funicular shape), and an arch that follows the same curve carries load mainly by compression, with little or no bending. The pictures stop being accurate in two ways. A cable changes shape when the load changes (it is non-linear, so loads cannot simply be added), and a real arch under a load that does not match its shape does bend.",
+     "ar": "إذن الكابل (cable) منشأ يحدد الحمل شكله (شكل حبلي funicular)، والقوس الذي يتبع المنحنى نفسه يحمل الأحمال بالضغط أساسا مع انحناء قليل أو معدوم. وتتوقف الصورتان عن الدقة من جهتين: الكابل يتغير شكله بتغير الحمل (سلوكه غير خطي فلا تُجمع الأحمال ببساطة)، والقوس الحقيقي ينحني إذا لم يطابق شكله شكل الحمل."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Cable with the supports at the same level, span $L$, sag $h$, uniform load $w$ per unit horizontal length: shape $y=\\frac{4h}{L^2}x(L-x)$; horizontal tension (constant along the cable) $H=\\frac{wL^2}{8h}$; vertical reactions $V=\\frac{wL}{2}$; tension at a point $T=\\frac{H}{\\cos\\theta}$, largest at the supports $T_{max}=\\sqrt{H^2+V^2}$. For point loads: $H$ is constant, and at any point where the sag $y$ is known, $H\\,y=M_{beam}$, the bending moment of a simple beam of the same span and loads at that point. Larger sag means smaller tension: $H\\propto 1/h$.",
+     "ar": "كابل مسنداه في مستوى واحد، حره $L$ وسهمه $h$ (sag) وحمله المنتظم $w$ لكل وحدة طول أفقي: الشكل $y=\\frac{4h}{L^2}x(L-x)$؛ الشد الأفقي (ثابت على طول الكابل) $H=\\frac{wL^2}{8h}$؛ الردان الرأسيان $V=\\frac{wL}{2}$؛ والشد عند نقطة $T=\\frac{H}{\\cos\\theta}$ وأكبر قيمة عند المسندين $T_{max}=\\sqrt{H^2+V^2}$. وللأحمال المركزة: $H$ ثابت، وعند أي نقطة معلوم سهمها $y$ يكون $H\\,y=M_{beam}$ أي عزم الجسر البسيط ذي الحر والأحمال نفسها عند تلك النقطة. السهم الأكبر يعني شدا أقل: $H\\propto 1/h$."
+    },
+    {
+     "en": "Three-hinged arch (pins at both supports and a hinge at the crown): 4 reactions and one extra equation $M_{crown}=0$, so it is determinate. Vertical reactions come from moments about the supports as for a beam. The thrust comes from the moment of one half about the crown hinge: $H=\\frac{M_{beam}(\\text{crown})}{\\text{rise}}$. At any section, $M=M_{beam}-H\\,y$. A parabolic arch with a load uniform over the whole span has $M=0$ everywhere (pure compression). Two-hinged and fixed arches are indeterminate (they need compatibility). A tie rod between the supports can carry the thrust.",
+     "ar": "القوس بثلاثة مفاصل (مفصلان عند المسندين ومفصل في القمة): أربعة ردود أفعال ومعادلة إضافية $M_{crown}=0$ فهو محدد. الردود الرأسية من العزوم حول المسندين كما في الجسر. والدفع الأفقي من عزم أحد النصفين حول مفصل القمة: $H=\\frac{M_{beam}(\\text{crown})}{\\text{rise}}$. وعند أي مقطع $M=M_{beam}-H\\,y$. والقوس القطعي المكافئ تحت حمل منتظم على كامل الحر يكون فيه $M=0$ في كل مكان (ضغط خالص). أما القوس ذو المفصلين والقوس المثبت فغير محددين (يحتاجان إلى التوافق). ويمكن لقضيب شد بين المسندين أن يحمل الدفع."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find the tension in a cable, the thrust in an arch, and explain why cables and arches carry large spans with little material.",
+     "ar": "تستطيع إيجاد الشد في كابل والدفع في قوس، وتفسير لماذا تحمل الكابلات والأقواس أحرا كبيرة بمادة قليلة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A cable spans $40\\,\\text{m}$ between supports at the same level, with sag $5\\,\\text{m}$, and carries a uniform load $2\\,\\text{kN/m}$ (per horizontal metre). Find $H$, the vertical reactions, the maximum tension and the sag at $10\\,\\text{m}$ from a support.",
+      "ar": "كابل حره $40\\,\\text{m}$ بين مسندين في مستوى واحد وسهمه $5\\,\\text{m}$ ويحمل حملا منتظما $2\\,\\text{kN/m}$ (لكل متر أفقي). أوجد $H$ والردين الرأسيين وأكبر شد والسهم على بعد $10\\,\\text{m}$ من أحد المسندين."
+     },
+     "steps": [
+      {
+       "en": "$H=\\frac{wL^2}{8h}=\\frac{2(1600)}{8(5)}=80\\,\\text{kN}$.",
+       "ar": "النتيجة: $H=\\frac{wL^2}{8h}=\\frac{2(1600)}{8(5)}=80\\,\\text{kN}$."
+      },
+      {
+       "en": "$V=\\frac{wL}{2}=\\frac{2(40)}{2}=40\\,\\text{kN}$ at each support.",
+       "ar": "$V=\\frac{wL}{2}=\\frac{2(40)}{2}=40\\,\\text{kN}$ عند كل مسند."
+      },
+      {
+       "en": "$T_{max}=\\sqrt{80^2+40^2}=89.44\\,\\text{kN}$ at the supports; slope there $\\tan\\theta=\\frac{40}{80}=0.5$.",
+       "ar": "$T_{max}=\\sqrt{80^2+40^2}=89.44\\,\\text{kN}$ عند المسندين؛ والميل هناك $\\tan\\theta=\\frac{40}{80}=0.5$."
+      },
+      {
+       "en": "Depth below the support level at $x=10$: $y=\\frac{4(5)}{1600}(10)(30)=3.75\\,\\text{m}$. Check: $H\\,h=80(5)=400=\\frac{wL^2}{8}$, the beam moment at midspan. Correct.",
+       "ar": "العمق تحت مستوى المسندين عند $x=10$: $y=\\frac{4(5)}{1600}(10)(30)=3.75\\,\\text{m}$. تحقق: $H\\,h=80(5)=400=\\frac{wL^2}{8}$ وهو عزم الجسر في المنتصف. صحيح."
+      }
+     ],
+     "ans": {
+      "en": "$H=80\\,\\text{kN}$, $V=40\\,\\text{kN}$ each, $T_{max}=89.44\\,\\text{kN}$, depth $3.75\\,\\text{m}$ at $x=10$ (measured as a drop from the support level).",
+      "ar": "$H=80\\,\\text{kN}$ و $V=40\\,\\text{kN}$ لكل مسند و $T_{max}=89.44\\,\\text{kN}$ والعمق $3.75\\,\\text{m}$ عند $x=10$ (مقيسا من مستوى المسندين)."
+     }
+    },
+    {
+     "q": {
+      "en": "A three-hinged parabolic arch spans $20\\,\\text{m}$ with rise $5\\,\\text{m}$ at the crown. A single downward load $40\\,\\text{kN}$ acts at $5\\,\\text{m}$ from the left support A. Find the reactions, and the bending moment under the load. The arch shape is $y=\\frac{x(20-x)}{20}$.",
+      "ar": "قوس قطعي بثلاثة مفاصل حره $20\\,\\text{m}$ وارتفاعه $5\\,\\text{m}$ عند القمة. حمل واحد للأسفل $40\\,\\text{kN}$ على بعد $5\\,\\text{m}$ من المسند الأيسر A. أوجد ردود الأفعال وعزم الانحناء تحت الحمل. شكل القوس $y=\\frac{x(20-x)}{20}$."
+     },
+     "steps": [
+      {
+       "en": "Vertical reactions as for a beam: $V_A=\\frac{40(15)}{20}=30\\,\\text{kN}$, $V_B=10\\,\\text{kN}$.",
+       "ar": "الردان الرأسيان كالجسر: $V_A=\\frac{40(15)}{20}=30\\,\\text{kN}$ و $V_B=10\\,\\text{kN}$."
+      },
+      {
+       "en": "Hinge at the crown $(10,5)$: left half, moments about the crown: $30(10)-40(5)-H(5)=0$, so $H=20\\,\\text{kN}$.",
+       "ar": "المفصل في القمة $(10,5)$: النصف الأيسر والعزوم حول القمة: $30(10)-40(5)-H(5)=0$ فيكون $H=20\\,\\text{kN}$."
+      },
+      {
+       "en": "Under the load $x=5$: $y=\\frac{5(15)}{20}=3.75\\,\\text{m}$; $M=V_A(5)-H\\,y=150-20(3.75)=75\\,\\text{kN·m}$.",
+       "ar": "تحت الحمل $x=5$: $y=\\frac{5(15)}{20}=3.75\\,\\text{m}$؛ $M=V_A(5)-H\\,y=150-20(3.75)=75\\,\\text{kN·m}$."
+      },
+      {
+       "en": "At $x=15$: $M=V_B(5)-H\\,y=50-75=-25\\,\\text{kN·m}$; at the crown $M=0$. So this arch does bend, because the load does not match the funicular shape.",
+       "ar": "عند $x=15$: $M=V_B(5)-H\\,y=50-75=-25\\,\\text{kN·m}$؛ وعند القمة $M=0$. فهذا القوس ينحني لأن الحمل لا يطابق الشكل الحبلي."
+      }
+     ],
+     "ans": {
+      "en": "$V_A=30\\,\\text{kN}$, $V_B=10\\,\\text{kN}$, $H=20\\,\\text{kN}$; $M=75\\,\\text{kN·m}$ under the load, $-25\\,\\text{kN·m}$ at $x=15$.",
+      "ar": "$V_A=30\\,\\text{kN}$ و $V_B=10\\,\\text{kN}$ و $H=20\\,\\text{kN}$؛ $M=75\\,\\text{kN·m}$ تحت الحمل و $-25\\,\\text{kN·m}$ عند $x=15$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Tension in a cable under uniform load is $wL/2$.",
+      "ar": "الشد في كابل تحت حمل منتظم هو $wL/2$."
+     },
+     "cause": {
+      "en": "Taking the vertical reaction as the tension; forgetting the horizontal component.",
+      "ar": "أخذ الرد الرأسي على أنه الشد ونسيان المركبة الأفقية."
+     },
+     "right": {
+      "en": "$T=\\sqrt{H^2+V^2}$. $H$ is constant along the cable, and $V$ is only the vertical part at the support.",
+      "ar": "$T=\\sqrt{H^2+V^2}$. المركبة $H$ ثابتة على طول الكابل و $V$ هي الجزء الرأسي عند المسند فقط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "An arch has no bending moment.",
+      "ar": "لا عزم انحناء في القوس."
+     },
+     "cause": {
+      "en": "Remembering the ideal case (parabola with a uniform load) and applying it to every arch and load.",
+      "ar": "تذكر الحالة المثالية (قطع مكافئ وحمل منتظم) وتطبيقها على كل قوس وحمل."
+     },
+     "right": {
+      "en": "$M=M_{beam}-H\\,y$. Bending is zero only when the arch axis matches the pressure line of the loads.",
+      "ar": "$M=M_{beam}-H\\,y$. ينعدم الانحناء فقط عندما ينطبق محور القوس على خط الضغط للأحمال."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Making the cable tighter (smaller sag) makes it safer.",
+      "ar": "شدّ الكابل أكثر (سهم أصغر) يجعله أكثر أمانا."
+     },
+     "cause": {
+      "en": "Thinking a straight, tight cable is strongest.",
+      "ar": "الظن أن الكابل المستقيم المشدود هو الأقوى."
+     },
+     "right": {
+      "en": "$H=\\frac{wL^2}{8h}$: a smaller sag means a larger tension, which grows without limit as $h\\to0$. A cable can never be perfectly straight under load.",
+      "ar": "$H=\\frac{wL^2}{8h}$: السهم الأصغر يعني شدا أكبر يزداد بلا حد عندما $h\\to0$. ولا يمكن للكابل أن يكون مستقيما تماما تحت الحمل."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Influence lines and moving loads",
+    "ar": "خطوط التأثير والأحمال المتحركة"
+   },
+   "idea": [
+    {
+     "en": "Imagine a person walking across a plank bridge. When he stands near the end, the plank at midspan hardly feels him. When he stands at midspan, it sags most. If you plot, for one fixed point of the bridge, the effect (say bending moment) against the position of a single unit weight walking along, you get the influence line. The shear and moment diagrams show the effect on every point for a load that stays still. An influence line shows the effect on one point for a load that moves.",
+     "ar": "تخيل شخصا يمشي على جسر من الألواح. عندما يقف قرب الطرف لا يكاد اللوح في المنتصف يشعر به، وعندما يقف في المنتصف يكون الهبوط أكبر ما يمكن. فإذا رسمت، لنقطة ثابتة في الجسر، الأثر (مثلا عزم الانحناء) مقابل موضع وزن وحدة واحد يتحرك على الجسر حصلت على خط التأثير (influence line). مخططا القص والعزم يبينان الأثر عند كل النقاط لحمل ثابت، وخط التأثير يبين الأثر عند نقطة واحدة لحمل متحرك."
+    },
+    {
+     "en": "This is how bridges and crane beams are designed: the engineer asks where the trucks must stand to cause the worst effect at a given section. The walking-person picture stops being accurate in one thing: the influence line assumes a linear elastic structure so that effects add, and it uses a unit load, so actual effects are found by multiplying the ordinate by the real load.",
+     "ar": "بهذه الطريقة تُصمَّم الجسور وجسور الرافعات: يسأل المهندس أين يجب أن تقف الشاحنات لتسبب أسوأ أثر عند مقطع معين. وصورة الشخص الماشي تتوقف عن الدقة في أمر: خط التأثير يفترض منشأ مرنا خطيا حتى تجمع الآثار، ويستعمل حمل وحدة، فنجد الأثر الفعلي بضرب الإحداثي في الحمل الحقيقي."
+    }
+   ],
+   "rule": [
+    {
+     "en": "To build an influence line for a determinate beam: place a unit load at a distance $x$ from A, write the reaction or $V$ or $M$ at the section as a function of $x$ by equilibrium, and plot it against $x$. For a simply supported beam of span $L$ and a section C at distance $a$ from A ($b=L-a$): $R_A$ goes from 1 at A to 0 at B, i.e. $\\frac{L-x}{L}$; $V_C=-\\frac{x}{L}$ for $x<a$ and $+\\frac{L-x}{L}$ for $x>a$ (a jump of 1 at C); $M_C=\\frac{x\\,b}{L}$ for $x<a$ and $\\frac{a(L-x)}{L}$ for $x>a$, a triangle with peak $\\frac{ab}{L}$ at C. Müller-Breslau principle: the influence line of a force or moment has the shape of the deflected structure when that force is released and given a unit displacement. For determinate structures it is made of straight lines.",
+     "ar": "لبناء خط تأثير لجسر محدد: ضع حمل وحدة على بعد $x$ من A، واكتب رد الفعل أو $V$ أو $M$ عند المقطع كدالة في $x$ بالاتزان، ثم ارسمها مقابل $x$. لجسر بسيط حره $L$ ومقطع C على بعد $a$ من A ($b=L-a$): $R_A$ تنتقل من 1 عند A إلى 0 عند B أي $\\frac{L-x}{L}$؛ و $V_C=-\\frac{x}{L}$ عندما $x<a$ و $+\\frac{L-x}{L}$ عندما $x>a$ (قفزة قدرها 1 عند C)؛ و $M_C=\\frac{x\\,b}{L}$ عندما $x<a$ و $\\frac{a(L-x)}{L}$ عندما $x>a$ أي مثلث قمته $\\frac{ab}{L}$ عند C. مبدأ مولر-بريسلاو (Müller-Breslau): خط تأثير قوة أو عزم له شكل المنشأ المتشوه عندما تُحرَّر تلك القوة ويُعطى إزاحة وحدة. وللمنشآت المحددة يتكون من خطوط مستقيمة."
+    },
+    {
+     "en": "Use: for point loads, effect $=\\sum P_i\\,y_i$ ($y_i$ = ordinate under each load). For a uniform load, effect $=w\\times$ (area under the influence line over the loaded length). For the maximum positive effect load the positive parts only; for the maximum negative effect load the negative parts. Trusses: loads reach the truss through floor beams at panel points, so a member's influence line is straight between panel points; get the ordinates by placing the unit load at each panel point and using a section. Absolute maximum moment in a simple beam under a series of moving loads: it occurs under one of the heavy loads, when the midspan lies midway between that load and the resultant of all loads on the span. Check the other loads too.",
+     "ar": "الاستعمال: للأحمال المركزة الأثر $=\\sum P_i\\,y_i$ حيث $y_i$ الإحداثي تحت كل حمل. وللحمل المنتظم الأثر $=w\\times$ (المساحة تحت خط التأثير على الطول المحمل). ولأكبر أثر موجب حمّل الأجزاء الموجبة فقط، ولأكبر أثر سالب حمّل الأجزاء السالبة. الجمالونات: تنتقل الأحمال إلى الجمالون عبر جسور الأرضية عند عقد اللوحات (panel points) فخط تأثير العنصر مستقيم بين عقد اللوحات؛ ونحصل على الإحداثيات بوضع حمل الوحدة عند كل عقدة واستعمال مقطع. العزم الأقصى المطلق في جسر بسيط تحت سلسلة أحمال متحركة: يقع تحت أحد الأحمال الثقيلة عندما يكون منتصف الحر في منتصف المسافة بين ذلك الحمل ومحصلة كل الأحمال على الجسر. وافحص الأحمال الأخرى أيضا."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can build influence lines for reactions, shear and moment, use them to place live loads at the worst position, and find the absolute maximum moment of a wheel-load group.",
+     "ar": "تستطيع بناء خطوط تأثير لردود الأفعال والقص والعزم، واستعمالها لوضع الأحمال الحية في أسوأ موضع، وإيجاد العزم الأقصى المطلق لمجموعة أحمال عجلات."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A simply supported beam has span $L=10\\,\\text{m}$. For the section C at $a=4\\,\\text{m}$ from A: draw the influence line of $M_C$ and use it to find $M_C$ for a uniform live load $5\\,\\text{kN/m}$ over the whole span plus a $30\\,\\text{kN}$ point load at midspan. Also find the largest positive and negative shear at C due to the uniform load alone.",
+      "ar": "جسر بسيط حره $L=10\\,\\text{m}$. للمقطع C على بعد $a=4\\,\\text{m}$ من A: ارسم خط تأثير $M_C$ واستعمله لإيجاد $M_C$ لحمل حي منتظم $5\\,\\text{kN/m}$ على كامل الحر مع حمل مركز $30\\,\\text{kN}$ في المنتصف. وأوجد أيضا أكبر قص موجب وسالب عند C بسبب الحمل المنتظم وحده."
+     },
+     "steps": [
+      {
+       "en": "Peak ordinate of $M_C$ at C: $\\frac{ab}{L}=\\frac{4(6)}{10}=2.4\\,\\text{m}$. The influence line is a triangle, base $10\\,\\text{m}$.",
+       "ar": "أكبر إحداثي لـ $M_C$ عند C: $\\frac{ab}{L}=\\frac{4(6)}{10}=2.4\\,\\text{m}$. خط التأثير مثلث قاعدته $10\\,\\text{m}$."
+      },
+      {
+       "en": "Uniform load: area $=\\frac12(10)(2.4)=12\\,\\text{m}^2$ gives $M=5\\times12=60\\,\\text{kN·m}$. Check: $\\frac{w\\,a\\,b}{2}=\\frac{5(4)(6)}{2}=60$. Correct.",
+       "ar": "الحمل المنتظم: المساحة $=\\frac12(10)(2.4)=12\\,\\text{m}^2$ فيكون $M=5\\times12=60\\,\\text{kN·m}$. تحقق: $\\frac{w\\,a\\,b}{2}=\\frac{5(4)(6)}{2}=60$. صحيح."
+      },
+      {
+       "en": "Point load at $x=5$ (right of C): ordinate $\\frac{a(L-x)}{L}=\\frac{4(5)}{10}=2.0$, so $M=30\\times2=60\\,\\text{kN·m}$. Total $M_C=60+60=120\\,\\text{kN·m}$.",
+       "ar": "الحمل المركز عند $x=5$ (يمين C): الإحداثي $\\frac{a(L-x)}{L}=\\frac{4(5)}{10}=2.0$ فيكون $M=30\\times2=60\\,\\text{kN·m}$. المجموع $M_C=60+60=120\\,\\text{kN·m}$."
+      },
+      {
+       "en": "Shear at C: the positive part is right of C, a triangle of base $6$ and height $0.6$, area $1.8$, so $V_{max}=5(1.8)=9\\,\\text{kN}$. The negative part is left of C: base $4$, height $0.4$, area $0.8$, so $V_{min}=-5(0.8)=-4\\,\\text{kN}$.",
+       "ar": "القص عند C: الجزء الموجب على يمين C مثلث قاعدته $6$ وارتفاعه $0.6$ ومساحته $1.8$ فيكون $V_{max}=5(1.8)=9\\,\\text{kN}$. والجزء السالب على يسارها قاعدته $4$ وارتفاعه $0.4$ ومساحته $0.8$ فيكون $V_{min}=-5(0.8)=-4\\,\\text{kN}$."
+      }
+     ],
+     "ans": {
+      "en": "$M_C=120\\,\\text{kN·m}$; $V_{C,max}=+9\\,\\text{kN}$ (load only to the right of C), $V_{C,min}=-4\\,\\text{kN}$ (load only to the left).",
+      "ar": "$M_C=120\\,\\text{kN·m}$؛ $V_{C,max}=+9\\,\\text{kN}$ (الحمل على يمين C فقط) و $V_{C,min}=-4\\,\\text{kN}$ (الحمل على يسار C فقط)."
+     }
+    },
+    {
+     "q": {
+      "en": "Two wheel loads $P_1=60\\,\\text{kN}$ and $P_2=30\\,\\text{kN}$, spaced $4\\,\\text{m}$ apart, cross a simply supported beam of span $12\\,\\text{m}$. Find the absolute maximum bending moment.",
+      "ar": "حملا عجلتين $P_1=60\\,\\text{kN}$ و $P_2=30\\,\\text{kN}$ تفصل بينهما مسافة $4\\,\\text{m}$ تعبران جسرا بسيطا حره $12\\,\\text{m}$. أوجد العزم الأقصى المطلق."
+     },
+     "steps": [
+      {
+       "en": "Resultant $R=90\\,\\text{kN}$. Its distance from $P_1$: $\\frac{30(4)}{90}=1.333\\,\\text{m}$ towards $P_2$.",
+       "ar": "المحصلة $R=90\\,\\text{kN}$. وبعدها عن $P_1$: $\\frac{30(4)}{90}=1.333\\,\\text{m}$ نحو $P_2$."
+      },
+      {
+       "en": "Place $P_1$ and $R$ symmetrically about midspan: $P_1$ is $0.667\\,\\text{m}$ left of midspan, so $P_1$ is at $x=5.333\\,\\text{m}$, $R$ at $6.667\\,\\text{m}$, $P_2$ at $9.333\\,\\text{m}$ (still on the beam).",
+       "ar": "ضع $P_1$ والمحصلة $R$ متناظرتين حول المنتصف: $P_1$ على بعد $0.667\\,\\text{m}$ يسار المنتصف أي عند $x=5.333\\,\\text{m}$ والمحصلة عند $6.667\\,\\text{m}$ و $P_2$ عند $9.333\\,\\text{m}$ (ما تزال على الجسر)."
+      },
+      {
+       "en": "Left reaction: $R_A=\\frac{90(12-6.667)}{12}=40\\,\\text{kN}$. Moment under $P_1$: $M=40(5.333)=213.3\\,\\text{kN·m}$.",
+       "ar": "رد الفعل الأيسر: $R_A=\\frac{90(12-6.667)}{12}=40\\,\\text{kN}$. العزم تحت $P_1$: $M=40(5.333)=213.3\\,\\text{kN·m}$."
+      },
+      {
+       "en": "Compare other positions: $P_1$ at midspan gives $R_A=35$, $M=35(6)=210$; $P_2$ at midspan gives $M=150$. So the maximum is $213.3\\,\\text{kN·m}$.",
+       "ar": "قارن مواضع أخرى: $P_1$ في المنتصف يعطي $R_A=35$ و $M=35(6)=210$؛ و $P_2$ في المنتصف يعطي $M=150$. فالأكبر هو $213.3\\,\\text{kN·m}$."
+      }
+     ],
+     "ans": {
+      "en": "$M_{abs,max}=213.3\\,\\text{kN·m}$, under $P_1$ when $P_1$ is $0.667\\,\\text{m}$ left of midspan (slightly larger than the $210\\,\\text{kN·m}$ with $P_1$ at midspan).",
+      "ar": "$M_{abs,max}=213.3\\,\\text{kN·m}$ تحت $P_1$ عندما تكون $P_1$ على بعد $0.667\\,\\text{m}$ يسار المنتصف (أكبر قليلا من $210\\,\\text{kN·m}$ عند وضع $P_1$ في المنتصف)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "The influence line of $M_C$ is the same thing as the bending moment diagram.",
+      "ar": "خط تأثير $M_C$ هو نفسه مخطط عزم الانحناء."
+     },
+     "cause": {
+      "en": "Both are plots of moment against a position on the beam.",
+      "ar": "كلاهما رسم للعزم مقابل موضع على الجسر."
+     },
+     "right": {
+      "en": "The diagram shows $M$ at all points for fixed loads. The influence line shows $M$ at one fixed section as a unit load moves.",
+      "ar": "المخطط يبين $M$ عند كل النقاط لأحمال ثابتة، وخط التأثير يبين $M$ عند مقطع واحد ثابت مع حركة حمل الوحدة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "For the maximum positive shear, load the whole span with the live load.",
+      "ar": "لأكبر قص موجب حمّل الحر كله بالحمل الحي."
+     },
+     "cause": {
+      "en": "Assuming more load always gives more effect.",
+      "ar": "افتراض أن الحمل الأكبر يعطي دائما أثرا أكبر."
+     },
+     "right": {
+      "en": "Load only where the influence line has the same sign you want: the positive part for the maximum positive effect.",
+      "ar": "حمّل فقط حيث يكون لخط التأثير الإشارة المطلوبة: الجزء الموجب لأكبر أثر موجب."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Absolute maximum moment occurs when the heaviest load is at midspan.",
+      "ar": "العزم الأقصى المطلق يحدث عندما يكون أثقل حمل في المنتصف."
+     },
+     "cause": {
+      "en": "Using the single-load result for several loads.",
+      "ar": "استعمال نتيجة الحمل الواحد على عدة أحمال."
+     },
+     "right": {
+      "en": "Put midspan midway between the heavy load and the resultant of all loads on the span, and compare with neighbouring positions.",
+      "ar": "ضع منتصف الحر في منتصف المسافة بين الحمل الثقيل ومحصلة كل الأحمال على الجسر، وقارن مع المواضع المجاورة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Beam deflection: integration, moment-area and conjugate beam",
+    "ar": "انحراف الجسور: التكامل ومساحة العزم والجسر المرافق"
+   },
+   "idea": [
+    {
+     "en": "Bend a ruler a little between your hands. Where you bend more, the ruler is more curved. The curvature at each point depends on how big the bending moment is there and how stiff the ruler is. If you know the curvature along the whole ruler, you can add it up, like adding small turns of a steering wheel, to get the final direction (slope) and then add the slopes to get the position (deflection).",
+     "ar": "اثنِ مسطرة قليلا بين يديك. حيث تنثني أكثر تكون أكثر تقوسا. وتقوس كل نقطة يعتمد على قيمة عزم الانحناء هناك ومدى صلابة المسطرة. فإذا عرفت التقوس على طول المسطرة أمكنك جمعه، مثل جمع دورات صغيرة لعجلة القيادة، لتحصل على الاتجاه النهائي (الميل slope)، ثم تجمع الميول لتحصل على الموضع (الانحراف deflection)."
+    },
+    {
+     "en": "The key relation is curvature $=\\frac{M}{EI}$. Stiffness $EI$ combines the material ($E$, Young's modulus) and the cross-section ($I$, second moment of area). The ruler picture stops being accurate when the bending is large: our formulas assume small slopes, so that curvature is just $y''$ and the span stays the same length.",
+     "ar": "العلاقة الأساسية: التقوس $=\\frac{M}{EI}$. والصلابة $EI$ تجمع المادة ($E$ معامل يونغ) والمقطع ($I$ عزم القصور الثاني للمساحة). وصورة المسطرة تتوقف عن الدقة عندما يكبر الانحناء: فصيغنا تفترض ميولا صغيرة بحيث يكون التقوس هو $y''$ فقط ويبقى طول الحر ثابتا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Double integration. With $y$ upward and $M$ positive when sagging, $EI\\,y''=M(x)$. Integrate once: $EI\\,y'=\\int M\\,dx+C_1$ (the slope). Integrate again: $EI\\,y=\\iint M\\,dx\\,dx+C_1x+C_2$ (the deflection). Find $C_1$ and $C_2$ from boundary conditions: at a pin or roller $y=0$; at a fixed end $y=0$ and $y'=0$; at a joint between two regions slope and deflection are continuous. A negative $y$ means downward. Standard results: simply supported, uniform load: $y_{mid}=-\\frac{5wL^4}{384EI}$, $\\theta_A=\\frac{wL^3}{24EI}$; simply supported, midspan point load: $y_{mid}=-\\frac{PL^3}{48EI}$, $\\theta_A=\\frac{PL^2}{16EI}$; cantilever, tip load: $\\delta=\\frac{PL^3}{3EI}$, $\\theta=\\frac{PL^2}{2EI}$; cantilever, uniform load: $\\delta=\\frac{wL^4}{8EI}$, $\\theta=\\frac{wL^3}{6EI}$.",
+     "ar": "التكامل المضاعف. بأخذ $y$ للأعلى و $M$ موجبا في الانحناء المقعر للأعلى يكون $EI\\,y''=M(x)$. بالتكامل مرة: $EI\\,y'=\\int M\\,dx+C_1$ (الميل). وبالتكامل ثانية: $EI\\,y=\\iint M\\,dx\\,dx+C_1x+C_2$ (الانحراف). نجد $C_1$ و $C_2$ من الشروط الحدية: عند المفصل أو المتحرك $y=0$؛ وعند الطرف المثبت $y=0$ و $y'=0$؛ وعند الوصل بين منطقتين يتساوى الميل والانحراف. والقيمة السالبة لـ $y$ تعني انحرافا للأسفل. نتائج جاهزة: جسر بسيط بحمل منتظم: $y_{mid}=-\\frac{5wL^4}{384EI}$ و $\\theta_A=\\frac{wL^3}{24EI}$؛ جسر بسيط بحمل مركز في المنتصف: $y_{mid}=-\\frac{PL^3}{48EI}$ و $\\theta_A=\\frac{PL^2}{16EI}$؛ كابولي بحمل طرفي: $\\delta=\\frac{PL^3}{3EI}$ و $\\theta=\\frac{PL^2}{2EI}$؛ كابولي بحمل منتظم: $\\delta=\\frac{wL^4}{8EI}$ و $\\theta=\\frac{wL^3}{6EI}$."
+    },
+    {
+     "en": "Moment-area theorems (draw the $M/EI$ diagram): (1) the change of slope between two points A and B equals the area of the $M/EI$ diagram between them: $\\theta_B-\\theta_A=\\int_A^B\\frac{M}{EI}dx$; (2) the vertical distance of point B from the tangent drawn at A equals the moment of that area about B: $t_{B/A}=\\int_A^B\\frac{M}{EI}\\,\\bar{x}\\,dx$. For a cantilever, the tangent at the fixed end is horizontal, so the tip deflection is $t_{B/A}$ itself. Conjugate beam: load a 'conjugate' beam with the $M/EI$ diagram; then the shear in the conjugate beam equals the slope and the moment in it equals the deflection. Supports change: pin and roller at the ends stay pin/roller; fixed becomes free; free becomes fixed; interior roller or pin becomes a hinge, and an internal hinge becomes an interior roller. Deflections are limited by codes (usually as a fraction of the span): check your course notes.",
+     "ar": "نظريتا مساحة العزم (ارسم مخطط $M/EI$): (1) تغير الميل بين نقطتين A و B يساوي مساحة مخطط $M/EI$ بينهما: $\\theta_B-\\theta_A=\\int_A^B\\frac{M}{EI}dx$؛ (2) المسافة الرأسية للنقطة B عن المماس المرسوم عند A تساوي عزم تلك المساحة حول B: $t_{B/A}=\\int_A^B\\frac{M}{EI}\\,\\bar{x}\\,dx$. وفي الكابولي يكون المماس عند الطرف المثبت أفقيا فيكون انحراف الطرف الحر هو $t_{B/A}$ نفسه. الجسر المرافق (conjugate beam): حمّل جسرا 'مرافقا' بمخطط $M/EI$؛ فيساوي القص في الجسر المرافق الميل، ويساوي العزم فيه الانحراف. تتغير الركائز: المفصل والمتحرك عند الطرفين يبقيان كما هما؛ والمثبت يصبح حرا؛ والحر يصبح مثبتا؛ والمتحرك أو المفصل الداخلي يصبح مفصلا، والمفصل الداخلي يصبح متحركا داخليا. وتحدد الأكواد حدودا للانحراف (عادة كجزء من الحر): راجع ملاحظات المقرر."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find slope and deflection of a determinate beam by three methods and choose the quickest: integration for a full curve, moment-area or conjugate beam for a single point.",
+     "ar": "تستطيع إيجاد الميل والانحراف لجسر محدد بثلاث طرق واختيار الأسرع: التكامل للمنحنى الكامل، ومساحة العزم أو الجسر المرافق لنقطة واحدة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A simply supported beam of span $L=6\\,\\text{m}$ carries $w=12\\,\\text{kN/m}$. $EI=5\\times10^4\\,\\text{kN·m}^2$. Use double integration to find the slope at A and the midspan deflection.",
+      "ar": "جسر بسيط حره $L=6\\,\\text{m}$ يحمل $w=12\\,\\text{kN/m}$ و $EI=5\\times10^4\\,\\text{kN·m}^2$. استعمل التكامل المضاعف لإيجاد الميل عند A والانحراف في المنتصف."
+     },
+     "steps": [
+      {
+       "en": "Reactions $=\\frac{wL}{2}$, so $M(x)=\\frac{wL}{2}x-\\frac{w}{2}x^2$ (sagging positive).",
+       "ar": "ردود الأفعال $=\\frac{wL}{2}$ فيكون $M(x)=\\frac{wL}{2}x-\\frac{w}{2}x^2$ (الموجب للانحناء المقعر للأعلى)."
+      },
+      {
+       "en": "$EI\\,y'=\\frac{wL}{4}x^2-\\frac{w}{6}x^3+C_1$; $EI\\,y=\\frac{wL}{12}x^3-\\frac{w}{24}x^4+C_1x+C_2$.",
+       "ar": "$EI\\,y'=\\frac{wL}{4}x^2-\\frac{w}{6}x^3+C_1$؛ $EI\\,y=\\frac{wL}{12}x^3-\\frac{w}{24}x^4+C_1x+C_2$."
+      },
+      {
+       "en": "$y(0)=0$ gives $C_2=0$; $y(L)=0$ gives $C_1=-\\frac{wL^3}{24}$. So at A: $y'(0)=-\\frac{wL^3}{24EI}$ (the beam slopes down to the right), magnitude $\\frac{12(216)}{24(5\\times10^4)}=2.16\\times10^{-3}\\,\\text{rad}$.",
+       "ar": "$y(0)=0$ تعطي $C_2=0$ و $y(L)=0$ تعطي $C_1=-\\frac{wL^3}{24}$. فعند A: $y'(0)=-\\frac{wL^3}{24EI}$ (الجسر يميل للأسفل نحو اليمين) ومقداره $\\frac{12(216)}{24(5\\times10^4)}=2.16\\times10^{-3}\\,\\text{rad}$."
+      },
+      {
+       "en": "At $x=3$: $y=-\\frac{5wL^4}{384EI}=-\\frac{5(12)(1296)}{384(5\\times10^4)}=-4.05\\times10^{-3}\\,\\text{m}$, i.e. $4.05\\,\\text{mm}$ downward.",
+       "ar": "عند $x=3$: $y=-\\frac{5wL^4}{384EI}=-\\frac{5(12)(1296)}{384(5\\times10^4)}=-4.05\\times10^{-3}\\,\\text{m}$ أي $4.05\\,\\text{mm}$ للأسفل."
+      }
+     ],
+     "ans": {
+      "en": "$\\theta_A=2.16\\times10^{-3}\\,\\text{rad}$, $\\delta_{mid}=4.05\\,\\text{mm}$ downward.",
+      "ar": "$\\theta_A=2.16\\times10^{-3}\\,\\text{rad}$ والانحراف في المنتصف $4.05\\,\\text{mm}$ للأسفل."
+     }
+    },
+    {
+     "q": {
+      "en": "Cantilever of length $3\\,\\text{m}$ with a tip load $20\\,\\text{kN}$ and $EI=6\\times10^4\\,\\text{kN·m}^2$. Use the moment-area method for the tip slope and deflection.",
+      "ar": "كابولي طوله $3\\,\\text{m}$ بحمل طرفي $20\\,\\text{kN}$ و $EI=6\\times10^4\\,\\text{kN·m}^2$. استعمل طريقة مساحة العزم لإيجاد ميل وانحراف الطرف الحر."
+     },
+     "steps": [
+      {
+       "en": "$M$ at the fixed end is $PL=60\\,\\text{kN·m}$ (hogging), decreasing to 0 at the tip. The $M/EI$ diagram is a triangle of height $\\frac{PL}{EI}$ and base $L$.",
+       "ar": "عزم الطرف المثبت $PL=60\\,\\text{kN·m}$ (سالب) ويتناقص إلى صفر عند الطرف الحر. مخطط $M/EI$ مثلث ارتفاعه $\\frac{PL}{EI}$ وقاعدته $L$."
+      },
+      {
+       "en": "Area $=\\frac12\\cdot L\\cdot\\frac{PL}{EI}=\\frac{PL^2}{2EI}=\\frac{20(9)}{2(6\\times10^4)}=1.5\\times10^{-3}\\,\\text{rad}$. The tangent at the fixed end is horizontal, so this is the tip slope.",
+       "ar": "المساحة $=\\frac12\\cdot L\\cdot\\frac{PL}{EI}=\\frac{PL^2}{2EI}=\\frac{20(9)}{2(6\\times10^4)}=1.5\\times10^{-3}\\,\\text{rad}$. والمماس عند الطرف المثبت أفقي فهذا هو ميل الطرف الحر."
+      },
+      {
+       "en": "Centroid of the triangle is $\\frac{2L}{3}=2\\,\\text{m}$ from the tip. $\\delta=\\text{Area}\\times\\bar{x}=1.5\\times10^{-3}\\times2=3.0\\times10^{-3}\\,\\text{m}$.",
+       "ar": "مركز ثقل المثلث على بعد $\\frac{2L}{3}=2\\,\\text{m}$ من الطرف الحر. $\\delta=\\text{المساحة}\\times\\bar{x}=1.5\\times10^{-3}\\times2=3.0\\times10^{-3}\\,\\text{m}$."
+      },
+      {
+       "en": "Check with the formula $\\frac{PL^3}{3EI}=\\frac{20(27)}{3(6\\times10^4)}=3.0\\,\\text{mm}$. Correct.",
+       "ar": "تحقق بالصيغة $\\frac{PL^3}{3EI}=\\frac{20(27)}{3(6\\times10^4)}=3.0\\,\\text{mm}$. صحيح."
+      }
+     ],
+     "ans": {
+      "en": "$\\theta=1.5\\times10^{-3}\\,\\text{rad}$, $\\delta=3.0\\,\\text{mm}$ downward.",
+      "ar": "$\\theta=1.5\\times10^{-3}\\,\\text{rad}$ و $\\delta=3.0\\,\\text{mm}$ للأسفل."
+     }
+    },
+    {
+     "q": {
+      "en": "Simply supported beam, $L=6\\,\\text{m}$, point load $P=40\\,\\text{kN}$ at midspan, $EI=6\\times10^4\\,\\text{kN·m}^2$. Use the conjugate beam to find $\\theta_A$ and $\\delta_{mid}$.",
+      "ar": "جسر بسيط حره $L=6\\,\\text{m}$ بحمل مركز $P=40\\,\\text{kN}$ في المنتصف و $EI=6\\times10^4\\,\\text{kN·m}^2$. استعمل الجسر المرافق لإيجاد $\\theta_A$ و $\\delta_{mid}$."
+     },
+     "steps": [
+      {
+       "en": "Real $M$: triangle, peak $\\frac{PL}{4}=60\\,\\text{kN·m}$. The conjugate beam (also simply supported) is loaded by this triangle divided by $EI$.",
+       "ar": "عزم الجسر الحقيقي مثلث ذروته $\\frac{PL}{4}=60\\,\\text{kN·m}$. والجسر المرافق (بسيط أيضا) يحمل هذا المثلث مقسوما على $EI$."
+      },
+      {
+       "en": "Total conjugate load $=\\frac12(6)\\frac{60}{EI}=\\frac{180}{EI}$. By symmetry the conjugate reaction $=\\frac{90}{EI}$, which is the slope $\\theta_A=\\frac{90}{6\\times10^4}=1.5\\times10^{-3}\\,\\text{rad}$.",
+       "ar": "الحمل المرافق الكلي $=\\frac12(6)\\frac{60}{EI}=\\frac{180}{EI}$. وبالتماثل رد الفعل المرافق $=\\frac{90}{EI}$ وهو الميل $\\theta_A=\\frac{90}{6\\times10^4}=1.5\\times10^{-3}\\,\\text{rad}$."
+      },
+      {
+       "en": "Conjugate moment at midspan: reaction $\\times3-$ (half the load $\\frac{90}{EI}$ acting $1\\,\\text{m}$ from midspan): $\\frac{90(3)-90(1)}{EI}=\\frac{180}{EI}$.",
+       "ar": "العزم المرافق في المنتصف: رد الفعل $\\times3-$ (نصف الحمل $\\frac{90}{EI}$ مؤثرا على بعد $1\\,\\text{m}$ من المنتصف): $\\frac{90(3)-90(1)}{EI}=\\frac{180}{EI}$."
+      },
+      {
+       "en": "So $\\delta_{mid}=\\frac{180}{6\\times10^4}=3.0\\times10^{-3}\\,\\text{m}$. Check: $\\frac{PL^3}{48EI}=\\frac{40(216)}{48(6\\times10^4)}=3.0\\,\\text{mm}$. Correct.",
+       "ar": "إذن $\\delta_{mid}=\\frac{180}{6\\times10^4}=3.0\\times10^{-3}\\,\\text{m}$. تحقق: $\\frac{PL^3}{48EI}=\\frac{40(216)}{48(6\\times10^4)}=3.0\\,\\text{mm}$. صحيح."
+      }
+     ],
+     "ans": {
+      "en": "$\\theta_A=1.5\\times10^{-3}\\,\\text{rad}$, $\\delta_{mid}=3.0\\,\\text{mm}$.",
+      "ar": "$\\theta_A=1.5\\times10^{-3}\\,\\text{rad}$ و $\\delta_{mid}=3.0\\,\\text{mm}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $EI\\,y''=M$ with a downward-positive $y$ but an upward-sagging moment, giving a wrong sign.",
+      "ar": "استعمال $EI\\,y''=M$ مع $y$ موجب للأسفل وعزم موجب للانحناء المقعر للأعلى فتخرج الإشارة خاطئة."
+     },
+     "cause": {
+      "en": "The sign convention of $M$ and $y$ was not matched.",
+      "ar": "لم يُطابَق اصطلاح إشارة $M$ مع اصطلاح $y$."
+     },
+     "right": {
+      "en": "State the convention first: $y$ up, $M$ sagging positive, then $EI\\,y''=M$. Check the sign with a picture: a sagging beam deflects down.",
+      "ar": "اذكر الاصطلاح أولا: $y$ للأعلى و $M$ موجب في الانحناء المقعر للأعلى ثم $EI\\,y''=M$. وتحقق من الإشارة بالرسم: الجسر المنحني للأسفل ينحرف للأسفل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the same supports for the conjugate beam as for the real beam.",
+      "ar": "استعمال الركائز نفسها للجسر المرافق كما في الجسر الحقيقي."
+     },
+     "cause": {
+      "en": "Forgetting that the conjugate beam must satisfy the same boundary conditions in slope and deflection.",
+      "ar": "نسيان أن الجسر المرافق يجب أن يحقق الشروط الحدية للميل والانحراف نفسها."
+     },
+     "right": {
+      "en": "A fixed end (slope and deflection zero) becomes a free end (no shear and no moment). A free end becomes fixed. Pins stay pins.",
+      "ar": "الطرف المثبت (ميل وانحراف صفر) يصبح طرفا حرا (لا قص ولا عزم). والطرف الحر يصبح مثبتا. والمفاصل تبقى مفاصل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting the units: $EI$ in $\\text{kN·m}^2$ with $L$ in $mm$ or $E$ in GPa.",
+      "ar": "إهمال الوحدات: $EI$ بوحدة kN·m² مع $L$ بالملم أو $E$ بالجيجاباسكال."
+     },
+     "cause": {
+      "en": "Mixing unit systems in one formula.",
+      "ar": "خلط أنظمة الوحدات في صيغة واحدة."
+     },
+     "right": {
+      "en": "Convert everything to kN and m first (for example $E=200\\,\\text{GPa}=2\\times10^8\\,\\text{kPa}$) and the answer comes out in metres.",
+      "ar": "حوّل كل شيء إلى kN و m أولا (مثلا $E=200\\,\\text{GPa}=2\\times10^8\\,\\text{kPa}$) فتخرج الإجابة بالمتر."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Virtual work: the unit-load method",
+    "ar": "الشغل الافتراضي: طريقة الحمل الوحدة"
+   },
+   "idea": [
+    {
+     "en": "Suppose you want to know how far a point B of a structure moves down. Place a tiny imaginary weight of exactly 1 unit at B and ask how much internal 'effort' this imaginary weight creates in every member. Then let the real load deform each member. The movement of B is the sum, over all members, of (effort from the imaginary unit load) $\\times$ (real deformation of the member). It is an energy balance with a probe.",
+     "ar": "افترض أنك تريد معرفة مقدار هبوط نقطة B من منشأ. ضع وزنا خياليا صغيرا قدره وحدة واحدة تماما عند B واسأل: كم 'جهدا' داخليا يولده هذا الوزن الخيالي في كل عنصر؟ ثم دع الحمل الحقيقي يشوه كل عنصر. حركة B هي مجموع (الجهد الناتج عن حمل الوحدة الخيالي) $\\times$ (التشوه الحقيقي للعنصر) على كل العناصر. إنه توازن طاقة باستعمال مسبار."
+    },
+    {
+     "en": "This works for any point and any direction (and for a rotation if you place a unit couple). The picture stops being accurate in one point: the unit load is virtual, so it does not move or bend the structure. We use it only to measure.",
+     "ar": "وتصلح الطريقة لأي نقطة وأي اتجاه (ولدوران إذا وضعت عزم وحدة). وتتوقف الصورة عن الدقة في أمر: حمل الوحدة افتراضي فهو لا يحرك المنشأ ولا يثنيه، ونستعمله للقياس فقط."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Principle of virtual work (unit-load method): $1\\cdot\\Delta=\\sum\\text{(virtual internal force)}\\times\\text{(real deformation)}$. Trusses: $\\Delta=\\sum\\frac{n\\,N\\,L}{AE}$, where $N$ is the real axial force of each bar (from the real loads), $n$ is the axial force of the same bar due to a unit load at the point and in the direction of the wanted displacement, $L$ is the length, $A$ the area, $E$ the modulus. Beams and frames (bending only): $\\Delta=\\int\\frac{m\\,M}{EI}dx$ over all members, where $M$ is the real moment and $m$ is the moment due to the unit load. For a rotation use a unit couple instead of a unit force.",
+     "ar": "مبدأ الشغل الافتراضي (طريقة الحمل الوحدة): $1\\cdot\\Delta=\\sum\\text{(القوة الداخلية الافتراضية)}\\times\\text{(التشوه الحقيقي)}$. الجمالونات: $\\Delta=\\sum\\frac{n\\,N\\,L}{AE}$ حيث $N$ القوة المحورية الحقيقية لكل قضيب (من الأحمال الحقيقية)، و $n$ القوة المحورية للقضيب نفسه بسبب حمل وحدة عند النقطة وفي اتجاه الإزاحة المطلوبة، و $L$ الطول و $A$ المساحة و $E$ المعامل. الجسور والإطارات (الانحناء فقط): $\\Delta=\\int\\frac{m\\,M}{EI}dx$ على كل العناصر حيث $M$ العزم الحقيقي و $m$ العزم بسبب حمل الوحدة. وللدوران استعمل عزم وحدة بدل قوة وحدة."
+    },
+    {
+     "en": "Procedure: (1) solve the real structure for $N$ or $M$; (2) remove the real loads and put the unit load (force or couple) at the point and in the direction wanted; solve for $n$ or $m$; (3) use the same sign convention for $N$ and $n$ (tension positive) or $M$ and $m$; (4) sum or integrate. A positive answer means the displacement is in the direction of the unit load. For temperature change or a fabrication error, replace $\\frac{NL}{AE}$ by the bar's change in length ($\\alpha\\,\\Delta T\\,L$ or the error). In frames, axial and shear energy are usually neglected compared with bending. Castigliano's second theorem gives the same answers: $\\Delta=\\frac{\\partial U}{\\partial P}$, which for a truss is $\\sum N\\frac{\\partial N}{\\partial P}\\frac{L}{AE}$ and for a beam is $\\int M\\frac{\\partial M}{\\partial P}\\frac{dx}{EI}$; here $\\frac{\\partial N}{\\partial P}$ plays the role of $n$. Put a symbol $P$ at the wanted point if there is no load there, and set $P=0$ at the end.",
+     "ar": "الخطوات: (1) حلّ المنشأ الحقيقي لإيجاد $N$ أو $M$؛ (2) أزل الأحمال الحقيقية وضع حمل الوحدة (قوة أو عزما) عند النقطة وفي الاتجاه المطلوب، وحلّ لإيجاد $n$ أو $m$؛ (3) استعمل اصطلاح الإشارة نفسه لـ $N$ و $n$ (الشد موجب) أو لـ $M$ و $m$؛ (4) اجمع أو كامل. والجواب الموجب يعني أن الإزاحة في اتجاه حمل الوحدة. وعند تغير الحرارة أو خطأ التصنيع استبدل $\\frac{NL}{AE}$ بتغير طول القضيب ($\\alpha\\,\\Delta T\\,L$ أو الخطأ). وفي الإطارات تُهمل عادة طاقة القوى المحورية والقص أمام طاقة الانحناء. وتعطي نظرية كاستيليانو الثانية (Castigliano's second theorem) الجواب نفسه: $\\Delta=\\frac{\\partial U}{\\partial P}$ وهي للجمالون $\\sum N\\frac{\\partial N}{\\partial P}\\frac{L}{AE}$ وللجسر $\\int M\\frac{\\partial M}{\\partial P}\\frac{dx}{EI}$؛ وتقوم $\\frac{\\partial N}{\\partial P}$ مقام $n$. ضع رمزا $P$ عند النقطة المطلوبة إن لم يكن هناك حمل، واجعل $P=0$ في النهاية."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find the displacement or rotation of any point of a truss, beam or frame with one clean formula, and the same method is the basis of the force method.",
+     "ar": "تستطيع إيجاد إزاحة أو دوران أي نقطة في جمالون أو جسر أو إطار بصيغة واحدة نظيفة، وهذه الطريقة نفسها أساس طريقة القوى."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "For the truss of the joints example (A at $(0,0)$, B at $(4,0)$, C at $(8,0)$, D at $(4,3)$; bars AB, BC, AD, DC, BD) with loads $24\\,\\text{kN}$ at B and $12\\,\\text{kN}$ at D (bar forces: AB and BC $+24$, AD and DC $-30$, BD $+24\\,\\text{kN}$), find the vertical deflection of B. Take $AE=2\\times10^5\\,\\text{kN}$ for all bars.",
+      "ar": "للجمالون في مثال العقد (A عند $(0,0)$ و B عند $(4,0)$ و C عند $(8,0)$ و D عند $(4,3)$؛ القضبان AB و BC و AD و DC و BD) بحمل $24\\,\\text{kN}$ عند B و $12\\,\\text{kN}$ عند D (قوى القضبان: AB و BC تساوي $+24$ و AD و DC تساوي $-30$ و BD تساوي $+24\\,\\text{kN}$) أوجد الهبوط الرأسي للعقدة B. خذ $AE=2\\times10^5\\,\\text{kN}$ لكل القضبان."
+     },
+     "steps": [
+      {
+       "en": "Unit load $1\\,\\text{kN}$ down at B only. Reactions $0.5$ each. Joint A: $0.5+0.6\\,n_{AD}=0$, so $n_{AD}=-\\frac56=-0.8333$; $n_{AB}=-0.8n_{AD}=+0.6667$; $n_{BD}=+1$; by symmetry BC and DC equal AB and AD.",
+       "ar": "حمل وحدة $1\\,\\text{kN}$ للأسفل عند B فقط. ردود الأفعال $0.5$ لكل مسند. العقدة A: $0.5+0.6\\,n_{AD}=0$ فيكون $n_{AD}=-\\frac56=-0.8333$؛ و $n_{AB}=-0.8n_{AD}=+0.6667$؛ و $n_{BD}=+1$؛ وبالتماثل BC و DC تساويان AB و AD."
+      },
+      {
+       "en": "Table of $n\\,N\\,L$: AB: $0.6667\\times24\\times4=64$; BC: $64$; AD: $(-0.8333)(-30)(5)=125$; DC: $125$; BD: $1\\times24\\times3=72$.",
+       "ar": "جدول $n\\,N\\,L$: AB: $0.6667\\times24\\times4=64$؛ BC: $64$؛ AD: $(-0.8333)(-30)(5)=125$؛ DC: $125$؛ BD: $1\\times24\\times3=72$."
+      },
+      {
+       "en": "Sum $=64+64+125+125+72=450\\,\\text{kN·m}$, so $\\Delta_B=\\frac{450}{AE}=\\frac{450}{2\\times10^5}=2.25\\times10^{-3}\\,\\text{m}$.",
+       "ar": "المجموع $=64+64+125+125+72=450\\,\\text{kN·m}$ فيكون $\\Delta_B=\\frac{450}{AE}=\\frac{450}{2\\times10^5}=2.25\\times10^{-3}\\,\\text{m}$."
+      },
+      {
+       "en": "The positive sign means B moves down, in the direction of the unit load.",
+       "ar": "الإشارة الموجبة تعني أن B تهبط، أي في اتجاه حمل الوحدة."
+      }
+     ],
+     "ans": {
+      "en": "$\\Delta_B=2.25\\,\\text{mm}$ downward.",
+      "ar": "$\\Delta_B=2.25\\,\\text{mm}$ للأسفل."
+     }
+    },
+    {
+     "q": {
+      "en": "An L-shaped cantilever frame is fixed at A. Column AB is vertical, $3\\,\\text{m}$ high; arm BC is horizontal, $2\\,\\text{m}$ long. A load $P=10\\,\\text{kN}$ acts downward at C. $EI=2\\times10^4\\,\\text{kN·m}^2$ for both members. Find the vertical deflection of C (bending only).",
+      "ar": "إطار كابولي على شكل L مثبت عند A. العمود AB رأسي ارتفاعه $3\\,\\text{m}$ والذراع BC أفقي طوله $2\\,\\text{m}$. حمل $P=10\\,\\text{kN}$ للأسفل عند C. $EI=2\\times10^4\\,\\text{kN·m}^2$ للعنصرين. أوجد الهبوط الرأسي للنقطة C (الانحناء فقط)."
+     },
+     "steps": [
+      {
+       "en": "Real moments (magnitudes): in BC with $x$ measured from C: $M=Px=10x$. In AB: $M=P(2)=20$, constant.",
+       "ar": "العزوم الحقيقية (بالمقدار): في BC مع قياس $x$ من C: $M=Px=10x$. وفي AB: $M=P(2)=20$ ثابت."
+      },
+      {
+       "en": "Unit load $1\\,\\text{kN}$ down at C: $m=x$ in BC and $m=2$ in AB (same sense as $M$, so the product is positive).",
+       "ar": "حمل وحدة $1\\,\\text{kN}$ للأسفل عند C: $m=x$ في BC و $m=2$ في AB (بالاتجاه نفسه لـ $M$ فيكون حاصل الضرب موجبا)."
+      },
+      {
+       "en": "BC: $\\int_0^2(x)(10x)\\,dx=10\\frac{2^3}{3}=26.67$. AB: $\\int_0^3(2)(20)\\,dy=40\\times3=120$.",
+       "ar": "النتيجة: BC: $\\int_0^2(x)(10x)\\,dx=10\\frac{2^3}{3}=26.67$. AB: $\\int_0^3(2)(20)\\,dy=40\\times3=120$."
+      },
+      {
+       "en": "$\\Delta_C=\\frac{26.67+120}{EI}=\\frac{146.67}{2\\times10^4}=7.33\\times10^{-3}\\,\\text{m}$.",
+       "ar": "النتيجة: $\\Delta_C=\\frac{26.67+120}{EI}=\\frac{146.67}{2\\times10^4}=7.33\\times10^{-3}\\,\\text{m}$."
+      }
+     ],
+     "ans": {
+      "en": "$\\Delta_C=7.33\\,\\text{mm}$ downward. Notice that the column (which only has a constant moment) contributes most.",
+      "ar": "$\\Delta_C=7.33\\,\\text{mm}$ للأسفل. لاحظ أن العمود (وفيه عزم ثابت فقط) يسهم بالجزء الأكبر."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the real bar forces $N$ twice, i.e. $\\sum\\frac{N^2L}{AE}$, for a deflection.",
+      "ar": "استعمال قوى القضبان الحقيقية $N$ مرتين أي $\\sum\\frac{N^2L}{AE}$ لحساب انحراف."
+     },
+     "cause": {
+      "en": "Forgetting that $n$ comes from a separate analysis with the unit load only.",
+      "ar": "نسيان أن $n$ تأتي من تحليل منفصل بحمل الوحدة فقط."
+     },
+     "right": {
+      "en": "Two analyses: real loads give $N$ (or $M$); the unit load at the wanted point and direction gives $n$ (or $m$). Then use $n\\,N$.",
+      "ar": "تحليلان: الأحمال الحقيقية تعطي $N$ (أو $M$)، وحمل الوحدة عند النقطة والاتجاه المطلوبين يعطي $n$ (أو $m$). ثم نستعمل $n\\,N$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Placing the unit load at the wrong point or in the wrong direction.",
+      "ar": "وضع حمل الوحدة في نقطة أو اتجاه خطأ."
+     },
+     "cause": {
+      "en": "Not asking exactly: which point, which direction, displacement or rotation?",
+      "ar": "عدم تحديد السؤال: أي نقطة وأي اتجاه وهل المطلوب إزاحة أم دوران؟"
+     },
+     "right": {
+      "en": "The unit load is placed where and as the answer is wanted: horizontal deflection needs a horizontal unit force; a rotation needs a unit couple.",
+      "ar": "يوضع حمل الوحدة حيث وكما يُطلب الجواب: الإزاحة الأفقية تحتاج قوة وحدة أفقية، والدوران يحتاج عزم وحدة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using different sign conventions for $M$ and $m$ in the same member.",
+      "ar": "استعمال اصطلاحين مختلفين للإشارة لـ $M$ و $m$ في العنصر نفسه."
+     },
+     "cause": {
+      "en": "The product $m\\,M$ changes sign if one of them is flipped.",
+      "ar": "يتغير إشارة حاصل الضرب $m\\,M$ إذا قُلب أحدهما."
+     },
+     "right": {
+      "en": "Pick one convention (for example sagging positive) and use it for both $M$ and $m$ everywhere.",
+      "ar": "اختر اصطلاحا واحدا (مثل الانحناء المقعر للأعلى موجب) واستعمله لـ $M$ و $m$ في كل مكان."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Indeterminate structures: the force (flexibility) method",
+    "ar": "المنشآت غير المحددة: طريقة القوى (المرونة)"
+   },
+   "idea": [
+    {
+     "en": "Go back to the four-legged table. Remove one leg: the table is now a stable three-legged table (determinate) and the place of the removed leg sags a little under the load. Now push the missing leg back up from below until the sag is exactly zero. The force you needed is the force the real fourth leg carries. This is the force method: remove the extra support, see how much the structure moves there, then apply the force that brings the movement back to what it really is.",
+     "ar": "عد إلى الطاولة ذات الأرجل الأربع. أزل رجلا واحدة: تصبح الطاولة مستقرة بثلاث أرجل (محددة) ويهبط مكان الرجل المزالة قليلا تحت الحمل. ادفع الآن الرجل الناقصة من الأسفل حتى يصبح الهبوط صفرا تماما. القوة التي احتجتها هي القوة التي تحملها الرجل الرابعة الحقيقية. هذه هي طريقة القوى (force method): أزل الدعم الزائد، وانظر كم يتحرك المنشأ هناك، ثم أثّر بالقوة التي تعيد الحركة إلى ما هي عليه في الواقع."
+    },
+    {
+     "en": "The extra force is the redundant (the unknown $X$). The extra equation comes from compatibility: the displacement at the removed support must equal what the real support allows (zero for a rigid support). The table picture stops being accurate in one thing: the structure must be linear elastic, so the effect of the redundant can be added to the effect of the loads (superposition).",
+     "ar": "القوة الزائدة هي المجهول الزائد (redundant) $X$. والمعادلة الإضافية تأتي من التوافق (compatibility): إزاحة الدعم المزال يجب أن تساوي ما يسمح به الدعم الحقيقي (صفر للدعم الجاسئ). وتتوقف صورة الطاولة عن الدقة في أمر: يجب أن يكون المنشأ مرنا خطيا حتى يمكن جمع أثر المجهول الزائد إلى أثر الأحمال (التراكب)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Steps for one redundant $X_1$: (1) find the degree of indeterminacy $i$ and choose $i$ redundants (reactions or internal forces) so that the remaining structure, the primary structure, is stable and determinate; (2) apply the real loads to the primary structure and compute $\\Delta_{10}$, the displacement at the redundant's position and direction; (3) apply a unit value of the redundant and compute $f_{11}$ (flexibility: displacement per unit force; it is positive when it moves in the same direction as the unit force); (4) write the compatibility equation $\\Delta_{10}+f_{11}X_1=\\Delta_{actual}$, where $\\Delta_{actual}=0$ for a rigid support, or the support settlement; (5) solve $X_1=\\frac{\\Delta_{actual}-\\Delta_{10}}{f_{11}}$; (6) final forces = primary effects + $X_1\\times$ unit effects.",
+     "ar": "خطوات مجهول زائد واحد $X_1$: (1) أوجد درجة عدم التحديد $i$ واختر $i$ من المجاهيل الزائدة (ردود أفعال أو قوى داخلية) بحيث يبقى المنشأ الأولي (primary structure) مستقرا ومحددا؛ (2) أثّر بالأحمال الحقيقية على المنشأ الأولي واحسب $\\Delta_{10}$ أي الإزاحة عند موضع المجهول واتجاهه؛ (3) أثّر بقيمة وحدة للمجهول واحسب $f_{11}$ (معامل المرونة: الإزاحة لكل وحدة قوة، وهو موجب إذا كانت الإزاحة في اتجاه قوة الوحدة نفسه)؛ (4) اكتب معادلة التوافق $\\Delta_{10}+f_{11}X_1=\\Delta_{actual}$ حيث $\\Delta_{actual}=0$ للدعم الجاسئ أو هبوط الدعم؛ (5) حلّ $X_1=\\frac{\\Delta_{actual}-\\Delta_{10}}{f_{11}}$؛ (6) القوى النهائية = أثر المنشأ الأولي + $X_1\\times$ أثر الوحدة."
+    },
+    {
+     "en": "Compute $\\Delta_{10}$ and $f_{11}$ with the methods of the previous topics (formulas, moment-area, virtual work $f_{11}=\\int\\frac{m^2}{EI}dx$). For $i$ redundants: $[F]\\{X\\}=\\{\\Delta_{actual}\\}-\\{\\Delta_0\\}$, with $f_{jk}=f_{kj}$ (Maxwell). Two key facts: in an indeterminate structure, the forces depend on the relative stiffness $EI$ of the members (a stiffer member attracts more force), and settlement or temperature change alone can create forces (unlike a determinate structure, which just moves). Typical redundants: the middle support of a continuous beam, the horizontal thrust of an arch, or one diagonal of a braced truss panel.",
+     "ar": "احسب $\\Delta_{10}$ و $f_{11}$ بالطرق السابقة (الصيغ الجاهزة أو مساحة العزم أو الشغل الافتراضي $f_{11}=\\int\\frac{m^2}{EI}dx$). ولعدد $i$ من المجاهيل: $[F]\\{X\\}=\\{\\Delta_{actual}\\}-\\{\\Delta_0\\}$ مع $f_{jk}=f_{kj}$ (ماكسويل). حقيقتان أساسيتان: في المنشأ غير المحدد تعتمد القوى على الصلابة النسبية $EI$ للعناصر (العنصر الأصلب يجذب قوة أكبر)، ويمكن لهبوط الركائز أو تغير الحرارة وحدهما أن يولدا قوى (بخلاف المنشأ المحدد الذي يتحرك فقط). مجاهيل زائدة نموذجية: الركيزة الوسطى لجسر مستمر، أو الدفع الأفقي لقوس، أو أحد قطري لوحة جمالون متقاطعة."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can solve any one-degree indeterminate beam or frame by a clear recipe, check it by compatibility, and explain why indeterminate structures need $EI$.",
+     "ar": "تستطيع حلّ أي جسر أو إطار غير محدد بدرجة واحدة بوصفة واضحة، والتحقق منه بالتوافق، وتفسير لماذا تحتاج المنشآت غير المحددة إلى $EI$."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A propped cantilever AB, span $L=6\\,\\text{m}$, is fixed at A and has a roller at B. It carries a uniform load $12\\,\\text{kN/m}$. Find the reactions using the force method.",
+      "ar": "كابولي مسنود AB حره $L=6\\,\\text{m}$ مثبت عند A وله متحرك عند B ويحمل حملا منتظما $12\\,\\text{kN/m}$. أوجد ردود الأفعال بطريقة القوى."
+     },
+     "steps": [
+      {
+       "en": "$i=4-3=1$. Choose $R_B$ as the redundant. The primary structure is a cantilever fixed at A.",
+       "ar": "$i=4-3=1$. نختار $R_B$ مجهولا زائدا. المنشأ الأولي كابولي مثبت عند A."
+      },
+      {
+       "en": "Loads only: tip deflection (down) $\\Delta_{B0}=\\frac{wL^4}{8EI}=\\frac{12(1296)}{8EI}=\\frac{1944}{EI}$.",
+       "ar": "الأحمال فقط: انحراف الطرف (للأسفل) $\\Delta_{B0}=\\frac{wL^4}{8EI}=\\frac{12(1296)}{8EI}=\\frac{1944}{EI}$."
+      },
+      {
+       "en": "Unit upward force at B: $f_{BB}=\\frac{L^3}{3EI}=\\frac{216}{3EI}=\\frac{72}{EI}$.",
+       "ar": "قوة وحدة للأعلى عند B: $f_{BB}=\\frac{L^3}{3EI}=\\frac{216}{3EI}=\\frac{72}{EI}$."
+      },
+      {
+       "en": "Compatibility (B does not move), with upward positive: $\\Delta_{10}=-\\frac{1944}{EI}$ (it is downward), so $-\\frac{1944}{EI}+R_B\\frac{72}{EI}=0$, so $R_B=27\\,\\text{kN}$. Then $R_A=72-27=45\\,\\text{kN}$ and $M_A=\\frac{wL^2}{2}-R_BL=216-162=54\\,\\text{kN·m}$ (hogging). Check: $\\frac{wL^2}{8}=54$. Correct.",
+       "ar": "التوافق (B لا تتحرك) والموجب للأعلى: $\\Delta_{10}=-\\frac{1944}{EI}$ (لأنه للأسفل) فيكون $-\\frac{1944}{EI}+R_B\\frac{72}{EI}=0$ فيكون $R_B=27\\,\\text{kN}$. ثم $R_A=72-27=45\\,\\text{kN}$ و $M_A=\\frac{wL^2}{2}-R_BL=216-162=54\\,\\text{kN·m}$ (سالب). تحقق: $\\frac{wL^2}{8}=54$. صحيح."
+      }
+     ],
+     "ans": {
+      "en": "$R_B=\\frac{3wL}{8}=27\\,\\text{kN}$, $R_A=45\\,\\text{kN}$, $M_A=54\\,\\text{kN·m}$. None of them depend on $EI$ here because the beam is one member with constant $EI$.",
+      "ar": "$R_B=\\frac{3wL}{8}=27\\,\\text{kN}$ و $R_A=45\\,\\text{kN}$ و $M_A=54\\,\\text{kN·m}$. لا تعتمد على $EI$ هنا لأن الجسر عنصر واحد ثابت $EI$."
+     }
+    },
+    {
+     "q": {
+      "en": "A two-span continuous beam ABC, each span $6\\,\\text{m}$, with constant $EI$, pins/rollers at A, B and C, carries $10\\,\\text{kN/m}$ on both spans. Find the reactions using the force method.",
+      "ar": "جسر مستمر ABC بحرين طول كل منهما $6\\,\\text{m}$ وثابت $EI$ ومساند عند A و B و C ويحمل $10\\,\\text{kN/m}$ على الحرين. أوجد ردود الأفعال بطريقة القوى."
+     },
+     "steps": [
+      {
+       "en": "Redundant: $R_B$. The primary structure is a simply supported beam of span $12\\,\\text{m}$.",
+       "ar": "المجهول الزائد: $R_B$. والمنشأ الأولي جسر بسيط حره $12\\,\\text{m}$."
+      },
+      {
+       "en": "Loads only: midspan deflection (down) $\\Delta_{B0}=\\frac{5wL^4}{384EI}=\\frac{5(10)(12^4)}{384EI}=\\frac{2700}{EI}$.",
+       "ar": "الأحمال فقط: الانحراف في المنتصف (للأسفل) $\\Delta_{B0}=\\frac{5wL^4}{384EI}=\\frac{5(10)(12^4)}{384EI}=\\frac{2700}{EI}$."
+      },
+      {
+       "en": "Unit upward force at midspan: $f_{BB}=\\frac{L^3}{48EI}=\\frac{1728}{48EI}=\\frac{36}{EI}$. Compatibility (upward positive, $\\Delta_{10}=-2700/EI$ since it is downward): $-2700+36R_B=0$, so $R_B=75\\,\\text{kN}$.",
+       "ar": "قوة وحدة للأعلى في المنتصف: $f_{BB}=\\frac{L^3}{48EI}=\\frac{1728}{48EI}=\\frac{36}{EI}$. التوافق (الموجب للأعلى و $\\Delta_{10}=-2700/EI$ لأنه للأسفل): $-2700+36R_B=0$ فيكون $R_B=75\\,\\text{kN}$."
+      },
+      {
+       "en": "$R_A=R_C=\\frac{120-75}{2}=22.5\\,\\text{kN}$. Moment at B: $22.5(6)-10\\frac{6^2}{2}=135-180=-45\\,\\text{kN·m}$ ($=-\\frac{wL^2}{8}$ for $L=6$).",
+       "ar": "$R_A=R_C=\\frac{120-75}{2}=22.5\\,\\text{kN}$. العزم عند B: $22.5(6)-10\\frac{6^2}{2}=135-180=-45\\,\\text{kN·m}$ ($=-\\frac{wL^2}{8}$ لـ $L=6$)."
+      }
+     ],
+     "ans": {
+      "en": "$R_A=R_C=22.5\\,\\text{kN}$, $R_B=75\\,\\text{kN}$ ($\\frac{5}{4}wL$ for each span $L$), $M_B=-45\\,\\text{kN·m}$.",
+      "ar": "$R_A=R_C=22.5\\,\\text{kN}$ و $R_B=75\\,\\text{kN}$ ($\\frac{5}{4}wL$ حيث $L$ طول الحر الواحد) و $M_B=-45\\,\\text{kN·m}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Choosing a redundant that leaves an unstable primary structure.",
+      "ar": "اختيار مجهول زائد يترك منشأ أوليا غير مستقر."
+     },
+     "cause": {
+      "en": "Releasing a reaction without checking what remains.",
+      "ar": "تحرير رد فعل دون فحص ما يتبقى."
+     },
+     "right": {
+      "en": "After releasing the redundant, the primary structure must still be stable and determinate. For a propped cantilever the horizontal reaction cannot be released.",
+      "ar": "بعد تحرير المجهول الزائد يجب أن يبقى المنشأ الأولي مستقرا ومحددا. ففي الكابولي المسنود لا يصح تحرير رد الفعل الأفقي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Sign error in the compatibility equation (adding when the redundant should subtract).",
+      "ar": "خطأ في إشارة معادلة التوافق (الجمع حيث يجب الطرح)."
+     },
+     "cause": {
+      "en": "The deflection from loads is downward but the redundant acts upward.",
+      "ar": "انحراف الأحمال للأسفل لكن المجهول الزائد يؤثر للأعلى."
+     },
+     "right": {
+      "en": "Use one direction as positive (say upward) for both $\\Delta_{10}$ and $f_{11}$, and check that the redundant has the expected physical direction.",
+      "ar": "استعمل اتجاها واحدا موجبا (مثلا للأعلى) لـ $\\Delta_{10}$ و $f_{11}$ معا، وتأكد أن اتجاه المجهول الزائد منطقي فيزيائيا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Settlement of a support does nothing in an indeterminate beam because the beam is stiff.",
+      "ar": "هبوط ركيزة لا يفعل شيئا في جسر غير محدد لأن الجسر صلب."
+     },
+     "cause": {
+      "en": "Thinking in terms of determinate structures, which just move.",
+      "ar": "التفكير بمنطق المنشآت المحددة التي تتحرك فقط."
+     },
+     "right": {
+      "en": "In an indeterminate structure settlement changes the reactions and moments: it enters the compatibility equation as $\\Delta_{actual}\\neq0$.",
+      "ar": "في المنشأ غير المحدد يغير الهبوط ردود الأفعال والعزوم: فهو يدخل في معادلة التوافق على شكل $\\Delta_{actual}\\neq0$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The slope-deflection method",
+    "ar": "طريقة الميل والانحراف (Slope-deflection)"
+   },
+   "idea": [
+    {
+     "en": "Hold a ruler with its two ends gripped in your fingers. Turn one end a little and the ruler pushes back with a twisting moment; turn the other end too, or lower one end, and the moments change. Each member of a continuous beam or frame behaves like this ruler: the moments at its ends depend on the rotations of its two ends, on the sinking of one end relative to the other, and on the loads on the member itself.",
+     "ar": "أمسك مسطرة بطرفيها بين أصابعك. أدر أحد الطرفين قليلا فتدفعك المسطرة بعزم التواء؛ وأدر الطرف الآخر أيضا أو اخفض أحد الطرفين فتتغير العزوم. كل عنصر من جسر مستمر أو إطار يتصرف مثل هذه المسطرة: عزما طرفيه يعتمدان على دوران الطرفين وعلى هبوط أحد الطرفين بالنسبة للآخر وعلى الأحمال على العنصر نفسه."
+    },
+    {
+     "en": "The slope-deflection method writes these end moments as equations, then says: at each joint the moments must balance. This gives as many equations as there are unknown joint rotations, and we solve them. The ruler picture stops being accurate in one thing: the equations assume small rotations and ignore axial and shear deformation, which is the usual assumption in hand methods.",
+     "ar": "طريقة الميل والانحراف تكتب هذه العزوم الطرفية كمعادلات، ثم تقول: عند كل عقدة يجب أن تتزن العزوم. فنحصل على معادلات بعدد دورانات العقد المجهولة ونحلها. وتتوقف صورة المسطرة عن الدقة في أمر: المعادلات تفترض دورانات صغيرة وتهمل التشوه المحوري وتشوه القص، وهذا هو الافتراض المعتاد في الطرق اليدوية."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Convention used here (yours may differ): end moments, joint rotations $\\theta$ and chord rotations $\\psi$ are positive clockwise. For a member AB of length $L$ and constant $EI$: $M_{AB}=\\frac{2EI}{L}\\left(2\\theta_A+\\theta_B-3\\psi\\right)+FEM_{AB}$ and $M_{BA}=\\frac{2EI}{L}\\left(2\\theta_B+\\theta_A-3\\psi\\right)+FEM_{BA}$. The chord rotation is $\\psi=\\frac{\\Delta}{L}$, positive (clockwise) when B moves down relative to A. Fixed-end moments (FEM) for a member fixed at both ends: uniform load $w$: $FEM_{AB}=-\\frac{wL^2}{12}$, $FEM_{BA}=+\\frac{wL^2}{12}$; central point load $P$: $\\mp\\frac{PL}{8}$; point load at distances $a$ and $b$ from A and B: $FEM_{AB}=-\\frac{Pab^2}{L^2}$, $FEM_{BA}=+\\frac{Pa^2b}{L^2}$.",
+     "ar": "الاصطلاح هنا (واصطلاحك قد يختلف): العزوم الطرفية ودورانات العقد $\\theta$ ودورانات الوتر $\\psi$ موجبة مع عقارب الساعة. لعنصر AB طوله $L$ و $EI$ ثابت: $M_{AB}=\\frac{2EI}{L}\\left(2\\theta_A+\\theta_B-3\\psi\\right)+FEM_{AB}$ و $M_{BA}=\\frac{2EI}{L}\\left(2\\theta_B+\\theta_A-3\\psi\\right)+FEM_{BA}$. ودوران الوتر $\\psi=\\frac{\\Delta}{L}$ موجب (مع عقارب الساعة) عندما تهبط B بالنسبة إلى A. وعزوم الطرفين المثبتين (FEM) لعنصر مثبت الطرفين: حمل منتظم $w$: $FEM_{AB}=-\\frac{wL^2}{12}$ و $FEM_{BA}=+\\frac{wL^2}{12}$؛ حمل مركز $P$ في المنتصف: $\\mp\\frac{PL}{8}$؛ حمل مركز على بعدين $a$ و $b$ من A و B: $FEM_{AB}=-\\frac{Pab^2}{L^2}$ و $FEM_{BA}=+\\frac{Pa^2b}{L^2}$."
+    },
+    {
+     "en": "Procedure: (1) find the unknown joint rotations (a fixed support has $\\theta=0$); (2) compute the FEM of each loaded member; (3) write the two end-moment equations for each member; (4) write a moment-equilibrium equation at each free joint: $\\sum M=0$ (for an end with no applied moment, the single end moment is zero); (5) solve for the rotations; (6) substitute back to get the end moments; (7) find reactions from free-body diagrams of each member and draw $V$ and $M$. If the far end is a pin or roller, write only one equation for the near end: $M_{AB}=\\frac{3EI}{L}(\\theta_A-\\psi)+FEM_{AB}-\\frac12FEM_{BA}$, and $M_{BA}=0$. To convert to the beam diagram sign: sagging $M$ at the left end of a member equals $M_{AB}$ and at the right end equals $-M_{BA}$.",
+     "ar": "الخطوات: (1) حدّد دورانات العقد المجهولة (الركيزة المثبتة $\\theta=0$)؛ (2) احسب FEM لكل عنصر محمل؛ (3) اكتب معادلتي العزم الطرفي لكل عنصر؛ (4) اكتب معادلة اتزان العزوم عند كل عقدة حرة: $\\sum M=0$ (والطرف الذي لا عزم مؤثرا عليه عزمه الطرفي الوحيد صفر)؛ (5) حلّ لإيجاد الدورانات؛ (6) عوّض لإيجاد العزوم الطرفية؛ (7) أوجد ردود الأفعال من مخططات الجسم الحر لكل عنصر وارسم $V$ و $M$. وإذا كان الطرف البعيد مفصلا أو متحركا فاكتب معادلة واحدة للطرف القريب: $M_{AB}=\\frac{3EI}{L}(\\theta_A-\\psi)+FEM_{AB}-\\frac12FEM_{BA}$ و $M_{BA}=0$. وللتحويل إلى إشارة مخطط الجسر: العزم الموجب عند الطرف الأيسر للعنصر يساوي $M_{AB}$ وعند الطرف الأيمن يساوي $-M_{BA}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can analyse continuous beams and frames with unknown joint rotations (and settlement) by a mechanical set of equations, and see how the moments depend on the stiffness $\\frac{EI}{L}$ of each member.",
+     "ar": "تستطيع تحليل الجسور المستمرة والإطارات ذات الدورانات المجهولة (والهبوط) بمجموعة معادلات آلية، ورؤية كيف تعتمد العزوم على الصلابة $\\frac{EI}{L}$ لكل عنصر."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Continuous beam ABC, constant $EI$. A is fixed; B and C are rollers (C is the end). AB is $6\\,\\text{m}$ with $10\\,\\text{kN/m}$ uniform load; BC is $6\\,\\text{m}$ with a $36\\,\\text{kN}$ point load at its middle. Find the end moments and the reactions.",
+      "ar": "جسر مستمر ABC وثابت $EI$. A مثبت و B و C متحركان (C طرف الجسر). AB طوله $6\\,\\text{m}$ ويحمل $10\\,\\text{kN/m}$ منتظما؛ و BC طوله $6\\,\\text{m}$ ويحمل $36\\,\\text{kN}$ مركزا في منتصفه. أوجد العزوم الطرفية وردود الأفعال."
+     },
+     "steps": [
+      {
+       "en": "Unknowns: $\\theta_B$, $\\theta_C$ ($\\theta_A=0$, no settlement). FEM: $AB$: $-30$, $+30$ ($\\frac{wL^2}{12}=30$); $BC$: $-27$, $+27$ ($\\frac{PL}{8}=27$). Let $k=\\frac{EI}{3}$ (so $\\frac{2EI}{L}=\\frac{EI}{3}$).",
+       "ar": "المجاهيل: $\\theta_B$ و $\\theta_C$ (و $\\theta_A=0$ ولا هبوط). FEM: العنصر AB: $-30$ و $+30$ ($\\frac{wL^2}{12}=30$)؛ العنصر BC: $-27$ و $+27$ ($\\frac{PL}{8}=27$). لنفرض $k=\\frac{EI}{3}$ (فيكون $\\frac{2EI}{L}=\\frac{EI}{3}$)."
+      },
+      {
+       "en": "$M_{AB}=k\\theta_B-30$, $M_{BA}=2k\\theta_B+30$, $M_{BC}=k(2\\theta_B+\\theta_C)-27$, $M_{CB}=k(2\\theta_C+\\theta_B)+27$.",
+       "ar": "$M_{AB}=k\\theta_B-30$ و $M_{BA}=2k\\theta_B+30$ و $M_{BC}=k(2\\theta_B+\\theta_C)-27$ و $M_{CB}=k(2\\theta_C+\\theta_B)+27$."
+      },
+      {
+       "en": "Equilibrium: at C (free end) $M_{CB}=0$; at B: $M_{BA}+M_{BC}=0$. Let $a=k\\theta_B$, $c=k\\theta_C$: $a+2c=-27$ and $4a+c=-3$. Solving: $a=3$, $c=-15$ (so $\\theta_B=\\frac{9}{EI}$, $\\theta_C=-\\frac{45}{EI}$).",
+       "ar": "الاتزان: عند C (طرف حر) $M_{CB}=0$؛ وعند B: $M_{BA}+M_{BC}=0$. لنفرض $a=k\\theta_B$ و $c=k\\theta_C$: $a+2c=-27$ و $4a+c=-3$. الحل: $a=3$ و $c=-15$ (فيكون $\\theta_B=\\frac{9}{EI}$ و $\\theta_C=-\\frac{45}{EI}$)."
+      },
+      {
+       "en": "$M_{AB}=3-30=-27$; $M_{BA}=6+30=36$; $M_{BC}=6-15-27=-36$; $M_{CB}=0$. Reactions: member AB: $R_A=28.5\\,\\text{kN}$, force on B from AB $=31.5$; member BC: $R_C=12\\,\\text{kN}$, force on B from BC $=24$; $R_B=55.5$. Check: $28.5+55.5+12=96=60+36$. Correct.",
+       "ar": "$M_{AB}=3-30=-27$؛ $M_{BA}=6+30=36$؛ $M_{BC}=6-15-27=-36$؛ $M_{CB}=0$. ردود الأفعال: من العنصر AB: $R_A=28.5\\,\\text{kN}$ والقوة على B من AB تساوي $31.5$؛ ومن العنصر BC: $R_C=12\\,\\text{kN}$ والقوة على B من BC تساوي $24$؛ و $R_B=55.5$. تحقق: $28.5+55.5+12=96=60+36$. صحيح."
+      }
+     ],
+     "ans": {
+      "en": "$M_{AB}=-27$, $M_{BA}=+36$, $M_{BC}=-36$, $M_{CB}=0$ (in kN·m, clockwise positive); $R_A=28.5\\,\\text{kN}$, $R_B=55.5\\,\\text{kN}$, $R_C=12\\,\\text{kN}$. In beam sign: hogging $27$ at A and $36$ at B.",
+      "ar": "$M_{AB}=-27$ و $M_{BA}=+36$ و $M_{BC}=-36$ و $M_{CB}=0$ (kN·m، الموجب مع عقارب الساعة)؛ $R_A=28.5\\,\\text{kN}$ و $R_B=55.5\\,\\text{kN}$ و $R_C=12\\,\\text{kN}$. بإشارة الجسر: انحناء سالب $27$ عند A و $36$ عند B."
+     }
+    },
+    {
+     "q": {
+      "en": "A beam AB, $L=6\\,\\text{m}$, is fixed at both ends. The support B settles $10\\,\\text{mm}$ downward. $EI=6\\times10^4\\,\\text{kN·m}^2$ and there is no load. Find the end moments.",
+      "ar": "جسر AB حره $L=6\\,\\text{m}$ مثبت الطرفين. تهبط الركيزة B بمقدار $10\\,\\text{mm}$ للأسفل. $EI=6\\times10^4\\,\\text{kN·m}^2$ ولا توجد أحمال. أوجد العزوم الطرفية."
+     },
+     "steps": [
+      {
+       "en": "Both ends are fixed, so $\\theta_A=\\theta_B=0$. B moves down, so the chord rotates clockwise: $\\psi=\\frac{0.010}{6}=1.667\\times10^{-3}\\,\\text{rad}$.",
+       "ar": "الطرفان مثبتان فيكون $\\theta_A=\\theta_B=0$. تهبط B فيدور الوتر مع عقارب الساعة: $\\psi=\\frac{0.010}{6}=1.667\\times10^{-3}\\,\\text{rad}$."
+      },
+      {
+       "en": "$\\frac{2EI}{L}=\\frac{2(6\\times10^4)}{6}=2\\times10^4$. FEM $=0$ (no load).",
+       "ar": "$\\frac{2EI}{L}=\\frac{2(6\\times10^4)}{6}=2\\times10^4$ و FEM $=0$ (لا أحمال)."
+      },
+      {
+       "en": "$M_{AB}=2\\times10^4(-3\\psi)=2\\times10^4(-5\\times10^{-3})=-100\\,\\text{kN·m}$ and $M_{BA}=-100\\,\\text{kN·m}$.",
+       "ar": "$M_{AB}=2\\times10^4(-3\\psi)=2\\times10^4(-5\\times10^{-3})=-100\\,\\text{kN·m}$ و $M_{BA}=-100\\,\\text{kN·m}$."
+      },
+      {
+       "en": "Both are anticlockwise on the beam. In beam sign: $M$ at A $=-100$ (hogging), at B $=+100$ (sagging); the shear is $\\frac{200}{6}=33.3\\,\\text{kN}$. Check by the formula $\\frac{6EI\\Delta}{L^2}=\\frac{6(6\\times10^4)(0.01)}{36}=100$. Correct.",
+       "ar": "كلاهما عكس عقارب الساعة على الجسر. بإشارة الجسر: $M$ عند A $=-100$ (سالب) وعند B $=+100$ (موجب)؛ والقص $\\frac{200}{6}=33.3\\,\\text{kN}$. تحقق بالصيغة $\\frac{6EI\\Delta}{L^2}=\\frac{6(6\\times10^4)(0.01)}{36}=100$. صحيح."
+      }
+     ],
+     "ans": {
+      "en": "$M_{AB}=M_{BA}=-100\\,\\text{kN·m}$ (clockwise positive); the settlement alone creates $100\\,\\text{kN·m}$ at each end.",
+      "ar": "$M_{AB}=M_{BA}=-100\\,\\text{kN·m}$ (الموجب مع عقارب الساعة)؛ فالهبوط وحده يولد $100\\,\\text{kN·m}$ عند كل طرف."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Wrong sign of the fixed-end moments.",
+      "ar": "إشارة خاطئة لعزوم الطرفين المثبتين."
+     },
+     "cause": {
+      "en": "The sign depends on the convention: with clockwise positive the left end of a downward-loaded member has a negative FEM.",
+      "ar": "الإشارة تعتمد على الاصطلاح: مع جعل اتجاه عقارب الساعة موجبا يكون FEM سالبا عند الطرف الأيسر لعنصر محمل للأسفل."
+     },
+     "right": {
+      "en": "Fix one convention at the start. Check the picture: the fixed end of a member under downward load pushes anticlockwise at the left end and clockwise at the right end.",
+      "ar": "ثبّت اصطلاحا واحدا من البداية. وتحقق بالصورة: الطرف المثبت لعنصر تحت حمل للأسفل يدفع عكس عقارب الساعة عند الطرف الأيسر ومع عقارب الساعة عند الطرف الأيمن."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting $\\psi$ when a support settles or a frame sways, and using $\\psi=0$ always.",
+      "ar": "نسيان $\\psi$ عند هبوط ركيزة أو انحراف جانبي للإطار واستعمال $\\psi=0$ دائما."
+     },
+     "cause": {
+      "en": "Most textbook examples have no settlement, so students stop thinking about it.",
+      "ar": "معظم أمثلة الكتب بلا هبوط فيتوقف الطلاب عن التفكير فيه."
+     },
+     "right": {
+      "en": "When a joint moves relative to its neighbour, the chord of the member rotates: $\\psi=\\frac{\\Delta}{L}$ enters both end equations (clockwise positive).",
+      "ar": "عندما تتحرك عقدة بالنسبة لجارتها يدور وتر العنصر: $\\psi=\\frac{\\Delta}{L}$ يدخل في معادلتي الطرفين (الموجب مع عقارب الساعة)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $\\frac{4EI}{L}\\theta$ for a member whose far end is a pin and writing the equation for both ends.",
+      "ar": "استعمال $\\frac{4EI}{L}\\theta$ لعنصر طرفه البعيد مفصلي وكتابة المعادلة للطرفين."
+     },
+     "cause": {
+      "en": "Applying the general two-end equations without noticing that $M_{BA}=0$ at a pin.",
+      "ar": "تطبيق معادلتي الطرفين العامتين دون ملاحظة أن $M_{BA}=0$ عند المفصل."
+     },
+     "right": {
+      "en": "Either use $M_{BA}=0$ as one more equation, or use the modified form with $\\frac{3EI}{L}$ for the near end.",
+      "ar": "إما أن تستعمل $M_{BA}=0$ كمعادلة إضافية، أو تستعمل الصيغة المعدلة بالصلابة $\\frac{3EI}{L}$ للطرف القريب."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Moment distribution, stiffness matrix idea and approximate analysis",
+    "ar": "توزيع العزوم وفكرة مصفوفة الجساءة والتحليل التقريبي"
+   },
+   "idea": [
+    {
+     "en": "Imagine several water tanks connected at a joint, each with a pipe of different width. If you suddenly add water at the joint, it flows into the pipes in proportion to their widths, and a part of what enters a pipe reaches the far end. Moment distribution works like this: lock all joints, compute the fixed-end moments, then release one joint at a time. The unbalanced moment at the joint is shared among the members in proportion to their stiffness, and half of each share travels to the far end (carry-over). Repeat until the numbers become small.",
+     "ar": "تخيل عدة خزانات ماء متصلة عند عقدة، لكل منها أنبوب بعرض مختلف. إذا أضفت ماء فجأة عند العقدة جرى في الأنابيب بنسبة عرضها، ووصل جزء مما يدخل الأنبوب إلى طرفه البعيد. توزيع العزوم (moment distribution) يعمل هكذا: اقفل كل العقد واحسب عزوم الطرفين المثبتين، ثم حرر عقدة واحدة في كل مرة. فيتوزع العزم غير المتزن عند العقدة بين العناصر بنسبة صلابتها، وينتقل نصف كل حصة إلى الطرف البعيد (الانتقال، carry-over). وكرر حتى تصبح الأرقام صغيرة."
+    },
+    {
+     "en": "The method is the slope-deflection method solved by repeated corrections instead of by simultaneous equations. The tank picture stops being accurate in one thing: moments are not conserved at the far end, they only 'carry over' a half, and the joint is allowed to rotate until the moments balance.",
+     "ar": "هذه الطريقة هي طريقة الميل والانحراف لكن محلولة بتصحيحات متكررة بدل المعادلات الآنية. وتتوقف صورة الخزانات عن الدقة في أمر: العزوم لا تُحفظ عند الطرف البعيد بل 'ينتقل' منها النصف فقط، وتُترك العقدة تدور حتى تتزن العزوم."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Moment distribution. Stiffness of a member at the joint: $K=\\frac{4EI}{L}$ if the far end is fixed, $K=\\frac{3EI}{L}$ if the far end is a pin or roller (then no carry-over to it). Distribution factor $DF=\\frac{K}{\\sum K}$ at the joint (the sum of the DF at a joint is 1; a fixed support has $DF=0$; a free pin end $DF=1$). Carry-over factor $=\\frac12$. Steps: (1) fixed-end moments; (2) DFs; (3) at each joint, the unbalanced moment $=\\sum FEM$; apply the balancing moment $=-$unbalance and distribute it by DF; (4) carry over half of each distributed moment to the far end; (5) repeat until the carry-over is negligible; (6) add all columns. Same sign convention as slope-deflection (clockwise positive); to read the result as a beam diagram, sagging $M$ at the left end of a member is $M_{AB}$ and at the right end is $-M_{BA}$. For a pin or roller at an end of the beam, use the modified FEM: $FEM_{near}-\\frac12FEM_{far}$ and the stiffness $\\frac{3EI}{L}$, and then no iteration is needed for that end.",
+     "ar": "توزيع العزوم. صلابة العنصر عند العقدة: $K=\\frac{4EI}{L}$ إذا كان الطرف البعيد مثبتا و $K=\\frac{3EI}{L}$ إذا كان الطرف البعيد مفصلا أو متحركا (وعندها لا ينتقل شيء إليه). معامل التوزيع $DF=\\frac{K}{\\sum K}$ عند العقدة (مجموع معاملات التوزيع عند عقدة يساوي 1؛ والركيزة المثبتة $DF=0$؛ والطرف المفصلي الحر $DF=1$). ومعامل الانتقال $=\\frac12$. الخطوات: (1) عزوم الطرفين المثبتين؛ (2) معاملات التوزيع؛ (3) عند كل عقدة العزم غير المتزن $=\\sum FEM$؛ ضع عزم الاتزان $=-$غير المتزن ووزعه بنسب DF؛ (4) انقل نصف كل عزم موزع إلى الطرف البعيد؛ (5) كرر حتى يصبح الانتقال مهملا؛ (6) اجمع الأعمدة. واصطلاح الإشارة هو نفسه في الميل والانحراف (موجب مع عقارب الساعة)؛ ولقراءة النتيجة كمخطط جسر: العزم الموجب (المقعّر للأعلى) عند الطرف الأيسر للعنصر هو $M_{AB}$ وعند الطرف الأيمن هو $-M_{BA}$. وللمفصل أو المتحرك في طرف الجسر استعمل FEM المعدل: $FEM_{near}-\\frac12FEM_{far}$ وصلابة $\\frac{3EI}{L}$ فلا يحتاج ذلك الطرف إلى تكرار."
+    },
+    {
+     "en": "Stiffness matrix idea. For a beam element with end rotations only, the end moments are $\\begin{bmatrix}M_A\\\\M_B\\end{bmatrix}=\\frac{EI}{L}\\begin{bmatrix}4&2\\\\2&4\\end{bmatrix}\\begin{bmatrix}\\theta_A\\\\\\theta_B\\end{bmatrix}$. A computer builds such element matrices for every member, adds them into a global matrix $[K]$ at the joints, applies the loads $\\{F\\}$ and solves $[K]\\{D\\}=\\{F\\}$ for the joint displacements $\\{D\\}$. Slope-deflection is the hand version with a few unknowns. Approximate analysis: to make an indeterminate structure determinate on paper, add assumptions: portal method (for a frame with lateral load) assumes an inflection point (zero moment) at the middle of every column and every beam, and that an exterior column takes half the shear of an interior one; for a braced truss panel with two diagonals, assume the compression diagonal buckles and the tension diagonal carries all the panel shear (or each carries half). It is used for preliminary sizes and to check computer results.",
+     "ar": "فكرة مصفوفة الجساءة (stiffness matrix). لعنصر جسر بدورانات طرفية فقط تكون العزوم الطرفية $\\begin{bmatrix}M_A\\\\M_B\\end{bmatrix}=\\frac{EI}{L}\\begin{bmatrix}4&2\\\\2&4\\end{bmatrix}\\begin{bmatrix}\\theta_A\\\\\\theta_B\\end{bmatrix}$. يبني الحاسوب مصفوفات كهذه لكل عنصر ويجمعها في مصفوفة عامة $[K]$ عند العقد، ويطبق الأحمال $\\{F\\}$ ويحل $[K]\\{D\\}=\\{F\\}$ لإيجاد إزاحات العقد $\\{D\\}$. وطريقة الميل والانحراف هي النسخة اليدوية بمجاهيل قليلة. والتحليل التقريبي (approximate analysis): لجعل منشأ غير محدد محددا على الورق نضيف افتراضات: طريقة البوابة (portal method) لإطار بحمل جانبي تفترض نقطة انقلاب (عزم صفر) في منتصف كل عمود وكل جسر، وأن العمود الخارجي يأخذ نصف قص العمود الداخلي؛ ولوحة جمالون متقاطعة القطريين نفترض أن القطري المضغوط يتحدب وأن القطري المشدود يحمل كل قص اللوحة (أو يحمل كل منهما نصفه). ويُستعمل للأبعاد الأولية وللتحقق من نتائج الحاسوب."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can analyse a continuous beam by repeated balancing, see how the matrix method generalises it, and get a quick estimate of frame forces before a computer run.",
+     "ar": "تستطيع تحليل جسر مستمر بالموازنة المتكررة، وفهم كيف تعمّمه طريقة المصفوفات، والحصول على تقدير سريع لقوى الإطار قبل استعمال الحاسوب."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Continuous beam ABC, constant $EI$, with both A and C fixed and B a roller. AB: $6\\,\\text{m}$, uniform load $10\\,\\text{kN/m}$. BC: $6\\,\\text{m}$, $36\\,\\text{kN}$ at the middle. Use moment distribution.",
+      "ar": "جسر مستمر ABC وثابت $EI$ مع تثبيت A و C وB متحرك. AB: طوله $6\\,\\text{m}$ بحمل منتظم $10\\,\\text{kN/m}$. BC: طوله $6\\,\\text{m}$ بحمل $36\\,\\text{kN}$ في المنتصف. استعمل توزيع العزوم."
+     },
+     "steps": [
+      {
+       "en": "FEM: $M_{AB}=-30$, $M_{BA}=+30$, $M_{BC}=-27$, $M_{CB}=+27$ ($\\,\\text{kN·m}$).",
+       "ar": "FEM: $M_{AB}=-30$ و $M_{BA}=+30$ و $M_{BC}=-27$ و $M_{CB}=+27$ ($\\,\\text{kN·m}$)."
+      },
+      {
+       "en": "At B: $K_{BA}=K_{BC}=\\frac{4EI}{6}$, so $DF_{BA}=DF_{BC}=0.5$. Unbalance at B $=30-27=+3$.",
+       "ar": "عند B: $K_{BA}=K_{BC}=\\frac{4EI}{6}$ فيكون $DF_{BA}=DF_{BC}=0.5$. غير المتزن عند B $=30-27=+3$."
+      },
+      {
+       "en": "Balancing moment $=-3$: $BA$ gets $-1.5$, $BC$ gets $-1.5$. Carry over half to the far ends: $AB$: $-0.75$, $CB$: $-0.75$. A and C are fixed, so nothing returns; one cycle is enough.",
+       "ar": "عزم الاتزان $=-3$: يأخذ BA القيمة $-1.5$ ويأخذ BC القيمة $-1.5$. وينتقل النصف إلى الطرفين البعيدين: AB: $-0.75$ و CB: $-0.75$. A و C مثبتان فلا يعود شيء، ودورة واحدة تكفي."
+      },
+      {
+       "en": "Totals: $M_{AB}=-30.75$, $M_{BA}=30+(-1.5)=28.5$, $M_{BC}=-27-1.5=-28.5$, $M_{CB}=27-0.75=26.25$. Check: at B, $28.5-28.5=0$. Correct.",
+       "ar": "المجاميع: $M_{AB}=-30.75$ و $M_{BA}=30+(-1.5)=28.5$ و $M_{BC}=-27-1.5=-28.5$ و $M_{CB}=27-0.75=26.25$. تحقق: عند B يكون $28.5-28.5=0$. صحيح."
+      }
+     ],
+     "ans": {
+      "en": "$M_{AB}=-30.75$, $M_{BA}=+28.5$, $M_{BC}=-28.5$, $M_{CB}=+26.25\\,\\text{kN·m}$ (clockwise positive).",
+      "ar": "$M_{AB}=-30.75$ و $M_{BA}=+28.5$ و $M_{BC}=-28.5$ و $M_{CB}=+26.25\\,\\text{kN·m}$ (الموجب مع عقارب الساعة)."
+     }
+    },
+    {
+     "q": {
+      "en": "A two-span continuous beam ABC has spans of $6\\,\\text{m}$ each, constant $EI$, a pin at A and a fixed end at C. AB has $10\\,\\text{kN/m}$; BC has $8\\,\\text{kN/m}$. Use moment distribution with the modified stiffness at A.",
+      "ar": "جسر مستمر ABC بحرين طول كل منهما $6\\,\\text{m}$ وثابت $EI$ والطرف A مفصلي والطرف C مثبت. AB يحمل $10\\,\\text{kN/m}$ و BC يحمل $8\\,\\text{kN/m}$. استعمل توزيع العزوم مع الصلابة المعدلة عند A."
+     },
+     "steps": [
+      {
+       "en": "FEM: $AB$: $\\mp30$; $BC$: $\\mp24$ ($\\frac{8(36)}{12}=24$). A is a pin: modified $FEM_{BA}=30-\\frac12(-30)=45$, and $M_{AB}=0$ at the end.",
+       "ar": "FEM: للعنصر AB: $\\mp30$؛ وللعنصر BC: $\\mp24$ ($\\frac{8(36)}{12}=24$). A مفصلي: $FEM_{BA}$ المعدل $=30-\\frac12(-30)=45$ و $M_{AB}=0$ في النهاية."
+      },
+      {
+       "en": "$K_{BA}=\\frac{3EI}{6}=0.5EI$, $K_{BC}=\\frac{4EI}{6}=0.667EI$, so $DF_{BA}=\\frac37$, $DF_{BC}=\\frac47$.",
+       "ar": "$K_{BA}=\\frac{3EI}{6}=0.5EI$ و $K_{BC}=\\frac{4EI}{6}=0.667EI$ فيكون $DF_{BA}=\\frac37$ و $DF_{BC}=\\frac47$."
+      },
+      {
+       "en": "Unbalance at B $=45-24=21$; balancing $=-21$: $BA$: $-9$, $BC$: $-12$. Carry over to C: $-6$ (none to A, it is a pin).",
+       "ar": "غير المتزن عند B $=45-24=21$؛ عزم الاتزان $=-21$: يأخذ BA القيمة $-9$ و BC القيمة $-12$. ينتقل إلى C القيمة $-6$ (ولا ينتقل شيء إلى A لأنه مفصلي)."
+      },
+      {
+       "en": "$M_{BA}=45-9=36$, $M_{BC}=-24-12=-36$, $M_{CB}=24-6=18\\,\\text{kN·m}$, $M_{AB}=0$. Check: at B the sum is $36-36=0$.",
+       "ar": "$M_{BA}=45-9=36$ و $M_{BC}=-24-12=-36$ و $M_{CB}=24-6=18\\,\\text{kN·m}$ و $M_{AB}=0$. تحقق: عند B المجموع $36-36=0$."
+      }
+     ],
+     "ans": {
+      "en": "$M_{AB}=0$, $M_{BA}=36$, $M_{BC}=-36$, $M_{CB}=18\\,\\text{kN·m}$ (clockwise positive).",
+      "ar": "$M_{AB}=0$ و $M_{BA}=36$ و $M_{BC}=-36$ و $M_{CB}=18\\,\\text{kN·m}$ (الموجب مع عقارب الساعة)."
+     }
+    },
+    {
+     "q": {
+      "en": "Approximate analysis by the portal method: a one-bay frame with fixed bases, columns $4\\,\\text{m}$ high, beam span $6\\,\\text{m}$, and a horizontal load $24\\,\\text{kN}$ at the beam level. Estimate the column shears and moments and the column axial forces.",
+      "ar": "تحليل تقريبي بطريقة البوابة: إطار بحر واحد قاعدتاه مثبتتان، ارتفاع العمودين $4\\,\\text{m}$ وحر الجسر $6\\,\\text{m}$، وحمل أفقي $24\\,\\text{kN}$ عند مستوى الجسر. قدّر قص وعزوم العمودين والقوى المحورية فيهما."
+     },
+     "steps": [
+      {
+       "en": "Assumption: inflection points at mid-height of each column and at midspan of the beam. Exterior columns share the shear equally: each column shear $=\\frac{24}{2}=12\\,\\text{kN}$.",
+       "ar": "الافتراض: نقاط انقلاب في منتصف ارتفاع كل عمود وفي منتصف الجسر. يتقاسم العمودان الخارجيان القص بالتساوي: قص كل عمود $=\\frac{24}{2}=12\\,\\text{kN}$."
+      },
+      {
+       "en": "Column moment at the top and at the base $=12\\times\\frac{4}{2}=24\\,\\text{kN·m}$.",
+       "ar": "عزم العمود عند القمة وعند القاعدة $=12\\times\\frac{4}{2}=24\\,\\text{kN·m}$."
+      },
+      {
+       "en": "Joint equilibrium: the beam end moment equals the column top moment $=24\\,\\text{kN·m}$.",
+       "ar": "اتزان العقدة: عزم نهاية الجسر يساوي عزم قمة العمود $=24\\,\\text{kN·m}$."
+      },
+      {
+       "en": "Axial forces: take moments about the lower inflection point of one column for the free body above the inflection points: $24\\times2=N\\times6$, so $N=8\\,\\text{kN}$ (tension in the windward column, compression in the other).",
+       "ar": "القوى المحورية: خذ العزوم حول نقطة الانقلاب السفلية لأحد العمودين للجسم الحر فوق نقاط الانقلاب: $24\\times2=N\\times6$ فيكون $N=8\\,\\text{kN}$ (شد في العمود المواجه للحمل وضغط في الآخر)."
+      }
+     ],
+     "ans": {
+      "en": "Column shear $12\\,\\text{kN}$, column moments $24\\,\\text{kN·m}$, beam end moments $24\\,\\text{kN·m}$, column axial $\\pm8\\,\\text{kN}$ (the assumptions give a quick estimate, not the exact answer).",
+      "ar": "قص العمود $12\\,\\text{kN}$ وعزوم العمودين $24\\,\\text{kN·m}$ وعزما نهايتي الجسر $24\\,\\text{kN·m}$ والقوة المحورية في العمودين $\\pm8\\,\\text{kN}$ (الافتراضات تعطي تقديرا سريعا لا الجواب الدقيق)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Distributing the unbalanced moment with the same sign instead of the opposite sign.",
+      "ar": "توزيع العزم غير المتزن بالإشارة نفسها بدل الإشارة المعاكسة."
+     },
+     "cause": {
+      "en": "The balancing moment is not the unbalance; it is its negative.",
+      "ar": "عزم الاتزان ليس هو غير المتزن بل نقيضه."
+     },
+     "right": {
+      "en": "Balancing moment $=-\\sum M$ at the joint. After distribution the member-end moments at the joint add to zero.",
+      "ar": "عزم الاتزان $=-\\sum M$ عند العقدة. وبعد التوزيع يصبح مجموع العزوم الطرفية عند العقدة صفرا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $\\frac{4EI}{L}$ for a member whose far end is a pin and also carrying over to the pin.",
+      "ar": "استعمال $\\frac{4EI}{L}$ لعنصر طرفه البعيد مفصلي مع الانتقال إلى المفصل."
+     },
+     "cause": {
+      "en": "Treating all members the same.",
+      "ar": "معاملة كل العناصر بالطريقة نفسها."
+     },
+     "right": {
+      "en": "For a pin or roller far end use $\\frac{3EI}{L}$ and no carry-over (the pin end has zero moment). Check that the DFs at each joint add to 1.",
+      "ar": "للطرف البعيد المفصلي أو المتحرك استعمل $\\frac{3EI}{L}$ ولا انتقال (عزم الطرف المفصلي صفر). وتأكد أن معاملات التوزيع عند كل عقدة مجموعها 1."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The approximate (portal) answer is exact.",
+      "ar": "جواب الطريقة التقريبية (البوابة) دقيق."
+     },
+     "cause": {
+      "en": "The method gives definite numbers, so they look exact.",
+      "ar": "الطريقة تعطي أرقاما محددة فتبدو دقيقة."
+     },
+     "right": {
+      "en": "It rests on assumptions about inflection points. Use it for a first estimate and to check a computer model, then confirm with a proper method when accuracy matters.",
+      "ar": "إنها تقوم على افتراضات عن نقاط الانقلاب. استعملها لتقدير أولي وللتحقق من نموذج حاسوبي، ثم أكد بطريقة دقيقة عندما تكون الدقة مهمة."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "A one-way slab is $120\\,\\text{mm}$ thick concrete ($24\\,\\text{kN/m}^3$), finishes $1.2\\,\\text{kPa}$, live load $3.0\\,\\text{kPa}$. Beams are spaced $2.5\\,\\text{m}$ apart. Find the dead, live and total line loads on a beam.",
+    "ar": "بلاطة باتجاه واحد سماكتها $120\\,\\text{mm}$ خرسانة ($24\\,\\text{kN/m}^3$) والتشطيبات $1.2\\,\\text{kPa}$ والحمل الحي $3.0\\,\\text{kPa}$. المسافة بين الجسور $2.5\\,\\text{m}$. أوجد الأحمال الخطية الميتة والحية والكلية على الجسر."
+   },
+   "ans": {
+    "en": "$w_D=10.2\\,\\text{kN/m}$, $w_L=7.5\\,\\text{kN/m}$, total $17.7\\,\\text{kN/m}$.",
+    "ar": "$w_D=10.2\\,\\text{kN/m}$ و $w_L=7.5\\,\\text{kN/m}$ والكلي $17.7\\,\\text{kN/m}$."
+   },
+   "sol": [
+    {
+     "en": "Slab weight $=0.12\\times24=2.88\\,\\text{kPa}$; dead pressure $=2.88+1.2=4.08\\,\\text{kPa}$.",
+     "ar": "وزن البلاطة $=0.12\\times24=2.88\\,\\text{kPa}$؛ الضغط الميت $=2.88+1.2=4.08\\,\\text{kPa}$."
+    },
+    {
+     "en": "Multiply by the tributary width: $w_D=4.08\\times2.5=10.2\\,\\text{kN/m}$; $w_L=3.0\\times2.5=7.5\\,\\text{kN/m}$.",
+     "ar": "اضرب في العرض الرافد: $w_D=4.08\\times2.5=10.2\\,\\text{kN/m}$ و $w_L=3.0\\times2.5=7.5\\,\\text{kN/m}$."
+    },
+    {
+     "en": "Total (no factors) $=10.2+7.5=17.7\\,\\text{kN/m}$.",
+     "ar": "الكلي (بلا معاملات) $=10.2+7.5=17.7\\,\\text{kN/m}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "Find the degree of indeterminacy of (a) a beam fixed at A with rollers at B and C (two spans); (b) a truss with 8 joints, 14 members and 3 reaction components.",
+    "ar": "أوجد درجة عدم التحديد لـ (أ) جسر مثبت عند A مع متحركين عند B و C (حران)؛ (ب) جمالون ذي 8 عقد و 14 عنصرا و 3 مركبات ردود أفعال."
+   },
+   "ans": {
+    "en": "(a) 2; (b) 1.",
+    "ar": "(أ) 2؛ (ب) 1."
+   },
+   "sol": [
+    {
+     "en": "(a) $r=3+1+1=5$; one rigid beam body, $i=r-3=2$ (check with $m=2$, $j=3$: $3(2)+5-9=2$).",
+     "ar": "(أ) $r=3+1+1=5$؛ $i=r-3=2$ (تحقق بـ $m=2$ و $j=3$: $3(2)+5-9=2$)."
+    },
+    {
+     "en": "(b) $i=m+r-2j=14+3-16=1$: one degree indeterminate (internally, if the supports are the usual pin and roller).",
+     "ar": "(ب) $i=m+r-2j=14+3-16=1$: غير محدد بدرجة واحدة (داخليا إذا كان المسندان مفصلي ومتحرك)."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "A simply supported beam of span $6\\,\\text{m}$ carries a $18\\,\\text{kN}$ point load at $2\\,\\text{m}$ from A. Find the reactions and the maximum bending moment.",
+    "ar": "جسر بسيط حره $6\\,\\text{m}$ يحمل حملا مركزا $18\\,\\text{kN}$ على بعد $2\\,\\text{m}$ من A. أوجد ردود الأفعال وأكبر عزم انحناء."
+   },
+   "ans": {
+    "en": "$R_A=12\\,\\text{kN}$, $R_B=6\\,\\text{kN}$, $M_{max}=24\\,\\text{kN·m}$ under the load.",
+    "ar": "$R_A=12\\,\\text{kN}$ و $R_B=6\\,\\text{kN}$ و $M_{max}=24\\,\\text{kN·m}$ تحت الحمل."
+   },
+   "sol": [
+    {
+     "en": "Moments about B: $R_A(6)=18(4)$, so $R_A=12\\,\\text{kN}$; $R_B=18-12=6\\,\\text{kN}$.",
+     "ar": "العزوم حول B: $R_A(6)=18(4)$ فيكون $R_A=12\\,\\text{kN}$ و $R_B=18-12=6\\,\\text{kN}$."
+    },
+    {
+     "en": "Shear: $+12$ for $0<x<2$, then $12-18=-6$. It changes sign at the load.",
+     "ar": "القص: $+12$ للمنطقة $0<x<2$ ثم $12-18=-6$. وتتغير الإشارة عند الحمل."
+    },
+    {
+     "en": "$M_{max}=12(2)=24\\,\\text{kN·m}$ (check from B: $6\\times4=24$).",
+     "ar": "$M_{max}=12(2)=24\\,\\text{kN·m}$ (تحقق من B: $6\\times4=24$)."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "In the king-post truss (A pin at $(0,0)$, C roller at $(8,0)$, B at $(4,0)$, D at $(4,3)$; bars AB, BC, AD, DC, BD) only a $48\\,\\text{kN}$ load acts down at B. Find all bar forces.",
+    "ar": "في جمالون العمود الملك (A مفصلي عند $(0,0)$ وC متحرك عند $(8,0)$ وB عند $(4,0)$ وD عند $(4,3)$؛ القضبان AB وBC وAD وDC وBD) يؤثر حمل واحد $48\\,\\text{kN}$ للأسفل عند B فقط. أوجد قوى القضبان كلها."
+   },
+   "ans": {
+    "en": "$F_{AB}=F_{BC}=+32\\,\\text{kN}$, $F_{AD}=F_{DC}=-40\\,\\text{kN}$, $F_{BD}=+48\\,\\text{kN}$.",
+    "ar": "$F_{AB}=F_{BC}=+32\\,\\text{kN}$ و $F_{AD}=F_{DC}=-40\\,\\text{kN}$ و $F_{BD}=+48\\,\\text{kN}$."
+   },
+   "sol": [
+    {
+     "en": "$R_A=R_C=24\\,\\text{kN}$. Joint B has AB and BC collinear: vertically $F_{BD}=48$ (tension).",
+     "ar": "$R_A=R_C=24\\,\\text{kN}$. العقدة B فيها AB و BC على استقامة واحدة: رأسيا $F_{BD}=48$ (شد)."
+    },
+    {
+     "en": "Joint A: $24+0.6F_{AD}=0$ gives $F_{AD}=-40$ (compression); $F_{AB}+0.8(-40)=0$ gives $F_{AB}=+32$.",
+     "ar": "العقدة A: $24+0.6F_{AD}=0$ تعطي $F_{AD}=-40$ (ضغط)؛ و $F_{AB}+0.8(-40)=0$ تعطي $F_{AB}=+32$."
+    },
+    {
+     "en": "Check joint D (no load): vertical push from AD and DC $=2(0.6)(40)=48$ balances the pull of BD $=48$. Correct.",
+     "ar": "تحقق العقدة D (بلا حمل): دفع AD و DC الرأسي $=2(0.6)(40)=48$ يوازن شد BD $=48$. صحيح."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 5,
+   "q": {
+    "en": "A cable spans $60\\,\\text{m}$ between supports at the same level, with sag $6\\,\\text{m}$, and carries $1.5\\,\\text{kN/m}$ (per horizontal metre). Find $H$, $V$ at each support and $T_{max}$.",
+    "ar": "كابل حره $60\\,\\text{m}$ بين مسندين في مستوى واحد وسهمه $6\\,\\text{m}$ ويحمل $1.5\\,\\text{kN/m}$ (لكل متر أفقي). أوجد $H$ و $V$ عند كل مسند و $T_{max}$."
+   },
+   "ans": {
+    "en": "$H=112.5\\,\\text{kN}$, $V=45\\,\\text{kN}$, $T_{max}=121.2\\,\\text{kN}$.",
+    "ar": "$H=112.5\\,\\text{kN}$ و $V=45\\,\\text{kN}$ و $T_{max}=121.2\\,\\text{kN}$."
+   },
+   "sol": [
+    {
+     "en": "$H=\\frac{wL^2}{8h}=\\frac{1.5(3600)}{48}=112.5\\,\\text{kN}$.",
+     "ar": "النتيجة: $H=\\frac{wL^2}{8h}=\\frac{1.5(3600)}{48}=112.5\\,\\text{kN}$."
+    },
+    {
+     "en": "$V=\\frac{wL}{2}=\\frac{1.5(60)}{2}=45\\,\\text{kN}$.",
+     "ar": "النتيجة: $V=\\frac{wL}{2}=\\frac{1.5(60)}{2}=45\\,\\text{kN}$."
+    },
+    {
+     "en": "$T_{max}=\\sqrt{112.5^2+45^2}=121.2\\,\\text{kN}$ at the supports.",
+     "ar": "$T_{max}=\\sqrt{112.5^2+45^2}=121.2\\,\\text{kN}$ عند المسندين."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 7,
+   "q": {
+    "en": "A cantilever of length $2\\,\\text{m}$ carries a $15\\,\\text{kN}$ tip load; $EI=1.2\\times10^4\\,\\text{kN·m}^2$. Find the tip deflection and tip slope.",
+    "ar": "كابولي طوله $2\\,\\text{m}$ يحمل حملا طرفيا $15\\,\\text{kN}$ و $EI=1.2\\times10^4\\,\\text{kN·m}^2$. أوجد انحراف وميل الطرف الحر."
+   },
+   "ans": {
+    "en": "$\\delta=3.33\\,\\text{mm}$ downward, $\\theta=2.5\\times10^{-3}\\,\\text{rad}$.",
+    "ar": "$\\delta=3.33\\,\\text{mm}$ للأسفل و $\\theta=2.5\\times10^{-3}\\,\\text{rad}$."
+   },
+   "sol": [
+    {
+     "en": "$\\delta=\\frac{PL^3}{3EI}=\\frac{15(8)}{3(1.2\\times10^4)}=3.33\\times10^{-3}\\,\\text{m}$.",
+     "ar": "النتيجة: $\\delta=\\frac{PL^3}{3EI}=\\frac{15(8)}{3(1.2\\times10^4)}=3.33\\times10^{-3}\\,\\text{m}$."
+    },
+    {
+     "en": "$\\theta=\\frac{PL^2}{2EI}=\\frac{15(4)}{2(1.2\\times10^4)}=2.5\\times10^{-3}\\,\\text{rad}$.",
+     "ar": "النتيجة: $\\theta=\\frac{PL^2}{2EI}=\\frac{15(4)}{2(1.2\\times10^4)}=2.5\\times10^{-3}\\,\\text{rad}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "A portal frame has columns $3\\,\\text{m}$ high and beam span $5\\,\\text{m}$. A is a pin, D is a roller. A horizontal load $10\\,\\text{kN}$ acts to the right at B (top of the left column) and a uniform load $8\\,\\text{kN/m}$ acts on the beam. Find the reactions, $M_B$ and the maximum beam moment.",
+    "ar": "إطار بوابة ارتفاع عموديه $3\\,\\text{m}$ وحر الجسر $5\\,\\text{m}$. A مفصلي و D متحرك. حمل أفقي $10\\,\\text{kN}$ نحو اليمين عند B (قمة العمود الأيسر) وحمل منتظم $8\\,\\text{kN/m}$ على الجسر. أوجد ردود الأفعال و $M_B$ وأكبر عزم في الجسر."
+   },
+   "ans": {
+    "en": "$H_A=10\\,\\text{kN}$ (left), $V_A=14\\,\\text{kN}$, $V_D=26\\,\\text{kN}$, $M_B=30\\,\\text{kN·m}$, $M_{max}=42.25\\,\\text{kN·m}$ at $1.75\\,\\text{m}$ from B.",
+    "ar": "$H_A=10\\,\\text{kN}$ (يسارا) و $V_A=14\\,\\text{kN}$ و $V_D=26\\,\\text{kN}$ و $M_B=30\\,\\text{kN·m}$ و $M_{max}=42.25\\,\\text{kN·m}$ على بعد $1.75\\,\\text{m}$ من B."
+   },
+   "sol": [
+    {
+     "en": "Moments about A: $V_D(5)=10(3)+8(5)(2.5)=130$, so $V_D=26\\,\\text{kN}$; $V_A=40-26=14\\,\\text{kN}$; $H_A=10\\,\\text{kN}$.",
+     "ar": "العزوم حول A: $V_D(5)=10(3)+8(5)(2.5)=130$ فيكون $V_D=26\\,\\text{kN}$ و $V_A=40-26=14\\,\\text{kN}$ و $H_A=10\\,\\text{kN}$."
+    },
+    {
+     "en": "Column AB: $M=10y$, so $M_B=30\\,\\text{kN·m}$ (tension inside).",
+     "ar": "العمود AB: $M=10y$ فيكون $M_B=30\\,\\text{kN·m}$ (الشد داخلي)."
+    },
+    {
+     "en": "Beam from B: $M=30+14x-4x^2$; $V=14-8x=0$ at $x=1.75$, $M_{max}=30+24.5-12.25=42.25\\,\\text{kN·m}$; check $M(5)=30+70-100=0$.",
+     "ar": "الجسر من B: $M=30+14x-4x^2$؛ $V=14-8x=0$ عند $x=1.75$ و $M_{max}=30+24.5-12.25=42.25\\,\\text{kN·m}$؛ تحقق $M(5)=30+70-100=0$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "A simply supported beam has span $8\\,\\text{m}$. For section C at $3\\,\\text{m}$ from A, find the maximum $M_C$ due to a moving uniform live load $6\\,\\text{kN/m}$ (any length, any position) and a $40\\,\\text{kN}$ point load.",
+    "ar": "جسر بسيط حره $8\\,\\text{m}$. للمقطع C على بعد $3\\,\\text{m}$ من A أوجد أكبر $M_C$ بسبب حمل حي منتظم متحرك $6\\,\\text{kN/m}$ (بأي طول وأي موضع) وحمل مركز $40\\,\\text{kN}$."
+   },
+   "ans": {
+    "en": "$M_{C,max}=45+75=120\\,\\text{kN·m}$.",
+    "ar": "النتيجة: $M_{C,max}=45+75=120\\,\\text{kN·m}$."
+   },
+   "sol": [
+    {
+     "en": "Influence line of $M_C$: triangle with peak $\\frac{ab}{L}=\\frac{3(5)}{8}=1.875\\,\\text{m}$ at C, all positive.",
+     "ar": "خط تأثير $M_C$: مثلث قمته $\\frac{ab}{L}=\\frac{3(5)}{8}=1.875\\,\\text{m}$ عند C وكله موجب."
+    },
+    {
+     "en": "Maximum from the uniform load: cover the whole span: $6\\times\\frac12(8)(1.875)=45\\,\\text{kN·m}$.",
+     "ar": "الأكبر من الحمل المنتظم: غطّ الحر كله: $6\\times\\frac12(8)(1.875)=45\\,\\text{kN·m}$."
+    },
+    {
+     "en": "Point load at C: $40\\times1.875=75\\,\\text{kN·m}$. Total $120\\,\\text{kN·m}$.",
+     "ar": "الحمل المركز عند C: $40\\times1.875=75\\,\\text{kN·m}$. المجموع $120\\,\\text{kN·m}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "For the king-post truss of practice 4 (only $48\\,\\text{kN}$ at B), find the vertical deflection of B. All bars have $AE=2\\times10^5\\,\\text{kN}$. (Unit-load forces: AB and BC $+0.6667$, AD and DC $-0.8333$, BD $+1$.)",
+    "ar": "لجمالون العمود الملك في التمرين 4 (حمل $48\\,\\text{kN}$ عند B فقط) أوجد الهبوط الرأسي للعقدة B. كل القضبان $AE=2\\times10^5\\,\\text{kN}$. (قوى حمل الوحدة: AB وBC تساوي $+0.6667$ وAD وDC تساوي $-0.8333$ وBD تساوي $+1$.)"
+   },
+   "ans": {
+    "en": "$\\Delta_B=3.24\\,\\text{mm}$ downward.",
+    "ar": "$\\Delta_B=3.24\\,\\text{mm}$ للأسفل."
+   },
+   "sol": [
+    {
+     "en": "Real forces (from practice 4): AB, BC $+32$ ($L=4$); AD, DC $-40$ ($L=5$); BD $+48$ ($L=3$).",
+     "ar": "القوى الحقيقية (من التمرين 4): AB وBC تساوي $+32$ ($L=4$)؛ AD وDC تساوي $-40$ ($L=5$)؛ BD تساوي $+48$ ($L=3$)."
+    },
+    {
+     "en": "$\\sum nNL$: AB+BC: $2(0.6667)(32)(4)=170.67$; AD+DC: $2(-0.8333)(-40)(5)=333.33$; BD: $1(48)(3)=144$. Sum $=648$.",
+     "ar": "$\\sum nNL$: AB+BC: $2(0.6667)(32)(4)=170.67$؛ AD+DC: $2(-0.8333)(-40)(5)=333.33$؛ BD: $1(48)(3)=144$. المجموع $=648$."
+    },
+    {
+     "en": "$\\Delta_B=\\frac{648}{2\\times10^5}=3.24\\times10^{-3}\\,\\text{m}$.",
+     "ar": "النتيجة: $\\Delta_B=\\frac{648}{2\\times10^5}=3.24\\times10^{-3}\\,\\text{m}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "A propped cantilever AB (fixed at A, roller at B), $L=6\\,\\text{m}$, carries a $40\\,\\text{kN}$ point load at midspan. Use the force method with $R_B$ as redundant. Find $R_B$, $R_A$ and $M_A$.",
+    "ar": "كابولي مسنود AB (مثبت عند A ومتحرك عند B) حره $L=6\\,\\text{m}$ يحمل حملا مركزا $40\\,\\text{kN}$ في المنتصف. استعمل طريقة القوى مع $R_B$ مجهولا زائدا. أوجد $R_B$ و $R_A$ و $M_A$."
+   },
+   "ans": {
+    "en": "$R_B=12.5\\,\\text{kN}$, $R_A=27.5\\,\\text{kN}$, $M_A=45\\,\\text{kN·m}$ (hogging).",
+    "ar": "$R_B=12.5\\,\\text{kN}$ و $R_A=27.5\\,\\text{kN}$ و $M_A=45\\,\\text{kN·m}$ (سالب)."
+   },
+   "sol": [
+    {
+     "en": "Primary structure: cantilever. Tip deflection from the midspan load: $\\Delta_{B0}=\\frac{5PL^3}{48EI}$.",
+     "ar": "المنشأ الأولي: كابولي. انحراف الطرف من الحمل المنتصفي: $\\Delta_{B0}=\\frac{5PL^3}{48EI}$."
+    },
+    {
+     "en": "Unit force: $f_{BB}=\\frac{L^3}{3EI}$. Compatibility: $\\frac{5PL^3}{48EI}=R_B\\frac{L^3}{3EI}$, so $R_B=\\frac{5P}{16}=12.5\\,\\text{kN}$.",
+     "ar": "قوة الوحدة: $f_{BB}=\\frac{L^3}{3EI}$. التوافق: $\\frac{5PL^3}{48EI}=R_B\\frac{L^3}{3EI}$ فيكون $R_B=\\frac{5P}{16}=12.5\\,\\text{kN}$."
+    },
+    {
+     "en": "$R_A=40-12.5=27.5\\,\\text{kN}$; $M_A=\\frac{PL}{2}-R_BL=120-75=45\\,\\text{kN·m}$ ($=\\frac{3PL}{16}$).",
+     "ar": "$R_A=40-12.5=27.5\\,\\text{kN}$؛ $M_A=\\frac{PL}{2}-R_BL=120-75=45\\,\\text{kN·m}$ ($=\\frac{3PL}{16}$)."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "Use the slope-deflection method on beam AB, fixed at A, roller at B, $L=6\\,\\text{m}$, uniform load $12\\,\\text{kN/m}$. Find $\\theta_B$ (in terms of $EI$) and $M_{AB}$.",
+    "ar": "استعمل طريقة الميل والانحراف على الجسر AB المثبت عند A والمتحرك عند B وحره $L=6\\,\\text{m}$ وحمله المنتظم $12\\,\\text{kN/m}$. أوجد $\\theta_B$ (بدلالة $EI$) و $M_{AB}$."
+   },
+   "ans": {
+    "en": "$\\theta_B=-\\frac{54}{EI}$ (anticlockwise), $M_{AB}=-54\\,\\text{kN·m}$.",
+    "ar": "$\\theta_B=-\\frac{54}{EI}$ (عكس عقارب الساعة) و $M_{AB}=-54\\,\\text{kN·m}$."
+   },
+   "sol": [
+    {
+     "en": "$FEM_{AB}=-\\frac{12(36)}{12}=-36$, $FEM_{BA}=+36$; $\\theta_A=0$.",
+     "ar": "$FEM_{AB}=-\\frac{12(36)}{12}=-36$ و $FEM_{BA}=+36$؛ و $\\theta_A=0$."
+    },
+    {
+     "en": "$M_{BA}=\\frac{2EI}{6}(2\\theta_B)+36=0$ (roller end), so $\\frac{2EI}{3}\\theta_B=-36$ and $\\theta_B=-\\frac{54}{EI}$.",
+     "ar": "$M_{BA}=\\frac{2EI}{6}(2\\theta_B)+36=0$ (طرف متحرك) فيكون $\\frac{2EI}{3}\\theta_B=-36$ و $\\theta_B=-\\frac{54}{EI}$."
+    },
+    {
+     "en": "$M_{AB}=\\frac{2EI}{6}\\theta_B-36=\\frac{EI}{3}\\left(-\\frac{54}{EI}\\right)-36=-18-36=-54\\,\\text{kN·m}$. This equals $\\frac{wL^2}{8}$, as in the force method.",
+     "ar": "$M_{AB}=\\frac{2EI}{6}\\theta_B-36=\\frac{EI}{3}\\left(-\\frac{54}{EI}\\right)-36=-18-36=-54\\,\\text{kN·m}$. وهي تساوي $\\frac{wL^2}{8}$ كما في طريقة القوى."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "Beam ABC, constant $EI$, A is a pin, C is fixed. AB: $6\\,\\text{m}$ with $8\\,\\text{kN/m}$; BC: $6\\,\\text{m}$ with a $20\\,\\text{kN}$ point load at midspan. Use moment distribution with the modified stiffness at A. Find $M_{BA}$, $M_{BC}$, $M_{CB}$.",
+    "ar": "جسر ABC وثابت $EI$، A مفصلي و C مثبت. AB: $6\\,\\text{m}$ بحمل $8\\,\\text{kN/m}$؛ BC: $6\\,\\text{m}$ بحمل مركز $20\\,\\text{kN}$ في المنتصف. استعمل توزيع العزوم مع الصلابة المعدلة عند A. أوجد $M_{BA}$ و $M_{BC}$ و $M_{CB}$."
+   },
+   "ans": {
+    "en": "$M_{BA}=+27$, $M_{BC}=-27$, $M_{CB}=+9\\,\\text{kN·m}$ (clockwise positive).",
+    "ar": "$M_{BA}=+27$ و $M_{BC}=-27$ و $M_{CB}=+9\\,\\text{kN·m}$ (الموجب مع عقارب الساعة)."
+   },
+   "sol": [
+    {
+     "en": "FEM: $AB$: $\\mp24$; $BC$: $\\mp15$ ($\\frac{PL}{8}=15$). Modified $FEM_{BA}=24-\\frac12(-24)=36$.",
+     "ar": "FEM: AB: $\\mp24$؛ BC: $\\mp15$ ($\\frac{PL}{8}=15$). $FEM_{BA}$ المعدل $=24-\\frac12(-24)=36$."
+    },
+    {
+     "en": "$DF_{BA}=\\frac{0.5}{0.5+0.667}=\\frac37$, $DF_{BC}=\\frac47$. Unbalance at B $=36-15=21$.",
+     "ar": "$DF_{BA}=\\frac{0.5}{0.5+0.667}=\\frac37$ و $DF_{BC}=\\frac47$. غير المتزن عند B $=36-15=21$."
+    },
+    {
+     "en": "Balancing $-21$: $BA$ gets $-9$, $BC$ gets $-12$; carry over to C: $-6$.",
+     "ar": "عزم الاتزان $-21$: يأخذ BA القيمة $-9$ و BC القيمة $-12$؛ وينتقل إلى C القيمة $-6$."
+    },
+    {
+     "en": "$M_{BA}=36-9=27$, $M_{BC}=-15-12=-27$, $M_{CB}=15-6=9$. Check at B: $27-27=0$.",
+     "ar": "$M_{BA}=36-9=27$ و $M_{BC}=-15-12=-27$ و $M_{CB}=15-6=9$. تحقق عند B: $27-27=0$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 2,
+   "q": {
+    "en": "A beam is pinned at A ($x=0$), has a roller at B ($x=8\\,\\text{m}$) and overhangs to a free end C at $x=11\\,\\text{m}$. Loads: $6\\,\\text{kN/m}$ on AB, a $20\\,\\text{kN}$ point load at $x=4\\,\\text{m}$ and a $30\\,\\text{kN}$ point load at C. Find the reactions, $M_{max}$ in AB, $M_B$ and the point where the moment changes sign between the point load and B.",
+    "ar": "جسر مفصلي عند A ($x=0$) وله متحرك عند B ($x=8\\,\\text{m}$) ويبرز إلى طرف حر C عند $x=11\\,\\text{m}$. الأحمال: $6\\,\\text{kN/m}$ على AB وحمل مركز $20\\,\\text{kN}$ عند $x=4\\,\\text{m}$ وحمل مركز $30\\,\\text{kN}$ عند C. أوجد ردود الأفعال و $M_{max}$ في AB و $M_B$ والنقطة التي يغير عندها العزم إشارته بين الحمل المركز و B."
+   },
+   "ans": {
+    "en": "$R_A=22.75\\,\\text{kN}$, $R_B=75.25\\,\\text{kN}$, $M_{max}=43.13\\,\\text{kN·m}$ at $x=3.79\\,\\text{m}$, $M_B=-90\\,\\text{kN·m}$, sign change at $x=5.64\\,\\text{m}$.",
+    "ar": "$R_A=22.75\\,\\text{kN}$ و $R_B=75.25\\,\\text{kN}$ و $M_{max}=43.13\\,\\text{kN·m}$ عند $x=3.79\\,\\text{m}$ و $M_B=-90\\,\\text{kN·m}$ وتغير الإشارة عند $x=5.64\\,\\text{m}$."
+   },
+   "sol": [
+    {
+     "en": "Moments about A: $R_B(8)=6(8)(4)+20(4)+30(11)=602$, so $R_B=75.25\\,\\text{kN}$; $R_A=48+20+30-75.25=22.75\\,\\text{kN}$.",
+     "ar": "العزوم حول A: $R_B(8)=6(8)(4)+20(4)+30(11)=602$ فيكون $R_B=75.25\\,\\text{kN}$ و $R_A=48+20+30-75.25=22.75\\,\\text{kN}$."
+    },
+    {
+     "en": "Before the point load $V=22.75-6x=0$ at $x=3.79<4$, so $M_{max}=22.75(3.79)-3(3.79)^2=43.13\\,\\text{kN·m}$ (at $x=4$ it is $43.0$).",
+     "ar": "قبل الحمل المركز $V=22.75-6x=0$ عند $x=3.79<4$ فيكون $M_{max}=22.75(3.79)-3(3.79)^2=43.13\\,\\text{kN·m}$ (وعند $x=4$ يساوي $43.0$)."
+    },
+    {
+     "en": "$M_B=-30(3)=-90\\,\\text{kN·m}$ (from the right).",
+     "ar": "$M_B=-30(3)=-90\\,\\text{kN·m}$ (من اليمين)."
+    },
+    {
+     "en": "For $4<x<8$: $M=22.75x-3x^2-20(x-4)=0$ gives $3x^2-2.75x-80=0$, so $x=5.64\\,\\text{m}$.",
+     "ar": "للمنطقة $4<x<8$: $M=22.75x-3x^2-20(x-4)=0$ تعطي $3x^2-2.75x-80=0$ فيكون $x=5.64\\,\\text{m}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "The Pratt truss (L0 $(0,0)$, L1 $(4,0)$, L2 $(8,0)$, L3 $(12,0)$, U1 $(4,3)$, U2 $(8,3)$; L0 pin, L3 roller) carries a single $36\\,\\text{kN}$ load down at L2. Use a section through U1U2, U1L2 and L1L2 to find these three forces.",
+    "ar": "جمالون برات (L0 $(0,0)$ وL1 $(4,0)$ وL2 $(8,0)$ وL3 $(12,0)$ وU1 $(4,3)$ وU2 $(8,3)$؛ L0 مفصلي وL3 متحرك) يحمل حملا واحدا $36\\,\\text{kN}$ للأسفل عند L2. استعمل مقطعا يمر بالقضبان U1U2 وU1L2 وL1L2 لإيجاد هذه القوى الثلاث."
+   },
+   "ans": {
+    "en": "$F_{U1U2}=-32\\,\\text{kN}$, $F_{U1L2}=+20\\,\\text{kN}$, $F_{L1L2}=+16\\,\\text{kN}$.",
+    "ar": "$F_{U1U2}=-32\\,\\text{kN}$ و $F_{U1L2}=+20\\,\\text{kN}$ و $F_{L1L2}=+16\\,\\text{kN}$."
+   },
+   "sol": [
+    {
+     "en": "$R_{L0}=\\frac{36(4)}{12}=12\\,\\text{kN}$ (moments about L3). The left piece carries only this reaction (the load at L2 is on the right of the cut).",
+     "ar": "$R_{L0}=\\frac{36(4)}{12}=12\\,\\text{kN}$ (عزوم حول L3). الجزء الأيسر يحمل هذا الرد فقط (الحمل عند L2 على يمين المقطع)."
+    },
+    {
+     "en": "$\\sum F_y$: $12-0.6F_{U1L2}=0$, so $F_{U1L2}=+20\\,\\text{kN}$ (tension, it pulls the piece down at U1).",
+     "ar": "$\\sum F_y$: $12-0.6F_{U1L2}=0$ فيكون $F_{U1L2}=+20\\,\\text{kN}$ (شد، يشد الجزء للأسفل عند U1)."
+    },
+    {
+     "en": "Moments about L2: $-12(8)-3F_{U1U2}=0$, so $F_{U1U2}=-32\\,\\text{kN}$ (compression).",
+     "ar": "العزوم حول L2: $-12(8)-3F_{U1U2}=0$ فيكون $F_{U1U2}=-32\\,\\text{kN}$ (ضغط)."
+    },
+    {
+     "en": "Moments about U1: $-12(4)+3F_{L1L2}=0$, so $F_{L1L2}=+16\\,\\text{kN}$. Check $\\sum F_x$: $-32+16+0.8(20)=0$.",
+     "ar": "العزوم حول U1: $-12(4)+3F_{L1L2}=0$ فيكون $F_{L1L2}=+16\\,\\text{kN}$. تحقق بـ $\\sum F_x$: $-32+16+0.8(20)=0$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "A three-hinged parabolic arch has span $16\\,\\text{m}$ and rise $4\\,\\text{m}$ at the crown. A uniform load $12\\,\\text{kN/m}$ covers the left half only. Find the reactions and the bending moments at $x=4\\,\\text{m}$ and $x=12\\,\\text{m}$ from the left support. (Arch shape $y=\\frac{x(16-x)}{16}$.)",
+    "ar": "قوس قطعي بثلاثة مفاصل حره $16\\,\\text{m}$ وارتفاعه $4\\,\\text{m}$ عند القمة. حمل منتظم $12\\,\\text{kN/m}$ على النصف الأيسر فقط. أوجد ردود الأفعال وعزمي الانحناء عند $x=4\\,\\text{m}$ و $x=12\\,\\text{m}$ من المسند الأيسر. (شكل القوس $y=\\frac{x(16-x)}{16}$.)"
+   },
+   "ans": {
+    "en": "$V_A=72\\,\\text{kN}$, $V_B=24\\,\\text{kN}$, $H=48\\,\\text{kN}$; $M(4)=+48\\,\\text{kN·m}$, $M(12)=-48\\,\\text{kN·m}$.",
+    "ar": "$V_A=72\\,\\text{kN}$ و $V_B=24\\,\\text{kN}$ و $H=48\\,\\text{kN}$؛ $M(4)=+48\\,\\text{kN·m}$ و $M(12)=-48\\,\\text{kN·m}$."
+   },
+   "sol": [
+    {
+     "en": "Total load $=12(8)=96$ at $x=4$: $V_B=\\frac{96(4)}{16}=24\\,\\text{kN}$; $V_A=72\\,\\text{kN}$.",
+     "ar": "الحمل الكلي $=12(8)=96$ عند $x=4$: $V_B=\\frac{96(4)}{16}=24\\,\\text{kN}$ و $V_A=72\\,\\text{kN}$."
+    },
+    {
+     "en": "Right half, moments about the crown $(8,4)$: $V_B(8)-H(4)=0$, so $H=48\\,\\text{kN}$.",
+     "ar": "النصف الأيمن والعزوم حول القمة $(8,4)$: $V_B(8)-H(4)=0$ فيكون $H=48\\,\\text{kN}$."
+    },
+    {
+     "en": "At $x=4$: $y=3$; $M=72(4)-48(3)-12(4)(2)=288-144-96=48\\,\\text{kN·m}$.",
+     "ar": "عند $x=4$: $y=3$؛ $M=72(4)-48(3)-12(4)(2)=288-144-96=48\\,\\text{kN·m}$."
+    },
+    {
+     "en": "At $x=12$ (from the right, $4\\,\\text{m}$): $y=3$; $M=24(4)-48(3)=-48\\,\\text{kN·m}$.",
+     "ar": "عند $x=12$ (من اليمين على بعد $4\\,\\text{m}$): $y=3$؛ $M=24(4)-48(3)=-48\\,\\text{kN·m}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "Two wheel loads $50\\,\\text{kN}$ and $25\\,\\text{kN}$, $3\\,\\text{m}$ apart, cross a simply supported span of $10\\,\\text{m}$. Find the absolute maximum bending moment and the position of the heavy load when it occurs.",
+    "ar": "حملا عجلتين $50\\,\\text{kN}$ و $25\\,\\text{kN}$ تفصل بينهما $3\\,\\text{m}$ تعبران جسرا بسيطا حره $10\\,\\text{m}$. أوجد العزم الأقصى المطلق وموضع الحمل الثقيل عند حدوثه."
+   },
+   "ans": {
+    "en": "$M_{abs,max}=151.9\\,\\text{kN·m}$ under the $50\\,\\text{kN}$ load, which is $4.5\\,\\text{m}$ from the near support (the midspan lies midway between it and the resultant).",
+    "ar": "$M_{abs,max}=151.9\\,\\text{kN·m}$ تحت الحمل $50\\,\\text{kN}$ وهو على بعد $4.5\\,\\text{m}$ من المسند القريب (ومنتصف الحر في منتصف المسافة بينه وبين المحصلة)."
+   },
+   "sol": [
+    {
+     "en": "Resultant $R=75\\,\\text{kN}$ at $\\frac{25(3)}{75}=1\\,\\text{m}$ from the $50\\,\\text{kN}$ load towards the $25\\,\\text{kN}$ load.",
+     "ar": "المحصلة $R=75\\,\\text{kN}$ على بعد $\\frac{25(3)}{75}=1\\,\\text{m}$ من الحمل $50\\,\\text{kN}$ نحو الحمل $25\\,\\text{kN}$."
+    },
+    {
+     "en": "Midspan $(5\\,\\text{m})$ midway between the $50\\,\\text{kN}$ load and $R$: the $50\\,\\text{kN}$ load is at $x=4.5\\,\\text{m}$, $R$ at $5.5\\,\\text{m}$ (the $25\\,\\text{kN}$ load at $7.5\\,\\text{m}$ is still on the beam).",
+     "ar": "منتصف الحر $(5\\,\\text{m})$ في منتصف المسافة بين الحمل $50\\,\\text{kN}$ والمحصلة: الحمل $50\\,\\text{kN}$ عند $x=4.5\\,\\text{m}$ والمحصلة عند $5.5\\,\\text{m}$ (والحمل $25\\,\\text{kN}$ عند $7.5\\,\\text{m}$ ما زال على الجسر)."
+    },
+    {
+     "en": "$R_A=\\frac{75(10-5.5)}{10}=33.75\\,\\text{kN}$; $M=33.75(4.5)=151.9\\,\\text{kN·m}$. Check: with the $50\\,\\text{kN}$ load at midspan, $R_A=\\frac{50(5)+25(2)}{10}=30$ and $M=150$, smaller.",
+     "ar": "$R_A=\\frac{75(10-5.5)}{10}=33.75\\,\\text{kN}$؛ $M=33.75(4.5)=151.9\\,\\text{kN·m}$. تحقق: عند وضع الحمل $50\\,\\text{kN}$ في المنتصف يكون $R_A=\\frac{50(5)+25(2)}{10}=30$ و $M=150$ وهو أصغر."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "A cantilever of length $3\\,\\text{m}$ carries a uniform load $10\\,\\text{kN/m}$ over its whole length and a $15\\,\\text{kN}$ tip load. $EI=6\\times10^4\\,\\text{kN·m}^2$. Find the tip deflection and the tip slope by superposition.",
+    "ar": "كابولي طوله $3\\,\\text{m}$ يحمل حملا منتظما $10\\,\\text{kN/m}$ على كامل طوله وحملا طرفيا $15\\,\\text{kN}$. $EI=6\\times10^4\\,\\text{kN·m}^2$. أوجد انحراف وميل الطرف الحر بالتراكب."
+   },
+   "ans": {
+    "en": "$\\delta=3.94\\,\\text{mm}$ downward, $\\theta=1.875\\times10^{-3}\\,\\text{rad}$.",
+    "ar": "$\\delta=3.94\\,\\text{mm}$ للأسفل و $\\theta=1.875\\times10^{-3}\\,\\text{rad}$."
+   },
+   "sol": [
+    {
+     "en": "Uniform load: $\\delta_1=\\frac{wL^4}{8EI}=\\frac{10(81)}{8(6\\times10^4)}=1.6875\\times10^{-3}\\,\\text{m}$; $\\theta_1=\\frac{wL^3}{6EI}=\\frac{10(27)}{6(6\\times10^4)}=0.75\\times10^{-3}\\,\\text{rad}$.",
+     "ar": "الحمل المنتظم: $\\delta_1=\\frac{wL^4}{8EI}=\\frac{10(81)}{8(6\\times10^4)}=1.6875\\times10^{-3}\\,\\text{m}$؛ و $\\theta_1=\\frac{wL^3}{6EI}=\\frac{10(27)}{6(6\\times10^4)}=0.75\\times10^{-3}\\,\\text{rad}$."
+    },
+    {
+     "en": "Tip load: $\\delta_2=\\frac{PL^3}{3EI}=\\frac{15(27)}{3(6\\times10^4)}=2.25\\times10^{-3}\\,\\text{m}$; $\\theta_2=\\frac{PL^2}{2EI}=\\frac{15(9)}{2(6\\times10^4)}=1.125\\times10^{-3}\\,\\text{rad}$.",
+     "ar": "الحمل الطرفي: $\\delta_2=\\frac{PL^3}{3EI}=\\frac{15(27)}{3(6\\times10^4)}=2.25\\times10^{-3}\\,\\text{m}$؛ و $\\theta_2=\\frac{PL^2}{2EI}=\\frac{15(9)}{2(6\\times10^4)}=1.125\\times10^{-3}\\,\\text{rad}$."
+    },
+    {
+     "en": "Add: $\\delta=3.9375\\,\\text{mm}$ and $\\theta=1.875\\times10^{-3}\\,\\text{rad}$ (superposition is valid for a linear elastic beam).",
+     "ar": "اجمع: $\\delta=3.9375\\,\\text{mm}$ و $\\theta=1.875\\times10^{-3}\\,\\text{rad}$ (التراكب صالح لجسر مرن خطي)."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "The propped cantilever of $L=6\\,\\text{m}$ and $12\\,\\text{kN/m}$ (fixed at A, roller at B, $EI=6\\times10^4\\,\\text{kN·m}^2$) has its roller support B settle $5\\,\\text{mm}$ downward. Find $R_B$, $R_A$ and $M_A$.",
+    "ar": "الكابولي المسنود الذي حره $L=6\\,\\text{m}$ وحمله $12\\,\\text{kN/m}$ (مثبت عند A ومتحرك عند B و $EI=6\\times10^4\\,\\text{kN·m}^2$) يهبط متحركه B بمقدار $5\\,\\text{mm}$ للأسفل. أوجد $R_B$ و $R_A$ و $M_A$."
+   },
+   "ans": {
+    "en": "$R_B=22.83\\,\\text{kN}$, $R_A=49.17\\,\\text{kN}$, $M_A=79.0\\,\\text{kN·m}$ (hogging).",
+    "ar": "$R_B=22.83\\,\\text{kN}$ و $R_A=49.17\\,\\text{kN}$ و $M_A=79.0\\,\\text{kN·m}$ (سالب)."
+   },
+   "sol": [
+    {
+     "en": "Compatibility with settlement $\\delta$: downward deflection from the load minus the upward deflection from $R_B$ equals $\\delta$: $\\frac{wL^4}{8EI}-R_B\\frac{L^3}{3EI}=\\delta$.",
+     "ar": "التوافق مع الهبوط $\\delta$: الانحراف للأسفل من الحمل ناقص الانحراف للأعلى من $R_B$ يساوي $\\delta$: $\\frac{wL^4}{8EI}-R_B\\frac{L^3}{3EI}=\\delta$."
+    },
+    {
+     "en": "$\\frac{wL^4}{8EI}=\\frac{1944}{6\\times10^4}=0.0324\\,\\text{m}$ and $\\frac{L^3}{3EI}=\\frac{72}{6\\times10^4}=1.2\\times10^{-3}$, so $0.0324-1.2\\times10^{-3}R_B=0.005$.",
+     "ar": "$\\frac{wL^4}{8EI}=\\frac{1944}{6\\times10^4}=0.0324\\,\\text{m}$ و $\\frac{L^3}{3EI}=\\frac{72}{6\\times10^4}=1.2\\times10^{-3}$ فيكون $0.0324-1.2\\times10^{-3}R_B=0.005$."
+    },
+    {
+     "en": "$R_B=\\frac{0.0274}{1.2\\times10^{-3}}=22.83\\,\\text{kN}$ (less than the $27\\,\\text{kN}$ without settlement).",
+     "ar": "$R_B=\\frac{0.0274}{1.2\\times10^{-3}}=22.83\\,\\text{kN}$ (أقل من $27\\,\\text{kN}$ بلا هبوط)."
+    },
+    {
+     "en": "$R_A=72-22.83=49.17\\,\\text{kN}$; $M_A=216-22.83(6)=79.0\\,\\text{kN·m}$.",
+     "ar": "$R_A=72-22.83=49.17\\,\\text{kN}$ و $M_A=216-22.83(6)=79.0\\,\\text{kN·m}$."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Statics (equilibrium, free-body diagrams, centroids, moment of inertia)",
+    "ar": "الستاتيكا (الاتزان ومخططات الجسم الحر ومراكز الثقل وعزم القصور)"
+   },
+   {
+    "en": "Mechanics of materials (stress, bending stress, deflection basics)",
+    "ar": "ميكانيكا المواد أو مقاومة المواد (الإجهاد وإجهاد الانحناء وأساسيات الانحراف)"
+   },
+   {
+    "en": "Calculus and engineering mathematics (integration, simultaneous equations, matrices)",
+    "ar": "التفاضل والتكامل والرياضيات الهندسية (التكامل والمعادلات الآنية والمصفوفات)"
+   }
+  ],
+  "after": [
+   {
+    "en": "Structural Analysis 2 (matrix and stiffness methods, indeterminate frames)",
+    "ar": "التحليل الإنشائي 2 (طرق المصفوفات والجساءة والإطارات غير المحددة)"
+   },
+   {
+    "en": "Design of reinforced concrete structures and steel structures",
+    "ar": "تصميم المنشآت الخرسانية المسلحة والمنشآت المعدنية"
+   },
+   {
+    "en": "Structural dynamics and earthquake engineering, finite element method",
+    "ar": "ديناميكا المنشآت وهندسة الزلازل وطريقة العناصر المحدودة"
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Always start with a clear free-body diagram and state the sign convention you use; marks are given for the method even when the arithmetic slips.",
+   "ar": "ابدأ دائما بمخطط جسم حر واضح واذكر اصطلاح الإشارة الذي تستعمله؛ فالدرجات تُمنح للطريقة حتى لو أخطأت في الحساب."
+  },
+  {
+   "en": "Before any calculation, classify the structure: count $r$, $m$, $j$ and decide if it is unstable, determinate or indeterminate. Say it in one line.",
+   "ar": "قبل أي حساب صنّف المنشأ: عُدّ $r$ و $m$ و $j$ وقرر هل هو غير مستقر أو محدد أو غير محدد. اكتب ذلك في سطر واحد."
+  },
+  {
+   "en": "Beam diagram questions: find reactions, write $V$ at every load, sketch $M$ with the right shape, mark $M_{max}$ where $V=0$ and give values at key points. Check that $M$ is 0 at free and pinned ends.",
+   "ar": "أسئلة مخططات الجسور: أوجد ردود الأفعال، واكتب $V$ عند كل حمل، وارسم $M$ بالشكل الصحيح، وعيّن $M_{max}$ حيث $V=0$ وأعط القيم عند النقاط المهمة. وتأكد أن $M$ يساوي 0 عند الأطراف الحرة والمفصلية."
+  },
+  {
+   "en": "Frame questions: show the reactions, then $N$, $V$, $M$ of each member, and check the balance of every rigid corner. Draw $M$ on the tension side.",
+   "ar": "أسئلة الإطارات: بيّن ردود الأفعال ثم $N$ و $V$ و $M$ لكل عنصر وتحقق من اتزان كل ركن جاسئ. وارسم $M$ على جانب الشد."
+  },
+  {
+   "en": "Truss questions: check zero-force bars first, then use joints for a full solution or a section for one or two bars. State tension or compression for every answer.",
+   "ar": "أسئلة الجمالونات: افحص القضبان صفرية القوة أولا، ثم استعمل العقد للحل الكامل أو مقطعا لقضيب أو اثنين. واذكر شدا أو ضغطا لكل جواب."
+  },
+  {
+   "en": "Influence line questions: draw the line with the ordinates, then use area $\\times$ $w$ for uniform loads and ordinate $\\times$ $P$ for point loads. Load only the part with the sign you want.",
+   "ar": "أسئلة خطوط التأثير: ارسم الخط بإحداثياته ثم استعمل المساحة $\\times$ $w$ للحمل المنتظم والإحداثي $\\times$ $P$ للحمل المركز. وحمّل الجزء الذي له الإشارة المطلوبة فقط."
+  },
+  {
+   "en": "Deflection questions: write which method you use and why. For one point, moment-area, conjugate beam or virtual work is faster than integration. Keep units in kN and m and give the sign (up or down).",
+   "ar": "أسئلة الانحراف: اكتب الطريقة التي تستعملها ولماذا. ولنقطة واحدة تكون مساحة العزم أو الجسر المرافق أو الشغل الافتراضي أسرع من التكامل. وأبقِ الوحدات بالكيلونيوتن والمتر وأعط الإشارة (للأعلى أو للأسفل)."
+  },
+  {
+   "en": "Virtual work: do two analyses and show a table with columns $L$, $N$, $n$, $nNL$ for trusses. Say whether the final sign means the displacement is along or against the unit load.",
+   "ar": "الشغل الافتراضي: أجرِ تحليلين وارسم جدولا بأعمدة $L$ و $N$ و $n$ و $nNL$ للجمالونات. واذكر هل تعني الإشارة النهائية أن الإزاحة مع حمل الوحدة أو عكسه."
+  },
+  {
+   "en": "Force method: name the redundant, show the primary structure, write the compatibility equation with the correct signs, solve, then give the final reactions and a check by equilibrium.",
+   "ar": "طريقة القوى: سمّ المجهول الزائد وبيّن المنشأ الأولي واكتب معادلة التوافق بالإشارات الصحيحة وحلّها ثم أعط ردود الأفعال النهائية مع تحقق بالاتزان."
+  },
+  {
+   "en": "Slope-deflection: list FEMs, write all end-moment equations, write the joint equilibrium, solve, back-substitute, and check at every joint that the end moments sum to zero (or to the applied moment).",
+   "ar": "الميل والانحراف: اكتب FEM ثم معادلات العزوم الطرفية كلها ثم اتزان العقد وحلّ وعوّض، وتأكد عند كل عقدة أن مجموع العزوم الطرفية صفر (أو يساوي العزم المؤثر)."
+  },
+  {
+   "en": "Moment distribution: show the table (DF, FEM, balance, carry-over) and the final moments. Always check that the distribution factors at each joint sum to 1 and the final moments balance at the joints.",
+   "ar": "توزيع العزوم: ارسم الجدول (DF وFEM والاتزان والانتقال) والعزوم النهائية. وتأكد دائما أن مجموع معاملات التوزيع عند كل عقدة يساوي 1 وأن العزوم النهائية تتزن عند العقد."
+  },
+  {
+   "en": "Conceptual questions (determinate vs indeterminate, why zero-force members exist, cable versus arch, difference between influence line and diagram) are answered in 2-3 sentences with one example.",
+   "ar": "الأسئلة المفاهيمية (محدد وغير محدد، لماذا توجد القضبان صفرية القوة، الكابل مقابل القوس، الفرق بين خط التأثير والمخطط) تُجاب في جملتين أو ثلاث مع مثال واحد."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Equilibrium in the plane: $\\sum F_x=0$, $\\sum F_y=0$, $\\sum M=0$",
+   "ar": "الاتزان في المستوى: $\\sum F_x=0$ و $\\sum F_y=0$ و $\\sum M=0$"
+  },
+  {
+   "en": "Determinacy: beams and frames $i=3m+r-3j-c$; trusses $i=m+r-2j$; $i=0$ determinate (if stable), $i>0$ indeterminate",
+   "ar": "التحديد: الجسور والإطارات $i=3m+r-3j-c$؛ الجمالونات $i=m+r-2j$؛ $i=0$ محدد (إن كان مستقرا) و $i>0$ غير محدد"
+  },
+  {
+   "en": "Beams: $\\frac{dM}{dx}=V$, $\\frac{dV}{dx}=w$ (upward positive), so a downward uniform load $q$ gives $\\frac{dV}{dx}=-q$; $M_{max}$ where $V=0$",
+   "ar": "الجسور: $\\frac{dM}{dx}=V$ و $\\frac{dV}{dx}=w$ (الموجب للأعلى) أي أن الحمل المنتظم للأسفل $q$ يعطي $\\frac{dV}{dx}=-q$؛ و $M_{max}$ حيث $V=0$"
+  },
+  {
+   "en": "Simple beam, uniform load: $R=\\frac{wL}{2}$, $M_{max}=\\frac{wL^2}{8}$; central point load: $M_{max}=\\frac{PL}{4}$",
+   "ar": "جسر بسيط بحمل منتظم: $R=\\frac{wL}{2}$ و $M_{max}=\\frac{wL^2}{8}$؛ وبحمل مركز في المنتصف: $M_{max}=\\frac{PL}{4}$"
+  },
+  {
+   "en": "Truss: tension positive; zero-force at an unloaded 2-bar joint (non-collinear) and the third bar at an unloaded 3-bar joint with two collinear",
+   "ar": "الجمالون: الشد موجب؛ القضيبان صفريان عند عقدة غير محملة بقضيبين غير متصلين على استقامة، والقضيب الثالث صفري عند عقدة غير محملة بثلاثة قضبان اثنان منها على استقامة"
+  },
+  {
+   "en": "Section method: cut at most 3 bars; moments about the intersection of two cut bars give the third",
+   "ar": "طريقة المقاطع: اقطع 3 قضبان على الأكثر؛ وعزوم حول تقاطع قضيبين مقطوعين تعطي الثالث"
+  },
+  {
+   "en": "Cable (level supports): $H=\\frac{wL^2}{8h}$, $V=\\frac{wL}{2}$, $T_{max}=\\sqrt{H^2+V^2}$",
+   "ar": "الكابل (مسندان في مستوى واحد): $H=\\frac{wL^2}{8h}$ و $V=\\frac{wL}{2}$ و $T_{max}=\\sqrt{H^2+V^2}$"
+  },
+  {
+   "en": "Three-hinged arch: $H=\\frac{M_{beam,crown}}{\\text{rise}}$; $M=M_{beam}-Hy$",
+   "ar": "القوس بثلاثة مفاصل: $H=\\frac{M_{beam,crown}}{\\text{rise}}$ و $M=M_{beam}-Hy$"
+  },
+  {
+   "en": "Influence line of $M_C$ (simple beam): peak $\\frac{ab}{L}$ at C; effect $=\\sum P\\,y$ or $w\\times$ area",
+   "ar": "خط تأثير $M_C$ (جسر بسيط): قمته $\\frac{ab}{L}$ عند C؛ الأثر $=\\sum P\\,y$ أو $w\\times$ المساحة"
+  },
+  {
+   "en": "Absolute maximum moment: midspan midway between a heavy load and the resultant of the loads",
+   "ar": "العزم الأقصى المطلق: منتصف الحر في منتصف المسافة بين حمل ثقيل ومحصلة الأحمال"
+  },
+  {
+   "en": "$EI\\,y''=M$; $\\theta=\\frac{wL^3}{24EI}$ and $\\delta=\\frac{5wL^4}{384EI}$ (simple, uniform); $\\delta=\\frac{PL^3}{48EI}$ (simple, central point)",
+   "ar": "$EI\\,y''=M$؛ $\\theta=\\frac{wL^3}{24EI}$ و $\\delta=\\frac{5wL^4}{384EI}$ (بسيط، منتظم)؛ و $\\delta=\\frac{PL^3}{48EI}$ (بسيط، مركز في المنتصف)"
+  },
+  {
+   "en": "Cantilever: $\\delta=\\frac{PL^3}{3EI}$, $\\theta=\\frac{PL^2}{2EI}$ (tip load); $\\delta=\\frac{wL^4}{8EI}$, $\\theta=\\frac{wL^3}{6EI}$ (uniform)",
+   "ar": "الكابولي: $\\delta=\\frac{PL^3}{3EI}$ و $\\theta=\\frac{PL^2}{2EI}$ (حمل طرفي)؛ $\\delta=\\frac{wL^4}{8EI}$ و $\\theta=\\frac{wL^3}{6EI}$ (منتظم)"
+  },
+  {
+   "en": "Moment-area: $\\theta_B-\\theta_A=\\int\\frac{M}{EI}dx$; conjugate beam: shear = slope, moment = deflection (fixed becomes free)",
+   "ar": "مساحة العزم: $\\theta_B-\\theta_A=\\int\\frac{M}{EI}dx$؛ الجسر المرافق: القص = الميل والعزم = الانحراف (المثبت يصبح حرا)"
+  },
+  {
+   "en": "Virtual work: truss $\\Delta=\\sum\\frac{nNL}{AE}$; beam/frame $\\Delta=\\int\\frac{mM}{EI}dx$",
+   "ar": "الشغل الافتراضي: الجمالون $\\Delta=\\sum\\frac{nNL}{AE}$؛ الجسر والإطار $\\Delta=\\int\\frac{mM}{EI}dx$"
+  },
+  {
+   "en": "Force method: $\\Delta_{10}+f_{11}X_1=\\Delta_{actual}$; propped cantilever with uniform load: $R_B=\\frac{3wL}{8}$, $M_A=\\frac{wL^2}{8}$",
+   "ar": "طريقة القوى: $\\Delta_{10}+f_{11}X_1=\\Delta_{actual}$؛ كابولي مسنود بحمل منتظم: $R_B=\\frac{3wL}{8}$ و $M_A=\\frac{wL^2}{8}$"
+  },
+  {
+   "en": "Slope-deflection (clockwise positive): $M_{AB}=\\frac{2EI}{L}(2\\theta_A+\\theta_B-3\\psi)+FEM_{AB}$",
+   "ar": "الميل والانحراف (الموجب مع عقارب الساعة): $M_{AB}=\\frac{2EI}{L}(2\\theta_A+\\theta_B-3\\psi)+FEM_{AB}$"
+  },
+  {
+   "en": "FEM (clockwise positive): uniform $\\mp\\frac{wL^2}{12}$; central point load $\\mp\\frac{PL}{8}$; settlement of B down: $-\\frac{6EI\\Delta}{L^2}$ at both ends",
+   "ar": "FEM (الموجب مع عقارب الساعة): منتظم $\\mp\\frac{wL^2}{12}$؛ حمل مركز في المنتصف $\\mp\\frac{PL}{8}$؛ هبوط B للأسفل: $-\\frac{6EI\\Delta}{L^2}$ عند الطرفين"
+  },
+  {
+   "en": "Moment distribution: $K=\\frac{4EI}{L}$ (far end fixed), $\\frac{3EI}{L}$ (far end pin); $DF=\\frac{K}{\\sum K}$; carry-over $\\frac12$",
+   "ar": "توزيع العزوم: $K=\\frac{4EI}{L}$ (الطرف البعيد مثبت) و $\\frac{3EI}{L}$ (الطرف البعيد مفصلي)؛ $DF=\\frac{K}{\\sum K}$؛ والانتقال $\\frac12$"
+  }
+ ]
+}

@@ -1,0 +1,2304 @@
+{
+ "id": "g_geotech",
+ "v": 1,
+ "title": {
+  "en": "Geotechnical Engineering (Soil Mechanics and Foundations)",
+  "ar": "الهندسة الجيوتقنية: ميكانيكا التربة والأساسات (Geotechnical Engineering)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Every building, road, bridge, dam and tank sits on the ground, and the ground is not a solid block: it is grains, water and air. Geotechnical engineering asks three questions about it: how strong is the soil, how much will it settle, and how does water move through it. A design that answers them wrongly cracks, tilts or collapses, however good the structure above it is.",
+    "ar": "كل مبنى وطريق وجسر وسد وخزان يقف على الأرض، والأرض ليست كتلة صلبة: هي حبيبات وماء وهواء. تسأل الهندسة الجيوتقنية ثلاثة أسئلة عنها: ما قوة التربة، وكم ستهبط، وكيف يتحرك الماء خلالها. والتصميم الذي يجيب خطأ يتشقق أو يميل أو ينهار مهما كان المنشأ فوقه جيدا."
+   },
+   {
+    "en": "The big idea is that soil behaves according to effective stress, the stress carried by the grains, not by the water. Once you separate total stress, water pressure and effective stress, settlement, strength, earth pressure and bearing capacity all follow with a few formulas.",
+    "ar": "الفكرة الكبرى أن التربة تتصرف حسب الإجهاد الفعال (effective stress)، أي الإجهاد الذي تحمله الحبيبات لا الماء. وبمجرد أن تفصل بين الإجهاد الكلي وضغط الماء والإجهاد الفعال، تأتي أمور الهبوط والمقاومة وضغط التربة والسعة التحميلية بعدها بصيغ قليلة."
+   }
+  ],
+  "where": [
+   {
+    "en": "Foundation design for buildings and towers, bridge piers, tanks and industrial plants (including soft coastal sabkha and sandy desert sites).",
+    "ar": "تصميم أساسات المباني والأبراج وركائز الجسور والخزانات والمنشآت الصناعية (بما فيها مواقع السبخات الساحلية والرمال الصحراوية)."
+   },
+   {
+    "en": "Roads, embankments, earth dams and fills (compaction control), retaining walls and basements, excavations and slopes.",
+    "ar": "الطرق والردميات والسدود الترابية (مراقبة الدمك) والجدران الساندة والأقبية والحفريات والمنحدرات."
+   },
+   {
+    "en": "Groundwater control, dewatering, seepage under dams and site investigation reports that every project starts with.",
+    "ar": "التحكم بالمياه الجوفية ونزحها والرشح تحت السدود وتقارير التحري الموقعي التي يبدأ بها كل مشروع."
+   }
+  ],
+  "journey": [
+   {
+    "en": "First you describe soil: phases, index properties and classification, then compaction. Then you meet water: permeability, seepage and effective stress.",
+    "ar": "تبدأ بوصف التربة: الأطوار والخواص الدليلية والتصنيف ثم الدمك. ثم تلتقي بالماء: النفاذية والرشح والإجهاد الفعال."
+   },
+   {
+    "en": "Next you learn how soil responds to load: stress spreading, consolidation settlement and its rate, and shear strength.",
+    "ar": "بعد ذلك تتعلم كيف تستجيب التربة للحمل: انتشار الإجهاد وهبوط التصلب وسرعته ومقاومة القص."
+   },
+   {
+    "en": "Finally you design with it: earth pressure on walls, shallow foundations, piles, slopes and site investigation. This matches the usual two-course sequence (Geotechnical Engineering 1 and 2) in Saudi civil engineering programmes.",
+    "ar": "وأخيرا تصمم بها: ضغط التربة على الجدران والأساسات الضحلة والأوتاد والمنحدرات والتحري الموقعي. وهذا يطابق التسلسل المعتاد لمقررين (هندسة جيوتقنية 1 و2) في برامج الهندسة المدنية السعودية."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "1. Soil and phase relationships: volumes, weights, $e$, $n$, $w$, $S$, unit weights",
+   "ar": "1. التربة والعلاقات بين الأطوار: الأحجام والأوزان و$e$ و$n$ و$w$ و$S$ والأوزان الوحدة"
+  },
+  {
+   "en": "2. Index properties and classification: grain size, Atterberg limits, USCS, AASHTO",
+   "ar": "2. الخواص الدليلية والتصنيف: توزيع الأحجام وحدود أتربرغ وUSCS وAASHTO"
+  },
+  {
+   "en": "3. Compaction: Proctor test, optimum moisture, relative compaction",
+   "ar": "3. الدمك: اختبار بروكتر والمحتوى المائي الأمثل والدمك النسبي"
+  },
+  {
+   "en": "4. Permeability and seepage: Darcy, lab tests, flow nets",
+   "ar": "4. النفاذية والرشح: دارسي واختبارات المختبر وشبكات الجريان"
+  },
+  {
+   "en": "5. Effective stress and pore pressure: profiles, capillarity, quick condition",
+   "ar": "5. الإجهاد الفعال وضغط الماء: المخططات والخاصية الشعرية والحالة السريعة"
+  },
+  {
+   "en": "6. Stress increase under loads: Boussinesq, 2:1 method",
+   "ar": "6. زيادة الإجهاد تحت الأحمال: بوسينسك وطريقة 2:1"
+  },
+  {
+   "en": "7. Consolidation settlement: $e$-$\\log p$, $C_c$, $C_s$, $OCR$",
+   "ar": "7. هبوط التصلب: منحنى $e$-$\\log p$ و$C_c$ و$C_s$ و$OCR$"
+  },
+  {
+   "en": "8. Rate of consolidation: Terzaghi, $T_v$, $U$, drainage path",
+   "ar": "8. سرعة التصلب: ترزاغي و$T_v$ و$U$ ومسار التصريف"
+  },
+  {
+   "en": "9. Shear strength: Mohr-Coulomb, direct shear, triaxial, drained and undrained",
+   "ar": "9. مقاومة القص: موهر-كولومب والقص المباشر والثلاثي المحاور والمصرّف وغير المصرّف"
+  },
+  {
+   "en": "10. Lateral earth pressure: Rankine active, passive, at rest, walls",
+   "ar": "10. ضغط التربة الجانبي: رانكين النشط والسلبي والسكون والجدران"
+  },
+  {
+   "en": "11. Bearing capacity and settlement of shallow foundations",
+   "ar": "11. السعة التحميلية وهبوط الأساسات الضحلة"
+  },
+  {
+   "en": "12. Piles, slope stability and site investigation (SPT)",
+   "ar": "12. الأوتاد واستقرار المنحدرات والتحري الموقعي (SPT)"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Soil, its formation, and phase relationships",
+    "ar": "التربة وتكوينها والعلاقات بين أطوارها"
+   },
+   "idea": [
+    {
+     "en": "Picture a bucket of wet sand. Part of it is sand grains, part is water, and part is air in the gaps. Now pour it out and draw it as a tall block cut into three layers: solids at the bottom, water in the middle, air on top. This simple drawing, called the phase diagram, is the tool for every weight and volume question in soil mechanics. You do not need to memorise formulas if you can draw the block and write what you know on it.",
+     "ar": "تخيل دلوا من الرمل المبلل. جزء منه حبيبات رمل، وجزء ماء، وجزء هواء في الفراغات. الآن أفرغه وارسمه ككتلة طويلة مقسمة إلى ثلاث طبقات: الحبيبات الصلبة في الأسفل، والماء في الوسط، والهواء في الأعلى. هذا الرسم البسيط يسمى مخطط الأطوار (phase diagram) وهو الأداة لكل مسألة وزن وحجم في ميكانيكا التربة. لا تحتاج إلى حفظ الصيغ إذا استطعت رسم الكتلة وكتابة المعلوم عليها."
+    },
+    {
+     "en": "In reality soil comes from rock. Weathering breaks rock by temperature and water (physical weathering) or changes its minerals (chemical weathering). Soil left where it formed is called residual soil. Soil moved by water, wind, ice or gravity is called transported soil (alluvial, aeolian, glacial, colluvial). The block drawing is a model: real grains are not equal, the gaps are connected, and water can move through them, so the picture is exact only for the quantities we count, not for how the grains are arranged.",
+     "ar": "التربة في الواقع تأتي من الصخر. التجوية (weathering) تفتت الصخر بفعل الحرارة والماء (تجوية فيزيائية) أو تغير معادنه (تجوية كيميائية). التربة التي تبقى في مكان تكوينها تسمى تربة متخلفة (residual soil). والتربة التي ينقلها الماء أو الريح أو الجليد أو الجاذبية تسمى تربة منقولة (transported soil) مثل الرسوبية والريحية والجليدية والانهيالية. مخطط الكتلة نموذج فقط: الحبيبات في الواقع غير متساوية والفراغات متصلة والماء يتحرك خلالها، فالرسم دقيق للكميات التي نعدها لا لطريقة ترتيب الحبيبات."
+    }
+   ],
+   "rule": [
+    {
+     "en": "By size, soil is called gravel (about 75 mm to 4.75 mm), sand (4.75 mm to 0.075 mm), silt and clay (finer than 0.075 mm; clay is finer than about 0.002 mm). Sands and gravels are coarse-grained (granular); silts and clays are fine-grained. Use $V=V_s+V_w+V_a$, $V_v=V_w+V_a$, $W=W_s+W_w$ (air has no weight). Void ratio $e=\\frac{V_v}{V_s}$, porosity $n=\\frac{V_v}{V}$, water content $w=\\frac{W_w}{W_s}$, degree of saturation $S=\\frac{V_w}{V_v}$, specific gravity of solids $G_s=\\frac{\\gamma_s}{\\gamma_w}$ (about 2.65 for quartz sand, 2.6 to 2.8 for most soils), with $\\gamma_w=9.81\\,\\text{kN/m}^3$.",
+     "ar": "حسب الحجم تسمى التربة حصى (gravel) من نحو 75 mm إلى 4.75 mm، ورملا (sand) من 4.75 mm إلى 0.075 mm، وغرينا وطينا (silt and clay) إذا كانت أدق من 0.075 mm، والطين (clay) أدق من نحو 0.002 mm. الرمل والحصى تربة خشنة الحبيبات (granular) والغرين والطين تربة ناعمة (fine-grained). استخدم $V=V_s+V_w+V_a$ و$V_v=V_w+V_a$ و$W=W_s+W_w$ (الهواء بلا وزن). نسبة الفراغات (void ratio) $e=\\frac{V_v}{V_s}$ والمسامية (porosity) $n=\\frac{V_v}{V}$ والمحتوى المائي (water content) $w=\\frac{W_w}{W_s}$ ودرجة التشبع (degree of saturation) $S=\\frac{V_w}{V_v}$ والوزن النوعي للحبيبات $G_s=\\frac{\\gamma_s}{\\gamma_w}$ (نحو 2.65 لرمل الكوارتز و2.6 إلى 2.8 لمعظم الترب) مع $\\gamma_w=9.81\\,\\text{kN/m}^3$."
+    },
+    {
+     "en": "Key relations: $e=\\frac{n}{1-n}$, $n=\\frac{e}{1+e}$, $Se=wG_s$. Unit weights: $\\gamma=\\frac{W}{V}=\\frac{(1+w)G_s\\gamma_w}{1+e}$, dry $\\gamma_d=\\frac{G_s\\gamma_w}{1+e}=\\frac{\\gamma}{1+w}$, saturated ($S=1$) $\\gamma_{sat}=\\frac{(G_s+e)\\gamma_w}{1+e}$, submerged $\\gamma'=\\gamma_{sat}-\\gamma_w$. Relative density of a sand: $D_r=\\frac{e_{max}-e}{e_{max}-e_{min}}$. Water content $w$ is a ratio of weights and is not limited to 100 percent; $S$ cannot exceed 100 percent. Some courses use $\\rho$ in kg/m$^3$ and $\\gamma=\\rho g$.",
+     "ar": "علاقات أساسية: $e=\\frac{n}{1-n}$ و$n=\\frac{e}{1+e}$ و$Se=wG_s$. الأوزان الوحدة: $\\gamma=\\frac{W}{V}=\\frac{(1+w)G_s\\gamma_w}{1+e}$ والجافة $\\gamma_d=\\frac{G_s\\gamma_w}{1+e}=\\frac{\\gamma}{1+w}$ والمشبعة ($S=1$) $\\gamma_{sat}=\\frac{(G_s+e)\\gamma_w}{1+e}$ والمغمورة $\\gamma'=\\gamma_{sat}-\\gamma_w$. الكثافة النسبية (relative density) للرمل: $D_r=\\frac{e_{max}-e}{e_{max}-e_{min}}$. المحتوى المائي $w$ نسبة أوزان ويمكن أن يتجاوز 100 بالمئة، أما $S$ فلا تتجاوز 100 بالمئة. بعض المقررات تستخدم الكثافة $\\rho$ بوحدة kg/m$^3$ مع $\\gamma=\\rho g$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now start from any three known numbers about a soil sample and find the rest: how much of it is void, how much water it holds, and how heavy it is when dry or saturated.",
+     "ar": "يمكنك الآن أن تبدأ من أي ثلاثة أرقام معلومة عن عينة تربة وتجد الباقي: كم فيها من فراغ، وكم ماء تحمل، وكم وزنها وهي جافة أو مشبعة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A soil sample has volume $1000\\,\\text{cm}^3$, total mass $1.9\\,\\text{kg}$ and oven-dry mass $1.62\\,\\text{kg}$. $G_s=2.68$. Find $w$, $\\gamma$, $\\gamma_d$, $e$, $n$ and $S$.",
+      "ar": "عينة تربة حجمها $1000\\,\\text{cm}^3$ وكتلتها الكلية $1.9\\,\\text{kg}$ وكتلتها بعد التجفيف في الفرن $1.62\\,\\text{kg}$. $G_s=2.68$. أوجد $w$ و$\\gamma$ و$\\gamma_d$ و$e$ و$n$ و$S$."
+     },
+     "steps": [
+      {
+       "en": "Water content: $w=\\frac{1.9-1.62}{1.62}=17.3\\%$. Unit weights: $\\gamma=\\frac{1.9(9.81)}{0.001}=18.64\\,\\text{kN/m}^3$ and $\\gamma_d=\\frac{1.62(9.81)}{0.001}=15.89\\,\\text{kN/m}^3$.",
+       "ar": "المحتوى المائي: $w=\\frac{1.9-1.62}{1.62}=17.3\\%$. الأوزان الوحدة: $\\gamma=\\frac{1.9(9.81)}{0.001}=18.64\\,\\text{kN/m}^3$ و$\\gamma_d=\\frac{1.62(9.81)}{0.001}=15.89\\,\\text{kN/m}^3$."
+      },
+      {
+       "en": "Solid volume: $V_s=\\frac{M_s}{G_s\\rho_w}=\\frac{1.62}{2.68(1000)}=604\\,\\text{cm}^3$, so $V_v=1000-604=396\\,\\text{cm}^3$.",
+       "ar": "حجم الحبيبات: $V_s=\\frac{M_s}{G_s\\rho_w}=\\frac{1.62}{2.68(1000)}=604\\,\\text{cm}^3$ فيكون $V_v=1000-604=396\\,\\text{cm}^3$."
+      },
+      {
+       "en": "Void ratio and porosity: $e=\\frac{396}{604}=0.654$, $n=\\frac{396}{1000}=39.6\\%$.",
+       "ar": "نسبة الفراغات والمسامية: $e=\\frac{396}{604}=0.654$ و$n=\\frac{396}{1000}=39.6\\%$."
+      },
+      {
+       "en": "Water volume $=280\\,\\text{cm}^3$ (280 g of water). $S=\\frac{280}{396}=70.8\\%$. Check with $Se=wG_s$: $S=\\frac{0.1728(2.68)}{0.654}=70.8\\%$.",
+       "ar": "حجم الماء $=280\\,\\text{cm}^3$ (كتلة الماء 280 g). $S=\\frac{280}{396}=70.8\\%$. تحقق من $Se=wG_s$: $S=\\frac{0.1728(2.68)}{0.654}=70.8\\%$."
+      }
+     ],
+     "ans": {
+      "en": "$w=17.3\\%$, $\\gamma=18.64$ and $\\gamma_d=15.89\\,\\text{kN/m}^3$, $e=0.654$, $n=39.6\\%$, $S=70.8\\%$.",
+      "ar": "$w=17.3\\%$ و$\\gamma=18.64$ و$\\gamma_d=15.89\\,\\text{kN/m}^3$ و$e=0.654$ و$n=39.6\\%$ و$S=70.8\\%$."
+     }
+    },
+    {
+     "q": {
+      "en": "A saturated clay has $w=40\\%$ and $G_s=2.7$. Find $e$, $n$, $\\gamma_{sat}$, $\\gamma_d$ and $\\gamma'$.",
+      "ar": "طين مشبع محتواه المائي $w=40\\%$ و$G_s=2.7$. أوجد $e$ و$n$ و$\\gamma_{sat}$ و$\\gamma_d$ و$\\gamma'$."
+     },
+     "steps": [
+      {
+       "en": "Saturated means $S=1$, so $e=wG_s=0.40(2.7)=1.08$.",
+       "ar": "التشبع يعني $S=1$ فيكون $e=wG_s=0.40(2.7)=1.08$."
+      },
+      {
+       "en": "Porosity: $n=\\frac{e}{1+e}=\\frac{1.08}{2.08}=51.9\\%$.",
+       "ar": "المسامية: $n=\\frac{e}{1+e}=\\frac{1.08}{2.08}=51.9\\%$."
+      },
+      {
+       "en": "$\\gamma_{sat}=\\frac{(G_s+e)\\gamma_w}{1+e}=\\frac{(2.7+1.08)(9.81)}{2.08}=17.83\\,\\text{kN/m}^3$.",
+       "ar": "الحساب: $\\gamma_{sat}=\\frac{(G_s+e)\\gamma_w}{1+e}=\\frac{(2.7+1.08)(9.81)}{2.08}=17.83\\,\\text{kN/m}^3$."
+      },
+      {
+       "en": "$\\gamma_d=\\frac{G_s\\gamma_w}{1+e}=\\frac{2.7(9.81)}{2.08}=12.73\\,\\text{kN/m}^3$ and $\\gamma'=17.83-9.81=8.02\\,\\text{kN/m}^3$.",
+       "ar": "$\\gamma_d=\\frac{G_s\\gamma_w}{1+e}=\\frac{2.7(9.81)}{2.08}=12.73\\,\\text{kN/m}^3$ و$\\gamma'=17.83-9.81=8.02\\,\\text{kN/m}^3$."
+      }
+     ],
+     "ans": {
+      "en": "$e=1.08$, $n=51.9\\%$, $\\gamma_{sat}=17.83$, $\\gamma_d=12.73$, $\\gamma'=8.02\\,\\text{kN/m}^3$.",
+      "ar": "$e=1.08$ و$n=51.9\\%$ و$\\gamma_{sat}=17.83$ و$\\gamma_d=12.73$ و$\\gamma'=8.02\\,\\text{kN/m}^3$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Saying void ratio and porosity are the same thing.",
+      "ar": "القول إن نسبة الفراغات والمسامية شيء واحد."
+     },
+     "cause": {
+      "en": "Both measure voids, so they look alike.",
+      "ar": "كلاهما يقيس الفراغات فيبدوان متشابهين."
+     },
+     "right": {
+      "en": "$e$ is voids over solids and can exceed 1; $n$ is voids over total volume and is always below 100 percent. Convert with $e=\\frac{n}{1-n}$.",
+      "ar": "$e$ هي الفراغات إلى الحبيبات وقد تتجاوز 1، و$n$ هي الفراغات إلى الحجم الكلي ودائما أقل من 100 بالمئة. التحويل: $e=\\frac{n}{1-n}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Computing water content as water mass divided by total mass.",
+      "ar": "حساب المحتوى المائي بقسمة كتلة الماء على الكتلة الكلية."
+     },
+     "cause": {
+      "en": "Other percentages in daily life use the total as the base.",
+      "ar": "النسب المئوية في الحياة اليومية تستخدم الكل أساسا."
+     },
+     "right": {
+      "en": "In soil mechanics the base is the dry solid: $w=\\frac{W_w}{W_s}$.",
+      "ar": "في ميكانيكا التربة الأساس هو وزن الحبيبات الجافة: $w=\\frac{W_w}{W_s}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $\\gamma_{sat}$ for soil above the water table, or $\\gamma_d$ for soil below it.",
+      "ar": "استخدام $\\gamma_{sat}$ للتربة فوق منسوب الماء أو $\\gamma_d$ للتربة تحته."
+     },
+     "cause": {
+      "en": "Not checking whether the voids are full of water.",
+      "ar": "عدم التحقق من امتلاء الفراغات بالماء."
+     },
+     "right": {
+      "en": "Use $\\gamma_{sat}$ only when $S=1$. Moist soil above the water table uses the given $\\gamma$ (or $\\gamma_d(1+w)$).",
+      "ar": "استخدم $\\gamma_{sat}$ فقط عندما $S=1$. أما التربة الرطبة فوق منسوب الماء فتستخدم $\\gamma$ المعطاة (أو $\\gamma_d(1+w)$)."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Index properties and soil classification",
+    "ar": "الخواص الدليلية وتصنيف التربة"
+   },
+   "idea": [
+    {
+     "en": "A librarian does not read every book to decide where it goes. She looks at a few labels: subject, size, language. Engineers do the same with soil. Instead of testing every soil fully, we measure a few cheap properties: how big the grains are, and how the soil behaves when it is wet. Then we put the soil in a named group, and the group name already tells us how it will probably behave.",
+     "ar": "أمينة المكتبة لا تقرأ كل كتاب لتقرر مكانه. تنظر إلى بضع بطاقات: الموضوع والحجم واللغة. والمهندس يفعل الشيء نفسه مع التربة. بدل أن نختبر كل تربة اختبارا كاملا، نقيس بضع خواص رخيصة: ما حجم الحبيبات، وكيف تتصرف التربة وهي مبتلة. ثم نضعها في مجموعة لها اسم، واسم المجموعة يخبرنا مسبقا بسلوكها المتوقع."
+    },
+    {
+     "en": "Coarse soils (sand, gravel) are described by their grain size curve: which sizes are present and how evenly. Fine soils are described by water: a clay at a high water content flows like a liquid, and as it dries it becomes plastic like dough, then crumbly like a brick. The water contents at these changes are the Atterberg limits. The analogy stops at the labels: a classification group is a guide, not a measurement of strength, so a design still needs proper tests.",
+     "ar": "التربة الخشنة (رمل وحصى) توصف بمنحنى توزيع أحجام حبيباتها: أي الأحجام موجودة وإلى أي مدى هي متوازنة. والتربة الناعمة توصف بالماء: الطين عند محتوى مائي عال يسيل كالسائل، وعند الجفاف يصبح لدنا كالعجين، ثم هشا كالطوب. المحتويات المائية عند هذه التحولات هي حدود أتربرغ (Atterberg limits). ويتوقف التشبيه عند البطاقات: مجموعة التصنيف دليل وليست قياسا للمقاومة، فيبقى التصميم محتاجا إلى اختبارات حقيقية."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Grain size: sieve analysis for coarse soil (sieve No. 4 is 4.75 mm, No. 200 is 0.075 mm) and hydrometer for the fines. Plot percent finer against log of diameter. Read $D_{10}$, $D_{30}$, $D_{60}$ (the diameter below which 10, 30, 60 percent of the soil is finer). Uniformity coefficient $C_u=\\frac{D_{60}}{D_{10}}$, curvature coefficient $C_c=\\frac{D_{30}^2}{D_{10}D_{60}}$. A soil is well graded if $C_u\\ge4$ for gravel or $C_u\\ge6$ for sand, and $1\\le C_c\\le3$.",
+     "ar": "توزيع الأحجام: التحليل بالمناخل (sieve analysis) للتربة الخشنة (المنخل رقم 4 يساوي 4.75 mm ورقم 200 يساوي 0.075 mm) والهيدروميتر (hydrometer) للدقائق. ارسم النسبة المارة مقابل لوغاريتم القطر. اقرأ $D_{10}$ و$D_{30}$ و$D_{60}$ (القطر الذي تكون عنده 10 و30 و60 بالمئة من التربة أدق). معامل التجانس (uniformity coefficient) $C_u=\\frac{D_{60}}{D_{10}}$ ومعامل التقوس (curvature coefficient) $C_c=\\frac{D_{30}^2}{D_{10}D_{60}}$. تكون التربة جيدة التدرج (well graded) إذا كان $C_u\\ge4$ للحصى أو $C_u\\ge6$ للرمل و$1\\le C_c\\le3$."
+    },
+    {
+     "en": "Atterberg limits: liquid limit $LL$ (flow starts), plastic limit $PL$ (soil can just be rolled into 3 mm threads), shrinkage limit. Plasticity index $PI=LL-PL$, liquidity index $LI=\\frac{w-PL}{PI}$. USCS (Unified Soil Classification System): if more than 50 percent is retained on sieve No. 200 the soil is coarse (G or S, then W, P, M or C); if more than 50 percent passes, it is fine (M silt, C clay, O organic; L if $LL<50$, H if $LL\\ge50$). Fines plot on the plasticity chart against the A-line $PI=0.73(LL-20)$: above it is clay, below it silt. Coarse soil with under 5 percent fines is GW, GP, SW or SP; over 12 percent fines is GM, GC, SM or SC; 5 to 12 percent gets a dual symbol. AASHTO (for roads) groups soils from A-1 (best) to A-7 (worst) and adds a group index; follow the tables in your notes.",
+     "ar": "حدود أتربرغ: حد السيولة (liquid limit) $LL$ حيث يبدأ الجريان، وحد اللدونة (plastic limit) $PL$ حيث يمكن فتل التربة بالكاد إلى خيوط قطرها 3 mm، وحد الانكماش (shrinkage limit). معامل اللدونة (plasticity index) $PI=LL-PL$ ومعامل السيولة (liquidity index) $LI=\\frac{w-PL}{PI}$. نظام التصنيف الموحد USCS (Unified Soil Classification System): إذا بقي أكثر من 50 بالمئة على المنخل رقم 200 فالتربة خشنة (G أو S ثم W أو P أو M أو C)، وإذا مر أكثر من 50 بالمئة فهي ناعمة (M غرين وC طين وO عضوية، وL إذا كان $LL<50$ وH إذا كان $LL\\ge50$). تقع الدقائق على مخطط اللدونة بالنسبة لخط A: $PI=0.73(LL-20)$، فوقه طين وتحته غرين. التربة الخشنة ذات الدقائق الأقل من 5 بالمئة هي GW وGP وSW وSP، وأكثر من 12 بالمئة هي GM وGC وSM وSC، وبين 5 و12 بالمئة تأخذ رمزا مزدوجا. أما نظام AASHTO (للطرق) فيصنف التربة من A-1 (الأفضل) إلى A-7 (الأسوأ) ويضيف دليل المجموعة؛ اتبع جداول ملاحظاتك."
+    }
+   ],
+   "why": [
+    {
+     "en": "From a few numbers you can name the soil and predict its behaviour: drains well or not, swells or not, makes good road base or not.",
+     "ar": "من بضعة أرقام تستطيع تسمية التربة والتنبؤ بسلوكها: هل تصرف الماء أم لا، وهل تنتفخ أم لا، وهل تصلح أساسا للطريق أم لا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A sand sample has 3 percent passing sieve No. 200 and all of the coarse fraction passes sieve No. 4. From the grain size curve $D_{10}=0.12\\,\\text{mm}$, $D_{30}=0.45\\,\\text{mm}$, $D_{60}=1.1\\,\\text{mm}$. Classify it by USCS.",
+      "ar": "عينة رمل يمر منها 3 بالمئة من المنخل رقم 200 ويمر كل الجزء الخشن من المنخل رقم 4. من منحنى التدرج: $D_{10}=0.12\\,\\text{mm}$ و$D_{30}=0.45\\,\\text{mm}$ و$D_{60}=1.1\\,\\text{mm}$. صنفها حسب USCS."
+     },
+     "steps": [
+      {
+       "en": "More than 50 percent is retained on No. 200 and the coarse part passes No. 4, so it is sand (S).",
+       "ar": "أكثر من 50 بالمئة محجوز على المنخل رقم 200 والجزء الخشن يمر من رقم 4 فهي رمل (S)."
+      },
+      {
+       "en": "Fines are 3 percent, below 5 percent, so the symbol is SW or SP only.",
+       "ar": "الدقائق 3 بالمئة وهي أقل من 5 بالمئة فالرمز إما SW أو SP فقط."
+      },
+      {
+       "en": "$C_u=\\frac{1.1}{0.12}=9.17\\ge6$ and $C_c=\\frac{0.45^2}{0.12(1.1)}=1.53$, which lies between 1 and 3.",
+       "ar": "$C_u=\\frac{1.1}{0.12}=9.17\\ge6$ و$C_c=\\frac{0.45^2}{0.12(1.1)}=1.53$ وهي بين 1 و3."
+      },
+      {
+       "en": "Both well-graded conditions are met, so the soil is well-graded sand.",
+       "ar": "شرطا التدرج الجيد متحققان، فالتربة رمل جيد التدرج."
+      }
+     ],
+     "ans": {
+      "en": "SW, well-graded sand.",
+      "ar": "SW رمل جيد التدرج."
+     }
+    },
+    {
+     "q": {
+      "en": "A soil has 70 percent passing sieve No. 200, $LL=58$, $PL=24$ and natural water content $45\\%$. Classify it by USCS and find $LI$.",
+      "ar": "تربة يمر منها 70 بالمئة من المنخل رقم 200 و$LL=58$ و$PL=24$ ومحتواها المائي الطبيعي $45\\%$. صنفها حسب USCS وأوجد $LI$."
+     },
+     "steps": [
+      {
+       "en": "More than 50 percent passes No. 200, so it is fine-grained.",
+       "ar": "أكثر من 50 بالمئة يمر من المنخل رقم 200 فالتربة ناعمة."
+      },
+      {
+       "en": "$PI=58-24=34$. A-line: $0.73(58-20)=27.7$.",
+       "ar": "$PI=58-24=34$. خط A: $0.73(58-20)=27.7$."
+      },
+      {
+       "en": "$PI=34$ is above $27.7$, so the point is above the A-line: clay. $LL=58\\ge50$ so high plasticity: CH.",
+       "ar": "$PI=34$ أكبر من $27.7$ فالنقطة فوق خط A: طين. و$LL=58\\ge50$ لدونة عالية: CH."
+      },
+      {
+       "en": "$LI=\\frac{45-24}{34}=0.62$. This is between 0 and 1, so the clay is in the plastic state, a little above the middle.",
+       "ar": "$LI=\\frac{45-24}{34}=0.62$ وهي بين 0 و1 فالطين في الحالة اللدنة وأعلى قليلا من المنتصف."
+      }
+     ],
+     "ans": {
+      "en": "CH (fat clay), $LI=0.62$.",
+      "ar": "CH (طين عالي اللدونة) و$LI=0.62$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Calling a soil clay because its grains look very fine.",
+      "ar": "تسمية التربة طينا لأن حبيباتها تبدو ناعمة جدا."
+     },
+     "cause": {
+      "en": "Mixing up grain size with clay behaviour.",
+      "ar": "الخلط بين حجم الحبيبات وسلوك الطين."
+     },
+     "right": {
+      "en": "Fine soil is clay or silt according to plasticity ($PI$ against the A-line), not by size alone.",
+      "ar": "التربة الناعمة طين أو غرين حسب اللدونة ($PI$ مقابل خط A) لا حسب الحجم وحده."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Computing $C_c$ as $\\frac{D_{60}^2}{D_{10}D_{30}}$.",
+      "ar": "حساب $C_c$ على أنه $\\frac{D_{60}^2}{D_{10}D_{30}}$."
+     },
+     "cause": {
+      "en": "Putting the wrong diameter in the numerator.",
+      "ar": "وضع قطر خاطئ في البسط."
+     },
+     "right": {
+      "en": "The middle diameter is squared: $C_c=\\frac{D_{30}^2}{D_{10}D_{60}}$.",
+      "ar": "القطر الأوسط هو المربع: $C_c=\\frac{D_{30}^2}{D_{10}D_{60}}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $PI=LL+PL$ or reading the liquidity index as a strength.",
+      "ar": "استخدام $PI=LL+PL$ أو اعتبار معامل السيولة مقياس مقاومة."
+     },
+     "cause": {
+      "en": "Not remembering what the limits mean.",
+      "ar": "عدم تذكر معنى الحدود."
+     },
+     "right": {
+      "en": "$PI=LL-PL$ is the water range in which the soil is plastic. $LI$ near 0 means stiff, near 1 or above means very soft.",
+      "ar": "$PI=LL-PL$ هو مدى الماء الذي تكون فيه التربة لدنة. و$LI$ القريب من 0 يعني تربة متماسكة والقريب من 1 أو أكثر يعني تربة طرية جدا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Soil compaction",
+    "ar": "دمك التربة"
+   },
+   "idea": [
+    {
+     "en": "Think of packing a suitcase. Dry clothes squeezed in leave gaps. If you spray a little water and press, the clothes slide and pack tighter. But if you soak them, the water takes up room and you cannot squeeze more in. Soil is the same: a little water acts as a lubricant so the grains pack closer under the roller, but too much water fills the gaps and blocks the compaction.",
+     "ar": "تخيل ترتيب حقيبة سفر. الملابس الجافة المضغوطة تترك فراغات. وإذا رششت قليلا من الماء وضغطت فإن الملابس تنزلق وتتراص أكثر. أما إذا بللتها كثيرا فالماء يشغل مكانا ولا تستطيع ضغط المزيد. التربة مثل ذلك: قليل من الماء يعمل كمزلق فتتراص الحبيبات تحت الحادلة، لكن الماء الكثير يملأ الفراغات ويمنع الدمك."
+    },
+    {
+     "en": "Compaction is the quick, mechanical removal of air using energy (rollers, rammers), done on fills for roads, embankments and building pads. It is not consolidation: consolidation is the slow squeezing out of water over months or years under a load. The suitcase picture stops at one point: we never remove all the air by compaction, so the soil never reaches full saturation in the field curve (the zero air voids line is an upper limit that real curves stay below).",
+     "ar": "الدمك (compaction) هو إخراج الهواء بسرعة وبوسائل ميكانيكية باستخدام الطاقة (حادلات ومدكات) ويُنفذ في ردم الطرق والسدود الترابية وفرشات المباني. وهو ليس التصلب (consolidation) الذي هو خروج الماء ببطء خلال شهور أو سنوات تحت حمل. ويتوقف تشبيه الحقيبة عند نقطة: لا نخرج كل الهواء بالدمك أبدا فلا تصل التربة إلى التشبع الكامل في منحنى الحقل (خط الفراغات الهوائية الصفرية حد أعلى تبقى المنحنيات الحقيقية تحته)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Proctor test: soil at several water contents is compacted in a mould (standard Proctor mould about $944\\,\\text{cm}^3$; modified Proctor uses more energy). For each point compute the dry unit weight $\\gamma_d=\\frac{\\gamma}{1+w}$ and plot it against $w$. The peak gives the maximum dry unit weight $\\gamma_{d,max}$ at the optimum moisture content $w_{opt}$. More compaction energy gives a higher $\\gamma_{d,max}$ and a lower $w_{opt}$. Clays have lower $\\gamma_{d,max}$ and higher $w_{opt}$ than sands.",
+     "ar": "اختبار بروكتر (Proctor test): تُدمك التربة عند عدة محتويات مائية في قالب (القالب القياسي نحو $944\\,\\text{cm}^3$ ويستخدم بروكتر المعدل طاقة أكبر). لكل نقطة احسب الوزن الوحدة الجاف $\\gamma_d=\\frac{\\gamma}{1+w}$ وارسمه مقابل $w$. القمة تعطي أقصى وزن وحدة جاف $\\gamma_{d,max}$ عند المحتوى المائي الأمثل (optimum moisture content) $w_{opt}$. زيادة طاقة الدمك ترفع $\\gamma_{d,max}$ وتخفض $w_{opt}$. والطين له $\\gamma_{d,max}$ أقل و$w_{opt}$ أعلى من الرمل."
+    },
+    {
+     "en": "Zero air voids line ($S=1$): $\\gamma_{d,zav}=\\frac{G_s\\gamma_w}{1+wG_s}$; the compaction curve must lie to its left. Field control uses relative compaction $RC=\\frac{\\gamma_{d,field}}{\\gamma_{d,max}}\\times100\\%$, and specifications commonly require 90 to 100 percent (check your notes or the project specification for the exact value). Field density is found by the sand cone, rubber balloon or nuclear gauge. Compact on the dry side or wet side of optimum depending on the purpose (for example, wet side for lower permeability and less swelling).",
+     "ar": "خط الفراغات الهوائية الصفرية (zero air voids line) ($S=1$): $\\gamma_{d,zav}=\\frac{G_s\\gamma_w}{1+wG_s}$ ويجب أن يقع منحنى الدمك على يساره. تعتمد مراقبة الحقل على الدمك النسبي (relative compaction) $RC=\\frac{\\gamma_{d,field}}{\\gamma_{d,max}}\\times100\\%$ وتشترط المواصفات عادة 90 إلى 100 بالمئة (راجع ملاحظاتك أو مواصفات المشروع للقيمة الدقيقة). وتقاس الكثافة الحقلية بمخروط الرمل أو البالون المطاطي أو الجهاز النووي. ويُدمك على الجانب الجاف أو الرطب من الأمثل حسب الغرض (مثلا الجانب الرطب لنفاذية أقل وانتفاخ أقل)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can check a fill against its specification and work out how much water to add and how much borrow soil to bring.",
+     "ar": "يمكنك فحص الردم مقابل مواصفاته وحساب كمية الماء التي تضاف وكمية تربة الاستعارة التي تُنقل."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A Proctor point: wet soil of mass $1.85\\,\\text{kg}$ fills a mould of volume $944\\,\\text{cm}^3$ at water content $14\\%$. Find $\\gamma_d$, and the zero air voids unit weight at the same $w$ for $G_s=2.7$.",
+      "ar": "نقطة من اختبار بروكتر: تربة رطبة كتلتها $1.85\\,\\text{kg}$ تملأ قالبا حجمه $944\\,\\text{cm}^3$ عند محتوى مائي $14\\%$. أوجد $\\gamma_d$ ووزن الفراغات الهوائية الصفرية عند نفس $w$ مع $G_s=2.7$."
+     },
+     "steps": [
+      {
+       "en": "Wet density: $\\rho=\\frac{1.85}{944\\times10^{-6}}=1960\\,\\text{kg/m}^3$.",
+       "ar": "الكثافة الرطبة: $\\rho=\\frac{1.85}{944\\times10^{-6}}=1960\\,\\text{kg/m}^3$."
+      },
+      {
+       "en": "Dry density: $\\rho_d=\\frac{1960}{1.14}=1719\\,\\text{kg/m}^3$, so $\\gamma_d=1719(9.81)/1000=16.86\\,\\text{kN/m}^3$.",
+       "ar": "الكثافة الجافة: $\\rho_d=\\frac{1960}{1.14}=1719\\,\\text{kg/m}^3$ فيكون $\\gamma_d=1719(9.81)/1000=16.86\\,\\text{kN/m}^3$."
+      },
+      {
+       "en": "Zero air voids: $\\rho_{d,zav}=\\frac{2.7(1000)}{1+0.14(2.7)}=1959\\,\\text{kg/m}^3$, i.e. $19.22\\,\\text{kN/m}^3$.",
+       "ar": "الفراغات الهوائية الصفرية: $\\rho_{d,zav}=\\frac{2.7(1000)}{1+0.14(2.7)}=1959\\,\\text{kg/m}^3$ أي $19.22\\,\\text{kN/m}^3$."
+      },
+      {
+       "en": "The measured point ($16.86$) is below the zero air voids value ($19.22$), as it must be; the difference is the air still left in the soil.",
+       "ar": "النقطة المقاسة ($16.86$) تحت قيمة الفراغات الصفرية ($19.22$) كما يجب؛ والفرق هو الهواء المتبقي في التربة."
+      }
+     ],
+     "ans": {
+      "en": "$\\gamma_d=16.86\\,\\text{kN/m}^3$; zero air voids line gives $19.22\\,\\text{kN/m}^3$.",
+      "ar": "$\\gamma_d=16.86\\,\\text{kN/m}^3$؛ وخط الفراغات الصفرية يعطي $19.22\\,\\text{kN/m}^3$."
+     }
+    },
+    {
+     "q": {
+      "en": "A fill of $1000\\,\\text{m}^3$ must reach $95\\%$ relative compaction with $\\gamma_{d,max}=18.5\\,\\text{kN/m}^3$ and $w_{opt}=14\\%$. The borrow soil has $w=10\\%$ and $\\gamma_d=15.0\\,\\text{kN/m}^3$ in the pit. Find the required dry unit weight, the borrow volume and the water to add.",
+      "ar": "ردم حجمه $1000\\,\\text{m}^3$ يجب أن يبلغ دمكا نسبيا $95\\%$ مع $\\gamma_{d,max}=18.5\\,\\text{kN/m}^3$ و$w_{opt}=14\\%$. تربة الاستعارة محتواها المائي $w=10\\%$ ووزنها الوحدة الجاف في الحفرة $\\gamma_d=15.0\\,\\text{kN/m}^3$. أوجد الوزن الوحدة الجاف المطلوب وحجم الاستعارة والماء المضاف."
+     },
+     "steps": [
+      {
+       "en": "Required: $\\gamma_d=0.95(18.5)=17.575\\,\\text{kN/m}^3$.",
+       "ar": "المطلوب: $\\gamma_d=0.95(18.5)=17.575\\,\\text{kN/m}^3$."
+      },
+      {
+       "en": "Dry weight of solids in the fill: $W_s=17.575\\times1000=17575\\,\\text{kN}$.",
+       "ar": "وزن الحبيبات الجافة في الردم: $W_s=17.575\\times1000=17575\\,\\text{kN}$."
+      },
+      {
+       "en": "Borrow volume: $V_b=\\frac{17575}{15.0}=1172\\,\\text{m}^3$.",
+       "ar": "حجم الاستعارة: $V_b=\\frac{17575}{15.0}=1172\\,\\text{m}^3$."
+      },
+      {
+       "en": "Water to add: $(14-10)\\%$ of $W_s$ $=0.04(17575)=703\\,\\text{kN}$, which is $\\frac{703}{9.81}=71.7\\,\\text{m}^3\\approx71662$ litres.",
+       "ar": "الماء المضاف: $(14-10)\\%$ من $W_s$ $=0.04(17575)=703\\,\\text{kN}$ أي $\\frac{703}{9.81}=71.7\\,\\text{m}^3\\approx71662$ لترا."
+      }
+     ],
+     "ans": {
+      "en": "$\\gamma_d=17.57\\,\\text{kN/m}^3$, borrow $\\approx1172\\,\\text{m}^3$, water $\\approx71.7\\,\\text{m}^3$.",
+      "ar": "$\\gamma_d=17.57\\,\\text{kN/m}^3$ والاستعارة $\\approx1172\\,\\text{m}^3$ والماء $\\approx71.7\\,\\text{m}^3$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Reading the best water content from the highest wet unit weight.",
+      "ar": "قراءة أفضل محتوى مائي من أعلى وزن وحدة رطب."
+     },
+     "cause": {
+      "en": "Forgetting that the curve is plotted with dry unit weight.",
+      "ar": "نسيان أن المنحنى يُرسم بالوزن الوحدة الجاف."
+     },
+     "right": {
+      "en": "Always convert to $\\gamma_d=\\frac{\\gamma}{1+w}$ before plotting or comparing.",
+      "ar": "حوّل دائما إلى $\\gamma_d=\\frac{\\gamma}{1+w}$ قبل الرسم أو المقارنة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Saying compaction and consolidation are the same.",
+      "ar": "القول إن الدمك والتصلب شيء واحد."
+     },
+     "cause": {
+      "en": "Both make soil denser.",
+      "ar": "كلاهما يزيد كثافة التربة."
+     },
+     "right": {
+      "en": "Compaction removes air quickly by energy; consolidation removes water slowly under a sustained load.",
+      "ar": "الدمك يخرج الهواء بسرعة بالطاقة، والتصلب يخرج الماء ببطء تحت حمل مستمر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Drawing the compaction curve above the zero air voids line.",
+      "ar": "رسم منحنى الدمك فوق خط الفراغات الهوائية الصفرية."
+     },
+     "cause": {
+      "en": "Not understanding that the line is a physical limit ($S=1$).",
+      "ar": "عدم فهم أن الخط حد فيزيائي ($S=1$)."
+     },
+     "right": {
+      "en": "A real point can touch the line only at full saturation; the curve stays below it and runs roughly parallel on the wet side.",
+      "ar": "النقطة الحقيقية لا تلمس الخط إلا عند التشبع الكامل؛ والمنحنى يبقى تحته ويكاد يوازيه على الجانب الرطب."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Permeability and seepage",
+    "ar": "النفاذية والرشح"
+   },
+   "idea": [
+    {
+     "en": "Pour water on a pile of pebbles and it runs through quickly. Pour it on a pile of fine flour and it hardly moves. Soil is a pile of grains with connected gaps, and water finds its way through the gaps. The wider and straighter the gaps, the faster the flow. Gravel is like the pebbles, clay is like the flour.",
+     "ar": "اسكب ماء على كومة حصى صغيرة فيجري خلالها بسرعة. واسكبه على كومة دقيق ناعم فبالكاد يتحرك. التربة كومة حبيبات بينها فراغات متصلة، والماء يجد طريقه عبر الفراغات. وكلما اتسعت الفراغات واستقامت زادت سرعة الجريان. الحصى الخشن مثل الحصيات الصغيرة، والطين مثل الدقيق."
+    },
+    {
+     "en": "The driving force is the difference in water head (energy) between two points, divided by the path length. This is the hydraulic gradient. Water flows from high head to low head, not from high pressure to low pressure. The pebble picture stops being exact for clays: in clays the gaps are so small that surface forces matter, so Darcy's law is less reliable at very low gradients.",
+     "ar": "القوة الدافعة هي فرق ارتفاع الماء (الطاقة) بين نقطتين مقسوما على طول المسار، وهذا هو الميل الهيدروليكي (hydraulic gradient). يجري الماء من الشحنة العالية إلى المنخفضة لا من الضغط العالي إلى المنخفض. ولا يبقى تشبيه الحصى دقيقا في الطين: فالفراغات صغيرة جدا وتؤثر قوى السطح، فيصبح قانون دارسي أقل موثوقية عند الميول الهيدروليكية الضعيفة جدا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Darcy's law: $v=ki$ and $q=kiA$, with hydraulic gradient $i=\\frac{\\Delta h}{L}$ and coefficient of permeability $k$ (in cm/s or m/s). $v$ is the discharge velocity (flow divided by total area). The true velocity in the pores is the seepage velocity $v_s=\\frac{v}{n}$, which is larger. Rough sizes of $k$: clean gravel about $1\\,\\text{cm/s}$, sand $10^{-1}$ to $10^{-3}$, silt $10^{-4}$ to $10^{-6}$, clay below $10^{-7}\\,\\text{cm/s}$ (use the table in your notes). For clean sand Hazen gives $k\\approx cD_{10}^2$ with $D_{10}$ in mm, $k$ in cm/s and $c$ about 1 to 1.5.",
+     "ar": "قانون دارسي (Darcy's law): $v=ki$ و$q=kiA$ حيث الميل الهيدروليكي $i=\\frac{\\Delta h}{L}$ ومعامل النفاذية (coefficient of permeability) $k$ بوحدة cm/s أو m/s. $v$ هي سرعة التصريف (التدفق مقسوما على المساحة الكلية). أما السرعة الحقيقية في المسام فهي سرعة الرشح (seepage velocity) $v_s=\\frac{v}{n}$ وهي أكبر. أحجام تقريبية لـ $k$: الحصى النظيف نحو $1\\,\\text{cm/s}$ والرمل من $10^{-1}$ إلى $10^{-3}$ والغرين من $10^{-4}$ إلى $10^{-6}$ والطين أقل من $10^{-7}\\,\\text{cm/s}$ (استخدم جدول ملاحظاتك). للرمل النظيف تعطي معادلة هازن (Hazen) $k\\approx cD_{10}^2$ مع $D_{10}$ بـ mm و$k$ بـ cm/s و$c$ نحو 1 إلى 1.5."
+    },
+    {
+     "en": "Lab tests: constant head (sands) $k=\\frac{QL}{Aht}$, falling head (silts, clays) $k=\\frac{aL}{At}\\ln\\frac{h_1}{h_2}$ where $a$ is the standpipe area. Layered soil: parallel to layers $k_{H,eq}=\\frac{\\sum k_iH_i}{\\sum H_i}$, across layers $k_{V,eq}=\\frac{\\sum H_i}{\\sum (H_i/k_i)}$ (so $k_H\\ge k_V$). Flow net (for 2D seepage under a dam or around sheet piles): flow lines and equipotential lines cross at right angles forming squares. Then $q=kH\\frac{N_f}{N_d}$ per metre of length, where $N_f$ is the number of flow channels and $N_d$ the number of equipotential drops. Head lost per drop is $\\frac{H}{N_d}$.",
+     "ar": "اختبارات المختبر: الشحنة الثابتة (للرمل) $k=\\frac{QL}{Aht}$ والشحنة المتناقصة (للغرين والطين) $k=\\frac{aL}{At}\\ln\\frac{h_1}{h_2}$ حيث $a$ مساحة الأنبوب الرأسي. التربة الطبقية: موازيا للطبقات $k_{H,eq}=\\frac{\\sum k_iH_i}{\\sum H_i}$ وعموديا عليها $k_{V,eq}=\\frac{\\sum H_i}{\\sum (H_i/k_i)}$ (فيكون $k_H\\ge k_V$). شبكة الجريان (flow net) للرشح ثنائي البعد تحت سد أو حول الستائر الحديدية (sheet piles): خطوط الجريان وخطوط تساوي الجهد تتقاطع بزوايا قائمة وتكوّن مربعات. عندها $q=kH\\frac{N_f}{N_d}$ لكل متر طول حيث $N_f$ عدد قنوات الجريان و$N_d$ عدد هبوطات الجهد. وفاقد الشحنة في كل هبوط $\\frac{H}{N_d}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find how fast water moves through a soil, how much leaks under a dam, and which soil is a drain and which is a barrier.",
+     "ar": "يمكنك حساب سرعة مرور الماء في التربة، وكمية التسرب تحت سد، وأي تربة تصلح مصرفا وأيها تصلح حاجزا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A constant head test on a sand sample of diameter $10\\,\\text{cm}$ and length $15\\,\\text{cm}$ with head difference $40\\,\\text{cm}$ collects $250\\,\\text{cm}^3$ in $120\\,\\text{s}$. Find $k$.",
+      "ar": "اختبار شحنة ثابتة على عينة رمل قطرها $10\\,\\text{cm}$ وطولها $15\\,\\text{cm}$ وفرق الشحنة $40\\,\\text{cm}$ جُمع منها $250\\,\\text{cm}^3$ خلال $120\\,\\text{s}$. أوجد $k$."
+     },
+     "steps": [
+      {
+       "en": "Area: $A=\\frac{\\pi(10)^2}{4}=78.54\\,\\text{cm}^2$.",
+       "ar": "المساحة: $A=\\frac{\\pi(10)^2}{4}=78.54\\,\\text{cm}^2$."
+      },
+      {
+       "en": "Use $k=\\frac{QL}{Aht}$.",
+       "ar": "نستخدم $k=\\frac{QL}{Aht}$."
+      },
+      {
+       "en": "$k=\\frac{250(15)}{78.54(40)(120)}=\\frac{3750}{376991}$.",
+       "ar": "الحساب: $k=\\frac{250(15)}{78.54(40)(120)}=\\frac{3750}{376991}$."
+      },
+      {
+       "en": "$k=0.0099\\,\\text{cm/s}=9.95\\times10^{-5}\\,\\text{m/s}$, typical of a clean sand.",
+       "ar": "$k=0.0099\\,\\text{cm/s}=9.95\\times10^{-5}\\,\\text{m/s}$ وهذا نموذجي لرمل نظيف."
+      }
+     ],
+     "ans": {
+      "en": "$k\\approx0.0099\\,\\text{cm/s}$.",
+      "ar": "النتيجة: $k\\approx0.0099\\,\\text{cm/s}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A falling head test: sample area $78.54\\,\\text{cm}^2$, length $12\\,\\text{cm}$, standpipe diameter $1\\,\\text{cm}$. The head falls from $100\\,\\text{cm}$ to $60\\,\\text{cm}$ in $300\\,\\text{s}$. Find $k$.",
+      "ar": "اختبار شحنة متناقصة: مساحة العينة $78.54\\,\\text{cm}^2$ وطولها $12\\,\\text{cm}$ وقطر الأنبوب الرأسي $1\\,\\text{cm}$. تنخفض الشحنة من $100\\,\\text{cm}$ إلى $60\\,\\text{cm}$ خلال $300\\,\\text{s}$. أوجد $k$."
+     },
+     "steps": [
+      {
+       "en": "Standpipe area $a=\\frac{\\pi(1)^2}{4}=0.7854\\,\\text{cm}^2$.",
+       "ar": "مساحة الأنبوب الرأسي $a=\\frac{\\pi(1)^2}{4}=0.7854\\,\\text{cm}^2$."
+      },
+      {
+       "en": "Constant part: $\\frac{aL}{At}=\\frac{0.7854(12)}{78.54(300)}=4.000\\times10^{-4}\\,\\text{s}^{-1}$.",
+       "ar": "الجزء الثابت: $\\frac{aL}{At}=\\frac{0.7854(12)}{78.54(300)}=4.000\\times10^{-4}\\,\\text{s}^{-1}$."
+      },
+      {
+       "en": "Log term: $\\ln\\frac{100}{60}=0.5108$.",
+       "ar": "حد اللوغاريتم: $\\ln\\frac{100}{60}=0.5108$."
+      },
+      {
+       "en": "$k=4.000\\times10^{-4}\\times0.5108=2.04\\times10^{-4}\\,\\text{cm/s}$, a silty sand.",
+       "ar": "$k=4.000\\times10^{-4}\\times0.5108=2.04\\times10^{-4}\\,\\text{cm/s}$ وهي رمل غريني."
+      }
+     ],
+     "ans": {
+      "en": "$k\\approx2.04\\times10^{-4}\\,\\text{cm/s}$.",
+      "ar": "النتيجة: $k\\approx2.04\\times10^{-4}\\,\\text{cm/s}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the discharge velocity as the real water speed in the pores.",
+      "ar": "استخدام سرعة التصريف على أنها السرعة الحقيقية للماء في المسام."
+     },
+     "cause": {
+      "en": "Forgetting that water only moves through the voids, not the whole area.",
+      "ar": "نسيان أن الماء يتحرك في الفراغات فقط لا في المساحة كلها."
+     },
+     "right": {
+      "en": "Real speed is $v_s=\\frac{v}{n}$, always larger than $v=ki$.",
+      "ar": "السرعة الحقيقية $v_s=\\frac{v}{n}$ وهي دائما أكبر من $v=ki$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the natural log in the constant head formula or log base 10 in the falling head formula without checking.",
+      "ar": "استخدام اللوغاريتم الطبيعي في صيغة الشحنة الثابتة أو العشري في الشحنة المتناقصة دون تدقيق."
+     },
+     "cause": {
+      "en": "Mixing the two formulas.",
+      "ar": "الخلط بين الصيغتين."
+     },
+     "right": {
+      "en": "Constant head has no log. Falling head uses $\\ln$ (or $2.303\\log_{10}$).",
+      "ar": "الشحنة الثابتة بلا لوغاريتم. والمتناقصة تستخدم $\\ln$ (أو $2.303\\log_{10}$)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Taking the average of $k$ values for flow across layers.",
+      "ar": "أخذ متوسط قيم $k$ للجريان عموديا على الطبقات."
+     },
+     "cause": {
+      "en": "Assuming the flow is the same in every layer in the same way.",
+      "ar": "افتراض أن الجريان متماثل في كل الطبقات."
+     },
+     "right": {
+      "en": "Across layers the thin low-$k$ layer controls: use $k_{V,eq}=\\frac{\\sum H_i}{\\sum H_i/k_i}$. Parallel to layers the high-$k$ layer controls.",
+      "ar": "عموديا على الطبقات تتحكم الطبقة الرقيقة ذات $k$ المنخفض: استخدم $k_{V,eq}=\\frac{\\sum H_i}{\\sum H_i/k_i}$. وموازيا للطبقات تتحكم الطبقة ذات $k$ العالي."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Effective stress and pore water pressure",
+    "ar": "الإجهاد الفعال وضغط ماء المسام"
+   },
+   "idea": [
+    {
+     "en": "Stand on a wet sponge at the bottom of a swimming pool. The sponge is squeezed by your weight, but the water in it pushes back and holds part of the load. Only the part carried by the sponge skeleton compresses it. In soil, the grains form the skeleton and the water fills the gaps. The load on the soil is shared: the water takes some, the grains take the rest.",
+     "ar": "قف على إسفنجة مبللة في قاع مسبح. تنضغط الإسفنجة بوزنك لكن الماء داخلها يدفع ويحمل جزءا من الحمل. والجزء الذي يحمله هيكل الإسفنجة هو وحده الذي يضغطها. في التربة تكوّن الحبيبات الهيكل ويملأ الماء الفراغات. فالحمل على التربة مشترك: الماء يحمل جزءا والحبيبات تحمل الباقي."
+    },
+    {
+     "en": "Terzaghi's effective stress principle says that only the grain-to-grain stress changes the volume and the strength of the soil. This is why a soil below the water table is weaker than the same soil above it. The picture stops being exact in one point: the grain contacts are tiny points, so the effective stress is an average over the whole area, not the true stress at a contact.",
+     "ar": "ينص مبدأ الإجهاد الفعال لترزاغي (Terzaghi) على أن إجهاد التلامس بين الحبيبات وحده هو الذي يغير حجم التربة ويحدد مقاومتها. ولهذا تكون التربة تحت منسوب الماء أضعف من التربة نفسها فوقه. ولا يكون التشبيه دقيقا في نقطة: نقاط تلامس الحبيبات صغيرة جدا، فالإجهاد الفعال متوسط على المساحة كلها وليس الإجهاد الحقيقي عند نقطة تلامس."
+    }
+   ],
+   "rule": [
+    {
+     "en": "$\\sigma'=\\sigma-u$. Total vertical stress at depth is the sum of layers: $\\sigma=\\sum\\gamma_iH_i$, using $\\gamma$ (or $\\gamma_d$) above the water table and $\\gamma_{sat}$ below it. Pore pressure below the water table is hydrostatic: $u=\\gamma_wh_w$ where $h_w$ is the depth below the water table (with $\\gamma_w=9.81\\,\\text{kN/m}^3$). Equivalent form below the water table: $\\sigma'=\\sum\\gamma'H_i$ with $\\gamma'=\\gamma_{sat}-\\gamma_w$, valid when there is no flow and no surcharge change.",
+     "ar": "$\\sigma'=\\sigma-u$. الإجهاد الكلي الرأسي (total stress) عند عمق ما هو مجموع الطبقات: $\\sigma=\\sum\\gamma_iH_i$ باستخدام $\\gamma$ (أو $\\gamma_d$) فوق منسوب الماء و$\\gamma_{sat}$ تحته. وضغط الماء (pore water pressure) تحت المنسوب هيدروستاتيكي: $u=\\gamma_wh_w$ حيث $h_w$ العمق تحت منسوب الماء (مع $\\gamma_w=9.81\\,\\text{kN/m}^3$). وهناك صيغة مكافئة تحت المنسوب: $\\sigma'=\\sum\\gamma'H_i$ مع $\\gamma'=\\gamma_{sat}-\\gamma_w$ وتصح عند عدم وجود جريان ولا تغير في الحمل السطحي."
+    },
+    {
+     "en": "Capillary rise: in fine soil water rises above the water table by about $h_c\\approx\\frac{C}{eD_{10}}$ (concept). In the capillary zone the water pressure is negative (suction): $u=-\\gamma_wh$ where $h$ is the height above the water table, so the effective stress increases. Lowering the water table increases $\\sigma'$ and causes settlement. Upward seepage with gradient $i$ reduces the effective stress: $\\sigma'=z\\gamma'-iz\\gamma_w$. It becomes zero at the critical gradient $i_{cr}=\\frac{\\gamma'}{\\gamma_w}=\\frac{G_s-1}{1+e}$ (about 1), and a sand then loses its strength: quick condition (quicksand).",
+     "ar": "الخاصية الشعرية (capillary rise): في التربة الناعمة يرتفع الماء فوق منسوب الماء بمقدار $h_c\\approx\\frac{C}{eD_{10}}$ (للمفهوم فقط). وفي المنطقة الشعرية يكون ضغط الماء سالبا (شفط): $u=-\\gamma_wh$ حيث $h$ الارتفاع فوق المنسوب، فيزداد الإجهاد الفعال. خفض منسوب الماء يزيد $\\sigma'$ ويسبب هبوطا. أما الرشح إلى أعلى بميل $i$ فيقلل الإجهاد الفعال: $\\sigma'=z\\gamma'-iz\\gamma_w$. ويصبح صفرا عند الميل الحرج (critical gradient) $i_{cr}=\\frac{\\gamma'}{\\gamma_w}=\\frac{G_s-1}{1+e}$ (نحو 1)، وعندها يفقد الرمل مقاومته: الحالة السريعة (الرمال المتحركة)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can draw the stress profile of any soil deposit, find the stress that really controls settlement and strength, and see why water table changes matter.",
+     "ar": "يمكنك رسم مخطط الإجهاد لأي ترسيب تربة، وإيجاد الإجهاد الذي يتحكم فعلا بالهبوط والمقاومة، وفهم أهمية تغير منسوب الماء."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A profile has sand with $\\gamma=17\\,\\text{kN/m}^3$ from 0 to 3 m, the water table at 3 m, sand with $\\gamma_{sat}=19.5\\,\\text{kN/m}^3$ from 3 to 8 m, and clay with $\\gamma_{sat}=18\\,\\text{kN/m}^3$ from 8 to 14 m. Find $\\sigma$, $u$, $\\sigma'$ at 3, 8 and 14 m.",
+      "ar": "قطاع تربة: رمل $\\gamma=17\\,\\text{kN/m}^3$ من 0 إلى 3 m ومنسوب الماء عند 3 m ورمل $\\gamma_{sat}=19.5\\,\\text{kN/m}^3$ من 3 إلى 8 m وطين $\\gamma_{sat}=18\\,\\text{kN/m}^3$ من 8 إلى 14 m. أوجد $\\sigma$ و$u$ و$\\sigma'$ عند 3 و8 و14 m."
+     },
+     "steps": [
+      {
+       "en": "At 3 m: $\\sigma=3(17)=51.0\\,\\text{kPa}$, $u=0$, $\\sigma'=51.0\\,\\text{kPa}$.",
+       "ar": "عند 3 m: $\\sigma=3(17)=51.0\\,\\text{kPa}$ و$u=0$ و$\\sigma'=51.0\\,\\text{kPa}$."
+      },
+      {
+       "en": "At 8 m: $\\sigma=51.0+5(19.5)=148.5\\,\\text{kPa}$, $u=5(9.81)=49.05\\,\\text{kPa}$.",
+       "ar": "عند 8 m: $\\sigma=51.0+5(19.5)=148.5\\,\\text{kPa}$ و$u=5(9.81)=49.05\\,\\text{kPa}$."
+      },
+      {
+       "en": "So $\\sigma'(8)=148.5-49.05=99.45\\,\\text{kPa}$. At 14 m: $\\sigma=148.5+6(18)=256.5\\,\\text{kPa}$, $u=11(9.81)=107.91\\,\\text{kPa}$.",
+       "ar": "إذن $\\sigma'(8)=148.5-49.05=99.45\\,\\text{kPa}$. وعند 14 m: $\\sigma=148.5+6(18)=256.5\\,\\text{kPa}$ و$u=11(9.81)=107.91\\,\\text{kPa}$."
+      },
+      {
+       "en": "$\\sigma'(14)=256.5-107.91=148.59\\,\\text{kPa}$. Check by $\\gamma'$: $3(17)+5(9.69)+6(8.19)=148.59$.",
+       "ar": "$\\sigma'(14)=256.5-107.91=148.59\\,\\text{kPa}$. تحقق بـ $\\gamma'$: $3(17)+5(9.69)+6(8.19)=148.59$."
+      }
+     ],
+     "ans": {
+      "en": "At 3 m: $51.0$, $0$, $51.0$. At 8 m: $148.5$, $49.05$, $99.45$. At 14 m: $256.5$, $107.91$, $148.59\\,\\text{kPa}$.",
+      "ar": "عند 3 m: $51.0$ و$0$ و$51.0$. عند 8 m: $148.5$ و$49.05$ و$99.45$. عند 14 m: $256.5$ و$107.91$ و$148.59\\,\\text{kPa}$."
+     }
+    },
+    {
+     "q": {
+      "en": "Silt: the water table is at 4 m depth. Capillary rise is $1.5\\,\\text{m}$ (saturated, $\\gamma_{sat}=18.5\\,\\text{kN/m}^3$). Above the capillary zone the soil has $\\gamma=16\\,\\text{kN/m}^3$. Find $\\sigma'$ at 2.5 m, 4 m and 8 m depth (all silt, $\\gamma_{sat}=18.5$ below 2.5 m).",
+      "ar": "غرين: منسوب الماء عند عمق 4 m والارتفاع الشعري $1.5\\,\\text{m}$ (مشبع $\\gamma_{sat}=18.5\\,\\text{kN/m}^3$). فوق المنطقة الشعرية $\\gamma=16\\,\\text{kN/m}^3$. أوجد $\\sigma'$ عند 2.5 m و4 m و8 m (كلها غرين $\\gamma_{sat}=18.5$ تحت 2.5 m)."
+     },
+     "steps": [
+      {
+       "en": "Capillary zone is 2.5 m to 4 m. At 2.5 m: $\\sigma=2.5(16)=40.0\\,\\text{kPa}$.",
+       "ar": "المنطقة الشعرية من 2.5 m إلى 4 m. عند 2.5 m: $\\sigma=2.5(16)=40.0\\,\\text{kPa}$."
+      },
+      {
+       "en": "Pore pressure there is suction: $u=-1.5(9.81)=-14.72\\,\\text{kPa}$, so $\\sigma'=40.0-(-14.72)=54.72\\,\\text{kPa}$.",
+       "ar": "ضغط الماء هناك شفط: $u=-1.5(9.81)=-14.72\\,\\text{kPa}$ فيكون $\\sigma'=40.0-(-14.72)=54.72\\,\\text{kPa}$."
+      },
+      {
+       "en": "At 4 m: $\\sigma=40.0+1.5(18.5)=67.75\\,\\text{kPa}$, $u=0$, so $\\sigma'=67.75\\,\\text{kPa}$.",
+       "ar": "عند 4 m: $\\sigma=40.0+1.5(18.5)=67.75\\,\\text{kPa}$ و$u=0$ فيكون $\\sigma'=67.75\\,\\text{kPa}$."
+      },
+      {
+       "en": "At 8 m: $\\sigma=67.75+4(18.5)=141.75\\,\\text{kPa}$, $u=4(9.81)=39.24\\,\\text{kPa}$, $\\sigma'=102.51\\,\\text{kPa}$.",
+       "ar": "عند 8 m: $\\sigma=67.75+4(18.5)=141.75\\,\\text{kPa}$ و$u=4(9.81)=39.24\\,\\text{kPa}$ و$\\sigma'=102.51\\,\\text{kPa}$."
+      }
+     ],
+     "ans": {
+      "en": "$\\sigma'=54.72$ at 2.5 m, $67.75$ at 4 m, $102.51\\,\\text{kPa}$ at 8 m. Capillary suction raised the effective stress at 2.5 m.",
+      "ar": "$\\sigma'=54.72$ عند 2.5 m و$67.75$ عند 4 m و$102.51\\,\\text{kPa}$ عند 8 m. الشفط الشعري رفع الإجهاد الفعال عند 2.5 m."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $\\gamma_{sat}$ for $\\sigma$ and then using $\\gamma'$ again for $\\sigma'$.",
+      "ar": "استخدام $\\gamma_{sat}$ لحساب $\\sigma$ ثم استخدام $\\gamma'$ مرة ثانية لحساب $\\sigma'$."
+     },
+     "cause": {
+      "en": "Subtracting water twice.",
+      "ar": "طرح الماء مرتين."
+     },
+     "right": {
+      "en": "Either do $\\sigma-u$ with $\\gamma_{sat}$, or add up $\\gamma'H$. Never both.",
+      "ar": "إما $\\sigma-u$ مع $\\gamma_{sat}$ أو جمع $\\gamma'H$. لا تجمع الاثنين."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Measuring $u$ from the ground surface.",
+      "ar": "قياس $u$ من سطح الأرض."
+     },
+     "cause": {
+      "en": "Habit from depth measurements.",
+      "ar": "عادة من قياس الأعماق."
+     },
+     "right": {
+      "en": "$u=\\gamma_w\\times$(depth below the water table).",
+      "ar": "$u=\\gamma_w\\times$ (العمق تحت منسوب الماء)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Thinking a falling water table lowers $\\sigma'$.",
+      "ar": "الاعتقاد أن هبوط منسوب الماء يخفض $\\sigma'$."
+     },
+     "cause": {
+      "en": "Thinking lower water means less load.",
+      "ar": "ظن أن الماء الأقل يعني حملا أقل."
+     },
+     "right": {
+      "en": "Lower water table means lower $u$ so higher $\\sigma'$, which compresses the clay and causes settlement.",
+      "ar": "هبوط المنسوب يعني $u$ أقل فيزداد $\\sigma'$ وينضغط الطين ويحدث هبوط."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Stress increase under loads (Boussinesq and the 2:1 method)",
+    "ar": "زيادة الإجهاد تحت الأحمال (بوسينسك وطريقة 2:1)"
+   },
+   "idea": [
+    {
+     "en": "Press a finger into a thick pillow. The surface under your finger sinks, but the pillow also feels the push far below and to the sides, weaker and weaker as you go deeper. A load on the ground does the same: the stress spreads out in a bulb shape, big just under the load and small far from it.",
+     "ar": "اضغط بإصبعك على وسادة سميكة. يغوص السطح تحت إصبعك لكن الوسادة تحس بالضغط أيضا في العمق وإلى الجانبين، أضعف فأضعف كلما ابتعدت. الحمل على الأرض يفعل مثل ذلك: ينتشر الإجهاد على شكل بصلة، كبير تحت الحمل مباشرة وصغير بعيدا عنه."
+    },
+    {
+     "en": "This spread matters because the soil must be checked at depth: a thick clay layer 5 m below a footing feels only a small part of the footing pressure, and we need how small. Boussinesq solved the exact case for an ideal elastic, uniform soil. Real soil is layered and not perfectly elastic, so the answers are estimates, but they are good enough for settlement work.",
+     "ar": "هذا الانتشار مهم لأن التربة يجب أن تُفحص في العمق: طبقة طين سميكة على عمق 5 m تحت أساس لا تحس إلا بجزء صغير من ضغط الأساس، ونحتاج لمعرفة مقدار هذا الجزء. حل بوسينسك (Boussinesq) الحالة الدقيقة لتربة مرنة مثالية متجانسة. والتربة الحقيقية طبقية وليست مرنة تماما، فالنتائج تقديرية لكنها كافية لأعمال الهبوط."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Point load $Q$ (Boussinesq): vertical stress increase at depth $z$ and horizontal distance $r$: $\\Delta\\sigma=\\frac{3Q}{2\\pi z^2}\\left[\\frac{1}{1+(r/z)^2}\\right]^{5/2}$. Directly below the load ($r=0$): $\\Delta\\sigma=\\frac{0.4775\\,Q}{z^2}$. Stress falls with $z^2$ and does not depend on the soil modulus.",
+     "ar": "الحمل المركز (point load) $Q$ (بوسينسك): الزيادة في الإجهاد الرأسي عند عمق $z$ وبعد أفقي $r$: $\\Delta\\sigma=\\frac{3Q}{2\\pi z^2}\\left[\\frac{1}{1+(r/z)^2}\\right]^{5/2}$. تحت الحمل مباشرة ($r=0$): $\\Delta\\sigma=\\frac{0.4775\\,Q}{z^2}$. ينخفض الإجهاد مع $z^2$ ولا يعتمد على معامل مرونة التربة."
+    },
+    {
+     "en": "Rectangular area $B\\times L$ with uniform pressure $q_0$: under a corner, $\\Delta\\sigma=q_0I$ where $I$ is an influence factor from a chart or table (it depends on $m=B/z$ and $n=L/z$; for example $I=0.175$ for $m=n=1$). For a point under the centre, divide the area into four rectangles meeting at that point and add four corner results. Approximate 2:1 method: the load spreads at a slope of 2 vertical to 1 horizontal, so $\\Delta\\sigma=\\frac{Q}{(B+z)(L+z)}$. Under the centre of a square footing the stress is about $0.34q_0$ at $z=B$ and about $0.11q_0$ at $z=2B$; under a strip footing it is about $0.55q_0$ at $z=B$ and $0.31q_0$ at $z=2B$ (the pressure bulb). Below about $2B$ to $3B$ the stress of a square footing is small (check your notes for the exact charts).",
+     "ar": "مساحة مستطيلة $B\\times L$ بضغط منتظم $q_0$: تحت الركن $\\Delta\\sigma=q_0I$ حيث $I$ معامل تأثير من مخطط أو جدول (يعتمد على $m=B/z$ و$n=L/z$؛ مثلا $I=0.175$ عند $m=n=1$). وللنقطة تحت المركز قسّم المساحة إلى أربعة مستطيلات تلتقي في النقطة واجمع أربع نتائج للركن. الطريقة التقريبية 2:1: ينتشر الحمل بميل 2 رأسي إلى 1 أفقي فيكون $\\Delta\\sigma=\\frac{Q}{(B+z)(L+z)}$. وتحت مركز الأساس المربع يكون الإجهاد نحو $0.34q_0$ عند $z=B$ ونحو $0.11q_0$ عند $z=2B$؛ وتحت الأساس الشريطي نحو $0.55q_0$ عند $z=B$ و$0.31q_0$ عند $z=2B$ (بصلة الضغط pressure bulb). وتحت $2B$ إلى $3B$ يصبح إجهاد الأساس المربع صغيرا (راجع المخططات في ملاحظاتك)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find the extra stress a footing or embankment adds at any depth, which is the input to every settlement calculation.",
+     "ar": "يمكنك إيجاد الإجهاد الإضافي الذي يضيفه أساس أو ردم عند أي عمق، وهو المدخل لكل حساب هبوط."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A point load $Q=500\\,\\text{kN}$ acts on the ground surface. Find the stress increase at $z=4\\,\\text{m}$ directly below it and at $r=2\\,\\text{m}$ from its axis at the same depth.",
+      "ar": "حمل مركز $Q=500\\,\\text{kN}$ يؤثر على سطح الأرض. أوجد زيادة الإجهاد عند $z=4\\,\\text{m}$ تحته مباشرة وعند $r=2\\,\\text{m}$ من محوره في العمق نفسه."
+     },
+     "steps": [
+      {
+       "en": "Below the load: $I_B=\\frac{3}{2\\pi}=0.4775$, $\\Delta\\sigma=\\frac{0.4775(500)}{4^2}=14.92\\,\\text{kPa}$.",
+       "ar": "تحت الحمل: $I_B=\\frac{3}{2\\pi}=0.4775$ و$\\Delta\\sigma=\\frac{0.4775(500)}{4^2}=14.92\\,\\text{kPa}$."
+      },
+      {
+       "en": "At $r=2$ m: $\\frac{r}{z}=0.50$, $1+(r/z)^2=1.25$.",
+       "ar": "عند $r=2$ m: $\\frac{r}{z}=0.50$ و$1+(r/z)^2=1.25$."
+      },
+      {
+       "en": "$I_B=0.4775\\times(1.25)^{-2.5}=0.2733$.",
+       "ar": "الحساب: $I_B=0.4775\\times(1.25)^{-2.5}=0.2733$."
+      },
+      {
+       "en": "$\\Delta\\sigma=\\frac{0.2733(500)}{4^2}=8.54\\,\\text{kPa}$, about 57 percent of the value under the load.",
+       "ar": "$\\Delta\\sigma=\\frac{0.2733(500)}{4^2}=8.54\\,\\text{kPa}$ أي نحو 57 بالمئة من القيمة تحت الحمل."
+      }
+     ],
+     "ans": {
+      "en": "$\\Delta\\sigma=14.92\\,\\text{kPa}$ below the load and $8.54\\,\\text{kPa}$ at $r=2$ m.",
+      "ar": "$\\Delta\\sigma=14.92\\,\\text{kPa}$ تحت الحمل و$8.54\\,\\text{kPa}$ عند $r=2$ m."
+     }
+    },
+    {
+     "q": {
+      "en": "A footing $2\\,\\text{m}\\times3\\,\\text{m}$ carries a column load of $600\\,\\text{kN}$. Using the 2:1 method, find the stress increase at the centre line at 3 m and at 6 m below the base.",
+      "ar": "أساس $2\\,\\text{m}\\times3\\,\\text{m}$ يحمل حمل عمود $600\\,\\text{kN}$. باستخدام طريقة 2:1 أوجد زيادة الإجهاد على الخط المركزي عند 3 m وعند 6 m تحت القاعدة."
+     },
+     "steps": [
+      {
+       "en": "Contact pressure: $q_0=\\frac{600}{2\\times3}=100\\,\\text{kPa}$.",
+       "ar": "ضغط التلامس: $q_0=\\frac{600}{2\\times3}=100\\,\\text{kPa}$."
+      },
+      {
+       "en": "At $z=3$ m: area is $(2+3)(3+3)=5\\times6=30\\,\\text{m}^2$.",
+       "ar": "عند $z=3$ m: المساحة $(2+3)(3+3)=5\\times6=30\\,\\text{m}^2$."
+      },
+      {
+       "en": "$\\Delta\\sigma=\\frac{600}{30}=20.00\\,\\text{kPa}$.",
+       "ar": "الحساب: $\\Delta\\sigma=\\frac{600}{30}=20.00\\,\\text{kPa}$."
+      },
+      {
+       "en": "At $z=6$ m: $(2+6)(3+6)=8\\times9=72\\,\\text{m}^2$, so $\\Delta\\sigma=\\frac{600}{72}=8.33\\,\\text{kPa}$.",
+       "ar": "عند $z=6$ m: $(2+6)(3+6)=8\\times9=72\\,\\text{m}^2$ فيكون $\\Delta\\sigma=\\frac{600}{72}=8.33\\,\\text{kPa}$."
+      }
+     ],
+     "ans": {
+      "en": "$\\Delta\\sigma=20.0\\,\\text{kPa}$ at 3 m and $8.33\\,\\text{kPa}$ at 6 m (from $100\\,\\text{kPa}$ at the base).",
+      "ar": "$\\Delta\\sigma=20.0\\,\\text{kPa}$ عند 3 m و$8.33\\,\\text{kPa}$ عند 6 m (من $100\\,\\text{kPa}$ عند القاعدة)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Adding the full footing pressure to the soil at depth.",
+      "ar": "إضافة ضغط الأساس كاملا إلى التربة في العمق."
+     },
+     "cause": {
+      "en": "Forgetting the stress spreads and weakens.",
+      "ar": "نسيان أن الإجهاد ينتشر ويضعف."
+     },
+     "right": {
+      "en": "Always find $\\Delta\\sigma$ at the depth you check (middle of the layer).",
+      "ar": "احسب دائما $\\Delta\\sigma$ عند العمق الذي تفحصه (منتصف الطبقة)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $z$ measured from the ground surface instead of from the footing base.",
+      "ar": "استخدام $z$ مقيسا من سطح الأرض بدل قاعدة الأساس."
+     },
+     "cause": {
+      "en": "The stress source is the footing base.",
+      "ar": "مصدر الإجهاد هو قاعدة الأساس."
+     },
+     "right": {
+      "en": "$z$ is the depth below the loaded area, not below the surface.",
+      "ar": "$z$ هو العمق تحت المساحة المحملة لا تحت السطح."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Applying the influence factor $I$ of a corner at the centre directly.",
+      "ar": "تطبيق معامل التأثير $I$ للركن على المركز مباشرة."
+     },
+     "cause": {
+      "en": "The factor is only for a point under a corner.",
+      "ar": "المعامل خاص بنقطة تحت الركن فقط."
+     },
+     "right": {
+      "en": "For the centre use four rectangles of half size and add: $\\Delta\\sigma=4q_0I$ with $m=\\frac{B/2}{z}$, $n=\\frac{L/2}{z}$.",
+      "ar": "للمركز استخدم أربعة مستطيلات بنصف الحجم واجمع: $\\Delta\\sigma=4q_0I$ مع $m=\\frac{B/2}{z}$ و$n=\\frac{L/2}{z}$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Consolidation settlement (e-log p)",
+    "ar": "هبوط التصلب (منحنى e-log p)"
+   },
+   "idea": [
+    {
+     "en": "Squeeze a wet sponge slowly. Water leaves, the sponge gets thinner, and it stays thinner for as long as you keep squeezing. A saturated clay under a new load does the same: water is pushed out of the gaps, the grains move closer, and the layer gets thinner. This thinning is the settlement of the ground, and it can be many centimetres for a thick soft clay.",
+     "ar": "اضغط إسفنجة مبللة ببطء. يخرج الماء وتصبح الإسفنجة أرق وتبقى أرق ما دمت تضغط. الطين المشبع تحت حمل جديد (هبوط التصلب consolidation) يفعل مثل ذلك: يُدفع الماء من الفراغات وتقترب الحبيبات وتصبح الطبقة أرق. هذا التنحيف هو هبوط الأرض، وقد يبلغ عدة سنتيمترات في طين رخو سميك."
+    },
+    {
+     "en": "The amount of squeeze depends on how much the void ratio $e$ drops when the effective stress rises. Experiments (the oedometer test) show that $e$ falls almost in a straight line when plotted against the logarithm of the effective stress, but with two different slopes: gentle if the clay has seen the stress before, steep if it has not. The sponge picture stops being exact in one way: soil keeps a memory of the largest stress it has ever carried, a sponge does not.",
+     "ar": "مقدار الانضغاط يتوقف على مقدار هبوط نسبة الفراغات $e$ عند ازدياد الإجهاد الفعال. تظهر التجارب (اختبار الأوديومتر oedometer) أن $e$ تهبط تقريبا على خط مستقيم عند رسمها مقابل لوغاريتم الإجهاد الفعال، لكن بميلين مختلفين: خفيف إذا سبق للطين أن تعرض لهذا الإجهاد، وحاد إذا لم يتعرض. ويختلف الإسفنج عن التربة في أن التربة تحتفظ بذاكرة لأكبر إجهاد حملته يوما أما الإسفنجة فلا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Total settlement has three parts: immediate (elastic, quick), primary consolidation (water leaves, slow) and secondary compression (creep, very slow). Primary: $S_c=\\frac{H}{1+e_0}\\Delta e$ with $\\Delta e=C_c\\log\\frac{\\sigma'_f}{\\sigma'_0}$ on the steep (virgin) line, where $C_c$ is the compression index (slope of the virgin line in $e$ against $\\log\\sigma'$), $\\sigma'_0$ the initial effective stress at mid-depth of the layer and $\\sigma'_f=\\sigma'_0+\\Delta\\sigma$. Or $S_c=m_v\\Delta\\sigma' H$. A common estimate (Terzaghi and Peck) for undisturbed clay of low to medium sensitivity is $C_c\\approx0.009(LL-10)$ (check your notes). From two points: $C_c=\\frac{e_1-e_2}{\\log(\\sigma'_2/\\sigma'_1)}$.",
+     "ar": "الهبوط الكلي له ثلاثة أجزاء: فوري (مرن وسريع) وتصلب أولي (primary consolidation يخرج الماء وهو بطيء) وانضغاط ثانوي (زحف creep وبطيء جدا). الأولي: $S_c=\\frac{H}{1+e_0}\\Delta e$ مع $\\Delta e=C_c\\log\\frac{\\sigma'_f}{\\sigma'_0}$ على الخط الحاد (الخط البكر virgin) حيث $C_c$ دليل الانضغاط (compression index) وهو ميل الخط البكر في $e$ مقابل $\\log\\sigma'$ و$\\sigma'_0$ الإجهاد الفعال الابتدائي عند منتصف الطبقة و$\\sigma'_f=\\sigma'_0+\\Delta\\sigma$. أو $S_c=m_v\\Delta\\sigma' H$. وتقدير شائع (ترزاغي وبيك) للطين غير المضطرب قليل إلى متوسط الحساسية $C_c\\approx0.009(LL-10)$ (راجع ملاحظاتك). ومن نقطتين: $C_c=\\frac{e_1-e_2}{\\log(\\sigma'_2/\\sigma'_1)}$."
+    },
+    {
+     "en": "Preconsolidation pressure $\\sigma'_c$ is the largest past effective stress (found by the Casagrande construction on the $e$-$\\log\\sigma'$ curve). $OCR=\\frac{\\sigma'_c}{\\sigma'_0}$. Normally consolidated (NC): $OCR=1$. Overconsolidated (OC): $OCR>1$, with a recompression slope $C_s$ much smaller than $C_c$. Cases: NC: $S_c=\\frac{C_cH}{1+e_0}\\log\\frac{\\sigma'_f}{\\sigma'_0}$. OC with $\\sigma'_f\\le\\sigma'_c$: $S_c=\\frac{C_sH}{1+e_0}\\log\\frac{\\sigma'_f}{\\sigma'_0}$. OC with $\\sigma'_f>\\sigma'_c$: $S_c=\\frac{H}{1+e_0}\\left[C_s\\log\\frac{\\sigma'_c}{\\sigma'_0}+C_c\\log\\frac{\\sigma'_f}{\\sigma'_c}\\right]$. For thick layers divide into sublayers and sum.",
+     "ar": "إجهاد ما قبل التصلب (preconsolidation pressure) $\\sigma'_c$ هو أكبر إجهاد فعال سابق (يُحدد بطريقة كازاغراندي على منحنى $e$-$\\log\\sigma'$). نسبة الإفراط في التصلب $OCR=\\frac{\\sigma'_c}{\\sigma'_0}$. التربة المتصلبة عاديا (NC): $OCR=1$. والمفرطة التصلب (OC): $OCR>1$ مع ميل إعادة الانضغاط $C_s$ أصغر بكثير من $C_c$. الحالات: NC: $S_c=\\frac{C_cH}{1+e_0}\\log\\frac{\\sigma'_f}{\\sigma'_0}$. OC مع $\\sigma'_f\\le\\sigma'_c$: $S_c=\\frac{C_sH}{1+e_0}\\log\\frac{\\sigma'_f}{\\sigma'_0}$. OC مع $\\sigma'_f>\\sigma'_c$: $S_c=\\frac{H}{1+e_0}\\left[C_s\\log\\frac{\\sigma'_c}{\\sigma'_0}+C_c\\log\\frac{\\sigma'_f}{\\sigma'_c}\\right]$. وللطبقات السميكة قسّمها إلى طبقات فرعية واجمع."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can predict how much a building or embankment on clay will settle, and decide if it is acceptable.",
+     "ar": "يمكنك توقع مقدار هبوط مبنى أو ردم على طين، وتقرير ما إذا كان مقبولا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A normally consolidated clay layer $4\\,\\text{m}$ thick has $e_0=1.1$ and $C_c=0.35$. At mid-depth $\\sigma'_0=80\\,\\text{kPa}$ and a new load adds $\\Delta\\sigma=50\\,\\text{kPa}$ there. Find the primary consolidation settlement.",
+      "ar": "طبقة طين متصلبة عاديا سمكها $4\\,\\text{m}$ فيها $e_0=1.1$ و$C_c=0.35$. عند منتصف العمق $\\sigma'_0=80\\,\\text{kPa}$ وحمل جديد يضيف $\\Delta\\sigma=50\\,\\text{kPa}$ هناك. أوجد هبوط التصلب الأولي."
+     },
+     "steps": [
+      {
+       "en": "Final effective stress: $\\sigma'_f=80+50=130\\,\\text{kPa}$.",
+       "ar": "الإجهاد الفعال النهائي: $\\sigma'_f=80+50=130\\,\\text{kPa}$."
+      },
+      {
+       "en": "Log term: $\\log\\frac{130}{80}=0.2109$.",
+       "ar": "حد اللوغاريتم: $\\log\\frac{130}{80}=0.2109$."
+      },
+      {
+       "en": "Factor: $\\frac{C_cH}{1+e_0}=\\frac{0.35(4)}{2.1}=0.6667\\,\\text{m}$.",
+       "ar": "المعامل: $\\frac{C_cH}{1+e_0}=\\frac{0.35(4)}{2.1}=0.6667\\,\\text{m}$."
+      },
+      {
+       "en": "$S_c=0.6667\\times0.2109=0.1406\\,\\text{m}$.",
+       "ar": "الحساب: $S_c=0.6667\\times0.2109=0.1406\\,\\text{m}$."
+      }
+     ],
+     "ans": {
+      "en": "$S_c\\approx141\\,\\text{mm}$ ($14.1\\,\\text{cm}$).",
+      "ar": "$S_c\\approx141\\,\\text{mm}$ (أي $14.1\\,\\text{cm}$)."
+     }
+    },
+    {
+     "q": {
+      "en": "An overconsolidated clay $3\\,\\text{m}$ thick: $e_0=0.9$, $C_c=0.3$, $C_s=0.06$, $\\sigma'_0=100\\,\\text{kPa}$, $\\sigma'_c=150\\,\\text{kPa}$, $\\Delta\\sigma=100\\,\\text{kPa}$. Find $OCR$ and $S_c$.",
+      "ar": "طين مفرط التصلب سمكه $3\\,\\text{m}$: $e_0=0.9$ و$C_c=0.3$ و$C_s=0.06$ و$\\sigma'_0=100\\,\\text{kPa}$ و$\\sigma'_c=150\\,\\text{kPa}$ و$\\Delta\\sigma=100\\,\\text{kPa}$. أوجد $OCR$ و$S_c$."
+     },
+     "steps": [
+      {
+       "en": "$OCR=\\frac{150}{100}=1.5$ and $\\sigma'_f=200\\,\\text{kPa}>\\sigma'_c$, so the curve crosses the preconsolidation pressure: use two parts.",
+       "ar": "$OCR=\\frac{150}{100}=1.5$ و$\\sigma'_f=200\\,\\text{kPa}>\\sigma'_c$ فالمنحنى يعبر إجهاد ما قبل التصلب: نستخدم جزأين."
+      },
+      {
+       "en": "Recompression part: $C_s\\log\\frac{150}{100}=0.06(0.1761)=0.01057$.",
+       "ar": "جزء إعادة الانضغاط: $C_s\\log\\frac{150}{100}=0.06(0.1761)=0.01057$."
+      },
+      {
+       "en": "Virgin part: $C_c\\log\\frac{200}{150}=0.3(0.1249)=0.03748$.",
+       "ar": "الجزء البكر: $C_c\\log\\frac{200}{150}=0.3(0.1249)=0.03748$."
+      },
+      {
+       "en": "$S_c=\\frac{3}{1+0.9}(0.01057+0.03748)=1.5789(0.04805)=0.0759\\,\\text{m}$.",
+       "ar": "الحساب: $S_c=\\frac{3}{1+0.9}(0.01057+0.03748)=1.5789(0.04805)=0.0759\\,\\text{m}$."
+      }
+     ],
+     "ans": {
+      "en": "$OCR=1.5$, $S_c\\approx76\\,\\text{mm}$. Using $C_c$ for the whole range would give a larger and wrong value.",
+      "ar": "$OCR=1.5$ و$S_c\\approx76\\,\\text{mm}$. استخدام $C_c$ للمدى كله يعطي قيمة أكبر وخاطئة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the same $C_c$ for an overconsolidated clay below its preconsolidation pressure.",
+      "ar": "استخدام $C_c$ نفسه لطين مفرط التصلب تحت إجهاد ما قبل التصلب."
+     },
+     "cause": {
+      "en": "Forgetting the flatter recompression line.",
+      "ar": "نسيان خط إعادة الانضغاط الأقل ميلا."
+     },
+     "right": {
+      "en": "Compare $\\sigma'_f$ with $\\sigma'_c$ first, then use $C_s$ below it and $C_c$ above it.",
+      "ar": "قارن $\\sigma'_f$ مع $\\sigma'_c$ أولا ثم استخدم $C_s$ تحته و$C_c$ فوقه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using total stress $\\sigma_0$ in the log term.",
+      "ar": "استخدام الإجهاد الكلي $\\sigma_0$ في حد اللوغاريتم."
+     },
+     "cause": {
+      "en": "Forgetting that settlement follows effective stress.",
+      "ar": "نسيان أن الهبوط يتبع الإجهاد الفعال."
+     },
+     "right": {
+      "en": "Use $\\sigma'_0$ (after subtracting pore pressure) at the middle of the layer.",
+      "ar": "استخدم $\\sigma'_0$ (بعد طرح ضغط الماء) عند منتصف الطبقة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $\\ln$ instead of $\\log_{10}$ with $C_c$.",
+      "ar": "استخدام $\\ln$ بدل $\\log_{10}$ مع $C_c$."
+     },
+     "cause": {
+      "en": "The calculator button is the wrong one.",
+      "ar": "زر الآلة الحاسبة خاطئ."
+     },
+     "right": {
+      "en": "$C_c$ is defined with base-10 logarithm. Use the $\\log$ key.",
+      "ar": "$C_c$ معرّف باللوغاريتم العشري. استخدم زر $\\log$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Rate of consolidation (Terzaghi one-dimensional theory)",
+    "ar": "سرعة التصلب (نظرية ترزاغي أحادية البعد)"
+   },
+   "idea": [
+    {
+     "en": "A wet sponge squeezed under a heavy lid lets water out only through its edges. A thin sponge empties fast; a thick one empties slowly. A fine-pored sponge empties slower than a coarse one. Clay settlement is the same: how long it takes depends on how far the water must travel to leave and how easily it moves through the clay.",
+     "ar": "إسفنجة مبللة تحت غطاء ثقيل لا يخرج الماء منها إلا من أطرافها. الإسفنجة الرقيقة تفرغ بسرعة والسميكة ببطء، وذات المسام الدقيقة تفرغ أبطأ من الخشنة. هبوط الطين مثله: الزمن يتوقف على المسافة التي يقطعها الماء ليخرج وعلى سهولة حركته في الطين."
+    },
+    {
+     "en": "When the load is first applied to saturated clay, the water carries all of it (excess pore pressure equals $\\Delta\\sigma$). As water drains, the excess pressure falls to zero and the grains take over the load, which is when the settlement happens. Terzaghi turned this into one equation and a single time factor $T_v$. The model assumes one-dimensional flow, a constant $c_v$ and small strains, so real clays that are layered or very thick can behave a little differently.",
+     "ar": "عند تطبيق الحمل أول مرة على طين مشبع يحمله الماء كله (ضغط الماء الزائد يساوي $\\Delta\\sigma$). ومع تصريف الماء ينخفض الضغط الزائد إلى الصفر وتتسلم الحبيبات الحمل، وعندها يحدث الهبوط. حوّل ترزاغي هذا إلى معادلة واحدة وعامل زمن واحد $T_v$. يفترض النموذج جريانا أحادي البعد و$c_v$ ثابتا وانفعالات صغيرة، لذلك قد تختلف الطينات الطبقية أو السميكة جدا قليلا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Time factor $T_v=\\frac{c_vt}{H_{dr}^2}$, where $c_v$ is the coefficient of consolidation (m$^2$/year), $t$ time and $H_{dr}$ the longest drainage path: half the thickness if water leaves from top and bottom (double drainage), the full thickness if only one side drains (single drainage).",
+     "ar": "عامل الزمن (time factor) $T_v=\\frac{c_vt}{H_{dr}^2}$ حيث $c_v$ معامل التصلب (coefficient of consolidation) بوحدة m$^2$/year و$t$ الزمن و$H_{dr}$ أطول مسار تصريف: نصف السمك إذا خرج الماء من الأعلى والأسفل (تصريف مزدوج) والسمك كله إذا صرّف جانب واحد (تصريف مفرد)."
+    },
+    {
+     "en": "Average degree of consolidation $U$ (fraction of final settlement reached): for $U<60\\%$, $T_v=\\frac{\\pi}{4}U^2$ ($U$ as a fraction); for $U>60\\%$, $T_v=1.781-0.933\\log(100-U\\%)$. Key values: $U=50\\%$ at $T_v=0.197$, $U=90\\%$ at $T_v=0.848$. Settlement at time $t$ is $S_t=U\\,S_c$. Time scales with $H_{dr}^2$: doubling the drainage path makes it four times slower. Pore pressure falls to near zero as $U\\to100\\%$. In the lab, $c_v$ comes from the oedometer test by fitting the time-settlement curve (Casagrande log-time method or Taylor square-root-time method). Sand drains and surcharge speed up consolidation (concept).",
+     "ar": "متوسط درجة التصلب (degree of consolidation) $U$ (نسبة الهبوط النهائي المتحققة): لـ $U<60\\%$ يكون $T_v=\\frac{\\pi}{4}U^2$ ($U$ ككسر)؛ ولـ $U>60\\%$ يكون $T_v=1.781-0.933\\log(100-U\\%)$. قيم مفتاحية: $U=50\\%$ عند $T_v=0.197$ و$U=90\\%$ عند $T_v=0.848$. الهبوط عند الزمن $t$ هو $S_t=U\\,S_c$. الزمن يتناسب مع $H_{dr}^2$ فمضاعفة مسار التصريف تجعله أبطأ أربع مرات. ويقترب ضغط الماء من الصفر عندما $U\\to100\\%$. ويُستخرج $c_v$ في المختبر من اختبار الأوديومتر بمطابقة منحنى الهبوط مع الزمن (طريقة كازاغراندي لوغاريتم الزمن أو طريقة تايلور الجذر التربيعي للزمن). وتسرّع المصارف الرملية والحمل الإضافي (surcharge) التصلب (للمفهوم)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can say when a settlement will happen, for example how many years before a building on clay stops moving.",
+     "ar": "يمكنك تحديد متى يحدث الهبوط، مثلا بعد كم سنة يتوقف مبنى على طين عن الحركة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A $4\\,\\text{m}$ clay layer drains at the top and bottom. $c_v=1.5\\,\\text{m}^2/\\text{year}$. Find the time for 50 percent and 90 percent consolidation.",
+      "ar": "طبقة طين سمكها $4\\,\\text{m}$ تصرّف من الأعلى والأسفل. $c_v=1.5\\,\\text{m}^2/\\text{year}$. أوجد زمن 50 بالمئة و90 بالمئة من التصلب."
+     },
+     "steps": [
+      {
+       "en": "Double drainage: $H_{dr}=\\frac{4}{2}=2\\,\\text{m}$.",
+       "ar": "تصريف مزدوج: $H_{dr}=\\frac{4}{2}=2\\,\\text{m}$."
+      },
+      {
+       "en": "$U=50\\%$: $T_v=\\frac{\\pi}{4}(0.5)^2=0.1963$, so $t_{50}=\\frac{T_vH_{dr}^2}{c_v}=\\frac{0.1963(2)^2}{1.5}=0.524\\,\\text{year}$.",
+       "ar": "$U=50\\%$: $T_v=\\frac{\\pi}{4}(0.5)^2=0.1963$ فيكون $t_{50}=\\frac{T_vH_{dr}^2}{c_v}=\\frac{0.1963(2)^2}{1.5}=0.524\\,\\text{year}$."
+      },
+      {
+       "en": "$U=90\\%$: $T_v=1.781-0.933\\log(10)=0.848$.",
+       "ar": "الحساب: $U=90\\%$: $T_v=1.781-0.933\\log(10)=0.848$."
+      },
+      {
+       "en": "$t_{90}=\\frac{0.848(2)^2}{1.5}=2.26\\,\\text{year}$. Also $t_{50}=6.3$ months.",
+       "ar": "$t_{90}=\\frac{0.848(2)^2}{1.5}=2.26\\,\\text{year}$. وأيضا $t_{50}=6.3$ شهرا."
+      }
+     ],
+     "ans": {
+      "en": "$t_{50}\\approx0.52$ year ($\\approx6.3$ months), $t_{90}\\approx2.26$ year.",
+      "ar": "$t_{50}\\approx0.52$ سنة (نحو $6.3$ شهرا) و$t_{90}\\approx2.26$ سنة."
+     }
+    },
+    {
+     "q": {
+      "en": "The same clay layer (4 m thick, $c_v=1.5\\,\\text{m}^2/\\text{year}$) has an impermeable rock below, so only the top drains. Its final settlement is $141\\,\\text{mm}$ (from the NC example). Find $U$ and the settlement after 1 year, and $t_{90}$.",
+      "ar": "طبقة الطين نفسها (سمكها 4 m و$c_v=1.5\\,\\text{m}^2/\\text{year}$) تحتها صخر غير نفاذ فيصرّف الجزء العلوي فقط. هبوطها النهائي $141\\,\\text{mm}$ (من مثال NC). أوجد $U$ والهبوط بعد سنة واحدة و$t_{90}$."
+     },
+     "steps": [
+      {
+       "en": "Single drainage: $H_{dr}=4\\,\\text{m}$ (full thickness).",
+       "ar": "تصريف مفرد: $H_{dr}=4\\,\\text{m}$ (السمك كله)."
+      },
+      {
+       "en": "$T_v=\\frac{c_vt}{H_{dr}^2}=\\frac{1.5(1)}{4^2}=0.09375$.",
+       "ar": "الحساب: $T_v=\\frac{c_vt}{H_{dr}^2}=\\frac{1.5(1)}{4^2}=0.09375$."
+      },
+      {
+       "en": "$T_v<0.283$ so $U<60\\%$: $U=\\sqrt{\\frac{4T_v}{\\pi}}=\\sqrt{0.1194}=34.5\\%$.",
+       "ar": "$T_v<0.283$ إذن $U<60\\%$: $U=\\sqrt{\\frac{4T_v}{\\pi}}=\\sqrt{0.1194}=34.5\\%$."
+      },
+      {
+       "en": "$S_t=0.3455\\times141=48.7\\,\\text{mm}$. And $t_{90}=\\frac{0.848(4)^2}{1.5}=9.05\\,\\text{year}$, four times the double drainage value.",
+       "ar": "$S_t=0.3455\\times141=48.7\\,\\text{mm}$. و$t_{90}=\\frac{0.848(4)^2}{1.5}=9.05\\,\\text{year}$ أي أربعة أضعاف قيمة التصريف المزدوج."
+      }
+     ],
+     "ans": {
+      "en": "$U\\approx34.5\\%$, settlement after 1 year $\\approx49\\,\\text{mm}$, $t_{90}\\approx9.05$ years.",
+      "ar": "$U\\approx34.5\\%$ والهبوط بعد سنة $\\approx49\\,\\text{mm}$ و$t_{90}\\approx9.05$ سنة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the full thickness as $H_{dr}$ when both faces drain.",
+      "ar": "استخدام السمك كله كـ $H_{dr}$ عندما يصرّف الوجهان."
+     },
+     "cause": {
+      "en": "Forgetting that $H_{dr}$ is the longest path to a drain.",
+      "ar": "نسيان أن $H_{dr}$ هو أطول مسار إلى مصرف."
+     },
+     "right": {
+      "en": "Double drainage: $H_{dr}=H/2$. Single drainage: $H_{dr}=H$.",
+      "ar": "تصريف مزدوج: $H_{dr}=H/2$. وتصريف مفرد: $H_{dr}=H$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Mixing units of $c_v$ and $t$ (cm$^2$/s with years).",
+      "ar": "خلط وحدات $c_v$ و$t$ (cm$^2$/s مع السنوات)."
+     },
+     "cause": {
+      "en": "Copying numbers without converting.",
+      "ar": "نقل الأرقام دون تحويل."
+     },
+     "right": {
+      "en": "Convert so that $c_vt/H_{dr}^2$ is dimensionless. $1\\,\\text{year}=3.156\\times10^7\\,\\text{s}$.",
+      "ar": "حوّل ليكون $c_vt/H_{dr}^2$ بلا وحدات. $1\\,\\text{year}=3.156\\times10^7\\,\\text{s}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Thinking that 50 percent of the time gives 50 percent of the settlement.",
+      "ar": "الظن أن 50 بالمئة من الزمن يعطي 50 بالمئة من الهبوط."
+     },
+     "cause": {
+      "en": "Assuming a straight-line relation.",
+      "ar": "افتراض علاقة خطية."
+     },
+     "right": {
+      "en": "The relation is $T_v=\\frac{\\pi}{4}U^2$ for $U<60\\%$: settlement is fast at first and slows down.",
+      "ar": "العلاقة $T_v=\\frac{\\pi}{4}U^2$ لـ $U<60\\%$: الهبوط سريع في البداية ثم يبطؤ."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Shear strength of soil",
+    "ar": "مقاومة القص للتربة"
+   },
+   "idea": [
+    {
+     "en": "Push a heavy box across a rough floor. The harder the box is pressed onto the floor, the harder it is to slide it. Soil is the same: it fails by sliding of grains over grains, and the more the grains are squeezed together (effective normal stress), the stronger the soil. Some soils also have glue between grains (cohesion), like wet sand held by a little cement.",
+     "ar": "ادفع صندوقا ثقيلا على أرضية خشنة. كلما زاد ضغط الصندوق على الأرض صعب انزلاقه. التربة مثل ذلك: تنهار بانزلاق الحبيبات فوق بعضها، وكلما زاد ضغط الحبيبات معا (الإجهاد العمودي الفعال) زادت المقاومة. وبعض الترب فيها ما يشبه الغراء بين الحبيبات (التماسك cohesion) مثل رمل مبلل يمسكه قليل من الإسمنت."
+    },
+    {
+     "en": "Coulomb described this by a straight line: strength equals glue plus friction. The line is the failure envelope, and the angle of the line is the angle of internal friction. The key point for clays: the strength depends on effective stress, which depends on whether the water can drain during loading. The box picture stops being exact because real soil also changes volume when sheared (dense sand expands, loose sand shrinks).",
+     "ar": "وصف كولومب هذا بخط مستقيم: المقاومة تساوي الغراء مع الاحتكاك. هذا الخط هو غلاف الانهيار (failure envelope) وزاويته هي زاوية الاحتكاك الداخلي (angle of internal friction). والنقطة الأساسية للطين: المقاومة تتبع الإجهاد الفعال الذي يتوقف على قدرة الماء على التصريف أثناء التحميل. ولا ينطبق تشبيه الصندوق تماما لأن التربة الحقيقية تغير حجمها عند القص (الرمل الكثيف يتمدد والرمل المفكك ينكمش)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Mohr-Coulomb: $\\tau_f=c'+\\sigma'\\tan\\phi'$ (effective stress, drained), or $\\tau_f=c+\\sigma\\tan\\phi$ in total stress. For sand and gravel $c'=0$. Direct shear test: a box with a horizontal split; apply normal force $N$ and shear until failure, $\\sigma=\\frac{N}{A}$ and $\\tau_f=\\frac{S}{A}$; repeat at 3 normal stresses and draw the envelope. Simple and quick but the failure plane is forced and drainage is not controlled.",
+     "ar": "موهر-كولومب (Mohr-Coulomb): $\\tau_f=c'+\\sigma'\\tan\\phi'$ (بالإجهاد الفعال والتصريف مسموح)، أو $\\tau_f=c+\\sigma\\tan\\phi$ بالإجهاد الكلي. للرمل والحصى $c'=0$. اختبار القص المباشر (direct shear): صندوق بشق أفقي، تُطبق قوة عمودية $N$ ثم قص حتى الانهيار، $\\sigma=\\frac{N}{A}$ و$\\tau_f=\\frac{S}{A}$؛ يُكرر عند ثلاثة إجهادات عمودية ويُرسم الغلاف. بسيط وسريع لكن سطح الانهيار مفروض والتصريف غير متحكم به."
+    },
+    {
+     "en": "Triaxial test: cylinder with all-round cell pressure $\\sigma_3$, then axial stress added to failure so that $\\sigma_1=\\sigma_3+\\Delta\\sigma_f$. Mohr circle: centre $\\frac{\\sigma_1+\\sigma_3}{2}$, radius $\\frac{\\sigma_1-\\sigma_3}{2}$; the envelope touches the circles. At failure $\\sigma_1'=\\sigma_3'\\tan^2\\left(45^\\circ+\\frac{\\phi'}{2}\\right)+2c'\\tan\\left(45^\\circ+\\frac{\\phi'}{2}\\right)$; failure plane at $45^\\circ+\\frac{\\phi'}{2}$ to the major principal plane. Stress on a plane at angle $\\theta$ to the major principal plane: $\\sigma=\\frac{\\sigma_1+\\sigma_3}{2}+\\frac{\\sigma_1-\\sigma_3}{2}\\cos2\\theta$, $\\tau=\\frac{\\sigma_1-\\sigma_3}{2}\\sin2\\theta$. Types: UU (quick, undrained, gives $c_u$ and $\\phi_u=0$ for saturated clay: $c_u=\\frac{\\sigma_1-\\sigma_3}{2}$), CU (consolidated undrained, with pore pressure for effective stress), CD (drained, slow). Short-term (end of construction) analysis of clay uses $c_u$; long-term uses $c'$ and $\\phi'$. The unconfined compression test is UU with $\\sigma_3=0$.",
+     "ar": "اختبار الثلاثي المحاور (triaxial): أسطوانة بضغط خلية محيطي $\\sigma_3$ ثم يُضاف إجهاد محوري حتى الانهيار فيكون $\\sigma_1=\\sigma_3+\\Delta\\sigma_f$. دائرة موهر مركزها $\\frac{\\sigma_1+\\sigma_3}{2}$ ونصف قطرها $\\frac{\\sigma_1-\\sigma_3}{2}$ والغلاف يمس الدوائر. عند الانهيار $\\sigma_1'=\\sigma_3'\\tan^2\\left(45^\\circ+\\frac{\\phi'}{2}\\right)+2c'\\tan\\left(45^\\circ+\\frac{\\phi'}{2}\\right)$ ومستوى الانهيار بزاوية $45^\\circ+\\frac{\\phi'}{2}$ مع مستوى الإجهاد الرئيسي الأكبر. الإجهاد على مستوى بزاوية $\\theta$ مع مستوى الإجهاد الرئيسي الأكبر: $\\sigma=\\frac{\\sigma_1+\\sigma_3}{2}+\\frac{\\sigma_1-\\sigma_3}{2}\\cos2\\theta$ و$\\tau=\\frac{\\sigma_1-\\sigma_3}{2}\\sin2\\theta$. الأنواع: UU (سريع وغير مصرّف ويعطي $c_u$ و$\\phi_u=0$ للطين المشبع: $c_u=\\frac{\\sigma_1-\\sigma_3}{2}$) وCU (متصلب غير مصرّف ويقاس ضغط الماء لحساب الإجهاد الفعال) وCD (مصرّف وبطيء). التحليل قصير الأمد (نهاية الإنشاء) للطين يستخدم $c_u$ والطويل الأمد يستخدم $c'$ و$\\phi'$. واختبار الضغط غير المحصور هو UU مع $\\sigma_3=0$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find the strength of a soil from test results, and know which parameters (undrained or drained) to use in a design question.",
+     "ar": "يمكنك إيجاد مقاومة التربة من نتائج الاختبارات، ومعرفة أي معاملات (غير مصرّفة أو مصرّفة) تستخدم في سؤال التصميم."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A direct shear test on dry sand uses a $60\\,\\text{mm}\\times60\\,\\text{mm}$ box. Under a normal force of $360\\,\\text{N}$ the sample fails at a shear force of $234\\,\\text{N}$. Find $\\phi'$.",
+      "ar": "اختبار قص مباشر على رمل جاف بصندوق $60\\,\\text{mm}\\times60\\,\\text{mm}$. تحت قوة عمودية $360\\,\\text{N}$ تنهار العينة عند قوة قص $234\\,\\text{N}$. أوجد $\\phi'$."
+     },
+     "steps": [
+      {
+       "en": "Area: $A=0.06\\times0.06=0.0036\\,\\text{m}^2$.",
+       "ar": "المساحة: $A=0.06\\times0.06=0.0036\\,\\text{m}^2$."
+      },
+      {
+       "en": "$\\sigma=\\frac{360}{0.0036}=100000\\,\\text{Pa}=100\\,\\text{kPa}$.",
+       "ar": "الحساب: $\\sigma=\\frac{360}{0.0036}=100000\\,\\text{Pa}=100\\,\\text{kPa}$."
+      },
+      {
+       "en": "$\\tau_f=\\frac{234}{0.0036}=65000\\,\\text{Pa}=65\\,\\text{kPa}$.",
+       "ar": "الحساب: $\\tau_f=\\frac{234}{0.0036}=65000\\,\\text{Pa}=65\\,\\text{kPa}$."
+      },
+      {
+       "en": "Sand has $c'=0$, so $\\tan\\phi'=\\frac{\\tau_f}{\\sigma}=\\frac{65}{100}=0.65$ and $\\phi'=33.0^\\circ$.",
+       "ar": "الرمل $c'=0$ فيكون $\\tan\\phi'=\\frac{\\tau_f}{\\sigma}=\\frac{65}{100}=0.65$ و$\\phi'=33.0^\\circ$."
+      }
+     ],
+     "ans": {
+      "en": "$\\phi'\\approx33.0^\\circ$.",
+      "ar": "النتيجة: $\\phi'\\approx33.0^\\circ$."
+     }
+    },
+    {
+     "q": {
+      "en": "A soil has $c'=20\\,\\text{kPa}$ and $\\phi'=28^\\circ$. In a drained triaxial test the cell pressure is $\\sigma_3'=150\\,\\text{kPa}$. Find the major principal stress at failure and the failure plane angle.",
+      "ar": "تربة $c'=20\\,\\text{kPa}$ و$\\phi'=28^\\circ$. في اختبار ثلاثي محاور مصرّف ضغط الخلية $\\sigma_3'=150\\,\\text{kPa}$. أوجد الإجهاد الرئيسي الأكبر عند الانهيار وزاوية مستوى الانهيار."
+     },
+     "steps": [
+      {
+       "en": "$\\tan^2(45^\\circ+14^\\circ)=\\tan^2(59^\\circ)=2.7698$ and $\\tan59^\\circ=1.6643$.",
+       "ar": "$\\tan^2(45^\\circ+14^\\circ)=\\tan^2(59^\\circ)=2.7698$ و$\\tan59^\\circ=1.6643$."
+      },
+      {
+       "en": "Friction part: $150(2.7698)=415.47\\,\\text{kPa}$. Cohesion part: $2(20)(1.6643)=66.57\\,\\text{kPa}$.",
+       "ar": "جزء الاحتكاك: $150(2.7698)=415.47\\,\\text{kPa}$. جزء التماسك: $2(20)(1.6643)=66.57\\,\\text{kPa}$."
+      },
+      {
+       "en": "$\\sigma_1'=415.47+66.57=482.0\\,\\text{kPa}$. Failure plane angle $\\theta=45^\\circ+\\frac{28^\\circ}{2}=59^\\circ$ from the major principal plane.",
+       "ar": "$\\sigma_1'=415.47+66.57=482.0\\,\\text{kPa}$. زاوية مستوى الانهيار $\\theta=45^\\circ+\\frac{28^\\circ}{2}=59^\\circ$ من مستوى الإجهاد الرئيسي الأكبر."
+      },
+      {
+       "en": "Check on that plane: $\\sigma=238.1$, $\\tau=146.6$, and $c'+\\sigma\\tan\\phi'=20+238.1(0.5317)=146.6\\,\\text{kPa}$, which matches $\\tau$.",
+       "ar": "تحقق على هذا المستوى: $\\sigma=238.1$ و$\\tau=146.6$ و$c'+\\sigma\\tan\\phi'=20+238.1(0.5317)=146.6\\,\\text{kPa}$ وهي تطابق $\\tau$."
+      }
+     ],
+     "ans": {
+      "en": "$\\sigma_1'\\approx482\\,\\text{kPa}$ (deviator stress $332\\,\\text{kPa}$), failure plane at $59^\\circ$.",
+      "ar": "$\\sigma_1'\\approx482\\,\\text{kPa}$ (الإجهاد الانحرافي $332\\,\\text{kPa}$) ومستوى الانهيار عند $59^\\circ$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using total stress for drained strength of sand below the water table.",
+      "ar": "استخدام الإجهاد الكلي للمقاومة المصرّفة للرمل تحت منسوب الماء."
+     },
+     "cause": {
+      "en": "Forgetting to subtract pore pressure.",
+      "ar": "نسيان طرح ضغط الماء."
+     },
+     "right": {
+      "en": "Use $\\sigma'=\\sigma-u$ in $\\tau_f=c'+\\sigma'\\tan\\phi'$.",
+      "ar": "استخدم $\\sigma'=\\sigma-u$ في $\\tau_f=c'+\\sigma'\\tan\\phi'$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $45^\\circ-\\frac{\\phi}{2}$ for the failure plane angle measured from the major principal plane.",
+      "ar": "استخدام $45^\\circ-\\frac{\\phi}{2}$ لزاوية مستوى الانهيار مقيسة من مستوى الإجهاد الرئيسي الأكبر."
+     },
+     "cause": {
+      "en": "Mixing the angle from the horizontal with the angle from the major plane.",
+      "ar": "الخلط بين الزاوية مع الأفقي والزاوية مع مستوى الإجهاد الرئيسي الأكبر."
+     },
+     "right": {
+      "en": "Failure plane is at $45^\\circ+\\frac{\\phi}{2}$ to the major principal plane ($45^\\circ-\\frac{\\phi}{2}$ to the minor principal plane).",
+      "ar": "مستوى الانهيار بزاوية $45^\\circ+\\frac{\\phi}{2}$ مع مستوى الإجهاد الرئيسي الأكبر (و$45^\\circ-\\frac{\\phi}{2}$ مع الأصغر)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $\\phi'$ from a drained test for the short-term undrained stability of a soft clay.",
+      "ar": "استخدام $\\phi'$ من اختبار مصرّف لاستقرار الطين الطري غير المصرّف على المدى القصير."
+     },
+     "cause": {
+      "en": "Not thinking about which loading condition applies.",
+      "ar": "عدم التفكير في حالة التحميل المطبقة."
+     },
+     "right": {
+      "en": "End of construction on saturated clay: use $c_u$ and $\\phi_u=0$. Long term: $c'$ and $\\phi'$.",
+      "ar": "نهاية الإنشاء على طين مشبع: استخدم $c_u$ و$\\phi_u=0$. وعلى المدى الطويل: $c'$ و$\\phi'$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Lateral earth pressure and retaining walls",
+    "ar": "ضغط التربة الجانبي والجدران الساندة"
+   },
+   "idea": [
+    {
+     "en": "Fill a tall box with sand and take one side away: the sand spills out. To keep it standing you must push on the sand from the side. The push you need is the active pressure, and it is the smallest push that holds the sand when the wall is allowed to move a little away. If instead you push the wall into the sand, the sand resists much harder, and the largest resistance is the passive pressure.",
+     "ar": "املأ صندوقا عاليا بالرمل ثم أزل أحد جوانبه: ينهال الرمل. ولإبقائه واقفا يجب أن تدفعه من الجانب. هذا الدفع هو الضغط النشط (active pressure) وهو أصغر دفع يمسك الرمل عندما يُسمح للجدار بالتحرك قليلا بعيدا. أما إذا دفعت الجدار نحو الرمل فإن الرمل يقاوم بشدة أكبر، وأقصى مقاومة هي الضغط السلبي (passive pressure)."
+    },
+    {
+     "en": "The pressure is a fraction of the vertical stress and grows with depth, like water pressure but smaller. A wall that cannot move at all (a rigid basement wall) feels the at-rest pressure, which lies between active and passive. The box picture stops being exact for real walls: the amount of wall movement needed to reach active (small) or passive (much larger) conditions, and wall friction, change the numbers.",
+     "ar": "الضغط جزء من الإجهاد الرأسي ويزداد مع العمق مثل ضغط الماء لكنه أصغر. والجدار الذي لا يتحرك إطلاقا (جدار قبو جامد) يتعرض لضغط السكون (at-rest pressure) وهو بين النشط والسلبي. ولا ينطبق تشبيه الصندوق تماما على الجدران الحقيقية: فمقدار حركة الجدار اللازمة لبلوغ الحالة النشطة (صغيرة) أو السلبية (أكبر بكثير) واحتكاك الجدار يغيران الأرقام."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Rankine theory (smooth vertical wall, level backfill): $K_a=\\tan^2\\left(45^\\circ-\\frac{\\phi}{2}\\right)=\\frac{1-\\sin\\phi}{1+\\sin\\phi}$, $K_p=\\tan^2\\left(45^\\circ+\\frac{\\phi}{2}\\right)=\\frac{1}{K_a}$, at rest $K_0\\approx1-\\sin\\phi$ (for normally consolidated soil). Cohesionless soil: $\\sigma_a'=K_a\\sigma_v'$ and $\\sigma_p'=K_p\\sigma_v'$. Cohesive soil: $\\sigma_a=K_a\\sigma_v-2c\\sqrt{K_a}$, $\\sigma_p=K_p\\sigma_v+2c\\sqrt{K_p}$. The negative part gives tension cracks down to $z_0=\\frac{2c}{\\gamma\\sqrt{K_a}}$, which are neglected in the force, so the active force is a triangle starting at $z_0$.",
+     "ar": "نظرية رانكين (Rankine) (جدار رأسي أملس وردم أفقي): $K_a=\\tan^2\\left(45^\\circ-\\frac{\\phi}{2}\\right)=\\frac{1-\\sin\\phi}{1+\\sin\\phi}$ و$K_p=\\tan^2\\left(45^\\circ+\\frac{\\phi}{2}\\right)=\\frac{1}{K_a}$ وفي حالة السكون $K_0\\approx1-\\sin\\phi$ (للتربة المتصلبة عاديا). التربة عديمة التماسك: $\\sigma_a'=K_a\\sigma_v'$ و$\\sigma_p'=K_p\\sigma_v'$. التربة المتماسكة: $\\sigma_a=K_a\\sigma_v-2c\\sqrt{K_a}$ و$\\sigma_p=K_p\\sigma_v+2c\\sqrt{K_p}$. يعطي الجزء السالب شقوق شد حتى العمق $z_0=\\frac{2c}{\\gamma\\sqrt{K_a}}$ وتُهمل في القوة فتكون القوة النشطة مثلثا يبدأ من $z_0$."
+    },
+    {
+     "en": "Force on a wall of height $H$ (per metre of wall): $P_a=\\frac12K_a\\gamma H^2$ for uniform dry cohesionless soil, acting at $\\frac{H}{3}$ above the base. A uniform surcharge $q$ adds a rectangle: $K_aqH$, acting at $\\frac{H}{2}$. With a water table, use $\\gamma'$ below it for the soil pressure and add full hydrostatic water pressure $\\frac12\\gamma_wh_w^2$. The point of application is found by taking moments of each part (triangles at one third of their height, rectangles at one half). Wall stability checks (concept): overturning about the toe, sliding on the base and bearing pressure under the base, each with its own factor of safety (check your course for the required values).",
+     "ar": "القوة على جدار ارتفاعه $H$ (لكل متر طول): $P_a=\\frac12K_a\\gamma H^2$ لتربة منتظمة جافة عديمة التماسك وتؤثر على ارتفاع $\\frac{H}{3}$ فوق القاعدة. والحمل السطحي المنتظم (surcharge) $q$ يضيف مستطيلا: $K_aqH$ ويؤثر عند $\\frac{H}{2}$. ومع وجود منسوب ماء استخدم $\\gamma'$ تحته لضغط التربة وأضف ضغط الماء الهيدروستاتيكي كاملا $\\frac12\\gamma_wh_w^2$. ونقطة التأثير تُوجد بأخذ العزوم لكل جزء (المثلثات عند ثلث ارتفاعها والمستطيلات عند نصفه). وفحوص استقرار الجدار (للمفهوم): الانقلاب حول المقدمة والانزلاق على القاعدة وضغط التحميل تحت القاعدة، ولكل منها معامل أمان (راجع مقررك للقيم المطلوبة)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find the force a retaining wall must resist and where it acts, which is the start of every wall design.",
+     "ar": "يمكنك إيجاد القوة التي يجب أن يقاومها جدار ساند ومكان تأثيرها، وهذه بداية كل تصميم جدار."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A smooth vertical wall $6\\,\\text{m}$ high retains dry level sand with $\\gamma=18\\,\\text{kN/m}^3$ and $\\phi=30^\\circ$. Find $K_a$, $K_p$, the active pressure at the base, the force per metre and its height above the base.",
+      "ar": "جدار رأسي أملس ارتفاعه $6\\,\\text{m}$ يسند رملا جافا أفقيا $\\gamma=18\\,\\text{kN/m}^3$ و$\\phi=30^\\circ$. أوجد $K_a$ و$K_p$ والضغط النشط عند القاعدة والقوة لكل متر وارتفاعها فوق القاعدة."
+     },
+     "steps": [
+      {
+       "en": "$K_a=\\tan^2(45^\\circ-15^\\circ)=\\tan^2(30^\\circ)=0.3333$ and $K_p=\\frac{1}{K_a}=3.0$.",
+       "ar": "$K_a=\\tan^2(45^\\circ-15^\\circ)=\\tan^2(30^\\circ)=0.3333$ و$K_p=\\frac{1}{K_a}=3.0$."
+      },
+      {
+       "en": "At the base: $\\sigma_a=K_a\\gamma H=0.3333(18)(6)=36.0\\,\\text{kPa}$.",
+       "ar": "عند القاعدة: $\\sigma_a=K_a\\gamma H=0.3333(18)(6)=36.0\\,\\text{kPa}$."
+      },
+      {
+       "en": "$P_a=\\frac12(36.0)(6)=108.0\\,\\text{kN/m}$.",
+       "ar": "الحساب: $P_a=\\frac12(36.0)(6)=108.0\\,\\text{kN/m}$."
+      },
+      {
+       "en": "The pressure diagram is a triangle, so $P_a$ acts at $\\frac{H}{3}=2.0\\,\\text{m}$ above the base.",
+       "ar": "مخطط الضغط مثلث فتؤثر $P_a$ على ارتفاع $\\frac{H}{3}=2.0\\,\\text{m}$ فوق القاعدة."
+      }
+     ],
+     "ans": {
+      "en": "$K_a=0.333$, $K_p=3.0$, $\\sigma_a=36.0\\,\\text{kPa}$, $P_a=108.0\\,\\text{kN/m}$ at $2.0\\,\\text{m}$ above the base.",
+      "ar": "$K_a=0.333$ و$K_p=3.0$ و$\\sigma_a=36.0\\,\\text{kPa}$ و$P_a=108.0\\,\\text{kN/m}$ على ارتفاع $2.0\\,\\text{m}$ فوق القاعدة."
+     }
+    },
+    {
+     "q": {
+      "en": "The same wall now carries a uniform surcharge $q=20\\,\\text{kPa}$ on the backfill. Find the total force and the height of its point of application above the base.",
+      "ar": "الجدار نفسه يحمل الآن حملا سطحيا منتظما $q=20\\,\\text{kPa}$ على الردم. أوجد القوة الكلية وارتفاع نقطة تأثيرها فوق القاعدة."
+     },
+     "steps": [
+      {
+       "en": "Surcharge pressure (uniform): $K_aq=0.3333(20)=6.667\\,\\text{kPa}$.",
+       "ar": "ضغط الحمل السطحي (منتظم): $K_aq=0.3333(20)=6.667\\,\\text{kPa}$."
+      },
+      {
+       "en": "Rectangle force $P_q=6.667(6)=40.0\\,\\text{kN/m}$ at $\\frac{H}{2}=3\\,\\text{m}$; triangle force $P_a=108.0\\,\\text{kN/m}$ at $2\\,\\text{m}$.",
+       "ar": "قوة المستطيل $P_q=6.667(6)=40.0\\,\\text{kN/m}$ عند $\\frac{H}{2}=3\\,\\text{m}$ وقوة المثلث $P_a=108.0\\,\\text{kN/m}$ عند $2\\,\\text{m}$."
+      },
+      {
+       "en": "Total: $P=108.0+40.0=148.0\\,\\text{kN/m}$.",
+       "ar": "المجموع: $P=108.0+40.0=148.0\\,\\text{kN/m}$."
+      },
+      {
+       "en": "Moments about the base: $\\bar z=\\frac{108.0(2)+40.0(3)}{148.0}=\\frac{336.0}{148.0}=2.27\\,\\text{m}$.",
+       "ar": "العزوم حول القاعدة: $\\bar z=\\frac{108.0(2)+40.0(3)}{148.0}=\\frac{336.0}{148.0}=2.27\\,\\text{m}$."
+      }
+     ],
+     "ans": {
+      "en": "$P=148.0\\,\\text{kN/m}$ acting $2.27\\,\\text{m}$ above the base (higher than $\\frac{H}{3}$ because of the surcharge).",
+      "ar": "$P=148.0\\,\\text{kN/m}$ تؤثر على ارتفاع $2.27\\,\\text{m}$ فوق القاعدة (أعلى من $\\frac{H}{3}$ بسبب الحمل السطحي)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $K_p$ instead of $K_a$ for the retained soil behind the wall.",
+      "ar": "استخدام $K_p$ بدل $K_a$ للتربة المسنودة خلف الجدار."
+     },
+     "cause": {
+      "en": "Mixing up which side moves away.",
+      "ar": "الخلط في أي جانب يتحرك بعيدا."
+     },
+     "right": {
+      "en": "Soil behind a wall that can move outward is active ($K_a$). Passive ($K_p$) is the resistance in front of the toe when the wall pushes into soil.",
+      "ar": "التربة خلف جدار يتحرك للخارج في الحالة النشطة ($K_a$). والسلبية ($K_p$) هي المقاومة أمام المقدمة عندما يدفع الجدار التربة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Putting the force at mid-height of a triangular pressure diagram.",
+      "ar": "وضع القوة عند منتصف ارتفاع مخطط ضغط مثلثي."
+     },
+     "cause": {
+      "en": "Forgetting that pressure grows with depth.",
+      "ar": "نسيان أن الضغط يزداد مع العمق."
+     },
+     "right": {
+      "en": "A triangle's resultant acts at one third of its height from the wide end (the base).",
+      "ar": "محصلة المثلث تؤثر عند ثلث ارتفاعه من الطرف العريض (القاعدة)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting the water pressure behind the wall.",
+      "ar": "نسيان ضغط الماء خلف الجدار."
+     },
+     "cause": {
+      "en": "Treating the backfill as always dry.",
+      "ar": "اعتبار الردم جافا دائما."
+     },
+     "right": {
+      "en": "Below the water table use $\\gamma'$ for the soil and add $\\frac12\\gamma_wh_w^2$ for water, or provide drainage and say so.",
+      "ar": "تحت منسوب الماء استخدم $\\gamma'$ للتربة وأضف $\\frac12\\gamma_wh_w^2$ للماء، أو وفّر تصريفا واذكر ذلك."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Bearing capacity of shallow foundations",
+    "ar": "السعة التحميلية للأساسات الضحلة"
+   },
+   "idea": [
+    {
+     "en": "Stand on soft mud with a narrow plank and you sink. Put a wide board under your feet and you do not. The mud can carry only so much pressure before it gives way, and a wide board spreads your weight so the pressure is lower. A foundation is the same: its job is to spread the building load over enough soil so that the soil pressure stays below what the soil can carry.",
+     "ar": "قف على وحل طري على لوح ضيق فتغوص. ضع لوحا عريضا تحت قدميك فلا تغوص. الوحل يتحمل ضغطا محددا قبل أن ينهار، واللوح العريض يوزع وزنك فيقل الضغط. الأساس مثله: وظيفته توزيع حمل المبنى على تربة كافية بحيث يبقى ضغط التربة دون ما تتحمله."
+    },
+    {
+     "en": "When the pressure becomes too high, the soil under the foundation fails as a wedge pushing the soil sideways and upwards (general shear failure in dense sand and stiff clay). The ultimate bearing capacity is that failure pressure. Besides strength we must also check settlement, because a foundation can be safe against shear and still sink too much. The board picture stops being exact because strength grows with depth, so a deeper foundation carries more.",
+     "ar": "عندما يصبح الضغط عاليا جدا تنهار التربة تحت الأساس على شكل إسفين يدفع التربة جانبا وإلى أعلى (انهيار القص العام general shear في الرمل الكثيف والطين الصلب). السعة التحميلية القصوى (ultimate bearing capacity) هي ضغط الانهيار هذا. وإلى جانب المقاومة يجب فحص الهبوط لأن الأساس قد يكون آمنا ضد القص ويهبط أكثر من اللازم. ولا ينطبق تشبيه اللوح تماما لأن المقاومة تزداد مع العمق فالأساس الأعمق يتحمل أكثر."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Terzaghi for a strip footing (general shear): $q_u=cN_c+qN_q+\\frac12\\gamma BN_\\gamma$, where $q=\\gamma D_f$ is the overburden pressure at the base level, $B$ the width and $N_c,N_q,N_\\gamma$ the bearing capacity factors that depend only on $\\phi$. For $\\phi=30^\\circ$ (Terzaghi, Das tables): $N_c=37.16$, $N_q=22.46$, $N_\\gamma=19.13$; for $\\phi=0$: $N_c=5.7$, $N_q=1$, $N_\\gamma=0$. Some books give slightly different $N_\\gamma$, so use the table of your course. Square: $q_u=1.3cN_c+qN_q+0.4\\gamma BN_\\gamma$. Circular: $q_u=1.3cN_c+qN_q+0.3\\gamma BN_\\gamma$. Many courses use the Meyerhof general equation instead, $q_u=cN_cF_{cs}F_{cd}F_{ci}+qN_qF_{qs}F_{qd}F_{qi}+\\frac12\\gamma BN_\\gamma F_{\\gamma s}F_{\\gamma d}F_{\\gamma i}$, with shape, depth and inclination factors taken from the tables of your course. Local shear failure (loose sand, soft clay): use $c'=\\frac23c$ and $\\tan\\phi'=\\frac23\\tan\\phi$.",
+     "ar": "معادلة ترزاغي للأساس الشريطي (قص عام): $q_u=cN_c+qN_q+\\frac12\\gamma BN_\\gamma$ حيث $q=\\gamma D_f$ ضغط الغطاء عند مستوى القاعدة و$B$ العرض و$N_c,N_q,N_\\gamma$ معاملات السعة التحميلية وتعتمد على $\\phi$ فقط. عند $\\phi=30^\\circ$ (ترزاغي، جداول داس): $N_c=37.16$ و$N_q=22.46$ و$N_\\gamma=19.13$؛ وعند $\\phi=0$: $N_c=5.7$ و$N_q=1$ و$N_\\gamma=0$. بعض الكتب تعطي $N_\\gamma$ بقيمة مختلفة قليلا فاستخدم جدول مقررك. المربع: $q_u=1.3cN_c+qN_q+0.4\\gamma BN_\\gamma$. الدائري: $q_u=1.3cN_c+qN_q+0.3\\gamma BN_\\gamma$. وتستخدم مقررات كثيرة معادلة ميرهوف العامة (Meyerhof general equation) $q_u=cN_cF_{cs}F_{cd}F_{ci}+qN_qF_{qs}F_{qd}F_{qi}+\\frac12\\gamma BN_\\gamma F_{\\gamma s}F_{\\gamma d}F_{\\gamma i}$ مع معاملات الشكل والعمق والميل من جداول مقررك. وللانهيار الموضعي (رمل مفكك وطين طري) استخدم $c'=\\frac23c$ و$\\tan\\phi'=\\frac23\\tan\\phi$."
+    },
+    {
+     "en": "Allowable bearing capacity: $q_{all}=\\frac{q_u}{FS}$ (gross) with $FS=3$ commonly; net: $q_{all,net}=\\frac{q_u-q}{FS}$. Water table: if it is at or above the base, use $\\gamma'$ in the $\\gamma$ term and compute $q$ with the correct unit weights; this reduces the capacity a lot. Settlement of shallow foundations: elastic (immediate) settlement $S_e=\\frac{qB(1-\\mu^2)}{E_s}I_s$ in sand and clay (influence factor $I_s$ from tables), plus consolidation settlement in clay as in the earlier topics. Allowable settlement depends on the structure (check your code and notes). The footing size is found by trial: $Q=q_{all}A$.",
+     "ar": "السعة التحميلية المسموحة: $q_{all}=\\frac{q_u}{FS}$ (إجمالية) مع $FS=3$ عادة؛ وصافية: $q_{all,net}=\\frac{q_u-q}{FS}$. منسوب الماء: إذا كان عند القاعدة أو فوقها استخدم $\\gamma'$ في حد $\\gamma$ واحسب $q$ بالأوزان الوحدة الصحيحة؛ وهذا يقلل السعة كثيرا. هبوط الأساسات الضحلة: الهبوط المرن (الفوري) $S_e=\\frac{qB(1-\\mu^2)}{E_s}I_s$ في الرمل والطين (معامل التأثير $I_s$ من الجداول) إضافة إلى هبوط التصلب في الطين كما في المواضيع السابقة. والهبوط المسموح يتوقف على المنشأ (راجع كودك وملاحظاتك). ويُحدد حجم الأساس بالمحاولة: $Q=q_{all}A$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can decide how wide a footing must be and how much load it can safely carry, and see how a rising water table reduces that load.",
+     "ar": "يمكنك تحديد عرض الأساس اللازم والحمل الذي يتحمله بأمان، ورؤية كيف يقلل ارتفاع منسوب الماء هذا الحمل."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A strip footing $B=2\\,\\text{m}$ is placed at $D_f=1.5\\,\\text{m}$ in soil with $c=10\\,\\text{kPa}$, $\\phi=30^\\circ$, $\\gamma=18\\,\\text{kN/m}^3$ (no water table nearby). Use Terzaghi with $N_c=37.16$, $N_q=22.46$, $N_\\gamma=19.13$ and $FS=3$. Find $q_u$, $q_{all}$ and the load per metre.",
+      "ar": "أساس شريطي عرضه $B=2\\,\\text{m}$ على عمق $D_f=1.5\\,\\text{m}$ في تربة $c=10\\,\\text{kPa}$ و$\\phi=30^\\circ$ و$\\gamma=18\\,\\text{kN/m}^3$ (لا يوجد منسوب ماء قريب). استخدم ترزاغي مع $N_c=37.16$ و$N_q=22.46$ و$N_\\gamma=19.13$ و$FS=3$. أوجد $q_u$ و$q_{all}$ والحمل لكل متر."
+     },
+     "steps": [
+      {
+       "en": "$q=\\gamma D_f=18(1.5)=27.0\\,\\text{kPa}$.",
+       "ar": "الحساب: $q=\\gamma D_f=18(1.5)=27.0\\,\\text{kPa}$."
+      },
+      {
+       "en": "Cohesion term: $cN_c=10(37.16)=371.6$. Depth term: $qN_q=27.0(22.46)=606.4$.",
+       "ar": "حد التماسك: $cN_c=10(37.16)=371.6$. وحد العمق: $qN_q=27.0(22.46)=606.4$."
+      },
+      {
+       "en": "Width term: $\\frac12\\gamma BN_\\gamma=0.5(18)(2)(19.13)=344.3$. So $q_u=371.6+606.4+344.3=1322.4\\,\\text{kPa}$.",
+       "ar": "حد العرض: $\\frac12\\gamma BN_\\gamma=0.5(18)(2)(19.13)=344.3$. إذن $q_u=371.6+606.4+344.3=1322.4\\,\\text{kPa}$."
+      },
+      {
+       "en": "$q_{all}=\\frac{1322.4}{3}=440.8\\,\\text{kPa}$, so the load is $q_{all}B=440.8(2)=882\\,\\text{kN/m}$.",
+       "ar": "$q_{all}=\\frac{1322.4}{3}=440.8\\,\\text{kPa}$ فيكون الحمل $q_{all}B=440.8(2)=882\\,\\text{kN/m}$."
+      }
+     ],
+     "ans": {
+      "en": "$q_u\\approx1322\\,\\text{kPa}$, $q_{all}\\approx441\\,\\text{kPa}$, load $\\approx882\\,\\text{kN/m}$.",
+      "ar": "$q_u\\approx1322\\,\\text{kPa}$ و$q_{all}\\approx441\\,\\text{kPa}$ والحمل $\\approx882\\,\\text{kN/m}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A square footing $1.5\\,\\text{m}\\times1.5\\,\\text{m}$ at $D_f=1.0\\,\\text{m}$ rests on saturated clay with $c_u=60\\,\\text{kPa}$, $\\phi=0$, $\\gamma=18\\,\\text{kN/m}^3$. Take $N_c=5.7$, $N_q=1$. Find $q_u$, $q_{all}$ with $FS=3$ and the allowable column load.",
+      "ar": "أساس مربع $1.5\\,\\text{m}\\times1.5\\,\\text{m}$ على عمق $D_f=1.0\\,\\text{m}$ يرتكز على طين مشبع $c_u=60\\,\\text{kPa}$ و$\\phi=0$ و$\\gamma=18\\,\\text{kN/m}^3$. خذ $N_c=5.7$ و$N_q=1$. أوجد $q_u$ و$q_{all}$ مع $FS=3$ وحمل العمود المسموح."
+     },
+     "steps": [
+      {
+       "en": "For $\\phi=0$, $N_\\gamma=0$, so the width term vanishes.",
+       "ar": "عندما $\\phi=0$ يكون $N_\\gamma=0$ فيختفي حد العرض."
+      },
+      {
+       "en": "Square: $1.3cN_c=1.3(60)(5.7)=444.6\\,\\text{kPa}$. And $q=18(1.0)=18.0\\,\\text{kPa}$, $qN_q=18.0$.",
+       "ar": "المربع: $1.3cN_c=1.3(60)(5.7)=444.6\\,\\text{kPa}$. و$q=18(1.0)=18.0\\,\\text{kPa}$ و$qN_q=18.0$."
+      },
+      {
+       "en": "$q_u=444.6+18.0=462.6\\,\\text{kPa}$ and $q_{all}=\\frac{462.6}{3}=154.2\\,\\text{kPa}$ (gross).",
+       "ar": "$q_u=444.6+18.0=462.6\\,\\text{kPa}$ و$q_{all}=\\frac{462.6}{3}=154.2\\,\\text{kPa}$ (إجمالية)."
+      },
+      {
+       "en": "Load: $Q=q_{all}B^2=154.2(1.5)^2=347\\,\\text{kN}$. (With the net definition, $q_{all,net}=148.2\\,\\text{kPa}$.)",
+       "ar": "الحمل: $Q=q_{all}B^2=154.2(1.5)^2=347\\,\\text{kN}$. (وبالتعريف الصافي يكون $q_{all,net}=148.2\\,\\text{kPa}$.)"
+      }
+     ],
+     "ans": {
+      "en": "$q_u\\approx463\\,\\text{kPa}$, $q_{all}\\approx154\\,\\text{kPa}$, $Q\\approx347\\,\\text{kN}$.",
+      "ar": "$q_u\\approx463\\,\\text{kPa}$ و$q_{all}\\approx154\\,\\text{kPa}$ و$Q\\approx347\\,\\text{kN}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the water-free $\\gamma$ when the water table is at the base.",
+      "ar": "استخدام $\\gamma$ الخالية من الماء عندما يكون منسوب الماء عند القاعدة."
+     },
+     "cause": {
+      "en": "Forgetting the soil below the base is submerged.",
+      "ar": "نسيان أن التربة تحت القاعدة مغمورة."
+     },
+     "right": {
+      "en": "Use $\\gamma'=\\gamma_{sat}-\\gamma_w$ in the $\\frac12\\gamma BN_\\gamma$ term (and for $q$ above the water table use the right $\\gamma$).",
+      "ar": "استخدم $\\gamma'=\\gamma_{sat}-\\gamma_w$ في حد $\\frac12\\gamma BN_\\gamma$ (ولحساب $q$ فوق المنسوب استخدم $\\gamma$ الصحيحة)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Applying the strip equation to a square footing and forgetting the shape factors.",
+      "ar": "تطبيق معادلة الأساس الشريطي على أساس مربع ونسيان معاملات الشكل."
+     },
+     "cause": {
+      "en": "The equation was derived for a long strip.",
+      "ar": "المعادلة مشتقة لشريط طويل."
+     },
+     "right": {
+      "en": "Use $1.3cN_c$ and $0.4\\gamma BN_\\gamma$ for square, $0.3$ for circular footings.",
+      "ar": "استخدم $1.3cN_c$ و$0.4\\gamma BN_\\gamma$ للمربع و$0.3$ للدائري."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Checking only bearing capacity and not settlement.",
+      "ar": "فحص السعة التحميلية فقط دون الهبوط."
+     },
+     "cause": {
+      "en": "Thinking safe against shear means safe overall.",
+      "ar": "ظن أن الأمان ضد القص يعني الأمان الكلي."
+     },
+     "right": {
+      "en": "Always check both: soft clays and wide footings are often governed by settlement.",
+      "ar": "افحص الاثنين دائما: الطينات الطرية والأساسات العريضة يتحكم فيها الهبوط غالبا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Piles, slope stability and site investigation",
+    "ar": "الأوتاد واستقرار المنحدرات والتحري الموقعي"
+   },
+   "idea": [
+    {
+     "en": "A tent peg holds in the ground in two ways: its tip rests on firm ground, and the friction along its sides grips the soil. A pile is a long peg for buildings, used when the surface soil is too weak for a footing, so we pass through it to reach strong soil or to use side friction. Similarly, a slope is like a pile of sand on a table: it stays up while the friction between grains can resist the push of gravity down the slope.",
+     "ar": "وتد الخيمة يثبت في الأرض بطريقتين: طرفه يرتكز على تربة صلبة والاحتكاك على جانبيه يمسك التربة. الوتد (pile) في المباني وتد طويل يُستخدم عندما تكون تربة السطح أضعف من أن تحمل أساسا ضحلا فنعبرها إلى تربة قوية أو نعتمد على احتكاك الجوانب. وبالمثل المنحدر مثل كومة رمل على طاولة: يبقى واقفا ما دام الاحتكاك بين الحبيبات يقاوم دفع الجاذبية إلى أسفل المنحدر."
+    },
+    {
+     "en": "Before any design, we must know the ground. Site investigation drills boreholes, takes samples and runs tests, so we see the layers, the water table and the strength. The pictures are simplified: real piles disturb the soil when driven, and real slopes fail along curved surfaces more often than along a straight one, so these methods give estimates that are checked with safety factors and judgement.",
+     "ar": "قبل أي تصميم يجب أن نعرف الأرض. التحري الموقعي (site investigation) يحفر آبارا ويأخذ عينات ويجري اختبارات لنرى الطبقات ومنسوب الماء والمقاومة. هذه الصور مبسطة: الأوتاد الحقيقية تُحدث اضطرابا في التربة عند دقها، والمنحدرات الحقيقية تنهار غالبا على سطوح منحنية لا مستقيمة، فالطرق تعطي تقديرات تُدقق بمعاملات الأمان والحكم الهندسي."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Deep foundations (concept): ultimate pile capacity $Q_u=Q_p+Q_s$ (end bearing plus skin friction). In clay (alpha method): $Q_p=A_pc_uN_c$ with $N_c\\approx9$, $Q_s=\\alpha c_up\\,L$ where $p$ is the pile perimeter and $\\alpha$ an adhesion factor from the course tables (roughly 0.4 to 1, lower for stiffer clay). In sand: $Q_p=A_pq'N_q^*$ and $Q_s=\\sum K\\sigma_v'\\tan\\delta\\,p\\,\\Delta L$ (concept only; use the values in your notes). $Q_{all}=\\frac{Q_u}{FS}$ with $FS=2.5$ to $4$. Driven piles displace soil; bored piles replace it. Pile load tests give the real capacity. A group of piles is not simply the sum of single piles because the soil blocks overlap (group efficiency).",
+     "ar": "الأساسات العميقة (للمفهوم): السعة القصوى للوتد $Q_u=Q_p+Q_s$ (مقاومة الطرف مع احتكاك الجوانب). في الطين (طريقة ألفا alpha): $Q_p=A_pc_uN_c$ مع $N_c\\approx9$ و$Q_s=\\alpha c_up\\,L$ حيث $p$ محيط الوتد و$\\alpha$ معامل التلاصق من جداول المقرر (نحو 0.4 إلى 1 وأقل للطين الأصلب). وفي الرمل: $Q_p=A_pq'N_q^*$ و$Q_s=\\sum K\\sigma_v'\\tan\\delta\\,p\\,\\Delta L$ (للمفهوم فقط؛ استخدم قيم ملاحظاتك). $Q_{all}=\\frac{Q_u}{FS}$ مع $FS$ من 2.5 إلى 4. الأوتاد المدقوقة تزيح التربة والمحفورة تستبدلها. واختبار تحميل الوتد يعطي السعة الحقيقية. ومجموعة الأوتاد ليست مجرد مجموع الأوتاد المفردة لأن مناطق التربة تتداخل (كفاءة المجموعة group efficiency)."
+    },
+    {
+     "en": "Slope stability: Factor of safety $FS$ = shear strength divided by shear stress on the failure surface, and $FS>1$ means stable. Infinite slope (long slope, failure surface parallel to the surface, depth $H$ measured vertically): dry cohesionless $FS=\\frac{\\tan\\phi}{\\tan\\beta}$; with cohesion $FS=\\frac{c}{\\gamma H\\cos^2\\beta\\tan\\beta}+\\frac{\\tan\\phi}{\\tan\\beta}$; fully saturated with seepage parallel to the slope $FS=\\frac{\\gamma'}{\\gamma_{sat}}\\frac{\\tan\\phi}{\\tan\\beta}$ for $c=0$ (about half). Finite slopes: the method of slices divides the sliding mass into vertical slices, $FS=\\frac{\\sum(c'\\Delta L+W\\cos\\alpha\\tan\\phi')}{\\sum W\\sin\\alpha}$ (ordinary method), trying many circles for the smallest $FS$. Site investigation: boreholes (spacing and depth from the structure type; check the code of your course); disturbed and undisturbed samples (thin-walled tube); Standard Penetration Test (SPT): drive a split-spoon sampler with a 63.5 kg hammer falling 760 mm, count blows for the last 300 mm of 450 mm penetration: this is the $N$ value, a rough index of sand density and clay stiffness; CPT and vane shear are other field tests. Groundwater level is recorded in each borehole.",
+     "ar": "استقرار المنحدرات: معامل الأمان $FS$ = مقاومة القص ÷ إجهاد القص على سطح الانهيار، ويكون المنحدر مستقرا عندما $FS>1$. المنحدر اللانهائي (منحدر طويل وسطح انهيار موازٍ للسطح وعمق $H$ رأسي): تربة جافة عديمة التماسك $FS=\\frac{\\tan\\phi}{\\tan\\beta}$؛ ومع التماسك $FS=\\frac{c}{\\gamma H\\cos^2\\beta\\tan\\beta}+\\frac{\\tan\\phi}{\\tan\\beta}$؛ ومشبعة بالكامل مع رشح موازٍ للمنحدر $FS=\\frac{\\gamma'}{\\gamma_{sat}}\\frac{\\tan\\phi}{\\tan\\beta}$ عندما $c=0$ (نحو النصف). المنحدرات المحدودة: طريقة الشرائح (method of slices) تقسم الكتلة المنزلقة إلى شرائح رأسية، $FS=\\frac{\\sum(c'\\Delta L+W\\cos\\alpha\\tan\\phi')}{\\sum W\\sin\\alpha}$ (الطريقة العادية) مع تجربة عدة دوائر للحصول على أصغر $FS$. التحري الموقعي: آبار (تباعدها وعمقها حسب نوع المنشأ؛ راجع كود مقررك) وعينات مضطربة وغير مضطربة (أنبوب رقيق الجدار)؛ واختبار الاختراق القياسي (SPT): تُدق ملعقة مشقوقة بمطرقة 63.5 kg تسقط من 760 mm ويُعد عدد الضربات لآخر 300 mm من اختراق 450 mm وهذا هو رقم $N$ وهو مؤشر تقريبي لكثافة الرمل وصلابة الطين؛ واختبار CPT والمروحة (vane) اختباران حقليان آخران. ويُسجل منسوب المياه الجوفية في كل بئر."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can decide when piles are needed, estimate a pile capacity, check a slope for stability, and read what a boring log and an SPT result tell you.",
+     "ar": "يمكنك تقرير متى تلزم الأوتاد، وتقدير سعة وتد، وفحص استقرار منحدر، وقراءة ما يقوله سجل الحفر ونتيجة SPT."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A bored pile of diameter $0.4\\,\\text{m}$ and length $15\\,\\text{m}$ in uniform clay with $c_u=60\\,\\text{kPa}$. Take $\\alpha=0.7$ and $N_c=9$. Find $Q_p$, $Q_s$, $Q_u$ and $Q_{all}$ with $FS=2.5$.",
+      "ar": "وتد محفور قطره $0.4\\,\\text{m}$ وطوله $15\\,\\text{m}$ في طين منتظم $c_u=60\\,\\text{kPa}$. خذ $\\alpha=0.7$ و$N_c=9$. أوجد $Q_p$ و$Q_s$ و$Q_u$ و$Q_{all}$ مع $FS=2.5$."
+     },
+     "steps": [
+      {
+       "en": "Tip area: $A_p=\\frac{\\pi(0.4)^2}{4}=0.1257\\,\\text{m}^2$. Perimeter: $p=\\pi(0.4)=1.2566\\,\\text{m}$.",
+       "ar": "مساحة الطرف: $A_p=\\frac{\\pi(0.4)^2}{4}=0.1257\\,\\text{m}^2$. المحيط: $p=\\pi(0.4)=1.2566\\,\\text{m}$."
+      },
+      {
+       "en": "End bearing: $Q_p=A_pc_uN_c=0.1257(60)(9)=67.9\\,\\text{kN}$.",
+       "ar": "مقاومة الطرف: $Q_p=A_pc_uN_c=0.1257(60)(9)=67.9\\,\\text{kN}$."
+      },
+      {
+       "en": "Skin friction: $Q_s=\\alpha c_upL=0.7(60)(1.2566)(15)=791.7\\,\\text{kN}$.",
+       "ar": "احتكاك الجوانب: $Q_s=\\alpha c_upL=0.7(60)(1.2566)(15)=791.7\\,\\text{kN}$."
+      },
+      {
+       "en": "$Q_u=67.9+791.7=859.5\\,\\text{kN}$ and $Q_{all}=\\frac{859.5}{2.5}=343.8\\,\\text{kN}$. The skin friction is about 92 percent, so this is a friction pile.",
+       "ar": "$Q_u=67.9+791.7=859.5\\,\\text{kN}$ و$Q_{all}=\\frac{859.5}{2.5}=343.8\\,\\text{kN}$. احتكاك الجوانب نحو 92 بالمئة فهو وتد احتكاكي (friction pile)."
+      }
+     ],
+     "ans": {
+      "en": "$Q_p\\approx68$, $Q_s\\approx792$, $Q_u\\approx860$, $Q_{all}\\approx344\\,\\text{kN}$.",
+      "ar": "$Q_p\\approx68$ و$Q_s\\approx792$ و$Q_u\\approx860$ و$Q_{all}\\approx344\\,\\text{kN}$."
+     }
+    },
+    {
+     "q": {
+      "en": "An infinite slope at $\\beta=20^\\circ$ has a soil with $c'=10\\,\\text{kPa}$, $\\phi'=25^\\circ$, $\\gamma=18\\,\\text{kN/m}^3$ and a failure plane at a vertical depth $H=3\\,\\text{m}$ (no water). Find $FS$.",
+      "ar": "منحدر لانهائي بزاوية $\\beta=20^\\circ$ تربته $c'=10\\,\\text{kPa}$ و$\\phi'=25^\\circ$ و$\\gamma=18\\,\\text{kN/m}^3$ وسطح الانهيار على عمق رأسي $H=3\\,\\text{m}$ (بلا ماء). أوجد $FS$."
+     },
+     "steps": [
+      {
+       "en": "$\\cos^220^\\circ=0.8830$ and $\\tan20^\\circ=0.3640$.",
+       "ar": "$\\cos^220^\\circ=0.8830$ و$\\tan20^\\circ=0.3640$."
+      },
+      {
+       "en": "Cohesion part: $\\frac{10}{18(3)(0.8830)(0.3640)}=\\frac{10}{17.355}=0.576$.",
+       "ar": "جزء التماسك: $\\frac{10}{18(3)(0.8830)(0.3640)}=\\frac{10}{17.355}=0.576$."
+      },
+      {
+       "en": "Friction part: $\\frac{\\tan25^\\circ}{\\tan20^\\circ}=\\frac{0.4663}{0.3640}=1.281$.",
+       "ar": "جزء الاحتكاك: $\\frac{\\tan25^\\circ}{\\tan20^\\circ}=\\frac{0.4663}{0.3640}=1.281$."
+      },
+      {
+       "en": "$FS=0.576+1.281=1.86$. Compare: with $c'=0$ the same slope gives $1.28$, so cohesion adds a margin.",
+       "ar": "$FS=0.576+1.281=1.86$. للمقارنة: عندما $c'=0$ يعطي المنحدر نفسه $1.28$ فالتماسك يضيف هامشا."
+      }
+     ],
+     "ans": {
+      "en": "$FS\\approx1.86$, so the slope is stable (more than 1, but check the required $FS$ in your notes, often 1.5).",
+      "ar": "$FS\\approx1.86$ فالمنحدر مستقر (أكبر من 1 لكن راجع $FS$ المطلوب في ملاحظاتك وهو غالبا 1.5)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Adding end bearing and skin friction as if both are always fully mobilised, with no safety factor.",
+      "ar": "جمع مقاومة الطرف واحتكاك الجوانب كأنهما يتحققان دائما كاملين دون معامل أمان."
+     },
+     "cause": {
+      "en": "Forgetting that $Q_u$ is an ultimate value.",
+      "ar": "نسيان أن $Q_u$ قيمة قصوى."
+     },
+     "right": {
+      "en": "Divide $Q_u$ by $FS$ to get the allowable load $Q_{all}$.",
+      "ar": "اقسم $Q_u$ على $FS$ للحصول على الحمل المسموح $Q_{all}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the slope length instead of vertical depth $H$ in the infinite slope formula with cohesion.",
+      "ar": "استخدام طول المنحدر بدل العمق الرأسي $H$ في صيغة المنحدر اللانهائي مع التماسك."
+     },
+     "cause": {
+      "en": "Mixing up the geometry.",
+      "ar": "الخلط في الهندسة."
+     },
+     "right": {
+      "en": "$H$ is the vertical depth of the failure plane below the slope surface.",
+      "ar": "$H$ هو العمق الرأسي لسطح الانهيار تحت سطح المنحدر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the SPT $N$ value as a direct strength or allowable pressure without checking the method.",
+      "ar": "استخدام رقم SPT $N$ كمقاومة مباشرة أو ضغط مسموح دون تدقيق الطريقة."
+     },
+     "cause": {
+      "en": "Forgetting it is an index that depends on the equipment and depth.",
+      "ar": "نسيان أنه مؤشر يعتمد على المعدات والعمق."
+     },
+     "right": {
+      "en": "Use correlations and corrections given in your course (energy and overburden) and remember that $N$ is the blows for the last 300 mm, not all 450 mm.",
+      "ar": "استخدم الارتباطات والتصحيحات الواردة في مقررك (الطاقة والغطاء) وتذكر أن $N$ هي ضربات آخر 300 mm لا الـ 450 mm كلها."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "A saturated soil has $w=25\\%$ and $G_s=2.65$. Find $e$ and $\\gamma_{sat}$.",
+    "ar": "تربة مشبعة $w=25\\%$ و$G_s=2.65$. أوجد $e$ و$\\gamma_{sat}$."
+   },
+   "ans": {
+    "en": "$e=0.6625$, $\\gamma_{sat}=19.55\\,\\text{kN/m}^3$.",
+    "ar": "$e=0.6625$ و$\\gamma_{sat}=19.55\\,\\text{kN/m}^3$."
+   },
+   "sol": [
+    {
+     "en": "Saturated: $e=wG_s=0.25(2.65)=0.6625$.",
+     "ar": "مشبعة: $e=wG_s=0.25(2.65)=0.6625$."
+    },
+    {
+     "en": "$\\gamma_{sat}=\\frac{(G_s+e)\\gamma_w}{1+e}=\\frac{(3.3125)(9.81)}{1.6625}=19.55\\,\\text{kN/m}^3$.",
+     "ar": "الحساب: $\\gamma_{sat}=\\frac{(G_s+e)\\gamma_w}{1+e}=\\frac{(3.3125)(9.81)}{1.6625}=19.55\\,\\text{kN/m}^3$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "From a grain size curve $D_{10}=0.2\\,\\text{mm}$, $D_{30}=0.9\\,\\text{mm}$, $D_{60}=2.0\\,\\text{mm}$. Find $C_u$ and $C_c$ and say if this sand is well graded.",
+    "ar": "من منحنى التدرج $D_{10}=0.2\\,\\text{mm}$ و$D_{30}=0.9\\,\\text{mm}$ و$D_{60}=2.0\\,\\text{mm}$. أوجد $C_u$ و$C_c$ وبيّن هل هذا الرمل جيد التدرج."
+   },
+   "ans": {
+    "en": "$C_u=10$ and $C_c=2.025$; both conditions hold, so the sand is well graded (SW).",
+    "ar": "$C_u=10$ و$C_c=2.025$؛ التربة جيدة التدرج لأن $C_u\\ge6$ و$C_c$ بين 1 و3."
+   },
+   "sol": [
+    {
+     "en": "$C_u=\\frac{D_{60}}{D_{10}}=\\frac{2.0}{0.2}=10$, which is at least 6.",
+     "ar": "$C_u=\\frac{D_{60}}{D_{10}}=\\frac{2.0}{0.2}=10$ وهي لا تقل عن 6."
+    },
+    {
+     "en": "$C_c=\\frac{D_{30}^2}{D_{10}D_{60}}=\\frac{0.9^2}{0.2(2.0)}=2.025$, between 1 and 3. Both conditions hold: well graded (SW).",
+     "ar": "$C_c=\\frac{D_{30}^2}{D_{10}D_{60}}=\\frac{0.9^2}{0.2(2.0)}=2.025$ وهي بين 1 و3. الشرطان متحققان: جيد التدرج (SW)."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "In the field $\\gamma_d=16.9\\,\\text{kN/m}^3$ and the Proctor $\\gamma_{d,max}=18.0\\,\\text{kN/m}^3$. The specification asks for 95 percent. Does the fill pass?",
+    "ar": "في الحقل $\\gamma_d=16.9\\,\\text{kN/m}^3$ وفي بروكتر $\\gamma_{d,max}=18.0\\,\\text{kN/m}^3$. تشترط المواصفات 95 بالمئة. هل يجتاز الردم؟"
+   },
+   "ans": {
+    "en": "$RC=93.9\\%$, which is below 95 percent, so it fails.",
+    "ar": "$RC=93.9\\%$ وهي أقل من 95 بالمئة فالردم لا يجتاز."
+   },
+   "sol": [
+    {
+     "en": "$RC=\\frac{\\gamma_{d,field}}{\\gamma_{d,max}}=\\frac{16.9}{18.0}=93.9\\%$.",
+     "ar": "الحساب: $RC=\\frac{\\gamma_{d,field}}{\\gamma_{d,max}}=\\frac{16.9}{18.0}=93.9\\%$."
+    },
+    {
+     "en": "Required $\\gamma_d=0.95(18.0)=17.1\\,\\text{kN/m}^3$; the field value $16.9$ is lower, so more compaction is needed.",
+     "ar": "المطلوب $\\gamma_d=0.95(18.0)=17.1\\,\\text{kN/m}^3$ والقيمة الحقلية $16.9$ أقل منها فيلزم مزيد من الدمك."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "Water flows through a sand layer with $k=2\\times10^{-5}\\,\\text{m/s}$, head difference $1.2\\,\\text{m}$ over a length of $3\\,\\text{m}$, cross-section $0.5\\,\\text{m}^2$ and porosity $0.4$. Find $i$, $q$, $v$ and $v_s$.",
+    "ar": "يجري ماء خلال طبقة رمل $k=2\\times10^{-5}\\,\\text{m/s}$ وفرق الشحنة $1.2\\,\\text{m}$ على طول $3\\,\\text{m}$ ومساحة المقطع $0.5\\,\\text{m}^2$ والمسامية $0.4$. أوجد $i$ و$q$ و$v$ و$v_s$."
+   },
+   "ans": {
+    "en": "$i=0.40$, $q=4.0\\times10^{-6}\\,\\text{m}^3/\\text{s}$, $v=8.0\\times10^{-6}\\,\\text{m/s}$, $v_s=2.0\\times10^{-5}\\,\\text{m/s}$.",
+    "ar": "$i=0.40$ و$q=4.0\\times10^{-6}\\,\\text{m}^3/\\text{s}$ و$v=8.0\\times10^{-6}\\,\\text{m/s}$ و$v_s=2.0\\times10^{-5}\\,\\text{m/s}$."
+   },
+   "sol": [
+    {
+     "en": "$i=\\frac{\\Delta h}{L}=\\frac{1.2}{3}=0.40$.",
+     "ar": "الحساب: $i=\\frac{\\Delta h}{L}=\\frac{1.2}{3}=0.40$."
+    },
+    {
+     "en": "$v=ki=2\\times10^{-5}(0.40)=8.0\\times10^{-6}\\,\\text{m/s}$ and $q=vA=8.0\\times10^{-6}(0.5)=4.0\\times10^{-6}\\,\\text{m}^3/\\text{s}$.",
+     "ar": "$v=ki=2\\times10^{-5}(0.40)=8.0\\times10^{-6}\\,\\text{m/s}$ و$q=vA=8.0\\times10^{-6}(0.5)=4.0\\times10^{-6}\\,\\text{m}^3/\\text{s}$."
+    },
+    {
+     "en": "$v_s=\\frac{v}{n}=\\frac{8.0\\times10^{-6}}{0.4}=2.0\\times10^{-5}\\,\\text{m/s}$.",
+     "ar": "الحساب: $v_s=\\frac{v}{n}=\\frac{8.0\\times10^{-6}}{0.4}=2.0\\times10^{-5}\\,\\text{m/s}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "The water table is at the ground surface in a clay with $\\gamma_{sat}=18\\,\\text{kN/m}^3$. Find $\\sigma$, $u$ and $\\sigma'$ at 5 m depth.",
+    "ar": "منسوب الماء عند سطح الأرض في طين $\\gamma_{sat}=18\\,\\text{kN/m}^3$. أوجد $\\sigma$ و$u$ و$\\sigma'$ عند عمق 5 m."
+   },
+   "ans": {
+    "en": "$\\sigma=90$, $u=49.05$, $\\sigma'=40.95\\,\\text{kPa}$.",
+    "ar": "$\\sigma=90$ و$u=49.05$ و$\\sigma'=40.95\\,\\text{kPa}$."
+   },
+   "sol": [
+    {
+     "en": "$\\sigma=5(18)=90\\,\\text{kPa}$ and $u=5(9.81)=49.05\\,\\text{kPa}$.",
+     "ar": "$\\sigma=5(18)=90\\,\\text{kPa}$ و$u=5(9.81)=49.05\\,\\text{kPa}$."
+    },
+    {
+     "en": "$\\sigma'=90-49.05=40.95\\,\\text{kPa}$; check $5(18-9.81)=40.95$.",
+     "ar": "$\\sigma'=90-49.05=40.95\\,\\text{kPa}$؛ تحقق $5(18-9.81)=40.95$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 5,
+   "q": {
+    "en": "A square footing $2\\,\\text{m}\\times2\\,\\text{m}$ carries $1000\\,\\text{kN}$. Using the 2:1 method find the stress increase at $z=2\\,\\text{m}$ below the base and compare with the contact pressure.",
+    "ar": "أساس مربع $2\\,\\text{m}\\times2\\,\\text{m}$ يحمل $1000\\,\\text{kN}$. باستخدام طريقة 2:1 أوجد زيادة الإجهاد عند $z=2\\,\\text{m}$ تحت القاعدة وقارنها بضغط التلامس."
+   },
+   "ans": {
+    "en": "$q_0=250\\,\\text{kPa}$ and $\\Delta\\sigma=62.5\\,\\text{kPa}$ (25 percent of $q_0$).",
+    "ar": "$q_0=250\\,\\text{kPa}$ و$\\Delta\\sigma=62.5\\,\\text{kPa}$ (25 بالمئة من $q_0$)."
+   },
+   "sol": [
+    {
+     "en": "Contact pressure $q_0=\\frac{1000}{2^2}=250\\,\\text{kPa}$.",
+     "ar": "ضغط التلامس $q_0=\\frac{1000}{2^2}=250\\,\\text{kPa}$."
+    },
+    {
+     "en": "$\\Delta\\sigma=\\frac{Q}{(B+z)(L+z)}=\\frac{1000}{4\\times4}=62.5\\,\\text{kPa}$, which is only 25 percent of $q_0$.",
+     "ar": "$\\Delta\\sigma=\\frac{Q}{(B+z)(L+z)}=\\frac{1000}{4\\times4}=62.5\\,\\text{kPa}$ وهي 25 بالمئة فقط من $q_0$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "A normally consolidated clay $2\\,\\text{m}$ thick has $e_0=0.8$, $C_c=0.25$, $\\sigma'_0=60\\,\\text{kPa}$ at mid-depth and $\\Delta\\sigma=40\\,\\text{kPa}$. Find the settlement.",
+    "ar": "طين متصلب عاديا سمكه $2\\,\\text{m}$ فيه $e_0=0.8$ و$C_c=0.25$ و$\\sigma'_0=60\\,\\text{kPa}$ عند المنتصف و$\\Delta\\sigma=40\\,\\text{kPa}$. أوجد الهبوط."
+   },
+   "ans": {
+    "en": "$S_c\\approx61.6\\,\\text{mm}$.",
+    "ar": "النتيجة: $S_c\\approx61.6\\,\\text{mm}$."
+   },
+   "sol": [
+    {
+     "en": "$\\sigma'_f=60+40=100\\,\\text{kPa}$ and $\\log\\frac{100}{60}=0.2218$.",
+     "ar": "$\\sigma'_f=60+40=100\\,\\text{kPa}$ و$\\log\\frac{100}{60}=0.2218$."
+    },
+    {
+     "en": "$S_c=\\frac{C_cH}{1+e_0}\\log\\frac{\\sigma'_f}{\\sigma'_0}=\\frac{0.25(2)}{1.8}(0.2218)=0.0616\\,\\text{m}=61.6\\,\\text{mm}$.",
+     "ar": "الحساب: $S_c=\\frac{C_cH}{1+e_0}\\log\\frac{\\sigma'_f}{\\sigma'_0}=\\frac{0.25(2)}{1.8}(0.2218)=0.0616\\,\\text{m}=61.6\\,\\text{mm}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "A $6\\,\\text{m}$ clay layer drains from both faces, $c_v=3\\,\\text{m}^2/\\text{year}$. How long to reach 50 percent consolidation?",
+    "ar": "طبقة طين سمكها $6\\,\\text{m}$ تصرّف من الوجهين و$c_v=3\\,\\text{m}^2/\\text{year}$. كم يلزم للوصول إلى 50 بالمئة تصلب؟"
+   },
+   "ans": {
+    "en": "$t_{50}\\approx0.589\\,\\text{year}$ ($\\approx7.1$ months).",
+    "ar": "$t_{50}\\approx0.589$ سنة (نحو $7.1$ شهرا)."
+   },
+   "sol": [
+    {
+     "en": "Double drainage: $H_{dr}=3\\,\\text{m}$. $T_v=0.197$ for $U=50\\%$ (exactly $\\frac{\\pi}{4}(0.5)^2=0.1963$).",
+     "ar": "تصريف مزدوج: $H_{dr}=3\\,\\text{m}$. $T_v=0.197$ عند $U=50\\%$ (بدقة $\\frac{\\pi}{4}(0.5)^2=0.1963$)."
+    },
+    {
+     "en": "$t=\\frac{T_vH_{dr}^2}{c_v}=\\frac{0.1963(9)}{3}=0.589\\,\\text{year}$.",
+     "ar": "الحساب: $t=\\frac{T_vH_{dr}^2}{c_v}=\\frac{0.1963(9)}{3}=0.589\\,\\text{year}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "A UU triaxial test on saturated clay has $\\sigma_3=120\\,\\text{kPa}$ and fails at $\\sigma_1=300\\,\\text{kPa}$. Find $c_u$ and $\\phi_u$, and the shear stress on the $45^\\circ$ plane.",
+    "ar": "اختبار UU ثلاثي المحاور على طين مشبع $\\sigma_3=120\\,\\text{kPa}$ وينهار عند $\\sigma_1=300\\,\\text{kPa}$. أوجد $c_u$ و$\\phi_u$ والإجهاد القصي على مستوى $45^\\circ$."
+   },
+   "ans": {
+    "en": "$c_u=90\\,\\text{kPa}$, $\\phi_u=0$, $\\tau=90\\,\\text{kPa}$ on the $45^\\circ$ plane.",
+    "ar": "$c_u=90\\,\\text{kPa}$ و$\\phi_u=0$ و$\\tau=90\\,\\text{kPa}$ على مستوى $45^\\circ$."
+   },
+   "sol": [
+    {
+     "en": "For saturated clay in UU the envelope is horizontal: $\\phi_u=0$ and $c_u=\\frac{\\sigma_1-\\sigma_3}{2}=\\frac{180}{2}=90\\,\\text{kPa}$.",
+     "ar": "للطين المشبع في UU الغلاف أفقي: $\\phi_u=0$ و$c_u=\\frac{\\sigma_1-\\sigma_3}{2}=\\frac{180}{2}=90\\,\\text{kPa}$."
+    },
+    {
+     "en": "On the $45^\\circ$ plane $\\tau=\\frac{\\sigma_1-\\sigma_3}{2}\\sin90^\\circ=90\\,\\text{kPa}$, the radius of the Mohr circle, equal to $c_u$.",
+     "ar": "على مستوى $45^\\circ$ يكون $\\tau=\\frac{\\sigma_1-\\sigma_3}{2}\\sin90^\\circ=90\\,\\text{kPa}$ وهو نصف قطر دائرة موهر ويساوي $c_u$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "A smooth wall $5\\,\\text{m}$ high retains dry level sand, $\\gamma=19\\,\\text{kN/m}^3$, $\\phi=32^\\circ$. Find the Rankine active force per metre and where it acts.",
+    "ar": "جدار أملس ارتفاعه $5\\,\\text{m}$ يسند رملا جافا أفقيا $\\gamma=19\\,\\text{kN/m}^3$ و$\\phi=32^\\circ$. أوجد قوة رانكين النشطة لكل متر ومكان تأثيرها."
+   },
+   "ans": {
+    "en": "$K_a=0.3073$, $P_a=73.0\\,\\text{kN/m}$ at $1.67\\,\\text{m}$ above the base.",
+    "ar": "$K_a=0.3073$ و$P_a=73.0\\,\\text{kN/m}$ على ارتفاع $1.67\\,\\text{m}$ فوق القاعدة."
+   },
+   "sol": [
+    {
+     "en": "$K_a=\\tan^2(45^\\circ-16^\\circ)=\\tan^2(29^\\circ)=0.3073$.",
+     "ar": "الحساب: $K_a=\\tan^2(45^\\circ-16^\\circ)=\\tan^2(29^\\circ)=0.3073$."
+    },
+    {
+     "en": "$P_a=\\frac12K_a\\gamma H^2=0.5(0.3073)(19)(5)^2=73.0\\,\\text{kN/m}$, acting at $\\frac{H}{3}=1.67\\,\\text{m}$.",
+     "ar": "$P_a=\\frac12K_a\\gamma H^2=0.5(0.3073)(19)(5)^2=73.0\\,\\text{kN/m}$ وتؤثر عند $\\frac{H}{3}=1.67\\,\\text{m}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "A strip footing $B=1.5\\,\\text{m}$ at $D_f=1\\,\\text{m}$ in dry sand with $c=0$, $\\phi=30^\\circ$, $\\gamma=17\\,\\text{kN/m}^3$. Use Terzaghi ($N_q=22.46$, $N_\\gamma=19.13$) and $FS=3$. Find $q_u$, $q_{all}$ and the load per metre.",
+    "ar": "أساس شريطي $B=1.5\\,\\text{m}$ على عمق $D_f=1\\,\\text{m}$ في رمل جاف $c=0$ و$\\phi=30^\\circ$ و$\\gamma=17\\,\\text{kN/m}^3$. استخدم ترزاغي ($N_q=22.46$ و$N_\\gamma=19.13$) و$FS=3$. أوجد $q_u$ و$q_{all}$ والحمل لكل متر."
+   },
+   "ans": {
+    "en": "$q_u=625.7\\,\\text{kPa}$, $q_{all}=208.6\\,\\text{kPa}$, load $=313\\,\\text{kN/m}$.",
+    "ar": "$q_u=625.7\\,\\text{kPa}$ و$q_{all}=208.6\\,\\text{kPa}$ والحمل $=313\\,\\text{kN/m}$."
+   },
+   "sol": [
+    {
+     "en": "$q=\\gamma D_f=17\\,\\text{kPa}$; $c=0$ so the cohesion term is zero.",
+     "ar": "$q=\\gamma D_f=17\\,\\text{kPa}$؛ و$c=0$ فحد التماسك صفر."
+    },
+    {
+     "en": "$q_u=qN_q+\\frac12\\gamma BN_\\gamma=381.8+243.9=625.7\\,\\text{kPa}$.",
+     "ar": "الحساب: $q_u=qN_q+\\frac12\\gamma BN_\\gamma=381.8+243.9=625.7\\,\\text{kPa}$."
+    },
+    {
+     "en": "$q_{all}=\\frac{625.7}{3}=208.6\\,\\text{kPa}$ and load $=208.6(1.5)=313\\,\\text{kN/m}$.",
+     "ar": "$q_{all}=\\frac{625.7}{3}=208.6\\,\\text{kPa}$ والحمل $=208.6(1.5)=313\\,\\text{kN/m}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "A long dry sand slope at $\\beta=20^\\circ$ has $\\phi=30^\\circ$ and $c=0$. Find $FS$ and the steepest stable slope angle.",
+    "ar": "منحدر رملي جاف طويل بزاوية $\\beta=20^\\circ$ و$\\phi=30^\\circ$ و$c=0$. أوجد $FS$ وأشد زاوية مستقرة للمنحدر."
+   },
+   "ans": {
+    "en": "$FS=1.59$; the limit is $\\beta=\\phi=30^\\circ$ ($FS=1$).",
+    "ar": "$FS=1.59$ والحد هو $\\beta=\\phi=30^\\circ$ ($FS=1$)."
+   },
+   "sol": [
+    {
+     "en": "$FS=\\frac{\\tan\\phi}{\\tan\\beta}=\\frac{0.5774}{0.3640}=1.59$.",
+     "ar": "الحساب: $FS=\\frac{\\tan\\phi}{\\tan\\beta}=\\frac{0.5774}{0.3640}=1.59$."
+    },
+    {
+     "en": "$FS=1$ when $\\tan\\beta=\\tan\\phi$, so the steepest dry slope has $\\beta=\\phi=30^\\circ$ (the angle of repose).",
+     "ar": "$FS=1$ عندما $\\tan\\beta=\\tan\\phi$ فأشد منحدر جاف له $\\beta=\\phi=30^\\circ$ (زاوية الركون)."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "Sand has $\\gamma=17\\,\\text{kN/m}^3$ above the water table and $\\gamma_{sat}=19\\,\\text{kN/m}^3$ below. The water table falls from 2 m to 5 m depth. Find the change in effective stress at 8 m depth and explain it.",
+    "ar": "رمل $\\gamma=17\\,\\text{kN/m}^3$ فوق منسوب الماء و$\\gamma_{sat}=19\\,\\text{kN/m}^3$ تحته. ينخفض منسوب الماء من عمق 2 m إلى 5 m. أوجد التغير في الإجهاد الفعال عند عمق 8 m وفسره."
+   },
+   "ans": {
+    "en": "$\\sigma'$ rises from $89.14$ to $112.57\\,\\text{kPa}$, an increase of $23.43\\,\\text{kPa}$.",
+    "ar": "يرتفع $\\sigma'$ من $89.14$ إلى $112.57\\,\\text{kPa}$ أي بزيادة $23.43\\,\\text{kPa}$."
+   },
+   "sol": [
+    {
+     "en": "Before: $\\sigma=2(17)+6(19)=148$, $u=6(9.81)=58.86$, so $\\sigma'=89.14\\,\\text{kPa}$.",
+     "ar": "قبل: $\\sigma=2(17)+6(19)=148$ و$u=6(9.81)=58.86$ فيكون $\\sigma'=89.14\\,\\text{kPa}$."
+    },
+    {
+     "en": "After: $\\sigma=5(17)+3(19)=142$, $u=3(9.81)=29.43$, so $\\sigma'=112.57\\,\\text{kPa}$.",
+     "ar": "بعد: $\\sigma=5(17)+3(19)=142$ و$u=3(9.81)=29.43$ فيكون $\\sigma'=112.57\\,\\text{kPa}$."
+    },
+    {
+     "en": "Change $=23.43\\,\\text{kPa}$: pore pressure fell by $29.43$ and total stress fell by only $6$ (the soil in the 2 m to 5 m zone changed from 19 to 17), so the grains carry more and the soil below would compress and settle.",
+     "ar": "التغير $=23.43\\,\\text{kPa}$: انخفض ضغط الماء بمقدار $29.43$ وانخفض الإجهاد الكلي بمقدار $6$ فقط (إذ تغير وزن الطبقة بين 2 m و5 m من 19 إلى 17) فتحمل الحبيبات أكثر وتنضغط التربة تحتها وتهبط."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "A $6\\,\\text{m}$ clay layer drains only at the top, $c_v=0.8\\,\\text{m}^2/\\text{year}$, final settlement $200\\,\\text{mm}$. Find (a) the time for 80 percent consolidation and (b) the settlement after 3 years.",
+    "ar": "طبقة طين سمكها $6\\,\\text{m}$ تصرّف من الأعلى فقط و$c_v=0.8\\,\\text{m}^2/\\text{year}$ والهبوط النهائي $200\\,\\text{mm}$. أوجد (أ) زمن 80 بالمئة من التصلب و(ب) الهبوط بعد 3 سنوات."
+   },
+   "ans": {
+    "en": "(a) $t_{80}\\approx25.5$ years. (b) $U\\approx29.1\\%$, $S\\approx58\\,\\text{mm}$.",
+    "ar": "(أ) $t_{80}\\approx25.5$ سنة. (ب) $U\\approx29.1\\%$ و$S\\approx58\\,\\text{mm}$."
+   },
+   "sol": [
+    {
+     "en": "Single drainage: $H_{dr}=6\\,\\text{m}$. For $U=80\\%$ (above 60 percent): $T_v=1.781-0.933\\log(20)=0.5671$.",
+     "ar": "تصريف مفرد: $H_{dr}=6\\,\\text{m}$. عند $U=80\\%$ (أكبر من 60 بالمئة): $T_v=1.781-0.933\\log(20)=0.5671$."
+    },
+    {
+     "en": "$t_{80}=\\frac{0.5671(36)}{0.8}=25.5\\,\\text{years}$.",
+     "ar": "$t_{80}=\\frac{0.5671(36)}{0.8}=25.5$ سنة."
+    },
+    {
+     "en": "At 3 years: $T_v=\\frac{0.8(3)}{36}=0.0667$, below 0.283, so $U=\\sqrt{\\frac{4T_v}{\\pi}}=0.2913=29.1\\%$.",
+     "ar": "بعد 3 سنوات: $T_v=\\frac{0.8(3)}{36}=0.0667$ وهي أقل من 0.283 فيكون $U=\\sqrt{\\frac{4T_v}{\\pi}}=0.2913=29.1\\%$."
+    },
+    {
+     "en": "$S=0.2913(200)=58.3\\,\\text{mm}$.",
+     "ar": "الحساب: $S=0.2913(200)=58.3\\,\\text{mm}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 8,
+   "q": {
+    "en": "A sand ($c'=0$) fails in a drained triaxial test at $\\sigma_3'=150\\,\\text{kPa}$ and $\\sigma_1'=500\\,\\text{kPa}$. Find $\\phi'$ from the Mohr circle and the angle of the failure plane to the major principal plane.",
+    "ar": "رمل ($c'=0$) ينهار في اختبار ثلاثي المحاور مصرّف عند $\\sigma_3'=150\\,\\text{kPa}$ و$\\sigma_1'=500\\,\\text{kPa}$. أوجد $\\phi'$ من دائرة موهر وزاوية مستوى الانهيار مع مستوى الإجهاد الرئيسي الأكبر."
+   },
+   "ans": {
+    "en": "$\\phi'=32.6^\\circ$, failure plane at $61.3^\\circ$.",
+    "ar": "$\\phi'=32.6^\\circ$ ومستوى الانهيار عند $61.3^\\circ$."
+   },
+   "sol": [
+    {
+     "en": "Circle: centre $325$, radius $175\\,\\text{kPa}$. The envelope through the origin touches it: $\\sin\\phi'=\\frac{R}{C}$, where $R$ is the radius and $C$ the centre.",
+     "ar": "الدائرة: المركز $325$ ونصف القطر $175\\,\\text{kPa}$. والغلاف المار بالأصل يمس الدائرة: $\\sin\\phi'=\\frac{R}{C}$ حيث $R$ نصف القطر و$C$ المركز."
+    },
+    {
+     "en": "$\\sin\\phi'=\\frac{\\sigma_1'-\\sigma_3'}{\\sigma_1'+\\sigma_3'}=\\frac{350}{650}=0.5385$ so $\\phi'=32.6^\\circ$.",
+     "ar": "$\\sin\\phi'=\\frac{\\sigma_1'-\\sigma_3'}{\\sigma_1'+\\sigma_3'}=\\frac{350}{650}=0.5385$ فيكون $\\phi'=32.6^\\circ$."
+    },
+    {
+     "en": "Failure plane: $\\theta=45^\\circ+\\frac{\\phi'}{2}=45^\\circ+16.29^\\circ=61.3^\\circ$.",
+     "ar": "مستوى الانهيار: $\\theta=45^\\circ+\\frac{\\phi'}{2}=45^\\circ+16.29^\\circ=61.3^\\circ$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "A smooth wall $5\\,\\text{m}$ high retains sand with $\\phi=30^\\circ$, $\\gamma=18\\,\\text{kN/m}^3$ above the water table (2 m below the top) and $\\gamma_{sat}=20\\,\\text{kN/m}^3$ below. Find the total horizontal force per metre (soil plus water) and its height above the base.",
+    "ar": "جدار أملس ارتفاعه $5\\,\\text{m}$ يسند رملا $\\phi=30^\\circ$ و$\\gamma=18\\,\\text{kN/m}^3$ فوق منسوب الماء (على عمق 2 m من القمة) و$\\gamma_{sat}=20\\,\\text{kN/m}^3$ تحته. أوجد القوة الأفقية الكلية لكل متر (تربة وماء) وارتفاعها فوق القاعدة."
+   },
+   "ans": {
+    "en": "$P\\approx107.4\\,\\text{kN/m}$ acting at $\\approx1.47\\,\\text{m}$ above the base.",
+    "ar": "$P\\approx107.4\\,\\text{kN/m}$ تؤثر على ارتفاع $\\approx1.47\\,\\text{m}$ فوق القاعدة."
+   },
+   "sol": [
+    {
+     "en": "$K_a=\\frac13$. At the water table: $\\sigma_a=\\frac13(18)(2)=12.0\\,\\text{kPa}$. At the base: $\\gamma'=20-9.81=10.19$, so $\\sigma_a=\\frac13(36+10.19\\times3)=22.19\\,\\text{kPa}$.",
+     "ar": "$K_a=\\frac13$. عند منسوب الماء: $\\sigma_a=\\frac13(18)(2)=12.0\\,\\text{kPa}$. وعند القاعدة: $\\gamma'=20-9.81=10.19$ فيكون $\\sigma_a=\\frac13(36+10.19\\times3)=22.19\\,\\text{kPa}$."
+    },
+    {
+     "en": "Forces and arms above the base: top triangle $12.0$ at $3.67$ m; rectangle $36.0$ at $1.5$ m; lower triangle $\\frac12(10.19)(3)=15.28$ at $1.0$ m.",
+     "ar": "القوى وأذرعها فوق القاعدة: المثلث العلوي $12.0$ عند $3.67$ m والمستطيل $36.0$ عند $1.5$ m والمثلث السفلي $\\frac12(10.19)(3)=15.28$ عند $1.0$ m."
+    },
+    {
+     "en": "Water: $u=3(9.81)=29.43\\,\\text{kPa}$, force $\\frac12(29.43)(3)=44.15$ at $1\\,\\text{m}$.",
+     "ar": "الماء: $u=3(9.81)=29.43\\,\\text{kPa}$ والقوة $\\frac12(29.43)(3)=44.15$ عند $1\\,\\text{m}$."
+    },
+    {
+     "en": "Total $P=107.4\\,\\text{kN/m}$ (soil 63.3 plus water 44.1). Moments about base $=157.4$, so $\\bar z=\\frac{157.4}{107.4}=1.47\\,\\text{m}$.",
+     "ar": "المجموع $P=107.4\\,\\text{kN/m}$ (التربة 63.3 والماء 44.1). العزم حول القاعدة $=157.4$ فيكون $\\bar z=\\frac{157.4}{107.4}=1.47\\,\\text{m}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 10,
+   "q": {
+    "en": "A square footing $2\\,\\text{m}\\times2\\,\\text{m}$ at $D_f=1\\,\\text{m}$ in sand ($c=0$, $\\phi=30^\\circ$, $\\gamma=18\\,\\text{kN/m}^3$, $\\gamma_{sat}=20\\,\\text{kN/m}^3$). Terzaghi square: $q_u=qN_q+0.4\\gamma BN_\\gamma$ with $N_q=22.46$, $N_\\gamma=19.13$, $FS=3$. Find the allowable column load (a) with a deep water table and (b) with the water table at the ground surface. By how much does $q_u$ drop?",
+    "ar": "أساس مربع $2\\,\\text{m}\\times2\\,\\text{m}$ على عمق $D_f=1\\,\\text{m}$ في رمل ($c=0$ و$\\phi=30^\\circ$ و$\\gamma=18\\,\\text{kN/m}^3$ و$\\gamma_{sat}=20\\,\\text{kN/m}^3$). مربع ترزاغي: $q_u=qN_q+0.4\\gamma BN_\\gamma$ مع $N_q=22.46$ و$N_\\gamma=19.13$ و$FS=3$. أوجد حمل العمود المسموح (أ) مع منسوب ماء عميق و(ب) مع منسوب الماء عند سطح الأرض. وبكم ينخفض $q_u$؟"
+   },
+   "ans": {
+    "en": "(a) $q_u=679.8$, $Q_{all}\\approx906\\,\\text{kN}$. (b) $q_u=384.8$, $Q_{all}\\approx513\\,\\text{kN}$. $q_u$ drops by about 43 percent.",
+    "ar": "(أ) $q_u=679.8$ و$Q_{all}\\approx906\\,\\text{kN}$. (ب) $q_u=384.8$ و$Q_{all}\\approx513\\,\\text{kN}$. وينخفض $q_u$ بنحو 43 بالمئة."
+   },
+   "sol": [
+    {
+     "en": "(a) $q_u=18(1)(22.46)+0.4(18)(2)(19.13)=404.3+275.5=679.8\\,\\text{kPa}$.",
+     "ar": "(أ) $q_u=18(1)(22.46)+0.4(18)(2)(19.13)=404.3+275.5=679.8\\,\\text{kPa}$."
+    },
+    {
+     "en": "$Q_{all}=\\frac{679.8}{3}(2)^2=906\\,\\text{kN}$.",
+     "ar": "الحساب: $Q_{all}=\\frac{679.8}{3}(2)^2=906\\,\\text{kN}$."
+    },
+    {
+     "en": "(b) With water at the surface use $\\gamma'=20-9.81=10.19$ in both $q$ and the $\\gamma$ term: $q_u=228.9+155.9=384.8\\,\\text{kPa}$.",
+     "ar": "(ب) مع الماء عند السطح استخدم $\\gamma'=20-9.81=10.19$ في $q$ وفي حد $\\gamma$: $q_u=228.9+155.9=384.8\\,\\text{kPa}$."
+    },
+    {
+     "en": "$Q_{all}=\\frac{384.8}{3}(4)=513\\,\\text{kN}$, a loss of about 43 percent in capacity.",
+     "ar": "$Q_{all}=\\frac{384.8}{3}(4)=513\\,\\text{kN}$ أي فقدان نحو 43 بالمئة من السعة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 11,
+   "q": {
+    "en": "A long cohesionless slope with $\\beta=20^\\circ$, $\\phi=32^\\circ$ and $\\gamma_{sat}=19.5\\,\\text{kN/m}^3$. Find $FS$ (a) when dry and (b) when fully saturated with seepage parallel to the slope (use $\\gamma_{sat}$ and $\\gamma'$). What does the answer say?",
+    "ar": "منحدر طويل عديم التماسك $\\beta=20^\\circ$ و$\\phi=32^\\circ$ و$\\gamma_{sat}=19.5\\,\\text{kN/m}^3$. أوجد $FS$ (أ) وهو جاف و(ب) وهو مشبع بالكامل مع رشح موازٍ للمنحدر (استخدم $\\gamma_{sat}$ و$\\gamma'$). ماذا تقول النتيجة؟"
+   },
+   "ans": {
+    "en": "(a) $FS=1.72$. (b) $FS=0.85$, which is below 1: the slope fails when saturated.",
+    "ar": "(أ) $FS=1.72$. (ب) $FS=0.85$ وهي أقل من 1: ينهار المنحدر عندما يتشبع."
+   },
+   "sol": [
+    {
+     "en": "(a) $FS=\\frac{\\tan32^\\circ}{\\tan20^\\circ}=1.717$.",
+     "ar": "(أ) $FS=\\frac{\\tan32^\\circ}{\\tan20^\\circ}=1.717$."
+    },
+    {
+     "en": "(b) $\\gamma'=19.5-9.81=9.69$, so $\\frac{\\gamma'}{\\gamma_{sat}}=0.4969$.",
+     "ar": "(ب) $\\gamma'=19.5-9.81=9.69$ فيكون $\\frac{\\gamma'}{\\gamma_{sat}}=0.4969$."
+    },
+    {
+     "en": "$FS=0.4969\\times1.717=0.85$. Water roughly halves the safety factor, so slopes in sand need drainage or flatter angles.",
+     "ar": "$FS=0.4969\\times1.717=0.85$. الماء يقلل معامل الأمان إلى نحو النصف فتحتاج منحدرات الرمل إلى تصريف أو زوايا أخف."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Statics: equilibrium, free-body diagrams, moments (needed for walls and footings)",
+    "ar": "الاستاتيكا: الاتزان ومخططات الجسم الحر والعزوم (مطلوبة للجدران والأساسات)"
+   },
+   {
+    "en": "Mechanics of Materials and Fluid Mechanics: stress and strain, Mohr's circle, hydrostatic pressure and head",
+    "ar": "مقاومة المواد وميكانيكا الموائع: الإجهاد والانفعال ودائرة موهر والضغط الهيدروستاتيكي والشحنة"
+   },
+   {
+    "en": "Engineering Geology: rocks, minerals and the formation of soils",
+    "ar": "الجيولوجيا الهندسية: الصخور والمعادن وتكوين التربة"
+   }
+  ],
+  "after": [
+   {
+    "en": "Foundation Engineering: shallow and deep foundation design, pile groups, mat foundations",
+    "ar": "هندسة الأساسات: تصميم الأساسات الضحلة والعميقة ومجموعات الأوتاد واللبشة"
+   },
+   {
+    "en": "Reinforced Concrete Design: footings, retaining walls and pile caps",
+    "ar": "تصميم المنشآت الخرسانية: القواعد والجدران الساندة وأغطية الأوتاد"
+   },
+   {
+    "en": "Highway Engineering and Advanced Geotechnics: pavement subgrades, ground improvement, earth dams",
+    "ar": "هندسة الطرق والجيوتقنية المتقدمة: تربة الأساس وتحسين التربة والسدود الترابية"
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Phase relationships: draw the three-phase block, write the known values on it, set one volume or weight equal to 1 or a convenient number, and fill in the rest. Check with $Se=wG_s$.",
+   "ar": "العلاقات بين الأطوار: ارسم كتلة الأطوار الثلاثة واكتب المعلوم عليها وافرض حجما أو وزنا واحدا يسهل الحساب وأكمل الباقي. تحقق بـ $Se=wG_s$."
+  },
+  {
+   "en": "Classification: write the steps in order (percent finer than No. 200, then coarse or fine, then the sub-group using $C_u$, $C_c$ or the plasticity chart). Give the group symbol and name.",
+   "ar": "التصنيف: اكتب الخطوات بالترتيب (النسبة المارة من المنخل 200 ثم خشنة أو ناعمة ثم المجموعة الفرعية باستخدام $C_u$ و$C_c$ أو مخطط اللدونة). أعط الرمز والاسم."
+  },
+  {
+   "en": "Compaction: plot $\\gamma_d$ not $\\gamma$, read $\\gamma_{d,max}$ and $w_{opt}$, and compare the field value to the specified percent of $\\gamma_{d,max}$.",
+   "ar": "الدمك: ارسم $\\gamma_d$ لا $\\gamma$ واقرأ $\\gamma_{d,max}$ و$w_{opt}$ وقارن القيمة الحقلية بنسبة المواصفات من $\\gamma_{d,max}$."
+  },
+  {
+   "en": "Permeability: write Darcy's law first, check units (cm/s against m/s), and for layers decide whether flow is parallel or perpendicular before choosing the formula.",
+   "ar": "النفاذية: اكتب قانون دارسي أولا وتحقق من الوحدات (cm/s مقابل m/s) وللطبقات حدد هل الجريان موازٍ أم عمودي قبل اختيار الصيغة."
+  },
+  {
+   "en": "Effective stress profiles: make a table with depth, total stress, pore pressure and effective stress at every layer boundary and the water table. Never skip a boundary.",
+   "ar": "مخططات الإجهاد الفعال: اعمل جدولا بالعمق والإجهاد الكلي وضغط الماء والإجهاد الفعال عند كل حد طبقة وعند منسوب الماء. لا تتخط أي حد."
+  },
+  {
+   "en": "Settlement questions: first decide NC or OC by comparing $\\sigma'_0$, $\\sigma'_c$ and $\\sigma'_f$, then pick the formula. State the layer mid-point stress you used.",
+   "ar": "أسئلة الهبوط: قرر أولا NC أم OC بمقارنة $\\sigma'_0$ و$\\sigma'_c$ و$\\sigma'_f$ ثم اختر الصيغة. اذكر إجهاد منتصف الطبقة الذي استخدمته."
+  },
+  {
+   "en": "Time of consolidation: find $H_{dr}$ first (one or two drainage faces), then $T_v$, then $t$. Remember time scales with $H_{dr}^2$.",
+   "ar": "زمن التصلب: أوجد $H_{dr}$ أولا (وجه تصريف أو وجهان) ثم $T_v$ ثم $t$. وتذكر أن الزمن يتناسب مع $H_{dr}^2$."
+  },
+  {
+   "en": "Shear strength: sketch the Mohr circle and the envelope, label $\\sigma_1$, $\\sigma_3$ and $2\\theta$, and say which test (UU, CU, CD) and which parameters ($c_u$ or $c'$, $\\phi'$) the question needs.",
+   "ar": "مقاومة القص: ارسم دائرة موهر والغلاف وسمِّ $\\sigma_1$ و$\\sigma_3$ و$2\\theta$ وقل أي اختبار (UU وCU وCD) وأي معاملات ($c_u$ أو $c'$ و$\\phi'$) يحتاجها السؤال."
+  },
+  {
+   "en": "Retaining walls: draw the pressure diagram, split it into triangles and rectangles, find each force, then moments for the point of application. Include surcharge and water.",
+   "ar": "الجدران الساندة: ارسم مخطط الضغط وقسمه إلى مثلثات ومستطيلات وأوجد كل قوة ثم العزوم لنقطة التأثير. ضمّن الحمل السطحي والماء."
+  },
+  {
+   "en": "Bearing capacity: copy the equation, state the factors used and where they come from (your table), check the water table, and give both $q_u$ and $q_{all}$. Mention settlement as a second check.",
+   "ar": "السعة التحميلية: انسخ المعادلة واذكر المعاملات المستخدمة ومصدرها (جدولك) وتحقق من منسوب الماء وأعط $q_u$ و$q_{all}$ معا. واذكر الهبوط كفحص ثان."
+  },
+  {
+   "en": "Definition questions: give the term, a one-line meaning, the formula if there is one, and a unit. Typical ones: effective stress, $OCR$, $C_c$, optimum moisture, active pressure, factor of safety.",
+   "ar": "أسئلة التعريف: اذكر المصطلح ومعناه في سطر والصيغة إن وجدت والوحدة. ومن الأمثلة: الإجهاد الفعال و$OCR$ و$C_c$ والمحتوى المائي الأمثل والضغط النشط ومعامل الأمان."
+  },
+  {
+   "en": "Know which table is allowed. Bearing factors ($N_\\gamma$), influence factors and $\\alpha$ for piles differ between books, so use the one given in your course and say so.",
+   "ar": "اعرف أي جدول مسموح. معاملات السعة ($N_\\gamma$) ومعاملات التأثير و$\\alpha$ للأوتاد تختلف بين الكتب، فاستخدم جدول مقررك واذكر ذلك."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "$e=\\frac{V_v}{V_s}$, $n=\\frac{e}{1+e}$, $w=\\frac{W_w}{W_s}$, $S=\\frac{V_w}{V_v}$, $Se=wG_s$",
+   "ar": "نسبة الفراغات والمسامية والمحتوى المائي والتشبع: $e=\\frac{V_v}{V_s}$ و$n=\\frac{e}{1+e}$ و$w=\\frac{W_w}{W_s}$ و$S=\\frac{V_w}{V_v}$ و$Se=wG_s$"
+  },
+  {
+   "en": "$\\gamma_d=\\frac{G_s\\gamma_w}{1+e}=\\frac{\\gamma}{1+w}$, $\\gamma_{sat}=\\frac{(G_s+e)\\gamma_w}{1+e}$, $\\gamma'=\\gamma_{sat}-\\gamma_w$, $\\gamma_w=9.81\\,\\text{kN/m}^3$",
+   "ar": "الأوزان الوحدة: $\\gamma_d=\\frac{G_s\\gamma_w}{1+e}=\\frac{\\gamma}{1+w}$ و$\\gamma_{sat}=\\frac{(G_s+e)\\gamma_w}{1+e}$ و$\\gamma'=\\gamma_{sat}-\\gamma_w$ و$\\gamma_w=9.81\\,\\text{kN/m}^3$"
+  },
+  {
+   "en": "$C_u=\\frac{D_{60}}{D_{10}}$, $C_c=\\frac{D_{30}^2}{D_{10}D_{60}}$; $PI=LL-PL$, $LI=\\frac{w-PL}{PI}$, A-line $PI=0.73(LL-20)$",
+   "ar": "معاملات التدرج واللدونة: $C_u=\\frac{D_{60}}{D_{10}}$ و$C_c=\\frac{D_{30}^2}{D_{10}D_{60}}$؛ $PI=LL-PL$ و$LI=\\frac{w-PL}{PI}$ وخط A: $PI=0.73(LL-20)$"
+  },
+  {
+   "en": "Relative compaction $RC=\\frac{\\gamma_{d,field}}{\\gamma_{d,max}}\\times100\\%$; zero air voids $\\gamma_{d}=\\frac{G_s\\gamma_w}{1+wG_s}$",
+   "ar": "الدمك النسبي $RC=\\frac{\\gamma_{d,field}}{\\gamma_{d,max}}\\times100\\%$ والفراغات الهوائية الصفرية $\\gamma_{d}=\\frac{G_s\\gamma_w}{1+wG_s}$"
+  },
+  {
+   "en": "Darcy: $v=ki$, $q=kiA$, $v_s=\\frac{v}{n}$; constant head $k=\\frac{QL}{Aht}$; falling head $k=\\frac{aL}{At}\\ln\\frac{h_1}{h_2}$",
+   "ar": "دارسي: $v=ki$ و$q=kiA$ و$v_s=\\frac{v}{n}$؛ الشحنة الثابتة $k=\\frac{QL}{Aht}$ والمتناقصة $k=\\frac{aL}{At}\\ln\\frac{h_1}{h_2}$"
+  },
+  {
+   "en": "Layered soil: $k_{H,eq}=\\frac{\\sum k_iH_i}{\\sum H_i}$, $k_{V,eq}=\\frac{\\sum H_i}{\\sum H_i/k_i}$; flow net $q=kH\\frac{N_f}{N_d}$",
+   "ar": "التربة الطبقية: $k_{H,eq}=\\frac{\\sum k_iH_i}{\\sum H_i}$ و$k_{V,eq}=\\frac{\\sum H_i}{\\sum H_i/k_i}$؛ وشبكة الجريان $q=kH\\frac{N_f}{N_d}$"
+  },
+  {
+   "en": "Effective stress $\\sigma'=\\sigma-u$; $u=\\gamma_wh_w$ below the water table; capillary zone $u=-\\gamma_wh$; $i_{cr}=\\frac{G_s-1}{1+e}$",
+   "ar": "الإجهاد الفعال $\\sigma'=\\sigma-u$ و$u=\\gamma_wh_w$ تحت المنسوب وفي المنطقة الشعرية $u=-\\gamma_wh$ والميل الحرج $i_{cr}=\\frac{G_s-1}{1+e}$"
+  },
+  {
+   "en": "Point load: $\\Delta\\sigma=\\frac{3Q}{2\\pi z^2}\\left[\\frac{1}{1+(r/z)^2}\\right]^{5/2}$; 2:1 method $\\Delta\\sigma=\\frac{Q}{(B+z)(L+z)}$",
+   "ar": "الحمل المركز: $\\Delta\\sigma=\\frac{3Q}{2\\pi z^2}\\left[\\frac{1}{1+(r/z)^2}\\right]^{5/2}$ وطريقة 2:1 هي $\\Delta\\sigma=\\frac{Q}{(B+z)(L+z)}$"
+  },
+  {
+   "en": "NC settlement $S_c=\\frac{C_cH}{1+e_0}\\log\\frac{\\sigma'_0+\\Delta\\sigma}{\\sigma'_0}$; $OCR=\\frac{\\sigma'_c}{\\sigma'_0}$; $C_c=\\frac{\\Delta e}{\\Delta\\log\\sigma'}$",
+   "ar": "هبوط NC هو $S_c=\\frac{C_cH}{1+e_0}\\log\\frac{\\sigma'_0+\\Delta\\sigma}{\\sigma'_0}$ و$OCR=\\frac{\\sigma'_c}{\\sigma'_0}$ و$C_c=\\frac{\\Delta e}{\\Delta\\log\\sigma'}$"
+  },
+  {
+   "en": "OC with $\\sigma'_f>\\sigma'_c$: $S_c=\\frac{H}{1+e_0}\\left[C_s\\log\\frac{\\sigma'_c}{\\sigma'_0}+C_c\\log\\frac{\\sigma'_f}{\\sigma'_c}\\right]$",
+   "ar": "حالة OC مع $\\sigma'_f>\\sigma'_c$ هي $S_c=\\frac{H}{1+e_0}\\left[C_s\\log\\frac{\\sigma'_c}{\\sigma'_0}+C_c\\log\\frac{\\sigma'_f}{\\sigma'_c}\\right]$"
+  },
+  {
+   "en": "$T_v=\\frac{c_vt}{H_{dr}^2}$; $U<60\\%$: $T_v=\\frac{\\pi}{4}U^2$; $U>60\\%$: $T_v=1.781-0.933\\log(100-U\\%)$; $H_{dr}=H/2$ if double drainage",
+   "ar": "$T_v=\\frac{c_vt}{H_{dr}^2}$ وعند $U<60\\%$ يكون $T_v=\\frac{\\pi}{4}U^2$ وعند $U>60\\%$ يكون $T_v=1.781-0.933\\log(100-U\\%)$ و$H_{dr}=H/2$ للتصريف المزدوج"
+  },
+  {
+   "en": "Mohr-Coulomb $\\tau_f=c'+\\sigma'\\tan\\phi'$; $\\sigma_1=\\sigma_3\\tan^2(45^\\circ+\\frac{\\phi}{2})+2c\\tan(45^\\circ+\\frac{\\phi}{2})$; UU: $c_u=\\frac{\\sigma_1-\\sigma_3}{2}$",
+   "ar": "موهر-كولومب $\\tau_f=c'+\\sigma'\\tan\\phi'$ و$\\sigma_1=\\sigma_3\\tan^2(45^\\circ+\\frac{\\phi}{2})+2c\\tan(45^\\circ+\\frac{\\phi}{2})$ وفي UU يكون $c_u=\\frac{\\sigma_1-\\sigma_3}{2}$"
+  },
+  {
+   "en": "Plane stresses: $\\sigma=\\frac{\\sigma_1+\\sigma_3}{2}+\\frac{\\sigma_1-\\sigma_3}{2}\\cos2\\theta$, $\\tau=\\frac{\\sigma_1-\\sigma_3}{2}\\sin2\\theta$; failure plane $45^\\circ+\\frac{\\phi}{2}$",
+   "ar": "إجهادات المستوى: $\\sigma=\\frac{\\sigma_1+\\sigma_3}{2}+\\frac{\\sigma_1-\\sigma_3}{2}\\cos2\\theta$ و$\\tau=\\frac{\\sigma_1-\\sigma_3}{2}\\sin2\\theta$ ومستوى الانهيار $45^\\circ+\\frac{\\phi}{2}$"
+  },
+  {
+   "en": "Rankine: $K_a=\\tan^2(45^\\circ-\\frac{\\phi}{2})$, $K_p=\\frac{1}{K_a}$, $K_0=1-\\sin\\phi$; $P_a=\\frac12K_a\\gamma H^2$ at $\\frac{H}{3}$",
+   "ar": "رانكين: $K_a=\\tan^2(45^\\circ-\\frac{\\phi}{2})$ و$K_p=\\frac{1}{K_a}$ و$K_0=1-\\sin\\phi$ و$P_a=\\frac12K_a\\gamma H^2$ عند $\\frac{H}{3}$"
+  },
+  {
+   "en": "Cohesive soil: $\\sigma_a=K_a\\sigma_v-2c\\sqrt{K_a}$, crack depth $z_0=\\frac{2c}{\\gamma\\sqrt{K_a}}$; surcharge adds $K_aq$ (uniform)",
+   "ar": "التربة المتماسكة: $\\sigma_a=K_a\\sigma_v-2c\\sqrt{K_a}$ وعمق الشقوق $z_0=\\frac{2c}{\\gamma\\sqrt{K_a}}$ والحمل السطحي يضيف $K_aq$ (منتظما)"
+  },
+  {
+   "en": "Terzaghi strip: $q_u=cN_c+qN_q+\\frac12\\gamma BN_\\gamma$; square $1.3cN_c$, $0.4\\gamma BN_\\gamma$; $q_{all}=\\frac{q_u}{FS}$",
+   "ar": "ترزاغي للشريط: $q_u=cN_c+qN_q+\\frac12\\gamma BN_\\gamma$ وللمربع $1.3cN_c$ و$0.4\\gamma BN_\\gamma$ و$q_{all}=\\frac{q_u}{FS}$"
+  },
+  {
+   "en": "Pile in clay: $Q_u=A_pc_uN_c+\\alpha c_upL$, $Q_{all}=\\frac{Q_u}{FS}$; SPT $N$ = blows for the last 300 mm",
+   "ar": "وتد في الطين: $Q_u=A_pc_uN_c+\\alpha c_upL$ و$Q_{all}=\\frac{Q_u}{FS}$ ورقم SPT $N$ هو ضربات آخر 300 mm"
+  },
+  {
+   "en": "Infinite slope: dry sand $FS=\\frac{\\tan\\phi}{\\tan\\beta}$; with $c$ add $\\frac{c}{\\gamma H\\cos^2\\beta\\tan\\beta}$; saturated with seepage multiply by $\\frac{\\gamma'}{\\gamma_{sat}}$",
+   "ar": "المنحدر اللانهائي: الرمل الجاف $FS=\\frac{\\tan\\phi}{\\tan\\beta}$ ومع التماسك نضيف $\\frac{c}{\\gamma H\\cos^2\\beta\\tan\\beta}$ وعند التشبع مع الرشح نضرب في $\\frac{\\gamma'}{\\gamma_{sat}}$"
+  }
+ ]
+}
