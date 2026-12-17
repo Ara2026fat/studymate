@@ -50429,5 +50429,242 @@ const PACK_INDEX = {
    "IMWT2486 - "
   ],
   "ready": true
+ },
+ "g_techwrite": {
+  "title": {
+   "en": "Technical and Report Writing",
+   "ar": "الكتابة التقنية وكتابة التقارير (Technical and Report Writing)"
+  },
+  "keys": [
+   "ENGL 213 - ",
+   "BSTRW 2506 - ",
+   "TRWT 2406 - ",
+   "ENG 357 - ",
+   "نجل357 - ",
+   "نجم 110 - ",
+   "ENG103 - ",
+   "0912212 - ",
+   "1722137 - ",
+   "KFUPM ENGL 102 - ",
+   "ENGL102 - مقدمة في كتابة التقارير",
+   "ENGL102 - الإنجليزية للكتابة الأكاديمية",
+   "ENGL 119 - ",
+   "AIS201 - "
+  ],
+  "ready": true
+ },
+ "g_thinking": {
+  "title": {
+   "en": "Critical Thinking and Problem Solving",
+   "ar": "التفكير الناقد وحل المشكلات (Critical Thinking and Problem Solving)"
+  },
+  "keys": [
+   "LRSK 106 - ",
+   "SYST 1311 - ",
+   "UNIV 1212 - ",
+   "UNIV 2222 - ",
+   "MGT312 - "
+  ],
+  "ready": true
+ },
+ "g_profdev": {
+  "title": {
+   "en": "Professional Development and Career Skills",
+   "ar": "التنمية المهنية ومهارات الحياة الوظيفية (Professional Development and Career Skills)"
+  },
+  "keys": [
+   "MGMT 111 - ",
+   "UNIV 1211 - ",
+   "KFUPM CGS 392 - "
+  ],
+  "ready": true
+ },
+ "g_ohs": {
+  "title": {
+   "en": "Occupational Health and Industrial Safety",
+   "ar": "الصحة المهنية والسلامة الصناعية (Occupational Health and Industrial Safety)"
+  },
+  "keys": [
+   "OHS 206 - ",
+   "OHS 305 - ",
+   "OHS 308 - ",
+   "OHS 311 - ",
+   "OHS 312 - ",
+   "ENVH 407 - ",
+   "OHS 410 - ",
+   "BSIS 1508 - ",
+   "BSOS 1503 - ",
+   "CHEN 4360 - ",
+   "PHC 361 - ",
+   "PROS 1105 - ",
+   "IE 438 - ",
+   "2204408 - "
+  ],
+  "ready": true
+ },
+ "g_envireng": {
+  "title": {
+   "en": "Environmental Engineering",
+   "ar": "الهندسة البيئية (Environmental Engineering)"
+  },
+  "keys": [
+   "ENVH 205 - ",
+   "OHS 207 - ",
+   "OHS 213 - ",
+   "CHEN 4351 - ",
+   "CVEN 3331 - ",
+   "CVEN 4334 - ",
+   "PHC 151 - ",
+   "CHE 461 - ",
+   "هعم 203 - ",
+   "هكم461 - ",
+   "2204441 - "
+  ],
+  "ready": true
+ },
+ "g_reliab": {
+  "title": {
+   "en": "Engineering Reliability and Maintenance",
+   "ar": "الموثوقية والصيانة الهندسية (Engineering Reliability and Maintenance)"
+  },
+  "keys": [
+   "IE304 - ",
+   "IE 335 - ",
+   "IMWT1475 - "
+  ],
+  "ready": true
+ },
+ "g_ergo": {
+  "title": {
+   "en": "Human Factors Engineering and Ergonomics",
+   "ar": "هندسة العوامل البشرية والإرغونوميكس (Human Factors Engineering and Ergonomics)"
+  },
+  "keys": [
+   "IE303 - ",
+   "OHS 309 - ",
+   "HQS530 - ",
+   "IE 336 - "
+  ],
+  "ready": true
+ },
+ "g_sysadmin": {
+  "title": {
+   "en": "Systems and Network Administration with Linux/Unix",
+   "ar": "إدارة الأنظمة والشبكات باستخدام لينكس/يونكس (Systems and Network Administration with Linux/Unix)"
+  },
+  "keys": [
+   "CS 475 - إدارة الأنظمة",
+   "IT363 - ",
+   "CE6004 - ",
+   "IT8203 - ",
+   "IT8213 - "
+  ],
+  "ready": true
+ },
+ "g_wireless": {
+  "title": {
+   "en": "Wireless and Mobile Networks",
+   "ar": "الشبكات اللاسلكية والمتنقلة (Wireless and Mobile Networks)"
+  },
+  "keys": [
+   "EEEN 4343 - ",
+   "IT8313 - ",
+   "2202488 - ",
+   "0914321 - ",
+   "0914411 - ",
+   "0914423 - ",
+   "IT484 - "
+  ],
+  "ready": true
+ },
+ "g_commsys": {
+  "title": {
+   "en": "Principles of Communication Systems",
+   "ar": "مبادئ نظم الاتصالات (Principles of Communication Systems)"
+  },
+  "keys": [
+   "EEEN 4342 - ",
+   "EEEN 4440 - ",
+   "2202332 - ",
+   "2202493 - ",
+   "2202486 - ",
+   "2202487 - "
+  ],
+  "ready": true
+ },
+ "g_mobiledev": {
+  "title": {
+   "en": "Mobile Computing and Mobile Application Development",
+   "ar": "الحوسبة المتنقلة وتطوير تطبيقات الجوال (Mobile Computing and Mobile Application Development)"
+  },
+  "keys": [
+   "COMP 555 - ",
+   "CS475 - ",
+   "IT487 - "
+  ],
+  "ready": true
+ },
+ "g_pl": {
+  "title": {
+   "en": "Principles of Programming Languages",
+   "ar": "مبادئ لغات البرمجة (Principles of Programming Languages)"
+  },
+  "keys": [
+   "COMP 316 - ",
+   "CS 472 - لغات",
+   "CS363 - "
+  ],
+  "ready": true
+ },
+ "g_rcdesign": {
+  "title": {
+   "en": "Reinforced Concrete Design",
+   "ar": "تصميم الخرسانة المسلحة (Reinforced Concrete Design)"
+  },
+  "keys": [
+   "CVEN 3312 - ",
+   "CE 317 - ",
+   "همد 370 - ",
+   "همد 470 - ",
+   "EN8813 - "
+  ],
+  "ready": true
+ },
+ "g_hydraulics": {
+  "title": {
+   "en": "Hydraulics and Introductory Hydrology",
+   "ar": "الهيدروليكا والهيدرولوجيا التمهيدية (Hydraulics and Introductory Hydrology)"
+  },
+  "keys": [
+   "CVEN 3332 - ",
+   "همد 324 - ",
+   "همد 325 - ",
+   "همد 424 - ",
+   "2203335 - "
+  ],
+  "ready": true
+ },
+ "g_chemprinc": {
+  "title": {
+   "en": "Principles of Chemical Engineering",
+   "ar": "مبادئ الهندسة الكيميائية (Principles of Chemical Engineering)"
+  },
+  "keys": [
+   "CHE201 - ",
+   "CHEN 2311 - "
+  ],
+  "ready": true
+ },
+ "g_engmech": {
+  "title": {
+   "en": "Engineering Mechanics (Statics and Dynamics)",
+   "ar": "الميكانيكا الهندسية (Engineering Mechanics)"
+  },
+  "keys": [
+   "ME 137 - ",
+   "EngM 137 - ",
+   "2200223 - "
+  ],
+  "ready": true
  }
 };

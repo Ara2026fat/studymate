@@ -1,0 +1,2364 @@
+{
+ "id": "g_hydraulics",
+ "v": 1,
+ "title": {
+  "en": "Hydraulics and Introductory Hydrology",
+  "ar": "الهيدروليكا والهيدرولوجيا التمهيدية (Hydraulics and Introductory Hydrology)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Water is the material civil engineers move, store, drain and protect against. Every water main, pump station, storm drain, canal, culvert, spillway and dam is designed with the same few ideas: water is not created or destroyed (continuity), it carries energy that is slowly spent on friction, and it pushes on whatever it hits (momentum).",
+    "ar": "الماء هو المادة التي ينقلها المهندس المدني ويخزنها ويصرفها ويحمي المنشآت منها. وكل شبكة مياه ومحطة ضخ ومصرف أمطار وقناة وعبّارة ومفيض وسد يُصمم بالأفكار القليلة نفسها: الماء لا يفنى ولا يُخلق (الاستمرارية)، ويحمل طاقة تُستهلك ببطء في الاحتكاك، ويدفع ما يصطدم به (كمية الحركة)."
+   },
+   {
+    "en": "Hydrology answers the question before hydraulics: how much water will come? Hydraulics then answers: how do we carry it safely? A drain sized without the storm flow is a guess, and a storm flow without a drain design is only a number.",
+    "ar": "تجيب الهيدرولوجيا (hydrology) عن السؤال الذي يسبق الهيدروليكا (hydraulics): كم من الماء سيأتي؟ ثم تجيب الهيدروليكا: كيف ننقله بأمان؟ والمصرف المصمم دون معرفة تدفق العاصفة تخمين، وتدفق العاصفة دون تصميم المصرف مجرد رقم."
+   }
+  ],
+  "where": [
+   {
+    "en": "Water supply and pumping: pipe sizing, pump selection, pressure in distribution networks, water hammer protection. Pipe networks in cities are solved with the Hardy Cross idea you will learn here.",
+    "ar": "إمدادات المياه والضخ: تحديد أقطار الأنابيب واختيار المضخات والضغط في شبكات التوزيع والحماية من الطرق المائي. وتُحل شبكات الأنابيب في المدن بفكرة هاردي كروس التي ستتعلمها هنا."
+   },
+   {
+    "en": "Open channels and drainage: irrigation canals, storm drains, culverts, weirs, spillways and flood channels, including the dangerous hydraulic jump below a gate or spillway.",
+    "ar": "القنوات المفتوحة والصرف: قنوات الري ومصارف الأمطار والعبّارات والهدارات والمفايض وقنوات الفيضان، ومنها القفزة الهيدروليكية الخطرة أسفل البوابة أو المفيض."
+   },
+   {
+    "en": "Flood and stormwater design in arid regions: sudden heavy storms on hard surfaces in Saudi cities and wadis, sized with rainfall intensity, the Rational method and design return periods.",
+    "ar": "تصميم الفيضانات وتصريف مياه الأمطار في المناطق الجافة: عواصف مفاجئة غزيرة على أسطح صلبة في المدن السعودية والأودية، تُصمم باستخدام شدة المطر والطريقة العقلانية وفترات العودة التصميمية."
+   }
+  ],
+  "journey": [
+   {
+    "en": "First you learn the three laws (continuity, energy, momentum) and use them in pipes. For the basic properties of fluids, pressure and Bernoulli itself, this pack links to the separate pack e_fluid (Fluid Mechanics) and does not repeat it.",
+    "ar": "تتعلم أولا القوانين الثلاثة (الاستمرارية والطاقة وكمية الحركة) وتستخدمها في الأنابيب. أما خواص الموائع الأساسية والضغط ومعادلة برنولي نفسها فتجدها في الحزمة المنفصلة e_fluid (ميكانيكا الموائع) ولا نكررها هنا."
+   },
+   {
+    "en": "Then pipes (friction, minor losses, series, parallel, networks, pumps, water hammer), then open channels (Manning, specific energy, the jump, weirs and orifices).",
+    "ar": "ثم الأنابيب (الاحتكاك والفواقد الموضعية والتوصيل على التوالي والتوازي والشبكات والمضخات والطرق المائي)، ثم القنوات المفتوحة (مانينغ والطاقة النوعية والقفزة والهدارات والفتحات)."
+   },
+   {
+    "en": "Last comes hydrology: the water cycle, rain, infiltration, runoff, the Rational method, the unit hydrograph and flood frequency. Empirical coefficients (Manning n, Hazen-Williams C, runoff coefficient C, friction factor f, discharge coefficients) are always given in the question or read from your course table, so check your table.",
+    "ar": "وأخيرا الهيدرولوجيا: دورة الماء والمطر والتسرب والجريان السطحي والطريقة العقلانية والهيدروجراف الوحدة وتكرار الفيضانات. والمعاملات التجريبية (n لمانينغ وC لهازن وليامز ومعامل الجريان C ومعامل الاحتكاك f ومعاملات التصريف) تُعطى دائما في السؤال أو تؤخذ من جدول مقررك، فراجع جدولك."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "1. Continuity, energy and momentum equations in pipes and channels",
+   "ar": "1. معادلات الاستمرارية والطاقة وكمية الحركة في الأنابيب والقنوات"
+  },
+  {
+   "en": "2. Pipe friction: Reynolds number, Darcy-Weisbach, Hazen-Williams",
+   "ar": "2. احتكاك الأنابيب: رقم رينولدز ودارسي-فايسباخ وهازن-ويليامز"
+  },
+  {
+   "en": "3. Minor losses, single pipelines and pump power",
+   "ar": "3. الفواقد الموضعية وخطوط الأنابيب المفردة وقدرة المضخة"
+  },
+  {
+   "en": "4. Pipes in series and in parallel",
+   "ar": "4. الأنابيب على التوالي وعلى التوازي"
+  },
+  {
+   "en": "5. Pipe networks and the Hardy Cross method",
+   "ar": "5. شبكات الأنابيب وطريقة هاردي كروس"
+  },
+  {
+   "en": "6. Pumps, system curves and water hammer",
+   "ar": "6. المضخات ومنحنيات النظام والطرق المائي"
+  },
+  {
+   "en": "7. Open-channel uniform flow and the Manning equation",
+   "ar": "7. الجريان المنتظم في القنوات المفتوحة ومعادلة مانينغ"
+  },
+  {
+   "en": "8. Specific energy, critical depth and the Froude number",
+   "ar": "8. الطاقة النوعية والعمق الحرج ورقم فرويد"
+  },
+  {
+   "en": "9. The hydraulic jump and gradually varied flow",
+   "ar": "9. القفزة الهيدروليكية والجريان المتغير تدريجيا"
+  },
+  {
+   "en": "10. Orifices, weirs and the hydraulics lab",
+   "ar": "10. الفتحات والهدارات ومعمل الهيدروليكا"
+  },
+  {
+   "en": "11. The water cycle, rainfall, IDF curves and infiltration",
+   "ar": "11. دورة الماء والمطر ومنحنيات IDF والتسرب"
+  },
+  {
+   "en": "12. Runoff, the Rational method, hydrographs and flood frequency",
+   "ar": "12. الجريان السطحي والطريقة العقلانية والهيدروجراف وتكرار الفيضانات"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Continuity, energy and momentum",
+    "ar": "الاستمرارية والطاقة وكمية الحركة"
+   },
+   "idea": [
+    {
+     "en": "Think of cars on a road. If 20 cars pass a point every minute, then 20 cars per minute must pass the next point too, or the cars would pile up or vanish. Where the road narrows to one lane, the cars must go faster to keep the count. Water in a pipe does the same: the same volume per second passes every section, so it speeds up in a narrow part and slows down in a wide part.",
+     "ar": "تخيل سيارات على طريق. إذا مرّت 20 سيارة كل دقيقة من نقطة ما فيجب أن تمر 20 سيارة في الدقيقة من النقطة التالية، وإلا تكدست السيارات أو اختفت. وعندما يضيق الطريق إلى مسار واحد يجب أن تسرع السيارات لتحافظ على العدد. والماء في الأنبوب يفعل الشيء نفسه: الحجم نفسه في الثانية يمر بكل مقطع، فيسرع في الجزء الضيق ويبطؤ في الجزء الواسع."
+    },
+    {
+     "en": "The car picture is the continuity equation. Energy is a second bank account: every kilogram of water carries energy from height, pressure and speed, and friction slowly withdraws from the account. Momentum is the push: water turning a bend or hitting a plate pushes back on it, like a firehose that kicks. The traffic picture stops being accurate because cars are countable and water cannot be compressed, so for liquids the volume per second is exactly conserved, and because it says nothing about pressure or force. For fluid properties, pressure and the first form of Bernoulli, read the pack e_fluid (Fluid Mechanics); here we use those results.",
+     "ar": "صورة السيارات هي معادلة الاستمرارية (continuity equation). أما الطاقة فهي حساب بنكي ثان: كل كيلوغرام من الماء يحمل طاقة من الارتفاع والضغط والسرعة، والاحتكاك يسحب منه ببطء. وكمية الحركة (momentum) هي الدفع: الماء الذي يدور في كوع أو يصطدم بلوح يدفعه إلى الوراء، كخرطوم الإطفاء الذي يرتد. وتتوقف صورة المرور عن الدقة لأن السيارات تُعد والماء لا ينضغط، فحجم السائل في الثانية محفوظ تماما، ولأنها لا تقول شيئا عن الضغط أو القوة. وخواص الموائع والضغط والصورة الأولى لبرنولي تجدها في الحزمة e_fluid (ميكانيكا الموائع) ونستخدم هنا نتائجها."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Continuity for incompressible flow: $Q=A_1V_1=A_2V_2$, where $Q$ is discharge (volume per second, $\\text{m}^3/\\text{s}$), $A$ is the cross-section area and $V$ the mean velocity. For a pipe $A=\\frac{\\pi D^2}{4}$. At a junction, the sum of inflows equals the sum of outflows.",
+     "ar": "الاستمرارية للجريان غير القابل للانضغاط: $Q=A_1V_1=A_2V_2$ حيث $Q$ التصريف (الحجم في الثانية $\\text{m}^3/\\text{s}$) و$A$ مساحة المقطع و$V$ السرعة المتوسطة. وللأنبوب $A=\\frac{\\pi D^2}{4}$. وعند أي وصلة يساوي مجموع الداخل مجموع الخارج."
+    },
+    {
+     "en": "Energy equation between sections 1 and 2 (in metres of water, called head): $\\frac{p_1}{\\gamma}+z_1+\\frac{V_1^2}{2g}+h_p=\\frac{p_2}{\\gamma}+z_2+\\frac{V_2^2}{2g}+h_L+h_t$, with $\\gamma=9.81\\,\\text{kN/m}^3$, $h_p$ head added by a pump, $h_t$ head taken by a turbine and $h_L$ head lost to friction and fittings. The hydraulic grade line (HGL) is $\\frac{p}{\\gamma}+z$; the energy grade line (EGL) is HGL plus $\\frac{V^2}{2g}$, and it always falls in the flow direction except at a pump. In an open channel the pressure term is just the depth $y$ because the surface is at atmospheric pressure.",
+     "ar": "معادلة الطاقة بين المقطعين 1 و2 (بوحدة متر ماء وتسمى الشحنة head): $\\frac{p_1}{\\gamma}+z_1+\\frac{V_1^2}{2g}+h_p=\\frac{p_2}{\\gamma}+z_2+\\frac{V_2^2}{2g}+h_L+h_t$ مع $\\gamma=9.81\\,\\text{kN/m}^3$ و$h_p$ شحنة تضيفها المضخة و$h_t$ شحنة تأخذها التوربينة و$h_L$ شحنة مفقودة بالاحتكاك والتركيبات. وخط الميل الهيدروليكي (HGL) هو $\\frac{p}{\\gamma}+z$ وخط الطاقة (EGL) هو HGL مضافا إليه $\\frac{V^2}{2g}$ وهو ينحدر دائما مع اتجاه الجريان إلا عند المضخة. وفي القناة المفتوحة يصير حد الضغط هو العمق $y$ فقط لأن السطح عند الضغط الجوي."
+    },
+    {
+     "en": "Momentum equation for a control volume with steady flow: $\\sum F_x=\\rho Q\\,(V_{2x}-V_{1x})$. The forces are pressure at the sections ($pA$), the weight, and the force of the walls on the water. The force of the water on the wall is equal and opposite. Procedure: sketch the control volume, choose an x direction, write each force with its sign, then solve for the unknown wall force. Use pressure in pascals and areas in $\\text{m}^2$ so the answer is in newtons.",
+     "ar": "معادلة كمية الحركة لحجم تحكم وجريان مستقر: $\\sum F_x=\\rho Q\\,(V_{2x}-V_{1x})$. والقوى هي الضغط عند المقطعين ($pA$) والوزن وقوة الجدران على الماء. وقوة الماء على الجدار مساوية لها ومعاكسة. الخطوات: ارسم حجم التحكم واختر اتجاه x واكتب كل قوة بإشارتها ثم احسب قوة الجدار المجهولة. استخدم الضغط بالباسكال والمساحة بـ $\\text{m}^2$ لتحصل على النيوتن."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find velocity from discharge, find an unknown pressure from the energy balance, and find the force that holds a bend or reducer in place.",
+     "ar": "تستطيع إيجاد السرعة من التصريف، وإيجاد ضغط مجهول من توازن الطاقة، وإيجاد القوة التي تثبّت الكوع أو المختزل في مكانه."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Water of discharge $0.05\\,\\text{m}^3/\\text{s}$ flows through a horizontal reducer from $300\\,\\text{mm}$ to $150\\,\\text{mm}$ diameter. The pressure upstream is $200\\,\\text{kPa}$. Neglect losses. Find the velocities and the downstream pressure.",
+      "ar": "يجري ماء بتصريف $0.05\\,\\text{m}^3/\\text{s}$ في مختزل أفقي من قطر $300\\,\\text{mm}$ إلى $150\\,\\text{mm}$. الضغط قبل المختزل $200\\,\\text{kPa}$. أهمل الفواقد. أوجد السرعتين والضغط بعد المختزل."
+     },
+     "steps": [
+      {
+       "en": "Areas: $A_1=\\frac{\\pi(0.3)^2}{4}=0.07069\\,\\text{m}^2$ and $A_2=\\frac{\\pi(0.15)^2}{4}=0.01767\\,\\text{m}^2$.",
+       "ar": "المساحتان: $A_1=\\frac{\\pi(0.3)^2}{4}=0.07069\\,\\text{m}^2$ و$A_2=\\frac{\\pi(0.15)^2}{4}=0.01767\\,\\text{m}^2$."
+      },
+      {
+       "en": "Continuity: $V_1=\\frac{0.05}{0.07069}=0.707\\,\\text{m/s}$ and $V_2=\\frac{0.05}{0.01767}=2.829\\,\\text{m/s}$.",
+       "ar": "الاستمرارية: $V_1=\\frac{0.05}{0.07069}=0.707\\,\\text{m/s}$ و$V_2=\\frac{0.05}{0.01767}=2.829\\,\\text{m/s}$."
+      },
+      {
+       "en": "Energy with $z_1=z_2$ and no loss: $p_2=p_1+\\frac{\\rho}{2}(V_1^2-V_2^2)$.",
+       "ar": "الطاقة مع $z_1=z_2$ وبلا فواقد: $p_2=p_1+\\frac{\\rho}{2}(V_1^2-V_2^2)$."
+      },
+      {
+       "en": "$p_2=200000+500\\,(0.500-8.006)=200000-3753=196247\\,\\text{Pa}$.",
+       "ar": "الحساب: $p_2=200000+500\\,(0.500-8.006)=200000-3753=196247\\,\\text{Pa}$."
+      }
+     ],
+     "ans": {
+      "en": "$V_1=0.707\\,\\text{m/s}$, $V_2=2.83\\,\\text{m/s}$, $p_2\\approx196.2\\,\\text{kPa}$. The pressure falls because speed rises.",
+      "ar": "$V_1=0.707\\,\\text{m/s}$ و$V_2=2.83\\,\\text{m/s}$ و$p_2\\approx196.2\\,\\text{kPa}$. ينخفض الضغط لأن السرعة ترتفع."
+     }
+    },
+    {
+     "q": {
+      "en": "For the same reducer, find the horizontal force of the water on the reducer.",
+      "ar": "للمختزل نفسه أوجد القوة الأفقية التي يؤثر بها الماء على المختزل."
+     },
+     "steps": [
+      {
+       "en": "Pressure forces: $p_1A_1=200000(0.07069)=14137\\,\\text{N}$ (forward) and $p_2A_2=196247(0.01767)=3468\\,\\text{N}$ (backward).",
+       "ar": "قوتا الضغط: $p_1A_1=200000(0.07069)=14137\\,\\text{N}$ (إلى الأمام) و$p_2A_2=196247(0.01767)=3468\\,\\text{N}$ (إلى الخلف)."
+      },
+      {
+       "en": "Momentum change: $\\rho Q(V_2-V_1)=1000(0.05)(2.829-0.707)=106\\,\\text{N}$.",
+       "ar": "التغير في كمية الحركة: $\\rho Q(V_2-V_1)=1000(0.05)(2.829-0.707)=106\\,\\text{N}$."
+      },
+      {
+       "en": "Let $R_x$ be the force of the wall on the water: $14137-3468+R_x=106$, so $R_x=-10563\\,\\text{N}$ (backward).",
+       "ar": "لتكن $R_x$ قوة الجدار على الماء: $14137-3468+R_x=106$ فتكون $R_x=-10563\\,\\text{N}$ (إلى الخلف)."
+      },
+      {
+       "en": "By Newton's third law the water pushes the reducer forward with $10563\\,\\text{N}$.",
+       "ar": "بقانون نيوتن الثالث يدفع الماء المختزل إلى الأمام بقوة $10563\\,\\text{N}$."
+      }
+     ],
+     "ans": {
+      "en": "About $10.6\\,\\text{kN}$ in the flow direction; the reducer must be anchored.",
+      "ar": "نحو $10.6\\,\\text{kN}$ في اتجاه الجريان ويجب تثبيت المختزل."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "The pipe gets narrower, so the discharge $Q$ increases.",
+      "ar": "الأنبوب يضيق فيزداد التصريف $Q$."
+     },
+     "cause": {
+      "en": "The student remembers that velocity rises and mixes it up with discharge.",
+      "ar": "يتذكر الطالب أن السرعة ترتفع فيخلط بينها وبين التصريف."
+     },
+     "right": {
+      "en": "$Q$ stays the same along a pipe without branches; only $V$ changes, as $V=Q/A$.",
+      "ar": "يبقى $Q$ ثابتا على أنبوب بلا تفرعات وتتغير $V$ فقط وفق $V=Q/A$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $\\frac{p}{\\gamma}$ with $p$ in kPa and $\\gamma$ in $\\text{N/m}^3$, or mixing $\\text{mm}$ and $\\text{m}$.",
+      "ar": "استخدام $\\frac{p}{\\gamma}$ بضغط بالـ kPa و$\\gamma$ بـ $\\text{N/m}^3$ أو خلط الملم بالمتر."
+     },
+     "cause": {
+      "en": "Rushing through units; every term must be in the same system.",
+      "ar": "الاستعجال في الوحدات بينما يجب أن تكون كل الحدود في نظام واحد."
+     },
+     "right": {
+      "en": "Convert first: kPa with $\\text{kN/m}^3$, or Pa with $\\text{N/m}^3$; diameters to metres.",
+      "ar": "حوّل أولا: kPa مع $\\text{kN/m}^3$ أو Pa مع $\\text{N/m}^3$ والأقطار إلى متر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Applying Bernoulli across a pump or a long pipe as if no energy is added or lost, and forgetting a pressure force in the momentum equation.",
+      "ar": "تطبيق برنولي عبر مضخة أو أنبوب طويل وكأنه لا طاقة تضاف أو تضيع، ونسيان قوة الضغط في معادلة كمية الحركة."
+     },
+     "cause": {
+      "en": "Learning the shortest form of the equation instead of the full one.",
+      "ar": "حفظ الصيغة الأقصر للمعادلة بدلا من الكاملة."
+     },
+     "right": {
+      "en": "Always write $h_p$, $h_L$ and $h_t$ and delete the ones that are zero. In momentum, list every pressure, weight and wall force before solving.",
+      "ar": "اكتب دائما $h_p$ و$h_L$ و$h_t$ واحذف التي تساوي صفرا. وفي كمية الحركة اذكر كل قوى الضغط والوزن والجدار قبل الحل."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Pipe friction: Darcy-Weisbach and Hazen-Williams",
+    "ar": "احتكاك الأنابيب: دارسي-فايسباخ وهازن-ويليامز"
+   },
+   "idea": [
+    {
+     "en": "Imagine walking down a long corridor. A smooth, empty corridor costs little effort. A rough floor, a narrow corridor, or a crowd costs much more, and the longer the corridor, the more effort you spend. Water in a pipe loses energy the same way: it rubs against the wall and against itself, and the loss grows with length, with speed, and with roughness.",
+     "ar": "تخيل أنك تمشي في ممر طويل. الممر الأملس الفارغ يكلفك جهدا قليلا. أما الأرض الخشنة أو الممر الضيق أو الزحام فيكلفك أكثر بكثير، وكلما طال الممر زاد الجهد. والماء في الأنبوب يفقد طاقته بالطريقة نفسها: يحتك بالجدار وبنفسه ويزداد الفقد مع الطول والسرعة والخشونة."
+    },
+    {
+     "en": "The friction head loss $h_f$ is the energy per unit weight lost along the pipe, measured as a height of water. The picture stops being exact because the loss grows with the square of the speed in turbulent flow, not in proportion to it. Two flow types exist: laminar (smooth layers, slow, small pipes, oils) and turbulent (swirling, almost all water pipes). The Reynolds number $Re=\\frac{VD}{\\nu}$ tells which one you have: it compares the push of motion with the stickiness of the fluid.",
+     "ar": "شحنة الفقد بالاحتكاك (friction head loss) $h_f$ هي الطاقة لكل وحدة وزن التي تضيع على طول الأنبوب وتقاس كارتفاع من الماء. وتتوقف الصورة عن الدقة لأن الفقد يزداد مع مربع السرعة في الجريان المضطرب وليس بالتناسب معها. ويوجد نوعان من الجريان: الصفحي (laminar) طبقات ناعمة وبطيء وأنابيب صغيرة وزيوت، والمضطرب (turbulent) دوامات وهو حال أغلب أنابيب المياه. ورقم رينولدز (Reynolds number) $Re=\\frac{VD}{\\nu}$ يخبرك بنوع الجريان: يقارن قوة الحركة بلزوجة المائع."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Darcy-Weisbach equation (valid for any fluid and any flow type): $h_f=f\\,\\frac{L}{D}\\,\\frac{V^2}{2g}$, where $f$ is the dimensionless friction factor, $L$ pipe length, $D$ diameter, $V$ mean speed. In terms of discharge: $h_f=\\frac{8fLQ^2}{\\pi^2 g D^5}\\approx0.0826\\,\\frac{fLQ^2}{D^5}$. The friction slope is $S_f=\\frac{h_f}{L}$. Reynolds number: $Re=\\frac{VD}{\\nu}$ with $\\nu\\approx1.0\\times10^{-6}\\,\\text{m}^2/\\text{s}$ for water at about 20 degrees C. Laminar if $Re<2300$, turbulent if $Re>4000$, transition in between.",
+     "ar": "معادلة دارسي-فايسباخ (Darcy-Weisbach) وهي صحيحة لأي مائع ولأي نوع جريان: $h_f=f\\,\\frac{L}{D}\\,\\frac{V^2}{2g}$ حيث $f$ معامل الاحتكاك بلا أبعاد و$L$ طول الأنبوب و$D$ القطر و$V$ السرعة المتوسطة. وبدلالة التصريف: $h_f=\\frac{8fLQ^2}{\\pi^2 g D^5}\\approx0.0826\\,\\frac{fLQ^2}{D^5}$. وميل الاحتكاك $S_f=\\frac{h_f}{L}$. ورقم رينولدز $Re=\\frac{VD}{\\nu}$ مع $\\nu\\approx1.0\\times10^{-6}\\,\\text{m}^2/\\text{s}$ للماء عند نحو 20 درجة مئوية. جريان صفحي إذا $Re<2300$ ومضطرب إذا $Re>4000$ وانتقالي بينهما."
+    },
+    {
+     "en": "The friction factor $f$: for laminar flow $f=\\frac{64}{Re}$. For turbulent flow $f$ depends on $Re$ and on relative roughness $\\frac{\\varepsilon}{D}$ and is read from the Moody chart or from the Colebrook relation; in exams the value is given or the question states what to read from the chart, so check your table. Hazen-Williams (water only, SI units, turbulent): $h_f=\\frac{10.67\\,L\\,Q^{1.852}}{C^{1.852}D^{4.87}}$ with $Q$ in $\\text{m}^3/\\text{s}$, $D$ in m, and $C$ given in the question (it is higher for smoother pipes). Never mix the two formulas in one calculation, and state which one you use.",
+     "ar": "معامل الاحتكاك $f$: للجريان الصفحي $f=\\frac{64}{Re}$. وللجريان المضطرب يعتمد $f$ على $Re$ وعلى الخشونة النسبية $\\frac{\\varepsilon}{D}$ ويُقرأ من مخطط مودي (Moody chart) أو من علاقة كوليبروك، وفي الامتحان تُعطى القيمة أو يذكر السؤال ما تقرؤه من المخطط فراجع جدولك. وهازن-ويليامز (Hazen-Williams) للماء فقط بوحدات SI وللجريان المضطرب: $h_f=\\frac{10.67\\,L\\,Q^{1.852}}{C^{1.852}D^{4.87}}$ مع $Q$ بـ $\\text{m}^3/\\text{s}$ و$D$ بالمتر و$C$ معطاة في السؤال (أكبر للأنابيب الأملس). ولا تخلط الصيغتين في حساب واحد واذكر أيهما تستخدم."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can predict the energy lost in a pipe, and so the pressure drop, the pipe size needed, or the pump head needed.",
+     "ar": "تستطيع حساب الطاقة المفقودة في الأنبوب، ومنها هبوط الضغط وقطر الأنبوب اللازم وشحنة المضخة المطلوبة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A pipe is $500\\,\\text{m}$ long, $0.2\\,\\text{m}$ in diameter, and carries $0.04\\,\\text{m}^3/\\text{s}$ of water ($\\nu=1.0\\times10^{-6}\\,\\text{m}^2/\\text{s}$). The friction factor read from the Moody chart is $f=0.02$. Find the head loss and say if the flow is turbulent.",
+      "ar": "أنبوب طوله $500\\,\\text{m}$ وقطره $0.2\\,\\text{m}$ يحمل $0.04\\,\\text{m}^3/\\text{s}$ من الماء ($\\nu=1.0\\times10^{-6}\\,\\text{m}^2/\\text{s}$). معامل الاحتكاك المقروء من مخطط مودي $f=0.02$. أوجد فقد الشحنة وحدد هل الجريان مضطرب."
+     },
+     "steps": [
+      {
+       "en": "Area: $A=\\frac{\\pi(0.2)^2}{4}=0.03142\\,\\text{m}^2$, so $V=\\frac{0.04}{0.03142}=1.273\\,\\text{m/s}$.",
+       "ar": "المساحة: $A=\\frac{\\pi(0.2)^2}{4}=0.03142\\,\\text{m}^2$ فتكون $V=\\frac{0.04}{0.03142}=1.273\\,\\text{m/s}$."
+      },
+      {
+       "en": "Reynolds number: $Re=\\frac{1.273(0.2)}{10^{-6}}=2.55\\times10^5$, which is larger than 4000, so turbulent.",
+       "ar": "رقم رينولدز: $Re=\\frac{1.273(0.2)}{10^{-6}}=2.55\\times10^5$ وهو أكبر من 4000 فالجريان مضطرب."
+      },
+      {
+       "en": "Velocity head: $\\frac{V^2}{2g}=\\frac{1.621}{19.62}=0.0826\\,\\text{m}$.",
+       "ar": "شحنة السرعة: $\\frac{V^2}{2g}=\\frac{1.621}{19.62}=0.0826\\,\\text{m}$."
+      },
+      {
+       "en": "Darcy-Weisbach: $h_f=0.02\\times\\frac{500}{0.2}\\times0.0826=4.13\\,\\text{m}$, and $S_f=\\frac{4.13}{500}=0.00826$.",
+       "ar": "دارسي-فايسباخ: $h_f=0.02\\times\\frac{500}{0.2}\\times0.0826=4.13\\,\\text{m}$ و$S_f=\\frac{4.13}{500}=0.00826$."
+      }
+     ],
+     "ans": {
+      "en": "$h_f=4.13\\,\\text{m}$ and the flow is turbulent ($Re\\approx2.5\\times10^5$).",
+      "ar": "$h_f=4.13\\,\\text{m}$ والجريان مضطرب ($Re\\approx2.5\\times10^5$)."
+     }
+    },
+    {
+     "q": {
+      "en": "Use Hazen-Williams with $C=120$ (given) to find the head loss in $1000\\,\\text{m}$ of $0.3\\,\\text{m}$ pipe carrying $0.1\\,\\text{m}^3/\\text{s}$.",
+      "ar": "استخدم هازن-ويليامز مع $C=120$ (معطاة) لحساب فقد الشحنة في $1000\\,\\text{m}$ من أنبوب قطره $0.3\\,\\text{m}$ يحمل $0.1\\,\\text{m}^3/\\text{s}$."
+     },
+     "steps": [
+      {
+       "en": "Write the formula: $h_f=\\frac{10.67\\,L\\,Q^{1.852}}{C^{1.852}D^{4.87}}$.",
+       "ar": "اكتب الصيغة: $h_f=\\frac{10.67\\,L\\,Q^{1.852}}{C^{1.852}D^{4.87}}$."
+      },
+      {
+       "en": "Powers: $Q^{1.852}=0.1^{1.852}=0.01406$, $C^{1.852}=120^{1.852}=7090$, $D^{4.87}=0.3^{4.87}=0.002842$.",
+       "ar": "القوى: $Q^{1.852}=0.1^{1.852}=0.01406$ و$C^{1.852}=120^{1.852}=7090$ و$D^{4.87}=0.3^{4.87}=0.002842$."
+      },
+      {
+       "en": "Numerator: $10.67\\times1000\\times0.01406=150.0$. Denominator: $7090\\times0.002842=20.15$.",
+       "ar": "البسط: $10.67\\times1000\\times0.01406=150.0$. والمقام: $7090\\times0.002842=20.15$."
+      },
+      {
+       "en": "$h_f=\\frac{150.0}{20.15}=7.45\\,\\text{m}$ (speed $V=1.415\\,\\text{m/s}$).",
+       "ar": "$h_f=\\frac{150.0}{20.15}=7.45\\,\\text{m}$ (السرعة $V=1.415\\,\\text{m/s}$)."
+      }
+     ],
+     "ans": {
+      "en": "$h_f\\approx7.45\\,\\text{m}$ per $1000\\,\\text{m}$, a slope of about $0.00745$.",
+      "ar": "$h_f\\approx7.45\\,\\text{m}$ لكل $1000\\,\\text{m}$ أي ميل نحو $0.00745$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the radius in $\\frac{L}{D}$ or $D$ in millimetres inside $h_f=f\\frac{L}{D}\\frac{V^2}{2g}$.",
+      "ar": "استخدام نصف القطر مكان القطر في $\\frac{L}{D}$ أو القطر بالملم داخل $h_f=f\\frac{L}{D}\\frac{V^2}{2g}$."
+     },
+     "cause": {
+      "en": "Forgetting that the formula uses diameter and metres.",
+      "ar": "نسيان أن الصيغة تستخدم القطر والمتر."
+     },
+     "right": {
+      "en": "Use $D$ (diameter) in metres in every term, and check that $\\frac{L}{D}$ has no unit.",
+      "ar": "استخدم $D$ (القطر) بالمتر في كل حد وتأكد أن $\\frac{L}{D}$ بلا وحدة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $f=\\frac{64}{Re}$ for a normal water pipe with $Re=250000$.",
+      "ar": "استخدام $f=\\frac{64}{Re}$ لأنبوب مياه عادي رقمه $Re=250000$."
+     },
+     "cause": {
+      "en": "Not checking $Re$ first. The laminar formula is only for $Re<2300$.",
+      "ar": "عدم فحص $Re$ أولا. الصيغة الصفحية لا تصح إلا عند $Re<2300$."
+     },
+     "right": {
+      "en": "Compute $Re$ first. If it is turbulent, take $f$ from the Moody chart or the value given in the question.",
+      "ar": "احسب $Re$ أولا. وإذا كان الجريان مضطربا فخذ $f$ من مخطط مودي أو من القيمة المعطاة في السؤال."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using Hazen-Williams with $Q$ in L/s, or using the Darcy $f$ in a Hazen-Williams formula.",
+      "ar": "استخدام هازن-ويليامز مع $Q$ بـ L/s أو وضع $f$ دارسي في صيغة هازن-ويليامز."
+     },
+     "cause": {
+      "en": "Mixing formulas and unit systems.",
+      "ar": "خلط الصيغ وأنظمة الوحدات."
+     },
+     "right": {
+      "en": "The SI formula needs $Q$ in $\\text{m}^3/\\text{s}$ and $D$ in m. Choose one method per pipe: $f$ with Darcy or $C$ with Hazen-Williams.",
+      "ar": "الصيغة بوحدات SI تتطلب $Q$ بـ $\\text{m}^3/\\text{s}$ و$D$ بالمتر. واختر طريقة واحدة لكل أنبوب: $f$ مع دارسي أو $C$ مع هازن-ويليامز."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Minor losses, single pipelines and pump power",
+    "ar": "الفواقد الموضعية وخطوط الأنابيب المفردة وقدرة المضخة"
+   },
+   "idea": [
+    {
+     "en": "Walking along a corridor costs effort per metre, but a door, a turn or a staircase costs a lump of effort at one spot. In a pipe, the long straight run gives friction loss, and every valve, bend, entrance and exit gives a minor loss at one spot, where the flow is disturbed and swirls.",
+     "ar": "المشي في ممر يكلف جهدا لكل متر، لكن الباب أو الانعطاف أو الدرج يكلف جهدا دفعة واحدة في مكان واحد. وفي الأنبوب يعطي الجزء المستقيم الطويل فقد الاحتكاك، وكل صمام وكوع ومدخل ومخرج يعطي فقدا موضعيا في مكانه حيث يضطرب الجريان ويدور."
+    },
+    {
+     "en": "Minor losses are called minor only in long pipelines; in a short pipe with many valves they can be the biggest part. The picture is accurate in that each fitting has its own price, written as a number $K$ that you take from a table. It stops being accurate in one place: the exit into a tank has $K=1$, because all the speed energy of the water is lost in the tank, so it is a real loss and not a small one.",
+     "ar": "تسمى الفواقد الموضعية (minor losses) صغرى فقط في الخطوط الطويلة، أما في الأنبوب القصير ذي الصمامات الكثيرة فقد تكون الأكبر. والصورة دقيقة في أن لكل تركيبة ثمنها الخاص الذي يكتب كرقم $K$ تأخذه من جدول. وتتوقف عن الدقة في موضع واحد: المخرج إلى خزان له $K=1$ لأن كل طاقة سرعة الماء تضيع في الخزان، فهو فقد حقيقي وليس صغيرا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Minor loss: $h_m=K\\,\\frac{V^2}{2g}$, with $K$ given in the question or in your table (typical orders: sharp entrance about 0.5, exit into a tank 1.0, a fully open gate valve is small, a bend is about 0.2 to 1; check your table). A pipe system with total head difference $H$ between two reservoirs obeys $H=\\left(f\\frac{L}{D}+\\sum K\\right)\\frac{V^2}{2g}$ for one pipe diameter. Because velocity head at the free reservoir surface is zero, no separate exit term is needed other than $K_{exit}=1$ at the end.",
+     "ar": "الفقد الموضعي: $h_m=K\\,\\frac{V^2}{2g}$ مع $K$ معطاة في السؤال أو في جدولك (مراتب نموذجية: المدخل الحاد نحو 0.5 والمخرج إلى خزان 1.0 والصمام المفتوح كليا صغير والكوع من 0.2 إلى 1 فراجع جدولك). ونظام الأنابيب الذي فرق منسوبه الكلي $H$ بين خزانين يحقق $H=\\left(f\\frac{L}{D}+\\sum K\\right)\\frac{V^2}{2g}$ لأنبوب واحد القطر. وبما أن شحنة السرعة عند سطح الخزان الحر تساوي صفرا فلا يلزم حد مخرج منفصل سوى $K_{exit}=1$ عند النهاية."
+    },
+    {
+     "en": "Pump systems: the pump must supply the static lift plus all the losses, $H_p=H_{static}+h_f+\\sum h_m$ (and the pressure difference if any). Power delivered to the water $P_w=\\gamma QH_p$ and the power the motor must supply is $P=\\frac{\\gamma QH_p}{\\eta}$ with efficiency $\\eta$ given. With $\\gamma=9.81\\,\\text{kN/m}^3$ and $Q$ in $\\text{m}^3/\\text{s}$ the result is in kW. Solve a single pipeline either for $h_f$ (given $Q$), or for $Q$ (given $H$, using $V=\\sqrt{\\frac{2gH}{f\\frac{L}{D}+\\sum K}}$ and $f$ given).",
+     "ar": "أنظمة الضخ: يجب أن تؤمن المضخة الرفع الساكن مضافا إليه كل الفواقد $H_p=H_{static}+h_f+\\sum h_m$ (ومعها فرق الضغط إن وجد). قدرة الماء $P_w=\\gamma QH_p$ والقدرة التي يجب أن يؤمنها المحرك $P=\\frac{\\gamma QH_p}{\\eta}$ مع كفاءة $\\eta$ معطاة. وبوحدات $\\gamma=9.81\\,\\text{kN/m}^3$ و$Q$ بـ $\\text{m}^3/\\text{s}$ تخرج النتيجة بالكيلوواط. وتحل خط الأنابيب المفرد إما لإيجاد $h_f$ (إذا أُعطي $Q$) أو لإيجاد $Q$ (إذا أُعطي $H$) بالعلاقة $V=\\sqrt{\\frac{2gH}{f\\frac{L}{D}+\\sum K}}$ و$f$ معطاة."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find the discharge a pipe will carry between two tanks, and the pump size and motor power for a given flow.",
+     "ar": "تستطيع إيجاد التصريف الذي ينقله أنبوب بين خزانين، وحجم المضخة وقدرة المحرك لتصريف معين."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Two reservoirs have a water level difference of $20\\,\\text{m}$. A pipe $600\\,\\text{m}$ long, $0.25\\,\\text{m}$ in diameter, $f=0.025$ connects them, with entrance $K=0.5$, valve $K=2.0$ and exit $K=1.0$. Find the discharge.",
+      "ar": "يبلغ فرق منسوب الماء بين خزانين $20\\,\\text{m}$. يصل بينهما أنبوب طوله $600\\,\\text{m}$ وقطره $0.25\\,\\text{m}$ و$f=0.025$ وفيه مدخل $K=0.5$ وصمام $K=2.0$ ومخرج $K=1.0$. أوجد التصريف."
+     },
+     "steps": [
+      {
+       "en": "Total losses: $\\sum K=0.5+2.0+1.0=3.5$ and $f\\frac{L}{D}=0.025\\times\\frac{600}{0.25}=60$.",
+       "ar": "مجموع الفواقد: $\\sum K=0.5+2.0+1.0=3.5$ و$f\\frac{L}{D}=0.025\\times\\frac{600}{0.25}=60$."
+      },
+      {
+       "en": "Energy between the two surfaces: $20=(60+3.5)\\frac{V^2}{2g}$, so $\\frac{V^2}{2g}=\\frac{20}{63.5}=0.3150\\,\\text{m}$.",
+       "ar": "الطاقة بين السطحين: $20=(60+3.5)\\frac{V^2}{2g}$ فتكون $\\frac{V^2}{2g}=\\frac{20}{63.5}=0.3150\\,\\text{m}$."
+      },
+      {
+       "en": "$V=\\sqrt{2(9.81)(0.3150)}=2.486\\,\\text{m/s}$.",
+       "ar": "فيكون: $V=\\sqrt{2(9.81)(0.3150)}=2.486\\,\\text{m/s}$."
+      },
+      {
+       "en": "$Q=AV=\\frac{\\pi(0.25)^2}{4}(2.486)=0.04909\\times2.486=0.122\\,\\text{m}^3/\\text{s}$.",
+       "ar": "ومنه: $Q=AV=\\frac{\\pi(0.25)^2}{4}(2.486)=0.04909\\times2.486=0.122\\,\\text{m}^3/\\text{s}$."
+      }
+     ],
+     "ans": {
+      "en": "$Q\\approx0.122\\,\\text{m}^3/\\text{s}$ (122 L/s). Friction is 94 percent of the total loss here.",
+      "ar": "$Q\\approx0.122\\,\\text{m}^3/\\text{s}$ أي 122 لترا في الثانية. ويشكل الاحتكاك هنا نحو 94 بالمئة من الفقد الكلي."
+     }
+    },
+    {
+     "q": {
+      "en": "A pump lifts $0.05\\,\\text{m}^3/\\text{s}$ of water $30\\,\\text{m}$ from a lower tank to an upper tank through a pipe $400\\,\\text{m}$ long, $0.2\\,\\text{m}$ in diameter, $f=0.02$, with minor losses $\\sum K=3$. The pump efficiency is $70\\%$. Find the pump head and the motor power.",
+      "ar": "ترفع مضخة $0.05\\,\\text{m}^3/\\text{s}$ من الماء مسافة $30\\,\\text{m}$ من خزان سفلي إلى خزان علوي عبر أنبوب طوله $400\\,\\text{m}$ وقطره $0.2\\,\\text{m}$ و$f=0.02$ ومجموع فواقده الموضعية $\\sum K=3$. كفاءة المضخة $70\\%$. أوجد شحنة المضخة وقدرة المحرك."
+     },
+     "steps": [
+      {
+       "en": "Speed: $V=\\frac{0.05}{\\pi(0.2)^2/4}=1.592\\,\\text{m/s}$, so $\\frac{V^2}{2g}=0.1292\\,\\text{m}$.",
+       "ar": "السرعة: $V=\\frac{0.05}{\\pi(0.2)^2/4}=1.592\\,\\text{m/s}$ فتكون $\\frac{V^2}{2g}=0.1292\\,\\text{m}$."
+      },
+      {
+       "en": "Losses: $h_f+h_m=\\left(0.02\\times\\frac{400}{0.2}+3\\right)(0.1292)=(40+3)(0.1292)=5.55\\,\\text{m}$.",
+       "ar": "الفواقد: $h_f+h_m=\\left(0.02\\times\\frac{400}{0.2}+3\\right)(0.1292)=(40+3)(0.1292)=5.55\\,\\text{m}$."
+      },
+      {
+       "en": "Pump head: $H_p=30+5.55=35.55\\,\\text{m}$.",
+       "ar": "شحنة المضخة: $H_p=30+5.55=35.55\\,\\text{m}$."
+      },
+      {
+       "en": "Motor power: $P=\\frac{9.81(0.05)(35.55)}{0.70}=24.9\\,\\text{kW}$ (water power $17.4\\,\\text{kW}$).",
+       "ar": "قدرة المحرك: $P=\\frac{9.81(0.05)(35.55)}{0.70}=24.9\\,\\text{kW}$ (قدرة الماء $17.4\\,\\text{kW}$)."
+      }
+     ],
+     "ans": {
+      "en": "$H_p\\approx35.6\\,\\text{m}$ and $P\\approx24.9\\,\\text{kW}$.",
+      "ar": "$H_p\\approx35.6\\,\\text{m}$ و$P\\approx24.9\\,\\text{kW}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Dropping the minor losses because they are small, or counting the exit loss twice.",
+      "ar": "إهمال الفواقد الموضعية لأنها صغيرة أو عدّ فقد المخرج مرتين."
+     },
+     "cause": {
+      "en": "Believing that the word minor means negligible.",
+      "ar": "الاعتقاد أن كلمة صغرى تعني مهملة."
+     },
+     "right": {
+      "en": "Compare $\\sum K$ with $f\\frac{L}{D}$. If they are not much smaller, keep them. Count each fitting once, including the exit.",
+      "ar": "قارن $\\sum K$ مع $f\\frac{L}{D}$. وإذا لم تكن أصغر بكثير فأبقها. وعدّ كل تركيبة مرة واحدة بما فيها المخرج."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Computing the pump head as only the static lift, or computing power without dividing by the efficiency.",
+      "ar": "حساب شحنة المضخة كالرفع الساكن فقط أو حساب القدرة دون القسمة على الكفاءة."
+     },
+     "cause": {
+      "en": "Forgetting that the pump also pays for friction.",
+      "ar": "نسيان أن المضخة تدفع أيضا ثمن الاحتكاك."
+     },
+     "right": {
+      "en": "$H_p=$ lift plus all losses. Motor power is $\\frac{\\gamma QH_p}{\\eta}$, always more than the water power.",
+      "ar": "$H_p=$ الرفع زائد كل الفواقد. وقدرة المحرك $\\frac{\\gamma QH_p}{\\eta}$ وهي دائما أكبر من قدرة الماء."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $V$ from the first guess of $f$ and never checking that $f$ matches the new $Re$.",
+      "ar": "استخدام $V$ من تخمين أول لـ $f$ وعدم التحقق أن $f$ يناسب $Re$ الجديد."
+     },
+     "cause": {
+      "en": "When $Q$ is the unknown, $Re$ is unknown at the start.",
+      "ar": "عندما يكون $Q$ هو المجهول يكون $Re$ مجهولا في البداية."
+     },
+     "right": {
+      "en": "Take the given $f$, find $V$ and $Q$, compute $Re$, read the chart again if the question asks, and repeat once if $f$ changes.",
+      "ar": "خذ $f$ المعطى واحسب $V$ و$Q$ ثم $Re$ وأعد قراءة المخطط إن طلب السؤال ذلك وكرر مرة إذا تغير $f$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Pipes in series and in parallel",
+    "ar": "الأنابيب على التوالي وعلى التوازي"
+   },
+   "idea": [
+    {
+     "en": "Cars on a road with two sections in a row: every car passes both sections, so the delays add. That is series. Now picture two roads from the same city A to city B: cars split between them, and each car, whichever road it takes, makes the same trip from A to B. That is parallel. In the series case the flow is the same and the losses add. In the parallel case the loss is the same and the flows add.",
+     "ar": "سيارات تسير على طريق فيه مقطعان متتاليان: كل سيارة تمر بالمقطعين فتجمع التأخيرات. هذه هي التوالي. والآن تخيل طريقين من المدينة A إلى المدينة B: تنقسم السيارات بينهما وكل سيارة تقطع الرحلة نفسها من A إلى B أيا كان طريقها. هذه هي التوازي. في التوالي يكون التصريف نفسه وتُجمع الفواقد. وفي التوازي يكون الفقد نفسه وتُجمع التصاريف."
+    },
+    {
+     "en": "The key is to say what is common to the pipes. In series the common quantity is $Q$ (no water enters or leaves between), and the head losses add. In parallel the common quantity is the head loss between the two junctions (the pressure difference is a single number for both pipes), and the discharges add. The picture stops being accurate when a pipe has a pump or when water leaves in between; then you must write continuity at each point.",
+     "ar": "المفتاح هو أن تقول ما المشترك بين الأنابيب. في التوالي المشترك هو $Q$ (لا يدخل ماء ولا يخرج بينها) وتُجمع الفواقد. وفي التوازي المشترك هو فقد الشحنة بين الوصلتين (فرق الضغط رقم واحد للأنبوبين) وتُجمع التصاريف. وتتوقف الصورة عن الدقة إذا كان في أحد الأنابيب مضخة أو خرج ماء في الوسط، فعندها تكتب الاستمرارية عند كل نقطة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Series: $Q_1=Q_2=Q$ and $h_{total}=h_1+h_2+\\dots$ Each pipe has its own $h=\\frac{8fLQ^2}{\\pi^2gD^5}$, so you compute each with the same $Q$ and add them. Parallel: $h_1=h_2=h$ and $Q=Q_1+Q_2+\\dots$ For each pipe, write $h=R\\,Q^2$ where $R=\\frac{8fL}{\\pi^2gD^5}$; then $Q_i=\\sqrt{\\frac{h}{R_i}}$.",
+     "ar": "التوالي: $Q_1=Q_2=Q$ و$h_{total}=h_1+h_2+\\dots$ ولكل أنبوب $h=\\frac{8fLQ^2}{\\pi^2gD^5}$ فتحسب كلا منها بالتصريف نفسه وتجمعها. التوازي: $h_1=h_2=h$ و$Q=Q_1+Q_2+\\dots$ ولكل أنبوب اكتب $h=R\\,Q^2$ حيث $R=\\frac{8fL}{\\pi^2gD^5}$ ثم $Q_i=\\sqrt{\\frac{h}{R_i}}$."
+    },
+    {
+     "en": "Parallel procedure: (1) compute $k_i=\\frac{1}{\\sqrt{R_i}}$ for each pipe, so $Q_i=k_i\\sqrt{h}$; (2) the total is $Q=(k_1+k_2)\\sqrt{h}$; (3) find $\\sqrt{h}=\\frac{Q}{k_1+k_2}$; (4) the flows are $Q_i=k_i\\sqrt{h}$. For pipes of the same $f$ and $L$ the flow is proportional to $D^{5/2}$, so doubling the diameter carries about 5.7 times more water. Always check that $Q_1+Q_2$ equals the total.",
+     "ar": "خطوات التوازي: (1) احسب $k_i=\\frac{1}{\\sqrt{R_i}}$ لكل أنبوب فيكون $Q_i=k_i\\sqrt{h}$؛ (2) المجموع $Q=(k_1+k_2)\\sqrt{h}$؛ (3) أوجد $\\sqrt{h}=\\frac{Q}{k_1+k_2}$؛ (4) التصاريف $Q_i=k_i\\sqrt{h}$. وللأنابيب ذات $f$ و$L$ المتساويين يتناسب التصريف مع $D^{5/2}$ فمضاعفة القطر تنقل نحو 5.7 مرات من الماء. وتأكد دائما أن $Q_1+Q_2$ يساوي المجموع."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find the total loss of a pipeline made of several diameters, and split a flow between two parallel pipes.",
+     "ar": "تستطيع إيجاد الفقد الكلي لخط مكون من عدة أقطار، وتقسيم تصريف بين أنبوبين متوازيين."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Two pipes in series carry $0.06\\,\\text{m}^3/\\text{s}$: pipe 1 has $L=500\\,\\text{m}$, $D=0.2\\,\\text{m}$, $f=0.02$; pipe 2 has $L=300\\,\\text{m}$, $D=0.15\\,\\text{m}$, $f=0.018$. Find the total friction loss.",
+      "ar": "أنبوبان على التوالي يحملان $0.06\\,\\text{m}^3/\\text{s}$: الأول $L=500\\,\\text{m}$ و$D=0.2\\,\\text{m}$ و$f=0.02$ والثاني $L=300\\,\\text{m}$ و$D=0.15\\,\\text{m}$ و$f=0.018$. أوجد فقد الاحتكاك الكلي."
+     },
+     "steps": [
+      {
+       "en": "Use $h=0.0826\\frac{fLQ^2}{D^5}$ with the same $Q=0.06$, so $Q^2=0.0036$.",
+       "ar": "استخدم $h=0.0826\\frac{fLQ^2}{D^5}$ بالتصريف نفسه $Q=0.06$ فيكون $Q^2=0.0036$."
+      },
+      {
+       "en": "Pipe 1: $D^5=0.2^5=0.00032$, $h_1=0.0826\\times\\frac{0.02(500)(0.0036)}{0.00032}=9.30\\,\\text{m}$.",
+       "ar": "الأنبوب 1: $D^5=0.2^5=0.00032$ و$h_1=0.0826\\times\\frac{0.02(500)(0.0036)}{0.00032}=9.30\\,\\text{m}$."
+      },
+      {
+       "en": "Pipe 2: $D^5=0.15^5=7.594\\times10^{-5}$, $h_2=0.0826\\times\\frac{0.018(300)(0.0036)}{7.594\\times10^{-5}}=21.15\\,\\text{m}$.",
+       "ar": "الأنبوب 2: $D^5=0.15^5=7.594\\times10^{-5}$ و$h_2=0.0826\\times\\frac{0.018(300)(0.0036)}{7.594\\times10^{-5}}=21.15\\,\\text{m}$."
+      },
+      {
+       "en": "Series: losses add, $h=9.30+21.15=30.45\\,\\text{m}$.",
+       "ar": "التوالي: الفواقد تُجمع $h=9.30+21.15=30.45\\,\\text{m}$."
+      }
+     ],
+     "ans": {
+      "en": "Total friction loss $\\approx30.5\\,\\text{m}$. The small pipe causes two thirds of it.",
+      "ar": "فقد الاحتكاك الكلي $\\approx30.5\\,\\text{m}$ والأنبوب الصغير يسبب ثلثيه."
+     }
+    },
+    {
+     "q": {
+      "en": "A flow of $0.12\\,\\text{m}^3/\\text{s}$ splits between two parallel pipes between the same junctions: pipe 1 ($L=800\\,\\text{m}$, $D=0.3\\,\\text{m}$, $f=0.02$) and pipe 2 ($L=1000\\,\\text{m}$, $D=0.2\\,\\text{m}$, $f=0.025$). Find the flow in each and the head loss.",
+      "ar": "ينقسم تصريف $0.12\\,\\text{m}^3/\\text{s}$ بين أنبوبين متوازيين بين الوصلتين نفسيهما: الأول ($L=800\\,\\text{m}$ و$D=0.3\\,\\text{m}$ و$f=0.02$) والثاني ($L=1000\\,\\text{m}$ و$D=0.2\\,\\text{m}$ و$f=0.025$). أوجد التصريف في كل منهما وفقد الشحنة."
+     },
+     "steps": [
+      {
+       "en": "Constants $k=\\sqrt{\\frac{\\pi^2gD^5}{8fL}}$: $k_1=\\sqrt{\\frac{96.82(0.00243)}{8(0.02)(800)}}=0.04287$ and $k_2=\\sqrt{\\frac{96.82(0.00032)}{8(0.025)(1000)}}=0.01245$.",
+       "ar": "الثوابت $k=\\sqrt{\\frac{\\pi^2gD^5}{8fL}}$: $k_1=\\sqrt{\\frac{96.82(0.00243)}{8(0.02)(800)}}=0.04287$ و$k_2=\\sqrt{\\frac{96.82(0.00032)}{8(0.025)(1000)}}=0.01245$."
+      },
+      {
+       "en": "Total: $0.12=(0.04287+0.01245)\\sqrt{h}$, so $\\sqrt{h}=\\frac{0.12}{0.05532}=2.169$.",
+       "ar": "المجموع: $0.12=(0.04287+0.01245)\\sqrt{h}$ فتكون $\\sqrt{h}=\\frac{0.12}{0.05532}=2.169$."
+      },
+      {
+       "en": "Head loss: $h=2.169^2=4.71\\,\\text{m}$.",
+       "ar": "فقد الشحنة: $h=2.169^2=4.71\\,\\text{m}$."
+      },
+      {
+       "en": "Flows: $Q_1=0.04287(2.169)=0.0930$ and $Q_2=0.01245(2.169)=0.0270\\,\\text{m}^3/\\text{s}$; check $0.0930+0.0270=0.12$.",
+       "ar": "التصاريف: $Q_1=0.04287(2.169)=0.0930$ و$Q_2=0.01245(2.169)=0.0270\\,\\text{m}^3/\\text{s}$ والتحقق $0.0930+0.0270=0.12$."
+      }
+     ],
+     "ans": {
+      "en": "$Q_1\\approx0.093$, $Q_2\\approx0.027\\,\\text{m}^3/\\text{s}$, $h\\approx4.71\\,\\text{m}$. The bigger pipe takes 78 percent.",
+      "ar": "$Q_1\\approx0.093$ و$Q_2\\approx0.027\\,\\text{m}^3/\\text{s}$ و$h\\approx4.71\\,\\text{m}$. والأنبوب الأكبر يحمل 78 بالمئة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "In parallel pipes, adding the head losses, or splitting the flow equally.",
+      "ar": "في الأنابيب المتوازية جمع الفواقد أو تقسيم التصريف بالتساوي."
+     },
+     "cause": {
+      "en": "Copying the series rule, or assuming that equal means fair.",
+      "ar": "نسخ قاعدة التوالي أو افتراض أن التساوي هو العدل."
+     },
+     "right": {
+      "en": "In parallel the head loss is common and the flows add. The bigger, smoother, shorter pipe takes more.",
+      "ar": "في التوازي الفقد مشترك والتصاريف تُجمع. والأنبوب الأكبر والأملس والأقصر يحمل أكثر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "In series, using $Q/2$ in each pipe or the same velocity in both pipes.",
+      "ar": "في التوالي استخدام $Q/2$ لكل أنبوب أو السرعة نفسها في الأنبوبين."
+     },
+     "cause": {
+      "en": "Mixing up the series and parallel pictures.",
+      "ar": "الخلط بين صورتي التوالي والتوازي."
+     },
+     "right": {
+      "en": "In series $Q$ is the same, so the velocities differ ($V=Q/A$). Compute each loss with the same $Q$.",
+      "ar": "في التوالي يكون $Q$ نفسه فتختلف السرعات ($V=Q/A$). احسب كل فقد بالتصريف نفسه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Solving the parallel split with $Q_i\\propto D$ or $Q_i\\propto L$.",
+      "ar": "حل تقسيم التوازي بـ $Q_i\\propto D$ أو $Q_i\\propto L$."
+     },
+     "cause": {
+      "en": "Guessing a ratio instead of deriving it from $h=RQ^2$.",
+      "ar": "تخمين نسبة بدلا من اشتقاقها من $h=RQ^2$."
+     },
+     "right": {
+      "en": "Start from $Q_i=\\sqrt{h/R_i}$, so $Q$ goes as $D^{5/2}$ (same $f$, $L$) and as $\\frac{1}{\\sqrt{L}}$.",
+      "ar": "ابدأ من $Q_i=\\sqrt{h/R_i}$ فيتناسب $Q$ مع $D^{5/2}$ (مع $f$ و$L$ نفسيهما) ومع $\\frac{1}{\\sqrt{L}}$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Pipe networks and the Hardy Cross method",
+    "ar": "شبكات الأنابيب وطريقة هاردي كروس"
+   },
+   "idea": [
+    {
+     "en": "Think of a ring road around a city with two routes from the north gate to the south gate. If the east route is crowded, drivers switch to the west route until both routes take the same time. Water in a loop of pipes does exactly this: it divides itself among the routes until the head loss along each route to the same point is equal.",
+     "ar": "تخيل طريقا دائريا حول مدينة فيه مساران من البوابة الشمالية إلى الجنوبية. إذا ازدحم المسار الشرقي بدّل السائقون إلى الغربي حتى يتساوى زمن المسارين. والماء في حلقة أنابيب يفعل ذلك تماما: ينقسم بين المسارات حتى يتساوى فقد الشحنة على كل مسار إلى النقطة نفسها."
+    },
+    {
+     "en": "The Hardy Cross method imitates this: you guess the flows, check how unequal the losses are, and shift a little flow from the heavy route to the light route; then repeat. The picture is accurate about the balancing. It differs in that the method is a calculation tool, not a physical process, and it needs two conditions at the same time: water in equals water out at every junction, and the head losses around every closed loop add up to zero.",
+     "ar": "تحاكي طريقة هاردي كروس (Hardy Cross) ذلك: تخمن التصاريف وتفحص مدى تفاوت الفواقد وتنقل قليلا من التصريف من المسار الثقيل إلى الخفيف ثم تكرر. والصورة دقيقة في فكرة الموازنة. وتختلف في أن الطريقة أداة حساب وليست عملية فيزيائية، وأنها تتطلب شرطين معا: الداخل يساوي الخارج عند كل وصلة، ومجموع فواقد الشحنة حول كل حلقة مغلقة يساوي صفرا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Two laws govern a network. Junction law: $\\sum Q_{in}=\\sum Q_{out}$. Loop law: going round any closed loop, $\\sum h_f=0$, with $h_f$ positive when the flow goes in the loop direction (clockwise is usually positive) and negative against it. Write the loss as $h=rQ|Q|$ where $r$ is a resistance constant for the pipe (for example $r=\\frac{8fL}{\\pi^2gD^5}$, or a value given in the question), so that the sign follows the flow direction.",
+     "ar": "يحكم الشبكة قانونان. قانون الوصلة: $\\sum Q_{in}=\\sum Q_{out}$. وقانون الحلقة: عند الدوران حول أي حلقة مغلقة $\\sum h_f=0$ مع اعتبار $h_f$ موجبا إذا كان الجريان مع اتجاه الحلقة (عادة اتجاه عقارب الساعة موجب) وسالبا ضده. اكتب الفقد $h=rQ|Q|$ حيث $r$ ثابت مقاومة الأنبوب (مثلا $r=\\frac{8fL}{\\pi^2gD^5}$ أو قيمة معطاة في السؤال) ليتبع الإشارة اتجاه الجريان."
+    },
+    {
+     "en": "Procedure: (1) guess flows in every pipe so that continuity holds at every junction; (2) for each loop compute $\\sum rQ|Q|$ and $\\sum 2r|Q|$; (3) the correction is $\\Delta Q=-\\frac{\\sum rQ|Q|}{\\sum 2r|Q|}$ (for $h=rQ^2$); (4) add $\\Delta Q$ to every pipe in the loop, with its sign relative to the flow direction in that pipe. A pipe shared by two loops receives the correction of both loops; (5) repeat until $\\Delta Q$ is small compared with $Q$ (your course may give a tolerance). Because the corrections are the same for all pipes in a loop, continuity is never broken. For Hazen-Williams losses the exponent is 1.852 and the denominator is $1.852\\sum r|Q|^{0.852}$.",
+     "ar": "الخطوات: (1) خمن التصاريف في كل أنبوب بحيث تتحقق الاستمرارية عند كل وصلة؛ (2) لكل حلقة احسب $\\sum rQ|Q|$ و$\\sum 2r|Q|$؛ (3) التصحيح $\\Delta Q=-\\frac{\\sum rQ|Q|}{\\sum 2r|Q|}$ (عندما $h=rQ^2$)؛ (4) أضف $\\Delta Q$ إلى كل أنبوب في الحلقة بإشارته بالنسبة لاتجاه الجريان فيه. والأنبوب المشترك بين حلقتين يأخذ تصحيح الحلقتين؛ (5) كرر حتى يصغر $\\Delta Q$ مقارنة بـ $Q$ (وقد يعطي مقررك حدا للتفاوت). ولأن التصحيح نفسه لكل أنابيب الحلقة فلا تنكسر الاستمرارية أبدا. وفي فواقد هازن-ويليامز يكون الأس 1.852 والمقام $1.852\\sum r|Q|^{0.852}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can balance the flows in a looped network by hand, and understand what network software does.",
+     "ar": "تستطيع موازنة التصاريف في شبكة حلقية يدويا وفهم ما تفعله برامج الشبكات."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A loop has two routes from junction A to junction C. Inflow at A is $0.10\\,\\text{m}^3/\\text{s}$ and outflow at C is $0.10$. Route ABC has pipes AB ($r=200$) and BC ($r=300$); route ADC has pipes AD ($r=250$) and DC ($r=150$), with $h=rQ^2$ ($Q$ in $\\text{m}^3/\\text{s}$, $h$ in m). Guess $0.06$ through ABC and $0.04$ through ADC. Do one Hardy Cross iteration.",
+      "ar": "في حلقة مساران من الوصلة A إلى الوصلة C. الداخل عند A هو $0.10\\,\\text{m}^3/\\text{s}$ والخارج عند C هو $0.10$. المسار ABC فيه الأنبوبان AB ($r=200$) وBC ($r=300$) والمسار ADC فيه AD ($r=250$) وDC ($r=150$) مع $h=rQ^2$ ($Q$ بـ $\\text{m}^3/\\text{s}$ و$h$ بالمتر). خمن $0.06$ عبر ABC و$0.04$ عبر ADC. أجرِ تكرارا واحدا لهاردي كروس."
+     },
+     "steps": [
+      {
+       "en": "Take clockwise (A to B to C, then back from C through D to A) as positive. Route ABC is positive and route ADC (flowing A to D to C) is against the loop, so negative.",
+       "ar": "اعتبر اتجاه عقارب الساعة (من A إلى B إلى C ثم العودة من C عبر D إلى A) موجبا. المسار ABC موجب والمسار ADC (الجاري من A إلى D إلى C) عكس الحلقة فهو سالب."
+      },
+      {
+       "en": "Losses: AB $=200(0.06)^2=0.72$, BC $=300(0.06)^2=1.08$, DC $=-150(0.04)^2=-0.24$, AD $=-250(0.04)^2=-0.40$. Sum $\\sum rQ|Q|=1.16\\,\\text{m}$.",
+       "ar": "الفواقد: AB $=200(0.06)^2=0.72$ وBC $=300(0.06)^2=1.08$ وDC $=-150(0.04)^2=-0.24$ وAD $=-250(0.04)^2=-0.40$. المجموع $\\sum rQ|Q|=1.16\\,\\text{m}$."
+      },
+      {
+       "en": "Denominator: $\\sum 2r|Q|=2(12+18+6+10)=92$. Correction: $\\Delta Q=-\\frac{1.16}{92}=-0.0126\\,\\text{m}^3/\\text{s}$.",
+       "ar": "المقام: $\\sum 2r|Q|=2(12+18+6+10)=92$. التصحيح: $\\Delta Q=-\\frac{1.16}{92}=-0.0126\\,\\text{m}^3/\\text{s}$."
+      },
+      {
+       "en": "Apply: AB and BC become $0.06-0.0126=0.0474$; AD and DC become $0.04+0.0126=0.0526$ (the sign flips because they flow against the loop). Total is still $0.10$.",
+       "ar": "التطبيق: يصير AB وBC مساويين $0.06-0.0126=0.0474$ ويصير AD وDC مساويين $0.04+0.0126=0.0526$ (تنقلب الإشارة لأنهما يجريان عكس الحلقة). والمجموع ما زال $0.10$."
+      }
+     ],
+     "ans": {
+      "en": "After one iteration $Q_{ABC}=0.0474$ and $Q_{ADC}=0.0526\\,\\text{m}^3/\\text{s}$; flow moved from the heavy route to the light route.",
+      "ar": "بعد تكرار واحد $Q_{ABC}=0.0474$ و$Q_{ADC}=0.0526\\,\\text{m}^3/\\text{s}$: انتقل تصريف من المسار الثقيل إلى الخفيف."
+     }
+    },
+    {
+     "q": {
+      "en": "Continue the loop above with a second iteration and check if the loop is balanced.",
+      "ar": "أكمل الحلقة السابقة بتكرار ثان وتحقق هل الحلقة متوازنة."
+     },
+     "steps": [
+      {
+       "en": "New losses: AB $=200(0.04739)^2=0.4492$, BC $=300(0.04739)^2=0.6738$, DC $=-150(0.05261)^2=-0.4152$, AD $=-250(0.05261)^2=-0.6919$.",
+       "ar": "الفواقد الجديدة: AB $=200(0.04739)^2=0.4492$ وBC $=300(0.04739)^2=0.6738$ وDC $=-150(0.05261)^2=-0.4152$ وAD $=-250(0.05261)^2=-0.6919$."
+      },
+      {
+       "en": "Sum: $0.4492+0.6738-0.4152-0.6919=0.0159\\,\\text{m}$ (it was 1.16 before).",
+       "ar": "المجموع: $0.4492+0.6738-0.4152-0.6919=0.0159\\,\\text{m}$ (كان 1.16 قبل ذلك)."
+      },
+      {
+       "en": "Denominator: $2(200\\times0.04739+300\\times0.04739+150\\times0.05261+250\\times0.05261)=89.5$, so $\\Delta Q=-\\frac{0.0159}{89.5}=-0.00018$.",
+       "ar": "المقام: $2(200\\times0.04739+300\\times0.04739+150\\times0.05261+250\\times0.05261)=89.5$ فيكون $\\Delta Q=-\\frac{0.0159}{89.5}=-0.00018$."
+      },
+      {
+       "en": "Result: $Q_{ABC}\\approx0.0472$, $Q_{ADC}\\approx0.0528$; both routes lose $\\approx1.115\\,\\text{m}$ from A to C, so the loop is balanced.",
+       "ar": "النتيجة: $Q_{ABC}\\approx0.0472$ و$Q_{ADC}\\approx0.0528$ ويفقد كل مسار نحو $1.115\\,\\text{m}$ من A إلى C فالحلقة متوازنة."
+      }
+     ],
+     "ans": {
+      "en": "$\\Delta Q\\approx0.0002$ (under 0.4 percent of the flow) so stop; head loss A to C is about $1.11\\,\\text{m}$.",
+      "ar": "$\\Delta Q\\approx0.0002$ (أقل من 0.4 بالمئة من التصريف) فنتوقف؛ وفقد الشحنة من A إلى C نحو $1.11\\,\\text{m}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $\\Delta Q=-\\frac{\\sum rQ^2}{\\sum 2rQ}$ without signs, so every term is positive.",
+      "ar": "استخدام $\\Delta Q=-\\frac{\\sum rQ^2}{\\sum 2rQ}$ دون إشارات فتصير كل الحدود موجبة."
+     },
+     "cause": {
+      "en": "Forgetting that the loop law is about direction.",
+      "ar": "نسيان أن قانون الحلقة يتعلق بالاتجاه."
+     },
+     "right": {
+      "en": "Write the numerator with signs ($rQ|Q|$) and the denominator with absolute values ($2r|Q|$).",
+      "ar": "اكتب البسط بإشارات ($rQ|Q|$) والمقام بقيم مطلقة ($2r|Q|$)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Starting with guessed flows that do not satisfy continuity at the junctions.",
+      "ar": "البدء بتصاريف مخمنة لا تحقق الاستمرارية عند الوصلات."
+     },
+     "cause": {
+      "en": "Believing the iteration will repair any guess.",
+      "ar": "الظن أن التكرار سيصلح أي تخمين."
+     },
+     "right": {
+      "en": "Check every junction first. The method keeps continuity true, but it cannot create it.",
+      "ar": "افحص كل وصلة أولا. فالطريقة تحافظ على الاستمرارية ولا تخلقها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Applying the correction to only one pipe, or the wrong sign to pipes that go against the loop.",
+      "ar": "تطبيق التصحيح على أنبوب واحد فقط أو بإشارة خاطئة على الأنابيب العاكسة لاتجاه الحلقة."
+     },
+     "cause": {
+      "en": "Not seeing that $\\Delta Q$ is a circulating flow that goes around the loop.",
+      "ar": "عدم رؤية أن $\\Delta Q$ تصريف دائر يجري حول الحلقة."
+     },
+     "right": {
+      "en": "Add $\\Delta Q$ with the loop direction: plus for pipes flowing with the loop, minus for those flowing against it.",
+      "ar": "أضف $\\Delta Q$ مع اتجاه الحلقة: بإشارة زائد للأنابيب الموافقة وناقص للمعاكسة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Pumps, system curves and water hammer",
+    "ar": "المضخات ومنحنيات النظام والطرق المائي"
+   },
+   "idea": [
+    {
+     "en": "A pump is like a person carrying buckets up a hill. The hill is the static lift, which is the same for every bucket. The path also has rough ground, and the faster the person goes, the rougher it feels. A pump can raise the water less when it must deliver more water, just as a tired person climbs less high if made to hurry. The pump works where the two demands meet: the height it can give equals the height the system asks for.",
+     "ar": "المضخة كشخص يحمل دلاء الماء صعودا على تل. التل هو الرفع الساكن وهو نفسه لكل دلو. وللطريق أرض وعرة، وكلما أسرع الشخص شعر بوعورتها أكثر. والمضخة ترفع الماء أقل كلما طُلب منها تصريف أكبر، كما أن الشخص المتعب يرتقي أقل إذا أُجبر على الإسراع. وتعمل المضخة عند نقطة اللقاء: الارتفاع الذي تستطيع إعطاءه يساوي الارتفاع الذي يطلبه النظام."
+    },
+    {
+     "en": "Water hammer is a different picture: a long line of people walking in a corridor, and a door at the end slams shut. The front person stops at once and the others crash into each other, one after another, and the shock travels backward. In a pipe, shutting a valve quickly stops the water at the valve and sends a pressure wave back along the pipe at nearly the speed of sound in water. The picture stops being accurate because the pipe walls and water compress a little, which sets the wave speed.",
+     "ar": "الطرق المائي (water hammer) صورة مختلفة: صف طويل من الناس يمشون في ممر ثم يُغلق الباب في آخره بقوة. يتوقف الأول فورا ويتصادم الباقون واحدا بعد الآخر وتنتقل الصدمة إلى الخلف. وفي الأنبوب يوقف الإغلاق السريع للصمام الماء عند الصمام ويرسل موجة ضغط إلى الخلف بسرعة قريبة من سرعة الصوت في الماء. وتتوقف الصورة عن الدقة لأن جدران الأنبوب والماء ينضغطان قليلا وهذا ما يحدد سرعة الموجة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "System curve: $H_{sys}=H_{static}+KQ^2$, where $K$ collects friction and minor losses ($K=\\frac{h_f+h_m}{Q^2}$ from a known point). Pump curve: given as a table, a graph or an equation, for example $H_p=H_0-aQ^2$. The operating point is where $H_p=H_{sys}$. Two identical pumps in parallel add their discharges at the same head; in series they add their heads at the same discharge. Power: $P=\\frac{\\gamma QH}{\\eta}$.",
+     "ar": "منحنى النظام (system curve): $H_{sys}=H_{static}+KQ^2$ حيث $K$ تجمع فواقد الاحتكاك والموضعية ($K=\\frac{h_f+h_m}{Q^2}$ من نقطة معلومة). ومنحنى المضخة (pump curve) يُعطى جدولا أو رسما أو معادلة مثل $H_p=H_0-aQ^2$. ونقطة التشغيل (operating point) هي حيث $H_p=H_{sys}$. ومضختان متماثلتان على التوازي تجمعان تصريفيهما عند الشحنة نفسها، وعلى التوالي تجمعان شحنتيهما عند التصريف نفسه. القدرة: $P=\\frac{\\gamma QH}{\\eta}$."
+    },
+    {
+     "en": "Affinity laws (for the same pump with a different speed $N$): $\\frac{Q_2}{Q_1}=\\frac{N_2}{N_1}$, $\\frac{H_2}{H_1}=\\left(\\frac{N_2}{N_1}\\right)^2$, $\\frac{P_2}{P_1}=\\left(\\frac{N_2}{N_1}\\right)^3$. Cavitation: if the pressure at the pump inlet falls to the vapour pressure, bubbles form and collapse and damage the pump, so the available suction head (NPSHa) must exceed the required one given by the manufacturer (NPSHr). The same pump-and-loop ideas are used in hydraulic and pneumatic machines (in programmes such as IMWT2481 Hydraulics and Pneumatics): a pump or compressor, a system, a pressure relief valve.",
+     "ar": "قوانين التشابه (affinity laws) لمضخة واحدة بسرعة $N$ مختلفة: $\\frac{Q_2}{Q_1}=\\frac{N_2}{N_1}$ و$\\frac{H_2}{H_1}=\\left(\\frac{N_2}{N_1}\\right)^2$ و$\\frac{P_2}{P_1}=\\left(\\frac{N_2}{N_1}\\right)^3$. والتكهف (cavitation): إذا هبط الضغط عند مدخل المضخة إلى ضغط البخار تتشكل فقاعات وتنهار وتتلف المضخة، لذلك يجب أن تتجاوز شحنة الشفط المتاحة (NPSHa) المطلوبة (NPSHr) التي تعطيها الشركة المصنعة. وتُستخدم الأفكار نفسها (مضخة وحلقة وصمام تنفيس للضغط) في الآلات الهيدروليكية والهوائية (في مقررات مثل IMWT2481 الهيدروليكا والنيوماتيكا)."
+    },
+    {
+     "en": "Water hammer (concept and one formula). Sudden valve closure that stops a flow of speed change $\\Delta V$ gives a pressure rise (Joukowsky) $\\Delta p=\\rho a\\,\\Delta V$ or in head $\\Delta h=\\frac{a\\,\\Delta V}{g}$, where $a$ is the wave speed (given in the question; it depends on the pipe material and wall thickness). The wave goes to the reservoir and comes back in $\\frac{2L}{a}$. If the valve closes in less than $\\frac{2L}{a}$, the closure is rapid and the full Joukowsky rise occurs; if it takes longer, the rise is smaller: for a valve closing steadily in time $t_c>\\frac{2L}{a}$ a rough estimate is $\\Delta p\\approx\\rho a\\Delta V\\cdot\\frac{2L}{a\\,t_c}$ (approximate only; use your course method if it differs). Control: close valves slowly, surge tanks, air vessels, relief valves.",
+     "ar": "الطرق المائي (مفهوم وصيغة واحدة). الإغلاق المفاجئ للصمام الذي يوقف تغيرا في السرعة $\\Delta V$ يعطي ارتفاعا في الضغط (جوكوفسكي) $\\Delta p=\\rho a\\,\\Delta V$ أو بالشحنة $\\Delta h=\\frac{a\\,\\Delta V}{g}$ حيث $a$ سرعة الموجة (تُعطى في السؤال وتعتمد على مادة الأنبوب وسماكة جداره). وتذهب الموجة إلى الخزان وتعود في زمن $\\frac{2L}{a}$. فإذا أُغلق الصمام في زمن أقل من $\\frac{2L}{a}$ كان الإغلاق سريعا وحدث ارتفاع جوكوفسكي كاملا، وإذا استغرق أطول فالارتفاع أقل: فعند إغلاق منتظم في زمن $t_c>\\frac{2L}{a}$ يكون التقدير التقريبي $\\Delta p\\approx\\rho a\\Delta V\\cdot\\frac{2L}{a\\,t_c}$ (تقريب فقط، واستخدم طريقة مقررك إن اختلفت). والتحكم: إغلاق الصمامات ببطء وخزانات التخفيف (surge tanks) والأوعية الهوائية وصمامات التنفيس."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find where a pump will actually operate, and recognise when a valve closure is dangerous.",
+     "ar": "تستطيع إيجاد النقطة التي ستعمل عندها المضخة فعلا، وتمييز متى يكون إغلاق الصمام خطرا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A system has $H_{sys}=20+1500Q^2$ (m, $Q$ in $\\text{m}^3/\\text{s}$) and the pump curve is $H_p=50-4000Q^2$. Find the operating point and the motor power if $\\eta=0.75$.",
+      "ar": "نظام منحناه $H_{sys}=20+1500Q^2$ (بالمتر و$Q$ بـ $\\text{m}^3/\\text{s}$) ومنحنى المضخة $H_p=50-4000Q^2$. أوجد نقطة التشغيل وقدرة المحرك إذا كانت $\\eta=0.75$."
+     },
+     "steps": [
+      {
+       "en": "Operating point: set $H_p=H_{sys}$, so $50-4000Q^2=20+1500Q^2$.",
+       "ar": "نقطة التشغيل: ساوِ $H_p=H_{sys}$ فيكون $50-4000Q^2=20+1500Q^2$."
+      },
+      {
+       "en": "$30=5500Q^2$, $Q^2=0.005455$, $Q=0.0739\\,\\text{m}^3/\\text{s}$.",
+       "ar": "$30=5500Q^2$ و$Q^2=0.005455$ و$Q=0.0739\\,\\text{m}^3/\\text{s}$."
+      },
+      {
+       "en": "Head: $H=20+1500(0.005455)=28.18\\,\\text{m}$ (check with the pump: $50-4000(0.005455)=28.18$).",
+       "ar": "الشحنة: $H=20+1500(0.005455)=28.18\\,\\text{m}$ (تحقق بالمضخة: $50-4000(0.005455)=28.18$)."
+      },
+      {
+       "en": "Power: $P=\\frac{9.81(0.0739)(28.18)}{0.75}=27.2\\,\\text{kW}$.",
+       "ar": "القدرة: $P=\\frac{9.81(0.0739)(28.18)}{0.75}=27.2\\,\\text{kW}$."
+      }
+     ],
+     "ans": {
+      "en": "$Q\\approx0.0739\\,\\text{m}^3/\\text{s}$ (74 L/s), $H\\approx28.2\\,\\text{m}$, $P\\approx27.2\\,\\text{kW}$.",
+      "ar": "$Q\\approx0.0739\\,\\text{m}^3/\\text{s}$ أي 74 لترا في الثانية و$H\\approx28.2\\,\\text{m}$ و$P\\approx27.2\\,\\text{kW}$."
+     }
+    },
+    {
+     "q": {
+      "en": "Water flowing at $2\\,\\text{m/s}$ in a pipe $1500\\,\\text{m}$ long is stopped by a valve. The wave speed is $a=1000\\,\\text{m/s}$ (given). Find the pressure rise if the valve closes in $1\\,\\text{s}$, and decide what happens if it closes in $12\\,\\text{s}$.",
+      "ar": "ماء يجري بسرعة $2\\,\\text{m/s}$ في أنبوب طوله $1500\\,\\text{m}$ يوقفه صمام. سرعة الموجة $a=1000\\,\\text{m/s}$ (معطاة). أوجد ارتفاع الضغط إذا أُغلق الصمام في $1\\,\\text{s}$ وقرر ماذا يحدث إذا أُغلق في $12\\,\\text{s}$."
+     },
+     "steps": [
+      {
+       "en": "Critical time: $\\frac{2L}{a}=\\frac{2(1500)}{1000}=3\\,\\text{s}$.",
+       "ar": "الزمن الحرج: $\\frac{2L}{a}=\\frac{2(1500)}{1000}=3\\,\\text{s}$."
+      },
+      {
+       "en": "A $1\\,\\text{s}$ closure is less than $3\\,\\text{s}$, so it is rapid: $\\Delta p=\\rho a\\Delta V=1000(1000)(2)=2\\times10^6\\,\\text{Pa}=2\\,\\text{MPa}$.",
+       "ar": "إغلاق $1\\,\\text{s}$ أقل من $3\\,\\text{s}$ فهو سريع: $\\Delta p=\\rho a\\Delta V=1000(1000)(2)=2\\times10^6\\,\\text{Pa}=2\\,\\text{MPa}$."
+      },
+      {
+       "en": "In head: $\\Delta h=\\frac{1000(2)}{9.81}=204\\,\\text{m}$ of water, on top of the normal pressure.",
+       "ar": "بالشحنة: $\\Delta h=\\frac{1000(2)}{9.81}=204\\,\\text{m}$ ماء فوق الضغط العادي."
+      },
+      {
+       "en": "A $12\\,\\text{s}$ closure is longer than $3\\,\\text{s}$, so it is slow and the rise is much less than the Joukowsky value; a rough estimate scales it by $\\frac{3}{12}$, about $0.5\\,\\text{MPa}$ (detailed methods are in your course notes).",
+       "ar": "إغلاق $12\\,\\text{s}$ أطول من $3\\,\\text{s}$ فهو بطيء والارتفاع أقل بكثير من قيمة جوكوفسكي؛ وتقدير تقريبي يضربها في $\\frac{3}{12}$ أي نحو $0.5\\,\\text{MPa}$ (والطرق التفصيلية في ملاحظات مقررك)."
+      }
+     ],
+     "ans": {
+      "en": "$\\Delta p=2\\,\\text{MPa}$ (about 204 m of head) for the rapid closure; the slow closure gives a much smaller rise.",
+      "ar": "$\\Delta p=2\\,\\text{MPa}$ (نحو 204 م شحنة) للإغلاق السريع، والإغلاق البطيء يعطي ارتفاعا أقل بكثير."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Reading the operating point from the pump curve only, ignoring the system curve.",
+      "ar": "قراءة نقطة التشغيل من منحنى المضخة وحده وتجاهل منحنى النظام."
+     },
+     "cause": {
+      "en": "Thinking the pump decides the flow alone.",
+      "ar": "الظن أن المضخة وحدها تحدد التصريف."
+     },
+     "right": {
+      "en": "The flow is set by the intersection of the pump curve and the system curve. Changing a valve or pipe changes the system curve and so the flow.",
+      "ar": "التصريف تحدده نقطة تقاطع منحنى المضخة ومنحنى النظام. وتغيير صمام أو أنبوب يغير منحنى النظام ومعه التصريف."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Taking the system curve as a straight line with $H_{static}$ only.",
+      "ar": "أخذ منحنى النظام خطا مستقيما بالرفع الساكن فقط."
+     },
+     "cause": {
+      "en": "Forgetting that friction grows with $Q^2$.",
+      "ar": "نسيان أن الاحتكاك يزداد مع $Q^2$."
+     },
+     "right": {
+      "en": "Always write $H_{sys}=H_{static}+KQ^2$. At $Q=0$ only the static lift remains.",
+      "ar": "اكتب دائما $H_{sys}=H_{static}+KQ^2$. وعند $Q=0$ لا يبقى إلا الرفع الساكن."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $\\Delta p=\\rho a\\Delta V$ for any closing time.",
+      "ar": "استخدام $\\Delta p=\\rho a\\Delta V$ لأي زمن إغلاق."
+     },
+     "cause": {
+      "en": "Not comparing the closing time with $\\frac{2L}{a}$.",
+      "ar": "عدم مقارنة زمن الإغلاق بـ $\\frac{2L}{a}$."
+     },
+     "right": {
+      "en": "Compute $\\frac{2L}{a}$ first. Joukowsky applies fully only for closure faster than that.",
+      "ar": "احسب $\\frac{2L}{a}$ أولا. فصيغة جوكوفسكي تنطبق كاملة فقط للإغلاق الأسرع من ذلك."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Open-channel uniform flow and the Manning equation",
+    "ar": "الجريان المنتظم في القنوات المفتوحة ومعادلة مانينغ"
+   },
+   "idea": [
+    {
+     "en": "A ball rolling down a long, straight ramp of the same slope speeds up at first, then reaches a steady speed where the pull of gravity equals the drag. Water in a long straight channel with the same slope and cross-section does the same: its depth and speed stop changing along the channel. This steady state is called uniform flow, and the depth it reaches is the normal depth $y_n$.",
+     "ar": "كرة تتدحرج على منحدر طويل مستقيم ثابت الميل تتسارع في البداية ثم تبلغ سرعة ثابتة تتعادل فيها قوة الجاذبية مع المقاومة. والماء في قناة طويلة مستقيمة ثابتة الميل والمقطع يفعل الشيء نفسه: يتوقف تغير عمقه وسرعته على طول القناة. وتسمى هذه الحالة المستقرة الجريان المنتظم (uniform flow) ويسمى العمق الذي يبلغه العمق الطبيعي (normal depth) $y_n$."
+    },
+    {
+     "en": "In uniform flow the water surface, the energy line and the bed all have the same slope $S_0$, and gravity pulling the water down the slope exactly balances the friction on the wetted wall. The Manning equation expresses this balance with one empirical number $n$ that describes the roughness of the channel lining. The picture of the ball stops being exact because the channel has a free surface, so the depth is itself an unknown, unlike a pipe flowing full.",
+     "ar": "في الجريان المنتظم يكون لسطح الماء وخط الطاقة والقاع الميل نفسه $S_0$، وتتوازن قوة الجاذبية التي تسحب الماء مع احتكاك الجدار المبلل. وتعبر معادلة مانينغ (Manning) عن هذا التوازن برقم تجريبي واحد $n$ يصف خشونة بطانة القناة. وتتوقف صورة الكرة عن الدقة لأن للقناة سطحا حرا فالعمق نفسه مجهول، بخلاف الأنبوب الجاري ممتلئا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Manning equation (SI): $V=\\frac{1}{n}R^{2/3}S^{1/2}$ and $Q=\\frac{1}{n}AR^{2/3}S^{1/2}$, where $R=\\frac{A}{P}$ is the hydraulic radius (area divided by wetted perimeter), $S$ is the bed slope (in uniform flow equal to the friction slope), and $n$ is Manning's roughness, which is given in the question or taken from your table (smoother lining gives smaller $n$). In SI units no extra factor is needed.",
+     "ar": "معادلة مانينغ (بوحدات SI): $V=\\frac{1}{n}R^{2/3}S^{1/2}$ و$Q=\\frac{1}{n}AR^{2/3}S^{1/2}$ حيث $R=\\frac{A}{P}$ نصف القطر الهيدروليكي (المساحة مقسومة على المحيط المبلل) و$S$ ميل القاع (يساوي ميل الاحتكاك في الجريان المنتظم) و$n$ خشونة مانينغ وتُعطى في السؤال أو تؤخذ من جدولك (البطانة الأملس تعطي $n$ أصغر). وفي وحدات SI لا حاجة لمعامل إضافي."
+    },
+    {
+     "en": "Geometry: rectangle $A=by$, $P=b+2y$. Trapezoid with side slope $z$ horizontal to 1 vertical: $A=(b+zy)y$, $P=b+2y\\sqrt{1+z^2}$, top width $T=b+2zy$. Circle flowing full: $R=\\frac{D}{4}$. The wetted perimeter does not include the free surface. To find the normal depth for a given $Q$ the equation is solved by trial: guess $y$, compute $Q$, compare, and adjust (or use the chart or a calculator if your course allows). Check at the end that the velocity is reasonable and compute $Fr$ to know if the flow is subcritical or supercritical (see the next topics).",
+     "ar": "الهندسة: المستطيل $A=by$ و$P=b+2y$. شبه المنحرف بميل جانبي $z$ أفقي إلى 1 رأسي: $A=(b+zy)y$ و$P=b+2y\\sqrt{1+z^2}$ وعرض السطح $T=b+2zy$. والدائرة الممتلئة: $R=\\frac{D}{4}$. ولا يشمل المحيط المبلل السطح الحر. ولإيجاد العمق الطبيعي لتصريف معلوم تُحل المعادلة بالتجربة: خمن $y$ واحسب $Q$ وقارن وعدّل (أو استخدم المخطط أو الآلة الحاسبة إن سمح مقررك). وفي النهاية تحقق أن السرعة معقولة واحسب $Fr$ لتعرف هل الجريان تحت حرج أو فوق حرج (انظر المواضيع التالية)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find the flow a channel carries at a given depth, or the depth it needs for a design flow.",
+     "ar": "تستطيع إيجاد التصريف الذي تحمله القناة عند عمق معين، أو العمق اللازم لتصريف تصميمي."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A rectangular concrete channel has width $b=4\\,\\text{m}$, depth $y=1.5\\,\\text{m}$, bed slope $S=0.0009$ and $n=0.015$ (given). Find $Q$ and $V$.",
+      "ar": "قناة خرسانية مستطيلة عرضها $b=4\\,\\text{m}$ وعمق الماء $y=1.5\\,\\text{m}$ وميل قاعها $S=0.0009$ و$n=0.015$ (معطاة). أوجد $Q$ و$V$."
+     },
+     "steps": [
+      {
+       "en": "$A=4(1.5)=6\\,\\text{m}^2$ and $P=4+2(1.5)=7\\,\\text{m}$, so $R=\\frac{6}{7}=0.857\\,\\text{m}$.",
+       "ar": "$A=4(1.5)=6\\,\\text{m}^2$ و$P=4+2(1.5)=7\\,\\text{m}$ فتكون $R=\\frac{6}{7}=0.857\\,\\text{m}$."
+      },
+      {
+       "en": "$R^{2/3}=0.857^{0.6667}=0.902$ and $S^{1/2}=\\sqrt{0.0009}=0.03$.",
+       "ar": "$R^{2/3}=0.857^{0.6667}=0.902$ و$S^{1/2}=\\sqrt{0.0009}=0.03$."
+      },
+      {
+       "en": "$V=\\frac{1}{0.015}(0.902)(0.03)=1.805\\,\\text{m/s}$.",
+       "ar": "الحساب: $V=\\frac{1}{0.015}(0.902)(0.03)=1.805\\,\\text{m/s}$."
+      },
+      {
+       "en": "$Q=AV=6(1.805)=10.83\\,\\text{m}^3/\\text{s}$.",
+       "ar": "ينتج: $Q=AV=6(1.805)=10.83\\,\\text{m}^3/\\text{s}$."
+      }
+     ],
+     "ans": {
+      "en": "$V\\approx1.80\\,\\text{m/s}$ and $Q\\approx10.8\\,\\text{m}^3/\\text{s}$.",
+      "ar": "$V\\approx1.80\\,\\text{m/s}$ و$Q\\approx10.8\\,\\text{m}^3/\\text{s}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A rectangular channel with $b=3\\,\\text{m}$, $S=0.001$ and $n=0.013$ (given) must carry $Q=6\\,\\text{m}^3/\\text{s}$. Find the normal depth.",
+      "ar": "قناة مستطيلة عرضها $b=3\\,\\text{m}$ وميلها $S=0.001$ و$n=0.013$ (معطاة) يجب أن تحمل $Q=6\\,\\text{m}^3/\\text{s}$. أوجد العمق الطبيعي."
+     },
+     "steps": [
+      {
+       "en": "Required: $AR^{2/3}=\\frac{nQ}{S^{1/2}}=\\frac{0.013(6)}{0.03162}=2.467$.",
+       "ar": "المطلوب: $AR^{2/3}=\\frac{nQ}{S^{1/2}}=\\frac{0.013(6)}{0.03162}=2.467$."
+      },
+      {
+       "en": "Trial $y=1.0$: $A=3$, $P=5$, $R=0.6$, $AR^{2/3}=3(0.711)=2.13$, giving $Q=5.19$. Too small.",
+       "ar": "تجربة $y=1.0$: $A=3$ و$P=5$ و$R=0.6$ و$AR^{2/3}=3(0.711)=2.13$ فيعطي $Q=5.19$. صغير."
+      },
+      {
+       "en": "Trial $y=1.2$: $A=3.6$, $P=5.4$, $R=0.667$, $AR^{2/3}=3.6(0.763)=2.75$, giving $Q=6.68$. Too large.",
+       "ar": "تجربة $y=1.2$: $A=3.6$ و$P=5.4$ و$R=0.667$ و$AR^{2/3}=3.6(0.763)=2.75$ فيعطي $Q=6.68$. كبير."
+      },
+      {
+       "en": "Trial $y=1.11$: $A=3.33$, $P=5.22$, $R=0.638$, $Q=6.00$. This matches, and $V=\\frac{6}{3.33}=1.80\\,\\text{m/s}$.",
+       "ar": "تجربة $y=1.11$: $A=3.33$ و$P=5.22$ و$R=0.638$ و$Q=6.00$. وهذا يطابق، و$V=\\frac{6}{3.33}=1.80\\,\\text{m/s}$."
+      }
+     ],
+     "ans": {
+      "en": "Normal depth $y_n\\approx1.11\\,\\text{m}$, velocity $\\approx1.8\\,\\text{m/s}$.",
+      "ar": "العمق الطبيعي $y_n\\approx1.11\\,\\text{m}$ والسرعة $\\approx1.8\\,\\text{m/s}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Including the water surface in the wetted perimeter: $P=b+2y+b$.",
+      "ar": "إدخال سطح الماء في المحيط المبلل: $P=b+2y+b$."
+     },
+     "cause": {
+      "en": "Thinking the perimeter is the whole outline of the water.",
+      "ar": "الظن أن المحيط هو كامل حدود الماء."
+     },
+     "right": {
+      "en": "Only the sides touching the channel count: bed and two walls. The free surface touches air, not the wall.",
+      "ar": "تحسب فقط الجوانب الملامسة للقناة: القاع والجداران. أما السطح الحر فيلامس الهواء لا الجدار."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing $R=y$ for every channel.",
+      "ar": "كتابة $R=y$ لكل قناة."
+     },
+     "cause": {
+      "en": "Remembering that a very wide channel has $R\\approx y$.",
+      "ar": "تذكر أن القناة العريضة جدا يكون فيها $R\\approx y$."
+     },
+     "right": {
+      "en": "Always compute $R=\\frac{A}{P}$. The shortcut $R\\approx y$ is only for wide channels (width much larger than depth).",
+      "ar": "احسب دائما $R=\\frac{A}{P}$. والاختصار $R\\approx y$ للقنوات العريضة فقط (العرض أكبر بكثير من العمق)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using slope in percent or degrees, or forgetting the square root of $S$.",
+      "ar": "استخدام الميل بالنسبة المئوية أو بالدرجات أو نسيان الجذر التربيعي لـ $S$."
+     },
+     "cause": {
+      "en": "Mixing the slope formats.",
+      "ar": "خلط صيغ الميل."
+     },
+     "right": {
+      "en": "Use $S$ as a plain ratio (metres of fall per metre of length) and take $\\sqrt{S}$. A $0.1\\%$ slope means $S=0.001$.",
+      "ar": "استخدم $S$ كنسبة (متر هبوط لكل متر طول) وخذ $\\sqrt{S}$. فميل $0.1\\%$ يعني $S=0.001$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Specific energy, critical depth and the Froude number",
+    "ar": "الطاقة النوعية والعمق الحرج ورقم فرويد"
+   },
+   "idea": [
+    {
+     "en": "A river in a gentle plain flows deep and slow. A mountain stream flows shallow and fast. The same amount of water per second can travel in both ways. Ask which is easier to disturb: if you throw a stone into the slow river, ripples move upstream as well as down; in the fast stream the ripples are swept downstream and cannot go back. That is the difference between subcritical and supercritical flow.",
+     "ar": "نهر في سهل هادئ يجري عميقا وبطيئا، وجدول جبلي يجري ضحلا وسريعا. وقد ينقل كل منهما كمية الماء نفسها في الثانية. اسأل أيهما أسهل إزعاجا: إذا رميت حجرا في النهر البطيء تنتقل التموجات إلى أعلى النهر وأسفله، وفي الجدول السريع تجرفها المياه نحو الأسفل ولا تعود. وهذا هو الفرق بين الجريان تحت الحرج (subcritical) وفوق الحرج (supercritical)."
+    },
+    {
+     "en": "The Froude number $Fr$ measures this: the speed of the water compared with the speed of a small wave on its surface. Specific energy $E$ is the energy per unit weight measured from the bed. For a given discharge the same energy $E$ can be carried by two depths, a deep slow one and a shallow fast one. At one special depth, the critical depth, the energy is smallest. The picture is accurate for rectangular channels and mildly changing sections; for odd shapes use $\\text{hydraulic depth}=\\frac{A}{T}$.",
+     "ar": "يقيس رقم فرويد (Froude number) $Fr$ ذلك: سرعة الماء مقارنة بسرعة موجة صغيرة على سطحه. والطاقة النوعية (specific energy) $E$ هي الطاقة لكل وحدة وزن مقيسة من القاع. ولتصريف معين تستطيع الطاقة $E$ نفسها أن تُحمل بعمقين: عميق بطيء وضحل سريع. وعند عمق خاص هو العمق الحرج (critical depth) تكون الطاقة أصغر ما يمكن. والصورة دقيقة للقنوات المستطيلة والمقاطع المتغيرة تدريجيا، وللأشكال الغريبة استخدم العمق الهيدروليكي $=\\frac{A}{T}$."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Specific energy: $E=y+\\frac{V^2}{2g}$. For a rectangular channel with discharge per unit width $q=\\frac{Q}{b}$: $E=y+\\frac{q^2}{2gy^2}$. Froude number: $Fr=\\frac{V}{\\sqrt{gy}}$ (rectangle) or $Fr=\\frac{V}{\\sqrt{gA/T}}$ (general). $Fr<1$ subcritical (slow, deep, disturbances travel upstream); $Fr=1$ critical; $Fr>1$ supercritical (fast, shallow, disturbances cannot travel upstream).",
+     "ar": "الطاقة النوعية: $E=y+\\frac{V^2}{2g}$. وللقناة المستطيلة بتصريف لكل وحدة عرض $q=\\frac{Q}{b}$: $E=y+\\frac{q^2}{2gy^2}$. رقم فرويد: $Fr=\\frac{V}{\\sqrt{gy}}$ (مستطيل) أو $Fr=\\frac{V}{\\sqrt{gA/T}}$ (عام). $Fr<1$ تحت حرج (بطيء وعميق وتنتقل الاضطرابات إلى المنبع) و$Fr=1$ حرج و$Fr>1$ فوق حرج (سريع وضحل ولا تنتقل الاضطرابات إلى المنبع)."
+    },
+    {
+     "en": "Critical flow in a rectangle: $y_c=\\left(\\frac{q^2}{g}\\right)^{1/3}$, $E_c=\\frac{3}{2}y_c$, $V_c=\\sqrt{gy_c}$. Critical depth depends only on $Q$ and the shape, not on slope or roughness. Alternate depths: two depths $y_1<y_c<y_2$ with the same $E$; to find the second, solve $y+\\frac{q^2}{2gy^2}=E$ by trial. A rise in the bed (a step or hump) of height $\\Delta z$ lowers the available $E$ by $\\Delta z$; if $\\Delta z$ is too big the flow chokes and the upstream depth must rise. A channel is mild if $y_n>y_c$ and steep if $y_n<y_c$.",
+     "ar": "الجريان الحرج في مستطيل: $y_c=\\left(\\frac{q^2}{g}\\right)^{1/3}$ و$E_c=\\frac{3}{2}y_c$ و$V_c=\\sqrt{gy_c}$. ويعتمد العمق الحرج على $Q$ والشكل فقط لا على الميل ولا الخشونة. والعمقان المتبادلان (alternate depths): عمقان $y_1<y_c<y_2$ لهما $E$ نفسها، وللعثور على الثاني حل $y+\\frac{q^2}{2gy^2}=E$ بالتجربة. وارتفاع القاع (درجة أو حدبة) بمقدار $\\Delta z$ يخفض $E$ المتاحة بمقدار $\\Delta z$، وإذا كان $\\Delta z$ كبيرا اختنق الجريان وارتفع العمق في المنبع. والقناة هادئة (mild) إذا $y_n>y_c$ وحادة الميل (steep) إذا $y_n<y_c$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can tell if flow is subcritical or supercritical, find the critical depth, and predict what a step or contraction does to the water level.",
+     "ar": "تستطيع معرفة هل الجريان تحت حرج أو فوق حرج، وإيجاد العمق الحرج، وتوقع ما تفعله درجة أو تضييق بمستوى الماء."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A rectangular channel $4\\,\\text{m}$ wide carries $12\\,\\text{m}^3/\\text{s}$. Find the critical depth, minimum specific energy and critical velocity.",
+      "ar": "قناة مستطيلة عرضها $4\\,\\text{m}$ تحمل $12\\,\\text{m}^3/\\text{s}$. أوجد العمق الحرج وأقل طاقة نوعية والسرعة الحرجة."
+     },
+     "steps": [
+      {
+       "en": "Discharge per unit width: $q=\\frac{12}{4}=3\\,\\text{m}^2/\\text{s}$.",
+       "ar": "التصريف لكل وحدة عرض: $q=\\frac{12}{4}=3\\,\\text{m}^2/\\text{s}$."
+      },
+      {
+       "en": "$y_c=\\left(\\frac{3^2}{9.81}\\right)^{1/3}=(0.9174)^{1/3}=0.972\\,\\text{m}$.",
+       "ar": "أي: $y_c=\\left(\\frac{3^2}{9.81}\\right)^{1/3}=(0.9174)^{1/3}=0.972\\,\\text{m}$."
+      },
+      {
+       "en": "$E_c=1.5(0.972)=1.458\\,\\text{m}$.",
+       "ar": "الحساب: $E_c=1.5(0.972)=1.458\\,\\text{m}$."
+      },
+      {
+       "en": "$V_c=\\sqrt{9.81(0.972)}=3.09\\,\\text{m/s}$; check $\\frac{q}{y_c}=\\frac{3}{0.972}=3.09$.",
+       "ar": "$V_c=\\sqrt{9.81(0.972)}=3.09\\,\\text{m/s}$ والتحقق $\\frac{q}{y_c}=\\frac{3}{0.972}=3.09$."
+      }
+     ],
+     "ans": {
+      "en": "$y_c\\approx0.972\\,\\text{m}$, $E_c\\approx1.458\\,\\text{m}$, $V_c\\approx3.09\\,\\text{m/s}$.",
+      "ar": "$y_c\\approx0.972\\,\\text{m}$ و$E_c\\approx1.458\\,\\text{m}$ و$V_c\\approx3.09\\,\\text{m/s}$."
+     }
+    },
+    {
+     "q": {
+      "en": "In the same channel the water is $0.6\\,\\text{m}$ deep. Find the Froude number, the specific energy, and the alternate depth.",
+      "ar": "في القناة نفسها عمق الماء $0.6\\,\\text{m}$. أوجد رقم فرويد والطاقة النوعية والعمق المتبادل."
+     },
+     "steps": [
+      {
+       "en": "$V=\\frac{q}{y}=\\frac{3}{0.6}=5\\,\\text{m/s}$ and $Fr=\\frac{5}{\\sqrt{9.81(0.6)}}=\\frac{5}{2.426}=2.06$, so supercritical (since $0.6<y_c$).",
+       "ar": "$V=\\frac{q}{y}=\\frac{3}{0.6}=5\\,\\text{m/s}$ و$Fr=\\frac{5}{\\sqrt{9.81(0.6)}}=\\frac{5}{2.426}=2.06$ فالجريان فوق حرج (لأن $0.6<y_c$)."
+      },
+      {
+       "en": "$E=0.6+\\frac{25}{19.62}=0.6+1.274=1.874\\,\\text{m}$.",
+       "ar": "فيكون: $E=0.6+\\frac{25}{19.62}=0.6+1.274=1.874\\,\\text{m}$."
+      },
+      {
+       "en": "Alternate depth: solve $y+\\frac{0.4587}{y^2}=1.874$ with $\\frac{q^2}{2g}=0.4587$. Try $y=1.7$: $1.7+0.1587=1.859$ (low). Try $y=1.72$: $1.72+0.1550=1.875$.",
+       "ar": "العمق المتبادل: حل $y+\\frac{0.4587}{y^2}=1.874$ مع $\\frac{q^2}{2g}=0.4587$. جرب $y=1.7$: $1.7+0.1587=1.859$ (منخفض). جرب $y=1.72$: $1.72+0.1550=1.875$."
+      },
+      {
+       "en": "So $y_2\\approx1.72\\,\\text{m}$ with $V=\\frac{3}{1.72}=1.74\\,\\text{m/s}$ and $Fr=0.42$ (subcritical).",
+       "ar": "فيكون $y_2\\approx1.72\\,\\text{m}$ مع $V=\\frac{3}{1.72}=1.74\\,\\text{m/s}$ و$Fr=0.42$ (تحت حرج)."
+      }
+     ],
+     "ans": {
+      "en": "$Fr=2.06$ (supercritical), $E=1.87\\,\\text{m}$, alternate depth $\\approx1.72\\,\\text{m}$ (subcritical).",
+      "ar": "$Fr=2.06$ (فوق حرج) و$E=1.87\\,\\text{m}$ والعمق المتبادل $\\approx1.72\\,\\text{m}$ (تحت حرج)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the total discharge $Q$ instead of $q$ in $y_c=\\left(\\frac{q^2}{g}\\right)^{1/3}$.",
+      "ar": "استخدام التصريف الكلي $Q$ بدل $q$ في $y_c=\\left(\\frac{q^2}{g}\\right)^{1/3}$."
+     },
+     "cause": {
+      "en": "Forgetting to divide by the width.",
+      "ar": "نسيان القسمة على العرض."
+     },
+     "right": {
+      "en": "For a rectangle compute $q=\\frac{Q}{b}$ first. For other shapes use $\\frac{Q^2}{g}=\\frac{A^3}{T}$ at critical flow.",
+      "ar": "للمستطيل احسب $q=\\frac{Q}{b}$ أولا. ولأشكال أخرى استخدم $\\frac{Q^2}{g}=\\frac{A^3}{T}$ عند الجريان الحرج."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Saying that a larger depth always means larger energy, so the deeper flow is always the less stable.",
+      "ar": "القول إن العمق الأكبر يعني دائما طاقة أكبر وإنه الأقل استقرارا."
+     },
+     "cause": {
+      "en": "Mixing depth with energy; $E$ has a minimum at $y_c$.",
+      "ar": "الخلط بين العمق والطاقة؛ فلـ $E$ حد أدنى عند $y_c$."
+     },
+     "right": {
+      "en": "Plot or think of $E$ against $y$: two depths per $E$ above $E_c$, one at $E_c$, none below. The deeper one is subcritical, the shallower is supercritical.",
+      "ar": "تخيل $E$ مقابل $y$: عمقان لكل $E$ أكبر من $E_c$ وعمق واحد عند $E_c$ ولا شيء أقل. العمق الأكبر تحت حرج والأصغر فوق حرج."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Calling the flow critical when the depth is near the normal depth, or deciding $Fr$ from the slope alone.",
+      "ar": "تسمية الجريان حرجا لأن العمق قريب من العمق الطبيعي أو تحديد $Fr$ من الميل فقط."
+     },
+     "cause": {
+      "en": "Mixing critical depth with normal depth.",
+      "ar": "الخلط بين العمق الحرج والعمق الطبيعي."
+     },
+     "right": {
+      "en": "Critical depth comes from $q$ only. Normal depth comes from Manning. Compare $y_n$ with $y_c$, or compute $Fr$ from the actual depth and speed.",
+      "ar": "العمق الحرج يأتي من $q$ فقط والعمق الطبيعي من مانينغ. قارن $y_n$ بـ $y_c$ أو احسب $Fr$ من العمق والسرعة الفعليين."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The hydraulic jump and gradually varied flow",
+    "ar": "القفزة الهيدروليكية والجريان المتغير تدريجيا"
+   },
+   "idea": [
+    {
+     "en": "Picture a fast stream rushing out under a gate and meeting calm, deep water downstream. The fast thin layer cannot just slow down gently; it piles up suddenly, like cars at full speed meeting a queue. The water rises in a turbulent, foaming step. That step is the hydraulic jump: fast shallow flow (supercritical) changes abruptly to slow deep flow (subcritical).",
+     "ar": "تخيل جدولا سريعا يندفع من تحت بوابة ويصطدم بماء هادئ عميق في الأسفل. الطبقة الرقيقة السريعة لا تستطيع أن تبطؤ بهدوء بل تتكدس فجأة كسيارات بأقصى سرعة تصطدم بطابور. فيرتفع الماء في درجة مضطربة رغوية. هذه الدرجة هي القفزة الهيدروليكية (hydraulic jump): جريان ضحل سريع (فوق حرج) يتحول فجأة إلى جريان عميق بطيء (تحت حرج)."
+    },
+    {
+     "en": "Much of the energy is lost in the turbulence, so the jump is used on purpose to calm water below spillways and gates, in a stilling basin. The picture of a queue is accurate for the sudden change; it stops being accurate because we cannot use the energy equation across the jump (energy is lost), we use the momentum equation instead. Gradually varied flow is the opposite case: the depth changes slowly over a long distance, for example the backwater behind a weir, and energy and friction are balanced step by step.",
+     "ar": "تضيع كمية كبيرة من الطاقة في الاضطراب لذلك تُستخدم القفزة عمدا لتهدئة الماء أسفل المفايض والبوابات في حوض التهدئة (stilling basin). وصورة الطابور دقيقة في التغير المفاجئ، وتتوقف عن الدقة لأننا لا نستطيع استخدام معادلة الطاقة عبر القفزة (الطاقة تضيع) فنستخدم معادلة كمية الحركة. أما الجريان المتغير تدريجيا (gradually varied flow) فهو الحالة المعاكسة: يتغير العمق ببطء على مسافة طويلة، مثل الركود خلف هدار، وتتوازن الطاقة والاحتكاك خطوة بخطوة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Hydraulic jump in a horizontal rectangular channel (momentum equation): $\\frac{y_2}{y_1}=\\frac{1}{2}\\left(\\sqrt{1+8Fr_1^2}-1\\right)$ with $Fr_1=\\frac{V_1}{\\sqrt{gy_1}}>1$. $y_1$ and $y_2$ are called the sequent (conjugate) depths. Continuity gives $V_2=\\frac{q}{y_2}$. Energy loss: $\\Delta E=\\frac{(y_2-y_1)^3}{4y_1y_2}$ and the power lost per metre width is $\\gamma q\\Delta E$. The jump exists only if $Fr_1>1$; a stronger $Fr_1$ gives a stronger, more violent jump (check your notes for the jump classes and their Froude ranges: undular just above 1, then weak, oscillating, steady and strong).",
+     "ar": "القفزة الهيدروليكية في قناة مستطيلة أفقية (بمعادلة كمية الحركة): $\\frac{y_2}{y_1}=\\frac{1}{2}\\left(\\sqrt{1+8Fr_1^2}-1\\right)$ مع $Fr_1=\\frac{V_1}{\\sqrt{gy_1}}>1$. ويسمى $y_1$ و$y_2$ العمقين المتتابعين أو المتقارنين (sequent depths). وتعطي الاستمرارية $V_2=\\frac{q}{y_2}$. والطاقة المفقودة $\\Delta E=\\frac{(y_2-y_1)^3}{4y_1y_2}$ والقدرة المفقودة لكل متر عرض $\\gamma q\\Delta E$. وتوجد القفزة فقط إذا $Fr_1>1$ وكلما زاد $Fr_1$ زادت القفزة عنفا (راجع ملاحظاتك لأصناف القفزة ومدى رقم فرود لكل صنف: متموجة قرب 1 ثم ضعيفة وذبذبية ومستقرة وقوية)."
+    },
+    {
+     "en": "Gradually varied flow (GVF), concept only. The slope of the water surface is $\\frac{dy}{dx}=\\frac{S_0-S_f}{1-Fr^2}$. If $S_0=S_f$ the flow is uniform. Where they differ, the depth drifts toward the normal depth. Profiles are named by slope type (M for mild, S for steep, C critical, H horizontal, A adverse) and by zone 1, 2 or 3 relative to $y_n$ and $y_c$. Example: the M1 curve is the backwater above a dam on a mild slope, depth above both $y_n$ and $y_c$, rising toward the dam. Profiles are computed by the direct step or standard step method from a control section (a dam, a weir, a critical-depth section). Subcritical flow is computed upstream from a downstream control; supercritical flow downstream from an upstream control.",
+     "ar": "الجريان المتغير تدريجيا (مفهوم فقط). ميل سطح الماء $\\frac{dy}{dx}=\\frac{S_0-S_f}{1-Fr^2}$. فإذا كان $S_0=S_f$ فالجريان منتظم، وإذا اختلفا انجرف العمق نحو العمق الطبيعي. وتسمى المنحنيات حسب نوع الميل (M هادئ وS حاد وC حرج وH أفقي وA معاكس) وحسب المنطقة 1 أو 2 أو 3 بالنسبة إلى $y_n$ و$y_c$. مثال: المنحنى M1 هو ركود الماء أمام سد على ميل هادئ، وعمقه فوق $y_n$ و$y_c$ ويرتفع نحو السد. وتُحسب المنحنيات بطريقة الخطوة المباشرة أو الخطوة القياسية انطلاقا من مقطع تحكم (سد أو هدار أو مقطع بعمق حرج). ويُحسب الجريان تحت الحرج من المصب نحو المنبع، والجريان فوق الحرج من المنبع نحو المصب."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can find the depth after a jump, how much energy it destroys, and recognise the main water surface profiles.",
+     "ar": "تستطيع إيجاد العمق بعد القفزة وكم من الطاقة تبددها، وتمييز أهم منحنيات سطح الماء."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Water leaves a sluice gate at $y_1=0.5\\,\\text{m}$ and $q=4\\,\\text{m}^2/\\text{s}$ in a horizontal rectangular channel. Find the sequent depth and the energy lost in the jump.",
+      "ar": "يخرج الماء من بوابة منزلقة بعمق $y_1=0.5\\,\\text{m}$ و$q=4\\,\\text{m}^2/\\text{s}$ في قناة مستطيلة أفقية. أوجد العمق المتتابع والطاقة المفقودة في القفزة."
+     },
+     "steps": [
+      {
+       "en": "$V_1=\\frac{4}{0.5}=8\\,\\text{m/s}$ and $Fr_1=\\frac{8}{\\sqrt{9.81(0.5)}}=\\frac{8}{2.215}=3.61$ (supercritical, so a jump is possible).",
+       "ar": "$V_1=\\frac{4}{0.5}=8\\,\\text{m/s}$ و$Fr_1=\\frac{8}{\\sqrt{9.81(0.5)}}=\\frac{8}{2.215}=3.61$ (فوق حرج فالقفزة ممكنة)."
+      },
+      {
+       "en": "$\\frac{y_2}{y_1}=\\frac{1}{2}\\left(\\sqrt{1+8(3.61)^2}-1\\right)=\\frac{1}{2}(\\sqrt{105.4}-1)=4.63$, so $y_2=4.63(0.5)=2.32\\,\\text{m}$.",
+       "ar": "$\\frac{y_2}{y_1}=\\frac{1}{2}\\left(\\sqrt{1+8(3.61)^2}-1\\right)=\\frac{1}{2}(\\sqrt{105.4}-1)=4.63$ فيكون $y_2=4.63(0.5)=2.32\\,\\text{m}$."
+      },
+      {
+       "en": "$V_2=\\frac{4}{2.32}=1.73\\,\\text{m/s}$ and $Fr_2=0.36$ (subcritical, as expected).",
+       "ar": "$V_2=\\frac{4}{2.32}=1.73\\,\\text{m/s}$ و$Fr_2=0.36$ (تحت حرج كما هو متوقع)."
+      },
+      {
+       "en": "$\\Delta E=\\frac{(2.316-0.5)^3}{4(0.5)(2.316)}=\\frac{5.99}{4.63}=1.29\\,\\text{m}$, which is $34\\%$ of $E_1=0.5+3.26=3.76\\,\\text{m}$.",
+       "ar": "$\\Delta E=\\frac{(2.316-0.5)^3}{4(0.5)(2.316)}=\\frac{5.99}{4.63}=1.29\\,\\text{m}$ وهي $34\\%$ من $E_1=0.5+3.26=3.76\\,\\text{m}$."
+      }
+     ],
+     "ans": {
+      "en": "$y_2\\approx2.32\\,\\text{m}$, $\\Delta E\\approx1.29\\,\\text{m}$ (about one third of the upstream energy).",
+      "ar": "$y_2\\approx2.32\\,\\text{m}$ و$\\Delta E\\approx1.29\\,\\text{m}$ (نحو ثلث الطاقة قبل القفزة)."
+     }
+    },
+    {
+     "q": {
+      "en": "Below a spillway $q=5\\,\\text{m}^2/\\text{s}$ and $y_1=0.6\\,\\text{m}$. Find $y_2$ and the power dissipated per metre of width.",
+      "ar": "أسفل مفيض $q=5\\,\\text{m}^2/\\text{s}$ و$y_1=0.6\\,\\text{m}$. أوجد $y_2$ والقدرة المبددة لكل متر عرض."
+     },
+     "steps": [
+      {
+       "en": "$V_1=\\frac{5}{0.6}=8.33\\,\\text{m/s}$ and $Fr_1=\\frac{8.33}{\\sqrt{9.81(0.6)}}=3.43$.",
+       "ar": "$V_1=\\frac{5}{0.6}=8.33\\,\\text{m/s}$ و$Fr_1=\\frac{8.33}{\\sqrt{9.81(0.6)}}=3.43$."
+      },
+      {
+       "en": "$y_2=\\frac{0.6}{2}\\left(\\sqrt{1+8(3.43)^2}-1\\right)=0.3(\\sqrt{95.3}-1)=0.3(8.76)=2.63\\,\\text{m}$.",
+       "ar": "ومنه: $y_2=\\frac{0.6}{2}\\left(\\sqrt{1+8(3.43)^2}-1\\right)=0.3(\\sqrt{95.3}-1)=0.3(8.76)=2.63\\,\\text{m}$."
+      },
+      {
+       "en": "$\\Delta E=\\frac{(2.63-0.6)^3}{4(0.6)(2.63)}=\\frac{8.37}{6.31}=1.33\\,\\text{m}$. Check: $E_1=0.6+3.54=4.14$ and $E_2=2.63+0.18=2.81$, difference $1.33$.",
+       "ar": "$\\Delta E=\\frac{(2.63-0.6)^3}{4(0.6)(2.63)}=\\frac{8.37}{6.31}=1.33\\,\\text{m}$. تحقق: $E_1=0.6+3.54=4.14$ و$E_2=2.63+0.18=2.81$ والفرق $1.33$."
+      },
+      {
+       "en": "Power per metre: $P=\\gamma q\\Delta E=9.81(5)(1.33)=65\\,\\text{kW/m}$.",
+       "ar": "القدرة لكل متر: $P=\\gamma q\\Delta E=9.81(5)(1.33)=65\\,\\text{kW/m}$."
+      }
+     ],
+     "ans": {
+      "en": "$y_2\\approx2.63\\,\\text{m}$ and about $65\\,\\text{kW}$ of power is destroyed per metre of width, which the stilling basin must withstand.",
+      "ar": "$y_2\\approx2.63\\,\\text{m}$ ونحو $65\\,\\text{kW}$ من القدرة تتبدد لكل متر عرض ويجب أن يتحملها حوض التهدئة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Applying the energy equation without loss across the jump to find $y_2$.",
+      "ar": "تطبيق معادلة الطاقة بلا فقد عبر القفزة لإيجاد $y_2$."
+     },
+     "cause": {
+      "en": "Using the familiar equation in the wrong place.",
+      "ar": "استخدام المعادلة المألوفة في المكان الخطأ."
+     },
+     "right": {
+      "en": "Across a jump use momentum (the sequent depth formula). Energy is lost, and the loss is $\\frac{(y_2-y_1)^3}{4y_1y_2}$.",
+      "ar": "عبر القفزة استخدم كمية الحركة (صيغة العمق المتتابع). فالطاقة تضيع وفقدها $\\frac{(y_2-y_1)^3}{4y_1y_2}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the formula when $Fr_1<1$.",
+      "ar": "استخدام الصيغة عندما $Fr_1<1$."
+     },
+     "cause": {
+      "en": "Not checking that the incoming flow is supercritical.",
+      "ar": "عدم التحقق من أن الجريان الداخل فوق حرج."
+     },
+     "right": {
+      "en": "Always compute $Fr_1$ first. If $Fr_1\\le1$ no jump forms; the formula would give a $y_2$ smaller than $y_1$.",
+      "ar": "احسب $Fr_1$ أولا. فإذا $Fr_1\\le1$ فلا تتكون قفزة والصيغة ستعطي $y_2$ أصغر من $y_1$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Thinking a jump creates energy, or that $y_2$ is the alternate depth of $y_1$.",
+      "ar": "الظن أن القفزة تولد طاقة أو أن $y_2$ هو العمق المتبادل لـ $y_1$."
+     },
+     "cause": {
+      "en": "Mixing the alternate depth (same energy) with the sequent depth (same momentum).",
+      "ar": "الخلط بين العمق المتبادل (نفس الطاقة) والعمق المتتابع (نفس كمية الحركة)."
+     },
+     "right": {
+      "en": "Sequent depths have the same momentum and different energy. Alternate depths have the same energy. $y_2$ is always larger than the alternate depth of $y_1$.",
+      "ar": "العمقان المتتابعان لهما كمية الحركة نفسها وطاقتان مختلفتان، أما المتبادلان فلهما الطاقة نفسها. و$y_2$ أكبر دائما من العمق المتبادل لـ $y_1$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Orifices, weirs and the hydraulics lab",
+    "ar": "الفتحات والهدارات ومعمل الهيدروليكا"
+   },
+   "idea": [
+    {
+     "en": "Fill a bottle with water and make a small hole in the side. The deeper the water above the hole, the faster the jet comes out, and the jet speed is the same as the speed of something that fell freely from the water surface to the hole. A weir is like a low wall across a stream: water must climb over the wall, so the higher the water above the crest, the more it flows.",
+     "ar": "املأ زجاجة بالماء واصنع ثقبا صغيرا في جانبها. كلما زاد عمق الماء فوق الثقب زادت سرعة النفاث، وسرعة النفاث تساوي سرعة جسم سقط حرا من سطح الماء إلى الثقب. والهدار (weir) كجدار منخفض يعترض الجدول: يجب أن يتسلقه الماء، وكلما ارتفع الماء فوق القمة زاد الجريان."
+    },
+    {
+     "en": "Both are measuring devices: because the flow depends on one measured head, a single reading of depth gives the discharge. The picture is accurate for the idea, but the real jet narrows after the hole (the vena contracta) and the real flow has small losses, so we multiply by a discharge coefficient $C_d$, which comes from a table or from calibration in the lab. It is given in the exam question; check your table.",
+     "ar": "كلاهما جهاز قياس: لأن التصريف يعتمد على شحنة واحدة مقيسة فقراءة واحدة للعمق تعطي التصريف. والصورة دقيقة للفكرة، لكن النفاث الحقيقي يضيق بعد الثقب (الانقباض الأقصى vena contracta) وفي الجريان الحقيقي فواقد صغيرة، لذلك نضرب في معامل التصريف (discharge coefficient) $C_d$ الذي يأتي من جدول أو من المعايرة في المعمل. وهو يُعطى في سؤال الامتحان فراجع جدولك."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Orifice (small opening, head $h$ measured from the surface to the centre of the opening): $Q=C_d\\,a\\,\\sqrt{2gh}$ where $a$ is the area of the opening. A submerged orifice uses $h$ equal to the difference of water levels on the two sides. Sharp-crested rectangular weir (free flow): $Q=\\frac{2}{3}C_d\\sqrt{2g}\\,L\\,H^{3/2}$, with $L$ the crest length and $H$ the head measured above the crest at a point upstream, before the drawdown (several times $H$ upstream). Triangular (V-notch) weir with notch angle $\\theta$: $Q=\\frac{8}{15}C_d\\sqrt{2g}\\tan\\left(\\frac{\\theta}{2}\\right)H^{5/2}$, which is the best choice for small flows.",
+     "ar": "الفتحة (orifice) الصغيرة والشحنة $h$ تقاس من السطح إلى مركز الفتحة: $Q=C_d\\,a\\,\\sqrt{2gh}$ حيث $a$ مساحة الفتحة. والفتحة المغمورة تأخذ $h$ مساويا لفرق منسوبي الماء على الجانبين. والهدار المستطيل الحاد القمة (جريان حر): $Q=\\frac{2}{3}C_d\\sqrt{2g}\\,L\\,H^{3/2}$ حيث $L$ طول القمة و$H$ الشحنة فوق القمة وتقاس عند نقطة في المنبع قبل انخفاض السطح (على بعد عدة أضعاف $H$). والهدار المثلثي (V-notch) بزاوية $\\theta$: $Q=\\frac{8}{15}C_d\\sqrt{2g}\\tan\\left(\\frac{\\theta}{2}\\right)H^{5/2}$ وهو الأفضل للتصاريف الصغيرة."
+    },
+    {
+     "en": "Hydraulics lab method (as in the Hydraulics Laboratory course, for example code 325). Typical experiments are the orifice and weir calibration, pipe friction, the hydraulic jump and the pump test. The method is always the same: (1) measure the actual discharge by collecting a volume of water in a tank in a measured time, $Q_{act}=\\frac{\\text{volume}}{\\text{time}}$; (2) measure the head $H$ or $h$ with a gauge; (3) compute the theoretical $Q_{th}$; (4) find $C_d=\\frac{Q_{act}}{Q_{th}}$; (5) repeat at 5 or more heads and plot $Q$ against $H$ (a straight line on log-log paper has a slope near 1.5 for a rectangular weir). A report has: aim, apparatus, procedure, readings table, a sample calculation, graphs, discussion of sources of error (reading the gauge, time, air in the system), and conclusion.",
+     "ar": "طريقة معمل الهيدروليكا (كما في مقرر المعمل: همد 325 معمل الهيدروليكا). وتشمل التجارب المعتادة معايرة الفتحة والهدار واحتكاك الأنابيب والقفزة الهيدروليكية واختبار المضخة. والطريقة واحدة دائما: (1) قِس التصريف الفعلي بجمع حجم من الماء في خزان خلال زمن مقيس $Q_{act}=\\frac{\\text{الحجم}}{\\text{الزمن}}$؛ (2) قِس الشحنة $H$ أو $h$ بمقياس؛ (3) احسب $Q_{th}$ النظري؛ (4) أوجد $C_d=\\frac{Q_{act}}{Q_{th}}$؛ (5) كرر عند 5 شحنات أو أكثر وارسم $Q$ مقابل $H$ (خط مستقيم على ورق لوغاريتمي ميله قريب من 1.5 للهدار المستطيل). ويتضمن التقرير: الهدف والأجهزة والخطوات وجدول القراءات وحسابا نموذجيا والرسوم ومناقشة مصادر الخطأ (قراءة المقياس والزمن والهواء في النظام) والخلاصة."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can measure and compute the flow through a gate or over a weir, and write a clean lab report.",
+     "ar": "تستطيع قياس وحساب التصريف عبر فتحة أو فوق هدار، وكتابة تقرير معمل مرتب."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A circular orifice of diameter $0.10\\,\\text{m}$ is $3\\,\\text{m}$ below the water surface of a large tank. Take $C_d=0.61$ (given). Find the discharge.",
+      "ar": "فتحة دائرية قطرها $0.10\\,\\text{m}$ تقع على عمق $3\\,\\text{m}$ تحت سطح الماء في خزان كبير. خذ $C_d=0.61$ (معطاة). أوجد التصريف."
+     },
+     "steps": [
+      {
+       "en": "Area: $a=\\frac{\\pi(0.10)^2}{4}=0.007854\\,\\text{m}^2$.",
+       "ar": "المساحة: $a=\\frac{\\pi(0.10)^2}{4}=0.007854\\,\\text{m}^2$."
+      },
+      {
+       "en": "Ideal jet speed: $\\sqrt{2gh}=\\sqrt{2(9.81)(3)}=7.672\\,\\text{m/s}$.",
+       "ar": "سرعة النفاث المثالية: $\\sqrt{2gh}=\\sqrt{2(9.81)(3)}=7.672\\,\\text{m/s}$."
+      },
+      {
+       "en": "$Q=0.61(0.007854)(7.672)=0.03676\\,\\text{m}^3/\\text{s}$.",
+       "ar": "الحساب: $Q=0.61(0.007854)(7.672)=0.03676\\,\\text{m}^3/\\text{s}$."
+      },
+      {
+       "en": "In litres: $36.8\\,\\text{L/s}$, or about $132\\,\\text{m}^3/\\text{h}$.",
+       "ar": "باللتر: $36.8\\,\\text{L/s}$ أو نحو $132\\,\\text{m}^3/\\text{h}$."
+      }
+     ],
+     "ans": {
+      "en": "$Q\\approx0.0368\\,\\text{m}^3/\\text{s}$ ($36.8\\,\\text{L/s}$).",
+      "ar": "$Q\\approx0.0368\\,\\text{m}^3/\\text{s}$ أي $36.8\\,\\text{L/s}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A sharp-crested rectangular weir of crest length $L=3\\,\\text{m}$ has $C_d=0.62$ (given). What head $H$ is needed to pass $0.5\\,\\text{m}^3/\\text{s}$, and what is $Q$ for $L=2\\,\\text{m}$ and $H=0.3\\,\\text{m}$?",
+      "ar": "هدار مستطيل حاد القمة طول قمته $L=3\\,\\text{m}$ و$C_d=0.62$ (معطاة). ما الشحنة $H$ اللازمة لتمرير $0.5\\,\\text{m}^3/\\text{s}$ وما $Q$ عندما $L=2\\,\\text{m}$ و$H=0.3\\,\\text{m}$؟"
+     },
+     "steps": [
+      {
+       "en": "Constant: $\\frac{2}{3}C_d\\sqrt{2g}=\\frac{2}{3}(0.62)(4.429)=1.831$, so $Q=1.831\\,L\\,H^{3/2}$.",
+       "ar": "الثابت: $\\frac{2}{3}C_d\\sqrt{2g}=\\frac{2}{3}(0.62)(4.429)=1.831$ فيكون $Q=1.831\\,L\\,H^{3/2}$."
+      },
+      {
+       "en": "First case: $H^{3/2}=\\frac{0.5}{1.831(3)}=0.0910$.",
+       "ar": "الحالة الأولى: $H^{3/2}=\\frac{0.5}{1.831(3)}=0.0910$."
+      },
+      {
+       "en": "$H=0.0910^{2/3}=0.202\\,\\text{m}$.",
+       "ar": "ينتج: $H=0.0910^{2/3}=0.202\\,\\text{m}$."
+      },
+      {
+       "en": "Second case: $Q=1.831(2)(0.3)^{1.5}=1.831(2)(0.1643)=0.602\\,\\text{m}^3/\\text{s}$.",
+       "ar": "الحالة الثانية: $Q=1.831(2)(0.3)^{1.5}=1.831(2)(0.1643)=0.602\\,\\text{m}^3/\\text{s}$."
+      }
+     ],
+     "ans": {
+      "en": "$H\\approx0.202\\,\\text{m}$ for $0.5\\,\\text{m}^3/\\text{s}$; and $Q\\approx0.602\\,\\text{m}^3/\\text{s}$ for $L=2\\,\\text{m}$, $H=0.3\\,\\text{m}$.",
+      "ar": "$H\\approx0.202\\,\\text{m}$ لتمرير $0.5\\,\\text{m}^3/\\text{s}$ و$Q\\approx0.602\\,\\text{m}^3/\\text{s}$ عندما $L=2\\,\\text{m}$ و$H=0.3\\,\\text{m}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Measuring the head $H$ from the water level just above the weir or from the bottom of the channel.",
+      "ar": "قياس الشحنة $H$ من منسوب الماء قرب الهدار مباشرة أو من قاع القناة."
+     },
+     "cause": {
+      "en": "Not knowing where the head starts.",
+      "ar": "عدم معرفة من أين تبدأ الشحنة."
+     },
+     "right": {
+      "en": "$H$ is the height of the upstream water surface above the crest, read far enough upstream from the weir (before the surface drops).",
+      "ar": "الشحنة $H$ هي ارتفاع سطح الماء في المنبع فوق القمة وتُقرأ بعيدا بما يكفي عن الهدار (قبل أن ينخفض السطح)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the orifice head from the top or bottom of the opening, and taking $a$ with the wrong diameter units.",
+      "ar": "قياس شحنة الفتحة من أعلى الفتحة أو أسفلها واستخدام وحدة قطر خاطئة في $a$."
+     },
+     "cause": {
+      "en": "Not defining where $h$ is measured.",
+      "ar": "عدم تحديد أين تُقاس $h$."
+     },
+     "right": {
+      "en": "For a small orifice $h$ is measured to the centre. Convert mm to m before computing $a=\\frac{\\pi d^2}{4}$.",
+      "ar": "في الفتحة الصغيرة تُقاس $h$ حتى المركز. وحوّل الملم إلى متر قبل حساب $a=\\frac{\\pi d^2}{4}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "In the lab, writing $C_d$ greater than 1 and leaving it unexplained, or using one single reading.",
+      "ar": "في المعمل كتابة $C_d$ أكبر من 1 وتركها دون تفسير أو الاعتماد على قراءة واحدة."
+     },
+     "cause": {
+      "en": "Not repeating the readings and not checking the units of the tank volume.",
+      "ar": "عدم تكرار القراءات وعدم مراجعة وحدات حجم الخزان."
+     },
+     "right": {
+      "en": "A $C_d$ above 1 signals an error (time, volume or head reading). Repeat at several heads, average, and discuss the errors honestly in the report.",
+      "ar": "$C_d$ أكبر من 1 إشارة إلى خطأ (في الزمن أو الحجم أو قراءة الشحنة). كرر عند عدة شحنات وخذ المتوسط وناقش الأخطاء بصدق في التقرير."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The water cycle, rainfall, IDF curves and infiltration",
+    "ar": "دورة الماء والمطر ومنحنيات IDF والتسرب"
+   },
+   "idea": [
+    {
+     "en": "Think of a bath tub with the tap on, a drain and the sun. Water enters (the tap is rain), leaves (the drain is stream flow, the sun is evaporation) and what is left changes the level (storage). The water cycle is that same balance for a catchment, the land area that drains to one outlet. Rain falling on dry sand soaks in; on a road it runs off.",
+     "ar": "تخيل حوض استحمام فيه صنبور مفتوح ومصرف وشمس. يدخل الماء (الصنبور هو المطر) ويخرج (المصرف هو جريان الجدول والشمس هي التبخر) وما يتبقى يغير المنسوب (التخزين). دورة الماء (water cycle) هي الميزان نفسه لحوض التصريف (catchment) وهو مساحة الأرض التي تصرف إلى مخرج واحد. والمطر الساقط على رمل جاف يتسرب، وعلى طريق يجري."
+    },
+    {
+     "en": "The tub picture is accurate for the budget: $P=ET+R+\\Delta S$ for a period (rain = evapotranspiration + runoff + change in storage). It stops being accurate because rain is not steady and is uneven over space: a gauge measures only one point, and the storm intensity changes with duration. So hydrology uses averages of rain over an area, curves that link intensity, duration and frequency, and models of how fast the ground can absorb water.",
+     "ar": "صورة الحوض دقيقة بالنسبة للميزان: $P=ET+R+\\Delta S$ لفترة معينة (المطر = التبخر والنتح + الجريان + تغير التخزين). وتتوقف عن الدقة لأن المطر ليس منتظما ولا متساويا على المساحة: فالمقياس يقيس نقطة واحدة وشدة العاصفة تتغير مع المدة. لذلك تستخدم الهيدرولوجيا متوسطات للمطر على المساحة ومنحنيات تربط الشدة والمدة والتكرار ونماذج لمعدل امتصاص الأرض للماء."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Water cycle processes: precipitation, interception (water held on leaves), evaporation (from water and soil), transpiration (from plants; evaporation and transpiration are together evapotranspiration, ET), infiltration (into soil), percolation, groundwater flow and runoff. In arid regions evaporation is high and rain events are rare and intense, which leads to flash floods. Rainfall is measured by gauges (depth in mm); one gauge represents one point, so the average over an area comes from: arithmetic mean (for even gauge spacing), Thiessen polygons (weights by the area nearer to each gauge: $\\bar P=\\frac{\\sum A_iP_i}{\\sum A_i}$) or isohyetal maps (contours of equal rain).",
+     "ar": "عمليات دورة الماء: الهطول والاعتراض (الماء المحتبس على الأوراق) والتبخر (من الماء والتربة) والنتح (من النباتات، ومعا يسميان التبخر والنتح ET) والتسرب (infiltration) إلى التربة والارتشاح العميق والجريان الجوفي والجريان السطحي. وفي المناطق الجافة يكون التبخر عاليا والأمطار نادرة وشديدة مما يسبب السيول. وتُقاس الأمطار بالمقاييس (عمق بالملم). والمقياس الواحد يمثل نقطة، فيأتي المتوسط على المساحة من: المتوسط الحسابي (لتباعد منتظم) أو مضلعات ثيسن (Thiessen) وهي أوزان بحسب المساحة الأقرب لكل مقياس $\\bar P=\\frac{\\sum A_iP_i}{\\sum A_i}$ أو خرائط خطوط تساوي المطر (isohyetal)."
+    },
+    {
+     "en": "IDF curves (intensity, duration, frequency): from long rain records, for a chosen return period $T$, intensity $i$ (mm/h) falls as the duration $t$ grows (short storms are more intense), and rises with $T$. A curve is often written as an equation such as $i=\\frac{a}{t+b}$ with constants given for your region (never use remembered values; use those in the question or the local design manual). Depth is $P=i\\,t$. Infiltration: capacity $f$ falls with time as the soil wets. Horton: $f=f_c+(f_0-f_c)e^{-kt}$ and the cumulative infiltration $F=f_ct+\\frac{f_0-f_c}{k}\\left(1-e^{-kt}\\right)$, with $f_0$, $f_c$, $k$ given. Runoff starts when rain intensity exceeds capacity. The simple $\\Phi$-index is the constant rate such that rain above it equals the direct runoff depth: $\\sum(P_j-\\Phi)\\Delta t=\\text{runoff depth}$ over the periods where $P_j>\\Phi$.",
+     "ar": "منحنيات IDF (الشدة والمدة والتكرار): من سجلات المطر الطويلة ولفترة عودة (return period) $T$ مختارة تنخفض الشدة $i$ (مم/ساعة) كلما زادت المدة $t$ (العواصف القصيرة أشد) وتزداد مع $T$. وتُكتب المنحنيات غالبا كمعادلة مثل $i=\\frac{a}{t+b}$ بثوابت تُعطى لمنطقتك (لا تستخدم قيما من الذاكرة بل المعطاة في السؤال أو في دليل التصميم المحلي). والعمق $P=i\\,t$. أما التسرب فسعته $f$ تنخفض مع الزمن كلما ابتلت التربة. معادلة هورتن (Horton): $f=f_c+(f_0-f_c)e^{-kt}$ والتسرب التراكمي $F=f_ct+\\frac{f_0-f_c}{k}\\left(1-e^{-kt}\\right)$ مع $f_0$ و$f_c$ و$k$ معطاة. ويبدأ الجريان عندما تتجاوز شدة المطر السعة. ومؤشر $\\Phi$ البسيط هو المعدل الثابت الذي يجعل المطر الزائد عليه يساوي عمق الجريان المباشر: $\\sum(P_j-\\Phi)\\Delta t=\\text{عمق الجريان}$ على الفترات التي فيها $P_j>\\Phi$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can average rain over a catchment, read an intensity for a design storm, and say how much of a storm soaks in and how much runs off.",
+     "ar": "تستطيع حساب متوسط المطر على حوض تصريف، وقراءة شدة العاصفة التصميمية، وتحديد ما يتسرب منها وما يجري."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A catchment of $100\\,\\text{km}^2$ has three gauges whose Thiessen areas and rain depths for a storm are: A $40\\,\\text{km}^2$ with $80\\,\\text{mm}$, B $30\\,\\text{km}^2$ with $100\\,\\text{mm}$, C $30\\,\\text{km}^2$ with $120\\,\\text{mm}$. Find the average depth and the rain volume.",
+      "ar": "حوض تصريف مساحته $100\\,\\text{km}^2$ فيه ثلاثة مقاييس ومساحات ثيسن وأعماق المطر لعاصفة هي: A مساحته $40\\,\\text{km}^2$ بمطر $80\\,\\text{mm}$ وB مساحته $30\\,\\text{km}^2$ بمطر $100\\,\\text{mm}$ وC مساحته $30\\,\\text{km}^2$ بمطر $120\\,\\text{mm}$. أوجد متوسط العمق وحجم المطر."
+     },
+     "steps": [
+      {
+       "en": "Check the areas: $40+30+30=100\\,\\text{km}^2$.",
+       "ar": "تحقق من المساحات: $40+30+30=100\\,\\text{km}^2$."
+      },
+      {
+       "en": "Weighted sum: $40(80)+30(100)+30(120)=3200+3000+3600=9800$.",
+       "ar": "المجموع الموزون: $40(80)+30(100)+30(120)=3200+3000+3600=9800$."
+      },
+      {
+       "en": "$\\bar P=\\frac{9800}{100}=98\\,\\text{mm}$ (the plain average of the three is $100\\,\\text{mm}$, so weights matter).",
+       "ar": "$\\bar P=\\frac{9800}{100}=98\\,\\text{mm}$ (المتوسط البسيط للثلاثة $100\\,\\text{mm}$ فللأوزان أثر)."
+      },
+      {
+       "en": "Volume: $0.098\\,\\text{m}\\times100\\times10^6\\,\\text{m}^2=9.8\\times10^6\\,\\text{m}^3$.",
+       "ar": "الحجم: $0.098\\,\\text{m}\\times100\\times10^6\\,\\text{m}^2=9.8\\times10^6\\,\\text{m}^3$."
+      }
+     ],
+     "ans": {
+      "en": "$\\bar P=98\\,\\text{mm}$ and the volume is $9.8$ million $\\text{m}^3$.",
+      "ar": "$\\bar P=98\\,\\text{mm}$ والحجم $9.8$ مليون $\\text{m}^3$."
+     }
+    },
+    {
+     "q": {
+      "en": "Horton parameters are $f_0=60\\,\\text{mm/h}$, $f_c=10\\,\\text{mm/h}$, $k=2\\,\\text{h}^{-1}$ (given). Find $f$ and $F$ at $t=1\\,\\text{h}$, and the time when a steady rain of $20\\,\\text{mm/h}$ begins to produce runoff.",
+      "ar": "ثوابت هورتن $f_0=60\\,\\text{mm/h}$ و$f_c=10\\,\\text{mm/h}$ و$k=2\\,\\text{h}^{-1}$ (معطاة). أوجد $f$ و$F$ عند $t=1\\,\\text{h}$ والزمن الذي يبدأ عنده مطر ثابت $20\\,\\text{mm/h}$ بإنتاج جريان."
+     },
+     "steps": [
+      {
+       "en": "$e^{-kt}=e^{-2}=0.1353$, so $f=10+50(0.1353)=16.77\\,\\text{mm/h}$.",
+       "ar": "$e^{-kt}=e^{-2}=0.1353$ فتكون $f=10+50(0.1353)=16.77\\,\\text{mm/h}$."
+      },
+      {
+       "en": "$F=10(1)+\\frac{50}{2}(1-0.1353)=10+25(0.8647)=31.6\\,\\text{mm}$.",
+       "ar": "أي: $F=10(1)+\\frac{50}{2}(1-0.1353)=10+25(0.8647)=31.6\\,\\text{mm}$."
+      },
+      {
+       "en": "Runoff starts when capacity falls to the rain rate: $10+50e^{-2t}=20$, so $e^{-2t}=0.2$.",
+       "ar": "يبدأ الجريان عندما تهبط السعة إلى معدل المطر: $10+50e^{-2t}=20$ فيكون $e^{-2t}=0.2$."
+      },
+      {
+       "en": "$t=\\frac{\\ln5}{2}=\\frac{1.609}{2}=0.805\\,\\text{h}$, about 48 minutes (a simplified idea; before that time all the rain soaks in).",
+       "ar": "$t=\\frac{\\ln5}{2}=\\frac{1.609}{2}=0.805\\,\\text{h}$ أي نحو 48 دقيقة (فكرة مبسطة؛ وقبل هذا الزمن يتسرب كل المطر)."
+      }
+     ],
+     "ans": {
+      "en": "$f=16.8\\,\\text{mm/h}$ and $F=31.6\\,\\text{mm}$ at one hour; runoff begins at about $0.8\\,\\text{h}$.",
+      "ar": "$f=16.8\\,\\text{mm/h}$ و$F=31.6\\,\\text{mm}$ بعد ساعة، ويبدأ الجريان عند نحو $0.8\\,\\text{h}$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Taking the plain average of the gauges when the gauges represent very different areas.",
+      "ar": "أخذ المتوسط البسيط للمقاييس عندما تمثل مساحات مختلفة جدا."
+     },
+     "cause": {
+      "en": "Forgetting that a gauge is a point, not an area.",
+      "ar": "نسيان أن المقياس نقطة وليس مساحة."
+     },
+     "right": {
+      "en": "Use weights (Thiessen) or isohyets whenever the gauges are unevenly placed or the rain varies.",
+      "ar": "استخدم الأوزان (ثيسن) أو خطوط تساوي المطر كلما كانت المقاييس موزعة بغير انتظام أو المطر متفاوتا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Reading the IDF curve with the wrong duration, for example any duration instead of the time of concentration.",
+      "ar": "قراءة منحنى IDF بمدة خاطئة، كأي مدة بدل زمن التركز."
+     },
+     "cause": {
+      "en": "Not knowing which duration the design uses.",
+      "ar": "عدم معرفة المدة التي يستخدمها التصميم."
+     },
+     "right": {
+      "en": "In the Rational method the duration equals the time of concentration $t_c$. Read $i$ at that duration and the required return period.",
+      "ar": "في الطريقة العقلانية تساوي المدة زمن التركز $t_c$. اقرأ $i$ عند تلك المدة وفترة العودة المطلوبة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Thinking infiltration capacity is constant, or that all rain above $f_c$ runs off.",
+      "ar": "الظن أن سعة التسرب ثابتة أو أن كل مطر فوق $f_c$ يجري."
+     },
+     "cause": {
+      "en": "Using the final steady rate for the whole storm.",
+      "ar": "استخدام المعدل النهائي الثابت على العاصفة كلها."
+     },
+     "right": {
+      "en": "Capacity starts high ($f_0$) and falls toward $f_c$. Runoff only occurs when rain intensity exceeds the current capacity.",
+      "ar": "تبدأ السعة عالية ($f_0$) وتنخفض نحو $f_c$. ولا يحدث الجريان إلا إذا تجاوزت شدة المطر السعة الحالية."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Runoff, the Rational method, hydrographs and flood frequency",
+    "ar": "الجريان السطحي والطريقة العقلانية والهيدروجراف وتكرار الفيضانات"
+   },
+   "idea": [
+    {
+     "en": "Think of a roof in a rain storm and the pipe at the bottom of the roof. Rain falls everywhere on the roof, but the water from the far corner needs time to reach the pipe. At first, only water from the area near the pipe arrives; after a while, water from the whole roof arrives together, and the flow is largest. If the rain stops before the far corner has arrived, the flow never reaches its maximum. The time the water needs from the farthest point is called the time of concentration.",
+     "ar": "تخيل سطحا يهطل عليه المطر وأنبوبا عند أسفله. يسقط المطر في كل مكان لكن ماء الزاوية البعيدة يحتاج وقتا ليصل الأنبوب. في البداية يصل الماء من المنطقة القريبة فقط، وبعد حين يصل ماء السطح كله معا فيكون التصريف أكبر ما يمكن. وإذا توقف المطر قبل وصول الزاوية البعيدة فلن يبلغ التصريف حده الأقصى. ويسمى الزمن الذي يحتاجه الماء من أبعد نقطة زمن التركز (time of concentration)."
+    },
+    {
+     "en": "This is the idea behind the Rational method for the peak flow of small catchments, and behind the hydrograph, the graph of flow against time at the outlet. The roof picture is accurate for timing; it stops being accurate because real land stores some water and soaks some in, which the runoff coefficient $C$ takes into account in one number. Floods are described by frequency: a '100-year flood' is a flood with a 1 percent chance in any year, not a flood that comes exactly once a century.",
+     "ar": "هذه هي فكرة الطريقة العقلانية (Rational method) لذروة التصريف في الأحواض الصغيرة وفكرة الهيدروجراف (hydrograph) وهو منحنى التصريف مقابل الزمن عند المخرج. وصورة السطح دقيقة بالنسبة للتوقيت، وتتوقف عن الدقة لأن الأرض الحقيقية تخزن بعض الماء وتتسرب بعضه، وهذا ما يأخذه معامل الجريان $C$ في رقم واحد. وتوصف الفيضانات بالتكرار: فيضان 100 سنة هو فيضان باحتمال 1 بالمئة في أي سنة وليس فيضانا يأتي مرة كل قرن بالضبط."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Rational method: $Q_p=\\frac{C\\,i\\,A}{360}$ with $Q_p$ in $\\text{m}^3/\\text{s}$, $i$ in mm/h, $A$ in hectares (equivalently $Q_p=0.278\\,C\\,i\\,A$ with $A$ in $\\text{km}^2$). Steps: find $t_c$, read $i$ for duration $t_c$ and the design return period from the IDF curve, get $C$ (given or from a table: higher for pavement, lower for lawns and soil; check your table), and multiply. For mixed surfaces use the area-weighted $C=\\frac{\\sum C_jA_j}{\\sum A_j}$. The method is for small catchments (check your notes for the size limit) and assumes uniform rain over the area, with duration equal to $t_c$.",
+     "ar": "الطريقة العقلانية: $Q_p=\\frac{C\\,i\\,A}{360}$ مع $Q_p$ بـ $\\text{m}^3/\\text{s}$ و$i$ بـ mm/h و$A$ بالهكتار (ويكافئها $Q_p=0.278\\,C\\,i\\,A$ مع $A$ بـ $\\text{km}^2$). الخطوات: أوجد $t_c$ واقرأ $i$ لمدة $t_c$ وفترة العودة التصميمية من منحنى IDF وخذ $C$ (معطاة أو من جدول: أكبر للأرصفة وأقل للعشب والتربة فراجع جدولك) ثم اضرب. وللأسطح المختلطة استخدم $C$ الموزونة بالمساحة $C=\\frac{\\sum C_jA_j}{\\sum A_j}$. والطريقة للأحواض الصغيرة (راجع ملاحظاتك لحد المساحة) وتفترض مطرا منتظما على المساحة ومدته تساوي $t_c$."
+    },
+    {
+     "en": "Hydrograph: the flow at an outlet against time, with a rising limb, a peak, and a falling (recession) limb. Total flow = baseflow (from groundwater) + direct runoff. The unit hydrograph (UH) is the direct runoff hydrograph from one unit depth (for example 10 mm) of excess rain falling uniformly over the catchment in a stated duration. Assumptions: linearity (twice the excess rain gives twice the ordinates) and superposition (responses of successive blocks of rain add, each shifted by its start time). The area under the UH equals catchment area times unit depth, which checks the numbers. Flood frequency: annual exceedance probability $p=\\frac{1}{T}$ for return period $T$; the chance of at least one flood of that size in $n$ years is $1-(1-\\frac{1}{T})^n$. From a record of $N$ annual maxima ranked $m=1$ for the largest, an estimate is $T=\\frac{N+1}{m}$ (Weibull); the points are plotted on probability paper and a distribution is fitted to extend to the design $T$ (the choice of $T$ comes from the design code for the structure, so check it).",
+     "ar": "الهيدروجراف: التصريف عند المخرج مقابل الزمن وفيه فرع صاعد وذروة وفرع هابط (انحسار). والتصريف الكلي = التصريف القاعدي (baseflow من المياه الجوفية) + الجريان المباشر. والهيدروجراف الوحدة (unit hydrograph, UH) هو هيدروجراف الجريان المباشر الناتج عن عمق وحدة (مثلا 10 مم) من المطر الفعال ينزل بانتظام على الحوض في مدة معلومة. والافتراضات: الخطية (ضعف المطر الفعال يعطي ضعف الإحداثيات) والتراكب (تُجمع استجابات كتل المطر المتتالية كل منها مزاحة بزمن بدايتها). ومساحة ما تحت UH تساوي مساحة الحوض مضروبة في عمق الوحدة وهذا يفحص الأرقام. تكرار الفيضانات: احتمال التجاوز السنوي $p=\\frac{1}{T}$ لفترة العودة $T$، واحتمال حدوث فيضان بهذا الحجم مرة واحدة على الأقل خلال $n$ سنة هو $1-(1-\\frac{1}{T})^n$. ومن سجل فيه $N$ قيمة قصوى سنوية مرتبة بحيث $m=1$ للأكبر يكون التقدير $T=\\frac{N+1}{m}$ (ويبول) وتُرسم النقاط على ورق احتمالي ويُلائَم توزيع لتمديدها إلى $T$ التصميمي (واختيار $T$ يأتي من كود تصميم المنشأ فراجعه)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can size a storm drain from the design storm, build a flood hydrograph from rain with a unit hydrograph, and speak correctly about flood risk.",
+     "ar": "تستطيع تحديد حجم مصرف أمطار من العاصفة التصميمية، وبناء هيدروجراف فيضان من المطر بالهيدروجراف الوحدة، والحديث الصحيح عن مخاطر الفيضان."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A $25\\,\\text{ha}$ catchment has $5\\,\\text{ha}$ of pavement ($C=0.9$) and $20\\,\\text{ha}$ of lawn ($C=0.3$) (both given). The time of concentration is $18\\,\\text{min}$ and the local IDF curve (given) is $i=\\frac{2000}{t+12}$ mm/h with $t$ in minutes. Find the peak flow.",
+      "ar": "حوض تصريف مساحته $25\\,\\text{ha}$ فيه $5\\,\\text{ha}$ أرصفة ($C=0.9$) و$20\\,\\text{ha}$ عشب ($C=0.3$) (كلاهما معطى). زمن التركز $18\\,\\text{min}$ ومنحنى IDF المحلي (معطى) هو $i=\\frac{2000}{t+12}$ mm/h مع $t$ بالدقائق. أوجد ذروة التصريف."
+     },
+     "steps": [
+      {
+       "en": "Composite coefficient: $C=\\frac{0.9(5)+0.3(20)}{25}=\\frac{4.5+6.0}{25}=0.42$.",
+       "ar": "المعامل المركب: $C=\\frac{0.9(5)+0.3(20)}{25}=\\frac{4.5+6.0}{25}=0.42$."
+      },
+      {
+       "en": "Intensity for $t=t_c=18$: $i=\\frac{2000}{18+12}=66.7\\,\\text{mm/h}$.",
+       "ar": "الشدة عند $t=t_c=18$: $i=\\frac{2000}{18+12}=66.7\\,\\text{mm/h}$."
+      },
+      {
+       "en": "$Q_p=\\frac{0.42(66.7)(25)}{360}=\\frac{700}{360}=1.944\\,\\text{m}^3/\\text{s}$.",
+       "ar": "الحساب: $Q_p=\\frac{0.42(66.7)(25)}{360}=\\frac{700}{360}=1.944\\,\\text{m}^3/\\text{s}$."
+      },
+      {
+       "en": "Sensitivity: if all the area were pavement, $Q_p=\\frac{0.9(66.7)(25)}{360}=4.17\\,\\text{m}^3/\\text{s}$, more than twice as much.",
+       "ar": "حساسية: لو كانت المساحة كلها أرصفة لكانت $Q_p=\\frac{0.9(66.7)(25)}{360}=4.17\\,\\text{m}^3/\\text{s}$ أي أكثر من الضعف."
+      }
+     ],
+     "ans": {
+      "en": "$C=0.42$, $i=66.7\\,\\text{mm/h}$, $Q_p\\approx1.94\\,\\text{m}^3/\\text{s}$.",
+      "ar": "$C=0.42$ و$i=66.7\\,\\text{mm/h}$ و$Q_p\\approx1.94\\,\\text{m}^3/\\text{s}$."
+     }
+    },
+    {
+     "q": {
+      "en": "A 1-hour unit hydrograph (for $10\\,\\text{mm}$ excess rain) has ordinates $0,\\,3,\\,9,\\,6,\\,3,\\,1,\\,0\\,\\text{m}^3/\\text{s}$ at $t=0,\\dots,6\\,\\text{h}$. Excess rain is $20\\,\\text{mm}$ in the first hour and $10\\,\\text{mm}$ in the second. Find the direct runoff hydrograph, its peak, and the catchment area.",
+      "ar": "الهيدروجراف الوحدة لساعة واحدة (لمطر فعال $10\\,\\text{mm}$) إحداثياته $0,\\,3,\\,9,\\,6,\\,3,\\,1,\\,0\\,\\text{m}^3/\\text{s}$ عند $t=0,\\dots,6\\,\\text{h}$. المطر الفعال $20\\,\\text{mm}$ في الساعة الأولى و$10\\,\\text{mm}$ في الثانية. أوجد هيدروجراف الجريان المباشر وذروته ومساحة الحوض."
+     },
+     "steps": [
+      {
+       "en": "Scale: the first hour has 2 units, so multiply the UH by 2: $0,6,18,12,6,2,0$. The second hour has 1 unit, so the UH is unchanged but shifted by 1 hour: $0,0,3,9,6,3,1,0$.",
+       "ar": "التحجيم: الساعة الأولى فيها وحدتان فاضرب UH في 2: $0,6,18,12,6,2,0$. والساعة الثانية فيها وحدة واحدة فيبقى UH كما هو لكن مزاحا ساعة: $0,0,3,9,6,3,1,0$."
+      },
+      {
+       "en": "Add hour by hour: $t=0$: 0; $t=1$: 6; $t=2$: $18+3=21$; $t=3$: $12+9=21$; $t=4$: $6+6=12$; $t=5$: $2+3=5$; $t=6$: $0+1=1$; $t=7$: 0.",
+       "ar": "اجمع ساعة بساعة: $t=0$: صفر؛ $t=1$: 6؛ $t=2$: $18+3=21$؛ $t=3$: $12+9=21$؛ $t=4$: $6+6=12$؛ $t=5$: $2+3=5$؛ $t=6$: $0+1=1$؛ $t=7$: صفر."
+      },
+      {
+       "en": "Peak: $21\\,\\text{m}^3/\\text{s}$ (at 2 to 3 hours). Check the volume: ordinates sum $66$, so $66(3600)=237600\\,\\text{m}^3$.",
+       "ar": "الذروة: $21\\,\\text{m}^3/\\text{s}$ (عند الساعة 2 إلى 3). تحقق من الحجم: مجموع الإحداثيات $66$ فالحجم $66(3600)=237600\\,\\text{m}^3$."
+      },
+      {
+       "en": "Area from the UH: sum $=22$, so volume $=22(3600)=79200\\,\\text{m}^3$ equals $A\\times0.01\\,\\text{m}$, giving $A=7.92\\times10^6\\,\\text{m}^2=7.92\\,\\text{km}^2$. Check: $30\\,\\text{mm}\\times7.92\\,\\text{km}^2=237600\\,\\text{m}^3$.",
+       "ar": "المساحة من UH: المجموع $=22$ فالحجم $=22(3600)=79200\\,\\text{m}^3$ ويساوي $A\\times0.01\\,\\text{m}$ فتكون $A=7.92\\times10^6\\,\\text{m}^2=7.92\\,\\text{km}^2$. تحقق: $30\\,\\text{mm}\\times7.92\\,\\text{km}^2=237600\\,\\text{m}^3$."
+      }
+     ],
+     "ans": {
+      "en": "Hydrograph $0,6,21,21,12,5,1,0$; peak $21\\,\\text{m}^3/\\text{s}$; catchment area $7.92\\,\\text{km}^2$.",
+      "ar": "الهيدروجراف $0,6,21,21,12,5,1,0$ والذروة $21\\,\\text{m}^3/\\text{s}$ ومساحة الحوض $7.92\\,\\text{km}^2$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Putting the area in $\\text{km}^2$ or $\\text{m}^2$ into $Q=\\frac{CiA}{360}$.",
+      "ar": "وضع المساحة بالكيلومتر المربع أو المتر المربع في $Q=\\frac{CiA}{360}$."
+     },
+     "cause": {
+      "en": "Not matching units to the formula.",
+      "ar": "عدم مطابقة الوحدات للصيغة."
+     },
+     "right": {
+      "en": "With $i$ in mm/h and $A$ in hectares divide by 360. With $A$ in $\\text{km}^2$ use $0.278\\,C\\,i\\,A$.",
+      "ar": "مع $i$ بـ mm/h و$A$ بالهكتار اقسم على 360. ومع $A$ بـ $\\text{km}^2$ استخدم $0.278\\,C\\,i\\,A$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "In the unit hydrograph addition, adding the responses without shifting each by its start hour, or forgetting to multiply by the rain depth.",
+      "ar": "في جمع الهيدروجراف الوحدة جمع الاستجابات دون إزاحة كل منها بساعة بدايتها أو نسيان الضرب في عمق المطر."
+     },
+     "cause": {
+      "en": "Not seeing that each block of rain starts its own hydrograph later.",
+      "ar": "عدم رؤية أن كل كتلة مطر تبدأ هيدروجرافها الخاص لاحقا."
+     },
+     "right": {
+      "en": "Scale each block by (excess depth)/(unit depth), shift by its start time, then add column by column. Check the total volume.",
+      "ar": "حجّم كل كتلة بنسبة (العمق الفعال)/(عمق الوحدة) وأزحها بزمن بدايتها ثم اجمع عمودا عمودا. وافحص الحجم الكلي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Saying that a 100-year flood happens once every 100 years, or that after one it cannot happen again for 100 years.",
+      "ar": "القول إن فيضان 100 سنة يحدث مرة كل 100 سنة أو إنه لا يتكرر بعد حدوثه قبل مرور 100 سنة."
+     },
+     "cause": {
+      "en": "Reading return period as a timetable.",
+      "ar": "فهم فترة العودة على أنها جدول زمني."
+     },
+     "right": {
+      "en": "It means a $1\\%$ chance each year, independent of last year. Over 25 years the chance of at least one is $1-0.99^{25}=22\\%$.",
+      "ar": "تعني احتمال $1\\%$ كل سنة بصرف النظر عن العام الماضي. وعلى مدى 25 سنة يكون احتمال حدوث واحد على الأقل $1-0.99^{25}=22\\%$."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "A pipe of diameter $0.2\\,\\text{m}$ carries $0.03\\,\\text{m}^3/\\text{s}$ and then narrows to $0.1\\,\\text{m}$ diameter. Find the velocity in each part.",
+    "ar": "أنبوب قطره $0.2\\,\\text{m}$ يحمل $0.03\\,\\text{m}^3/\\text{s}$ ثم يضيق إلى قطر $0.1\\,\\text{m}$. أوجد السرعة في كل جزء."
+   },
+   "ans": {
+    "en": "$V_1=0.955\\,\\text{m/s}$ and $V_2=3.82\\,\\text{m/s}$.",
+    "ar": "$V_1=0.955\\,\\text{m/s}$ و$V_2=3.82\\,\\text{m/s}$."
+   },
+   "sol": [
+    {
+     "en": "$A_1=\\frac{\\pi(0.2)^2}{4}=0.03142\\,\\text{m}^2$ and $A_2=\\frac{\\pi(0.1)^2}{4}=0.007854\\,\\text{m}^2$.",
+     "ar": "$A_1=\\frac{\\pi(0.2)^2}{4}=0.03142\\,\\text{m}^2$ و$A_2=\\frac{\\pi(0.1)^2}{4}=0.007854\\,\\text{m}^2$."
+    },
+    {
+     "en": "$V_1=\\frac{0.03}{0.03142}=0.955$ and $V_2=\\frac{0.03}{0.007854}=3.82\\,\\text{m/s}$. Halving the diameter makes the speed four times larger.",
+     "ar": "$V_1=\\frac{0.03}{0.03142}=0.955$ و$V_2=\\frac{0.03}{0.007854}=3.82\\,\\text{m/s}$. وتنصيف القطر يجعل السرعة أربعة أضعاف."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "Water ($\\nu=1.0\\times10^{-6}\\,\\text{m}^2/\\text{s}$) flows at $0.05\\,\\text{m/s}$ in a $0.02\\,\\text{m}$ tube. Find $Re$, the type of flow, $f$, and the friction loss in $10\\,\\text{m}$.",
+    "ar": "ماء ($\\nu=1.0\\times10^{-6}\\,\\text{m}^2/\\text{s}$) يجري بسرعة $0.05\\,\\text{m/s}$ في أنبوب قطره $0.02\\,\\text{m}$. أوجد $Re$ ونوع الجريان و$f$ وفقد الاحتكاك في $10\\,\\text{m}$."
+   },
+   "ans": {
+    "en": "$Re=1000$ (laminar), $f=0.064$, $h_f\\approx0.0041\\,\\text{m}$.",
+    "ar": "$Re=1000$ (صفحي) و$f=0.064$ و$h_f\\approx0.0041\\,\\text{m}$."
+   },
+   "sol": [
+    {
+     "en": "$Re=\\frac{0.05(0.02)}{10^{-6}}=1000<2300$, so laminar.",
+     "ar": "$Re=\\frac{0.05(0.02)}{10^{-6}}=1000<2300$ فالجريان صفحي."
+    },
+    {
+     "en": "$f=\\frac{64}{Re}=0.064$.",
+     "ar": "فيكون: $f=\\frac{64}{Re}=0.064$."
+    },
+    {
+     "en": "$h_f=0.064\\times\\frac{10}{0.02}\\times\\frac{0.05^2}{19.62}=0.064(500)(0.0001274)=0.0041\\,\\text{m}$.",
+     "ar": "ومنه: $h_f=0.064\\times\\frac{10}{0.02}\\times\\frac{0.05^2}{19.62}=0.064(500)(0.0001274)=0.0041\\,\\text{m}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "Water flows at $2\\,\\text{m/s}$ through a sharp entrance with $K=0.5$ (given). Find the minor loss.",
+    "ar": "ماء يجري بسرعة $2\\,\\text{m/s}$ عبر مدخل حاد بـ $K=0.5$ (معطاة). أوجد الفقد الموضعي."
+   },
+   "ans": {
+    "en": "$h_m\\approx0.102\\,\\text{m}$.",
+    "ar": "الجواب: $h_m\\approx0.102\\,\\text{m}$."
+   },
+   "sol": [
+    {
+     "en": "Use $h_m=K\\frac{V^2}{2g}$.",
+     "ar": "استخدم $h_m=K\\frac{V^2}{2g}$."
+    },
+    {
+     "en": "$h_m=0.5\\times\\frac{4}{19.62}=0.102\\,\\text{m}$.",
+     "ar": "الحساب: $h_m=0.5\\times\\frac{4}{19.62}=0.102\\,\\text{m}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 5,
+   "q": {
+    "en": "A pump delivers $0.02\\,\\text{m}^3/\\text{s}$ against a total head of $25\\,\\text{m}$. Its efficiency is $65\\%$. Find the water power and the motor power.",
+    "ar": "مضخة تعطي $0.02\\,\\text{m}^3/\\text{s}$ ضد شحنة كلية $25\\,\\text{m}$ وكفاءتها $65\\%$. أوجد قدرة الماء وقدرة المحرك."
+   },
+   "ans": {
+    "en": "Water power $4.9\\,\\text{kW}$; motor power $7.55\\,\\text{kW}$.",
+    "ar": "قدرة الماء $4.9\\,\\text{kW}$ وقدرة المحرك $7.55\\,\\text{kW}$."
+   },
+   "sol": [
+    {
+     "en": "Water power: $\\gamma QH=9.81(0.02)(25)=4.905\\,\\text{kW}$.",
+     "ar": "قدرة الماء: $\\gamma QH=9.81(0.02)(25)=4.905\\,\\text{kW}$."
+    },
+    {
+     "en": "Motor power: $\\frac{4.905}{0.65}=7.55\\,\\text{kW}$.",
+     "ar": "قدرة المحرك: $\\frac{4.905}{0.65}=7.55\\,\\text{kW}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 6,
+   "q": {
+    "en": "A rectangular channel of width $2\\,\\text{m}$ flows $0.8\\,\\text{m}$ deep with $S=0.0004$ and $n=0.014$ (given). Find $R$, $V$ and $Q$.",
+    "ar": "قناة مستطيلة عرضها $2\\,\\text{m}$ وعمق الماء $0.8\\,\\text{m}$ و$S=0.0004$ و$n=0.014$ (معطاة). أوجد $R$ و$V$ و$Q$."
+   },
+   "ans": {
+    "en": "$R=0.444\\,\\text{m}$, $V=0.83\\,\\text{m/s}$, $Q=1.33\\,\\text{m}^3/\\text{s}$.",
+    "ar": "$R=0.444\\,\\text{m}$ و$V=0.83\\,\\text{m/s}$ و$Q=1.33\\,\\text{m}^3/\\text{s}$."
+   },
+   "sol": [
+    {
+     "en": "$A=2(0.8)=1.6\\,\\text{m}^2$, $P=2+2(0.8)=3.6\\,\\text{m}$, $R=\\frac{1.6}{3.6}=0.444\\,\\text{m}$.",
+     "ar": "$A=2(0.8)=1.6\\,\\text{m}^2$ و$P=2+2(0.8)=3.6\\,\\text{m}$ و$R=\\frac{1.6}{3.6}=0.444\\,\\text{m}$."
+    },
+    {
+     "en": "$V=\\frac{1}{0.014}(0.444)^{2/3}\\sqrt{0.0004}=\\frac{1}{0.014}(0.582)(0.02)=0.832\\,\\text{m/s}$.",
+     "ar": "ينتج: $V=\\frac{1}{0.014}(0.444)^{2/3}\\sqrt{0.0004}=\\frac{1}{0.014}(0.582)(0.02)=0.832\\,\\text{m/s}$."
+    },
+    {
+     "en": "$Q=1.6(0.832)=1.33\\,\\text{m}^3/\\text{s}$.",
+     "ar": "أي: $Q=1.6(0.832)=1.33\\,\\text{m}^3/\\text{s}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 9,
+   "q": {
+    "en": "A circular orifice of diameter $50\\,\\text{mm}$ discharges under a head of $2\\,\\text{m}$ with $C_d=0.6$ (given). Find $Q$ in litres per second.",
+    "ar": "فتحة دائرية قطرها $50\\,\\text{mm}$ تصرف تحت شحنة $2\\,\\text{m}$ و$C_d=0.6$ (معطاة). أوجد $Q$ باللتر في الثانية."
+   },
+   "ans": {
+    "en": "$Q\\approx7.38\\,\\text{L/s}$.",
+    "ar": "النتيجة: $Q\\approx7.38\\,\\text{L/s}$."
+   },
+   "sol": [
+    {
+     "en": "$a=\\frac{\\pi(0.05)^2}{4}=0.001963\\,\\text{m}^2$.",
+     "ar": "الحساب: $a=\\frac{\\pi(0.05)^2}{4}=0.001963\\,\\text{m}^2$."
+    },
+    {
+     "en": "$\\sqrt{2gh}=\\sqrt{2(9.81)(2)}=6.264\\,\\text{m/s}$.",
+     "ar": "فيكون: $\\sqrt{2gh}=\\sqrt{2(9.81)(2)}=6.264\\,\\text{m/s}$."
+    },
+    {
+     "en": "$Q=0.6(0.001963)(6.264)=0.00738\\,\\text{m}^3/\\text{s}=7.38\\,\\text{L/s}$.",
+     "ar": "ومنه: $Q=0.6(0.001963)(6.264)=0.00738\\,\\text{m}^3/\\text{s}=7.38\\,\\text{L/s}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "Two parallel pipes have the same length and friction factor, with diameters $0.2\\,\\text{m}$ and $0.1\\,\\text{m}$. They carry a total of $0.1\\,\\text{m}^3/\\text{s}$. Find the flow in each.",
+    "ar": "أنبوبان متوازيان لهما الطول ومعامل الاحتكاك نفسهما وقطراهما $0.2\\,\\text{m}$ و$0.1\\,\\text{m}$. يحملان معا $0.1\\,\\text{m}^3/\\text{s}$. أوجد التصريف في كل منهما."
+   },
+   "ans": {
+    "en": "$Q_1\\approx0.0850$ and $Q_2\\approx0.0150\\,\\text{m}^3/\\text{s}$.",
+    "ar": "$Q_1\\approx0.0850$ و$Q_2\\approx0.0150\\,\\text{m}^3/\\text{s}$."
+   },
+   "sol": [
+    {
+     "en": "Same $f$, $L$ and $h$ means $Q\\propto D^{5/2}$, so $\\frac{Q_1}{Q_2}=2^{2.5}=5.657$.",
+     "ar": "مع $f$ و$L$ و$h$ نفسها يكون $Q\\propto D^{5/2}$ فتكون $\\frac{Q_1}{Q_2}=2^{2.5}=5.657$."
+    },
+    {
+     "en": "$Q_1=0.1\\times\\frac{5.657}{6.657}=0.0850$ and $Q_2=0.1\\times\\frac{1}{6.657}=0.0150\\,\\text{m}^3/\\text{s}$.",
+     "ar": "$Q_1=0.1\\times\\frac{5.657}{6.657}=0.0850$ و$Q_2=0.1\\times\\frac{1}{6.657}=0.0150\\,\\text{m}^3/\\text{s}$."
+    },
+    {
+     "en": "Check: $0.0850+0.0150=0.1$. The pipe with half the diameter carries only 15 percent.",
+     "ar": "تحقق: $0.0850+0.0150=0.1$. والأنبوب نصف القطر يحمل 15 بالمئة فقط."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 4,
+   "q": {
+    "en": "A loop has three pipes with $h=rQ|Q|$: pipe 1 ($r=500$, $Q=+0.05$), pipe 2 ($r=800$, $Q=+0.03$), pipe 3 ($r=600$, $Q=-0.04$), flows in $\\text{m}^3/\\text{s}$, positive clockwise. Find the first correction $\\Delta Q$ and the new flows.",
+    "ar": "حلقة فيها ثلاثة أنابيب بـ $h=rQ|Q|$: الأنبوب 1 ($r=500$ و$Q=+0.05$) والأنبوب 2 ($r=800$ و$Q=+0.03$) والأنبوب 3 ($r=600$ و$Q=-0.04$) والتصاريف بـ $\\text{m}^3/\\text{s}$ والموجب مع عقارب الساعة. أوجد التصحيح الأول $\\Delta Q$ والتصاريف الجديدة."
+   },
+   "ans": {
+    "en": "$\\Delta Q=-0.0069\\,\\text{m}^3/\\text{s}$; new flows $0.0431$, $0.0231$ and $-0.0469$.",
+    "ar": "$\\Delta Q=-0.0069\\,\\text{m}^3/\\text{s}$ والتصاريف الجديدة $0.0431$ و$0.0231$ و$-0.0469$."
+   },
+   "sol": [
+    {
+     "en": "$\\sum rQ|Q|=500(0.0025)+800(0.0009)-600(0.0016)=1.25+0.72-0.96=1.01\\,\\text{m}$.",
+     "ar": "الحساب: $\\sum rQ|Q|=500(0.0025)+800(0.0009)-600(0.0016)=1.25+0.72-0.96=1.01\\,\\text{m}$."
+    },
+    {
+     "en": "$\\sum 2r|Q|=2(25+24+24)=146$.",
+     "ar": "ينتج: $\\sum 2r|Q|=2(25+24+24)=146$."
+    },
+    {
+     "en": "$\\Delta Q=-\\frac{1.01}{146}=-0.00692$.",
+     "ar": "أي: $\\Delta Q=-\\frac{1.01}{146}=-0.00692$."
+    },
+    {
+     "en": "Add to each pipe with its sign: $0.05-0.0069=0.0431$, $0.03-0.0069=0.0231$, $-0.04-0.0069=-0.0469$.",
+     "ar": "أضفه إلى كل أنبوب بإشارته: $0.05-0.0069=0.0431$ و$0.03-0.0069=0.0231$ و$-0.04-0.0069=-0.0469$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "A rectangular channel $3\\,\\text{m}$ wide carries $8\\,\\text{m}^3/\\text{s}$. Find the critical depth and the minimum specific energy, and the Froude number when the depth is $1.5\\,\\text{m}$.",
+    "ar": "قناة مستطيلة عرضها $3\\,\\text{m}$ تحمل $8\\,\\text{m}^3/\\text{s}$. أوجد العمق الحرج وأقل طاقة نوعية ورقم فرويد عندما يكون العمق $1.5\\,\\text{m}$."
+   },
+   "ans": {
+    "en": "$y_c=0.898\\,\\text{m}$, $E_c=1.347\\,\\text{m}$, $Fr=0.46$ (subcritical).",
+    "ar": "$y_c=0.898\\,\\text{m}$ و$E_c=1.347\\,\\text{m}$ و$Fr=0.46$ (تحت حرج)."
+   },
+   "sol": [
+    {
+     "en": "$q=\\frac{8}{3}=2.667\\,\\text{m}^2/\\text{s}$ and $y_c=\\left(\\frac{2.667^2}{9.81}\\right)^{1/3}=(0.725)^{1/3}=0.898\\,\\text{m}$.",
+     "ar": "$q=\\frac{8}{3}=2.667\\,\\text{m}^2/\\text{s}$ و$y_c=\\left(\\frac{2.667^2}{9.81}\\right)^{1/3}=(0.725)^{1/3}=0.898\\,\\text{m}$."
+    },
+    {
+     "en": "$E_c=1.5(0.898)=1.347\\,\\text{m}$.",
+     "ar": "الحساب: $E_c=1.5(0.898)=1.347\\,\\text{m}$."
+    },
+    {
+     "en": "At $y=1.5$: $V=\\frac{2.667}{1.5}=1.778\\,\\text{m/s}$ and $Fr=\\frac{1.778}{\\sqrt{9.81(1.5)}}=\\frac{1.778}{3.836}=0.46$, below 1, so subcritical (and $1.5>y_c$ agrees).",
+     "ar": "عند $y=1.5$: $V=\\frac{2.667}{1.5}=1.778\\,\\text{m/s}$ و$Fr=\\frac{1.778}{\\sqrt{9.81(1.5)}}=\\frac{1.778}{3.836}=0.46$ أقل من 1 فتحت حرج (ويتفق مع $1.5>y_c$)."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "Flow below a gate has $y_1=0.3\\,\\text{m}$ and $V_1=6\\,\\text{m/s}$ in a horizontal rectangular channel. Find the sequent depth and the energy loss in the jump.",
+    "ar": "جريان أسفل بوابة بعمق $y_1=0.3\\,\\text{m}$ وسرعة $V_1=6\\,\\text{m/s}$ في قناة مستطيلة أفقية. أوجد العمق المتتابع والطاقة المفقودة في القفزة."
+   },
+   "ans": {
+    "en": "$y_2\\approx1.34\\,\\text{m}$ and $\\Delta E\\approx0.70\\,\\text{m}$.",
+    "ar": "$y_2\\approx1.34\\,\\text{m}$ و$\\Delta E\\approx0.70\\,\\text{m}$."
+   },
+   "sol": [
+    {
+     "en": "$Fr_1=\\frac{6}{\\sqrt{9.81(0.3)}}=\\frac{6}{1.716}=3.50$, supercritical.",
+     "ar": "$Fr_1=\\frac{6}{\\sqrt{9.81(0.3)}}=\\frac{6}{1.716}=3.50$ فوق حرج."
+    },
+    {
+     "en": "$y_2=\\frac{0.3}{2}\\left(\\sqrt{1+8(3.50)^2}-1\\right)=0.15(\\sqrt{99}-1)=0.15(8.95)=1.34\\,\\text{m}$.",
+     "ar": "فيكون: $y_2=\\frac{0.3}{2}\\left(\\sqrt{1+8(3.50)^2}-1\\right)=0.15(\\sqrt{99}-1)=0.15(8.95)=1.34\\,\\text{m}$."
+    },
+    {
+     "en": "$\\Delta E=\\frac{(1.34-0.3)^3}{4(0.3)(1.34)}=\\frac{1.125}{1.608}=0.70\\,\\text{m}$.",
+     "ar": "ومنه: $\\Delta E=\\frac{(1.34-0.3)^3}{4(0.3)(1.34)}=\\frac{1.125}{1.608}=0.70\\,\\text{m}$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "The hourly rain depths of a storm are $10$, $25$, $35$ and $20\\,\\text{mm}$. The direct runoff depth is $35\\,\\text{mm}$. Find the $\\Phi$-index.",
+    "ar": "أعماق المطر الساعية لعاصفة هي $10$ و$25$ و$35$ و$20\\,\\text{mm}$ وعمق الجريان المباشر $35\\,\\text{mm}$. أوجد مؤشر $\\Phi$."
+   },
+   "ans": {
+    "en": "$\\Phi=15\\,\\text{mm/h}$.",
+    "ar": "معامل فاي: $\\Phi=15\\,\\text{mm/h}$."
+   },
+   "sol": [
+    {
+     "en": "Assume the first hour ($10$) is below $\\Phi$, so three hours produce runoff: $(25+35+20)-3\\Phi=35$.",
+     "ar": "افترض أن الساعة الأولى ($10$) أقل من $\\Phi$ فتنتج الجريان ثلاث ساعات: $(25+35+20)-3\\Phi=35$."
+    },
+    {
+     "en": "$80-3\\Phi=35$, so $\\Phi=15\\,\\text{mm/h}$.",
+     "ar": "$80-3\\Phi=35$ فيكون $\\Phi=15\\,\\text{mm/h}$."
+    },
+    {
+     "en": "Check: $10<15$ so the assumption holds, and $(25-15)+(35-15)+(20-15)=10+20+5=35$.",
+     "ar": "تحقق: $10<15$ فالافتراض صحيح و$(25-15)+(35-15)+(20-15)=10+20+5=35$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "A site has $2\\,\\text{ha}$ of roofs and paving ($C=0.9$) and $6\\,\\text{ha}$ of garden ($C=0.25$) (given). The design intensity is $80\\,\\text{mm/h}$. Find the Rational method peak flow.",
+    "ar": "موقع فيه $2\\,\\text{ha}$ أسطح وأرصفة ($C=0.9$) و$6\\,\\text{ha}$ حدائق ($C=0.25$) (معطاة). شدة التصميم $80\\,\\text{mm/h}$. أوجد ذروة التصريف بالطريقة العقلانية."
+   },
+   "ans": {
+    "en": "$C=0.4125$ and $Q_p\\approx0.733\\,\\text{m}^3/\\text{s}$.",
+    "ar": "$C=0.4125$ و$Q_p\\approx0.733\\,\\text{m}^3/\\text{s}$."
+   },
+   "sol": [
+    {
+     "en": "$C=\\frac{0.9(2)+0.25(6)}{8}=\\frac{1.8+1.5}{8}=0.4125$.",
+     "ar": "الحساب: $C=\\frac{0.9(2)+0.25(6)}{8}=\\frac{1.8+1.5}{8}=0.4125$."
+    },
+    {
+     "en": "$Q_p=\\frac{0.4125(80)(8)}{360}=\\frac{264}{360}=0.733\\,\\text{m}^3/\\text{s}$.",
+     "ar": "ينتج: $Q_p=\\frac{0.4125(80)(8)}{360}=\\frac{264}{360}=0.733\\,\\text{m}^3/\\text{s}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 0,
+   "q": {
+    "en": "A horizontal pipe narrows from $0.2\\,\\text{m}$ to $0.1\\,\\text{m}$ (a venturi meter). The pressure drop between the two sections is $30\\,\\text{kPa}$. Neglect losses and find the discharge.",
+    "ar": "أنبوب أفقي يضيق من $0.2\\,\\text{m}$ إلى $0.1\\,\\text{m}$ (مقياس فنتوري). هبوط الضغط بين المقطعين $30\\,\\text{kPa}$. أهمل الفواقد وأوجد التصريف."
+   },
+   "ans": {
+    "en": "$V_2=8.0\\,\\text{m/s}$ and $Q\\approx0.0628\\,\\text{m}^3/\\text{s}$.",
+    "ar": "$V_2=8.0\\,\\text{m/s}$ و$Q\\approx0.0628\\,\\text{m}^3/\\text{s}$."
+   },
+   "sol": [
+    {
+     "en": "Continuity: $A_1V_1=A_2V_2$ and $\\frac{A_1}{A_2}=4$, so $V_1=\\frac{V_2}{4}$.",
+     "ar": "الاستمرارية: $A_1V_1=A_2V_2$ و$\\frac{A_1}{A_2}=4$ فتكون $V_1=\\frac{V_2}{4}$."
+    },
+    {
+     "en": "Energy: $\\frac{p_1-p_2}{\\rho}=\\frac{V_2^2-V_1^2}{2}$, so $30=\\frac{V_2^2}{2}\\left(1-\\frac{1}{16}\\right)$ in $\\text{m}^2/\\text{s}^2$ after dividing by 1000, giving $V_2^2=64$.",
+     "ar": "الطاقة: $\\frac{p_1-p_2}{\\rho}=\\frac{V_2^2-V_1^2}{2}$ فيكون $30=\\frac{V_2^2}{2}\\left(1-\\frac{1}{16}\\right)$ بوحدة $\\text{m}^2/\\text{s}^2$ بعد القسمة على 1000 ومنه $V_2^2=64$."
+    },
+    {
+     "en": "$V_2=8\\,\\text{m/s}$, $V_1=2\\,\\text{m/s}$.",
+     "ar": "$V_2=8\\,\\text{m/s}$ و$V_1=2\\,\\text{m/s}$."
+    },
+    {
+     "en": "$Q=A_2V_2=0.007854(8)=0.0628\\,\\text{m}^3/\\text{s}$.",
+     "ar": "أي: $Q=A_2V_2=0.007854(8)=0.0628\\,\\text{m}^3/\\text{s}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 2,
+   "q": {
+    "en": "A pump lifts $0.08\\,\\text{m}^3/\\text{s}$ by $25\\,\\text{m}$ through a pipe $1000\\,\\text{m}$ long, $0.25\\,\\text{m}$ in diameter, $f=0.022$, with $\\sum K=5$ (all given). The efficiency is $72\\%$. Find the pump head and the motor power.",
+    "ar": "مضخة ترفع $0.08\\,\\text{m}^3/\\text{s}$ ارتفاع $25\\,\\text{m}$ عبر أنبوب طوله $1000\\,\\text{m}$ وقطره $0.25\\,\\text{m}$ و$f=0.022$ و$\\sum K=5$ (كلها معطاة). الكفاءة $72\\%$. أوجد شحنة المضخة وقدرة المحرك."
+   },
+   "ans": {
+    "en": "$H_p\\approx37.6\\,\\text{m}$ and $P\\approx41\\,\\text{kW}$.",
+    "ar": "$H_p\\approx37.6\\,\\text{m}$ و$P\\approx41\\,\\text{kW}$."
+   },
+   "sol": [
+    {
+     "en": "$V=\\frac{0.08}{\\pi(0.25)^2/4}=1.630\\,\\text{m/s}$ and $\\frac{V^2}{2g}=0.1354\\,\\text{m}$.",
+     "ar": "$V=\\frac{0.08}{\\pi(0.25)^2/4}=1.630\\,\\text{m/s}$ و$\\frac{V^2}{2g}=0.1354\\,\\text{m}$."
+    },
+    {
+     "en": "Losses: $\\left(0.022\\times\\frac{1000}{0.25}+5\\right)(0.1354)=(88+5)(0.1354)=12.59\\,\\text{m}$.",
+     "ar": "الفواقد: $\\left(0.022\\times\\frac{1000}{0.25}+5\\right)(0.1354)=(88+5)(0.1354)=12.59\\,\\text{m}$."
+    },
+    {
+     "en": "$H_p=25+12.59=37.59\\,\\text{m}$.",
+     "ar": "الحساب: $H_p=25+12.59=37.59\\,\\text{m}$."
+    },
+    {
+     "en": "$P=\\frac{9.81(0.08)(37.59)}{0.72}=41.0\\,\\text{kW}$.",
+     "ar": "فيكون: $P=\\frac{9.81(0.08)(37.59)}{0.72}=41.0\\,\\text{kW}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "Use the two parallel pipes of the worked example (pipe 1: $L=800\\,\\text{m}$, $D=0.3\\,\\text{m}$, $f=0.02$; pipe 2: $L=1000\\,\\text{m}$, $D=0.2\\,\\text{m}$, $f=0.025$). The available head loss between the junctions is $6\\,\\text{m}$. Find the total discharge and the flow in each pipe.",
+    "ar": "استخدم الأنبوبين المتوازيين في المثال المحلول (الأنبوب 1: $L=800\\,\\text{m}$ و$D=0.3\\,\\text{m}$ و$f=0.02$ والأنبوب 2: $L=1000\\,\\text{m}$ و$D=0.2\\,\\text{m}$ و$f=0.025$). فقد الشحنة المتاح بين الوصلتين $6\\,\\text{m}$. أوجد التصريف الكلي والتصريف في كل أنبوب."
+   },
+   "ans": {
+    "en": "$Q\\approx0.1355\\,\\text{m}^3/\\text{s}$, with $Q_1\\approx0.1050$ and $Q_2\\approx0.0305$.",
+    "ar": "$Q\\approx0.1355\\,\\text{m}^3/\\text{s}$ مع $Q_1\\approx0.1050$ و$Q_2\\approx0.0305$."
+   },
+   "sol": [
+    {
+     "en": "From the example $k_1=0.04287$ and $k_2=0.01245$ (so that $Q_i=k_i\\sqrt{h}$).",
+     "ar": "من المثال $k_1=0.04287$ و$k_2=0.01245$ (بحيث $Q_i=k_i\\sqrt{h}$)."
+    },
+    {
+     "en": "$\\sqrt{6}=2.449$.",
+     "ar": "ومنه: $\\sqrt{6}=2.449$."
+    },
+    {
+     "en": "$Q_1=0.04287(2.449)=0.1050$ and $Q_2=0.01245(2.449)=0.0305\\,\\text{m}^3/\\text{s}$.",
+     "ar": "$Q_1=0.04287(2.449)=0.1050$ و$Q_2=0.01245(2.449)=0.0305\\,\\text{m}^3/\\text{s}$."
+    },
+    {
+     "en": "Total: $0.1050+0.0305=0.1355\\,\\text{m}^3/\\text{s}$.",
+     "ar": "المجموع: $0.1050+0.0305=0.1355\\,\\text{m}^3/\\text{s}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "A rectangular channel $5\\,\\text{m}$ wide, $S=0.0005$ and $n=0.015$ (given) must carry $12\\,\\text{m}^3/\\text{s}$. Find the normal depth by trial, then the velocity and Froude number.",
+    "ar": "قناة مستطيلة عرضها $5\\,\\text{m}$ و$S=0.0005$ و$n=0.015$ (معطاة) يجب أن تحمل $12\\,\\text{m}^3/\\text{s}$. أوجد العمق الطبيعي بالتجربة ثم السرعة ورقم فرويد."
+   },
+   "ans": {
+    "en": "$y_n\\approx1.63\\,\\text{m}$, $V\\approx1.47\\,\\text{m/s}$, $Fr\\approx0.37$ (subcritical).",
+    "ar": "$y_n\\approx1.63\\,\\text{m}$ و$V\\approx1.47\\,\\text{m/s}$ و$Fr\\approx0.37$ (تحت حرج)."
+   },
+   "sol": [
+    {
+     "en": "Trial $y=1.5$: $A=7.5$, $P=8$, $R=0.9375$, $Q=\\frac{1}{0.015}(7.5)(0.9375)^{2/3}\\sqrt{0.0005}=10.7$, too small.",
+     "ar": "تجربة $y=1.5$: $A=7.5$ و$P=8$ و$R=0.9375$ و$Q=\\frac{1}{0.015}(7.5)(0.9375)^{2/3}\\sqrt{0.0005}=10.7$ صغير."
+    },
+    {
+     "en": "Trial $y=1.8$: $A=9$, $P=8.6$, $R=1.047$, $Q=13.8$, too large. Interpolate and try $y=1.63$: $A=8.15$, $P=8.26$, $R=0.987$, $Q=12.04\\approx12$.",
+     "ar": "تجربة $y=1.8$: $A=9$ و$P=8.6$ و$R=1.047$ و$Q=13.8$ كبير. استكمل وجرب $y=1.63$: $A=8.15$ و$P=8.26$ و$R=0.987$ و$Q=12.04\\approx12$."
+    },
+    {
+     "en": "$V=\\frac{12}{8.15}=1.47\\,\\text{m/s}$.",
+     "ar": "السرعة: $V=\\frac{12}{8.15}=1.47\\,\\text{m/s}$."
+    },
+    {
+     "en": "$Fr=\\frac{1.47}{\\sqrt{9.81(1.63)}}=\\frac{1.47}{4.0}=0.37<1$, subcritical.",
+     "ar": "$Fr=\\frac{1.47}{\\sqrt{9.81(1.63)}}=\\frac{1.47}{4.0}=0.37<1$ فالجريان تحت حرج."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 8,
+   "q": {
+    "en": "Below a spillway $q=6\\,\\text{m}^2/\\text{s}$ and $y_1=0.8\\,\\text{m}$. Find the sequent depth, the downstream speed and the power dissipated per metre of width.",
+    "ar": "أسفل مفيض $q=6\\,\\text{m}^2/\\text{s}$ و$y_1=0.8\\,\\text{m}$. أوجد العمق المتتابع والسرعة بعد القفزة والقدرة المبددة لكل متر عرض."
+   },
+   "ans": {
+    "en": "$y_2\\approx2.66\\,\\text{m}$, $V_2\\approx2.26\\,\\text{m/s}$, $P\\approx44\\,\\text{kW/m}$.",
+    "ar": "$y_2\\approx2.66\\,\\text{m}$ و$V_2\\approx2.26\\,\\text{m/s}$ و$P\\approx44\\,\\text{kW/m}$."
+   },
+   "sol": [
+    {
+     "en": "$V_1=\\frac{6}{0.8}=7.5\\,\\text{m/s}$ and $Fr_1=\\frac{7.5}{\\sqrt{9.81(0.8)}}=2.68$.",
+     "ar": "$V_1=\\frac{6}{0.8}=7.5\\,\\text{m/s}$ و$Fr_1=\\frac{7.5}{\\sqrt{9.81(0.8)}}=2.68$."
+    },
+    {
+     "en": "$y_2=0.4\\left(\\sqrt{1+8(2.68)^2}-1\\right)=0.4(\\sqrt{58.5}-1)=0.4(6.65)=2.66\\,\\text{m}$.",
+     "ar": "الحساب: $y_2=0.4\\left(\\sqrt{1+8(2.68)^2}-1\\right)=0.4(\\sqrt{58.5}-1)=0.4(6.65)=2.66\\,\\text{m}$."
+    },
+    {
+     "en": "$V_2=\\frac{6}{2.655}=2.26\\,\\text{m/s}$ and $\\Delta E=\\frac{(2.655-0.8)^3}{4(0.8)(2.655)}=\\frac{6.38}{8.50}=0.75\\,\\text{m}$.",
+     "ar": "$V_2=\\frac{6}{2.655}=2.26\\,\\text{m/s}$ و$\\Delta E=\\frac{(2.655-0.8)^3}{4(0.8)(2.655)}=\\frac{6.38}{8.50}=0.75\\,\\text{m}$."
+    },
+    {
+     "en": "$P=9.81(6)(0.75)=44\\,\\text{kW/m}$.",
+     "ar": "ينتج: $P=9.81(6)(0.75)=44\\,\\text{kW/m}$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 11,
+   "q": {
+    "en": "The 1-hour unit hydrograph (for $10\\,\\text{mm}$) has ordinates $0,\\,2,\\,5,\\,3,\\,1,\\,0\\,\\text{m}^3/\\text{s}$ at $t=0,\\dots,5\\,\\text{h}$. Excess rain is $10\\,\\text{mm}$ in the first hour and $20\\,\\text{mm}$ in the second. Find the peak of the hydrograph. Then find the chance that a $50$-year flood occurs at least once in $30$ years.",
+    "ar": "الهيدروجراف الوحدة لساعة (لـ $10\\,\\text{mm}$) إحداثياته $0,\\,2,\\,5,\\,3,\\,1,\\,0\\,\\text{m}^3/\\text{s}$ عند $t=0,\\dots,5\\,\\text{h}$. المطر الفعال $10\\,\\text{mm}$ في الساعة الأولى و$20\\,\\text{mm}$ في الثانية. أوجد ذروة الهيدروجراف. ثم أوجد احتمال حدوث فيضان 50 سنة مرة واحدة على الأقل خلال 30 سنة."
+   },
+   "ans": {
+    "en": "Hydrograph $0,2,9,13,7,2,0$, peak $13\\,\\text{m}^3/\\text{s}$ at $t=3\\,\\text{h}$; risk $\\approx45\\%$.",
+    "ar": "الهيدروجراف $0,2,9,13,7,2,0$ والذروة $13\\,\\text{m}^3/\\text{s}$ عند $t=3\\,\\text{h}$ والاحتمال $\\approx45\\%$."
+   },
+   "sol": [
+    {
+     "en": "First block (1 unit): $0,2,5,3,1,0$. Second block (2 units, shifted 1 h): $0,0,4,10,6,2,0$.",
+     "ar": "الكتلة الأولى (وحدة واحدة): $0,2,5,3,1,0$. والكتلة الثانية (وحدتان مزاحة ساعة): $0,0,4,10,6,2,0$."
+    },
+    {
+     "en": "Add: $t=1$: 2; $t=2$: $5+4=9$; $t=3$: $3+10=13$; $t=4$: $1+6=7$; $t=5$: $0+2=2$; $t=6$: 0.",
+     "ar": "اجمع: $t=1$: 2؛ $t=2$: $5+4=9$؛ $t=3$: $3+10=13$؛ $t=4$: $1+6=7$؛ $t=5$: $0+2=2$؛ $t=6$: صفر."
+    },
+    {
+     "en": "Peak: $13\\,\\text{m}^3/\\text{s}$ at 3 hours.",
+     "ar": "الذروة: $13\\,\\text{m}^3/\\text{s}$ عند الساعة 3."
+    },
+    {
+     "en": "Risk: $1-\\left(1-\\frac{1}{50}\\right)^{30}=1-0.98^{30}=1-0.545=0.455$, about $45\\%$.",
+     "ar": "الاحتمال: $1-\\left(1-\\frac{1}{50}\\right)^{30}=1-0.98^{30}=1-0.545=0.455$ أي نحو $45\\%$."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Fluid Mechanics (the pack e_fluid): fluid properties, pressure, Bernoulli and the basic idea of pipe losses",
+    "ar": "ميكانيكا الموائع (الحزمة e_fluid): خواص الموائع والضغط وبرنولي والفكرة الأساسية لفواقد الأنابيب"
+   },
+   {
+    "en": "Calculus and Differential Equations: derivatives, integrals and exponentials (used in the Horton curve and in the Manning algebra)",
+    "ar": "التفاضل والتكامل والمعادلات التفاضلية: المشتقات والتكاملات والدوال الأسية (تُستخدم في منحنى هورتن وفي جبر مانينغ)"
+   },
+   {
+    "en": "Statics and Mechanics of Materials: forces, equilibrium and units (used for thrust forces and pipe stress)",
+    "ar": "الاستاتيكا ومقاومة المواد: القوى والاتزان والوحدات (تُستخدم في قوى الدفع وإجهاد الأنابيب)"
+   },
+   {
+    "en": "Probability and Statistics for Engineers: mean, standard deviation and probability (used for flood frequency)",
+    "ar": "الاحتمالات والإحصاء للمهندسين: المتوسط والانحراف المعياري والاحتمال (تُستخدم في تكرار الفيضانات)"
+   }
+  ],
+  "after": [
+   {
+    "en": "Water Resources Engineering and Hydraulic Structures: dams, spillways, culverts, stilling basins, reservoirs and flood routing",
+    "ar": "هندسة الموارد المائية والمنشآت الهيدروليكية: السدود والمفايض والعبّارات وأحواض التهدئة والخزانات وتتبع الفيضان"
+   },
+   {
+    "en": "Water and Wastewater Engineering (the pack g_waterwaste): water distribution, treatment plants and sewers",
+    "ar": "هندسة المياه والصرف الصحي (الحزمة g_waterwaste): توزيع المياه ومحطات المعالجة والمجاري"
+   },
+   {
+    "en": "Irrigation and Drainage Engineering, and Highway Drainage: canals, field drainage and road culverts",
+    "ar": "هندسة الري والصرف وتصريف مياه الطرق: القنوات وصرف الحقول وعبّارات الطرق"
+   },
+   {
+    "en": "Hydraulics and Pneumatics (IMWT2481, technician programmes): pumps, hydraulic circuits and compressed air systems (the pump and system-curve ideas of this pack)",
+    "ar": "الهيدروليكا والنيوماتيكا (IMWT2481 في برامج التقنية): المضخات والدوائر الهيدروليكية وأنظمة الهواء المضغوط (وفيها أفكار المضخة ومنحنى النظام من هذه الحزمة)"
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Start every numerical question by writing the givens with units and drawing a small sketch (pipe, reservoir, channel section). Marks are usually given for the setup and the formula.",
+   "ar": "ابدأ كل مسألة عددية بكتابة المعطيات بوحداتها ورسم مخطط صغير (أنبوب أو خزان أو مقطع قناة). فالدرجات تُعطى غالبا للإعداد والصيغة."
+  },
+  {
+   "en": "Convert all units first: mm to m, L/s to $\\text{m}^3/\\text{s}$, kPa with $\\text{kN/m}^3$, hectares with mm/h. Most lost marks come from units.",
+   "ar": "حوّل كل الوحدات أولا: ملم إلى متر ولتر/ث إلى $\\text{m}^3/\\text{s}$ وkPa مع $\\text{kN/m}^3$ والهكتار مع mm/h. فأغلب الدرجات الضائعة سببها الوحدات."
+  },
+  {
+   "en": "Friction loss question: compute $V$, then $Re$ (to name the flow type), then $h_f$ with the friction factor or $C$ given in the question. State which formula you use and do not mix Darcy and Hazen-Williams.",
+   "ar": "سؤال الاحتكاك: احسب $V$ ثم $Re$ (لتسمية نوع الجريان) ثم $h_f$ بمعامل الاحتكاك أو $C$ المعطى في السؤال. اذكر الصيغة التي تستخدمها ولا تخلط دارسي بهازن-ويليامز."
+  },
+  {
+   "en": "Reservoir-to-reservoir problems: write the energy equation once, $H=\\left(f\\frac{L}{D}+\\sum K\\right)\\frac{V^2}{2g}$, list every $K$ including entrance and exit, then solve for $V$ or $H$.",
+   "ar": "مسائل الخزان إلى الخزان: اكتب معادلة الطاقة مرة واحدة $H=\\left(f\\frac{L}{D}+\\sum K\\right)\\frac{V^2}{2g}$ واذكر كل $K$ بما فيها المدخل والمخرج ثم احسب $V$ أو $H$."
+  },
+  {
+   "en": "Series or parallel: say aloud what is common. Series: same $Q$, add losses. Parallel: same loss, add flows. Then check the totals.",
+   "ar": "التوالي أو التوازي: قل ما هو المشترك. توالي: $Q$ نفسه وتجمع الفواقد. توازي: الفقد نفسه وتجمع التصاريف. ثم تحقق من المجاميع."
+  },
+  {
+   "en": "Hardy Cross: show the table (pipe, $r$, $Q$, $rQ|Q|$, $2r|Q|$), the sum row, $\\Delta Q$, and the corrected flows. Check continuity at the junctions at the end.",
+   "ar": "هاردي كروس: ارسم الجدول (الأنبوب و$r$ و$Q$ و$rQ|Q|$ و$2r|Q|$) وصف المجاميع و$\\Delta Q$ والتصاريف المصححة. وتحقق من الاستمرارية عند الوصلات في النهاية."
+  },
+  {
+   "en": "Pump questions: $H_p=$ static lift + losses, power $=\\frac{\\gamma QH_p}{\\eta}$, and the operating point is the intersection of pump curve and system curve. For water hammer compare closing time with $\\frac{2L}{a}$ before using $\\Delta p=\\rho a\\Delta V$.",
+   "ar": "أسئلة المضخات: $H_p=$ الرفع الساكن + الفواقد والقدرة $=\\frac{\\gamma QH_p}{\\eta}$ ونقطة التشغيل هي تقاطع منحنى المضخة ومنحنى النظام. وفي الطرق المائي قارن زمن الإغلاق بـ $\\frac{2L}{a}$ قبل استخدام $\\Delta p=\\rho a\\Delta V$."
+  },
+  {
+   "en": "Open channels: always compute $Fr$ or compare $y$ with $y_c$ to say subcritical or supercritical. Many questions are won or lost on this one sentence.",
+   "ar": "القنوات المفتوحة: احسب دائما $Fr$ أو قارن $y$ بـ $y_c$ لتقول تحت حرج أو فوق حرج. وكثير من الأسئلة تُكسب أو تُخسر بهذه الجملة."
+  },
+  {
+   "en": "Manning depth problems: compute the required $AR^{2/3}=\\frac{nQ}{\\sqrt{S}}$ first, then try depths in a small table until you match. Show at least two trials.",
+   "ar": "مسائل عمق مانينغ: احسب أولا المطلوب $AR^{2/3}=\\frac{nQ}{\\sqrt{S}}$ ثم جرب أعماقا في جدول صغير حتى تطابق. وأظهر تجربتين على الأقل."
+  },
+  {
+   "en": "Hydraulic jump: check $Fr_1>1$, use the sequent depth formula, then the energy loss $\\frac{(y_2-y_1)^3}{4y_1y_2}$. Remember energy is lost, so do not use the energy equation across the jump.",
+   "ar": "القفزة الهيدروليكية: تحقق أن $Fr_1>1$ واستخدم صيغة العمق المتتابع ثم فقد الطاقة $\\frac{(y_2-y_1)^3}{4y_1y_2}$. وتذكر أن الطاقة تضيع فلا تستخدم معادلة الطاقة عبر القفزة."
+  },
+  {
+   "en": "Hydrology: draw the units with each formula (Rational: mm/h, hectares, 360). Use the duration equal to $t_c$, area-weighted $C$, and write 'check the volume' for unit hydrograph answers.",
+   "ar": "الهيدرولوجيا: اكتب الوحدات مع كل صيغة (العقلانية: mm/h وهكتار و360). استخدم مدة تساوي $t_c$ و$C$ موزونة بالمساحة واكتب فحص الحجم في إجابات الهيدروجراف الوحدة."
+  },
+  {
+   "en": "Theory questions (water cycle, IDF, GVF profiles, flood frequency, lab report): answer with a short definition, one formula or sketch, and one example. Say 'return period is a probability, not a schedule' where it applies.",
+   "ar": "الأسئلة النظرية (دورة الماء وIDF ومنحنيات GVF وتكرار الفيضانات وتقرير المعمل): أجب بتعريف قصير وصيغة أو رسم واحد ومثال واحد. وقل إن فترة العودة احتمال وليست جدولا زمنيا عند الحاجة."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "$Q=AV$, $A=\\frac{\\pi D^2}{4}$; junction: $\\sum Q_{in}=\\sum Q_{out}$",
+   "ar": "الاستمرارية: $Q=AV$ و$A=\\frac{\\pi D^2}{4}$ وعند الوصلة $\\sum Q_{in}=\\sum Q_{out}$"
+  },
+  {
+   "en": "Energy: $\\frac{p_1}{\\gamma}+z_1+\\frac{V_1^2}{2g}+h_p=\\frac{p_2}{\\gamma}+z_2+\\frac{V_2^2}{2g}+h_L+h_t$, $\\gamma=9.81\\,\\text{kN/m}^3$",
+   "ar": "الطاقة: $\\frac{p_1}{\\gamma}+z_1+\\frac{V_1^2}{2g}+h_p=\\frac{p_2}{\\gamma}+z_2+\\frac{V_2^2}{2g}+h_L+h_t$ و$\\gamma=9.81\\,\\text{kN/m}^3$"
+  },
+  {
+   "en": "Momentum: $\\sum F_x=\\rho Q(V_{2x}-V_{1x})$ (list pressure, weight and wall forces with signs)",
+   "ar": "كمية الحركة: $\\sum F_x=\\rho Q(V_{2x}-V_{1x})$ (اكتب قوى الضغط والوزن والجدار بإشاراتها)"
+  },
+  {
+   "en": "$Re=\\frac{VD}{\\nu}$; laminar $Re<2000$, $f=\\frac{64}{Re}$; turbulent $Re>4000$ with $f$ from Moody or given",
+   "ar": "رقم رينولدز $Re=\\frac{VD}{\\nu}$؛ صفحي $Re<2000$ و$f=\\frac{64}{Re}$؛ مضطرب $Re>4000$ و$f$ من مخطط مودي أو معطاة"
+  },
+  {
+   "en": "Darcy-Weisbach: $h_f=f\\frac{L}{D}\\frac{V^2}{2g}=\\frac{8fLQ^2}{\\pi^2gD^5}\\approx0.0826\\frac{fLQ^2}{D^5}$",
+   "ar": "دارسي-فايسباخ: $h_f=f\\frac{L}{D}\\frac{V^2}{2g}=\\frac{8fLQ^2}{\\pi^2gD^5}\\approx0.0826\\frac{fLQ^2}{D^5}$"
+  },
+  {
+   "en": "Hazen-Williams (SI): $h_f=\\frac{10.67LQ^{1.852}}{C^{1.852}D^{4.87}}$, $C$ given",
+   "ar": "هازن-ويليامز (SI): $h_f=\\frac{10.67LQ^{1.852}}{C^{1.852}D^{4.87}}$ و$C$ معطاة"
+  },
+  {
+   "en": "Minor loss: $h_m=K\\frac{V^2}{2g}$; exit into a tank $K=1$; two reservoirs: $H=\\left(f\\frac{L}{D}+\\sum K\\right)\\frac{V^2}{2g}$",
+   "ar": "الفقد الموضعي: $h_m=K\\frac{V^2}{2g}$؛ المخرج إلى خزان $K=1$؛ خزانان: $H=\\left(f\\frac{L}{D}+\\sum K\\right)\\frac{V^2}{2g}$"
+  },
+  {
+   "en": "Series: same $Q$, add $h$. Parallel: same $h$, add $Q$; $Q_i=\\sqrt{h/R_i}$, $R=\\frac{8fL}{\\pi^2gD^5}$",
+   "ar": "التوالي: $Q$ نفسه وتجمع $h$. التوازي: $h$ نفسه وتجمع $Q$؛ $Q_i=\\sqrt{h/R_i}$ و$R=\\frac{8fL}{\\pi^2gD^5}$"
+  },
+  {
+   "en": "Hardy Cross: $\\Delta Q=-\\frac{\\sum rQ|Q|}{\\sum 2r|Q|}$, add to every pipe of the loop; stop when $\\Delta Q$ is small",
+   "ar": "هاردي كروس: $\\Delta Q=-\\frac{\\sum rQ|Q|}{\\sum 2r|Q|}$ وتُضاف إلى كل أنبوب في الحلقة؛ توقف عندما تصغر $\\Delta Q$"
+  },
+  {
+   "en": "Pump: $H_p=H_{static}+h_f+\\sum h_m$; $P=\\frac{\\gamma QH_p}{\\eta}$; operating point: pump curve = system curve $H_{static}+KQ^2$",
+   "ar": "المضخة: $H_p=H_{static}+h_f+\\sum h_m$ و$P=\\frac{\\gamma QH_p}{\\eta}$؛ نقطة التشغيل: منحنى المضخة = منحنى النظام $H_{static}+KQ^2$"
+  },
+  {
+   "en": "Water hammer: $\\Delta p=\\rho a\\Delta V$, $\\Delta h=\\frac{a\\Delta V}{g}$ if closing time $<\\frac{2L}{a}$ ($a$ given)",
+   "ar": "الطرق المائي: $\\Delta p=\\rho a\\Delta V$ و$\\Delta h=\\frac{a\\Delta V}{g}$ إذا كان زمن الإغلاق $<\\frac{2L}{a}$ ($a$ معطاة)"
+  },
+  {
+   "en": "Manning: $Q=\\frac{1}{n}AR^{2/3}\\sqrt{S}$, $R=\\frac{A}{P}$; rectangle $A=by$, $P=b+2y$; trapezoid $A=(b+zy)y$, $P=b+2y\\sqrt{1+z^2}$",
+   "ar": "مانينغ: $Q=\\frac{1}{n}AR^{2/3}\\sqrt{S}$ و$R=\\frac{A}{P}$؛ مستطيل $A=by$ و$P=b+2y$؛ شبه منحرف $A=(b+zy)y$ و$P=b+2y\\sqrt{1+z^2}$"
+  },
+  {
+   "en": "Specific energy $E=y+\\frac{V^2}{2g}$; $Fr=\\frac{V}{\\sqrt{gy}}$; rectangle: $y_c=\\left(\\frac{q^2}{g}\\right)^{1/3}$, $E_c=1.5y_c$",
+   "ar": "الطاقة النوعية $E=y+\\frac{V^2}{2g}$؛ $Fr=\\frac{V}{\\sqrt{gy}}$؛ مستطيل: $y_c=\\left(\\frac{q^2}{g}\\right)^{1/3}$ و$E_c=1.5y_c$"
+  },
+  {
+   "en": "Hydraulic jump: $\\frac{y_2}{y_1}=\\frac{1}{2}\\left(\\sqrt{1+8Fr_1^2}-1\\right)$; $\\Delta E=\\frac{(y_2-y_1)^3}{4y_1y_2}$; needs $Fr_1>1$",
+   "ar": "القفزة الهيدروليكية: $\\frac{y_2}{y_1}=\\frac{1}{2}\\left(\\sqrt{1+8Fr_1^2}-1\\right)$ و$\\Delta E=\\frac{(y_2-y_1)^3}{4y_1y_2}$ وتحتاج $Fr_1>1$"
+  },
+  {
+   "en": "GVF: $\\frac{dy}{dx}=\\frac{S_0-S_f}{1-Fr^2}$; M1 is the backwater above a dam on a mild slope; compute from a control section",
+   "ar": "GVF: $\\frac{dy}{dx}=\\frac{S_0-S_f}{1-Fr^2}$؛ M1 هو ركود الماء أمام سد على ميل هادئ؛ تُحسب من مقطع تحكم"
+  },
+  {
+   "en": "Orifice: $Q=C_da\\sqrt{2gh}$. Rectangular weir: $Q=\\frac{2}{3}C_d\\sqrt{2g}LH^{3/2}$. V-notch: $Q=\\frac{8}{15}C_d\\sqrt{2g}\\tan\\frac{\\theta}{2}H^{5/2}$",
+   "ar": "الفتحة: $Q=C_da\\sqrt{2gh}$. الهدار المستطيل: $Q=\\frac{2}{3}C_d\\sqrt{2g}LH^{3/2}$. الهدار المثلثي: $Q=\\frac{8}{15}C_d\\sqrt{2g}\\tan\\frac{\\theta}{2}H^{5/2}$"
+  },
+  {
+   "en": "Water budget $P=ET+R+\\Delta S$; Thiessen $\\bar P=\\frac{\\sum A_iP_i}{\\sum A_i}$; Horton $f=f_c+(f_0-f_c)e^{-kt}$",
+   "ar": "ميزان الماء $P=ET+R+\\Delta S$؛ ثيسن $\\bar P=\\frac{\\sum A_iP_i}{\\sum A_i}$؛ هورتن $f=f_c+(f_0-f_c)e^{-kt}$"
+  },
+  {
+   "en": "Rational: $Q=\\frac{CiA}{360}$ (mm/h, ha, $\\text{m}^3/\\text{s}$) $=0.278CiA$ ($\\text{km}^2$); $C=\\frac{\\sum C_jA_j}{\\sum A_j}$; duration $=t_c$",
+   "ar": "العقلانية: $Q=\\frac{CiA}{360}$ (mm/h وهكتار و$\\text{m}^3/\\text{s}$) $=0.278CiA$ ($\\text{km}^2$)؛ $C=\\frac{\\sum C_jA_j}{\\sum A_j}$؛ المدة $=t_c$"
+  },
+  {
+   "en": "Unit hydrograph: scale by rain depth ratio, shift by start hour, add; area under UH $=A\\times$ unit depth. Risk $=1-(1-\\frac{1}{T})^n$",
+   "ar": "الهيدروجراف الوحدة: حجّم بنسبة عمق المطر وأزح بساعة البداية واجمع؛ المساحة تحت UH $=A\\times$ عمق الوحدة. الاحتمال $=1-(1-\\frac{1}{T})^n$"
+  }
+ ]
+}

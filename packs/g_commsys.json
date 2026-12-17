@@ -1,0 +1,2328 @@
+{
+ "id": "g_commsys",
+ "v": 1,
+ "title": {
+  "en": "Principles of Communication Systems",
+  "ar": "مبادئ نظم الاتصالات (Principles of Communication Systems)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Every phone call, radio programme, Wi-Fi link, satellite picture and internet page is a message moved from one place to another through a channel that weakens it and adds noise. This course teaches how engineers prepare a message, send it and recover it correctly.",
+    "ar": "كل مكالمة هاتفية وبرنامج إذاعي ووصلة Wi-Fi وصورة قمر صناعي وصفحة إنترنت هي رسالة تنتقل من مكان إلى آخر عبر قناة تُضعفها وتضيف إليها ضوضاء. يعلّمك هذا المقرر كيف يجهز المهندسون الرسالة ويرسلونها ويستعيدونها بصورة صحيحة."
+   },
+   {
+    "en": "It also gives you the three numbers that decide every design: bandwidth, power and noise. Once you can count them in hertz and decibels, you can say if a link will work before building it.",
+    "ar": "ويعطيك أيضًا ثلاثة أرقام تحدد كل تصميم: عرض النطاق والقدرة والضوضاء. وعندما تستطيع حسابها بالهرتز والديسيبل تعرف إن كانت الوصلة ستعمل قبل أن تبنيها."
+   }
+  ],
+  "where": [
+   {
+    "en": "Radio and TV broadcasting (AM, FM), mobile networks, Wi-Fi and Bluetooth, satellite links, telephone networks, and the fibre-optic backbone of the internet.",
+    "ar": "البث الإذاعي والتلفزيوني (AM و FM) وشبكات الجوال و Wi-Fi و Bluetooth والوصلات عبر الأقمار الصناعية وشبكات الهاتف والعمود الفقري للإنترنت من الألياف الضوئية."
+   },
+   {
+    "en": "In industrial plants and refineries, the same ideas are used in wireless sensors, radio links, SCADA telemetry and fibre networks between control rooms and field units.",
+    "ar": "وفي المصانع والمصافي تُستعمل الأفكار نفسها في الحساسات اللاسلكية والوصلات الراديوية والقياس عن بعد SCADA وشبكات الألياف بين غرف التحكم والوحدات الميدانية."
+   }
+  ],
+  "journey": [
+   {
+    "en": "We begin with the blocks of a system, signals, spectrum and decibels. Then analog modulation: AM, DSB-SC, SSB, FM and PM, and the noise that limits all of them.",
+    "ar": "نبدأ بمكونات النظام والإشارات والطيف والديسيبل. ثم التضمين التماثلي: AM و DSB-SC و SSB و FM و PM والضوضاء التي تحد منها جميعًا."
+   },
+   {
+    "en": "Next the digital step: sampling, quantization and PCM, then line codes and the digital modulations ASK, FSK, PSK and QAM, with bit rate, baud rate and bandwidth efficiency.",
+    "ar": "بعد ذلك الخطوة الرقمية: أخذ العينات والتكميم و PCM ثم الترميز الخطي والتضمينات الرقمية ASK و FSK و PSK و QAM مع معدل البتات ومعدل الباود وكفاءة عرض النطاق."
+   },
+   {
+    "en": "We finish with the limits and the protections: error probability, Shannon capacity, multiplexing, and error detection and correction.",
+    "ar": "ونختم بالحدود والحماية: احتمال الخطأ وسعة شانون والتعدد وكشف الأخطاء وتصحيحها."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "The communication system: blocks, signals, bandwidth and decibels",
+   "ar": "نظام الاتصالات: المكونات والإشارات وعرض النطاق والديسيبل"
+  },
+  {
+   "en": "AM: modulation index, power and efficiency",
+   "ar": "AM: معامل التضمين والقدرة والكفاءة"
+  },
+  {
+   "en": "DSB-SC, SSB and coherent demodulation",
+   "ar": "DSB-SC و SSB والكشف المتزامن"
+  },
+  {
+   "en": "FM and PM: deviation and Carson bandwidth",
+   "ar": "FM و PM: الانحراف وعرض نطاق كارسون"
+  },
+  {
+   "en": "Channels, noise, SNR and the fibre link",
+   "ar": "القنوات والضوضاء و SNR ووصلة الليف"
+  },
+  {
+   "en": "Sampling and quantization",
+   "ar": "أخذ العينات والتكميم"
+  },
+  {
+   "en": "PCM: bit rate, SNR and bandwidth",
+   "ar": "PCM: معدل البتات و SNR وعرض النطاق"
+  },
+  {
+   "en": "Line coding",
+   "ar": "الترميز الخطي"
+  },
+  {
+   "en": "ASK, FSK, PSK, QAM: baud rate and efficiency",
+   "ar": "ASK و FSK و PSK و QAM: الباود والكفاءة"
+  },
+  {
+   "en": "Error probability and Shannon capacity",
+   "ar": "احتمال الخطأ وسعة شانون"
+  },
+  {
+   "en": "Multiplexing: FDM and TDM",
+   "ar": "التعدد: FDM و TDM"
+  },
+  {
+   "en": "Error detection and correction",
+   "ar": "كشف الأخطاء وتصحيحها"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "The communication system: blocks, signals, bandwidth and decibels",
+    "ar": "نظام الاتصالات: المكوّنات والإشارات وعرض النطاق والديسيبل (Communication system, bandwidth, dB)"
+   },
+   "idea": [
+    {
+     "en": "Think of sending a letter. You write the message, put it in an envelope, the postal service carries it, and the receiver opens it and reads it. Some letters get wet or torn on the way. Every communication system has the same parts: a sender, a way to prepare the message for the road, the road itself, and a receiver that rebuilds the message.",
+     "ar": "تخيّل أنك ترسل رسالة بالبريد. تكتب الرسالة ثم تضعها في ظرف ثم تحملها شركة البريد ثم يفتح المستلم الظرف ويقرأها. وبعض الرسائل تبتل أو تتمزق في الطريق. كل نظام اتصالات فيه الأجزاء نفسها: مرسل وطريقة لتجهيز الرسالة للطريق والطريق نفسه ومستقبل يعيد بناء الرسالة."
+    },
+    {
+     "en": "In engineering the message is an electrical signal (a voltage that changes with time). The blocks are: information source, transmitter (which does modulation, meaning putting the message on a carrier wave), channel (cable, fibre or air), receiver (which does demodulation, the reverse) and destination. The channel adds noise, which is unwanted random signal. The letter picture stops being accurate because a real channel also stretches and weakens the signal continuously, and noise is added at every step, not only once.",
+     "ar": "في الهندسة الرسالة إشارة كهربائية (Signal) أي جهد يتغير مع الزمن. والمكونات هي: مصدر المعلومات والمرسل (Transmitter) الذي يقوم بالتضمين (Modulation) أي وضع الرسالة على موجة حاملة (Carrier) والقناة (Channel) وهي كابل أو ليف ضوئي أو هواء والمستقبل (Receiver) الذي يقوم بفك التضمين (Demodulation) أي العكس والمستقبِل النهائي. وتضيف القناة الضوضاء (Noise) وهي إشارة عشوائية غير مرغوبة. تتوقف صورة الرسالة عن الدقة لأن القناة الحقيقية تُضعف الإشارة وتشوّهها باستمرار والضوضاء تُضاف في كل مرحلة وليس مرة واحدة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "A signal is analog if it can take any value (voice from a microphone) and digital if it takes only a few fixed values (bits 0 and 1). Any periodic signal is a sum of sine waves (Fourier series), so we draw it as a spectrum: amplitude against frequency. Bandwidth $B$ is the width of the range of frequencies the signal needs, $B=f_{max}-f_{min}$. Speech needs about 300 to 3400 Hz, so $B=3100$ Hz. A channel has its own bandwidth, and the signal must fit inside it.",
+     "ar": "الإشارة التماثلية (Analog) يمكن أن تأخذ أي قيمة مثل الصوت من الميكروفون والإشارة الرقمية (Digital) تأخذ قيمًا ثابتة قليلة مثل البتات 0 و 1. وأي إشارة دورية هي مجموع موجات جيبية (متسلسلة فورييه Fourier series) لذلك نرسمها كطيف (Spectrum) أي السعة مقابل التردد. عرض النطاق (Bandwidth) $B$ هو عرض مدى الترددات التي تحتاجها الإشارة $B=f_{max}-f_{min}$. الكلام يحتاج نحو 300 إلى 3400 Hz أي $B=3100$ Hz. وللقناة عرض نطاق خاص بها ويجب أن تتسع الإشارة داخله."
+    },
+    {
+     "en": "Powers and gains are compared in decibels because the numbers span huge ranges. For power ratio $P_2/P_1$: $\\text{dB}=10\\log_{10}\\frac{P_2}{P_1}$. For voltage ratios use $20\\log_{10}$. Useful points: ratio 2 is about 3 dB, ratio 10 is 10 dB, ratio 100 is 20 dB, ratio 1000 is 30 dB. Absolute power: $\\text{dBm}=10\\log_{10}\\frac{P}{1\\,\\text{mW}}$. Gains and losses in dB simply add along a chain. A rectangular pulse of duration $T$ has main spectrum width about $1/T$, so shorter pulses need more bandwidth.",
+     "ar": "نقارن القدرات والكسب بالديسيبل (Decibel) لأن الأرقام تمتد على مدى هائل. لنسبة قدرة $P_2/P_1$ يكون $\\text{dB}=10\\log_{10}\\frac{P_2}{P_1}$ وللجهد نستعمل $20\\log_{10}$. نقاط مفيدة: النسبة 2 تساوي نحو 3 dB والنسبة 10 تساوي 10 dB والنسبة 100 تساوي 20 dB والنسبة 1000 تساوي 30 dB. والقدرة المطلقة: $\\text{dBm}=10\\log_{10}\\frac{P}{1\\,\\text{mW}}$. والكسب والفقد بالديسيبل يُجمعان ببساطة على طول السلسلة. النبضة المستطيلة مدتها $T$ يكون عرض طيفها الرئيسي نحو $1/T$ أي أن النبضات الأقصر تحتاج عرض نطاق أكبر."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now name each block of a link, find the bandwidth a signal needs, and switch between ratios and decibels without a mistake.",
+     "ar": "تستطيع الآن تسمية كل مكوّن في الوصلة وإيجاد عرض النطاق الذي تحتاجه الإشارة والتحويل بين النسب والديسيبل بلا خطأ."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A received signal power is 2 W and the noise power is 20 mW. Find the signal-to-noise ratio as a ratio and in dB.",
+      "ar": "قدرة الإشارة المستقبلة 2 W وقدرة الضوضاء 20 mW. أوجد نسبة الإشارة إلى الضوضاء كنسبة وبالديسيبل."
+     },
+     "steps": [
+      {
+       "en": "Convert to the same unit: 20 mW = 0.02 W.",
+       "ar": "نحوّل إلى الوحدة نفسها: 20 mW = 0.02 W."
+      },
+      {
+       "en": "Ratio = 2 / 0.02 = 100.",
+       "ar": "النسبة = 2 / 0.02 = 100."
+      },
+      {
+       "en": "These are powers, so dB = $10\\log_{10}100$.",
+       "ar": "هذه قدرات لذلك dB = $10\\log_{10}100$."
+      },
+      {
+       "en": "$10\\times 2=20$ dB.",
+       "ar": "نحسب: $10\\times 2=20$ dB."
+      }
+     ],
+     "ans": {
+      "en": "SNR = 100, which is 20 dB",
+      "ar": "نسبة الإشارة إلى الضوضاء = 100 أي 20 dB"
+     }
+    },
+    {
+     "q": {
+      "en": "An amplifier has a gain of 30 dB and the input power is 2 mW. Find the output power in W and in dBm.",
+      "ar": "مضخم كسبه 30 dB وقدرة دخله 2 mW. أوجد قدرة الخرج بالواط وبالـ dBm."
+     },
+     "steps": [
+      {
+       "en": "Gain 30 dB means a power ratio of $10^{3}=1000$.",
+       "ar": "كسب 30 dB يعني نسبة قدرة $10^{3}=1000$."
+      },
+      {
+       "en": "Output = 2 mW x 1000 = 2000 mW = 2 W.",
+       "ar": "الخرج = 2 mW x 1000 = 2000 mW = 2 W."
+      },
+      {
+       "en": "Input in dBm: $10\\log_{10}2=3.01$ dBm.",
+       "ar": "الدخل بالـ dBm: $10\\log_{10}2=3.01$ dBm."
+      },
+      {
+       "en": "Output in dBm = 3.01 + 30 = 33.01 dBm. Check: 2 W = 2000 mW and 10 log(2000) = 33.01.",
+       "ar": "الخرج بالـ dBm = 3.01 + 30 = 33.01 dBm. تحقق: 2 W = 2000 mW و 10 log(2000) = 33.01."
+      }
+     ],
+     "ans": {
+      "en": "Output = 2 W = 33.01 dBm",
+      "ar": "الخرج = 2 W = 33.01 dBm"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A student says 3 dB means the power is tripled.",
+      "ar": "يقول طالب إن 3 dB تعني أن القدرة تضاعفت ثلاث مرات."
+     },
+     "cause": {
+      "en": "The student reads 3 as a ratio instead of a logarithm value.",
+      "ar": "الطالب يقرأ 3 كنسبة بدل أن يقرأها كقيمة لوغاريتمية."
+     },
+     "right": {
+      "en": "3 dB is a ratio of about 2. A ratio of 10 is 10 dB.",
+      "ar": "3 dB تعني نسبة 2 تقريبًا. والنسبة 10 تساوي 10 dB."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student uses $10\\log$ for a voltage ratio of 10 and gets 10 dB.",
+      "ar": "طالب يستعمل $10\\log$ لنسبة جهد 10 فيحصل على 10 dB."
+     },
+     "cause": {
+      "en": "The student forgets that power goes as voltage squared.",
+      "ar": "ينسى الطالب أن القدرة تتناسب مع مربع الجهد."
+     },
+     "right": {
+      "en": "For voltage ratios use $20\\log_{10}$. A voltage ratio of 10 is 20 dB.",
+      "ar": "لنسب الجهد نستعمل $20\\log_{10}$. نسبة الجهد 10 تساوي 20 dB."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student adds two powers in dBm: 10 dBm + 10 dBm = 20 dBm.",
+      "ar": "طالب يجمع قدرتين بالـ dBm: 10 dBm + 10 dBm = 20 dBm."
+     },
+     "cause": {
+      "en": "Decibel values look like ordinary numbers.",
+      "ar": "قيم الديسيبل تبدو كأرقام عادية."
+     },
+     "right": {
+      "en": "Add powers in watts first: 10 mW + 10 mW = 20 mW = 13 dBm. Only a gain in dB is added to a dBm value.",
+      "ar": "تُجمع القدرات بالواط أولًا: 10 mW + 10 mW = 20 mW أي 13 dBm. الكسب فقط بالـ dB يُضاف إلى قيمة بالـ dBm."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Amplitude modulation (AM): modulation index, power and efficiency",
+    "ar": "التضمين الاتساعي (Amplitude Modulation, AM): معامل التضمين والقدرة والكفاءة"
+   },
+   "idea": [
+    {
+     "en": "Picture a lamp whose brightness you control with a dimmer. The lamp light is steady, and you wave the dimmer up and down in the rhythm of a song. Someone far away who watches the brightness can follow your song. In AM the steady light is the carrier, and your hand on the dimmer is the message.",
+     "ar": "تخيّل مصباحًا تتحكم في سطوعه بمفتاح تخفيت. ضوء المصباح ثابت وأنت تحرّك المفتاح صعودًا وهبوطًا بإيقاع أغنية. من يراقب السطوع من بعيد يستطيع أن يتابع أغنيتك. في AM الضوء الثابت هو الموجة الحاملة (Carrier) ويدك على المفتاح هي الرسالة (Message)."
+    },
+    {
+     "en": "In AM the carrier amplitude follows the message. The result looks like a fast wave inside a slowly changing envelope, and the envelope is a copy of the message. The picture stops being accurate when you turn the dimmer too far: a lamp cannot go below zero brightness, and in the same way if the message is too strong the envelope is cut and the receiver hears distortion. That limit is the modulation index of 1.",
+     "ar": "في AM تتبع سعة الموجة الحاملة الرسالة. والنتيجة موجة سريعة داخل غلاف (Envelope) يتغير ببطء وهذا الغلاف نسخة من الرسالة. تتوقف الصورة عن الدقة عندما تدير المفتاح أكثر من اللازم: المصباح لا يستطيع أن ينزل تحت صفر سطوع، وبالمثل إذا كانت الرسالة قوية جدًا ينقطع الغلاف ويسمع المستقبل تشويهًا. هذا الحد هو معامل التضمين 1."
+    }
+   ],
+   "rule": [
+    {
+     "en": "With carrier $A_c\\cos\\omega_c t$ and message $A_m\\cos\\omega_m t$, the AM wave is $s(t)=A_c\\,[1+m\\cos\\omega_m t]\\cos\\omega_c t$. The modulation index is $m=\\frac{A_m}{A_c}=\\frac{V_{max}-V_{min}}{V_{max}+V_{min}}$, where $V_{max}$ and $V_{min}$ are the largest and smallest values of the envelope. Without distortion $m\\le1$. The spectrum has the carrier at $f_c$ and two sidebands at $f_c\\pm f_m$, so the bandwidth is $B=2f_m$, twice the highest message frequency.",
+     "ar": "بالموجة الحاملة $A_c\\cos\\omega_c t$ والرسالة $A_m\\cos\\omega_m t$ تكون موجة AM هي $s(t)=A_c\\,[1+m\\cos\\omega_m t]\\cos\\omega_c t$. معامل التضمين (Modulation index) هو $m=\\frac{A_m}{A_c}=\\frac{V_{max}-V_{min}}{V_{max}+V_{min}}$ حيث $V_{max}$ و $V_{min}$ أكبر وأصغر قيمة للغلاف. وبدون تشويه $m\\le1$. للطيف الموجة الحاملة عند $f_c$ وحزمتان جانبيتان (Sidebands) عند $f_c\\pm f_m$ لذلك عرض النطاق $B=2f_m$ أي ضعف أعلى تردد في الرسالة."
+    },
+    {
+     "en": "Power (across a resistor $R$, carrier power $P_c=\\frac{A_c^2}{2R}$): the total is $P_t=P_c\\left(1+\\frac{m^2}{2}\\right)$. Each sideband has $\\frac{m^2P_c}{4}$, so both have $\\frac{m^2P_c}{2}$. Efficiency (the share of power that carries information) is $\\eta=\\frac{m^2}{2+m^2}$. At $m=1$ it is only $\\frac{1}{3}=33.3\\%$, because two thirds of the power sits in the carrier, which carries no information. The advantage of AM is a very simple receiver, the envelope detector (a diode and an RC filter).",
+     "ar": "القدرة (على مقاومة $R$ وقدرة الحاملة $P_c=\\frac{A_c^2}{2R}$): القدرة الكلية $P_t=P_c\\left(1+\\frac{m^2}{2}\\right)$. كل حزمة جانبية فيها $\\frac{m^2P_c}{4}$ والحزمتان معًا $\\frac{m^2P_c}{2}$. الكفاءة (Efficiency) وهي حصة القدرة التي تحمل المعلومات: $\\eta=\\frac{m^2}{2+m^2}$. عند $m=1$ تساوي $\\frac{1}{3}=33.3\\%$ فقط لأن ثلثي القدرة في الحاملة التي لا تحمل معلومات. ميزة AM هي بساطة المستقبل، كاشف الغلاف (Envelope detector) وهو ثنائي ومرشح RC."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now read the modulation index from a picture of the wave, compute its power and efficiency, and size its bandwidth.",
+     "ar": "تستطيع الآن قراءة معامل التضمين من رسم الموجة وحساب قدرتها وكفاءتها وتقدير عرض نطاقها."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "An AM carrier has a peak of 10 V and the message has a peak of 4 V, across 50 ohm. The message highest frequency is 5 kHz. Find m, the total power, the efficiency and the bandwidth.",
+      "ar": "حاملة AM قمتها 10 V وقمة الرسالة 4 V على مقاومة 50 ohm، وأعلى تردد في الرسالة 5 kHz. أوجد m والقدرة الكلية والكفاءة وعرض النطاق."
+     },
+     "steps": [
+      {
+       "en": "$m=\\frac{4}{10}=0.4$.",
+       "ar": "نحسب: $m=\\frac{4}{10}=0.4$."
+      },
+      {
+       "en": "$P_c=\\frac{10^2}{2\\times50}=1$ W.",
+       "ar": "نحسب: $P_c=\\frac{10^2}{2\\times50}=1$ W."
+      },
+      {
+       "en": "$P_t=1\\times(1+\\frac{0.16}{2})=1.08$ W, so the sidebands have 0.08 W.",
+       "ar": "$P_t=1\\times(1+\\frac{0.16}{2})=1.08$ W أي أن الحزمتين فيهما 0.08 W."
+      },
+      {
+       "en": "$\\eta=\\frac{0.16}{2.16}=7.41\\%$ and $B=2\\times5=10$ kHz.",
+       "ar": "$\\eta=\\frac{0.16}{2.16}=7.41\\%$ و $B=2\\times5=10$ kHz."
+      }
+     ],
+     "ans": {
+      "en": "m = 0.4, P_t = 1.08 W, efficiency 7.41 %, B = 10 kHz",
+      "ar": "m = 0.4 و P_t = 1.08 W والكفاءة 7.41 % و B = 10 kHz"
+     }
+    },
+    {
+     "q": {
+      "en": "An AM transmitter sends a total of 1200 W with m = 0.8. Find the carrier power and the power in the sidebands. On a scope the envelope maximum is 12 V and the minimum is 4 V, find m.",
+      "ar": "مرسل AM يرسل قدرة كلية 1200 W و m = 0.8. أوجد قدرة الحاملة وقدرة الحزمتين. وعلى راسم الإشارة أكبر قيمة للغلاف 12 V وأصغرها 4 V، أوجد m."
+     },
+     "steps": [
+      {
+       "en": "$P_c=\\frac{P_t}{1+m^2/2}=\\frac{1200}{1+0.32}=909.09$ W.",
+       "ar": "نحسب: $P_c=\\frac{P_t}{1+m^2/2}=\\frac{1200}{1+0.32}=909.09$ W."
+      },
+      {
+       "en": "Sidebands: $1200-909.09=290.91$ W (check $\\frac{0.64}{2}\\times909.09=290.91$).",
+       "ar": "الحزمتان: $1200-909.09=290.91$ W (تحقق $\\frac{0.64}{2}\\times909.09=290.91$)."
+      },
+      {
+       "en": "Efficiency $=\\frac{290.91}{1200}=24.24\\%$.",
+       "ar": "الكفاءة $=\\frac{290.91}{1200}=24.24\\%$."
+      },
+      {
+       "en": "From the scope: $m=\\frac{12-4}{12+4}=\\frac{8}{16}=0.5$.",
+       "ar": "من راسم الإشارة: $m=\\frac{12-4}{12+4}=\\frac{8}{16}=0.5$."
+      }
+     ],
+     "ans": {
+      "en": "P_c = 909.09 W, sidebands 290.91 W, and m = 0.5 on the scope",
+      "ar": "P_c = 909.09 W والحزمتان 290.91 W و m = 0.5 من الراسم"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A student says the carrier carries the message, so more carrier power gives more information.",
+      "ar": "يقول طالب إن الحاملة تحمل الرسالة لذلك زيادة قدرتها تعني معلومات أكثر."
+     },
+     "cause": {
+      "en": "The word carrier suggests that it carries something.",
+      "ar": "كلمة حاملة توحي بأنها تحمل شيئًا."
+     },
+     "right": {
+      "en": "The message sits only in the sidebands. The carrier is a reference that makes envelope detection possible.",
+      "ar": "الرسالة موجودة في الحزمتين فقط. والحاملة مرجع يجعل كشف الغلاف ممكنًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student takes m = 1.5 and calls it a stronger signal.",
+      "ar": "طالب يأخذ m = 1.5 ويقول إنها إشارة أقوى."
+     },
+     "cause": {
+      "en": "More modulation sounds better.",
+      "ar": "كثرة التضمين تبدو أفضل."
+     },
+     "right": {
+      "en": "For m greater than 1 the envelope crosses zero (overmodulation) and the envelope detector output is distorted. Keep m at most 1.",
+      "ar": "عندما تزيد m على 1 يعبر الغلاف الصفر (تضمين زائد Overmodulation) فيتشوه خرج كاشف الغلاف. أبقِ m أقل من أو تساوي 1."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student finds the bandwidth as the carrier frequency.",
+      "ar": "طالب يعتبر عرض النطاق هو تردد الحاملة."
+     },
+     "cause": {
+      "en": "The student mixes where the signal sits with how wide it is.",
+      "ar": "يخلط الطالب بين مكان الإشارة وبين عرضها."
+     },
+     "right": {
+      "en": "The bandwidth is $2f_m$. A 5 kHz message on a 1 MHz carrier needs 10 kHz, from 995 to 1005 kHz.",
+      "ar": "عرض النطاق $2f_m$. رسالة 5 kHz على حاملة 1 MHz تحتاج 10 kHz من 995 إلى 1005 kHz."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "DSB-SC, SSB and demodulation",
+    "ar": "التضمين DSB-SC و SSB وفك التضمين (DSB-SC, SSB, demodulation)"
+   },
+   "idea": [
+    {
+     "en": "Imagine a post van that carries one letter to the next town and sends an empty van with it just to show the way. That is a waste. A clever company removes the empty van. Then it notices the letter was copied twice on two sheets, and sends only one sheet. AM wastes power in the carrier and bandwidth in the second sideband.",
+     "ar": "تخيّل شاحنة بريد تحمل رسالة واحدة إلى المدينة التالية وترسل معها شاحنة فارغة لتدل على الطريق. هذا هدر. شركة ذكية تلغي الشاحنة الفارغة. ثم تنتبه أن الرسالة مكتوبة نسختين على ورقتين فترسل ورقة واحدة. في AM يضيع جزء من القدرة في الحاملة ويضيع جزء من عرض النطاق في الحزمة الجانبية الثانية."
+    },
+    {
+     "en": "DSB-SC (double sideband, suppressed carrier) removes the carrier. SSB (single sideband) removes the carrier and also one of the two sidebands. This saves power and bandwidth. The picture stops being accurate because the receiver now has no carrier to follow. It must make its own copy of the carrier with the correct frequency and phase, and that is the real difficulty.",
+     "ar": "تلغي DSB-SC (حزمتان جانبيتان بدون حاملة Double Sideband Suppressed Carrier) الحاملة. وتلغي SSB (حزمة جانبية واحدة Single Sideband) الحاملة وإحدى الحزمتين. هذا يوفر القدرة وعرض النطاق. تتوقف الصورة عن الدقة لأن المستقبل لم يعد لديه حاملة يتبعها، بل يجب أن يولّد نسخته الخاصة منها بالتردد والطور الصحيحين، وهنا الصعوبة الحقيقية."
+    }
+   ],
+   "rule": [
+    {
+     "en": "DSB-SC is $s(t)=m(t)\\cos\\omega_c t$, the product of message and carrier. Its bandwidth is $2f_m$ (same as AM) but all the power is in the sidebands, so its efficiency is 100 percent. SSB keeps the upper sideband (USB, $f_c$ to $f_c+f_m$) or the lower sideband (LSB). Its bandwidth is $f_m$, half of AM. For a message from $f_1$ to $f_2$ the SSB bandwidth is $f_2-f_1$.",
+     "ar": "إشارة DSB-SC هي $s(t)=m(t)\\cos\\omega_c t$ أي حاصل ضرب الرسالة في الحاملة. عرض نطاقها $2f_m$ (كما في AM) لكن كل القدرة في الحزمتين لذلك كفاءتها 100 بالمئة. وتحتفظ SSB بالحزمة العليا (USB من $f_c$ إلى $f_c+f_m$) أو بالحزمة السفلى (LSB). عرض نطاقها $f_m$ أي نصف AM. ولرسالة من $f_1$ إلى $f_2$ يكون عرض نطاق SSB هو $f_2-f_1$."
+    },
+    {
+     "en": "Coherent (synchronous) detection multiplies the received signal by a local carrier $\\cos(\\omega_c t+\\varphi)$ and low-pass filters. For DSB-SC the output is $\\frac{1}{2}m(t)\\cos\\varphi$, where $\\varphi$ is the phase error. At $\\varphi=0$ the output is full, at $60^\\circ$ it is halved, at $90^\\circ$ it is zero. A frequency error is worse: it makes the output beat. Compare powers of the same message: AM with $m=1$ uses $1.5P_c$, DSB-SC uses $P_c/2$ for the same sidebands and SSB uses $P_c/4$. A superheterodyne receiver shifts every station to one fixed intermediate frequency (IF), so that one good filter and amplifier serve all stations.",
+     "ar": "الكشف المتزامن (Coherent detection) يضرب الإشارة المستقبلة بحاملة محلية $\\cos(\\omega_c t+\\varphi)$ ثم يمرّرها في مرشح تمرير منخفض. وفي DSB-SC يكون الخرج $\\frac{1}{2}m(t)\\cos\\varphi$ حيث $\\varphi$ هو خطأ الطور. عند $\\varphi=0$ الخرج كامل وعند $60^\\circ$ ينخفض إلى النصف وعند $90^\\circ$ يصبح صفرًا. وخطأ التردد أسوأ لأنه يجعل الخرج يتذبذب. لنفس الرسالة: AM مع $m=1$ يستهلك $1.5P_c$ وDSB-SC يحتاج $P_c/2$ للحزمتين نفسيهما وSSB يحتاج $P_c/4$. المستقبل فوق المتغاير (Superheterodyne) ينقل كل محطة إلى تردد وسيط ثابت (IF) فيكفي مرشح ومضخم جيدان لكل المحطات."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now choose between AM, DSB-SC and SSB by comparing power, bandwidth and receiver cost, and you can predict what a phase error does.",
+     "ar": "تستطيع الآن الاختيار بين AM و DSB-SC و SSB بمقارنة القدرة وعرض النطاق وكلفة المستقبل والتنبؤ بأثر خطأ الطور."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "An AM transmitter with m = 1 and carrier power 800 W sends 1200 W in total. Find the power needed by DSB-SC and by SSB for the same sideband content and the saving of SSB compared with AM.",
+      "ar": "مرسل AM مع m = 1 وقدرة حاملة 800 W يرسل 1200 W كليًا. أوجد القدرة اللازمة لـ DSB-SC ولـ SSB للمحتوى نفسه في الحزمتين ووفر SSB مقارنة بـ AM."
+     },
+     "steps": [
+      {
+       "en": "$P_t=800\\times(1+\\frac{1}{2})=1200$ W, so both sidebands carry $1200-800=400$ W.",
+       "ar": "$P_t=800\\times(1+\\frac{1}{2})=1200$ W إذن الحزمتان تحملان $1200-800=400$ W."
+      },
+      {
+       "en": "DSB-SC sends only the two sidebands: 400 W.",
+       "ar": "DSB-SC يرسل الحزمتين فقط: 400 W."
+      },
+      {
+       "en": "SSB sends one sideband: 200 W.",
+       "ar": "SSB يرسل حزمة واحدة: 200 W."
+      },
+      {
+       "en": "Saving of SSB: $1-\\frac{200}{1200}=83.33\\%$.",
+       "ar": "وفر SSB: $1-\\frac{200}{1200}=83.33\\%$."
+      }
+     ],
+     "ans": {
+      "en": "DSB-SC 400 W, SSB 200 W, saving 83.33 %",
+      "ar": "DSB-SC يحتاج 400 W و SSB يحتاج 200 W والوفر 83.33 %"
+     }
+    },
+    {
+     "q": {
+      "en": "A speech signal from 300 Hz to 3400 Hz is sent by USB-SSB on a 1 MHz carrier. Find the occupied band and compare with DSB-SC. For DSB-SC a local carrier has a phase error of 60 degrees, find the output relative to the ideal.",
+      "ar": "إشارة كلام من 300 Hz إلى 3400 Hz تُرسل بـ USB-SSB على حاملة 1 MHz. أوجد النطاق المشغول وقارنه بـ DSB-SC. وفي DSB-SC لدى الحاملة المحلية خطأ طور 60 درجة، أوجد الخرج نسبة إلى الخرج المثالي."
+     },
+     "steps": [
+      {
+       "en": "USB occupies fc + 300 Hz to fc + 3400 Hz: 1,000,300 Hz to 1,003,400 Hz.",
+       "ar": "USB يشغل من fc + 300 Hz إلى fc + 3400 Hz أي من 1,000,300 Hz إلى 1,003,400 Hz."
+      },
+      {
+       "en": "SSB bandwidth = 3400 - 300 = 3100 Hz.",
+       "ar": "عرض نطاق SSB = 3400 - 300 = 3100 Hz."
+      },
+      {
+       "en": "DSB-SC occupies 996,600 Hz to 1,003,400 Hz: 6800 Hz, more than twice.",
+       "ar": "DSB-SC يشغل من 996,600 Hz إلى 1,003,400 Hz أي 6800 Hz وهو أكثر من الضعف."
+      },
+      {
+       "en": "Phase error: $\\cos60^\\circ=0.5$, so the output is half, or $-6.02$ dB.",
+       "ar": "خطأ الطور: $\\cos60^\\circ=0.5$ إذن الخرج نصف المثالي أي $-6.02$ dB."
+      }
+     ],
+     "ans": {
+      "en": "SSB 3100 Hz against DSB-SC 6800 Hz; output is 0.5 of ideal (-6 dB)",
+      "ar": "SSB يحتاج 3100 Hz مقابل 6800 Hz لـ DSB-SC والخرج 0.5 من المثالي (-6 dB)"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A student says SSB needs twice the AM bandwidth because it removes things and must be stronger.",
+      "ar": "يقول طالب إن SSB تحتاج ضعف عرض نطاق AM لأنها تحذف أشياء فيجب أن تكون أقوى."
+     },
+     "cause": {
+      "en": "Confusion between removing parts and adding parts.",
+      "ar": "خلط بين حذف الأجزاء وإضافتها."
+     },
+     "right": {
+      "en": "SSB needs half of the AM bandwidth, equal to the message bandwidth.",
+      "ar": "SSB تحتاج نصف عرض نطاق AM أي عرض الرسالة نفسه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student uses an envelope detector for DSB-SC.",
+      "ar": "طالب يستعمل كاشف الغلاف لإشارة DSB-SC."
+     },
+     "cause": {
+      "en": "The student assumes the envelope always equals the message.",
+      "ar": "يفترض أن الغلاف دائمًا يساوي الرسالة."
+     },
+     "right": {
+      "en": "In DSB-SC the envelope is $|m(t)|$ and the carrier phase flips when $m(t)$ changes sign, so the envelope is wrong. Use a coherent detector with a local carrier.",
+      "ar": "في DSB-SC الغلاف هو $|m(t)|$ وينقلب طور الحاملة عندما تغير $m(t)$ إشارتها فيكون الغلاف خاطئًا. نستعمل كاشفًا متزامنًا مع حاملة محلية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student thinks a small frequency error in the local carrier is harmless.",
+      "ar": "طالب يظن أن خطأً صغيرًا في تردد الحاملة المحلية غير مؤذٍ."
+     },
+     "cause": {
+      "en": "The student only thinks of a tiny change of pitch.",
+      "ar": "يفكر فقط في تغير بسيط في حدة الصوت."
+     },
+     "right": {
+      "en": "A frequency error makes the output rise and fall as $\\cos(\\Delta\\omega t)$, so the sound fades in and out. The local carrier must be locked in frequency and phase.",
+      "ar": "خطأ التردد يجعل الخرج يصعد ويهبط كـ $\\cos(\\Delta\\omega t)$ فيختفي الصوت ويظهر. يجب قفل الحاملة المحلية في التردد والطور."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Angle modulation: FM and PM, deviation and Carson bandwidth",
+    "ar": "التضمين الزاوي: FM و PM والانحراف وعرض نطاق كارسون (Angle modulation)"
+   },
+   "idea": [
+    {
+     "en": "Imagine a siren on a police car. The loudness stays the same but the pitch goes up and down. If you hum a song to change the pitch of a steady note, a listener far away can recover your song from the pitch alone. In FM the message changes the frequency of the carrier, and the amplitude stays constant.",
+     "ar": "تخيّل صفارة سيارة الشرطة. شدة الصوت ثابتة لكن حدّته ترتفع وتنخفض. لو غيّرت حدة نغمة ثابتة بإيقاع أغنية فإن المستمع البعيد يستطيع استرجاع الأغنية من الحدة فقط. في FM تغيّر الرسالة تردد الحاملة (Carrier) بينما تبقى السعة ثابتة."
+    },
+    {
+     "en": "This is why FM resists noise: most noise changes the amplitude, and the FM receiver ignores amplitude changes (it limits them). The price is bandwidth: FM uses far more than AM. PM (phase modulation) is a close relative where the message changes the phase, not the frequency. The siren picture stops being accurate for the size of the swing. The pitch swing must be measured in hertz, and the bandwidth depends on both the swing and the message speed.",
+     "ar": "لهذا يقاوم FM الضوضاء: معظم الضوضاء يغير السعة والمستقبل FM يتجاهل تغيرات السعة (يقصّها بمحدّد Limiter). الثمن هو عرض النطاق: FM يستعمل أكثر بكثير من AM. أما PM (التضمين الطوري Phase Modulation) فهو قريب منه حيث تغير الرسالة الطور وليس التردد. تتوقف صورة الصفارة عن الدقة في مقدار التأرجح. يجب قياس تأرجح الحدة بالهرتز ويعتمد عرض النطاق على التأرجح وعلى سرعة الرسالة معًا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For a message $m(t)=A_m\\cos\\omega_m t$, FM gives $s(t)=A_c\\cos(\\omega_c t+\\beta\\sin\\omega_m t)$. The frequency deviation is $\\Delta f=k_fA_m$ ($k_f$ is the sensitivity in Hz per volt). The modulation index is $\\beta=\\frac{\\Delta f}{f_m}$. Carson's rule gives the practical bandwidth: $B\\approx2(\\Delta f+f_m)=2f_m(\\beta+1)$. If $\\beta\\ll1$ (narrowband) then $B\\approx2f_m$, like AM. If $\\beta\\gg1$ (wideband) then $B\\approx2\\Delta f$. The power of FM is $\\frac{A_c^2}{2R}$ and does not depend on the message.",
+     "ar": "لرسالة $m(t)=A_m\\cos\\omega_m t$ يعطي FM الموجة $s(t)=A_c\\cos(\\omega_c t+\\beta\\sin\\omega_m t)$. انحراف التردد (Frequency deviation) هو $\\Delta f=k_fA_m$ حيث $k_f$ الحساسية بالهرتز لكل فولت. ومعامل التضمين $\\beta=\\frac{\\Delta f}{f_m}$. وتعطي قاعدة كارسون (Carson's rule) عرض النطاق العملي: $B\\approx2(\\Delta f+f_m)=2f_m(\\beta+1)$. إذا كان $\\beta\\ll1$ (ضيّق النطاق) فإن $B\\approx2f_m$ مثل AM. وإذا كان $\\beta\\gg1$ (عريض النطاق) فإن $B\\approx2\\Delta f$. وقدرة FM تساوي $\\frac{A_c^2}{2R}$ ولا تعتمد على الرسالة."
+    },
+    {
+     "en": "PM: the phase changes in step with the message, $\\phi(t)=k_pm(t)$, so the peak phase deviation is $\\Delta\\phi=k_pA_m$ (radians) and the frequency deviation is $\\Delta f=\\Delta\\phi\\times f_m$. So in PM the deviation grows with the message frequency, while in FM it depends only on the message amplitude. Doubling $f_m$ in FM leaves $\\Delta f$ unchanged and changes $B$ only a little. In PM it doubles $\\Delta f$. Broadcast FM uses a peak deviation of 75 kHz for a top audio frequency of 15 kHz, so $\\beta=5$ and $B=2(75+15)=180$ kHz (the station spacing is wider, check your notes).",
+     "ar": "في PM يتغير الطور تبعًا للرسالة $\\phi(t)=k_pm(t)$ فيكون أقصى انحراف للطور $\\Delta\\phi=k_pA_m$ (راديان) وانحراف التردد $\\Delta f=\\Delta\\phi\\times f_m$. إذن في PM ينمو الانحراف مع تردد الرسالة بينما في FM يعتمد فقط على سعة الرسالة. مضاعفة $f_m$ في FM تترك $\\Delta f$ كما هو وتغير $B$ قليلًا. أما في PM فتضاعف $\\Delta f$. وبث FM الإذاعي يستعمل انحرافًا أقصى 75 kHz لأعلى تردد صوت 15 kHz فيكون $\\beta=5$ و $B=2(75+15)=180$ kHz (المسافة بين المحطات أوسع، راجع ملاحظات المقرر)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now compute deviation and modulation index, find the FM or PM bandwidth with Carson's rule, and explain why FM trades bandwidth for noise protection.",
+     "ar": "تستطيع الآن حساب الانحراف ومعامل التضمين وإيجاد عرض نطاق FM أو PM بقاعدة كارسون وشرح لماذا يبادل FM عرض النطاق بالحماية من الضوضاء."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "An FM modulator has a sensitivity of 5 kHz per volt. The message is a 5 kHz tone of amplitude 3 V. Find the deviation, the modulation index and the Carson bandwidth.",
+      "ar": "مضمّن FM حساسيته 5 kHz لكل فولت. الرسالة نغمة 5 kHz وسعتها 3 V. أوجد الانحراف ومعامل التضمين وعرض نطاق كارسون."
+     },
+     "steps": [
+      {
+       "en": "$\\Delta f=k_fA_m=5\\times3=15$ kHz.",
+       "ar": "نحسب: $\\Delta f=k_fA_m=5\\times3=15$ kHz."
+      },
+      {
+       "en": "$\\beta=\\frac{15}{5}=3$.",
+       "ar": "نحسب: $\\beta=\\frac{15}{5}=3$."
+      },
+      {
+       "en": "$B=2(\\Delta f+f_m)=2(15+5)=40$ kHz.",
+       "ar": "نحسب: $B=2(\\Delta f+f_m)=2(15+5)=40$ kHz."
+      },
+      {
+       "en": "Check with the other form: 2 x 5 x (3 + 1) = 40 kHz.",
+       "ar": "تحقق بالصيغة الأخرى: 2 x 5 x (3 + 1) = 40 kHz."
+      }
+     ],
+     "ans": {
+      "en": "Deviation 15 kHz, beta = 3, B = 40 kHz",
+      "ar": "الانحراف 15 kHz و beta = 3 و B = 40 kHz"
+     }
+    },
+    {
+     "q": {
+      "en": "A phase modulator has k_p = 2 rad per volt. The message is 1.5 V at 2 kHz. Find the peak phase deviation, the frequency deviation and the bandwidth. Then the message frequency is doubled to 4 kHz, find the new bandwidth.",
+      "ar": "مضمّن طور فيه k_p = 2 rad لكل فولت. الرسالة 1.5 V عند 2 kHz. أوجد أقصى انحراف للطور وانحراف التردد وعرض النطاق. ثم يُضاعف تردد الرسالة إلى 4 kHz، أوجد عرض النطاق الجديد."
+     },
+     "steps": [
+      {
+       "en": "$\\Delta\\phi=2\\times1.5=3$ rad.",
+       "ar": "نحسب: $\\Delta\\phi=2\\times1.5=3$ rad."
+      },
+      {
+       "en": "$\\Delta f=\\Delta\\phi\\,f_m=3\\times2=6$ kHz.",
+       "ar": "نحسب: $\\Delta f=\\Delta\\phi\\,f_m=3\\times2=6$ kHz."
+      },
+      {
+       "en": "$B=2(6+2)=16$ kHz.",
+       "ar": "نحسب: $B=2(6+2)=16$ kHz."
+      },
+      {
+       "en": "At 4 kHz: $\\Delta f=3\\times4=12$ kHz and $B=2(12+4)=32$ kHz, so the bandwidth doubled.",
+       "ar": "عند 4 kHz: $\\Delta f=3\\times4=12$ kHz و $B=2(12+4)=32$ kHz أي ضاعف عرض النطاق."
+      }
+     ],
+     "ans": {
+      "en": "3 rad, 6 kHz, B = 16 kHz; at 4 kHz B = 32 kHz",
+      "ar": "3 rad و 6 kHz و B = 16 kHz وعند 4 kHz يصبح B = 32 kHz"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A student says the FM bandwidth is 2 f_m, like AM.",
+      "ar": "يقول طالب إن عرض نطاق FM هو 2 f_m مثل AM."
+     },
+     "cause": {
+      "en": "The student copies the AM rule.",
+      "ar": "ينسخ الطالب قاعدة AM."
+     },
+     "right": {
+      "en": "FM bandwidth depends on the deviation too: B = 2(deviation + f_m). Only narrowband FM is near 2 f_m.",
+      "ar": "يعتمد عرض نطاق FM على الانحراف أيضًا: B = 2(الانحراف + f_m). فقط FM ضيق النطاق يقترب من 2 f_m."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student says a bigger message amplitude makes the FM wave taller.",
+      "ar": "يقول طالب إن زيادة سعة الرسالة تجعل موجة FM أعلى سعة."
+     },
+     "cause": {
+      "en": "The student mixes FM with AM.",
+      "ar": "يخلط الطالب بين FM و AM."
+     },
+     "right": {
+      "en": "In FM the amplitude is constant. A bigger message amplitude gives a larger deviation and therefore a wider bandwidth.",
+      "ar": "في FM السعة ثابتة. زيادة سعة الرسالة تعطي انحرافًا أكبر وبالتالي عرض نطاق أوسع."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student uses beta = deviation x f_m.",
+      "ar": "طالب يستعمل beta = الانحراف x f_m."
+     },
+     "cause": {
+      "en": "The formula is remembered as a product of two things.",
+      "ar": "الصيغة محفوظة كحاصل ضرب كميتين."
+     },
+     "right": {
+      "en": "$\\beta=\\frac{\\Delta f}{f_m}$. It is a ratio, and it has no unit.",
+      "ar": "$\\beta=\\frac{\\Delta f}{f_m}$. إنه نسبة بلا وحدة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Channels, noise, SNR and the fibre-optic link",
+    "ar": "القنوات والضوضاء ونسبة الإشارة إلى الضوضاء وربط الألياف الضوئية (Noise, SNR, fibre)"
+   },
+   "idea": [
+    {
+     "en": "Imagine two people talking across a street. A bus passes and the speaker's voice is covered by its noise. The listener hears well only if the voice is much louder than the background. A longer street makes the voice weaker, so it gets worse. The quality of a link is the loudness of the voice compared with the loudness of the background.",
+     "ar": "تخيّل شخصين يتحدثان عبر شارع. تمر حافلة ويغطي ضجيجها صوت المتحدث. لا يسمع المستمع جيدًا إلا إذا كان الصوت أعلى بكثير من الخلفية. والشارع الأطول يُضعف الصوت فيسوء الحال. جودة الوصلة هي علو الصوت مقارنةً بعلو الخلفية."
+    },
+    {
+     "en": "That ratio is the signal-to-noise ratio (SNR). Noise in electronics is mostly thermal noise from the random motion of electrons, and it grows with temperature and bandwidth. Wide receivers collect more noise. The picture stops being accurate because the engineer can also choose the loudness of the speaker (the power) and a narrower listening band, and the channel attenuates a signal in a smooth, predictable amount of dB per kilometre.",
+     "ar": "هذه النسبة هي نسبة الإشارة إلى الضوضاء (Signal-to-Noise Ratio, SNR). الضوضاء في الإلكترونيات معظمها ضوضاء حرارية (Thermal noise) من الحركة العشوائية للإلكترونات وتزداد مع الحرارة وعرض النطاق. المستقبلات العريضة تجمع ضوضاء أكثر. تتوقف الصورة عن الدقة لأن المهندس يستطيع أن يختار قدرة المرسل وأن يضيّق نطاق الاستماع، ولأن القناة تُضعف الإشارة بمقدار منتظم ومتوقع من dB لكل كيلومتر."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Thermal noise power is $N=kTB$, where $k=1.38\\times10^{-23}$ J/K, $T$ is temperature in kelvin and $B$ is bandwidth in Hz. The noise density is $N_0=kT$ (W/Hz), so $N=N_0B$. At $T=290$ K, $N_0=4\\times10^{-21}$ W/Hz, which is $-174$ dBm/Hz. The SNR is $\\frac{S}{N}$ and in dB $\\text{SNR}_{dB}=10\\log_{10}\\frac{S}{N}$. A receiver adds its own noise, expressed by the noise figure $F=\\frac{\\text{SNR}_{in}}{\\text{SNR}_{out}}$. $F=2$ means $3$ dB and the SNR drops by 3 dB.",
+     "ar": "قدرة الضوضاء الحرارية $N=kTB$ حيث $k=1.38\\times10^{-23}$ J/K و $T$ درجة الحرارة بالكلفن و $B$ عرض النطاق بالهرتز. كثافة الضوضاء $N_0=kT$ (W/Hz) إذن $N=N_0B$. عند $T=290$ K تكون $N_0=4\\times10^{-21}$ W/Hz أي $-174$ dBm/Hz. و SNR هي $\\frac{S}{N}$ وبالديسيبل $\\text{SNR}_{dB}=10\\log_{10}\\frac{S}{N}$. والمستقبل يضيف ضوضاءه الخاصة ويعبَّر عنها بمعامل الضوضاء (Noise figure) $F=\\frac{\\text{SNR}_{in}}{\\text{SNR}_{out}}$. القيمة $F=2$ تعني 3 dB وتنخفض SNR بمقدار 3 dB."
+    },
+    {
+     "en": "A channel attenuates. The link budget is a sum in dB: received power $=$ transmitted power $-$ losses $+$ gains. A cable or fibre loses $\\alpha$ dB per km, so the loss over a length $L$ is $\\alpha L$. An optical fibre sends light through a glass core by total internal reflection. Its attenuation is very low and its bandwidth is very high, and it is immune to electrical interference. Typical attenuation is about 0.2 dB/km near 1550 nm and about 0.35 dB/km near 1310 nm (check your course notes for the figures used there). The link works if received power is above the receiver sensitivity, and the difference is the margin.",
+     "ar": "القناة تُضعف الإشارة. ميزانية الوصلة (Link budget) مجموع بالديسيبل: القدرة المستقبلة $=$ القدرة المرسلة $-$ الفواقد $+$ الأرباح. الكابل أو الليف يفقد $\\alpha$ ديسيبل لكل كيلومتر فيكون الفقد على طول $L$ هو $\\alpha L$. الليف الضوئي (Optical fibre) ينقل الضوء داخل لب زجاجي بالانعكاس الداخلي الكلي. تضعيفه قليل جدًا وعرض نطاقه كبير جدًا وهو محصَّن ضد التداخل الكهربائي. التضعيف المعتاد نحو 0.2 dB/km عند 1550 nm ونحو 0.35 dB/km عند 1310 nm (راجع ملاحظات المقرر للقيم المعتمدة). تعمل الوصلة إذا كانت القدرة المستقبلة أعلى من حساسية المستقبل (Sensitivity) والفرق يسمى الهامش (Margin)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now compute noise power and SNR for a given bandwidth, include the receiver noise figure, and check whether a cable or fibre link has enough power.",
+     "ar": "تستطيع الآن حساب قدرة الضوضاء و SNR لعرض نطاق معين وإدخال معامل ضوضاء المستقبل والتحقق من كفاية القدرة في وصلة كابل أو ليف."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A receiver at 290 K has a bandwidth of 1 MHz and receives a signal of 2 pW. Find the noise power and the SNR in dB. Then the receiver has a noise figure of 3 dB, find the new SNR.",
+      "ar": "مستقبل عند 290 K عرض نطاقه 1 MHz ويستقبل إشارة 2 pW. أوجد قدرة الضوضاء و SNR بالـ dB. ثم أصبح معامل ضوضاء المستقبل 3 dB، أوجد SNR الجديدة."
+     },
+     "steps": [
+      {
+       "en": "$N=kTB=1.38\\times10^{-23}\\times290\\times10^6=4.002\\times10^{-15}$ W (about $-114$ dBm).",
+       "ar": "$N=kTB=1.38\\times10^{-23}\\times290\\times10^6=4.002\\times10^{-15}$ W (نحو $-114$ dBm)."
+      },
+      {
+       "en": "$S=2\\times10^{-12}$ W, so $\\frac{S}{N}=499.75$.",
+       "ar": "$S=2\\times10^{-12}$ W إذن $\\frac{S}{N}=499.75$."
+      },
+      {
+       "en": "$\\text{SNR}=10\\log_{10}499.75=26.99$ dB.",
+       "ar": "نحسب: $\\text{SNR}=10\\log_{10}499.75=26.99$ dB."
+      },
+      {
+       "en": "With a 3 dB noise figure the SNR is 26.99 - 3.01 = 23.98 dB.",
+       "ar": "مع معامل ضوضاء 3 dB تصبح SNR = 26.99 - 3.01 = 23.98 dB."
+      }
+     ],
+     "ans": {
+      "en": "N = 4.0 fW, SNR = 26.99 dB, then 23.98 dB",
+      "ar": "N = 4.0 fW و SNR = 26.99 dB ثم 23.98 dB"
+     }
+    },
+    {
+     "q": {
+      "en": "A fibre link is 40 km long with 0.35 dB/km loss, and the transmitter sends 1 mW. The receiver sensitivity is -30 dBm. Find the received power in dBm and in microwatt, and the margin.",
+      "ar": "وصلة ليف طولها 40 km وفقدها 0.35 dB/km والمرسل يرسل 1 mW. وحساسية المستقبل -30 dBm. أوجد القدرة المستقبلة بالـ dBm وبالميكرووات والهامش."
+     },
+     "steps": [
+      {
+       "en": "Transmitted power: 1 mW = 0 dBm.",
+       "ar": "القدرة المرسلة: 1 mW = 0 dBm."
+      },
+      {
+       "en": "Loss = 0.35 x 40 = 14 dB.",
+       "ar": "الفقد = 0.35 x 40 = 14 dB."
+      },
+      {
+       "en": "Received = 0 - 14 = -14 dBm, which is $10^{-1.4}$ mW = 0.0398 mW = 39.8 microwatt.",
+       "ar": "المستقبل = 0 - 14 = -14 dBm أي $10^{-1.4}$ mW = 0.0398 mW = 39.8 ميكرووات."
+      },
+      {
+       "en": "Margin = -14 - (-30) = 16 dB, so the link works.",
+       "ar": "الهامش = -14 - (-30) = 16 dB لذلك تعمل الوصلة."
+      }
+     ],
+     "ans": {
+      "en": "-14 dBm (39.8 microwatt), margin 16 dB",
+      "ar": "-14 dBm (39.8 ميكرووات) والهامش 16 dB"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A student doubles the bandwidth and expects the same SNR.",
+      "ar": "طالب يضاعف عرض النطاق ويتوقع نفس SNR."
+     },
+     "cause": {
+      "en": "The student forgets that noise power grows with bandwidth.",
+      "ar": "ينسى أن قدرة الضوضاء تزداد مع عرض النطاق."
+     },
+     "right": {
+      "en": "N = kTB doubles, so for the same signal power the SNR falls by 3 dB.",
+      "ar": "N = kTB تتضاعف إذن لنفس قدرة الإشارة تنخفض SNR بمقدار 3 dB."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student adds loss in dB to power in watts.",
+      "ar": "طالب يجمع الفقد بالـ dB إلى القدرة بالواط."
+     },
+     "cause": {
+      "en": "Units are mixed.",
+      "ar": "خلط في الوحدات."
+     },
+     "right": {
+      "en": "Convert power to dBm first, then subtract the loss in dB. Or convert the loss to a ratio and divide watts.",
+      "ar": "حوّل القدرة إلى dBm أولًا ثم اطرح الفقد بالـ dB. أو حوّل الفقد إلى نسبة واقسم الواط عليها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student says SNR is the same as the signal power.",
+      "ar": "يقول طالب إن SNR هي نفسها قدرة الإشارة."
+     },
+     "cause": {
+      "en": "A strong signal is assumed to mean a good link.",
+      "ar": "يُظن أن الإشارة القوية تعني وصلة جيدة."
+     },
+     "right": {
+      "en": "SNR compares signal with noise. A strong signal with stronger noise is a bad link.",
+      "ar": "SNR تقارن الإشارة بالضوضاء. إشارة قوية مع ضوضاء أقوى تعني وصلة سيئة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Sampling and quantization",
+    "ar": "أخذ العينات والتكميم (Sampling and quantization)"
+   },
+   "idea": [
+    {
+     "en": "Think of a film. A movie is a series of still photos shown quickly, and your eye sees smooth motion. If the photos are taken too slowly, a spinning wheel looks as if it turns backwards. Sampling is taking those photos of a signal. Then think of measuring a child's height with a ruler marked only in whole centimetres: you must round to the nearest mark. That rounding is quantization.",
+     "ar": "فكّر في فيلم سينمائي. الفيلم سلسلة صور ثابتة تُعرض بسرعة فترى عينك حركة سلسة. وإذا التُقطت الصور ببطء شديد تبدو العجلة الدوارة كأنها تدور إلى الخلف. أخذ العينات (Sampling) هو التقاط هذه الصور للإشارة. ثم فكّر في قياس طول طفل بمسطرة مقسمة إلى سنتيمترات كاملة فقط: يجب أن تقرّب إلى أقرب علامة. هذا التقريب هو التكميم (Quantization)."
+    },
+    {
+     "en": "Together they turn an analog signal into numbers that a computer can store. Sampling cuts the time into steps, and quantization cuts the voltage into steps. The film picture stops being accurate in one point: for a band-limited signal, a fast enough sampling loses nothing at all, and the original can be rebuilt exactly. Quantization, in contrast, always loses a small amount that can never be recovered.",
+     "ar": "يحولان معًا الإشارة التماثلية إلى أرقام يستطيع الحاسوب تخزينها. أخذ العينات يقطّع الزمن إلى خطوات والتكميم يقطّع الجهد إلى خطوات. تتوقف صورة الفيلم عن الدقة في نقطة واحدة: الإشارة المحدودة النطاق إذا أُخذت عيناتها بسرعة كافية فلا يضيع منها شيء ويمكن إعادة بنائها تمامًا. أما التكميم فيفقد دائمًا قدرًا صغيرًا لا يمكن استرجاعه."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Sampling theorem (Nyquist): a signal with highest frequency $f_{max}$ is fully determined by samples taken at $f_s\\ge2f_{max}$. The minimum $2f_{max}$ is the Nyquist rate. If $f_s<2f_{max}$, high frequencies appear as false low frequencies (aliasing): a tone at $f$ looks like $|f-f_s|$ when $f_s/2<f<f_s$. To prevent it, put an anti-aliasing low-pass filter before the sampler, and sample a little above $2f_{max}$ (for example 8 kHz for telephone speech limited to 4 kHz).",
+     "ar": "نظرية أخذ العينات (نايكويست Nyquist): الإشارة التي أعلى تردد فيها $f_{max}$ تتحدد كاملة بعيناتها إذا كان $f_s\\ge2f_{max}$. والحد الأدنى $2f_{max}$ هو معدل نايكويست (Nyquist rate). إذا كان $f_s<2f_{max}$ تظهر الترددات العالية كترددات منخفضة كاذبة (التداخل Aliasing): النغمة عند $f$ تبدو كأنها $|f-f_s|$ عندما $f_s/2<f<f_s$. للوقاية نضع مرشح تمرير منخفض مانعًا للتداخل (Anti-aliasing filter) قبل أخذ العينات ونأخذ العينات أعلى قليلًا من $2f_{max}$ (مثلًا 8 kHz لكلام الهاتف المحدود بـ 4 kHz)."
+    },
+    {
+     "en": "A quantizer with $n$ bits has $L=2^n$ levels. For a signal range from $-m_p$ to $+m_p$ the step size is $\\Delta=\\frac{2m_p}{L}$. The error is at most $\\frac{\\Delta}{2}$ and the error power is $\\frac{\\Delta^2}{12}$ (uniform error). For a full-scale sine wave the signal-to-quantization-noise ratio is $\\text{SQNR}=6.02n+1.76$ dB. Each extra bit adds about 6 dB. For a weak signal the SQNR is worse, so the real signal is often compressed before quantizing (companding), which gives small signals finer steps.",
+     "ar": "المكمّم ذو $n$ بت له $L=2^n$ مستوى. وللإشارة التي مداها من $-m_p$ إلى $+m_p$ تكون الخطوة $\\Delta=\\frac{2m_p}{L}$. الخطأ أقصاه $\\frac{\\Delta}{2}$ وقدرة الخطأ $\\frac{\\Delta^2}{12}$ (خطأ منتظم التوزيع). ولموجة جيبية بكامل المدى تكون نسبة الإشارة إلى ضوضاء التكميم $\\text{SQNR}=6.02n+1.76$ dB. كل بت إضافي يضيف نحو 6 dB. وللإشارة الضعيفة تكون SQNR أسوأ لذلك تُضغط الإشارة الحقيقية عادةً قبل التكميم (Companding) فتحصل الإشارات الصغيرة على خطوات أدق."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now choose a sampling rate, predict aliasing, and compute the step size, the error and the SNR of an n-bit quantizer.",
+     "ar": "تستطيع الآن اختيار معدل العينات والتنبؤ بالتداخل وحساب الخطوة والخطأ و SNR لمكمّم من n بت."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "An audio signal has frequencies up to 20 kHz and is sampled at 44.1 kHz with 16 bits. Find the Nyquist rate and the SQNR for a full-scale sine. Then a 25 kHz tone is sampled at 44.1 kHz without a filter, which frequency does it appear at?",
+      "ar": "إشارة صوتية ترددها حتى 20 kHz وتؤخذ عيناتها عند 44.1 kHz بـ 16 بت. أوجد معدل نايكويست و SQNR لموجة جيبية كاملة المدى. ثم تؤخذ عينات نغمة 25 kHz عند 44.1 kHz بدون مرشح، عند أي تردد تظهر؟"
+     },
+     "steps": [
+      {
+       "en": "Nyquist rate = 2 x 20 = 40 kHz. The 44.1 kHz rate is above it, so there is a safety space for the filter.",
+       "ar": "معدل نايكويست = 2 x 20 = 40 kHz. ومعدل 44.1 kHz أعلى منه فيوجد حيز أمان للمرشح."
+      },
+      {
+       "en": "$\\text{SQNR}=6.02\\times16+1.76=98.08$ dB.",
+       "ar": "نحسب: $\\text{SQNR}=6.02\\times16+1.76=98.08$ dB."
+      },
+      {
+       "en": "25 kHz is above fs/2 = 22.05 kHz, so it aliases.",
+       "ar": "التردد 25 kHz أعلى من fs/2 = 22.05 kHz لذلك يحدث تداخل."
+      },
+      {
+       "en": "Alias = 44.1 - 25 = 19.1 kHz, inside the audio band, so it cannot be removed later.",
+       "ar": "التردد الكاذب = 44.1 - 25 = 19.1 kHz وهو داخل نطاق الصوت فلا يمكن إزالته لاحقًا."
+      }
+     ],
+     "ans": {
+      "en": "40 kHz; 98.08 dB; alias at 19.1 kHz",
+      "ar": "40 kHz و 98.08 dB والتردد الكاذب 19.1 kHz"
+     }
+    },
+    {
+     "q": {
+      "en": "A quantizer has a range of -4 V to +4 V and 3 bits. Find the number of levels, the step size and the maximum error. Which level represents a sample of 2.3 V (levels at the middle of each step) and what is the error?",
+      "ar": "مكمّم مداه من -4 V إلى +4 V وله 3 بت. أوجد عدد المستويات والخطوة وأقصى خطأ. أي مستوى يمثل عينة 2.3 V (المستويات في منتصف كل خطوة) وما الخطأ؟"
+     },
+     "steps": [
+      {
+       "en": "$L=2^3=8$ levels.",
+       "ar": "$L=2^3=8$ مستويات."
+      },
+      {
+       "en": "$\\Delta=\\frac{8}{8}=1$ V, maximum error $=0.5$ V.",
+       "ar": "$\\Delta=\\frac{8}{8}=1$ V وأقصى خطأ $=0.5$ V."
+      },
+      {
+       "en": "The levels are -3.5, -2.5, -1.5, -0.5, +0.5, +1.5, +2.5, +3.5 V.",
+       "ar": "المستويات هي -3.5 و -2.5 و -1.5 و -0.5 و +0.5 و +1.5 و +2.5 و +3.5 V."
+      },
+      {
+       "en": "2.3 V lies in the step 2 to 3 V, so it becomes 2.5 V. The error is 0.2 V, less than 0.5 V.",
+       "ar": "القيمة 2.3 V تقع في الخطوة من 2 إلى 3 V فتصبح 2.5 V. الخطأ 0.2 V وهو أقل من 0.5 V."
+      }
+     ],
+     "ans": {
+      "en": "8 levels, step 1 V, max error 0.5 V; 2.3 V becomes 2.5 V with error 0.2 V",
+      "ar": "8 مستويات والخطوة 1 V وأقصى خطأ 0.5 V؛ العينة 2.3 V تصبح 2.5 V بخطأ 0.2 V"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A student samples a 5 kHz tone at 8 kHz and says the sampling is fine because 8 kHz is more than 5 kHz.",
+      "ar": "طالب يأخذ عينات نغمة 5 kHz عند 8 kHz ويقول إن هذا جيد لأن 8 kHz أكبر من 5 kHz."
+     },
+     "cause": {
+      "en": "The student forgets the factor 2 in the theorem.",
+      "ar": "ينسى الطالب العامل 2 في النظرية."
+     },
+     "right": {
+      "en": "Sampling must be at least twice the highest frequency, so at least 10 kHz. At 8 kHz the tone appears at 8 - 5 = 3 kHz.",
+      "ar": "يجب أن يكون الأخذ على الأقل ضعف أعلى تردد أي 10 kHz على الأقل. عند 8 kHz تظهر النغمة عند 8 - 5 = 3 kHz."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student says more samples per second always means a better quantization.",
+      "ar": "يقول طالب إن زيادة العينات في الثانية تعني دائمًا تكميمًا أفضل."
+     },
+     "cause": {
+      "en": "Sampling and quantization are mixed up.",
+      "ar": "خلط بين أخذ العينات والتكميم."
+     },
+     "right": {
+      "en": "Sampling rate decides if the signal shape is kept in time. The number of bits decides how fine the amplitude is. SQNR depends on the bits.",
+      "ar": "معدل العينات يقرر حفظ شكل الإشارة في الزمن. وعدد البتات يقرر دقة السعة. و SQNR تعتمد على البتات."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student thinks an anti-aliasing filter can be placed after sampling.",
+      "ar": "طالب يظن أنه يمكن وضع مرشح منع التداخل بعد أخذ العينات."
+     },
+     "cause": {
+      "en": "The student treats aliasing as noise that a filter can remove later.",
+      "ar": "يعتبر التداخل ضوضاء يمكن مرشحًا أن يزيلها لاحقًا."
+     },
+     "right": {
+      "en": "After sampling, the alias is a real frequency inside the band and cannot be told apart from the signal. The filter must come before the sampler.",
+      "ar": "بعد أخذ العينات يصبح التردد الكاذب ترددًا حقيقيًا داخل النطاق ولا يمكن تمييزه عن الإشارة. يجب أن يكون المرشح قبل أخذ العينات."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Pulse code modulation (PCM): bit rate, SNR and bandwidth",
+    "ar": "تضمين النبض الرمزي (PCM): معدل البتات و SNR وعرض النطاق"
+   },
+   "idea": [
+    {
+     "en": "Imagine reading a long story over the phone to a friend who writes it down. You do not describe the shape of the sound. You spell each word letter by letter, and your friend copies the letters. Even if the line is noisy, as long as he can tell a letter from another, the copy is perfect. PCM does the same with voltage: it spells each sample as a number written in bits.",
+     "ar": "تخيّل أنك تقرأ قصة طويلة بالهاتف على صديق يكتبها. أنت لا تصف شكل الصوت بل تتهجى كل كلمة حرفًا حرفًا وصديقك ينسخ الحروف. وحتى لو كان الخط مليئًا بالضوضاء فما دام يميز حرفًا من آخر فالنسخة تكون مثالية. PCM تفعل الشيء نفسه بالجهد: تتهجى كل عينة كرقم مكتوب بالبتات."
+    },
+    {
+     "en": "PCM has three steps: sample, quantize and encode each level as an n-bit binary word. At the receiver, the bits are decoded back to levels and smoothed. The spelling picture stops being accurate in cost: spelling needs a lot more bandwidth than the original voice, because many pulses are sent for every sample. This is the price for protection against noise.",
+     "ar": "تتكون PCM من ثلاث خطوات: أخذ العينات والتكميم وترميز كل مستوى بكلمة ثنائية من $n$ بت. وفي المستقبل تُفك البتات إلى مستويات وتُنعّم. تتوقف صورة التهجئة عن الدقة في التكلفة: التهجئة تحتاج عرض نطاق أكبر بكثير من الصوت الأصلي لأن نبضات كثيرة تُرسل لكل عينة. هذا هو ثمن الحماية من الضوضاء."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Bit rate: $R_b=n\\,f_s$ (bits per second). For telephone speech, $f_s=8000$ and $n=8$, so $R_b=64$ kbps. The number of levels is $L=2^n$ and the number of bits for $L$ levels is $n=\\lceil\\log_2L\\rceil$. The quantization SNR is $6.02n+1.76$ dB, so to reach a required SNR we choose the smallest $n$ with $6.02n+1.76\\ge\\text{SNR}_{req}$. Repeaters regenerate pulses, so noise does not build up along the path as in analog systems.",
+     "ar": "معدل البتات: $R_b=n\\,f_s$ (بت في الثانية). لكلام الهاتف $f_s=8000$ و $n=8$ فيكون $R_b=64$ kbps. عدد المستويات $L=2^n$ وعدد البتات لـ $L$ مستوى هو $n=\\lceil\\log_2L\\rceil$. و SNR التكميم تساوي $6.02n+1.76$ dB لذلك لبلوغ SNR مطلوبة نختار أصغر $n$ تحقق $6.02n+1.76\\ge\\text{SNR}_{req}$. المعيدات (Repeaters) تعيد توليد النبضات فلا تتراكم الضوضاء على الطريق كما في الأنظمة التماثلية."
+    },
+    {
+     "en": "Bandwidth: sending $R_b$ bits per second needs at least $\\frac{R_b}{2}$ hertz (Nyquist limit for binary pulses), and a practical system needs somewhat more. So $B_{PCM}\\ge\\frac{nf_s}{2}$. For speech this is 32 kHz or more, compared with 4 kHz for the analog voice: PCM trades bandwidth for noise immunity. Related ideas: DPCM sends the difference between a sample and a prediction, which needs fewer bits, and delta modulation uses a single bit per sample at a high sampling rate. Companding with the $\\mu$-law or A-law makes weak signals quantized finely, so 8 bits give the quality of a longer code for speech.",
+     "ar": "عرض النطاق: إرسال $R_b$ بت في الثانية يحتاج على الأقل $\\frac{R_b}{2}$ هرتز (حد نايكويست للنبضات الثنائية) والنظام العملي يحتاج أكثر قليلًا. إذن $B_{PCM}\\ge\\frac{nf_s}{2}$. للكلام هذا 32 kHz أو أكثر مقارنةً بـ 4 kHz للصوت التماثلي: تبادل PCM عرض النطاق بحصانة من الضوضاء. أفكار مرتبطة: DPCM ترسل الفرق بين العينة وتنبؤ بها فتحتاج بتات أقل، والتضمين الدلتا (Delta modulation) يستعمل بتًا واحدًا لكل عينة بمعدل عينات عالٍ. والضغط والتمدد بقانون $\\mu$ أو A (Companding) يجعل الإشارات الضعيفة تُكمَّم بدقة فتعطي 8 بت جودة كلام أفضل من كود أطول."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now find the number of bits for a required quality, the bit rate and the minimum bandwidth of a PCM link, and explain what PCM gains and costs.",
+     "ar": "تستطيع الآن إيجاد عدد البتات لجودة مطلوبة ومعدل البتات وأقل عرض نطاق لوصلة PCM وشرح ما تكسبه PCM وما تكلفه."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A signal limited to 4 kHz must be sent by PCM with a quantization SNR of at least 40 dB. Find the sampling rate, the number of bits, the actual SNR, the bit rate and the minimum bandwidth.",
+      "ar": "إشارة محدودة بـ 4 kHz يجب إرسالها بـ PCM بنسبة SNR للتكميم لا تقل عن 40 dB. أوجد معدل العينات وعدد البتات وSNR الفعلية ومعدل البتات وأقل عرض نطاق."
+     },
+     "steps": [
+      {
+       "en": "Sampling rate = 2 x 4 = 8 kHz.",
+       "ar": "معدل العينات = 2 x 4 = 8 kHz."
+      },
+      {
+       "en": "$6.02n+1.76\\ge40$ gives $n\\ge6.35$, so $n=7$.",
+       "ar": "المتراجحة $6.02n+1.76\\ge40$ تعطي $n\\ge6.35$ إذن $n=7$."
+      },
+      {
+       "en": "Actual SNR $=6.02\\times7+1.76=43.90$ dB and the number of levels is $2^7=128$.",
+       "ar": "SNR الفعلية $=6.02\\times7+1.76=43.90$ dB وعدد المستويات $2^7=128$."
+      },
+      {
+       "en": "$R_b=7\\times8000=56$ kbps, so $B_{min}=\\frac{56}{2}=28$ kHz.",
+       "ar": "$R_b=7\\times8000=56$ kbps إذن $B_{min}=\\frac{56}{2}=28$ kHz."
+      }
+     ],
+     "ans": {
+      "en": "8 kHz, 7 bits, 43.90 dB, 56 kbps, 28 kHz",
+      "ar": "8 kHz و 7 بت و 43.90 dB و 56 kbps و 28 kHz"
+     }
+    },
+    {
+     "q": {
+      "en": "A stereo music CD uses 44.1 kHz, 16 bits per sample and 2 channels. Find the bit rate in Mbps and the storage in MB for 3 minutes (1 MB = 10^6 bytes).",
+      "ar": "قرص موسيقى ستيريو يستعمل 44.1 kHz و 16 بت لكل عينة وقناتين. أوجد معدل البتات بالـ Mbps والتخزين بالـ MB لمدة 3 دقائق (1 MB = 10^6 بايت)."
+     },
+     "steps": [
+      {
+       "en": "Bit rate $=44100\\times16\\times2=1{,}411{,}200$ bps $=1.4112$ Mbps.",
+       "ar": "معدل البتات $=44100\\times16\\times2=1{,}411{,}200$ bps $=1.4112$ Mbps."
+      },
+      {
+       "en": "3 minutes = 180 s.",
+       "ar": "3 دقائق = 180 ثانية."
+      },
+      {
+       "en": "Bits $=1{,}411{,}200\\times180=254{,}016{,}000$ bits.",
+       "ar": "البتات $=1{,}411{,}200\\times180=254{,}016{,}000$ بت."
+      },
+      {
+       "en": "Bytes = 254,016,000 / 8 = 31,752,000, which is 31.752 MB.",
+       "ar": "البايتات = 254,016,000 / 8 = 31,752,000 أي 31.752 MB."
+      }
+     ],
+     "ans": {
+      "en": "1.4112 Mbps and 31.75 MB",
+      "ar": "1.4112 Mbps و 31.75 MB"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A student says PCM uses less bandwidth than analog because it is digital.",
+      "ar": "يقول طالب إن PCM تستعمل عرض نطاق أقل من التماثلي لأنها رقمية."
+     },
+     "cause": {
+      "en": "Digital is wrongly linked with efficient.",
+      "ar": "يُربط الرقمي خطأً بالكفاءة."
+     },
+     "right": {
+      "en": "PCM needs much more bandwidth than the analog voice (28 kHz and more against 4 kHz). It gains noise immunity and easy multiplexing and storage.",
+      "ar": "تحتاج PCM عرض نطاق أكبر بكثير من الصوت التماثلي (28 kHz وأكثر مقابل 4 kHz). وتكسب مناعة من الضوضاء وسهولة الدمج والتخزين."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student uses n = 8 bits for 100 levels and says 8 is the exact number.",
+      "ar": "طالب يستعمل n = 8 بت لـ 100 مستوى ويقول إن 8 هو العدد الدقيق."
+     },
+     "cause": {
+      "en": "The student forgets to round the logarithm up.",
+      "ar": "ينسى تقريب اللوغاريتم إلى الأعلى."
+     },
+     "right": {
+      "en": "$\\log_2100=6.64$, rounded up gives 7 bits (128 levels is enough). 8 bits would be 256 levels.",
+      "ar": "$\\log_2100=6.64$ وتقريبه إلى الأعلى يعطي 7 بت (كافية 128 مستوى). و 8 بت تعطي 256 مستوى."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student takes the bit rate as the sampling rate.",
+      "ar": "طالب يعتبر معدل البتات هو معدل العينات."
+     },
+     "cause": {
+      "en": "The two have the same unit of 1 per second.",
+      "ar": "الاثنان لهما الوحدة نفسها 1 لكل ثانية."
+     },
+     "right": {
+      "en": "The bit rate is the sampling rate multiplied by the bits per sample: 8000 x 8 = 64,000 bps.",
+      "ar": "معدل البتات هو معدل العينات مضروبًا في عدد البتات لكل عينة: 8000 x 8 = 64,000 bps."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Line coding: NRZ, RZ, AMI and Manchester",
+    "ar": "الترميز الخطي: NRZ و RZ و AMI و Manchester (Line coding)"
+   },
+   "idea": [
+    {
+     "en": "Imagine sending bits with a torch at night. You could keep the torch on for a 1 and off for a 0. But if you send twenty zeros in a row, your friend sees darkness and cannot tell if you are still there or if you stopped. A better rule is to flash at the middle of every bit, so that the friend can keep his own clock.",
+     "ar": "تخيّل أنك ترسل بتات بمصباح يدوي في الليل. يمكنك أن تُبقي المصباح مضاءً للبت 1 ومطفأً للبت 0. لكن إذا أرسلت عشرين صفرًا متتالية يرى صديقك الظلام ولا يعرف هل ما زلت موجودًا أم توقفت. القاعدة الأفضل أن تومض في منتصف كل بت ليتمكن صديقك من ضبط ساعته."
+    },
+    {
+     "en": "A line code is the rule that turns bits into voltage pulses for a cable. A good code has no long flat stretches (so the receiver can recover the clock), no DC component (so transformers and couplers work) and a narrow spectrum. The torch picture stops being accurate because there is a price: the codes with a flash in every bit need double the bandwidth.",
+     "ar": "الترميز الخطي (Line coding) هو القاعدة التي تحول البتات إلى نبضات جهد على الكابل. الكود الجيد ليس فيه مقاطع طويلة ثابتة (ليستخرج المستقبل الساعة) ولا مركبة تيار مستمر DC (لتعمل المحولات والمكثفات) وطيفه ضيق. تتوقف صورة المصباح عن الدقة لأن هناك ثمنًا: الأكواد التي فيها ومضة في كل بت تحتاج ضعف عرض النطاق."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Main codes. Unipolar NRZ: 1 is $+A$, 0 is $0$ (has a DC part). Polar NRZ: 1 is $+A$, 0 is $-A$ (no DC when 0 and 1 are equally likely). RZ: the pulse returns to zero in the middle of the bit. AMI (alternate mark inversion): 0 is zero volts and each 1 is $+A$ or $-A$ alternately, so there is no DC and a single error is easy to see. Manchester: every bit has a transition in the middle. With the IEEE 802.3 convention a 1 is low-then-high and a 0 is high-then-low (other books use the opposite).",
+     "ar": "الأكواد الرئيسية. NRZ أحادي القطبية (Unipolar): البت 1 هو $+A$ والبت 0 هو $0$ (فيه مركبة DC). NRZ ثنائي القطبية (Polar): 1 هو $+A$ و 0 هو $-A$ (لا DC عندما يتساوى احتمال 0 و 1). RZ: ترجع النبضة إلى الصفر في منتصف البت. AMI (انعكاس العلامة المتناوب): البت 0 جهده صفر وكل بت 1 يكون $+A$ و $-A$ بالتناوب فلا يوجد DC ويسهل ملاحظة الخطأ الواحد. Manchester: في كل بت انتقال في المنتصف. وبحسب اصطلاح IEEE 802.3 يكون 1 منخفضًا ثم مرتفعًا و 0 مرتفعًا ثم منخفضًا (وكتب أخرى تعكس ذلك)."
+    },
+    {
+     "en": "Bandwidth: a code with pulse rate $R_s$ (pulses per second) has a first-null bandwidth of about $R_s$ for NRZ and about $2R_s$ for RZ and Manchester, because their pulses are half as wide (so for Manchester the first null is at twice the bit rate, $2R_b$). A code must also support clock recovery. NRZ has none for long runs of equal bits, AMI loses clock on long runs of zeros (fixed by substitution rules such as B8ZS), and Manchester always has a transition.",
+     "ar": "عرض النطاق: لكود معدل نبضاته $R_s$ نبضة في الثانية يكون عرض النطاق حتى أول صفر طيفي نحو $R_s$ في NRZ ونحو $2R_s$ في RZ و Manchester لأن نبضاتها بنصف العرض (فالصفر الأول في Manchester عند ضعف معدل البتات $2R_b$). ويجب أن يساعد الكود على استخراج الساعة (Clock recovery). NRZ لا يفعل ذلك في سلسلة طويلة من البتات المتساوية و AMI يفقد الساعة في سلسلة طويلة من الأصفار (يُعالج بقواعد استبدال مثل B8ZS) و Manchester فيه انتقال دائمًا."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now draw the waveform of a bit pattern in each code, and choose a code by looking at DC content, clock recovery and bandwidth.",
+     "ar": "تستطيع الآن رسم شكل موجة نمط من البتات في كل كود واختيار الكود بالنظر إلى مركبة DC واستخراج الساعة وعرض النطاق."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Encode the bits 1 0 1 1 0 0 1 with AMI and with Manchester (IEEE 802.3 convention: 1 is low then high, 0 is high then low).",
+      "ar": "رمّز البتات 1 0 1 1 0 0 1 بـ AMI وبـ Manchester (اصطلاح IEEE 802.3: البت 1 منخفض ثم مرتفع والبت 0 مرتفع ثم منخفض)."
+     },
+     "steps": [
+      {
+       "en": "AMI: the 1s alternate in sign, starting with +. First 1 is +.",
+       "ar": "AMI: تتناوب إشارة البتات 1 وتبدأ بـ +. البت 1 الأول هو +."
+      },
+      {
+       "en": "Second 1 (third bit) is -, third 1 (fourth bit) is +, the last 1 is -. The zeros are 0.",
+       "ar": "البت 1 الثاني (البت الثالث) هو - والثالث (البت الرابع) هو + والأخير هو -. والأصفار 0."
+      },
+      {
+       "en": "AMI result: + 0 - + 0 0 -.",
+       "ar": "نتيجة AMI: + 0 - + 0 0 -."
+      },
+      {
+       "en": "Manchester (half-bit levels, L = low, H = high): 1 = LH, 0 = HL gives LH HL LH LH HL HL LH.",
+       "ar": "Manchester (مستويات نصف البت، L منخفض و H مرتفع): 1 = LH و 0 = HL فتكون LH HL LH LH HL HL LH."
+      }
+     ],
+     "ans": {
+      "en": "AMI: + 0 - + 0 0 -; Manchester: LH HL LH LH HL HL LH",
+      "ar": "AMI: + 0 - + 0 0 -؛ Manchester: LH HL LH LH HL HL LH"
+     }
+    },
+    {
+     "q": {
+      "en": "A link sends 10 Mbps. Compare the first-null bandwidth of polar NRZ and Manchester and the pulse (signalling) rate of Manchester. Also, for unipolar NRZ with equally likely bits and amplitude A = 4 V, find the DC level.",
+      "ar": "وصلة ترسل 10 Mbps. قارن عرض النطاق حتى أول صفر لـ NRZ ثنائي القطبية و Manchester ومعدل النبضات في Manchester. وفي NRZ أحادي القطبية مع احتمال متساوٍ للبتات وسعة A = 4 V أوجد مستوى DC."
+     },
+     "steps": [
+      {
+       "en": "Polar NRZ: first null at the bit rate, so 10 MHz.",
+       "ar": "NRZ ثنائي القطبية: أول صفر عند معدل البتات أي 10 MHz."
+      },
+      {
+       "en": "Manchester: first null at twice the bit rate, so 20 MHz.",
+       "ar": "Manchester: أول صفر عند ضعف معدل البتات أي 20 MHz."
+      },
+      {
+       "en": "Manchester uses 2 pulses (half bits) per bit: 20 million pulses per second.",
+       "ar": "Manchester يستعمل نبضتين (نصفي بت) لكل بت: 20 مليون نبضة في الثانية."
+      },
+      {
+       "en": "Unipolar NRZ DC = 0.5 x 4 + 0.5 x 0 = 2 V.",
+       "ar": "مستوى DC لـ NRZ أحادي القطبية = 0.5 x 4 + 0.5 x 0 = 2 V."
+      }
+     ],
+     "ans": {
+      "en": "10 MHz against 20 MHz, 20 M pulses per s; DC = 2 V",
+      "ar": "10 MHz مقابل 20 MHz و 20 مليون نبضة في الثانية؛ DC = 2 V"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A student says Manchester is better because it has no bandwidth cost.",
+      "ar": "يقول طالب إن Manchester أفضل لأنه بلا كلفة في عرض النطاق."
+     },
+     "cause": {
+      "en": "Only the clock benefit is remembered.",
+      "ar": "يتذكر الطالب فائدة الساعة فقط."
+     },
+     "right": {
+      "en": "Manchester needs about twice the bandwidth of NRZ for the same bit rate. It is used where simple clock recovery matters more.",
+      "ar": "يحتاج Manchester نحو ضعف عرض نطاق NRZ لنفس معدل البتات. ويُستعمل حيث تكون سهولة استخراج الساعة أهم."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student draws the AMI sequence with all 1s as +.",
+      "ar": "طالب يرسم تتابع AMI وكل البتات 1 فيه +."
+     },
+     "cause": {
+      "en": "The student thinks of polar NRZ.",
+      "ar": "يفكر الطالب في NRZ ثنائي القطبية."
+     },
+     "right": {
+      "en": "In AMI the 1s alternate between + and -. The zeros stay at 0 V.",
+      "ar": "في AMI تتناوب البتات 1 بين + و -. وتبقى الأصفار عند 0 V."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student says bit rate and baud rate are the same for every line code.",
+      "ar": "يقول طالب إن معدل البتات ومعدل الباود متساويان في كل ترميز خطي."
+     },
+     "cause": {
+      "en": "The student forgets the number of pulses per bit.",
+      "ar": "ينسى الطالب عدد النبضات لكل بت."
+     },
+     "right": {
+      "en": "Baud counts pulses per second. For NRZ it equals the bit rate, but for Manchester it is twice the bit rate.",
+      "ar": "الباود يعد النبضات في الثانية. وفي NRZ يساوي معدل البتات أما في Manchester فيساوي ضعفه."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Digital modulation: ASK, FSK, PSK, QAM, bit rate and baud rate",
+    "ar": "التضمين الرقمي: ASK و FSK و PSK و QAM ومعدل البتات ومعدل الباود (Digital modulation)"
+   },
+   "idea": [
+    {
+     "en": "A raw square pulse cannot travel far through the air, so we put the bits on a carrier wave, as radio does. Think of a person who sends messages with a flashlight in three ways: strong light or weak light (amplitude), a different colour (frequency), or a lamp that is turned half a turn (phase). Each way gives a different digital modulation.",
+     "ar": "النبضة المربعة الخام لا تسافر بعيدًا في الهواء، لذلك نضع البتات على موجة حاملة كما يفعل الراديو. تخيّل شخصًا يرسل رسائل بمصباح يدوي بثلاث طرق: ضوء قوي أو ضعيف (السعة) أو لون مختلف (التردد) أو مصباح يُدار نصف دورة (الطور). كل طريقة تعطي تضمينًا رقميًا مختلفًا."
+    },
+    {
+     "en": "ASK (amplitude shift keying) changes the amplitude, FSK (frequency shift keying) the frequency, PSK (phase shift keying) the phase. QAM (quadrature amplitude modulation) changes amplitude and phase together, so one symbol can carry several bits. The flashlight picture stops being accurate because the receiver must tell the symbols apart in noise, and symbols that are closer together are easier to confuse.",
+     "ar": "تغير ASK (إزاحة السعة Amplitude Shift Keying) السعة وتغير FSK (إزاحة التردد Frequency Shift Keying) التردد وتغير PSK (إزاحة الطور Phase Shift Keying) الطور. وتغير QAM (التضمين الاتساعي التربيعي Quadrature Amplitude Modulation) السعة والطور معًا فيحمل الرمز الواحد عدة بتات. تتوقف صورة المصباح عن الدقة لأن المستقبل يجب أن يميز الرموز في وجود الضوضاء، والرموز المتقاربة أسهل في الخلط."
+    }
+   ],
+   "rule": [
+    {
+     "en": "A symbol is one signal state held for the symbol time $T_s$. With $M$ possible symbols each symbol carries $\\log_2M$ bits. The symbol rate (baud rate) $D$ and the bit rate $R_b$ are linked by $R_b=D\\log_2M$. Examples: BPSK ($M=2$) 1 bit per symbol, QPSK ($M=4$) 2 bits, 8-PSK 3 bits, 16-QAM 4 bits, 64-QAM 6 bits. Bit rate counts bits, baud counts symbols, and they are equal only when $M=2$.",
+     "ar": "الرمز (Symbol) هو حالة واحدة للإشارة تدوم زمن الرمز $T_s$. إذا كان عدد الرموز الممكنة $M$ فكل رمز يحمل $\\log_2M$ بت. معدل الرموز أو الباود (Baud rate) $D$ ومعدل البتات $R_b$ يرتبطان بالعلاقة $R_b=D\\log_2M$. أمثلة: BPSK ($M=2$) بت واحد لكل رمز و QPSK ($M=4$) بتان و 8-PSK ثلاث بتات و 16-QAM أربع بتات و 64-QAM ست بتات. معدل البتات يعد البتات والباود يعد الرموز ولا يتساويان إلا عندما $M=2$."
+    },
+    {
+     "en": "Bandwidth: a passband signal with pulse shaping of roll-off $r$ needs $B=(1+r)D$ (for ASK, PSK and QAM). For FSK it is about $B\\approx|f_1-f_0|+2D$ for binary FSK (a Carson-like estimate). Bandwidth efficiency is $\\eta=\\frac{R_b}{B}$ in bit/s/Hz. With ideal pulses $r=0$ we get $\\eta=\\log_2M$. So raising $M$ packs more bits in the same bandwidth. The cost is that the points of the constellation (the picture of the symbols in the plane) are closer, so more SNR is needed for the same error rate. Constant-amplitude schemes (PSK, FSK) suit nonlinear amplifiers, QAM needs a linear one.",
+     "ar": "عرض النطاق: إشارة المرور الحزمي مع تشكيل نبضات بمعامل انحدار (Roll-off) $r$ تحتاج $B=(1+r)D$ (في ASK و PSK و QAM). وفي FSK الثنائي يكون نحو $B\\approx|f_1-f_0|+2D$ (تقدير شبيه بكارسون). كفاءة عرض النطاق (Bandwidth efficiency) هي $\\eta=\\frac{R_b}{B}$ بالبت/ث/هرتز. وبنبضات مثالية $r=0$ يكون $\\eta=\\log_2M$. إذن رفع $M$ يضع بتات أكثر في عرض النطاق نفسه. والثمن أن نقاط الكوكبة (Constellation) وهي صورة الرموز على المستوى تقترب من بعضها فتلزم SNR أعلى لنفس معدل الخطأ. الأنظمة ثابتة السعة (PSK و FSK) تناسب المضخمات غير الخطية بينما QAM تحتاج مضخمًا خطيًا."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now find the baud rate, the bandwidth and the efficiency of a digital modulation, and say what is gained and lost when the number of symbols grows.",
+     "ar": "تستطيع الآن إيجاد معدل الباود وعرض النطاق والكفاءة لتضمين رقمي وقول ما يُكسب وما يُفقد عند زيادة عدد الرموز."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A modem sends 12 Mbps using 16-QAM with a raised-cosine pulse of roll-off 0.25. Find the baud rate, the bandwidth and the bandwidth efficiency.",
+      "ar": "مودم يرسل 12 Mbps بـ 16-QAM مع نبضة جيب تمام مرفوع بمعامل انحدار 0.25. أوجد معدل الباود وعرض النطاق وكفاءة عرض النطاق."
+     },
+     "steps": [
+      {
+       "en": "16-QAM carries $\\log_216=4$ bits per symbol.",
+       "ar": "16-QAM تحمل $\\log_216=4$ بت لكل رمز."
+      },
+      {
+       "en": "$D=\\frac{12\\times10^6}{4}=3\\times10^6$ baud.",
+       "ar": "$D=\\frac{12\\times10^6}{4}=3\\times10^6$ باود."
+      },
+      {
+       "en": "$B=(1+0.25)\\times3=3.75$ MHz.",
+       "ar": "نحسب: $B=(1+0.25)\\times3=3.75$ MHz."
+      },
+      {
+       "en": "$\\eta=\\frac{12}{3.75}=3.2$ bit/s/Hz.",
+       "ar": "$\\eta=\\frac{12}{3.75}=3.2$ بت/ث/هرتز."
+      }
+     ],
+     "ans": {
+      "en": "3 Mbaud, 3.75 MHz, 3.2 bit/s/Hz",
+      "ar": "3 Mbaud و 3.75 MHz و 3.2 bit/s/Hz"
+     }
+    },
+    {
+     "q": {
+      "en": "A channel has 6 MHz bandwidth and the system uses 64-QAM with roll-off 0.2. Find the baud rate, the bit rate and the efficiency. Then a binary FSK uses 1070 Hz and 1270 Hz at 300 baud, estimate its bandwidth.",
+      "ar": "قناة عرضها 6 MHz والنظام يستعمل 64-QAM بمعامل انحدار 0.2. أوجد معدل الباود ومعدل البتات والكفاءة. ثم FSK ثنائي يستعمل 1070 Hz و 1270 Hz بمعدل 300 باود، قدّر عرض نطاقه."
+     },
+     "steps": [
+      {
+       "en": "$D=\\frac{B}{1+r}=\\frac{6}{1.2}=5$ Mbaud.",
+       "ar": "نحسب: $D=\\frac{B}{1+r}=\\frac{6}{1.2}=5$ Mbaud."
+      },
+      {
+       "en": "64-QAM gives $\\log_264=6$ bits, so $R_b=5\\times6=30$ Mbps.",
+       "ar": "64-QAM تعطي $\\log_264=6$ بت إذن $R_b=5\\times6=30$ Mbps."
+      },
+      {
+       "en": "$\\eta=\\frac{30}{6}=5$ bit/s/Hz.",
+       "ar": "نحسب: $\\eta=\\frac{30}{6}=5$ bit/s/Hz."
+      },
+      {
+       "en": "FSK: $B\\approx|1270-1070|+2\\times300=200+600=800$ Hz.",
+       "ar": "نحسب: FSK: $B\\approx|1270-1070|+2\\times300=200+600=800$ Hz."
+      }
+     ],
+     "ans": {
+      "en": "5 Mbaud, 30 Mbps, 5 bit/s/Hz; FSK about 800 Hz",
+      "ar": "5 Mbaud و 30 Mbps و 5 bit/s/Hz؛ و FSK نحو 800 Hz"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A student says baud rate and bit rate are always equal.",
+      "ar": "يقول طالب إن معدل الباود ومعدل البتات متساويان دائمًا."
+     },
+     "cause": {
+      "en": "In the simple binary case they are equal and the student generalises.",
+      "ar": "هما متساويان في الحالة الثنائية البسيطة فيعمم الطالب."
+     },
+     "right": {
+      "en": "$R_b=D\\log_2M$. For QPSK the bit rate is twice the baud rate.",
+      "ar": "$R_b=D\\log_2M$. في QPSK يكون معدل البتات ضعف معدل الباود."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student says 64-QAM is always better than QPSK because it is faster.",
+      "ar": "يقول طالب إن 64-QAM أفضل دائمًا من QPSK لأنها أسرع."
+     },
+     "cause": {
+      "en": "Only the bit rate is seen, not the noise.",
+      "ar": "يرى الطالب معدل البتات ولا يرى الضوضاء."
+     },
+     "right": {
+      "en": "64-QAM has crowded points and needs a much higher SNR. On a noisy channel QPSK is the correct choice.",
+      "ar": "نقاط 64-QAM مزدحمة وتحتاج SNR أعلى بكثير. وعلى قناة ضوضائية يكون QPSK هو الاختيار الصحيح."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student finds the bandwidth as the bit rate for every scheme.",
+      "ar": "طالب يعتبر عرض النطاق هو معدل البتات في كل نظام."
+     },
+     "cause": {
+      "en": "Baseband NRZ rule is applied to passband signals.",
+      "ar": "يطبق قاعدة NRZ للنطاق الأساسي على إشارات المرور الحزمي."
+     },
+     "right": {
+      "en": "Use $B=(1+r)D$ with the baud rate $D=R_b/\\log_2M$. For QPSK this is about half of the bit rate.",
+      "ar": "استعمل $B=(1+r)D$ مع معدل الباود $D=R_b/\\log_2M$. وفي QPSK هو نحو نصف معدل البتات."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Probability of error and Shannon channel capacity",
+    "ar": "احتمال الخطأ وسعة قناة شانون (Bit error probability, Shannon capacity)"
+   },
+   "idea": [
+    {
+     "en": "Picture someone shouting a yes or no across a noisy market. If he shouts loudly, the listener rarely makes a mistake. If he whispers, the mistakes are frequent. The fraction of answers that are wrong is the error probability. Now ask: what is the fastest he can talk and still be understood almost without errors? Shannon showed there is an exact answer for this.",
+     "ar": "تخيّل شخصًا يصرخ بنعم أو لا عبر سوق مزدحم. إذا صرخ بصوت عالٍ نادرًا ما يخطئ المستمع. وإذا همس كثرت الأخطاء. نسبة الإجابات الخاطئة هي احتمال الخطأ (Error probability). والآن اسأل: ما أسرع كلام يمكنه أن يتحدث به ويُفهم تقريبًا بلا أخطاء؟ أثبت شانون أن لذلك جوابًا دقيقًا."
+    },
+    {
+     "en": "The bit error probability (or bit error rate, BER) depends on the energy per bit $E_b$ compared with the noise density $N_0$. More energy per bit or less noise gives fewer errors. Shannon's result is a limit on speed for a given bandwidth and SNR. The market picture stops being accurate because the Shannon limit is a theorem: it says a rate below capacity can be reached with good coding, but it does not say how to build the code.",
+     "ar": "احتمال خطأ البت (Bit error probability) أو معدل خطأ البت (BER) يعتمد على طاقة البت $E_b$ مقارنةً بكثافة الضوضاء $N_0$. طاقة أكبر لكل بت أو ضوضاء أقل تعني أخطاء أقل. ونتيجة شانون هي حد للسرعة عند عرض نطاق و SNR معينين. تتوقف صورة السوق عن الدقة لأن حد شانون نظرية: تقول إن معدلًا أقل من السعة يمكن بلوغه بترميز جيد لكنها لا تقول كيف نبني الكود."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For coherent BPSK (and QPSK per bit) in white noise the bit error probability is $P_b=Q\\!\\left(\\sqrt{\\frac{2E_b}{N_0}}\\right)$, where $Q(x)$ is the tail area of the standard normal curve, and $E_b/N_0$ is used as a ratio, not in dB. Also $\\frac{E_b}{N_0}=\\frac{S}{N_0R_b}=\\text{SNR}\\times\\frac{B}{R_b}$. Useful values: $E_b/N_0=7$ dB gives $P_b\\approx7.7\\times10^{-4}$, and 9.6 dB gives about $10^{-5}$. Non-coherent FSK needs about 3 dB more for the same error rate, and higher $M$ in PSK or QAM needs more $E_b/N_0$.",
+     "ar": "لـ BPSK المتزامن (و QPSK لكل بت) في ضوضاء بيضاء يكون احتمال خطأ البت $P_b=Q\\!\\left(\\sqrt{\\frac{2E_b}{N_0}}\\right)$ حيث $Q(x)$ مساحة الذيل تحت المنحنى الطبيعي القياسي، ويُستعمل $E_b/N_0$ كنسبة وليس بالديسيبل. وأيضًا $\\frac{E_b}{N_0}=\\frac{S}{N_0R_b}=\\text{SNR}\\times\\frac{B}{R_b}$. قيم مفيدة: $E_b/N_0=7$ dB تعطي $P_b\\approx7.7\\times10^{-4}$ و 9.6 dB تعطي نحو $10^{-5}$. و FSK غير المتزامن يحتاج نحو 3 dB إضافية لنفس معدل الخطأ، والقيم الأكبر لـ $M$ في PSK أو QAM تحتاج $E_b/N_0$ أكبر."
+    },
+    {
+     "en": "Shannon capacity of a channel with bandwidth $B$ and signal-to-noise ratio $S/N$ (as a ratio) is $C=B\\log_2\\left(1+\\frac{S}{N}\\right)$ bits per second. If $R_b<C$, errors can be made as small as we wish by coding. If $R_b>C$ it is impossible. To increase capacity, raise $B$ or SNR. Bandwidth helps linearly, SNR only logarithmically. The smallest possible $E_b/N_0$ for reliable communication is $\\ln2=0.693$, which is $-1.59$ dB (the Shannon limit).",
+     "ar": "سعة شانون (Shannon capacity) لقناة عرض نطاقها $B$ ونسبة إشارة إلى ضوضاء $S/N$ (كنسبة) هي $C=B\\log_2\\left(1+\\frac{S}{N}\\right)$ بت في الثانية. إذا كان $R_b<C$ يمكن جعل الأخطاء صغيرة كما نشاء بالترميز. وإذا كان $R_b>C$ فهذا مستحيل. لرفع السعة نزيد $B$ أو SNR. عرض النطاق يفيد خطيًا و SNR لوغاريتميًا فقط. وأقل $E_b/N_0$ ممكن لاتصال موثوق هو $\\ln2=0.693$ أي $-1.59$ dB (حد شانون)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now estimate the error rate of BPSK from Eb/N0 and find the maximum reliable bit rate of a channel from its bandwidth and SNR.",
+     "ar": "تستطيع الآن تقدير معدل خطأ BPSK من Eb/N0 وإيجاد أقصى معدل بتات موثوق لقناة من عرض نطاقها و SNR."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A BPSK receiver gets a signal power of 2e-14 W at a bit rate of 1 Mbps. The noise density is N0 = 4e-21 W/Hz. Find Eb/N0 as a ratio and in dB, and the bit error probability (Q of 3.162 is about 7.8e-4).",
+      "ar": "مستقبل BPSK يستقبل قدرة 2e-14 W بمعدل 1 Mbps وكثافة الضوضاء N0 = 4e-21 W/Hz. أوجد Eb/N0 كنسبة وبالديسيبل واحتمال خطأ البت (Q(3.162) تساوي نحو 7.8e-4)."
+     },
+     "steps": [
+      {
+       "en": "$E_b=\\frac{S}{R_b}=\\frac{2\\times10^{-14}}{10^6}=2\\times10^{-20}$ J.",
+       "ar": "نحسب: $E_b=\\frac{S}{R_b}=\\frac{2\\times10^{-14}}{10^6}=2\\times10^{-20}$ J."
+      },
+      {
+       "en": "$\\frac{E_b}{N_0}=\\frac{2\\times10^{-20}}{4\\times10^{-21}}=5$, which is $10\\log_{10}5=6.99$ dB.",
+       "ar": "$\\frac{E_b}{N_0}=\\frac{2\\times10^{-20}}{4\\times10^{-21}}=5$ أي $10\\log_{10}5=6.99$ dB."
+      },
+      {
+       "en": "$\\sqrt{2\\times5}=\\sqrt{10}=3.162$.",
+       "ar": "نحسب: $\\sqrt{2\\times5}=\\sqrt{10}=3.162$."
+      },
+      {
+       "en": "$P_b=Q(3.162)\\approx7.8\\times10^{-4}$, about 8 errors in every 10,000 bits.",
+       "ar": "$P_b=Q(3.162)\\approx7.8\\times10^{-4}$ أي نحو 8 أخطاء في كل 10,000 بت."
+      }
+     ],
+     "ans": {
+      "en": "Eb/N0 = 5 (6.99 dB), Pb about 7.8e-4",
+      "ar": "Eb/N0 = 5 (6.99 dB) و Pb نحو 7.8e-4"
+     }
+    },
+    {
+     "q": {
+      "en": "A telephone line has a bandwidth of 3100 Hz and a SNR of 30 dB. Find the Shannon capacity. Then a channel of 1 MHz must carry 4 Mbps without errors, find the minimum SNR as a ratio and in dB.",
+      "ar": "خط هاتف عرض نطاقه 3100 Hz و SNR تساوي 30 dB. أوجد سعة شانون. ثم قناة 1 MHz يجب أن تحمل 4 Mbps بلا أخطاء، أوجد أقل SNR كنسبة وبالديسيبل."
+     },
+     "steps": [
+      {
+       "en": "30 dB is a ratio of $10^3=1000$.",
+       "ar": "30 dB تعني نسبة $10^3=1000$."
+      },
+      {
+       "en": "$C=3100\\log_2(1001)=3100\\times9.967=30{,}898$ bps, about 30.9 kbps.",
+       "ar": "$C=3100\\log_2(1001)=3100\\times9.967=30{,}898$ bps أي نحو 30.9 kbps."
+      },
+      {
+       "en": "$4=1\\times\\log_2(1+\\text{SNR})$ so $1+\\text{SNR}=2^4=16$.",
+       "ar": "$4=1\\times\\log_2(1+\\text{SNR})$ إذن $1+\\text{SNR}=2^4=16$."
+      },
+      {
+       "en": "$\\text{SNR}=15$, which is $10\\log_{10}15=11.76$ dB.",
+       "ar": "$\\text{SNR}=15$ أي $10\\log_{10}15=11.76$ dB."
+      }
+     ],
+     "ans": {
+      "en": "C = 30.9 kbps; SNR = 15 = 11.76 dB",
+      "ar": "C = 30.9 kbps؛ و SNR = 15 = 11.76 dB"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A student puts the SNR in dB inside the Shannon formula.",
+      "ar": "طالب يضع SNR بالديسيبل داخل صيغة شانون."
+     },
+     "cause": {
+      "en": "The formula looks like it just needs the SNR number.",
+      "ar": "تبدو الصيغة وكأنها تحتاج رقم SNR فقط."
+     },
+     "right": {
+      "en": "Convert to a ratio first: 30 dB is 1000. Then C = B log2(1001).",
+      "ar": "حوّل إلى نسبة أولًا: 30 dB تساوي 1000. ثم C = B log2(1001)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student puts Eb/N0 = 7 dB straight into the formula as 7.",
+      "ar": "طالب يضع Eb/N0 = 7 dB مباشرة في الصيغة كأنها 7."
+     },
+     "cause": {
+      "en": "dB and ratio are mixed.",
+      "ar": "خلط بين dB والنسبة."
+     },
+     "right": {
+      "en": "Use the ratio inside Q: sqrt(2 x Eb/N0) with Eb/N0 = 10^(dB/10).",
+      "ar": "استعمل النسبة داخل Q: sqrt(2 x Eb/N0) مع Eb/N0 = 10^(dB/10)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student thinks that with a very large bandwidth the capacity becomes infinite.",
+      "ar": "طالب يظن أن السعة تصبح لانهائية مع عرض نطاق كبير جدًا."
+     },
+     "cause": {
+      "en": "The student forgets that noise power grows with B and the SNR falls.",
+      "ar": "ينسى أن قدرة الضوضاء تزداد مع B فتنخفض SNR."
+     },
+     "right": {
+      "en": "For a fixed signal power, SNR$=\\frac{S}{N_0B}$ shrinks as $B$ grows, and capacity approaches a limit $1.44\\frac{S}{N_0}$.",
+      "ar": "لقدرة إشارة ثابتة تتناقص SNR$=\\frac{S}{N_0B}$ عند زيادة $B$ وتقترب السعة من حد قدره $1.44\\frac{S}{N_0}$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Multiplexing: FDM and TDM",
+    "ar": "التعدد (الإرسال المتعدد): FDM و TDM (Multiplexing)"
+   },
+   "idea": [
+    {
+     "en": "A highway can be shared in two ways. You can paint separate lanes, so every car drives at the same time in its own lane: that is frequency division. Or you can give the whole road to one car at a time in turns, very quickly, like a traffic light with a fixed cycle: that is time division.",
+     "ar": "يمكن مشاركة الطريق السريع بطريقتين. إما أن ترسم حارات منفصلة فتسير كل سيارة في الوقت نفسه في حارتها: هذا هو التقسيم الترددي. وإما أن تعطي الطريق كله لسيارة واحدة في كل مرة بالتناوب وبسرعة كبيرة مثل إشارة مرور ذات دورة ثابتة: هذا هو التقسيم الزمني."
+    },
+    {
+     "en": "Multiplexing means sending many signals through one channel. FDM (frequency division multiplexing) gives each signal its own frequency band, and TDM (time division multiplexing) gives each signal its own time slot. The road picture stops being accurate because in FDM the lanes need a small empty strip between them (guard band), and in TDM the receiver must know exactly where each frame starts, which needs synchronisation.",
+     "ar": "التعدد (Multiplexing) يعني إرسال إشارات كثيرة عبر قناة واحدة. يعطي FDM (التعدد بتقسيم التردد Frequency Division Multiplexing) كل إشارة نطاقًا ترددياً خاصًا ويعطي TDM (التعدد بتقسيم الزمن Time Division Multiplexing) كل إشارة شريحة زمنية خاصة. تتوقف صورة الطريق عن الدقة لأن الحارات في FDM تحتاج شريطًا فارغًا صغيرًا بينها (نطاق حماية Guard band) ولأن المستقبل في TDM يجب أن يعرف بدقة أين يبدأ كل إطار وهذا يحتاج تزامنًا (Synchronisation)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "FDM: each of $N$ channels is modulated on its own carrier (SSB is common to save bandwidth), and the total bandwidth is $B_{total}=\\sum B_i+(N-1)B_{guard}$. A classic telephone group has 12 voice channels of 4 kHz each, which is 48 kHz, placed in 60 to 108 kHz. Radio and television stations and cable TV use FDM. It is analog in nature and is sensitive to non-linear distortion (crosstalk between channels).",
+     "ar": "FDM: تُضمَّن كل قناة من $N$ قناة على حاملة خاصة بها (وSSB شائع لتوفير عرض النطاق) ويكون عرض النطاق الكلي $B_{total}=\\sum B_i+(N-1)B_{guard}$. المجموعة الهاتفية الكلاسيكية فيها 12 قناة صوت بعرض 4 kHz لكل قناة أي 48 kHz وتوضع في المدى من 60 إلى 108 kHz. محطات الراديو والتلفزيون وتلفزيون الكابل تستعمل FDM. وهو تماثلي بطبيعته وحساس للتشويه غير الخطي (التداخل بين القنوات Crosstalk)."
+    },
+    {
+     "en": "TDM: samples (or bits) of $N$ sources are interleaved in a frame. Each source is sampled at $f_s$, so there are $f_s$ frames per second and the frame time is $T_f=\\frac{1}{f_s}$. A frame has $N$ slots of $n$ bits, plus framing bits $b_f$. The line bit rate is $R=f_s\\,(Nn+b_f)$. For telephone TDM, $f_s=8000$ (frame 125 microseconds). The North American T1 has 24 channels of 8 bits plus 1 framing bit, 193 bits per frame, so $R=1.544$ Mbps. The European E1 has 32 slots (30 voice) of 8 bits, so $R=2.048$ Mbps. Statistical TDM gives slots only to sources that have data, so it uses the line better.",
+     "ar": "TDM: تتداخل عينات (أو بتات) $N$ مصدر في إطار (Frame). كل مصدر تؤخذ عيناته بمعدل $f_s$ فيوجد $f_s$ إطار في الثانية وزمن الإطار $T_f=\\frac{1}{f_s}$. يحتوي الإطار على $N$ شريحة كل منها $n$ بت إضافةً إلى بتات الإطار $b_f$. ومعدل بتات الخط $R=f_s\\,(Nn+b_f)$. في TDM الهاتفي $f_s=8000$ (زمن الإطار 125 ميكروثانية). النظام الأمريكي T1 فيه 24 قناة كل منها 8 بت مع بت إطار واحد أي 193 بت لكل إطار فيكون $R=1.544$ Mbps. والنظام الأوروبي E1 فيه 32 شريحة (30 للصوت) من 8 بت فيكون $R=2.048$ Mbps. وTDM الإحصائي يعطي الشرائح فقط للمصادر التي لديها بيانات فيستعمل الخط بكفاءة أكبر."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now compute the bandwidth of an FDM system and the frame structure, slot time and line rate of a TDM system.",
+     "ar": "تستطيع الآن حساب عرض نطاق نظام FDM وبنية الإطار وزمن الشريحة ومعدل الخط لنظام TDM."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "An FDM system carries 10 AM channels of 10 kHz each, with a 1 kHz guard band between neighbouring channels. Find the total bandwidth. How many voice channels of 4 kHz fit in 48 kHz?",
+      "ar": "نظام FDM ينقل 10 قنوات AM عرض كل منها 10 kHz مع نطاق حماية 1 kHz بين القنوات المتجاورة. أوجد عرض النطاق الكلي. وكم قناة صوت عرضها 4 kHz تتسع في 48 kHz؟"
+     },
+     "steps": [
+      {
+       "en": "Channels: 10 x 10 = 100 kHz.",
+       "ar": "القنوات: 10 x 10 = 100 kHz."
+      },
+      {
+       "en": "Guard bands: there are 9 gaps between 10 channels, 9 x 1 = 9 kHz.",
+       "ar": "نطاقات الحماية: توجد 9 فجوات بين 10 قنوات أي 9 x 1 = 9 kHz."
+      },
+      {
+       "en": "Total = 100 + 9 = 109 kHz.",
+       "ar": "المجموع = 100 + 9 = 109 kHz."
+      },
+      {
+       "en": "Voice channels: 48 / 4 = 12.",
+       "ar": "قنوات الصوت: 48 / 4 = 12."
+      }
+     ],
+     "ans": {
+      "en": "109 kHz; 12 voice channels",
+      "ar": "109 kHz و 12 قناة صوت"
+     }
+    },
+    {
+     "q": {
+      "en": "A TDM system carries 4 voice sources, each sampled at 8 kHz with 8 bits per sample, with no framing bits. Find the frame time, the slot time, the line bit rate, the bit duration and the minimum bandwidth. Also find the T1 and E1 rates.",
+      "ar": "نظام TDM ينقل 4 مصادر صوت كل منها يؤخذ بمعدل 8 kHz و 8 بت للعينة بدون بتات إطار. أوجد زمن الإطار وزمن الشريحة ومعدل بتات الخط ومدة البت وأقل عرض نطاق. وأوجد أيضًا معدلي T1 و E1."
+     },
+     "steps": [
+      {
+       "en": "Frame time $=\\frac{1}{8000}=125\\ \\mu$s. Each frame has 4 slots of 8 bits, which is 32 bits.",
+       "ar": "زمن الإطار $=\\frac{1}{8000}=125\\ \\mu$s. وفي الإطار 4 شرائح من 8 بت أي 32 بت."
+      },
+      {
+       "en": "Slot time $=\\frac{125}{4}=31.25\\ \\mu$s. Line rate $=32\\times8000=256$ kbps.",
+       "ar": "زمن الشريحة $=\\frac{125}{4}=31.25\\ \\mu$s ومعدل الخط $=32\\times8000=256$ kbps."
+      },
+      {
+       "en": "Bit duration $=\\frac{1}{256000}=3.906\\ \\mu$s. Minimum bandwidth $=\\frac{256}{2}=128$ kHz.",
+       "ar": "مدة البت $=\\frac{1}{256000}=3.906\\ \\mu$s وأقل عرض نطاق $=\\frac{256}{2}=128$ kHz."
+      },
+      {
+       "en": "T1: (24 x 8 + 1) x 8000 = 193 x 8000 = 1.544 Mbps. E1: 32 x 8 x 8000 = 2.048 Mbps.",
+       "ar": "T1: (24 x 8 + 1) x 8000 = 193 x 8000 = 1.544 Mbps. و E1: 32 x 8 x 8000 = 2.048 Mbps."
+      }
+     ],
+     "ans": {
+      "en": "125 us, 31.25 us, 256 kbps, 3.906 us, 128 kHz; T1 1.544 Mbps, E1 2.048 Mbps",
+      "ar": "125 us و 31.25 us و 256 kbps و 3.906 us و 128 kHz؛ و T1 يساوي 1.544 Mbps و E1 يساوي 2.048 Mbps"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A student says in TDM all sources transmit at the same moment.",
+      "ar": "يقول طالب إن جميع المصادر في TDM ترسل في اللحظة نفسها."
+     },
+     "cause": {
+      "en": "TDM and FDM are mixed.",
+      "ar": "خلط بين TDM و FDM."
+     },
+     "right": {
+      "en": "In TDM only one source uses the line at a given moment, each in its own slot. In FDM all send together in different frequency bands.",
+      "ar": "في TDM يستعمل مصدر واحد فقط الخط في لحظة معينة وكل مصدر في شريحته. وفي FDM يرسل الجميع معًا في نطاقات ترددية مختلفة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student counts 24 x 8 = 192 bits and gets 1.536 Mbps for T1.",
+      "ar": "طالب يحسب 24 x 8 = 192 بت فيحصل على 1.536 Mbps لـ T1."
+     },
+     "cause": {
+      "en": "The framing bit is forgotten.",
+      "ar": "ينسى بت الإطار."
+     },
+     "right": {
+      "en": "The frame has 193 bits, so the T1 rate is 193 x 8000 = 1.544 Mbps. The extra bit is used for frame synchronisation.",
+      "ar": "الإطار فيه 193 بت إذن معدل T1 يساوي 193 x 8000 = 1.544 Mbps. والبت الإضافي لتزامن الإطار."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student forgets the guard bands in FDM and finds the sum of the channel widths only.",
+      "ar": "طالب ينسى نطاقات الحماية في FDM فيجمع عروض القنوات فقط."
+     },
+     "cause": {
+      "en": "The guard bands are empty, so they seem unimportant.",
+      "ar": "نطاقات الحماية فارغة فتبدو غير مهمة."
+     },
+     "right": {
+      "en": "They separate the channels because real filters are not perfect. N channels have N - 1 guard bands.",
+      "ar": "هي تفصل القنوات لأن المرشحات الحقيقية ليست مثالية. وفي N قناة يوجد N - 1 نطاق حماية."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Error detection and correction: parity and Hamming codes",
+    "ar": "كشف الأخطاء وتصحيحها: التماثل ورمز هامنغ (Error detection and correction)"
+   },
+   "idea": [
+    {
+     "en": "When you tell a friend your phone number over a noisy line you add a check: you say the digits, and then you say how many digits there are. If he heard a different count, he knows something went wrong. If you add a better check, he can even tell which digit was wrong and fix it. Error control is adding such a check to the bits.",
+     "ar": "عندما تقول لصديق رقم هاتفك عبر خط مليء بالضوضاء تضيف تحققًا: تقول الأرقام ثم تقول عدد الأرقام. فإذا سمع عددًا مختلفًا عرف أن خطأ وقع. وإذا أضفت تحققًا أفضل فقد يعرف أيضًا أي رقم أخطأ ويصلحه. التحكم في الأخطاء (Error control) هو إضافة تحقق من هذا النوع إلى البتات."
+    },
+    {
+     "en": "The added bits are redundancy. A code with parity bits can detect that a bit changed (error detection), and a stronger code can also find which one and flip it back (error correction). The phone picture stops being accurate because the check bits themselves can be damaged, and every check costs bandwidth, so the code rate $k/n$ (data bits over total bits) is below 1.",
+     "ar": "البتات المضافة تسمى الفائض (Redundancy). الكود الذي فيه بتات تماثل يستطيع كشف أن بتًا تغير (كشف الأخطاء) والكود الأقوى يستطيع أيضًا معرفة أي بت وقلبه إلى حالته (تصحيح الأخطاء). تتوقف صورة الهاتف عن الدقة لأن بتات التحقق نفسها قد تتلف ولأن كل تحقق يكلف عرض نطاق، لذلك معدل الكود $k/n$ (بتات البيانات إلى البتات الكلية) أقل من 1."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Parity: add one bit so that the number of 1s is even (even parity) or odd. It detects every odd number of bit errors (1, 3, 5, ...) and misses every even number (2, 4, ...). It cannot correct. A CRC (cyclic redundancy check) uses polynomial division to give a much stronger detection, and is used in networks and storage (check your course notes for details). Distance: the Hamming distance between two codewords is the number of positions where they differ. A code with minimum distance $d_{min}$ detects up to $d_{min}-1$ errors and corrects up to $\\left\\lfloor\\frac{d_{min}-1}{2}\\right\\rfloor$ errors.",
+     "ar": "التماثل (Parity): نضيف بتًا واحدًا ليكون عدد البتات 1 زوجيًا (تماثل زوجي) أو فرديًا. يكشف كل عدد فردي من الأخطاء (1 و 3 و 5 ...) ولا يكشف أي عدد زوجي (2 و 4 ...). ولا يستطيع التصحيح. أما CRC (فحص التكرار الدوري Cyclic Redundancy Check) فيستعمل القسمة على كثير حدود ويعطي كشفًا أقوى بكثير ويُستعمل في الشبكات والتخزين (راجع ملاحظات المقرر للتفاصيل). المسافة: مسافة هامنغ (Hamming distance) بين كلمتين هي عدد المواضع المختلفة. والكود ذو أقل مسافة $d_{min}$ يكشف حتى $d_{min}-1$ خطأ ويصحح حتى $\\left\\lfloor\\frac{d_{min}-1}{2}\\right\\rfloor$ خطأ."
+    },
+    {
+     "en": "Hamming (7,4): 4 data bits $d_1d_2d_3d_4$ and 3 parity bits. Positions 1 to 7 are $p_1\\,p_2\\,d_1\\,p_4\\,d_2\\,d_3\\,d_4$ (parity bits sit at positions 1, 2, 4). Each parity bit makes the group it checks even: $p_1$ checks positions 1,3,5,7; $p_2$ checks 2,3,6,7; $p_4$ checks 4,5,6,7. At the receiver recompute the three checks to form the syndrome $s_4s_2s_1$, read as a binary number. If it is 0 there is no error, otherwise it is the position of the wrong bit. $d_{min}=3$, so it corrects 1 error. The number of parity bits $r$ for $m$ data bits must satisfy $2^r\\ge m+r+1$. The code rate is $\\frac{4}{7}=0.571$.",
+     "ar": "هامنغ (7,4): أربع بتات بيانات $d_1d_2d_3d_4$ وثلاث بتات تماثل. المواضع من 1 إلى 7 هي $p_1\\,p_2\\,d_1\\,p_4\\,d_2\\,d_3\\,d_4$ (بتات التماثل في المواضع 1 و 2 و 4). كل بت تماثل يجعل المجموعة التي يفحصها زوجية: $p_1$ يفحص المواضع 1 و 3 و 5 و 7 و $p_2$ يفحص 2 و 3 و 6 و 7 و $p_4$ يفحص 4 و 5 و 6 و 7. في المستقبل نعيد حساب الفحوص الثلاثة لنحصل على المتلازمة (Syndrome) $s_4s_2s_1$ وتُقرأ كعدد ثنائي. إذا كانت 0 فلا خطأ وإلا فهي موضع البت الخاطئ. وهنا $d_{min}=3$ فيصحح خطأً واحدًا. وعدد بتات التماثل $r$ لـ $m$ بت بيانات يحقق $2^r\\ge m+r+1$. ومعدل الكود $\\frac{4}{7}=0.571$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now add a parity bit, build a Hamming (7,4) codeword, and use the syndrome to find and correct a single wrong bit.",
+     "ar": "تستطيع الآن إضافة بت تماثل وبناء كلمة هامنغ (7,4) واستعمال المتلازمة لإيجاد بت واحد خاطئ وتصحيحه."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Encode the data 1011 with Hamming (7,4), even parity, using the order p1 p2 d1 p4 d2 d3 d4. Then bit 5 is flipped in transmission, find the syndrome and correct it.",
+      "ar": "رمّز البيانات 1011 بـ هامنغ (7,4) بتماثل زوجي وبالترتيب p1 p2 d1 p4 d2 d3 d4. ثم انقلب البت 5 أثناء الإرسال، أوجد المتلازمة وصحح الخطأ."
+     },
+     "steps": [
+      {
+       "en": "d1 = 1, d2 = 0, d3 = 1, d4 = 1. p1 checks d1, d2, d4 = 1, 0, 1: two 1s, so p1 = 0.",
+       "ar": "d1 = 1 و d2 = 0 و d3 = 1 و d4 = 1. يفحص p1 المواضع d1 و d2 و d4 = 1 و 0 و 1 أي بتان 1 فيكون p1 = 0."
+      },
+      {
+       "en": "p2 checks d1, d3, d4 = 1, 1, 1: three 1s, so p2 = 1. p4 checks d2, d3, d4 = 0, 1, 1: two 1s, so p4 = 0. Codeword: 0 1 1 0 0 1 1.",
+       "ar": "p2 يفحص d1 و d3 و d4 = 1 و 1 و 1 أي ثلاث بتات 1 فيكون p2 = 1. و p4 يفحص d2 و d3 و d4 = 0 و 1 و 1 فيكون p4 = 0. الكلمة: 0 1 1 0 0 1 1."
+      },
+      {
+       "en": "Received with bit 5 flipped: 0 1 1 0 1 1 1. Check 1 (positions 1,3,5,7: 0,1,1,1) has three 1s, odd, so s1 = 1. Check 2 (positions 2,3,6,7: 1,1,1,1) is even, s2 = 0. Check 4 (positions 4,5,6,7: 0,1,1,1) is odd, s4 = 1.",
+       "ar": "المستلم مع انقلاب البت 5: 0 1 1 0 1 1 1. الفحص 1 (المواضع 1 و 3 و 5 و 7: 0 و 1 و 1 و 1) فيه ثلاث بتات 1 أي فردي فيكون s1 = 1. والفحص 2 (المواضع 2 و 3 و 6 و 7: 1 و 1 و 1 و 1) زوجي أي s2 = 0. والفحص 4 (المواضع 4 و 5 و 6 و 7: 0 و 1 و 1 و 1) فردي أي s4 = 1."
+      },
+      {
+       "en": "Syndrome s4 s2 s1 = 1 0 1 = 5. Flip bit 5 back: 0 1 1 0 0 1 1, and the data are 1 0 1 1 again.",
+       "ar": "المتلازمة s4 s2 s1 = 1 0 1 = 5. نقلب البت 5 فنحصل على 0 1 1 0 0 1 1 وتعود البيانات 1 0 1 1."
+      }
+     ],
+     "ans": {
+      "en": "Codeword 0110011; syndrome 5, so bit 5 is corrected",
+      "ar": "الكلمة 0110011؛ المتلازمة 5 فيُصحح البت 5"
+     }
+    },
+    {
+     "q": {
+      "en": "Even parity is used for 7 data bits 1011001. Find the parity bit. Which of these received 8-bit words are flagged as wrong: 10110010, 10110011, 10010010? How many parity bits does Hamming need for 11 data bits and what is its code rate?",
+      "ar": "يُستعمل تماثل زوجي لبيانات من 7 بت هي 1011001. أوجد بت التماثل. وأي الكلمات المستلمة من 8 بت التالية تُعلَّم كخاطئة: 10110010 أو 10110011 أو 10010010؟ وكم بت تماثل يحتاج هامنغ لـ 11 بت بيانات وما معدل الكود؟"
+     },
+     "steps": [
+      {
+       "en": "The data 1011001 has four 1s (even), so the parity bit is 0 and the word is 10110010.",
+       "ar": "البيانات 1011001 فيها أربع بتات 1 (زوجي) إذن بت التماثل 0 والكلمة 10110010."
+      },
+      {
+       "en": "10110010 has four 1s: even, accepted (correct). 10110011 has five 1s: odd, flagged (one bit error).",
+       "ar": "الكلمة 10110010 فيها أربع بتات 1 أي زوجية فتُقبل (صحيحة). والكلمة 10110011 فيها خمس بتات 1 أي فردية فتُعلَّم (خطأ في بت واحد)."
+      },
+      {
+       "en": "10010010 has three 1s: odd, flagged (one bit differs from the correct word). Note that a two-bit error would pass unnoticed.",
+       "ar": "الكلمة 10010010 فيها ثلاث بتات 1 أي فردية فتُعلَّم (اختلف بت واحد عن الكلمة الصحيحة). لاحظ أن خطأ في بتين يمر بلا ملاحظة."
+      },
+      {
+       "en": "For $m=11$: $r=3$ gives $8\\ge15$ no, $r=4$ gives $16\\ge16$ yes, so $r=4$ and the code is (15,11) with rate $\\frac{11}{15}=0.733$.",
+       "ar": "لـ $m=11$: $r=3$ تعطي $8\\ge15$ لا و $r=4$ تعطي $16\\ge16$ نعم إذن $r=4$ والكود (15,11) ومعدله $\\frac{11}{15}=0.733$."
+      }
+     ],
+     "ans": {
+      "en": "Parity bit 0; the 2nd and 3rd words are flagged; 4 parity bits, rate 0.733",
+      "ar": "بت التماثل 0؛ الكلمتان الثانية والثالثة تُعلَّمان؛ و 4 بتات تماثل ومعدل الكود 0.733"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A student says a parity bit corrects the error it detects.",
+      "ar": "يقول طالب إن بت التماثل يصحح الخطأ الذي يكشفه."
+     },
+     "cause": {
+      "en": "Detecting and correcting are mixed.",
+      "ar": "خلط بين الكشف والتصحيح."
+     },
+     "right": {
+      "en": "Parity only says that an error exists, not where. Correction needs more redundancy, as in Hamming.",
+      "ar": "التماثل يقول فقط إن خطأ موجود ولا يقول أين. والتصحيح يحتاج فائضًا أكبر كما في هامنغ."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student says parity detects all errors.",
+      "ar": "طالب يقول إن التماثل يكشف كل الأخطاء."
+     },
+     "cause": {
+      "en": "The student only tests one-bit errors.",
+      "ar": "يختبر الطالب أخطاء البت الواحد فقط."
+     },
+     "right": {
+      "en": "Two flipped bits keep the count even, so parity misses them. It detects only an odd number of errors.",
+      "ar": "انقلاب بتين يُبقي العدد زوجيًا فيفوتهما التماثل. هو يكشف فقط عددًا فرديًا من الأخطاء."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A student puts the Hamming parity bits at the end of the word.",
+      "ar": "طالب يضع بتات تماثل هامنغ في نهاية الكلمة."
+     },
+     "cause": {
+      "en": "Simple systematic codes put check bits last.",
+      "ar": "الأكواد المنتظمة البسيطة تضع بتات التحقق في الآخر."
+     },
+     "right": {
+      "en": "In the classic Hamming layout the parity bits are at positions 1, 2, 4, so the syndrome directly gives the position of the wrong bit.",
+      "ar": "في ترتيب هامنغ الكلاسيكي تقع بتات التماثل في المواضع 1 و 2 و 4 فتعطي المتلازمة مباشرة موضع البت الخاطئ."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "A transmitter sends 500 mW. Express this power in dBm. Then it passes through a cable of 6 dB loss, find the power in dBm and in mW.",
+    "ar": "مرسل يرسل 500 mW. عبّر عن القدرة بالـ dBm. ثم تمر عبر كابل فقده 6 dB، أوجد القدرة بالـ dBm وبالـ mW."
+   },
+   "ans": {
+    "en": "26.99 dBm; after the cable 20.99 dBm = 125.6 mW",
+    "ar": "26.99 dBm؛ وبعد الكابل 20.99 dBm أي 125.6 mW"
+   },
+   "sol": [
+    {
+     "en": "$10\\log_{10}500=26.99$ dBm.",
+     "ar": "نحسب: $10\\log_{10}500=26.99$ dBm."
+    },
+    {
+     "en": "The loss is subtracted in dB: 26.99 - 6 = 20.99 dBm.",
+     "ar": "يُطرح الفقد بالـ dB: 26.99 - 6 = 20.99 dBm."
+    },
+    {
+     "en": "6 dB is a ratio of 3.98, so 500 / 3.98 = 125.6 mW.",
+     "ar": "6 dB تعني نسبة 3.98 إذن 500 / 3.98 = 125.6 mW."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "An AM wave has a carrier power of 100 W and m = 0.5. Find the total power, the sideband power and the efficiency.",
+    "ar": "موجة AM قدرة حاملتها 100 W و m = 0.5. أوجد القدرة الكلية وقدرة الحزمتين والكفاءة."
+   },
+   "ans": {
+    "en": "112.5 W; 12.5 W; 11.11 %",
+    "ar": "112.5 W و 12.5 W و 11.11 %"
+   },
+   "sol": [
+    {
+     "en": "$P_t=100(1+\\frac{0.25}{2})=112.5$ W.",
+     "ar": "نحسب: $P_t=100(1+\\frac{0.25}{2})=112.5$ W."
+    },
+    {
+     "en": "Sidebands = 112.5 - 100 = 12.5 W.",
+     "ar": "الحزمتان = 112.5 - 100 = 12.5 W."
+    },
+    {
+     "en": "$\\eta=\\frac{12.5}{112.5}=11.11\\%$.",
+     "ar": "نحسب: $\\eta=\\frac{12.5}{112.5}=11.11\\%$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "An FM signal has a peak deviation of 10 kHz for a message tone of 2 kHz. Find beta and the Carson bandwidth.",
+    "ar": "إشارة FM انحرافها الأقصى 10 kHz ونغمة الرسالة 2 kHz. أوجد beta وعرض نطاق كارسون."
+   },
+   "ans": {
+    "en": "beta = 5, B = 24 kHz",
+    "ar": "beta = 5 و B = 24 kHz"
+   },
+   "sol": [
+    {
+     "en": "$\\beta=\\frac{10}{2}=5$.",
+     "ar": "نحسب: $\\beta=\\frac{10}{2}=5$."
+    },
+    {
+     "en": "$B=2(10+2)=24$ kHz.",
+     "ar": "نحسب: $B=2(10+2)=24$ kHz."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 5,
+   "q": {
+    "en": "A signal has a highest frequency of 15 kHz. Find the Nyquist rate. If it is quantized with 10 bits, find the SQNR for a full-scale sine wave.",
+    "ar": "إشارة أعلى تردد فيها 15 kHz. أوجد معدل نايكويست. وإذا كُمّت بـ 10 بت أوجد SQNR لموجة جيبية كاملة المدى."
+   },
+   "ans": {
+    "en": "30 kHz; 61.96 dB",
+    "ar": "30 kHz و 61.96 dB"
+   },
+   "sol": [
+    {
+     "en": "Nyquist rate = 2 x 15 = 30 kHz.",
+     "ar": "معدل نايكويست = 2 x 15 = 30 kHz."
+    },
+    {
+     "en": "$\\text{SQNR}=6.02\\times10+1.76=61.96$ dB.",
+     "ar": "نحسب: $\\text{SQNR}=6.02\\times10+1.76=61.96$ dB."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 7,
+   "q": {
+    "en": "Encode the bits 1 1 0 1 with AMI, starting with a positive mark. How many different voltage levels does the line use?",
+    "ar": "رمّز البتات 1 1 0 1 بـ AMI بدءًا بعلامة موجبة. كم مستوى جهد يستعمل الخط؟"
+   },
+   "ans": {
+    "en": "+ - 0 +; three levels (+A, 0, -A)",
+    "ar": "+ - 0 +؛ ثلاثة مستويات (+A و 0 و -A)"
+   },
+   "sol": [
+    {
+     "en": "The first 1 is +, the second 1 is -.",
+     "ar": "البت 1 الأول + والبت 1 الثاني -."
+    },
+    {
+     "en": "The 0 is 0 V and the next 1 is + again.",
+     "ar": "البت 0 هو 0 V والبت 1 التالي + مرة أخرى."
+    },
+    {
+     "en": "Levels used: +A, 0, -A.",
+     "ar": "المستويات المستعملة: +A و 0 و -A."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 11,
+   "q": {
+    "en": "Find the even-parity bit for the 7 data bits 1100101. Is the received word 11001011 accepted?",
+    "ar": "أوجد بت التماثل الزوجي للبيانات 1100101 (7 بت). وهل تُقبل الكلمة المستلمة 11001011؟"
+   },
+   "ans": {
+    "en": "Parity bit 0; 11001011 has five 1s so it is rejected",
+    "ar": "بت التماثل 0؛ والكلمة 11001011 فيها خمس بتات 1 فتُرفض"
+   },
+   "sol": [
+    {
+     "en": "The data 1100101 has four 1s (even), so the parity bit is 0.",
+     "ar": "البيانات 1100101 فيها أربع بتات 1 (زوجي) إذن بت التماثل 0."
+    },
+    {
+     "en": "The word 11001011 has five 1s, an odd count.",
+     "ar": "الكلمة 11001011 فيها خمس بتات 1 أي عدد فردي."
+    },
+    {
+     "en": "Even parity is violated, so an error is detected.",
+     "ar": "تماثل زوجي مخالف إذن يُكشف خطأ."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 2,
+   "q": {
+    "en": "A message from 100 Hz to 5 kHz is sent with LSB single sideband on a 1 MHz carrier. Find the occupied band and the bandwidth, and compare with DSB-SC.",
+    "ar": "رسالة من 100 Hz إلى 5 kHz تُرسل بـ SSB للحزمة السفلى على حاملة 1 MHz. أوجد النطاق المشغول وعرض النطاق وقارنه بـ DSB-SC."
+   },
+   "ans": {
+    "en": "995,000 to 999,900 Hz, B = 4900 Hz; DSB-SC needs 10 kHz",
+    "ar": "من 995,000 إلى 999,900 Hz و B = 4900 Hz؛ و DSB-SC يحتاج 10 kHz"
+   },
+   "sol": [
+    {
+     "en": "LSB occupies fc - 5000 to fc - 100: 995,000 to 999,900 Hz.",
+     "ar": "LSB يشغل من fc - 5000 إلى fc - 100 أي من 995,000 إلى 999,900 Hz."
+    },
+    {
+     "en": "B = 5000 - 100 = 4900 Hz.",
+     "ar": "نحسب: B = 5000 - 100 = 4900 Hz."
+    },
+    {
+     "en": "DSB-SC occupies fc +- 5000, so 10 kHz, about twice as much.",
+     "ar": "DSB-SC يشغل fc +- 5000 أي 10 kHz أي نحو الضعف."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 4,
+   "q": {
+    "en": "A receiver has a bandwidth of 10 MHz at 290 K. The received signal power is -90 dBm. Find the noise power in dBm and the SNR in dB.",
+    "ar": "مستقبل عرض نطاقه 10 MHz عند 290 K وقدرة الإشارة المستقبلة -90 dBm. أوجد قدرة الضوضاء بالـ dBm وSNR بالـ dB."
+   },
+   "ans": {
+    "en": "N = -103.98 dBm; SNR = 13.98 dB",
+    "ar": "N = -103.98 dBm و SNR = 13.98 dB"
+   },
+   "sol": [
+    {
+     "en": "$N=kTB=1.38\\times10^{-23}\\times290\\times10^7=4.002\\times10^{-14}$ W.",
+     "ar": "نحسب: $N=kTB=1.38\\times10^{-23}\\times290\\times10^7=4.002\\times10^{-14}$ W."
+    },
+    {
+     "en": "In dBm: $10\\log_{10}(4.002\\times10^{-11})=-103.98$ dBm.",
+     "ar": "بالـ dBm: $10\\log_{10}(4.002\\times10^{-11})=-103.98$ dBm."
+    },
+    {
+     "en": "SNR = -90 - (-103.98) = 13.98 dB.",
+     "ar": "نحسب: SNR = -90 - (-103.98) = 13.98 dB."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "A signal limited to 5 kHz is sent by PCM with 10 bits per sample at the minimum sampling rate. Find the bit rate and the minimum bandwidth.",
+    "ar": "إشارة محدودة بـ 5 kHz تُرسل بـ PCM بـ 10 بت لكل عينة وبأقل معدل عينات. أوجد معدل البتات وأقل عرض نطاق."
+   },
+   "ans": {
+    "en": "100 kbps; 50 kHz",
+    "ar": "100 kbps و 50 kHz"
+   },
+   "sol": [
+    {
+     "en": "fs = 2 x 5 = 10 kHz.",
+     "ar": "نحسب: fs = 2 x 5 = 10 kHz."
+    },
+    {
+     "en": "Rb = 10 x 10,000 = 100,000 bps.",
+     "ar": "نحسب: Rb = 10 x 10,000 = 100,000 bps."
+    },
+    {
+     "en": "B_min = Rb / 2 = 50 kHz.",
+     "ar": "نحسب: B_min = Rb / 2 = 50 kHz."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "A QPSK system sends 20 Mbps with a roll-off of 0.5. Find the baud rate, the bandwidth and the bandwidth efficiency.",
+    "ar": "نظام QPSK يرسل 20 Mbps بمعامل انحدار 0.5. أوجد معدل الباود وعرض النطاق وكفاءة عرض النطاق."
+   },
+   "ans": {
+    "en": "10 Mbaud; 15 MHz; 1.33 bit/s/Hz",
+    "ar": "10 Mbaud و 15 MHz و 1.33 bit/s/Hz"
+   },
+   "sol": [
+    {
+     "en": "QPSK has 2 bits per symbol, so D = 20 / 2 = 10 Mbaud.",
+     "ar": "QPSK فيها بتان لكل رمز إذن D = 20 / 2 = 10 Mbaud."
+    },
+    {
+     "en": "B = (1 + 0.5) x 10 = 15 MHz.",
+     "ar": "نحسب: B = (1 + 0.5) x 10 = 15 MHz."
+    },
+    {
+     "en": "Efficiency = 20 / 15 = 1.33 bit/s/Hz.",
+     "ar": "الكفاءة = 20 / 15 = 1.33 bit/s/Hz."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "A channel of 20 MHz has an SNR of 20 dB. Find the Shannon capacity. Could it carry 150 Mbps without errors?",
+    "ar": "قناة 20 MHz و SNR تساوي 20 dB. أوجد سعة شانون. وهل تستطيع نقل 150 Mbps بلا أخطاء؟"
+   },
+   "ans": {
+    "en": "C = 133.2 Mbps; no, 150 Mbps is above capacity",
+    "ar": "C = 133.2 Mbps؛ لا لأن 150 Mbps أعلى من السعة"
+   },
+   "sol": [
+    {
+     "en": "20 dB is a ratio of 100.",
+     "ar": "20 dB تعني نسبة 100."
+    },
+    {
+     "en": "$C=20\\times10^6\\log_2(101)=20\\times10^6\\times6.658=133.2$ Mbps.",
+     "ar": "نحسب: $C=20\\times10^6\\log_2(101)=20\\times10^6\\times6.658=133.2$ Mbps."
+    },
+    {
+     "en": "150 Mbps is larger than C, so reliable transmission is impossible.",
+     "ar": "150 Mbps أكبر من C إذن الإرسال الموثوق مستحيل."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "A TDM system multiplexes 8 sources, each sampled at 8 kHz with 8 bits per sample, and adds 1 framing bit per frame. Find the frame length in bits and the line bit rate.",
+    "ar": "نظام TDM يدمج 8 مصادر كل منها يؤخذ بمعدل 8 kHz و 8 بت للعينة ويضيف بت إطار واحدًا لكل إطار. أوجد طول الإطار بالبتات ومعدل بتات الخط."
+   },
+   "ans": {
+    "en": "65 bits per frame; 520 kbps",
+    "ar": "65 بت لكل إطار؛ و 520 kbps"
+   },
+   "sol": [
+    {
+     "en": "Data bits per frame = 8 x 8 = 64.",
+     "ar": "بتات البيانات في الإطار = 8 x 8 = 64."
+    },
+    {
+     "en": "Frame length = 64 + 1 = 65 bits.",
+     "ar": "طول الإطار = 64 + 1 = 65 بت."
+    },
+    {
+     "en": "Rate = 65 x 8000 = 520,000 bps.",
+     "ar": "المعدل = 65 x 8000 = 520,000 bps."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 1,
+   "q": {
+    "en": "An AM transmitter sends 500 W in total, of which 100 W is in the two sidebands. Find the carrier power, m and the efficiency. If the message amplitude is 7 V peak, what is the carrier peak amplitude?",
+    "ar": "مرسل AM يرسل 500 W كليًا منها 100 W في الحزمتين. أوجد قدرة الحاملة و m والكفاءة. وإذا كانت قمة الرسالة 7 V فما قمة الحاملة؟"
+   },
+   "ans": {
+    "en": "Pc = 400 W, m = 0.707, efficiency 20 %, Ac = 9.9 V",
+    "ar": "Pc = 400 W و m = 0.707 والكفاءة 20 % و Ac = 9.9 V"
+   },
+   "sol": [
+    {
+     "en": "Pc = 500 - 100 = 400 W.",
+     "ar": "نحسب: Pc = 500 - 100 = 400 W."
+    },
+    {
+     "en": "Sidebands $=\\frac{m^2}{2}P_c$, so $\\frac{m^2}{2}=\\frac{100}{400}=0.25$ and $m^2=0.5$, $m=0.707$.",
+     "ar": "الحزمتان $=\\frac{m^2}{2}P_c$ إذن $\\frac{m^2}{2}=\\frac{100}{400}=0.25$ و $m^2=0.5$ و $m=0.707$."
+    },
+    {
+     "en": "$\\eta=\\frac{100}{500}=20\\%$ (also $\\frac{0.5}{2.5}$).",
+     "ar": "$\\eta=\\frac{100}{500}=20\\%$ (وأيضًا $\\frac{0.5}{2.5}$)."
+    },
+    {
+     "en": "$A_c=\\frac{A_m}{m}=\\frac{7}{0.707}=9.9$ V.",
+     "ar": "نحسب: $A_c=\\frac{A_m}{m}=\\frac{7}{0.707}=9.9$ V."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "An FM broadcast has a peak deviation of 75 kHz. Find the Carson bandwidth and beta when the message is a 15 kHz tone, and when it is a 5 kHz tone with the same amplitude. Why is the bandwidth almost the same?",
+    "ar": "بث FM انحرافه الأقصى 75 kHz. أوجد عرض نطاق كارسون و beta عندما تكون الرسالة نغمة 15 kHz وعندما تكون نغمة 5 kHz بالسعة نفسها. ولماذا يكاد عرض النطاق يكون متقاربًا؟"
+   },
+   "ans": {
+    "en": "15 kHz: beta = 5, B = 180 kHz; 5 kHz: beta = 15, B = 160 kHz; deviation dominates",
+    "ar": "15 kHz: beta = 5 و B = 180 kHz؛ و 5 kHz: beta = 15 و B = 160 kHz؛ الانحراف هو الغالب"
+   },
+   "sol": [
+    {
+     "en": "15 kHz: $\\beta=\\frac{75}{15}=5$, $B=2(75+15)=180$ kHz.",
+     "ar": "عند 15 kHz: $\\beta=\\frac{75}{15}=5$ و $B=2(75+15)=180$ kHz."
+    },
+    {
+     "en": "5 kHz: $\\beta=\\frac{75}{5}=15$, $B=2(75+5)=160$ kHz.",
+     "ar": "عند 5 kHz: $\\beta=\\frac{75}{5}=15$ و $B=2(75+5)=160$ kHz."
+    },
+    {
+     "en": "The deviation depends on the amplitude only and is 75 kHz in both cases, so it dominates the sum.",
+     "ar": "الانحراف يعتمد على السعة فقط وهو 75 kHz في الحالتين لذلك يسيطر على المجموع."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "The signal x(t) = cos(2 pi 3000 t) + cos(2 pi 9000 t) is sampled at 12 kHz with no filter. Which frequencies appear in the reconstructed signal? What is the minimum sampling rate that avoids aliasing?",
+    "ar": "الإشارة x(t) = cos(2 pi 3000 t) + cos(2 pi 9000 t) تؤخذ عيناتها عند 12 kHz بلا مرشح. ما الترددات التي تظهر في الإشارة المعاد بناؤها؟ وما أقل معدل عينات يتجنب التداخل؟"
+   },
+   "ans": {
+    "en": "Only 3 kHz (amplitude 2); minimum rate above 18 kHz",
+    "ar": "3 kHz فقط (بسعة 2)؛ وأقل معدل 18 kHz"
+   },
+   "sol": [
+    {
+     "en": "fs/2 = 6 kHz. The 3 kHz tone is below it and is kept.",
+     "ar": "fs/2 = 6 kHz. والنغمة 3 kHz أقل منها فتبقى."
+    },
+    {
+     "en": "The 9 kHz tone is above 6 kHz and aliases to 12 - 9 = 3 kHz.",
+     "ar": "النغمة 9 kHz أعلى من 6 kHz فتتداخل وتظهر عند 12 - 9 = 3 kHz."
+    },
+    {
+     "en": "Both appear at 3 kHz, so the output is a 3 kHz tone of double amplitude.",
+     "ar": "النغمتان تظهران عند 3 kHz فيكون الخرج نغمة 3 kHz بسعة مضاعفة."
+    },
+    {
+     "en": "Nyquist: 2 x 9 = 18 kHz at least (so a rate above 18 kHz in practice).",
+     "ar": "نايكويست: 2 x 9 = 18 kHz على الأقل (فيُستعمل عمليًا معدل أعلى من 18 kHz)."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "BPSK must reach a bit error probability of about 1e-5, which needs Eb/N0 = 9.6 dB. The bit rate is 100 kbps and N0 = 4e-21 W/Hz. Find the required received power in W and in dBm.",
+    "ar": "يجب أن تبلغ BPSK احتمال خطأ بت نحو 1e-5 وهذا يحتاج Eb/N0 = 9.6 dB. معدل البتات 100 kbps و N0 = 4e-21 W/Hz. أوجد القدرة المستقبلة المطلوبة بالواط وبالـ dBm."
+   },
+   "ans": {
+    "en": "S = 3.65e-15 W = -114.4 dBm",
+    "ar": "القدرة المطلوبة S = 3.65e-15 W = -114.4 dBm"
+   },
+   "sol": [
+    {
+     "en": "$\\frac{E_b}{N_0}=10^{0.96}=9.12$.",
+     "ar": "نحسب: $\\frac{E_b}{N_0}=10^{0.96}=9.12$."
+    },
+    {
+     "en": "$E_b=9.12\\times4\\times10^{-21}=3.648\\times10^{-20}$ J.",
+     "ar": "نحسب: $E_b=9.12\\times4\\times10^{-21}=3.648\\times10^{-20}$ J."
+    },
+    {
+     "en": "$S=E_bR_b=3.648\\times10^{-20}\\times10^5=3.648\\times10^{-15}$ W.",
+     "ar": "نحسب: $S=E_bR_b=3.648\\times10^{-20}\\times10^5=3.648\\times10^{-15}$ W."
+    },
+    {
+     "en": "In dBm: $10\\log_{10}(3.648\\times10^{-12})=-114.4$ dBm.",
+     "ar": "بالـ dBm: $10\\log_{10}(3.648\\times10^{-12})=-114.4$ dBm."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 11,
+   "q": {
+    "en": "Data 0110 is encoded with Hamming (7,4), even parity, positions p1 p2 d1 p4 d2 d3 d4. The word 1100111 is received. Find the codeword that was sent, the syndrome and the corrected data.",
+    "ar": "البيانات 0110 رُمّزت بـ هامنغ (7,4) بتماثل زوجي وبالمواضع p1 p2 d1 p4 d2 d3 d4. استُلمت الكلمة 1100111. أوجد الكلمة المرسلة والمتلازمة والبيانات بعد التصحيح."
+   },
+   "ans": {
+    "en": "Sent 1100110; syndrome 7; bit 7 corrected; data 0110",
+    "ar": "المرسلة 1100110؛ المتلازمة 7؛ يُصحح البت 7؛ البيانات 0110"
+   },
+   "sol": [
+    {
+     "en": "d1 d2 d3 d4 = 0 1 1 0. p1 = d1+d2+d4 = 0+1+0 = 1 (odd, so p1 = 1 to make it even).",
+     "ar": "d1 d2 d3 d4 = 0 1 1 0. p1 يفحص d1+d2+d4 = 0+1+0 = 1 فيكون p1 = 1 ليصبح المجموع زوجيًا."
+    },
+    {
+     "en": "p2 from d1, d3, d4 = 0+1+0 so p2 = 1. p4 from d2, d3, d4 = 1+1+0 = 2 so p4 = 0. Sent: 1 1 0 0 1 1 0.",
+     "ar": "p2 من d1 و d3 و d4 = 0+1+0 فيكون p2 = 1. و p4 من d2 و d3 و d4 = 1+1+0 = 2 فيكون p4 = 0. المرسلة: 1 1 0 0 1 1 0."
+    },
+    {
+     "en": "Received 1 1 0 0 1 1 1: check 1 (pos 1,3,5,7 = 1,0,1,1) odd, s1 = 1; check 2 (pos 2,3,6,7 = 1,0,1,1) odd, s2 = 1; check 4 (pos 4,5,6,7 = 0,1,1,1) odd, s4 = 1.",
+     "ar": "المستلمة 1 1 0 0 1 1 1: الفحص 1 (المواضع 1 و 3 و 5 و 7 = 1 و 0 و 1 و 1) فردي أي s1 = 1؛ والفحص 2 (المواضع 2 و 3 و 6 و 7 = 1 و 0 و 1 و 1) فردي أي s2 = 1؛ والفحص 4 (المواضع 4 و 5 و 6 و 7 = 0 و 1 و 1 و 1) فردي أي s4 = 1."
+    },
+    {
+     "en": "Syndrome = 111 = 7. Flip bit 7 to get 1100110, so the data are 0 1 1 0.",
+     "ar": "المتلازمة = 111 = 7. نقلب البت 7 فنحصل على 1100110 وتكون البيانات 0 1 1 0."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "A 80 km fibre link has 0.2 dB/km loss, two connectors of 0.5 dB each and 15 splices of 0.1 dB each. The transmitter power is +3 dBm and the receiver sensitivity is -28 dBm. Find the total loss, the received power and the margin.",
+    "ar": "وصلة ليف طولها 80 km فقدها 0.2 dB/km وفيها موصلان فقد كل منهما 0.5 dB و 15 وصلة لحام فقد كل منها 0.1 dB. قدرة المرسل +3 dBm وحساسية المستقبل -28 dBm. أوجد الفقد الكلي والقدرة المستقبلة والهامش."
+   },
+   "ans": {
+    "en": "Loss 18.5 dB; received -15.5 dBm; margin 12.5 dB",
+    "ar": "الفقد 18.5 dB؛ والمستقبلة -15.5 dBm؛ والهامش 12.5 dB"
+   },
+   "sol": [
+    {
+     "en": "Fibre: 0.2 x 80 = 16 dB. Connectors: 2 x 0.5 = 1 dB. Splices: 15 x 0.1 = 1.5 dB.",
+     "ar": "الليف: 0.2 x 80 = 16 dB. الموصلات: 2 x 0.5 = 1 dB. اللحامات: 15 x 0.1 = 1.5 dB."
+    },
+    {
+     "en": "Total loss = 16 + 1 + 1.5 = 18.5 dB.",
+     "ar": "الفقد الكلي = 16 + 1 + 1.5 = 18.5 dB."
+    },
+    {
+     "en": "Received = 3 - 18.5 = -15.5 dBm.",
+     "ar": "المستقبلة = 3 - 18.5 = -15.5 dBm."
+    },
+    {
+     "en": "Margin = -15.5 - (-28) = 12.5 dB, so the link works.",
+     "ar": "الهامش = -15.5 - (-28) = 12.5 dB لذلك تعمل الوصلة."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Signals and systems basics: Fourier series and transform, spectrum, filters and convolution. Read it first, since every topic here uses the spectrum.",
+    "ar": "أساسيات الإشارات والنظم (Signals and Systems): متسلسلة وتحويل فورييه والطيف والمرشحات والالتفاف. اقرأها أولًا لأن كل موضوع هنا يستعمل الطيف."
+   },
+   {
+    "en": "Circuits and basic electronics, plus probability and statistics (for noise and error probability).",
+    "ar": "الدوائر والإلكترونيات الأساسية مع الاحتمالات والإحصاء (للضوضاء واحتمال الخطأ)."
+   }
+  ],
+  "after": [
+   {
+    "en": "Digital communications (a second course in communication systems): detection theory, matched filter, intersymbol interference, error-control coding and spread spectrum.",
+    "ar": "الاتصالات الرقمية (Digital Communications): نظرية الكشف والمرشح المتوافق والتداخل بين الرموز وترميز تصحيح الأخطاء والطيف المنتشر."
+   },
+   {
+    "en": "Communication electronics (RF circuits), optical fibre communication, then wireless and mobile communications, antennas and computer networks.",
+    "ar": "إلكترونيات الاتصالات (Communication Electronics) والاتصالات بالألياف الضوئية (Optical Fibre Communication) ثم الاتصالات اللاسلكية والجوال والهوائيات وشبكات الحاسب."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Always start with the unit: change kHz, MHz, mW and dB into plain Hz, W and ratios before using any formula.",
+   "ar": "ابدأ دائمًا بالوحدات: حوّل kHz و MHz و mW و dB إلى Hz و W ونسب قبل استعمال أي صيغة."
+  },
+  {
+   "en": "For AM write the formula chain: m from the amplitudes, then Pt = Pc(1 + m^2/2), then the efficiency. Always check m is at most 1.",
+   "ar": "في AM اكتب سلسلة الصيغ: m من السعات ثم Pt = Pc(1 + m^2/2) ثم الكفاءة. وتأكد دائمًا أن m لا تزيد على 1."
+  },
+  {
+   "en": "Comparison questions (AM, DSB-SC, SSB): make a small table of bandwidth, power and receiver complexity.",
+   "ar": "أسئلة المقارنة (AM و DSB-SC و SSB): اصنع جدولًا صغيرًا لعرض النطاق والقدرة وتعقيد المستقبل."
+  },
+  {
+   "en": "For FM: delta f first, then beta = delta f / fm, then Carson B = 2(delta f + fm). Do not use 2 fm unless the question says narrowband FM.",
+   "ar": "في FM: احسب delta f أولًا ثم beta = delta f / fm ثم B = 2(delta f + fm). ولا تستعمل 2 fm إلا إذا نصّ السؤال على FM ضيق النطاق."
+  },
+  {
+   "en": "For noise questions use N = kTB, and convert the SNR from a ratio to dB at the end (10 log).",
+   "ar": "في أسئلة الضوضاء استعمل N = kTB وحوّل SNR من نسبة إلى dB في النهاية (10 log)."
+  },
+  {
+   "en": "Sampling questions: Nyquist is 2 fmax. For aliasing, draw the fs/2 line and fold the frequency back.",
+   "ar": "أسئلة أخذ العينات: نايكويست هو 2 fmax. وللتداخل ارسم الخط fs/2 واطوِ التردد إلى الداخل."
+  },
+  {
+   "en": "PCM: n = ceil(log2 L), Rb = n fs, SNR = 6.02 n + 1.76. Round the bits up, never down.",
+   "ar": "PCM: n = ceil(log2 L) و Rb = n fs و SNR = 6.02 n + 1.76. قرّب البتات إلى الأعلى وليس إلى الأسفل."
+  },
+  {
+   "en": "Line coding questions ask for a drawing: draw the bits on a grid, then the levels. State the convention you use for Manchester.",
+   "ar": "أسئلة الترميز الخطي تطلب رسمًا: ارسم البتات على شبكة ثم المستويات. واذكر الاصطلاح الذي تستعمله في Manchester."
+  },
+  {
+   "en": "For digital modulation separate bit rate and baud rate: D = Rb / log2 M, then B = (1 + r) D, then efficiency = Rb / B.",
+   "ar": "في التضمين الرقمي افصل بين معدل البتات والباود: D = Rb / log2 M ثم B = (1 + r) D ثم الكفاءة = Rb / B."
+  },
+  {
+   "en": "Shannon questions: convert the SNR from dB to a ratio first, and use log2. For a required C, solve SNR = 2^(C/B) - 1.",
+   "ar": "أسئلة شانون: حوّل SNR من dB إلى نسبة أولًا واستعمل log2. ولمعدل C مطلوب حل SNR = 2^(C/B) - 1."
+  },
+  {
+   "en": "TDM: count the framing bits. Frame time = 1 / fs, line rate = bits per frame x frames per second.",
+   "ar": "TDM: لا تنس بتات الإطار. زمن الإطار = 1 / fs ومعدل الخط = بتات الإطار x الإطارات في الثانية."
+  },
+  {
+   "en": "Hamming: write the positions 1 to 7, mark the parity places 1, 2, 4, and show each check. The syndrome is the position of the error.",
+   "ar": "هامنغ: اكتب المواضع من 1 إلى 7 وعلّم أماكن التماثل 1 و 2 و 4 واعرض كل فحص. المتلازمة هي موضع الخطأ."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "$\\text{dB}=10\\log_{10}\\frac{P_2}{P_1}$; voltage $20\\log_{10}$; $\\text{dBm}=10\\log_{10}\\frac{P}{1\\,\\text{mW}}$; 3 dB is 2x, 10 dB is 10x.",
+   "ar": "$\\text{dB}=10\\log_{10}\\frac{P_2}{P_1}$؛ للجهد $20\\log_{10}$؛ $\\text{dBm}=10\\log_{10}\\frac{P}{1\\,\\text{mW}}$؛ 3 dB تعني 2x و 10 dB تعني 10x."
+  },
+  {
+   "en": "AM: $m=\\frac{V_{max}-V_{min}}{V_{max}+V_{min}}$; $B=2f_m$; $P_t=P_c(1+\\frac{m^2}{2})$; $\\eta=\\frac{m^2}{2+m^2}$ (33.3% at $m=1$).",
+   "ar": "AM: $m=\\frac{V_{max}-V_{min}}{V_{max}+V_{min}}$؛ $B=2f_m$؛ $P_t=P_c(1+\\frac{m^2}{2})$؛ $\\eta=\\frac{m^2}{2+m^2}$ (33.3% عند $m=1$)."
+  },
+  {
+   "en": "DSB-SC: B = 2 fm, no carrier, 100 percent efficient, needs coherent detection. SSB: B = fm, one sideband.",
+   "ar": "DSB-SC: B = 2 fm بلا حاملة وكفاءتها 100 بالمئة وتحتاج كشفًا متزامنًا. SSB: B = fm وحزمة جانبية واحدة."
+  },
+  {
+   "en": "Phase error $\\varphi$ in coherent DSB-SC: output $\\propto\\cos\\varphi$.",
+   "ar": "خطأ الطور $\\varphi$ في DSB-SC المتزامن: الخرج $\\propto\\cos\\varphi$."
+  },
+  {
+   "en": "FM: $\\Delta f=k_fA_m$; $\\beta=\\frac{\\Delta f}{f_m}$; Carson $B=2(\\Delta f+f_m)$. PM: $\\Delta f=k_pA_mf_m$.",
+   "ar": "FM: $\\Delta f=k_fA_m$؛ $\\beta=\\frac{\\Delta f}{f_m}$؛ كارسون $B=2(\\Delta f+f_m)$. و PM: $\\Delta f=k_pA_mf_m$."
+  },
+  {
+   "en": "Thermal noise $N=kTB$, $k=1.38\\times10^{-23}$; $-174$ dBm/Hz at 290 K; $F=\\frac{\\text{SNR}_{in}}{\\text{SNR}_{out}}$.",
+   "ar": "الضوضاء الحرارية $N=kTB$ و $k=1.38\\times10^{-23}$؛ $-174$ dBm/Hz عند 290 K؛ $F=\\frac{\\text{SNR}_{in}}{\\text{SNR}_{out}}$."
+  },
+  {
+   "en": "Link budget: received (dBm) = transmitted (dBm) - losses (dB) + gains (dB); margin = received - sensitivity.",
+   "ar": "ميزانية الوصلة: المستقبلة (dBm) = المرسلة (dBm) - الفواقد (dB) + الأرباح (dB)؛ الهامش = المستقبلة - الحساسية."
+  },
+  {
+   "en": "Nyquist: $f_s\\ge2f_{max}$; alias of $f$ is $|f-f_s|$ when $\\frac{f_s}{2}<f<f_s$.",
+   "ar": "نايكويست: $f_s\\ge2f_{max}$؛ التردد الكاذب للتردد $f$ هو $|f-f_s|$ عندما $\\frac{f_s}{2}<f<f_s$."
+  },
+  {
+   "en": "Quantizer: $L=2^n$; $\\Delta=\\frac{2m_p}{L}$; error $\\le\\frac{\\Delta}{2}$; $\\frac{\\Delta^2}{12}$; SQNR $=6.02n+1.76$ dB.",
+   "ar": "المكمّم: $L=2^n$؛ $\\Delta=\\frac{2m_p}{L}$؛ الخطأ $\\le\\frac{\\Delta}{2}$؛ $\\frac{\\Delta^2}{12}$؛ SQNR $=6.02n+1.76$ dB."
+  },
+  {
+   "en": "PCM: $R_b=nf_s$; $B_{min}=\\frac{R_b}{2}$; telephone 8000 x 8 = 64 kbps.",
+   "ar": "PCM: $R_b=nf_s$؛ $B_{min}=\\frac{R_b}{2}$؛ الهاتف 8000 x 8 = 64 kbps."
+  },
+  {
+   "en": "Line codes: NRZ null at Rb; RZ and Manchester null at 2 Rb; AMI has no DC; Manchester has a transition in every bit.",
+   "ar": "الأكواد الخطية: NRZ صفره عند Rb؛ و RZ و Manchester صفرهما عند 2 Rb؛ و AMI بلا DC؛ و Manchester فيه انتقال في كل بت."
+  },
+  {
+   "en": "$R_b=D\\log_2M$; $B=(1+r)D$; $\\eta=\\frac{R_b}{B}$; BPSK 1, QPSK 2, 8-PSK 3, 16-QAM 4, 64-QAM 6 bits per symbol.",
+   "ar": "$R_b=D\\log_2M$؛ $B=(1+r)D$؛ $\\eta=\\frac{R_b}{B}$؛ BPSK بت واحد و QPSK بتان و 8-PSK ثلاث و 16-QAM أربع و 64-QAM ست بتات لكل رمز."
+  },
+  {
+   "en": "BPSK: $P_b=Q\\left(\\sqrt{\\frac{2E_b}{N_0}}\\right)$; $\\frac{E_b}{N_0}=\\frac{S}{N_0R_b}$.",
+   "ar": "BPSK: $P_b=Q\\left(\\sqrt{\\frac{2E_b}{N_0}}\\right)$؛ $\\frac{E_b}{N_0}=\\frac{S}{N_0R_b}$."
+  },
+  {
+   "en": "Shannon: $C=B\\log_2(1+\\frac{S}{N})$; limit $\\frac{E_b}{N_0}\\ge-1.59$ dB; use SNR as a ratio.",
+   "ar": "شانون: $C=B\\log_2(1+\\frac{S}{N})$؛ الحد $\\frac{E_b}{N_0}\\ge-1.59$ dB؛ استعمل SNR كنسبة."
+  },
+  {
+   "en": "TDM: line rate = frames/s x bits per frame. T1 = 193 x 8000 = 1.544 Mbps; E1 = 32 x 8 x 8000 = 2.048 Mbps.",
+   "ar": "TDM: معدل الخط = الإطارات/ث x بتات الإطار. T1 = 193 x 8000 = 1.544 Mbps و E1 = 32 x 8 x 8000 = 2.048 Mbps."
+  },
+  {
+   "en": "FDM: total bandwidth = sum of channels + (N - 1) guard bands. A 12-channel voice group uses 48 kHz.",
+   "ar": "FDM: عرض النطاق الكلي = مجموع القنوات + (N - 1) نطاق حماية. ومجموعة 12 قناة صوت تستعمل 48 kHz."
+  },
+  {
+   "en": "Parity detects odd numbers of errors only. Hamming: $2^r\\ge m+r+1$; $d_{min}=3$ corrects 1 and detects 2; syndrome = error position.",
+   "ar": "التماثل يكشف الأعداد الفردية من الأخطاء فقط. هامنغ: $2^r\\ge m+r+1$؛ $d_{min}=3$ يصحح 1 ويكشف 2؛ المتلازمة = موضع الخطأ."
+  }
+ ]
+}

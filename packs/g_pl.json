@@ -1,0 +1,2332 @@
+{
+ "id": "g_pl",
+ "v": 1,
+ "title": {
+  "en": "Principles of Programming Languages",
+  "ar": "مبادئ لغات البرمجة (Principles of Programming Languages)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Programming languages are the tools you think with. Once you know the ideas behind them (scope, types, parameter passing, memory, functions), a new language takes days to learn, not months, because you only look for the same ideas in new clothes.",
+    "ar": "لغات البرمجة هي الأدوات التي تفكر بها. وعندما تعرف الأفكار التي تقف خلفها (المدى والأنواع وتمرير المعاملات والذاكرة والدوال) تتعلم أي لغة جديدة في أيام لا شهور، لأنك تبحث فقط عن الأفكار نفسها بثوب جديد."
+   },
+   {
+    "en": "Many bugs come from not knowing what the language really does: a variable that is not the one you meant, a list that changed inside a function, an integer that wrapped around. This course explains exactly those rules.",
+    "ar": "كثير من الأخطاء سببه عدم معرفة ما تفعله اللغة فعلاً: متغير ليس الذي قصدته، أو قائمة تغيرت داخل دالة، أو عدد صحيح التفّ حول نفسه. وهذا المقرر يشرح هذه القواعد بالذات."
+   }
+  ],
+  "where": [
+   {
+    "en": "Choosing the right language for a project, and reading code written in a style you have not met.",
+    "ar": "اختيار اللغة المناسبة لمشروع، وقراءة شيفرة مكتوبة بأسلوب لم تعرفه من قبل."
+   },
+   {
+    "en": "Compiler design, domain-specific languages, configuration formats and query languages all use grammars like BNF.",
+    "ar": "تصميم المترجمات واللغات الخاصة بمجال محدد وصيغ الإعدادات ولغات الاستعلام تستعمل جميعها قواعد مثل BNF."
+   },
+   {
+    "en": "Everyday work in Python, Java, JavaScript or C++: scope rules, references, exceptions, threads and garbage collection.",
+    "ar": "العمل اليومي في بايثون أو جافا أو جافاسكربت أو C++: قواعد المدى والمراجع والاستثناءات والخيوط وجمع القمامة."
+   }
+  ],
+  "journey": [
+   {
+    "en": "First we see the paradigms and how programs are translated, then the formal side: syntax and grammars.",
+    "ar": "نرى أولاً النماذج وكيف تُترجم البرامج، ثم الجانب الصوري: النحو والقواعد."
+   },
+   {
+    "en": "Then the core design topics: names and scope, types, expressions and control, subprograms and parameters, the call stack and memory.",
+    "ar": "ثم موضوعات التصميم الأساسية: الأسماء والمدى والأنواع والتعابير والتحكم والبرامج الفرعية والمعاملات ومكدس الاستدعاءات والذاكرة."
+   },
+   {
+    "en": "Last come the big styles and mechanisms: object-oriented, functional and logic programming, exceptions and concurrency.",
+    "ar": "وأخيراً الأساليب والآليات الكبرى: البرمجة الكائنية والدالّية والمنطقية والاستثناءات والتزامن."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Paradigms, evaluation criteria, compilers and interpreters",
+   "ar": "النماذج ومعايير التقييم والمترجمات والمفسّرات"
+  },
+  {
+   "en": "Syntax, BNF/EBNF, derivations, parse trees, ambiguity",
+   "ar": "النحو وBNF/EBNF والاشتقاق وأشجار الاشتقاق والغموض"
+  },
+  {
+   "en": "Names, bindings, static and dynamic scope",
+   "ar": "الأسماء والربط والمدى الساكن والديناميكي"
+  },
+  {
+   "en": "Data types, type systems, conversions, inference",
+   "ar": "أنواع البيانات وأنظمة الأنواع والتحويلات والاستنتاج"
+  },
+  {
+   "en": "Expressions, evaluation order, control structures",
+   "ar": "التعابير وترتيب التقييم وهياكل التحكم"
+  },
+  {
+   "en": "Subprograms and parameter passing (value, reference, name)",
+   "ar": "البرامج الفرعية وتمرير المعاملات (قيمة ومرجع واسم)"
+  },
+  {
+   "en": "Activation records, the call stack, recursion",
+   "ar": "سجلات التنشيط ومكدس الاستدعاءات والاستدعاء الذاتي"
+  },
+  {
+   "en": "Memory management: stack, heap, garbage collection",
+   "ar": "إدارة الذاكرة: المكدس والكومة وجمع القمامة"
+  },
+  {
+   "en": "Abstract data types and object-oriented programming",
+   "ar": "الأنواع المجردة والبرمجة الكائنية"
+  },
+  {
+   "en": "Functional programming",
+   "ar": "البرمجة الدالّية"
+  },
+  {
+   "en": "Logic programming",
+   "ar": "البرمجة المنطقية"
+  },
+  {
+   "en": "Exceptions and concurrency",
+   "ar": "الاستثناءات والتزامن"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Paradigms and how programs run",
+    "ar": "النماذج البرمجية وطرق تنفيذ البرامج (Paradigms and how programs run)"
+   },
+   "idea": [
+    {
+     "en": "Imagine four ways to tell a taxi driver how to reach the airport. First way: give every turn one by one, 'go straight, turn left, stop'. Second way: call a travel company that has a driver, a map and a ticket desk, and ask each worker to do their own job. Third way: give a formula, 'the route is whatever the map function returns for this start and this end', with no step being changed afterwards. Fourth way: just state facts and the goal, 'the airport is north of the city, roads connect these towns', and let a clever assistant search for a route.",
+     "ar": "تخيل أربع طرق لتشرح لسائق التاكسي كيف يصل إلى المطار. الأولى أن تعطيه كل منعطف بالترتيب: امش مستقيماً، ثم انعطف يساراً، ثم قف. الثانية أن تتصل بشركة سفر فيها سائق وخريطة وموظف تذاكر، وتطلب من كل موظف أن يؤدي عمله. الثالثة أن تعطيه معادلة: الطريق هو ما تُرجعه دالة الخريطة لهذه البداية وهذه النهاية، دون أن يتغير شيء بعد ذلك. الرابعة أن تذكر الحقائق والهدف فقط: المطار شمال المدينة وهذه الطرق تصل بين هذه البلدات، ثم تترك مساعداً ذكياً يبحث عن الطريق."
+    },
+    {
+     "en": "These are the four main paradigms (a paradigm is a style of thinking about programs). The first is imperative: a list of commands that change memory. The second is object-oriented: data and the code that works on it live together in objects. The third is functional: programs are built from functions that give the same output for the same input. The fourth is logic: you write facts and rules and the system searches for answers. The picture stops being accurate here: real languages mix styles. Python and Java do all of imperative, object-oriented and functional work, so a paradigm describes a way of writing, not a box a language lives in.",
+     "ar": "هذه هي النماذج (Paradigms) الأربعة الرئيسية، والنموذج هو أسلوب في التفكير في البرامج. الأول الأمري (Imperative): قائمة أوامر تغيّر الذاكرة. الثاني الكائني (Object-oriented): البيانات والشيفرة التي تعمل عليها تعيشان معاً داخل كائنات. الثالث الدالّي (Functional): تُبنى البرامج من دوال تعطي المخرج نفسه للمدخل نفسه. الرابع المنطقي (Logic): تكتب حقائق وقواعد ويبحث النظام عن الإجابات. وهنا تتوقف دقة الصورة: اللغات الحقيقية تخلط الأساليب، فبايثون وجافا تدعمان الأسلوب الأمري والكائني والدالّي، لذلك النموذج وصف لطريقة الكتابة وليس صندوقاً تسكن فيه اللغة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Four criteria judge a language. Readability: how easily a person understands a program. Writability: how easily a person expresses an idea. Reliability: does the program behave as specified, with checks that catch errors. Cost: training, writing, compiling, running and maintaining. A feature often helps one criterion and hurts another, for example short symbols help writability but hurt readability.",
+     "ar": "أربعة معايير نحكم بها على اللغة. القابلية للقراءة (Readability): سهولة فهم الإنسان للبرنامج. القابلية للكتابة (Writability): سهولة التعبير عن الفكرة. الموثوقية (Reliability): هل يعمل البرنامج وفق المواصفات مع فحوص تلتقط الأخطاء. التكلفة (Cost): التدريب والكتابة والترجمة والتشغيل والصيانة. والميزة الواحدة قد تفيد معياراً وتضر آخر، فالرموز القصيرة مثلاً تفيد الكتابة وتضر القراءة."
+    },
+    {
+     "en": "A program in a high-level language must become machine code. A compiler translates the whole program before it runs, then the machine code runs fast. An interpreter reads and executes the program statement by statement every time, with no separate translation step. A hybrid system (Java) compiles to bytecode, an intermediate form, and a virtual machine (the JVM) interprets or just-in-time compiles it. The compiler phases in order are: lexical analysis (cut text into tokens), syntax analysis (build the parse tree), semantic analysis (check types and names), then code generation.",
+     "ar": "يجب أن يتحول البرنامج المكتوب بلغة عالية المستوى إلى لغة الآلة. المترجم (Compiler) يترجم البرنامج كله قبل التشغيل، ثم يعمل رمز الآلة بسرعة. والمفسّر (Interpreter) يقرأ البرنامج وينفذه جملة جملة في كل مرة دون خطوة ترجمة منفصلة. والنظام الهجين (Hybrid) مثل جافا يترجم إلى شيفرة وسيطة تسمى Bytecode ثم تقوم آلة افتراضية (JVM) بتفسيرها أو ترجمتها لحظياً (JIT). مراحل المترجم بالترتيب: التحليل المعجمي (Lexical analysis) يقطع النص إلى رموز Tokens، ثم التحليل النحوي (Syntax analysis) يبني شجرة الاشتقاق، ثم التحليل الدلالي (Semantic analysis) يفحص الأنواع والأسماء، ثم توليد الشيفرة."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now name the paradigm and the evaluation criteria behind a language feature, and explain whether a program is compiled, interpreted or hybrid.",
+     "ar": "تستطيع الآن تسمية النموذج ومعايير التقييم وراء أي ميزة في اللغة، وتشرح هل البرنامج مترجم أم مفسَّر أم هجين."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Write 'sum of 1 to 10' in an imperative style, a functional style, and a logic style, and say what is different.",
+      "ar": "اكتب مجموع الأعداد من 1 إلى 10 بأسلوب أمري وأسلوب دالّي وأسلوب منطقي، وبيّن الفرق."
+     },
+     "steps": [
+      {
+       "en": "Imperative: a variable total changes step by step.\ntotal = 0\nfor i in range(1, 11):\n    total = total + i",
+       "ar": "الأمري: المتغير total يتغير خطوة بعد خطوة.\ntotal = 0\nfor i in range(1, 11):\n    total = total + i"
+      },
+      {
+       "en": "Functional: one expression, no variable is updated.\ntotal = sum(range(1, 11))",
+       "ar": "الدالّي: تعبير واحد ولا يتغير أي متغير.\ntotal = sum(range(1, 11))"
+      },
+      {
+       "en": "Logic: facts and a rule; you ask sum_to(10, S).\nsum_to(0, 0).\nsum_to(N, S) :- N > 0, M is N - 1, sum_to(M, S1), S is S1 + N.",
+       "ar": "المنطقي: حقيقة وقاعدة، ثم تسأل sum_to(10, S).\nsum_to(0, 0).\nsum_to(N, S) :- N > 0, M is N - 1, sum_to(M, S1), S is S1 + N."
+      },
+      {
+       "en": "Check the value: 1+2+...+10 = 10*11/2 = 55 in all three. The difference is the way of thinking: commands changing memory, one expression, or a rule the system searches.",
+       "ar": "تحقق من القيمة: 1+2+...+10 = 10*11/2 = 55 في الثلاثة. الفرق في طريقة التفكير: أوامر تغيّر الذاكرة، أو تعبير واحد، أو قاعدة يبحث بها النظام."
+      }
+     ],
+     "ans": {
+      "en": "All three give 55; only the style differs.",
+      "ar": "الثلاثة تعطي 55 والفرق في الأسلوب فقط."
+     }
+    },
+    {
+     "q": {
+      "en": "Toy cost model (invented numbers for practice, given in the question, not real measurements; imaginary units): compiling costs 50 once. A compiled statement costs 1 to run; an interpreted statement costs 10. A loop body has 3 statements. Compare compile-then-run with interpreting when the loop runs 1 time and 100 times.",
+      "ar": "نموذج تكلفة تقريبي (أرقام افتراضية للتدريب معطاة في السؤال وليست قياسات حقيقية، ووحداتها خيالية): الترجمة تكلف 50 مرة واحدة. تنفيذ جملة مترجمة يكلف 1، وتنفيذ جملة مفسَّرة يكلف 10. جسم الحلقة فيه 3 جمل. قارن بين الترجمة ثم التشغيل والتفسير عندما تدور الحلقة مرة واحدة و100 مرة."
+     },
+     "steps": [
+      {
+       "en": "One iteration, compiled: 50 + 3*1 = 53.",
+       "ar": "دورة واحدة، مترجم: 50 + 3*1 = 53."
+      },
+      {
+       "en": "One iteration, interpreted: 3*10 = 30. So interpreting is cheaper for a tiny one-time run.",
+       "ar": "دورة واحدة، مفسَّر: 3*10 = 30. فالتفسير أرخص لتشغيل صغير مرة واحدة."
+      },
+      {
+       "en": "100 iterations, compiled: 50 + 3*100*1 = 350.",
+       "ar": "100 دورة، مترجم: 50 + 3*100*1 = 350."
+      },
+      {
+       "en": "100 iterations, interpreted: 3*100*10 = 3000. The one-time compile cost is repaid by the loop.",
+       "ar": "100 دورة، مفسَّر: 3*100*10 = 3000. تكلفة الترجمة الواحدة تُسترد بسبب الحلقة."
+      }
+     ],
+     "ans": {
+      "en": "1 run: 53 vs 30 (interpreter wins). 100 runs: 350 vs 3000 (compiler wins).",
+      "ar": "مرة واحدة: 53 مقابل 30 (يفوز المفسّر). 100 مرة: 350 مقابل 3000 (يفوز المترجم)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Java is a compiled language, full stop.",
+      "ar": "جافا لغة مترجمة وانتهى الأمر."
+     },
+     "cause": {
+      "en": "Java source is compiled by javac, so students stop there.",
+      "ar": "لأن javac يترجم الشيفرة فيتوقف الطالب عند هذه النقطة."
+     },
+     "right": {
+      "en": "javac produces bytecode, not machine code. The JVM then interprets or JIT-compiles it, so Java is hybrid.",
+      "ar": "javac ينتج Bytecode وليس لغة الآلة، ثم تفسره JVM أو تترجمه JIT، فجافا هجينة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Each language belongs to exactly one paradigm.",
+      "ar": "كل لغة تنتمي إلى نموذج واحد فقط."
+     },
+     "cause": {
+      "en": "Textbooks give one headline example per paradigm.",
+      "ar": "لأن الكتب تعطي مثالاً بارزاً واحداً لكل نموذج."
+     },
+     "right": {
+      "en": "Paradigms are styles. Python and Java support several. Say which style the code uses, not only the language name.",
+      "ar": "النماذج أساليب، وبايثون وجافا تدعمان عدة أساليب. اذكر الأسلوب الذي تستعمله الشيفرة وليس اسم اللغة فقط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "An interpreter is always slower, so compilers are always better.",
+      "ar": "المفسّر أبطأ دائماً فالمترجم أفضل دائماً."
+     },
+     "cause": {
+      "en": "Only the running speed is noticed.",
+      "ar": "لأن الانتباه يكون لسرعة التشغيل فقط."
+     },
+     "right": {
+      "en": "Interpreters start at once, are easy to debug and run on any machine. The best choice depends on the cost of the whole job, as the toy model shows.",
+      "ar": "المفسّر يبدأ فوراً وسهل التنقيح ويعمل على أي جهاز. والأفضل يعتمد على تكلفة العمل كله كما يبيّن النموذج التقريبي."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Syntax, BNF and parse trees",
+    "ar": "النحو والقواعد BNF وأشجار الاشتقاق (Syntax, BNF and parse trees)"
+   },
+   "idea": [
+    {
+     "en": "In English a sentence needs a shape: subject, verb, object. 'The student reads the book' has a good shape. 'Book the reads student the' does not. The shape rules are syntax. Meaning is a different question: 'The book reads the student' has a legal shape but a strange meaning. Syntax is the spelling and grammar police; semantics is what the sentence actually does or means.",
+     "ar": "في الإنجليزية تحتاج الجملة إلى شكل: فاعل وفعل ومفعول. الجملة The student reads the book شكلها سليم، أما Book the reads student the فلا. قواعد الشكل هي النحو (Syntax). أما المعنى فسؤال آخر: The book reads the student شكلها قانوني ومعناها غريب. فالنحو شرطي القواعد والإملاء، والدلالة (Semantics) هي ما تعنيه الجملة أو ما تفعله فعلاً."
+    },
+    {
+     "en": "A grammar is a small rulebook that builds every legal sentence by replacing a placeholder with a pattern, like a template with blanks. A parse tree is the sentence diagram you draw at school, showing which words group together. In programming, the shape decides how an expression is grouped, and grouping decides the answer. The picture stops being accurate here: a programming-language grammar must be unambiguous, but English sentences can be read in two ways.",
+     "ar": "القواعد (Grammar) كتيّب صغير يبني كل الجمل القانونية بأن يستبدل خانة فارغة بنمط، كقالب فيه فراغات. وشجرة الاشتقاق (Parse tree) هي رسم تحليل الجملة الذي رسمته في المدرسة، يبيّن أي الكلمات تتجمع معاً. وفي البرمجة يحدد الشكل كيف يتجمع التعبير، والتجمع يحدد الناتج. وهنا تتوقف دقة الصورة: قواعد لغة البرمجة يجب أن تكون غير غامضة، أما الجملة الإنجليزية فقد تُقرأ بطريقتين."
+    }
+   ],
+   "rule": [
+    {
+     "en": "BNF (Backus-Naur Form) has nonterminals in angle brackets such as <expr> (placeholders), terminals (the actual tokens like + and id), the symbol ::= meaning 'is defined as', and | meaning 'or'. A rule is called a production. A derivation starts from the start symbol and replaces one nonterminal at a time using a production until only terminals remain. Leftmost derivation replaces the leftmost nonterminal each time; rightmost replaces the rightmost. Each line is a sentential form. The grammar below gives * higher precedence than + because * lives deeper in the tree, and left recursion makes both operators left-associative:\n<expr>   ::= <expr> + <term> | <term>\n<term>   ::= <term> * <factor> | <factor>\n<factor> ::= ( <expr> ) | id",
+     "ar": "صيغة BNF (Backus-Naur Form) فيها لا-نهائيات (Nonterminals) بين أقواس زاوية مثل <expr> وهي خانات، ونهائيات (Terminals) وهي الرموز الفعلية مثل + وid، والرمز ::= ومعناه (يُعرَّف بأنه)، والرمز | ومعناه (أو). والقاعدة تسمى إنتاجاً (Production). يبدأ الاشتقاق (Derivation) من رمز البداية ويستبدل لا-نهائياً واحداً في كل خطوة بإنتاج حتى لا يبقى إلا النهائيات. الاشتقاق الأيسر يستبدل أقصى اللا-نهائيات يساراً كل مرة والأيمن يستبدل الأقصى يميناً، وكل سطر يسمى شكلاً جملياً (Sentential form). القواعد التالية تعطي * أولوية أعلى من + لأن * أعمق في الشجرة، والتكرار اليساري (Left recursion) يجعل العاملين يساريَّي الترابط:\n<expr>   ::= <expr> + <term> | <term>\n<term>   ::= <term> * <factor> | <factor>\n<factor> ::= ( <expr> ) | id"
+    },
+    {
+     "en": "A grammar is ambiguous if one string has two different parse trees. Then the meaning is not decided. Fix it by splitting the grammar into levels (expr, term, factor) so precedence is built in, and by using left recursion for left associativity. EBNF (extended BNF) shortens grammars: [ ] means optional, { } means zero or more repetitions, and ( | ) means a choice. For example <expr> ::= <term> { (+ | -) <term> } replaces the recursive rule. The tree is the same idea, and the loop in code replaces the recursion.",
+     "ar": "القواعد غامضة (Ambiguous) إذا كان للسلسلة الواحدة شجرتا اشتقاق مختلفتان، فلا يتحدد المعنى. والحل أن تقسم القواعد إلى مستويات (expr وterm وfactor) فتدخل الأولوية في البناء، وتستعمل التكرار اليساري للترابط الأيسر. وصيغة EBNF الموسعة تختصر القواعد: [ ] تعني اختيارياً، و{ } تعني تكراراً صفراً أو أكثر، و( | ) تعني اختياراً. مثلاً <expr> ::= <term> { (+ | -) <term> } تحل محل القاعدة التكرارية. والفكرة نفسها، وتحل الحلقة في الشيفرة محل الاستدعاء الذاتي."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now derive a string step by step, draw its tree, decide if a grammar is ambiguous, and read precedence and associativity from the grammar.",
+     "ar": "تستطيع الآن اشتقاق سلسلة خطوة بخطوة ورسم شجرتها، وتحديد هل القواعد غامضة، وقراءة الأولوية والترابط من القواعد."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Using the grammar above, give the leftmost derivation of id + id * id and find its value if the three ids are 2, 3, 4.",
+      "ar": "بالقواعد أعلاه اكتب الاشتقاق الأيسر للسلسلة id + id * id وأوجد قيمتها إذا كانت القيم 2 و3 و4."
+     },
+     "steps": [
+      {
+       "en": "Start: <expr>. Use <expr> -> <expr> + <term>: gives <expr> + <term>. Then <expr> -> <term>, <term> -> <factor>, <factor> -> id: gives id + <term>.",
+       "ar": "نبدأ بـ <expr>. نستعمل <expr> -> <expr> + <term> فنحصل على <expr> + <term>. ثم <expr> -> <term> ثم <term> -> <factor> ثم <factor> -> id فنحصل على id + <term>."
+      },
+      {
+       "en": "Now <term> -> <term> * <factor>: id + <term> * <factor>. Then <term> -> <factor> and <factor> -> id: id + id * <factor>.",
+       "ar": "ثم <term> -> <term> * <factor> فنحصل على id + <term> * <factor>. ثم <term> -> <factor> و<factor> -> id فنحصل على id + id * <factor>."
+      },
+      {
+       "en": "Last <factor> -> id: id + id * id. That is 8 steps in total. The tree puts id * id inside one <term> under the right side of +.",
+       "ar": "أخيراً <factor> -> id فنحصل على id + id * id، وعدد الخطوات 8. وتضع الشجرة id * id داخل <term> واحد تحت الطرف الأيمن للجمع."
+      },
+      {
+       "en": "Value: the * group is evaluated first: 3*4 = 12, then 2 + 12 = 14.",
+       "ar": "القيمة: تُحسب مجموعة الضرب أولاً: 3*4 = 12 ثم 2 + 12 = 14."
+      }
+     ],
+     "ans": {
+      "en": "Derivation: <expr> => <expr> + <term> => <term> + <term> => <factor> + <term> => id + <term> => id + <term> * <factor> => id + <factor> * <factor> => id + id * <factor> => id + id * id. Value 14.",
+      "ar": "الاشتقاق: <expr> => <expr> + <term> => <term> + <term> => <factor> + <term> => id + <term> => id + <term> * <factor> => id + <factor> * <factor> => id + id * <factor> => id + id * id. القيمة 14."
+     }
+    },
+    {
+     "q": {
+      "en": "The grammar <E> ::= <E> + <E> | <E> * <E> | id is ambiguous. Show two parse trees for id + id * id and their values for 2, 3, 4. How does the layered grammar fix it?",
+      "ar": "القواعد <E> ::= <E> + <E> | <E> * <E> | id غامضة. بيّن شجرتي اشتقاق للسلسلة id + id * id وقيمتيهما عند 2 و3 و4، وكيف تحل القواعد المقسمة إلى مستويات المشكلة؟"
+     },
+     "steps": [
+      {
+       "en": "Tree 1: the top rule is +. Left child is id (2), right child is <E> * <E> (3 and 4). Value 2 + (3*4) = 14.",
+       "ar": "الشجرة 1: القاعدة العليا هي +. الابن الأيسر id (القيمة 2) والأيمن <E> * <E> (3 و4). القيمة 2 + (3*4) = 14."
+      },
+      {
+       "en": "Tree 2: the top rule is *. Left child is <E> + <E> (2 and 3), right child is id (4). Value (2+3)*4 = 20.",
+       "ar": "الشجرة 2: القاعدة العليا هي *. الابن الأيسر <E> + <E> (2 و3) والأيمن id (4). القيمة (2+3)*4 = 20."
+      },
+      {
+       "en": "Two trees and two answers (14 and 20) for one string: this is ambiguity, and a compiler cannot choose.",
+       "ar": "شجرتان وجوابان (14 و20) لسلسلة واحدة، وهذه هي الغموض، والمترجم لا يستطيع الاختيار."
+      },
+      {
+       "en": "The layered grammar allows only tree 1, because + can only appear above a <term>, and a <term> already contains the *.",
+       "ar": "القواعد المقسمة إلى مستويات لا تسمح إلا بالشجرة 1، لأن + لا تظهر إلا فوق <term> والـ <term> يحتوي * مسبقاً."
+      }
+     ],
+     "ans": {
+      "en": "Two trees: values 14 and 20, so the grammar is ambiguous. The layered grammar gives only 14.",
+      "ar": "شجرتان: القيمتان 14 و20، فالقواعد غامضة، والمقسمة إلى مستويات تعطي 14 فقط."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Syntax and semantics are the same thing.",
+      "ar": "النحو والدلالة شيء واحد."
+     },
+     "cause": {
+      "en": "Both are 'rules of the language', so they blur together.",
+      "ar": "لأن كليهما يبدو (قواعد اللغة) فيختلطان."
+     },
+     "right": {
+      "en": "Syntax is the legal form (does it compile?). Semantics is the meaning (what does it do?). x = 1/0 is legal syntax with a run-time problem.",
+      "ar": "النحو هو الشكل القانوني (هل يُترجم؟). والدلالة هي المعنى (ماذا يفعل؟). العبارة x = 1/0 نحوها سليم وفيها مشكلة وقت التشغيل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A grammar is ambiguous if the string can be derived in several ways.",
+      "ar": "القواعد غامضة إذا أمكن اشتقاق السلسلة بعدة طرق."
+     },
+     "cause": {
+      "en": "Leftmost and rightmost derivations look like two derivations.",
+      "ar": "لأن الاشتقاق الأيسر والأيمن يبدوان اشتقاقين."
+     },
+     "right": {
+      "en": "Ambiguity means two different parse trees. Leftmost and rightmost derivations of the same tree are not ambiguity.",
+      "ar": "الغموض يعني شجرتي اشتقاق مختلفتين. أما الاشتقاق الأيسر والأيمن لشجرة واحدة فليس غموضاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "In the layered grammar, + binds tighter because it comes first.",
+      "ar": "في القواعد المقسمة + أقوى ارتباطاً لأنها تأتي أولاً."
+     },
+     "cause": {
+      "en": "Reading the rules top to bottom instead of looking at depth.",
+      "ar": "لأن القراءة من الأعلى إلى الأسفل بدل النظر إلى العمق."
+     },
+     "right": {
+      "en": "The operator nearest the start symbol is applied last. The deeper operator (*) is grouped first, so * has higher precedence.",
+      "ar": "العامل الأقرب إلى رمز البداية يُطبَّق أخيراً. والعامل الأعمق (*) يتجمع أولاً فأولويته أعلى."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Names, bindings and scope",
+    "ar": "الأسماء والربط والمدى (Names, bindings and scope)"
+   },
+   "idea": [
+    {
+     "en": "A name is a label stuck on a box in memory. A binding is the act of sticking the label on the box. Scope is the area of the building where that label is visible. If there are two students called Ahmed, in class you mean the one in your class, but at home you mean your brother. The place where you stand decides which Ahmed you mean.",
+     "ar": "الاسم (Name) ملصق يوضع على صندوق في الذاكرة، والربط (Binding) هو عملية لصق الملصق على الصندوق. والمدى (Scope) هو الجزء من المبنى الذي يُرى فيه الملصق. إذا كان عندك طالبان اسمهما أحمد، ففي الصف تقصد الذي في صفك، وفي البيت تقصد أخاك. المكان الذي تقف فيه يحدد أي أحمد تقصد."
+    },
+    {
+     "en": "Now the key question: when a function uses a name it did not declare, where do we look? Static (lexical) scope looks in the place where the function was written, going outward through the surrounding blocks: like checking the room you were born in, then the house, then the street. Dynamic scope looks at who called the function, going back along the chain of callers: like asking the last person who phoned you. Most modern languages use static scope. Dynamic scope appears in older Lisp and in some shell languages. The picture is imperfect because static scope is decided by reading the text, but dynamic scope can only be known by running the program.",
+     "ar": "السؤال الأهم: عندما تستعمل دالة اسماً لم تعرّفه، أين نبحث؟ المدى الساكن (Static / lexical scope) يبحث في المكان الذي كُتبت فيه الدالة ثم يتجه إلى الخارج عبر الكتل المحيطة: غرفة الولادة ثم البيت ثم الشارع. والمدى الديناميكي (Dynamic scope) ينظر إلى من استدعى الدالة ويرجع على سلسلة المستدعين: كأنك تسأل آخر شخص اتصل بك. معظم اللغات الحديثة تستعمل المدى الساكن، والديناميكي يظهر في Lisp القديمة وبعض لغات الصدفة. والصورة غير دقيقة تماماً لأن المدى الساكن يُعرف بقراءة النص، أما الديناميكي فلا يُعرف إلا بتشغيل البرنامج."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Binding time is when a binding happens: language design time (what + means), compile time, load time, run time. Static binding happens before the program runs and does not change; dynamic binding happens at run time. A name declared in an inner block hides (shadows) the same name in an outer block. Scope is where a name is visible; lifetime is how long the storage lives. They are different: a variable can be alive but not visible, for example the caller's local variable while a function runs.",
+     "ar": "زمن الربط (Binding time) هو وقت حدوث الربط: وقت تصميم اللغة (معنى +)، وقت الترجمة، وقت التحميل، وقت التشغيل. الربط الساكن يحدث قبل التشغيل ولا يتغير، والديناميكي يحدث وقت التشغيل. والاسم المعرّف في كتلة داخلية يخفي (Shadow) الاسم نفسه في كتلة خارجية. المدى هو أين يُرى الاسم، وعمر المتغير (Lifetime) هو مدة بقاء مساحته. وهما مختلفان: قد يكون المتغير حياً وغير مرئي، مثل متغير المستدعي المحلي أثناء تنفيذ دالة."
+    },
+    {
+     "en": "Procedure to find a name. Static scope: start at the current block, then the enclosing block where the code is written, outward to the global level; take the first match. Dynamic scope: start at the current function's variables, then the caller's, then the caller's caller, down the call chain; take the first match. Python follows the rule Local, Enclosing, Global, Built-in (LEGB) and is statically scoped.",
+     "ar": "إجراء إيجاد الاسم. في المدى الساكن: ابدأ من الكتلة الحالية، ثم الكتلة المحيطة في مكان كتابة الشيفرة، ثم تتجه إلى المستوى العام، وخذ أول تطابق. وفي المدى الديناميكي: ابدأ بمتغيرات الدالة الحالية ثم المستدعي ثم مستدعي المستدعي على سلسلة الاستدعاءات، وخذ أول تطابق. بايثون تتبع قاعدة LEGB وهي المحلي ثم المحيط ثم العام ثم المدمج، ومداها ساكن."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now predict what a variable reference prints under static and under dynamic scope, and explain shadowing and lifetime.",
+     "ar": "تستطيع الآن توقع ما يطبعه مرجع المتغير في المدى الساكن والديناميكي، وشرح الإخفاء وعمر المتغير."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "What does this program print under static scope and under dynamic scope?\nx = 10\ndef f():\n    return x\ndef g():\n    x = 20\n    return f()\nprint(g())",
+      "ar": "ماذا يطبع هذا البرنامج في المدى الساكن وفي المدى الديناميكي؟\nx = 10\ndef f():\n    return x\ndef g():\n    x = 20\n    return f()\nprint(g())"
+     },
+     "steps": [
+      {
+       "en": "f uses x but has no local x. It was written at the top level, next to the global x = 10.",
+       "ar": "الدالة f تستعمل x وليس لها x محلي. كُتبت في المستوى العام بجانب x = 10 العام."
+      },
+      {
+       "en": "Static scope: look where f was written. The global x = 10 is found. g's x = 20 is local to g and invisible to f. Result 10.",
+       "ar": "المدى الساكن: ننظر حيث كُتبت f فنجد x = 10 العام. والمتغير x = 20 محلي في g وغير مرئي لـ f. النتيجة 10."
+      },
+      {
+       "en": "Dynamic scope: f was called by g, so look in g first. g has x = 20. Result 20.",
+       "ar": "المدى الديناميكي: استدعت g الدالة f فننظر في g أولاً ونجد x = 20. النتيجة 20."
+      },
+      {
+       "en": "Python is static, so running it prints 10.",
+       "ar": "بايثون ساكنة المدى، فتشغيلها يطبع 10."
+      }
+     ],
+     "ans": {
+      "en": "Static: 10. Dynamic: 20.",
+      "ar": "الساكن: 10. الديناميكي: 20."
+     }
+    },
+    {
+     "q": {
+      "en": "Trace the call chain A -> B -> C and give the value C returns under both rules.\nx = 1\ndef C():\n    return x\ndef B():\n    return C()\ndef A():\n    x = 5\n    return B()\nprint(A())",
+      "ar": "تتبع سلسلة الاستدعاء A -> B -> C وأعطِ القيمة التي تعيدها C في القاعدتين.\nx = 1\ndef C():\n    return x\ndef B():\n    return C()\ndef A():\n    x = 5\n    return B()\nprint(A())"
+     },
+     "steps": [
+      {
+       "en": "Call chain: main calls A, A calls B, B calls C. Variables: global x = 1; A has local x = 5; B and C have none.",
+       "ar": "سلسلة الاستدعاء: main تستدعي A وA تستدعي B وB تستدعي C. المتغيرات: x = 1 عام، وفي A المتغير x = 5، ولا متغيرات في B وC."
+      },
+      {
+       "en": "Static: C was written at the top level, so it sees the global x = 1.",
+       "ar": "الساكن: كُتبت C في المستوى العام فترى x = 1 العام."
+      },
+      {
+       "en": "Dynamic: search C (none), then its caller B (none), then B's caller A (x = 5, found).",
+       "ar": "الديناميكي: نبحث في C (لا شيء) ثم المستدعي B (لا شيء) ثم مستدعي B وهو A (x = 5 وُجد)."
+      },
+      {
+       "en": "Check a similar case: in outer/inner below, inner reads x, not a copy made earlier, so when x changes to 10 before the call it returns 11.\ndef outer():\n    x = 2\n    def inner():\n        return x + 1\n    x = 10\n    return inner()\nprint(outer())",
+       "ar": "تحقق من حالة مشابهة: في outer وinner أدناه تقرأ inner المتغير x نفسه لا نسخة قديمة، فعندما يتغير x إلى 10 قبل الاستدعاء تعيد 11.\ndef outer():\n    x = 2\n    def inner():\n        return x + 1\n    x = 10\n    return inner()\nprint(outer())"
+      }
+     ],
+     "ans": {
+      "en": "Static: 1. Dynamic: 5. (And outer() prints 11.)",
+      "ar": "الساكن: 1. الديناميكي: 5. (وouter() تطبع 11)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Dynamic scope looks where the function was called from the text, so it is easy to read.",
+      "ar": "المدى الديناميكي يقرأ مكان الاستدعاء في النص فهو سهل القراءة."
+     },
+     "cause": {
+      "en": "Calling position in the text looks like the caller chain.",
+      "ar": "لأن موضع الاستدعاء في النص يشبه سلسلة المستدعين."
+     },
+     "right": {
+      "en": "Dynamic scope depends on the run-time call chain, which can differ each time. That makes programs harder to read and less reliable, so most languages avoid it.",
+      "ar": "المدى الديناميكي يعتمد على سلسلة الاستدعاء وقت التشغيل وقد تختلف كل مرة، فيصعب فهم البرنامج وتقل موثوقيته، ولهذا تتجنبه معظم اللغات."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A local variable with the same name as a global one changes the global.",
+      "ar": "المتغير المحلي بنفس اسم العام يغيّر العام."
+     },
+     "cause": {
+      "en": "Same name, so the student assumes the same box.",
+      "ar": "نفس الاسم فيفترض الطالب نفس الصندوق."
+     },
+     "right": {
+      "en": "A new declaration in an inner block creates a new box and hides the outer one. The global keeps its value (in Python you need global x to assign to the outer one).",
+      "ar": "التعريف الجديد في كتلة داخلية ينشئ صندوقاً جديداً ويخفي الخارجي، والعام يحتفظ بقيمته (وفي بايثون تحتاج global x لتغيير الخارجي)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Scope and lifetime are the same.",
+      "ar": "المدى وعمر المتغير شيء واحد."
+     },
+     "cause": {
+      "en": "Both usually end when the block ends.",
+      "ar": "لأن كليهما ينتهيان عادة بنهاية الكتلة."
+     },
+     "right": {
+      "en": "Scope is where the name is visible; lifetime is when the storage exists. A caller's local lives on while a callee runs, yet it is not visible there under static scope.",
+      "ar": "المدى هو أين يُرى الاسم، والعمر هو متى توجد المساحة. متغير المستدعي المحلي يبقى حياً أثناء تنفيذ المستدعى لكنه غير مرئي هناك في المدى الساكن."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Data types and type systems",
+    "ar": "أنواع البيانات وأنظمة الأنواع (Data types and type systems)"
+   },
+   "idea": [
+    {
+     "en": "A type is the shape and the rules of a box. A water bottle holds liquid and you can drink from it; a shoe box holds shoes and you can wear them. Putting shoes in a water bottle makes no sense. In the same way an integer type holds whole numbers and lets you add them, while a string type holds text and lets you join pieces of it. The type tells the computer how much memory to give and which operations are allowed.",
+     "ar": "النوع (Type) هو شكل الصندوق وقواعد استعماله. زجاجة الماء تحمل سائلاً وتشرب منها، وعلبة الحذاء تحمل أحذية وتلبسها، ووضع الأحذية في زجاجة ماء لا معنى له. كذلك النوع الصحيح (Integer) يحمل أعداداً صحيحة ويسمح بجمعها، والنوع النصي (String) يحمل كتابة ويسمح بضم أجزائها. والنوع يخبر الحاسوب كم ذاكرة يعطي وأي العمليات مسموحة."
+    },
+    {
+     "en": "Checking can happen at two moments. Static typing is like the airport check before boarding: the compiler checks types before the program runs. Dynamic typing is like checking at the gate during the trip: types are checked while running. A strict inspector who refuses a mismatch is a strongly typed language; a lenient one who quietly converts things is weakly typed. The picture stops here: 'static' and 'strong' are different questions. One asks when the check happens, the other asks how strict it is.",
+     "ar": "يمكن الفحص في لحظتين. الكتابة الساكنة (Static typing) كالفحص في المطار قبل الصعود: يفحص المترجم الأنواع قبل التشغيل. والكتابة الديناميكية (Dynamic typing) كالفحص عند البوابة أثناء الرحلة: تُفحص الأنواع أثناء التشغيل. والمفتش الصارم الذي يرفض أي عدم تطابق يمثل لغة قوية الأنواع (Strong typing)، والمتساهل الذي يحوّل بصمت يمثل لغة ضعيفة الأنواع (Weak typing). وتتوقف الصورة هنا: (ساكن) و(قوي) سؤالان مختلفان، الأول متى يقع الفحص والثاني ما درجة الصرامة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Primitive types are built into the language: integer (n bits signed holds -2^(n-1) up to 2^(n-1) - 1), floating point, boolean, character. When a result does not fit, overflow wraps around. Composite types combine others: array (same type, indexed), record/struct (named fields), union (one of several types), pointer or reference (an address). A string is an array of characters or a library object, depending on the language.",
+     "ar": "الأنواع الأولية (Primitive) مدمجة في اللغة: صحيح (إذا كان n بتاً بإشارة فمداه من -2^(n-1) إلى 2^(n-1) - 1)، وعشري (Floating point)، ومنطقي (Boolean)، وحرف (Character). وإذا لم تتسع النتيجة يحدث فيض (Overflow) فتلتف القيمة. والأنواع المركبة تجمع غيرها: المصفوفة (Array) من نوع واحد ولها فهرس، والسجل (Record/struct) بحقول مسماة، والاتحاد (Union) واحد من عدة أنواع، والمؤشر أو المرجع (Pointer/Reference) عنوان. والسلسلة النصية مصفوفة حروف أو كائن مكتبة حسب اللغة."
+    },
+    {
+     "en": "Conversions: a coercion is implicit, done by the language (int to double in 3 + 2.5). A cast is explicit, written by you. Widening (int to double) is safe; narrowing (double to int) can lose data. Integer division of two ints drops the fraction in Java and C (7/2 is 3). Type inference means the compiler deduces types without you writing them: in the Haskell-like definition f x = x + 1 the compiler infers that x is a number and f returns a number. Classification examples: C is static and weak, Java is static and strong, Python is dynamic and strong, JavaScript is dynamic and weak.",
+     "ar": "التحويلات: التحويل الضمني (Coercion) تفعله اللغة (من int إلى double في 3 + 2.5)، والتحويل الصريح (Cast) تكتبه أنت. التوسيع (Widening) من int إلى double آمن، والتضييق (Narrowing) من double إلى int قد يفقد بيانات. قسمة عددين صحيحين تحذف الكسر في جافا وC (فـ 7/2 تساوي 3). واستنتاج الأنواع (Type inference) يعني أن المترجم يستنتج الأنواع دون أن تكتبها: في التعريف f x = x + 1 بأسلوب Haskell يستنتج أن x عدد وأن f تعيد عدداً. أمثلة تصنيف: C ساكنة وضعيفة، وجافا ساكنة وقوية، وبايثون ديناميكية وقوية، وجافاسكربت ديناميكية وضعيفة."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now classify a language, compute integer ranges and overflow, and predict the type and value of a mixed expression.",
+     "ar": "تستطيع الآن تصنيف اللغة، وحساب مدى الأعداد الصحيحة والفيض، وتوقع نوع وقيمة التعبير المختلط."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "An 8-bit signed integer holds how many values, what range, and what is 127 + 1? Also give the range of an 8-bit unsigned integer and of 16-bit signed.",
+      "ar": "عدد صحيح بإشارة من 8 بتات: كم قيمة يحمل وما مداه وكم ناتج 127 + 1؟ وأعطِ أيضاً مدى 8 بتات بلا إشارة ومدى 16 بتاً بإشارة."
+     },
+     "steps": [
+      {
+       "en": "8 bits give 2^8 = 256 patterns.",
+       "ar": "8 بتات تعطي 2^8 = 256 نمطاً."
+      },
+      {
+       "en": "Signed: from -2^7 = -128 up to 2^7 - 1 = 127. That is 128 + 127 + 1 (zero) = 256 values.",
+       "ar": "بإشارة: من -2^7 = -128 إلى 2^7 - 1 = 127، أي 128 + 127 + 1 (الصفر) = 256 قيمة."
+      },
+      {
+       "en": "127 + 1 = 128 does not fit, so it wraps: 128 - 256 = -128. Unsigned range: 0 to 255, so 255 + 1 wraps to 0.",
+       "ar": "127 + 1 = 128 لا تتسع فتلتف: 128 - 256 = -128. ومدى بلا إشارة 0 إلى 255، فـ 255 + 1 تلتف إلى 0."
+      },
+      {
+       "en": "16-bit signed: -2^15 = -32768 to 2^15 - 1 = 32767 (65536 values).",
+       "ar": "16 بتاً بإشارة: من -2^15 = -32768 إلى 2^15 - 1 = 32767 (65536 قيمة)."
+      }
+     ],
+     "ans": {
+      "en": "256 values, -128..127; 127 + 1 gives -128; unsigned 0..255; 16-bit signed -32768..32767.",
+      "ar": "256 قيمة، المدى -128..127؛ 127 + 1 تعطي -128؛ بلا إشارة 0..255؛ 16 بتاً بإشارة -32768..32767."
+     }
+    },
+    {
+     "q": {
+      "en": "In Java: int x = 7; double y = 2.0. Find the value and type of x / 2 * y and of x / y * 2.",
+      "ar": "في جافا: int x = 7; double y = 2.0. أوجد قيمة ونوع كل من x / 2 * y و x / y * 2."
+     },
+     "steps": [
+      {
+       "en": "Operators * and / are left-associative, so each expression is evaluated left to right.",
+       "ar": "العاملان * و/ يساريا الترابط، فيُحسب كل تعبير من اليسار إلى اليمين."
+      },
+      {
+       "en": "x / 2: both operands are int, so integer division: 7/2 = 3 (type int). Then 3 * y: int is widened to double, 3.0 * 2.0 = 6.0 (type double).",
+       "ar": "x / 2: كلا المعاملين int فالقسمة صحيحة: 7/2 = 3 (النوع int). ثم 3 * y: يُوسَّع الـ int إلى double فتكون 3.0 * 2.0 = 6.0 (النوع double)."
+      },
+      {
+       "en": "x / y: x is widened to 7.0, so 7.0 / 2.0 = 3.5 (double). Then 3.5 * 2 = 7.0 (double).",
+       "ar": "x / y: يُوسَّع x إلى 7.0 فتكون 7.0 / 2.0 = 3.5 (double). ثم 3.5 * 2 = 7.0 (double)."
+      },
+      {
+       "en": "Same numbers, different order, different answers (6.0 and 7.0), because the first division lost the fraction.",
+       "ar": "نفس الأرقام وترتيب مختلف وجوابان مختلفان (6.0 و7.0) لأن القسمة الأولى فقدت الكسر."
+      }
+     ],
+     "ans": {
+      "en": "x / 2 * y = 6.0 (double); x / y * 2 = 7.0 (double).",
+      "ar": "x / 2 * y = 6.0 (من النوع double)؛ x / y * 2 = 7.0 (من النوع double)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Strongly typed means statically typed.",
+      "ar": "قوي الأنواع يعني ساكن الأنواع."
+     },
+     "cause": {
+      "en": "Both words sound like 'strict'.",
+      "ar": "لأن الكلمتين تبدوان بمعنى الصرامة."
+     },
+     "right": {
+      "en": "Static/dynamic is about when types are checked. Strong/weak is about how strictly mismatches are refused. Python is dynamic and strong.",
+      "ar": "ساكن/ديناميكي يتعلق بوقت فحص الأنواع، وقوي/ضعيف يتعلق بمدى رفض عدم التطابق. بايثون ديناميكية وقوية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A dynamic language has no types.",
+      "ar": "اللغة الديناميكية بلا أنواع."
+     },
+     "cause": {
+      "en": "The programmer does not write the types.",
+      "ar": "لأن المبرمج لا يكتب الأنواع."
+     },
+     "right": {
+      "en": "Every value still has a type; the language just finds it at run time. Adding a number to text raises an error in Python.",
+      "ar": "كل قيمة لها نوع لكن اللغة تعرفه وقت التشغيل. وجمع عدد إلى نص يسبب خطأ في بايثون."
+     }
+    },
+    {
+     "wrong": {
+      "en": "7 / 2 is 3.5 in every language.",
+      "ar": "7 / 2 تساوي 3.5 في كل اللغات."
+     },
+     "cause": {
+      "en": "Calculator habit.",
+      "ar": "عادة الآلة الحاسبة."
+     },
+     "right": {
+      "en": "With two ints, Java and C give 3. Python 3 gives 3.5 for / and 3 for //. Always check the operand types first.",
+      "ar": "مع عددين صحيحين تعطي جافا وC القيمة 3، وبايثون 3 تعطي 3.5 لـ / و3 لـ //. افحص أنواع المعاملات أولاً."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Expressions and control structures",
+    "ar": "التعابير وهياكل التحكم (Expressions and control structures)"
+   },
+   "idea": [
+    {
+     "en": "Think of a recipe. 'Add two eggs, then mix' has an order. In maths class you learned that multiplication comes before addition: 2 + 3 * 4 is 14, not 20. These agreed rules are precedence (who goes first) and associativity (when two equal operators meet, which goes first). A short-circuit is like a security guard: if the first door is locked he does not bother to check the second one.",
+     "ar": "فكّر في وصفة طبخ: (أضف بيضتين ثم اخلط) لها ترتيب. وفي الرياضيات تعلمت أن الضرب قبل الجمع: 2 + 3 * 4 تساوي 14 وليس 20. هذه القواعد المتفق عليها هي الأولوية (Precedence) أي من يبدأ، والترابط (Associativity) أي أي عامل يبدأ عندما يلتقي عاملان متساويان. والتقييم المختصر (Short-circuit) كحارس أمن: إذا كان الباب الأول مغلقاً فلا يفحص الثاني."
+    },
+    {
+     "en": "Control structures decide the path through the program: selection (if, switch) picks one road, iteration (loops) repeats a road. The picture stops being accurate when expressions have side effects (they change a variable while giving a value). Then the order of evaluation changes the answer, which a recipe analogy cannot show, so the language must say the order.",
+     "ar": "هياكل التحكم (Control structures) تحدد مسار البرنامج: الاختيار (if وswitch) يأخذ طريقاً واحداً، والتكرار (الحلقات) يعيد طريقاً. وتتوقف دقة الصورة عندما يكون للتعبير أثر جانبي (Side effect) أي يغير متغيراً وهو يعطي قيمة. عندها يغير ترتيب التقييم الناتج، وهذا لا يظهر في تشبيه الوصفة، فيجب أن تحدد اللغة الترتيب."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Evaluate with these steps: (1) parentheses first; (2) higher precedence first (usually the power operator written ^ here, then unary minus, then * / %, then + -, then comparisons, then not, and, or); (3) among equal precedence, apply associativity: most operators are left-to-right (2 - 3 - 4 = (2 - 3) - 4 = -5), but the power operator is right-to-left (written with ^ here, Python writes it with two stars): 2 ^ 3 ^ 2 = 2 ^ 9 = 512. Operand evaluation order: Java evaluates left operand then right operand; C leaves it unspecified. A function with side effects inside an expression can make the answer depend on that order.",
+     "ar": "قيّم بهذه الخطوات: (1) الأقواس أولاً؛ (2) الأعلى أولوية أولاً (عادة عامل القوة ويُكتب هنا ^ ثم السالب الأحادي ثم * / % ثم + - ثم المقارنات ثم not ثم and ثم or)؛ (3) عند تساوي الأولوية طبّق الترابط: معظم العوامل من اليسار إلى اليمين (2 - 3 - 4 = (2 - 3) - 4 = -5) لكن عامل القوة من اليمين إلى اليسار (يُكتب هنا ^ ويكتبه بايثون بنجمتين): 2 ^ 3 ^ 2 = 2 ^ 9 = 512. وترتيب تقييم المعاملات: جافا تقيّم الأيسر ثم الأيمن، أما C فتتركه غير محدد. والدالة ذات الأثر الجانبي داخل التعبير قد تجعل الناتج يعتمد على هذا الترتيب."
+    },
+    {
+     "en": "Short-circuit evaluation: in A and B, if A is false then B is not evaluated; in A or B, if A is true then B is not evaluated. This protects code such as y != 0 and x / y > 2. Loops: a counted loop for i from a while i < b step s runs ceil((b - a) / s) times; a pretest loop (while) may run zero times, a posttest loop (do-while) runs at least once. break leaves a loop; continue skips to the next round. A C or Java switch falls through to the next case unless there is a break.",
+     "ar": "التقييم المختصر: في A and B إذا كانت A خاطئة لا تُقيَّم B، وفي A or B إذا كانت A صحيحة لا تُقيَّم B. وهذا يحمي شيفرة مثل y != 0 and x / y > 2. الحلقات: الحلقة العدّادية من a ما دام i < b بخطوة s تدور ceil((b - a) / s) مرة؛ والحلقة ذات الفحص المسبق (while) قد تدور صفر مرة، وذات الفحص اللاحق (do-while) تدور مرة على الأقل. وbreak تخرج من الحلقة وcontinue تقفز إلى الدورة التالية. وswitch في C وجافا تتابع إلى الحالة التالية (Fall through) ما لم تكتب break."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now evaluate any expression correctly, predict the effect of side effects and short-circuiting, and count loop rounds.",
+     "ar": "تستطيع الآن تقييم أي تعبير بشكل صحيح، وتوقع أثر الأثر الجانبي والتقييم المختصر، وعدّ دورات الحلقة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Evaluate (^ means power): (a) 10 - 2 * 3 + 4; (b) 2 - 3 - 4; (c) 2 ^ 3 ^ 2. State the rule used.",
+      "ar": "قيّم (الرمز ^ يعني القوة): (أ) 10 - 2 * 3 + 4؛ (ب) 2 - 3 - 4؛ (ج) 2 ^ 3 ^ 2. واذكر القاعدة المستعملة."
+     },
+     "steps": [
+      {
+       "en": "(a) * has higher precedence: 2 * 3 = 6. Then 10 - 6 = 4, then 4 + 4 = 8 (left to right).",
+       "ar": "(أ) الضرب أعلى أولوية: 2 * 3 = 6. ثم 10 - 6 = 4 ثم 4 + 4 = 8 (من اليسار إلى اليمين)."
+      },
+      {
+       "en": "(b) Same precedence, left-associative: (2 - 3) - 4 = -1 - 4 = -5. If someone grouped it as 2 - (3 - 4) they would get 3, which is wrong.",
+       "ar": "(ب) نفس الأولوية والترابط يساري: (2 - 3) - 4 = -1 - 4 = -5. ومن جمّعها 2 - (3 - 4) سيحصل على 3 وهذا خطأ."
+      },
+      {
+       "en": "(c) The power operator is right-associative: 3 ^ 2 = 9 first, then 2 ^ 9 = 512. Left-to-right would give 8 ^ 2 = 64, which is wrong.",
+       "ar": "(ج) عامل القوة يميني الترابط: 3 ^ 2 = 9 أولاً ثم 2 ^ 9 = 512. ولو كان من اليسار لأعطى 8 ^ 2 = 64 وهذا خطأ."
+      },
+      {
+       "en": "Check: Python gives the same three values, 8, -5 and 512 (with two stars for the power).",
+       "ar": "تحقق: يعطي بايثون القيم الثلاث نفسها 8 و-5 و512 (مع نجمتين للقوة)."
+      }
+     ],
+     "ans": {
+      "en": "(a) 8, (b) -5, (c) 512.",
+      "ar": "(أ) 8، (ب) -5، (ج) 512."
+     }
+    },
+    {
+     "q": {
+      "en": "(1) What is y after the code below if operands are evaluated left to right? What would it be if the right operand were evaluated first? (2) What does the second program print?\nx = 5\ndef g():\n    global x\n    x = 10\n    return 10\ny = x + g()\nprint(y)\n--\nx = 0\nif x != 0 and 10 / x > 1:\n    print('big')\nelse:\n    print('safe')",
+      "ar": "(1) كم قيمة y بعد الشيفرة أدناه إذا قُيِّمت المعاملات من اليسار إلى اليمين؟ وكم تكون لو قُيِّم المعامل الأيمن أولاً؟ (2) ماذا يطبع البرنامج الثاني؟\nx = 5\ndef g():\n    global x\n    x = 10\n    return 10\ny = x + g()\nprint(y)\n--\nx = 0\nif x != 0 and 10 / x > 1:\n    print('big')\nelse:\n    print('safe')"
+     },
+     "steps": [
+      {
+       "en": "x starts at 5. Left first: read x = 5, then call g(), which sets x to 10 and returns 10: 5 + 10 = 15.",
+       "ar": "x يبدأ 5. اليسار أولاً: نقرأ x = 5 ثم نستدعي g() التي تضع x = 10 وتعيد 10: 5 + 10 = 15."
+      },
+      {
+       "en": "Right first: call g() first (x becomes 10, returns 10), then read x = 10: 10 + 10 = 20.",
+       "ar": "اليمين أولاً: نستدعي g() أولاً (يصبح x = 10 وتعيد 10) ثم نقرأ x = 10: 10 + 10 = 20."
+      },
+      {
+       "en": "The two orders give 15 and 20: a side effect inside an expression makes the order matter. Python and Java fix it left-to-right, so y = 15.",
+       "ar": "الترتيبان يعطيان 15 و20: الأثر الجانبي داخل التعبير يجعل الترتيب مهماً. وبايثون وجافا تثبتانه من اليسار فتكون y = 15."
+      },
+      {
+       "en": "Second program: x != 0 is False, so with short-circuit and the second operand 10 / x is never evaluated, so there is no division by zero. It prints safe.",
+       "ar": "البرنامج الثاني: x != 0 خاطئة، فمع التقييم المختصر لا يُقيَّم المعامل 10 / x أبداً فلا قسمة على صفر. يطبع safe."
+      }
+     ],
+     "ans": {
+      "en": "y = 15 (left first) or 20 (right first); the second program prints safe.",
+      "ar": "y = 15 (اليسار أولاً) أو 20 (اليمين أولاً)؛ والبرنامج الثاني يطبع safe."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "2 - 3 - 4 equals 3.",
+      "ar": "2 - 3 - 4 تساوي 3."
+     },
+     "cause": {
+      "en": "Grouping from the right, as in exponent rules.",
+      "ar": "التجميع من اليمين كما في الأسس."
+     },
+     "right": {
+      "en": "Subtraction is left-associative: (2 - 3) - 4 = -5. Only a few operators, like the power operator, group from the right.",
+      "ar": "الطرح يساري الترابط: (2 - 3) - 4 = -5. وقلة من العوامل مثل عامل القوة تجمّع من اليمين."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A for loop from 0 while i < 10 step 3 runs 3 times.",
+      "ar": "حلقة من 0 ما دام i < 10 بخطوة 3 تدور 3 مرات."
+     },
+     "cause": {
+      "en": "Computing 10 / 3 and dropping the fraction.",
+      "ar": "لأنه يحسب 10 / 3 ويحذف الكسر."
+     },
+     "right": {
+      "en": "Count the values: 0, 3, 6, 9 gives 4 rounds, which is ceil(10 / 3) = 4. Always list the values.",
+      "ar": "عدّ القيم: 0 و3 و6 و9 فتكون 4 دورات وهي ceil(10 / 3) = 4. اكتب القيم دائماً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Short-circuit only saves time, it does not change the result.",
+      "ar": "التقييم المختصر يوفر الوقت فقط ولا يغير النتيجة."
+     },
+     "cause": {
+      "en": "Thinking that both sides always run.",
+      "ar": "ظناً بأن الطرفين يُنفَّذان دائماً."
+     },
+     "right": {
+      "en": "It can change behaviour: a skipped side can avoid an error or a side effect. In Java, & evaluates both sides but && does not.",
+      "ar": "قد يغير السلوك: الطرف المتخطّى قد يتفادى خطأ أو أثراً جانبياً. وفي جافا تقيّم & الطرفين أما && فلا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Subprograms and parameter passing",
+    "ar": "البرامج الفرعية وتمرير المعاملات (Subprograms and parameter passing)"
+   },
+   "idea": [
+    {
+     "en": "A subprogram (function or procedure) is a small worker. You give it inputs, it does a job. How you hand over the inputs matters. Value: you photocopy a document and give the copy; the worker can scribble on it but your original is safe. Reference: you give the original; any scribble lands on your document. Name: you give a note saying 'whatever is written at place X when you need it', and the worker looks up that place each time.",
+     "ar": "البرنامج الفرعي (Subprogram) أي الدالة أو الإجراء عامل صغير: تعطيه مدخلات فيؤدي عملاً. وطريقة تسليم المدخلات مهمة. بالقيمة (Value): تصوّر مستنداً وتعطيه النسخة، فيستطيع الشخبطة عليها وأصلك سليم. بالمرجع (Reference): تعطيه الأصل فتقع كل شخبطة على مستندك. بالاسم (Name): تعطيه ورقة مكتوب فيها (أي شيء مكتوب في المكان X عندما تحتاجه) فيبحث في ذلك المكان كل مرة."
+    },
+    {
+     "en": "The names in the definition are formal parameters; the values or variables given at the call are actual parameters. The picture is imperfect because many languages do something in between. Python passes a reference to the object by value: if the object is mutable (a list) the worker can change it, but re-pointing the parameter to a new object does not affect the caller.",
+     "ar": "الأسماء في التعريف هي المعاملات الصورية (Formal parameters) والقيم أو المتغيرات المعطاة عند الاستدعاء هي المعاملات الفعلية (Actual parameters). والصورة غير دقيقة لأن لغات كثيرة تعمل شيئاً وسطاً. فبايثون تمرر مرجع الكائن بالقيمة: إذا كان الكائن قابلاً للتغيير (قائمة) يستطيع العامل تغييره، لكن توجيه المعامل إلى كائن جديد لا يؤثر في المستدعي."
+    }
+   ],
+   "rule": [
+    {
+     "en": "By value: the formal parameter is a new local variable holding a copy; changes do not reach the caller. By reference: the formal parameter is an alias for the actual variable's address, fixed when the call starts; changes reach the caller. By value-result: copy in at the start and copy out at the end. By name: the actual parameter expression is re-evaluated at every use of the formal parameter, inside the callee's context (like a macro). Use of a by-name parameter whose expression has variables that the procedure changes gives surprising results.",
+     "ar": "بالقيمة: المعامل الصوري متغير محلي جديد يحمل نسخة، فلا تصل التغييرات إلى المستدعي. بالمرجع: المعامل الصوري اسم بديل (Alias) لعنوان المتغير الفعلي، يُحدد عند بدء الاستدعاء، فتصل التغييرات إلى المستدعي. بالقيمة والنتيجة (Value-result): نسخ للداخل عند البداية ونسخ للخارج عند النهاية. بالاسم: يُعاد تقييم تعبير المعامل الفعلي عند كل استعمال للمعامل الصوري وفي سياق المستدعى (كالماكرو). واستعمال معامل بالاسم تعبيره فيه متغيرات يغيرها الإجراء يعطي نتائج مفاجئة."
+    },
+    {
+     "en": "Procedure for a trace: write the state of every variable before the call. Decide for each parameter what its formal name stands for (a copy, an address fixed at the call, or an expression re-read each time). Then run the body line by line, writing each change. By reference fixes the address at the call: A[i] with i = 1 at the call means the cell A[1], even if i changes later. By name re-evaluates A[i] with the current i at each use.",
+     "ar": "إجراء التتبع: اكتب حالة كل متغير قبل الاستدعاء. حدد لكل معامل ماذا يمثل اسمه الصوري (نسخة أو عنواناً ثبّت عند الاستدعاء أو تعبيراً يعاد قراءته كل مرة). ثم نفّذ الجسم سطراً سطراً وسجّل كل تغيير. بالمرجع يُثبَّت العنوان عند الاستدعاء: A[i] مع i = 1 وقت الاستدعاء تعني الخلية A[1] حتى لو تغير i بعدها. وبالاسم يُعاد تقييم A[i] بقيمة i الحالية عند كل استعمال."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now predict what a call changes in the caller under each passing mode, and trace the by-name case step by step.",
+     "ar": "تستطيع الآن توقع ما يغيره الاستدعاء في المستدعي لكل طريقة تمرير، وتتبع حالة التمرير بالاسم خطوة بخطوة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A swap function in Python.\ndef swap(a, b):\n    t = a\n    a = b\n    b = t\nx = 3\ny = 7\nswap(x, y)\nprint(x, y)\nWhat is printed? Then what would a by-reference swap print for x = 3, y = 7?",
+      "ar": "دالة تبديل في بايثون.\ndef swap(a, b):\n    t = a\n    a = b\n    b = t\nx = 3\ny = 7\nswap(x, y)\nprint(x, y)\nماذا يُطبع؟ وماذا يُطبع لو كان التبديل بالمرجع مع x = 3 وy = 7؟"
+     },
+     "steps": [
+      {
+       "en": "Call: a gets a copy of 3, b gets a copy of 7 (by value).",
+       "ar": "عند الاستدعاء: a يأخذ نسخة 3 وb يأخذ نسخة 7 (بالقيمة)."
+      },
+      {
+       "en": "Body: t = 3; a = 7; b = 3. So a = 7 and b = 3 inside swap.",
+       "ar": "الجسم: t = 3؛ a = 7؛ b = 3. فداخل swap تصبح a = 7 وb = 3."
+      },
+      {
+       "en": "But x and y are the untouched originals, so print gives 3 7.",
+       "ar": "لكن x وy هما الأصلان ولم يُمسّا، فيطبع 3 7."
+      },
+      {
+       "en": "By reference, a is an alias of x and b of y, so the same body changes x to 7 and y to 3: it would print 7 3.",
+       "ar": "بالمرجع a اسم بديل لـ x وb لـ y، فيغير الجسم نفسه x إلى 7 وy إلى 3: يطبع 7 3."
+      }
+     ],
+     "ans": {
+      "en": "By value prints 3 7 (no change); by reference would print 7 3.",
+      "ar": "بالقيمة يطبع 3 7 (لا تغيير)؛ وبالمرجع يطبع 7 3."
+     }
+    },
+    {
+     "q": {
+      "en": "Trace the pseudo-code under (a) by value, (b) by reference, (c) by name. Give final i and A. Positions are 1-based.\nprocedure p(x, y):\n    x = x + 1\n    y = y * 2\ni = 1\nA = [10, 20, 30]   # positions 1, 2, 3\np(i, A[i])",
+      "ar": "تتبع الشيفرة الوهمية في حالات (أ) بالقيمة (ب) بالمرجع (ج) بالاسم، وأعطِ قيمة i النهائية و A. المواضع تبدأ من 1.\nprocedure p(x, y):\n    x = x + 1\n    y = y * 2\ni = 1\nA = [10, 20, 30]   # positions 1, 2, 3\np(i, A[i])"
+     },
+     "steps": [
+      {
+       "en": "(a) By value: x and y are copies (1 and 10). The body changes only copies, so after the call i = 1 and A = [10, 20, 30].",
+       "ar": "(أ) بالقيمة: x وy نسختان (1 و10). يغير الجسم النسختين فقط، فبعد الاستدعاء i = 1 وA = [10, 20, 30]."
+      },
+      {
+       "en": "(b) By reference: x is an alias of i; y is an alias of the cell A[1], fixed at the call. x = x + 1 makes i = 2. y = y * 2 doubles A[1]: 20.",
+       "ar": "(ب) بالمرجع: x اسم بديل لـ i وy اسم بديل للخلية A[1] ثبتت عند الاستدعاء. x = x + 1 تجعل i = 2. وy = y * 2 تضاعف A[1] فتصبح 20."
+      },
+      {
+       "en": "(b) result: i = 2, A = [20, 20, 30].",
+       "ar": "(ب) النتيجة: i = 2 وA = [20, 20, 30]."
+      },
+      {
+       "en": "(c) By name: x means i, y means A[i], re-read each time. x = x + 1 gives i = 2. Now y = y * 2 means A[i] = A[i] * 2 with i = 2: A[2] = 20 * 2 = 40. Result i = 2, A = [10, 40, 30]. Different from (b) because the cell moved when i changed.",
+       "ar": "(ج) بالاسم: x تعني i وy تعني A[i] وتُقرأ في كل مرة. x = x + 1 تجعل i = 2. والآن y = y * 2 تعني A[i] = A[i] * 2 مع i = 2 أي A[2] = 20 * 2 = 40. النتيجة i = 2 وA = [10, 40, 30]. تختلف عن (ب) لأن الخلية تحركت عندما تغير i."
+      }
+     ],
+     "ans": {
+      "en": "(a) i = 1, A = [10, 20, 30]; (b) i = 2, A = [20, 20, 30]; (c) i = 2, A = [10, 40, 30].",
+      "ar": "(أ) i = 1 وA = [10, 20, 30]؛ (ب) i = 2 وA = [20, 20, 30]؛ (ج) i = 2 وA = [10, 40, 30]."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "In Python, everything is passed by reference, so a function can always change what I pass.",
+      "ar": "في بايثون كل شيء يمرر بالمرجع فتستطيع الدالة دائماً تغيير ما أمرره."
+     },
+     "cause": {
+      "en": "Seeing a list change after a call.",
+      "ar": "لأنه رأى قائمة تتغير بعد الاستدعاء."
+     },
+     "right": {
+      "en": "Python passes the reference by value. Changing the object's contents (append) is visible, but assigning the parameter to a new object (lst = [9]) is not.",
+      "ar": "بايثون تمرر المرجع بالقيمة. تغيير محتوى الكائن (append) يظهر للمستدعي، أما إسناد المعامل إلى كائن جديد (lst = [9]) فلا يظهر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "By name is the same as by reference.",
+      "ar": "التمرير بالاسم هو نفسه بالمرجع."
+     },
+     "cause": {
+      "en": "In simple cases like swap(x, y) they give the same result.",
+      "ar": "لأنهما يعطيان النتيجة نفسها في حالات بسيطة مثل swap(x, y)."
+     },
+     "right": {
+      "en": "By reference fixes the address once at the call. By name re-evaluates the expression at each use, so changes to i move A[i].",
+      "ar": "بالمرجع يثبت العنوان مرة عند الاستدعاء. وبالاسم يعيد تقييم التعبير في كل استعمال فتغيير i ينقل A[i]."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Formal and actual parameters are the same.",
+      "ar": "المعاملات الصورية والفعلية شيء واحد."
+     },
+     "cause": {
+      "en": "Both are called 'parameters'.",
+      "ar": "لأن كليهما يسمى (معاملات)."
+     },
+     "right": {
+      "en": "Formal parameters are the names in the function definition. Actual parameters are the expressions given at the call.",
+      "ar": "الصورية هي الأسماء في تعريف الدالة والفعلية هي التعابير المعطاة عند الاستدعاء."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Activation records, call stack, recursion",
+    "ar": "سجلات التنشيط ومكدس الاستدعاءات والاستدعاء الذاتي (Activation records, call stack, recursion)"
+   },
+   "idea": [
+    {
+     "en": "Picture a stack of plates in a canteen. You can add a plate only on top and remove only the top plate. Each time a function is called, the computer puts a new plate on the stack. The plate holds that call's own notes: its parameters, its local variables, and where to go back to when it is finished. When the function ends, its plate is removed and the one below becomes the top again.",
+     "ar": "تخيل كومة صحون في المطعم: لا تضيف إلا فوق ولا تأخذ إلا الصحن العلوي. وفي كل مرة تُستدعى دالة يضع الحاسوب صحناً جديداً على الكومة. يحمل الصحن ملاحظات ذلك الاستدعاء: معاملاته ومتغيراته المحلية والمكان الذي يعود إليه عند الانتهاء. وعندما تنتهي الدالة يُرفع صحنها ويصبح الصحن الذي تحته هو العلوي."
+    },
+    {
+     "en": "The plate is called an activation record (or stack frame), and the pile is the call stack. Recursion is a function calling itself: every call gets its own plate, so every call has its own n. The picture stops being accurate in one place: a real stack has a limit. Too many plates cause a stack overflow error.",
+     "ar": "يسمى الصحن سجل التنشيط (Activation record) أو إطار المكدس (Stack frame)، وتسمى الكومة مكدس الاستدعاءات (Call stack). والاستدعاء الذاتي (Recursion) هو أن تستدعي الدالة نفسها: كل استدعاء له صحنه الخاص فله n الخاص به. وتتوقف الصورة عن الدقة في أمر واحد: المكدس الحقيقي له حد، وكثرة الصحون تسبب خطأ فيض المكدس (Stack overflow)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "An activation record holds: the return address (where to continue), the dynamic link (pointer to the caller's record, used to pop back), the parameters, the local variables, and the return value slot. Languages with nested functions and static scope also keep a static link: a pointer to the record of the enclosing function, used to find non-local variables. Call steps: push a new record, copy parameters, run the body, store the return value, pop the record, jump to the return address.",
+     "ar": "سجل التنشيط يحمل: عنوان العودة (Return address) أي أين نتابع، والرابط الديناميكي (Dynamic link) مؤشر إلى سجل المستدعي يُستعمل للرجوع، والمعاملات، والمتغيرات المحلية، وخانة القيمة المعادة. واللغات ذات الدوال المتداخلة والمدى الساكن تحتفظ أيضاً برابط ساكن (Static link): مؤشر إلى سجل الدالة المحيطة يُستعمل لإيجاد المتغيرات غير المحلية. خطوات الاستدعاء: ادفع سجلاً جديداً، انسخ المعاملات، نفّذ الجسم، خزّن القيمة المعادة، أزل السجل، اقفز إلى عنوان العودة."
+    },
+    {
+     "en": "A correct recursive function needs a base case (answer without recursion) and a recursive case that moves toward the base case. Maximum stack depth equals the number of unfinished calls at the deepest moment. For a linear recursion like fact(n) the depth is n + 1 records. A tail-recursive call is the very last action; some languages reuse the record then. For a tree recursion like fib, the number of calls obeys C(n) = C(n-1) + C(n-2) + 1 with C(0) = C(1) = 1, giving 1, 1, 3, 5, 9, 15, 25 for n = 0 to 6.",
+     "ar": "الدالة التكرارية الصحيحة تحتاج حالة أساس (Base case) تجيب دون تكرار، وحالة تكرارية تقترب من الأساس. أقصى عمق للمكدس يساوي عدد الاستدعاءات غير المنتهية في أعمق لحظة. في تكرار خطي مثل fact(n) يكون العمق n + 1 سجلاً. والاستدعاء الذيلي (Tail call) هو آخر فعل في الدالة، وبعض اللغات تعيد استعمال السجل حينها. وفي تكرار شجري مثل fib يخضع عدد الاستدعاءات لـ C(n) = C(n-1) + C(n-2) + 1 مع C(0) = C(1) = 1 فيعطي 1 و1 و3 و5 و9 و15 و25 للقيم n من 0 إلى 6."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now draw the stack for a recursive call, find its maximum depth, and count how many calls a recursive function makes.",
+     "ar": "تستطيع الآن رسم المكدس لاستدعاء تكراري وإيجاد أقصى عمق له وعدّ عدد استدعاءات الدالة التكرارية."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Trace the stack for fact(4).\ndef fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n - 1)\nprint(fact(4))",
+      "ar": "تتبع المكدس للاستدعاء fact(4).\ndef fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n - 1)\nprint(fact(4))"
+     },
+     "steps": [
+      {
+       "en": "Going down (pushing): fact(4), fact(3), fact(2), fact(1), fact(0). That is 5 records, so the maximum depth is 5.",
+       "ar": "النزول (الدفع): fact(4) ثم fact(3) ثم fact(2) ثم fact(1) ثم fact(0). هذه 5 سجلات فأقصى عمق 5."
+      },
+      {
+       "en": "fact(0) meets the base case and returns 1; its record is popped.",
+       "ar": "fact(0) تصل إلى حالة الأساس وتعيد 1 ويُزال سجلها."
+      },
+      {
+       "en": "Going up (popping): fact(1) = 1 * 1 = 1; fact(2) = 2 * 1 = 2; fact(3) = 3 * 2 = 6; fact(4) = 4 * 6 = 24.",
+       "ar": "الصعود (الإزالة): fact(1) = 1 * 1 = 1؛ fact(2) = 2 * 1 = 2؛ fact(3) = 3 * 2 = 6؛ fact(4) = 4 * 6 = 24."
+      },
+      {
+       "en": "The multiplications wait on the stack; they happen only while returning.",
+       "ar": "عمليات الضرب تنتظر في المكدس ولا تحدث إلا أثناء العودة."
+      }
+     ],
+     "ans": {
+      "en": "fact(4) = 24, maximum depth 5 records.",
+      "ar": "fact(4) = 24 وأقصى عمق 5 سجلات."
+     }
+    },
+    {
+     "q": {
+      "en": "How many calls does fib(5) make, and what is the deepest stack?\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)",
+      "ar": "كم استدعاءً يقوم به fib(5)؟ وما أعمق مكدس؟\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)"
+     },
+     "steps": [
+      {
+       "en": "Let C(n) be the number of calls. C(0) = C(1) = 1 because they return at once.",
+       "ar": "ليكن C(n) عدد الاستدعاءات. C(0) = C(1) = 1 لأنهما تعيدان فوراً."
+      },
+      {
+       "en": "C(n) = 1 + C(n-1) + C(n-2): C(2) = 1 + 1 + 1 = 3; C(3) = 1 + 3 + 1 = 5; C(4) = 1 + 5 + 3 = 9.",
+       "ar": "C(n) = 1 + C(n-1) + C(n-2): C(2) = 1 + 1 + 1 = 3؛ C(3) = 1 + 3 + 1 = 5؛ C(4) = 1 + 5 + 3 = 9."
+      },
+      {
+       "en": "C(5) = 1 + C(4) + C(3) = 1 + 9 + 5 = 15 calls (fib(5) = 5 is the value).",
+       "ar": "C(5) = 1 + C(4) + C(3) = 1 + 9 + 5 = 15 استدعاءً (وقيمة fib(5) هي 5)."
+      },
+      {
+       "en": "Deepest chain: fib(5), fib(4), fib(3), fib(2), fib(1): 5 records at once, even though 15 calls happen in total, because finished calls leave the stack.",
+       "ar": "أعمق سلسلة: fib(5) ثم fib(4) ثم fib(3) ثم fib(2) ثم fib(1): 5 سجلات معاً مع أن مجموع الاستدعاءات 15 لأن الاستدعاءات المنتهية تخرج من المكدس."
+      }
+     ],
+     "ans": {
+      "en": "15 calls; maximum depth 5.",
+      "ar": "15 استدعاءً وأقصى عمق 5."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "All the calls of fib(5) are on the stack at the same time.",
+      "ar": "كل استدعاءات fib(5) موجودة في المكدس في وقت واحد."
+     },
+     "cause": {
+      "en": "Confusing the total number of calls with the depth.",
+      "ar": "لخلط عدد الاستدعاءات الكلي بالعمق."
+     },
+     "right": {
+      "en": "Finished calls are popped. Only the chain of unfinished calls is on the stack: depth 5, not 15.",
+      "ar": "الاستدعاءات المنتهية تُزال. الموجود في المكدس سلسلة الاستدعاءات غير المنتهية فقط: العمق 5 وليس 15."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A recursive function without a base case still stops at some point, nicely.",
+      "ar": "الدالة التكرارية بلا حالة أساس تتوقف في النهاية بسلام."
+     },
+     "cause": {
+      "en": "Believing the computer knows when enough is enough.",
+      "ar": "ظناً بأن الحاسوب يعرف متى يكفي."
+     },
+     "right": {
+      "en": "It keeps pushing records until the stack overflows and the program crashes. The base case must be reachable.",
+      "ar": "تستمر في دفع السجلات حتى يفيض المكدس ويتعطل البرنامج. ويجب أن تكون حالة الأساس قابلة للوصول."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Each recursive call shares the same n.",
+      "ar": "كل استدعاء تكراري يشترك في n نفسها."
+     },
+     "cause": {
+      "en": "Same name, so the student thinks it is the same variable.",
+      "ar": "لأن الاسم واحد فيظن الطالب أنه المتغير نفسه."
+     },
+     "right": {
+      "en": "Each call has its own record and its own n. That is why fact(3) can wait for fact(2) without losing its 3.",
+      "ar": "لكل استدعاء سجله وn الخاصة به، ولهذا تنتظر fact(3) الدالة fact(2) دون أن تفقد قيمتها 3."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Memory management",
+    "ar": "إدارة الذاكرة: المكدس والكومة وجمع القمامة (Memory management)"
+   },
+   "idea": [
+    {
+     "en": "Think of a restaurant. The stack is the table you were given: it is ready when you arrive and it is cleared automatically when you leave, which is fast and tidy. The heap is the storage room at the back: you can ask for a box of any size at any time and keep it as long as you want, but someone has to remember to give it back. Garbage collection is the cleaner who walks through the storage room and throws away boxes that nobody is using.",
+     "ar": "تخيل مطعماً. المكدس (Stack) هو الطاولة التي أُعطيت لك: جاهزة عند وصولك وتُخلى تلقائياً عند مغادرتك، وهذا سريع ومنظم. والكومة (Heap) هي مخزن الخلف: تطلب صندوقاً بأي حجم في أي وقت وتحتفظ به ما شئت، لكن يجب أن يتذكر أحد إعادته. وجامع القمامة (Garbage collector) هو عامل النظافة الذي يمر في المخزن ويرمي الصناديق التي لا يستعملها أحد."
+    },
+    {
+     "en": "Variables with fixed size and a lifetime tied to a function call, such as local ints and references, live on the stack. Objects whose size or lifetime is chosen at run time (new in Java, lists in Python, malloc in C) live on the heap, and the stack holds only the reference (the address). The picture stops being accurate because a heap box has no automatic owner: if you lose the address while the box is still allocated, you have a memory leak.",
+     "ar": "المتغيرات ذات الحجم الثابت وعمرها مرتبط باستدعاء الدالة، كالأعداد المحلية والمراجع، تعيش على المكدس. والكائنات التي يُحدد حجمها أو عمرها وقت التشغيل (new في جافا والقوائم في بايثون وmalloc في C) تعيش على الكومة، ولا يحمل المكدس إلا المرجع أي العنوان. وتتوقف الصورة عن الدقة لأن صندوق الكومة لا مالك تلقائياً له: إذا ضاع العنوان والصندوق ما زال محجوزاً فهذا تسرب ذاكرة (Memory leak)."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Storage kinds: static (global, fixed for the whole run), stack-dynamic (allocated when a function is entered, freed when it exits), explicit heap-dynamic (programmer allocates and frees: C), implicit heap-dynamic (the language allocates and a collector frees: Java, Python). Two classic errors: a dangling pointer points to memory already freed; a memory leak is memory that is never freed although nobody can reach it. Allocation size example: an array of n elements of b bytes needs n * b bytes.",
+     "ar": "أنواع التخزين: الساكن (Static) أي العام وثابت طوال التشغيل، ومكدسي ديناميكي (Stack-dynamic) يُحجز عند دخول الدالة ويُحرر عند خروجها، وكومة ديناميكية صريحة (Explicit heap-dynamic) يحجز ويحرر المبرمج (لغة C)، وكومة ديناميكية ضمنية (Implicit heap-dynamic) تحجز اللغة ويحرر الجامع (جافا وبايثون). خطآن كلاسيكيان: المؤشر المعلّق (Dangling pointer) يشير إلى ذاكرة حُررت مسبقاً، وتسرب الذاكرة هو ذاكرة لم تُحرر مع أنه لا يمكن لأحد الوصول إليها. مثال الحجم: مصفوفة من n عنصراً حجم كل منها b بايت تحتاج n * b بايت."
+    },
+    {
+     "en": "Two collection methods. Reference counting keeps a counter for each object: the number of references to it. When a counter reaches 0 the object is freed at once. It cannot free cycles (objects that point to each other, all with counters above 0). Mark-and-sweep starts from the roots (stack variables and globals), marks every object reachable from them, then sweeps (frees) every unmarked object. It handles cycles but may pause the program.",
+     "ar": "طريقتان للجمع. العد المرجعي (Reference counting) يحتفظ بعداد لكل كائن هو عدد المراجع إليه، وعندما يصل العداد إلى 0 يُحرر الكائن فوراً. ولا يستطيع تحرير الدورات (كائنات تشير إلى بعضها وعدّادها كلها فوق 0). أما التعليم والمسح (Mark-and-sweep) فيبدأ من الجذور (متغيرات المكدس والعامة) ويعلّم كل كائن يمكن الوصول إليه منها، ثم يمسح أي يحرر كل كائن غير معلَّم. يعالج الدورات لكنه قد يوقف البرنامج لحظات."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now say where each variable and object lives, spot leaks and dangling pointers, and run a reference-counting or mark-and-sweep trace.",
+     "ar": "تستطيع الآن تحديد مكان كل متغير وكائن، وكشف التسرب والمؤشرات المعلقة، وتنفيذ تتبع بالعد المرجعي أو بالتعليم والمسح."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Objects A, B, C, D, E, F. Roots: r1 points to A and r2 points to C. Other pointers: A->B, F->B, B->C, D->E, E->D. Compute reference counts, then say what each method frees.",
+      "ar": "كائنات A وB وC وD وE وF. الجذور: r1 يشير إلى A وr2 يشير إلى C. وبقية المؤشرات: A->B وF->B وB->C وD->E وE->D. احسب العدادات المرجعية ثم بيّن ما يحرره كل أسلوب."
+     },
+     "steps": [
+      {
+       "en": "Counts: A = 1 (r1). B = 2 (from A and F). C = 2 (from B and r2). D = 1 (from E). E = 1 (from D). F = 0.",
+       "ar": "العدادات: A = 1 (من r1). B = 2 (من A وF). C = 2 (من B وr2). D = 1 (من E). E = 1 (من D). F = 0."
+      },
+      {
+       "en": "Reference counting: F has count 0, so F is freed. Then F's pointer to B is gone, so B drops to 1 (still alive). D and E keep counts of 1 each, so they are not freed.",
+       "ar": "العد المرجعي: عداد F صفر فيُحرر F. ثم يزول مؤشره إلى B فيصبح عداد B واحداً (يبقى حياً). وD وE يحتفظان بعداد 1 لكل منهما فلا يُحرران."
+      },
+      {
+       "en": "Mark-and-sweep: from the roots r1 and r2 reach A, then B, then C (and C directly). Marked: A, B, C.",
+       "ar": "التعليم والمسح: من الجذرين r1 وr2 نصل إلى A ثم B ثم C (وإلى C مباشرة). المعلَّم: A وB وC."
+      },
+      {
+       "en": "Sweep frees the unmarked: D, E and F. So mark-and-sweep frees the cycle D <-> E, which reference counting leaks.",
+       "ar": "المسح يحرر غير المعلّم: D وE وF. فالتعليم والمسح يحرر الدورة D <-> E التي يتسرب بها العد المرجعي."
+      }
+     ],
+     "ans": {
+      "en": "Counts A1 B2 C2 D1 E1 F0. Ref counting frees F only (D and E leak). Mark-and-sweep frees D, E, F.",
+      "ar": "العدادات A1 B2 C2 D1 E1 F0. العد المرجعي يحرر F فقط (D وE يتسربان). والتعليم والمسح يحرر D وE وF."
+     }
+    },
+    {
+     "q": {
+      "en": "Where is each item stored, and what does the code print? Assume, as a simplification, that each list cell takes 4 bytes (a real Python list stores references).\ndef m(arr):\n    arr[1] = 9\na = 5\narr = [0, 0, 0]\narr[0] = a\nm(arr)\nprint(arr)",
+      "ar": "أين يُخزَّن كل عنصر وماذا تطبع الشيفرة؟ افترض تبسيطاً أن كل خلية في القائمة 4 بايتات (والقائمة الحقيقية في بايثون تخزّن مراجع).\ndef m(arr):\n    arr[1] = 9\na = 5\narr = [0, 0, 0]\narr[0] = a\nm(arr)\nprint(arr)"
+     },
+     "steps": [
+      {
+       "en": "a is a small fixed-size value: it lives in main's stack record. arr is a reference in main's record; the list itself, 3 elements, takes 3 * 4 = 12 bytes on the heap.",
+       "ar": "a قيمة صغيرة ثابتة الحجم تعيش في سجل main على المكدس. وarr مرجع في سجل main، أما القائمة نفسها بعناصرها الثلاثة فتأخذ 3 * 4 = 12 بايتاً على الكومة."
+      },
+      {
+       "en": "arr[0] = a copies 5 into the first cell: [5, 0, 0].",
+       "ar": "arr[0] = a تنسخ 5 في الخلية الأولى: [5, 0, 0]."
+      },
+      {
+       "en": "m(arr) pushes a record for m holding a copy of the reference (the same heap address). arr[1] = 9 changes the heap list: [5, 9, 0].",
+       "ar": "m(arr) تدفع سجلاً لـ m يحمل نسخة من المرجع (عنوان الكومة نفسه). وarr[1] = 9 تغير القائمة في الكومة: [5, 9, 0]."
+      },
+      {
+       "en": "m ends, its stack record disappears, but the list is on the heap and still referenced by main, so it survives. Print: [5, 9, 0].",
+       "ar": "تنتهي m ويختفي سجلها من المكدس لكن القائمة على الكومة ومازال main يشير إليها فتبقى. الطباعة: [5, 9, 0]."
+      }
+     ],
+     "ans": {
+      "en": "[5, 9, 0]; the list occupies 12 bytes on the heap, references and a are on the stack.",
+      "ar": "[5, 9, 0]؛ القائمة تشغل 12 بايتاً على الكومة والمراجع وa على المكدس."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Garbage collection means there are never memory problems.",
+      "ar": "جمع القمامة يعني أنه لا مشاكل ذاكرة أبداً."
+     },
+     "cause": {
+      "en": "The word 'automatic' sounds like 'perfect'.",
+      "ar": "لأن كلمة (تلقائي) توحي بالكمال."
+     },
+     "right": {
+      "en": "A collector frees only unreachable objects. If you keep a reference to something you no longer need, it stays: a leak by logic. Collection also costs time.",
+      "ar": "الجامع يحرر الكائنات غير الممكن الوصول إليها فقط. فإذا احتفظت بمرجع لشيء لم تعد تحتاجه يبقى: تسرب منطقي. وللجمع تكلفة زمنية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Reference counting frees cyclic garbage.",
+      "ar": "العد المرجعي يحرر النفايات الدائرية."
+     },
+     "cause": {
+      "en": "Counting seems always correct.",
+      "ar": "لأن العد يبدو صحيحاً دائماً."
+     },
+     "right": {
+      "en": "In a cycle each object is pointed to by another, so no count reaches 0. Mark-and-sweep, or a cycle detector, is needed.",
+      "ar": "في الدورة يشير كل كائن إلى آخر فلا يصل أي عداد إلى 0. ويلزم التعليم والمسح أو كاشف دورات."
+     }
+    },
+    {
+     "wrong": {
+      "en": "All variables live on the stack.",
+      "ar": "كل المتغيرات تعيش على المكدس."
+     },
+     "cause": {
+      "en": "Local variables are always on the stack.",
+      "ar": "لأن المتغيرات المحلية دائماً على المكدس."
+     },
+     "right": {
+      "en": "Only the reference or the fixed-size value is on the stack; objects created at run time are on the heap.",
+      "ar": "على المكدس المرجع أو القيمة الثابتة الحجم فقط، أما الكائنات المنشأة وقت التشغيل فعلى الكومة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "ADT and OOP",
+    "ar": "الأنواع المجردة والبرمجة الكائنية (ADT and OOP)"
+   },
+   "idea": [
+    {
+     "en": "A TV remote is a good picture. You press buttons (volume up, change channel) and you never see the circuits inside. The buttons are the interface; the circuits are the hidden implementation. The manufacturer can change the circuits and your remote still works. An abstract data type (ADT) is exactly this: a type defined by what you can do with it, not by how it is built.",
+     "ar": "جهاز التحكم عن بعد صورة جيدة: تضغط الأزرار (رفع الصوت وتغيير القناة) ولا ترى الدوائر الداخلية. الأزرار هي الواجهة (Interface) والدوائر هي التنفيذ المخفي (Implementation). يستطيع المصنّع تغيير الدوائر ويبقى جهازك يعمل. والنوع المجرد (Abstract Data Type - ADT) هو هذا بالضبط: نوع يُعرَّف بما تفعله به وليس بكيفية بنائه."
+    },
+    {
+     "en": "Object-oriented programming adds more. A class is a blueprint for a type of remote; an object is one remote built from it. Inheritance lets a new blueprint start from an old one and add or change features (a smart remote based on a basic remote). Polymorphism means the same button press does the right thing for each kind of remote. The picture stops being accurate because real objects also carry changing state (data), and sharing that state carelessly causes bugs.",
+     "ar": "البرمجة الكائنية (OOP) تضيف أكثر. الصنف (Class) مخطط لنوع من أجهزة التحكم، والكائن (Object) جهاز واحد مبني منه. والوراثة (Inheritance) تسمح لمخطط جديد بأن يبدأ من مخطط قديم ويضيف أو يغيّر (جهاز ذكي مبني على جهاز أساسي). وتعدد الأشكال (Polymorphism) يعني أن الضغطة نفسها تفعل الصحيح لكل نوع من الأجهزة. وتتوقف دقة الصورة لأن الكائنات الحقيقية تحمل أيضاً حالة (بيانات) تتغير، ومشاركة هذه الحالة بإهمال تسبب أخطاء."
+    }
+   ],
+   "rule": [
+    {
+     "en": "An ADT has two parts: a public interface (the operations and what they promise) and a hidden representation (how the data is stored). This is encapsulation and information hiding. Example: the Stack ADT has push (add to top), pop (remove and return top), top (look at top), size. Its rule is LIFO: last in, first out. The queue ADT is FIFO: first in, first out. A stack can be built from an array or from a linked list without changing its interface.",
+     "ar": "للنوع المجرد جزءان: واجهة عامة (العمليات وما تعد به) وتمثيل مخفي (كيف تُخزَّن البيانات). وهذا هو التغليف (Encapsulation) وإخفاء المعلومات (Information hiding). مثال: المكدس (Stack) له push (إضافة في الأعلى) وpop (إزالة وإعادة العلوي) وtop (النظر إلى العلوي) وsize. وقاعدته LIFO أي آخر داخل أول خارج. أما الطابور (Queue) فهو FIFO أي أول داخل أول خارج. ويمكن بناء المكدس من مصفوفة أو من قائمة مترابطة دون تغيير واجهته."
+    },
+    {
+     "en": "OOP terms. Class, object, method (a function inside a class), attribute (data inside an object). Inheritance: a subclass gets everything from its superclass and may override (replace) a method. Overloading: the same method name with different parameter lists in one class (decided at compile time in Java). Overriding: the subclass redefines the method with the same parameters. Dynamic dispatch (late binding): when a method is called through a superclass-typed variable, the method that runs is chosen from the object's real class at run time. In Java a variable declared Animal a = new Dog() calls Dog's speak().",
+     "ar": "مصطلحات OOP. الصنف والكائن والطريقة (Method) أي دالة داخل صنف، والخاصية (Attribute) أي بيانات داخل كائن. الوراثة: الصنف الفرعي (Subclass) يأخذ كل شيء من الصنف الأعلى (Superclass) وقد يتجاوز (Override) أي يستبدل طريقة. والتحميل الزائد (Overloading): اسم الطريقة نفسه بقوائم معاملات مختلفة في صنف واحد (يُحسم وقت الترجمة في جافا). والتجاوز (Overriding): يعيد الصنف الفرعي تعريف الطريقة بنفس المعاملات. والإرسال الديناميكي (Dynamic dispatch) ويسمى أيضاً الربط المتأخر (Late binding): عند استدعاء طريقة عبر متغير نوعه الصنف الأعلى تُختار الطريقة المنفذة من الصنف الحقيقي للكائن وقت التشغيل. ففي جافا المتغير Animal a = new Dog() يستدعي speak() الخاصة بـ Dog."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now design an ADT by its interface, trace its operations, and predict which method runs under inheritance and dynamic dispatch.",
+     "ar": "تستطيع الآن تصميم نوع مجرد من خلال واجهته، وتتبع عملياته، وتوقع أي طريقة تعمل مع الوراثة والإرسال الديناميكي."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Trace this sequence on an empty Stack ADT: push(5), push(8), pop(), push(2), top(), size().\nclass Stack:\n    def __init__(self):\n        self._items = []\n    def push(self, x):\n        self._items.append(x)\n    def pop(self):\n        return self._items.pop()\n    def top(self):\n        return self._items[-1]\n    def size(self):\n        return len(self._items)",
+      "ar": "تتبع هذه السلسلة على مكدس فارغ: push(5) ثم push(8) ثم pop() ثم push(2) ثم top() ثم size().\nclass Stack:\n    def __init__(self):\n        self._items = []\n    def push(self, x):\n        self._items.append(x)\n    def pop(self):\n        return self._items.pop()\n    def top(self):\n        return self._items[-1]\n    def size(self):\n        return len(self._items)"
+     },
+     "steps": [
+      {
+       "en": "push(5): stack (bottom to top) = [5].",
+       "ar": "push(5): المكدس (من القاع إلى القمة) = [5]."
+      },
+      {
+       "en": "push(8): [5, 8]. pop() removes the top and returns 8: [5].",
+       "ar": "push(8): [5, 8]. وpop() تزيل القمة وتعيد 8: [5]."
+      },
+      {
+       "en": "push(2): [5, 2]. top() returns 2 and removes nothing.",
+       "ar": "push(2): [5, 2]. وtop() تعيد 2 ولا تزيل شيئاً."
+      },
+      {
+       "en": "size() returns 2. The interface never showed us the list inside.",
+       "ar": "size() تعيد 2. والواجهة لم تُظهر لنا القائمة الداخلية."
+      }
+     ],
+     "ans": {
+      "en": "pop() returned 8, top() returned 2, size() returned 2, final stack [5, 2].",
+      "ar": "pop() أعادت 8 وtop() أعادت 2 وsize() أعادت 2 والمكدس النهائي [5, 2]."
+     }
+    },
+    {
+     "q": {
+      "en": "What does this program print and why?\nclass Animal:\n    def speak(self):\n        return '...'\n    def intro(self):\n        return 'I say ' + self.speak()\nclass Dog(Animal):\n    def speak(self):\n        return 'Woof'\nclass Cat(Animal):\n    pass\nfor a in [Dog(), Cat(), Animal()]:\n    print(a.intro())",
+      "ar": "ماذا يطبع هذا البرنامج ولماذا؟\nclass Animal:\n    def speak(self):\n        return '...'\n    def intro(self):\n        return 'I say ' + self.speak()\nclass Dog(Animal):\n    def speak(self):\n        return 'Woof'\nclass Cat(Animal):\n    pass\nfor a in [Dog(), Cat(), Animal()]:\n    print(a.intro())"
+     },
+     "steps": [
+      {
+       "en": "Dog() overrides speak, so for Dog, intro() calls self.speak(), which is Dog's: 'I say Woof'.",
+       "ar": "Dog() يتجاوز speak فعند Dog تستدعي intro() الدالة self.speak() الخاصة بـ Dog: I say Woof."
+      },
+      {
+       "en": "Cat does not override speak (pass), so it inherits Animal's: 'I say ...'.",
+       "ar": "Cat لا يتجاوز speak (pass) فيرث دالة Animal: I say ..."
+      },
+      {
+       "en": "Animal() uses its own speak: 'I say ...'.",
+       "ar": "Animal() يستعمل دالته الخاصة: I say ..."
+      },
+      {
+       "en": "intro is written once in Animal. Which speak runs depends on the real object: that is dynamic dispatch.",
+       "ar": "intro مكتوبة مرة واحدة في Animal، والتي تعمل من speak تعتمد على الكائن الحقيقي: هذا هو الإرسال الديناميكي."
+      }
+     ],
+     "ans": {
+      "en": "Three lines: I say Woof / I say ... / I say ...",
+      "ar": "ثلاثة أسطر: I say Woof ثم I say ... ثم I say ..."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Encapsulation means the data is encrypted for security.",
+      "ar": "التغليف يعني أن البيانات مشفرة للأمان."
+     },
+     "cause": {
+      "en": "'Hidden' sounds like secret.",
+      "ar": "لأن كلمة (مخفي) توحي بالسر."
+     },
+     "right": {
+      "en": "It means users go through an interface, so the inside can change safely. It is a design idea, not encryption.",
+      "ar": "يعني أن المستخدم يمر عبر واجهة فيمكن تغيير الداخل بأمان. هي فكرة تصميم وليست تشفيراً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Overloading and overriding are the same.",
+      "ar": "التحميل الزائد والتجاوز شيء واحد."
+     },
+     "cause": {
+      "en": "The words sound alike.",
+      "ar": "لتشابه الكلمتين."
+     },
+     "right": {
+      "en": "Overloading: same name, different parameters, one class, chosen at compile time. Overriding: subclass replaces a superclass method with the same parameters, chosen at run time.",
+      "ar": "التحميل الزائد: اسم واحد ومعاملات مختلفة في صنف واحد ويُحسم وقت الترجمة. التجاوز: يستبدل الصنف الفرعي طريقة الأعلى بنفس المعاملات ويُحسم وقت التشغيل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A class and an object are the same.",
+      "ar": "الصنف والكائن شيء واحد."
+     },
+     "cause": {
+      "en": "Everyday speech mixes them.",
+      "ar": "لأن الكلام اليومي يخلط بينهما."
+     },
+     "right": {
+      "en": "A class is the blueprint, an object is one instance built from it. Dog is a class; the dog called Rex is an object.",
+      "ar": "الصنف مخطط والكائن نسخة واحدة مبنية منه. Dog صنف، والكلب المسمى Rex كائن."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Functional programming",
+    "ar": "البرمجة الدالّية (Functional programming)"
+   },
+   "idea": [
+    {
+     "en": "Think of a function as a vending machine or a maths formula. Put in the same coin and button and the same drink always comes out; nothing else in the shop changes. A normal imperative program is more like a cook who keeps changing the contents of the pots. Functional style never changes a pot; it makes a new one from the old one. Because nothing is changed, the result can never depend on hidden history.",
+     "ar": "فكّر في الدالة كآلة بيع أو معادلة رياضية: ضع العملة نفسها واضغط الزر نفسه يخرج المشروب نفسه دائماً ولا يتغير شيء آخر في المتجر. أما البرنامج الأمري العادي فكطباخ يغيّر باستمرار ما في القدور. والأسلوب الدالّي لا يغيّر قدراً أبداً بل يصنع قدراً جديداً من القديم. ولأن شيئاً لا يتغير فلا يمكن أن يعتمد الناتج على تاريخ خفي."
+    },
+    {
+     "en": "In this style a function is also a value, like a number. You can hand a function to another function (a higher-order function), return one, or store one. A lambda is a function written without a name, right where you need it, for example lambda x: x * 2. The picture is imperfect because a real program still needs input, output and state somewhere; functional languages keep these at the edges.",
+     "ar": "وفي هذا الأسلوب الدالة أيضاً قيمة مثل العدد. تستطيع تمرير دالة إلى دالة أخرى (دالة من رتبة عليا Higher-order function) أو إرجاع دالة أو تخزينها. والدالة اللامدا (Lambda) دالة بلا اسم تكتبها حيث تحتاجها مثل lambda x: x * 2. والصورة غير تامة الدقة لأن البرنامج الحقيقي يحتاج إدخالاً وإخراجاً وحالة في مكان ما، واللغات الدالّية تبقيها على الأطراف."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Key ideas. Pure function: same inputs give same output, no side effects. Immutability: values are never changed after creation. First-class functions: functions are values. Recursion replaces loops. map f xs applies f to every element. filter p xs keeps elements where p is true. reduce (fold) combines a list into one value: foldl combines from the left, foldr from the right. Currying: a function of two arguments becomes a function that takes one argument and returns a function: add 3 returns 'add 3 to something'. A closure is a function that remembers the variables from where it was made.",
+     "ar": "الأفكار الأساسية. الدالة النقية (Pure function): نفس المدخلات تعطي نفس المخرجات بلا أثر جانبي. عدم القابلية للتغيير (Immutability): لا تتغير القيم بعد إنشائها. الدوال من الدرجة الأولى (First-class functions): الدوال قيم. والاستدعاء الذاتي يحل محل الحلقات. map f xs يطبق f على كل عنصر. وfilter p xs يبقي العناصر التي يكون فيها p صحيحاً. وreduce أو fold يجمع القائمة في قيمة واحدة: foldl يجمع من اليسار وfoldr من اليمين. والتحويل الكاري (Currying) تحول دالة بمعاملين إلى دالة تأخذ معاملاً وتعيد دالة: add 3 تعيد (أضف 3 إلى شيء). والإغلاق (Closure) دالة تتذكر المتغيرات من المكان الذي صُنعت فيه."
+    },
+    {
+     "en": "Recursion on lists in Haskell-like syntax uses pattern matching: [] is the empty list and (x:xs) is a list with head x and tail xs. Always write the empty case first, then the head and tail case. For the sum: sumList [] = 0 and sumList (x:xs) = x + sumList xs. The order of fold matters when the operation is not associative, such as subtraction. Benefits: easy testing, safe parallel running (no shared changing state), short code. Costs: new values are created, and the style is unfamiliar.",
+     "ar": "التكرار على القوائم بصيغة شبيهة بـ Haskell يستعمل مطابقة الأنماط: [] هي القائمة الفارغة و(x:xs) قائمة رأسها x وذيلها xs. اكتب الحالة الفارغة أولاً ثم حالة الرأس والذيل. للمجموع: sumList [] = 0 وsumList (x:xs) = x + sumList xs. وترتيب fold مهم عندما تكون العملية غير تجميعية (Associative) كالطرح. الفوائد: اختبار سهل وتشغيل متوازٍ آمن (لا حالة مشتركة متغيرة) وشيفرة قصيرة. التكاليف: تُنشأ قيم جديدة والأسلوب غير مألوف."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now read and write small functional programs, trace list recursion, and tell fold from the left apart from fold from the right.",
+     "ar": "تستطيع الآن قراءة وكتابة برامج دالّية صغيرة، وتتبع التكرار على القوائم، والتمييز بين الطي من اليسار والطي من اليمين."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Find the sum of the squares of the even numbers in [1, 2, 3, 4, 5, 6].\ndef sq(x):\n    return x * x\nevens = filter(lambda x: x % 2 == 0, [1, 2, 3, 4, 5, 6])\ntotal = sum(map(sq, evens))\nprint(total)",
+      "ar": "أوجد مجموع مربعات الأعداد الزوجية في [1, 2, 3, 4, 5, 6].\ndef sq(x):\n    return x * x\nevens = filter(lambda x: x % 2 == 0, [1, 2, 3, 4, 5, 6])\ntotal = sum(map(sq, evens))\nprint(total)"
+     },
+     "steps": [
+      {
+       "en": "filter keeps the evens: [2, 4, 6].",
+       "ar": "filter تبقي الزوجية: [2, 4, 6]."
+      },
+      {
+       "en": "map sq squares each: [4, 16, 36].",
+       "ar": "map تربّع كل عنصر: [4, 16, 36]."
+      },
+      {
+       "en": "sum (a fold with +) adds them: 4 + 16 = 20, then 20 + 36 = 56.",
+       "ar": "sum (وهي fold بالجمع) تجمعها: 4 + 16 = 20 ثم 20 + 36 = 56."
+      },
+      {
+       "en": "No variable was changed. Each step made a new list.",
+       "ar": "لم يتغير أي متغير، وكل خطوة صنعت قائمة جديدة."
+      }
+     ],
+     "ans": {
+      "en": "56",
+      "ar": "الناتج 56"
+     }
+    },
+    {
+     "q": {
+      "en": "(a) Trace sumList [3, 1, 4]. (b) Compute foldl (-) 0 [10, 3, 2] and foldr (-) 0 [10, 3, 2].\nsumList [] = 0\nsumList (x:xs) = x + sumList xs",
+      "ar": "(أ) تتبع sumList [3, 1, 4]. (ب) احسب foldl (-) 0 [10, 3, 2] وfoldr (-) 0 [10, 3, 2].\nsumList [] = 0\nsumList (x:xs) = x + sumList xs"
+     },
+     "steps": [
+      {
+       "en": "(a) sumList [3,1,4] = 3 + sumList [1,4] = 3 + (1 + sumList [4]) = 3 + (1 + (4 + sumList [])) = 3 + (1 + (4 + 0)) = 3 + (1 + 4) = 3 + 5 = 8.",
+       "ar": "(أ) sumList [3,1,4] = 3 + sumList [1,4] = 3 + (1 + sumList [4]) = 3 + (1 + (4 + sumList [])) = 3 + (1 + (4 + 0)) = 3 + (1 + 4) = 3 + 5 = 8."
+      },
+      {
+       "en": "(b) foldl starts with 0 and goes left to right: ((0 - 10) - 3) - 2 = (-10 - 3) - 2 = -13 - 2 = -15.",
+       "ar": "(ب) foldl يبدأ بـ 0 ويسير من اليسار: ((0 - 10) - 3) - 2 = (-10 - 3) - 2 = -13 - 2 = -15."
+      },
+      {
+       "en": "foldr nests from the right: 10 - (3 - (2 - 0)) = 10 - (3 - 2) = 10 - 1 = 9.",
+       "ar": "وfoldr يتداخل من اليمين: 10 - (3 - (2 - 0)) = 10 - (3 - 2) = 10 - 1 = 9."
+      },
+      {
+       "en": "The two folds differ (-15 and 9) because subtraction is not associative.",
+       "ar": "يختلف الناتجان (-15 و9) لأن الطرح غير تجميعي."
+      }
+     ],
+     "ans": {
+      "en": "(a) 8; (b) foldl gives -15 and foldr gives 9.",
+      "ar": "(أ) 8؛ (ب) foldl يعطي -15 وfoldr يعطي 9."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Functional programs have no loops, so they cannot repeat work.",
+      "ar": "البرامج الدالّية بلا حلقات فلا تستطيع تكرار العمل."
+     },
+     "cause": {
+      "en": "Looking only at the missing for keyword.",
+      "ar": "لأنه ينظر إلى غياب كلمة for فقط."
+     },
+     "right": {
+      "en": "Repetition is done by recursion and by map, filter and fold. Anything a loop can do, recursion can do.",
+      "ar": "التكرار يتم بالاستدعاء الذاتي وبـ map وfilter وfold. وكل ما تفعله الحلقة يفعله الاستدعاء الذاتي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "foldl and foldr always give the same answer.",
+      "ar": "foldl وfoldr يعطيان دائماً الجواب نفسه."
+     },
+     "cause": {
+      "en": "True for + and *, so the student generalizes.",
+      "ar": "لأن ذلك صحيح للجمع والضرب فيعمّم الطالب."
+     },
+     "right": {
+      "en": "They agree only when the operator is associative (and the start value fits). With subtraction they give -15 and 9 above.",
+      "ar": "يتفقان فقط عندما يكون العامل تجميعياً (والقيمة الابتدائية مناسبة). ومع الطرح يعطيان -15 و9 كما سبق."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Immutability means a program can never change anything.",
+      "ar": "عدم القابلية للتغيير يعني أن البرنامج لا يغير شيئاً أبداً."
+     },
+     "cause": {
+      "en": "Confusing a value with a variable name.",
+      "ar": "لخلطه بين القيمة واسم المتغير."
+     },
+     "right": {
+      "en": "Values are not modified, but a new value is made and a name can point to it. Output, input and state are kept at the edge.",
+      "ar": "القيم لا تُعدَّل لكن تُصنع قيمة جديدة ويمكن لاسم أن يشير إليها. والإدخال والإخراج والحالة تُبقى على الأطراف."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Logic programming",
+    "ar": "البرمجة المنطقية (Logic programming)"
+   },
+   "idea": [
+    {
+     "en": "Imagine a detective. You do not tell him the steps to follow. You give him facts ('Tom is the father of Bob') and general rules ('a grandparent is the parent of a parent'), then ask a question ('who are Tom's grandchildren?'). The detective searches and tries every possible way to prove the answer, and goes back when a path fails.",
+     "ar": "تخيل محققاً. لا تعطيه الخطوات ليتبعها. تعطيه حقائق (توم أب بوب) وقواعد عامة (الجد هو والد الوالد) ثم تسأل (من أحفاد توم؟). يبحث المحقق ويجرب كل طريقة ممكنة لإثبات الجواب، ويعود للوراء عندما يفشل مسار."
+    },
+    {
+     "en": "That is logic programming: you say what is true, not how to compute it. Prolog is the classic language. The picture stops being accurate in one important way: Prolog's search order is fixed (top to bottom, left to right), so the order you write rules can change speed and even cause endless searching.",
+     "ar": "هذه هي البرمجة المنطقية (Logic programming): تقول ما هو صحيح لا كيف تحسبه. ولغة Prolog هي اللغة الكلاسيكية فيها. وتتوقف دقة الصورة في أمر مهم: ترتيب البحث في Prolog ثابت (من الأعلى إلى الأسفل ومن اليسار إلى اليمين)، فترتيب كتابة القواعد قد يغير السرعة وقد يسبب بحثاً لا ينتهي."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Building blocks. A fact states something true: parent(tom, bob). A rule has a head and a body: head :- body means 'head is true if the body is true', and a comma in the body means AND. A query (goal) starts with ?-. Names starting with a lowercase letter are constants; names starting with an uppercase letter (X, Y) are variables. The engine answers a query by resolution: it looks for facts or rules whose head matches the goal, and then tries to prove the body goals one by one.",
+     "ar": "اللبنات. الحقيقة (Fact) تقرر شيئاً صحيحاً: parent(tom, bob). والقاعدة (Rule) لها رأس وجسم: head :- body أي (الرأس صحيح إذا كان الجسم صحيحاً) والفاصلة في الجسم تعني AND. والاستعلام (Query/Goal) يبدأ بـ ?-. والأسماء التي تبدأ بحرف صغير ثوابت، والتي تبدأ بحرف كبير (X وY) متغيرات. ويجيب المحرك على الاستعلام بالتحليل (Resolution): يبحث عن حقائق أو قواعد يطابق رأسها الهدف ثم يحاول إثبات أهداف الجسم واحداً واحداً."
+    },
+    {
+     "en": "Unification is the matching step. Two terms unify if variables can be given values that make them identical. A variable can be bound to anything, but the same variable must get the same value everywhere. f(X, b) unifies with f(a, Y) with X = a and Y = b. f(X, X) does not unify with f(a, b) because X cannot be both a and b. When a goal fails, the engine backtracks: it undoes the last choice and tries the next possibility. Lists: [H|T] splits a list into head H and tail T, so [H|T] = [1, 2, 3] gives H = 1 and T = [2, 3].",
+     "ar": "التوحيد (Unification) هو خطوة المطابقة. يتوحد حدّان إذا أمكن إعطاء المتغيرات قيماً تجعلهما متطابقين. المتغير يُربط بأي شيء لكن المتغير نفسه يجب أن يأخذ القيمة نفسها في كل مكان. f(X, b) تتوحد مع f(a, Y) بـ X = a وY = b. أما f(X, X) فلا تتوحد مع f(a, b) لأن X لا يمكن أن يكون a وb معاً. وعندما يفشل هدف يرجع المحرك للوراء (Backtracking) فيلغي آخر اختيار ويجرب الاحتمال التالي. والقوائم: [H|T] تفصل القائمة إلى رأس H وذيل T، فـ [H|T] = [1, 2, 3] تعطي H = 1 وT = [2, 3]."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now read a small Prolog program, trace how it answers a query with backtracking, and decide whether two terms unify.",
+     "ar": "تستطيع الآن قراءة برنامج Prolog صغير، وتتبع كيف يجيب عن استعلام مع الرجوع للوراء، وتقرير هل يتوحد حدّان."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Find all answers to the query below.\nparent(tom, bob).\nparent(tom, liz).\nparent(bob, ann).\nparent(bob, pat).\ngrandparent(X, Z) :- parent(X, Y), parent(Y, Z).\n?- grandparent(tom, Z).",
+      "ar": "أوجد كل إجابات الاستعلام أدناه.\nparent(tom, bob).\nparent(tom, liz).\nparent(bob, ann).\nparent(bob, pat).\ngrandparent(X, Z) :- parent(X, Y), parent(Y, Z).\n?- grandparent(tom, Z)."
+     },
+     "steps": [
+      {
+       "en": "Goal grandparent(tom, Z): match the rule with X = tom. New goals: parent(tom, Y), then parent(Y, Z).",
+       "ar": "الهدف grandparent(tom, Z): نطابق القاعدة بـ X = tom. الأهداف الجديدة: parent(tom, Y) ثم parent(Y, Z)."
+      },
+      {
+       "en": "parent(tom, Y) first matches the fact parent(tom, bob), so Y = bob. Next goal parent(bob, Z): matches parent(bob, ann), so Z = ann. First answer: ann.",
+       "ar": "parent(tom, Y) تطابق أولاً الحقيقة parent(tom, bob) فـ Y = bob. الهدف التالي parent(bob, Z) يطابق parent(bob, ann) فـ Z = ann. الجواب الأول: ann."
+      },
+      {
+       "en": "Ask for more (backtrack): parent(bob, Z) also matches parent(bob, pat), so Z = pat. Second answer: pat.",
+       "ar": "نطلب المزيد (رجوع للوراء): parent(bob, Z) تطابق أيضاً parent(bob, pat) فـ Z = pat. الجواب الثاني: pat."
+      },
+      {
+       "en": "Backtrack again: Y = liz from parent(tom, liz). The goal parent(liz, Z) has no matching fact, so it fails. No more answers.",
+       "ar": "رجوع آخر: Y = liz من parent(tom, liz). والهدف parent(liz, Z) لا توجد له حقيقة مطابقة فيفشل. لا إجابات أخرى."
+      }
+     ],
+     "ans": {
+      "en": "Z = ann and Z = pat (two answers).",
+      "ar": "Z = ann وZ = pat (إجابتان)."
+     }
+    },
+    {
+     "q": {
+      "en": "(a) Do p(X, Y, c) and p(a, Z, Z) unify? Give the bindings. (b) With the parent facts above, how many answers does sibling(X, Y) :- parent(P, X), parent(P, Y), X \\= Y give?",
+      "ar": "(أ) هل يتوحد p(X, Y, c) مع p(a, Z, Z)؟ أعطِ الربط. (ب) مع حقائق parent أعلاه، كم إجابة يعطي sibling(X, Y) :- parent(P, X), parent(P, Y), X \\= Y؟"
+     },
+     "steps": [
+      {
+       "en": "(a) Match argument by argument. X = a. Y with Z: Y = Z (variables linked). c with Z: Z = c.",
+       "ar": "(أ) نطابق معاملاً معاملاً. X = a. ثم Y مع Z: Y = Z (ربط متغيرين). ثم c مع Z: Z = c."
+      },
+      {
+       "en": "So Z = c and, because Y = Z, also Y = c. They unify with X = a, Y = c, Z = c.",
+       "ar": "إذن Z = c ولأن Y = Z فإن Y = c أيضاً. تتوحد الحدّان بـ X = a وY = c وZ = c."
+      },
+      {
+       "en": "(b) Parent tom has children bob and liz: ordered pairs with X different from Y: (bob, liz) and (liz, bob). Parent bob has ann and pat: (ann, pat) and (pat, ann).",
+       "ar": "(ب) الوالد tom له الابنان bob وliz: الأزواج المرتبة مع X مختلف عن Y: (bob, liz) و(liz, bob). والوالد bob له ann وpat: (ann, pat) و(pat, ann)."
+      },
+      {
+       "en": "Without X \\= Y a person would be their own sibling (bob, bob). With it, total = 4 answers.",
+       "ar": "بدون X \\= Y يصبح الشخص أخاً لنفسه (bob, bob). ومعها المجموع 4 إجابات."
+      }
+     ],
+     "ans": {
+      "en": "(a) Yes: X = a, Y = c, Z = c. (b) 4 answers.",
+      "ar": "(أ) نعم: X = a وY = c وZ = c. (ب) 4 إجابات."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "In Prolog, X = 5 is an assignment like in Python.",
+      "ar": "في Prolog العبارة X = 5 إسناد كما في بايثون."
+     },
+     "cause": {
+      "en": "The = sign looks the same.",
+      "ar": "لأن علامة = متشابهة."
+     },
+     "right": {
+      "en": "It is unification: it succeeds if X can be made equal to 5. A variable gets a value once; it is not overwritten.",
+      "ar": "هي توحيد: ينجح إذا أمكن جعل X مساوياً لـ 5. والمتغير يأخذ قيمة مرة واحدة ولا تُكتب فوقها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Rule order does not matter, since the rules are just logic.",
+      "ar": "ترتيب القواعد لا يهم لأنها منطق فقط."
+     },
+     "cause": {
+      "en": "In pure logic the order of facts does not matter.",
+      "ar": "لأن ترتيب الحقائق في المنطق الصرف لا يهم."
+     },
+     "right": {
+      "en": "Prolog searches top to bottom and left to right, so order affects which answer comes first and whether the search can loop forever.",
+      "ar": "Prolog تبحث من الأعلى إلى الأسفل ومن اليسار إلى اليمين، فالترتيب يؤثر في أي إجابة تأتي أولاً وفي احتمال البحث بلا نهاية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Variables start with a lowercase letter.",
+      "ar": "المتغيرات تبدأ بحرف صغير."
+     },
+     "cause": {
+      "en": "Other languages allow any case.",
+      "ar": "لأن لغات أخرى تسمح بأي حالة."
+     },
+     "right": {
+      "en": "In Prolog lowercase starts a constant (tom), uppercase or underscore starts a variable (X). Mixing them up changes the meaning completely.",
+      "ar": "في Prolog الحرف الصغير يبدأ ثابتاً (tom) والحرف الكبير أو الشرطة السفلية يبدأ متغيراً (X). وخلطهما يغير المعنى تماماً."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Exceptions and concurrency",
+    "ar": "الاستثناءات والتزامن (Exceptions and concurrency)"
+   },
+   "idea": [
+    {
+     "en": "An exception is a fire alarm. Normal work stops at once. The alarm does not need every person in the building to be told: it goes up through the floors until someone responsible, such as the fire warden, handles it. If nobody handles it, the building is evacuated, meaning the program crashes. A try block is where the warden waits; the catch or except part is what the warden does; finally is what must always happen, like locking the door.",
+     "ar": "الاستثناء (Exception) كإنذار الحريق. يتوقف العمل العادي فوراً، والإنذار لا يحتاج أن يُخبَر كل شخص في المبنى بل يصعد عبر الطوابق حتى يتولاه مسؤول كمراقب السلامة. وإن لم يعالجه أحد يُخلى المبنى أي يتعطل البرنامج. كتلة try هي حيث ينتظر المراقب، وجزء catch أو except هو ما يفعله المراقب، وfinally هو ما يجب أن يحدث دائماً كإغلاق الباب."
+    },
+    {
+     "en": "Concurrency is a kitchen with two cooks sharing one salt jar. Each cook may work on their own task at the same time. Trouble starts if both read the jar level at once, both decide to refill, and the jar overflows: the result depends on exact timing. The picture stops being accurate because a computer may also interleave two threads on one CPU core by switching quickly, which still has the same timing problem.",
+     "ar": "التزامن (Concurrency) مطبخ فيه طباخان يتشاركان وعاء ملح واحداً. يستطيع كل طباخ العمل على مهمته في الوقت نفسه. تبدأ المشكلة إذا قرأ الاثنان مستوى الوعاء في اللحظة نفسها وقرر كل منهما إعادة تعبئته فيفيض: النتيجة تعتمد على التوقيت بالضبط. وتتوقف دقة الصورة لأن الحاسوب قد يتناوب بين خيطين على نواة واحدة بتبديل سريع، وتبقى مشكلة التوقيت نفسها."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Exceptions: a raise or throw creates an exception object. The runtime unwinds the call stack, popping activation records one by one, until it finds a handler that matches the exception type. Then the handler runs and normal execution continues after the try statement. In Python the order is: try body; if an exception occurs, the first matching except; else runs only when there was no exception; finally runs always, even after a return. Benefits: error handling is separated from the normal path and errors cannot be silently ignored.",
+     "ar": "الاستثناءات: raise أو throw ينشئ كائن استثناء. ثم يفكّ وقت التشغيل مكدس الاستدعاءات فيزيل سجلات التنشيط واحداً واحداً حتى يجد معالجاً يطابق نوع الاستثناء. فيعمل المعالج وتتابع التنفيذ العادي بعد جملة try. وفي بايثون الترتيب: جسم try ثم عند حدوث استثناء أول except مطابق، وelse تعمل فقط إذا لم يحدث استثناء، وfinally تعمل دائماً حتى بعد return. الفوائد: فصل معالجة الأخطاء عن المسار العادي وعدم إمكان تجاهل الأخطاء بصمت."
+    },
+    {
+     "en": "Concurrency terms. A thread is an independent path of execution inside a program, sharing memory with the other threads. A race condition is a bug where the result depends on the timing of threads. count = count + 1 is really three steps: read, add, write. A lock (mutex) lets one thread at a time into a critical section, which fixes races. Deadlock: two threads each hold a lock the other needs, so both wait forever. It needs four conditions together: mutual exclusion, hold and wait, no preemption, circular wait. Breaking any one prevents deadlock. Concurrent means tasks overlap in time; parallel means they truly run at the same moment on several cores.",
+     "ar": "مصطلحات التزامن. الخيط (Thread) مسار تنفيذ مستقل داخل برنامج يتشارك الذاكرة مع بقية الخيوط. وحالة السباق (Race condition) خطأ تعتمد فيه النتيجة على توقيت الخيوط. والعبارة count = count + 1 هي فعلياً ثلاث خطوات: قراءة وجمع وكتابة. والقفل (Lock/Mutex) يُدخل خيطاً واحداً فقط في المنطقة الحرجة (Critical section) فيحل السباق. والجمود (Deadlock): يمسك كل خيط من خيطين قفلاً يحتاجه الآخر فينتظران للأبد، ويحتاج أربعة شروط معاً: الاستبعاد المتبادل وانتظار مع الاحتفاظ وعدم الاستباق والانتظار الدائري. وكسر أي شرط يمنع الجمود. والمتزامن (Concurrent) يعني تداخل المهام زمنياً، والمتوازي (Parallel) يعني التنفيذ الفعلي معاً على عدة أنوية."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now predict the output order of try/except/finally code, follow an exception up the stack, and find when two threads can corrupt shared data.",
+     "ar": "تستطيع الآن توقع ترتيب مخرجات شيفرة try/except/finally، وتتبع استثناء صاعداً في المكدس، وتحديد متى يفسد خيطان بيانات مشتركة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "What does this code print?\ndef t():\n    try:\n        print('A')\n        1 / 0\n        print('B')\n    except ZeroDivisionError:\n        print('C')\n    else:\n        print('D')\n    finally:\n        print('E')\n    print('F')\nt()",
+      "ar": "ماذا تطبع هذه الشيفرة؟\ndef t():\n    try:\n        print('A')\n        1 / 0\n        print('B')\n    except ZeroDivisionError:\n        print('C')\n    else:\n        print('D')\n    finally:\n        print('E')\n    print('F')\nt()"
+     },
+     "steps": [
+      {
+       "en": "print('A') runs normally: A.",
+       "ar": "print('A') تعمل عادياً: A."
+      },
+      {
+       "en": "1 / 0 raises ZeroDivisionError, so print('B') is skipped.",
+       "ar": "العبارة 1 / 0 ترفع ZeroDivisionError فتُتخطى print('B')."
+      },
+      {
+       "en": "The matching except runs: C. The else is skipped because there was an exception.",
+       "ar": "يعمل except المطابق: C. وتُتخطى else لأنه حدث استثناء."
+      },
+      {
+       "en": "finally always runs: E. The exception was handled, so the function continues after the try statement: F.",
+       "ar": "finally تعمل دائماً: E. وبما أن الاستثناء عولج فالدالة تتابع بعد جملة try: F."
+      }
+     ],
+     "ans": {
+      "en": "A, C, E, F (each on its own line).",
+      "ar": "A ثم C ثم E ثم F (كل واحد في سطر)."
+     }
+    },
+    {
+     "q": {
+      "en": "Two threads each run once: count = count + 1, starting from count = 0. List the 6 possible interleavings of the steps (read1, write1) and (read2, write2), and say which end with count 1 and which with 2.",
+      "ar": "يعمل خيطان كل منهما مرة واحدة: count = count + 1 مع count = 0 في البداية. اذكر الترتيبات الستة الممكنة لتداخل الخطوات (read1, write1) و(read2, write2) وبيّن أيها ينتهي بـ count = 1 وأيها بـ 2."
+     },
+     "steps": [
+      {
+       "en": "Each thread does: read the value, then write value + 1. Within a thread read comes before write. The number of orders = 4! / (2! * 2!) = 6.",
+       "ar": "كل خيط يقرأ القيمة ثم يكتب القيمة + 1. داخل الخيط تسبق القراءة الكتابة. وعدد الترتيبات = 4! / (2! * 2!) = 6."
+      },
+      {
+       "en": "Serial orders: read1 write1 read2 write2 gives 0 -> 1 -> 2, and read2 write2 read1 write1 also gives 2. These are 2 orders with the correct result 2.",
+       "ar": "الترتيبان المتتاليان: read1 write1 read2 write2 يعطي 0 ثم 1 ثم 2، وread2 write2 read1 write1 يعطي 2 أيضاً. هذان ترتيبان بالنتيجة الصحيحة 2."
+      },
+      {
+       "en": "The other 4 orders have both reads before any write: read1 read2 write1 write2, read1 read2 write2 write1, read2 read1 write1 write2, read2 read1 write2 write1. Both threads read 0 and both write 1.",
+       "ar": "الترتيبات الأربعة الباقية فيها القراءتان قبل أي كتابة: read1 read2 write1 write2 وread1 read2 write2 write1 وread2 read1 write1 write2 وread2 read1 write2 write1. يقرأ الخيطان 0 ويكتب كل منهما 1."
+      },
+      {
+       "en": "So the result is 1 in 4 of 6 orders. One update is lost. A lock around read+write forces only the two serial orders, always giving 2.",
+       "ar": "فالنتيجة 1 في 4 من 6 ترتيبات. ضاع تحديث واحد. والقفل حول القراءة والكتابة يفرض الترتيبين المتتاليين فقط فتكون النتيجة 2 دائماً."
+      }
+     ],
+     "ans": {
+      "en": "2 interleavings give 2, 4 give 1 (lost update). A lock gives 2 every time.",
+      "ar": "ترتيبان يعطيان 2 وأربعة تعطي 1 (تحديث ضائع). والقفل يعطي 2 في كل مرة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "finally runs only when an exception happened.",
+      "ar": "finally تعمل فقط عند حدوث استثناء."
+     },
+     "cause": {
+      "en": "It sits next to except, so it seems to belong to errors.",
+      "ar": "لأنها بجانب except فيظن أنها للأخطاء."
+     },
+     "right": {
+      "en": "finally runs always: with or without an exception, even after return. Use it for cleanup, such as closing a file.",
+      "ar": "finally تعمل دائماً: مع الاستثناء وبدونه وحتى بعد return. تُستعمل للتنظيف مثل إغلاق ملف."
+     }
+    },
+    {
+     "wrong": {
+      "en": "count = count + 1 is a single atomic step, so two threads cannot interfere.",
+      "ar": "count = count + 1 خطوة واحدة غير قابلة للتجزئة فلا يتداخل الخيطان."
+     },
+     "cause": {
+      "en": "It is one line of code.",
+      "ar": "لأنها سطر واحد من الشيفرة."
+     },
+     "right": {
+      "en": "One line of source is several machine steps (read, add, write). A thread can be interrupted between them, so a lock is needed.",
+      "ar": "السطر الواحد في المصدر عدة خطوات آلة (قراءة وجمع وكتابة). ويمكن مقاطعة الخيط بينها، ولذلك يلزم قفل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Concurrent and parallel mean the same.",
+      "ar": "متزامن ومتوازٍ يعنيان الشيء نفسه."
+     },
+     "cause": {
+      "en": "Both mean 'many things at once'.",
+      "ar": "لأن كليهما يعني (أشياء كثيرة معاً)."
+     },
+     "right": {
+      "en": "Concurrent: tasks overlap in time, possibly on one core by switching. Parallel: tasks run at the very same moment on different cores.",
+      "ar": "المتزامن: تتداخل المهام زمنياً وربما على نواة واحدة بالتبديل. والمتوازي: تعمل المهام في اللحظة نفسها على أنوية مختلفة."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "Put the compiler phases in order: code generation, lexical analysis, semantic analysis, syntax analysis.",
+    "ar": "رتّب مراحل المترجم: توليد الشيفرة، التحليل المعجمي، التحليل الدلالي، التحليل النحوي."
+   },
+   "ans": {
+    "en": "Lexical analysis, syntax analysis, semantic analysis, code generation.",
+    "ar": "التحليل المعجمي ثم النحوي ثم الدلالي ثم توليد الشيفرة."
+   },
+   "sol": [
+    {
+     "en": "Lexical analysis cuts the text into tokens first.",
+     "ar": "التحليل المعجمي يقطّع النص إلى رموز أولاً."
+    },
+    {
+     "en": "Syntax analysis builds the parse tree from tokens.",
+     "ar": "التحليل النحوي يبني شجرة الاشتقاق من الرموز."
+    },
+    {
+     "en": "Semantic analysis checks types and names on the tree; only then is code generated.",
+     "ar": "التحليل الدلالي يفحص الأنواع والأسماء على الشجرة، وبعدها فقط تُولَّد الشيفرة."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "Using the expr/term/factor grammar, can the string id + * id be derived? Explain.",
+    "ar": "بقواعد expr/term/factor هل يمكن اشتقاق السلسلة id + * id؟ فسّر."
+   },
+   "ans": {
+    "en": "No.",
+    "ar": "لا."
+   },
+   "sol": [
+    {
+     "en": "After + the grammar needs a <term>.",
+     "ar": "بعد + تحتاج القواعد إلى <term>."
+    },
+    {
+     "en": "A <term> must begin with id or an opening parenthesis; it can never begin with *.",
+     "ar": "يجب أن يبدأ <term> بـ id أو بقوس فتح ولا يبدأ أبداً بـ *."
+    },
+    {
+     "en": "So + * cannot appear next to each other and the string is not in the language.",
+     "ar": "فلا يمكن أن يتجاور + و* والسلسلة ليست في اللغة."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "An 8-bit signed integer holds 100. What is 100 + 100 after overflow?",
+    "ar": "عدد صحيح بإشارة من 8 بتات يحمل 100. كم يصبح 100 + 100 بعد الفيض؟"
+   },
+   "ans": {
+    "en": "-56",
+    "ar": "الناتج -56"
+   },
+   "sol": [
+    {
+     "en": "The range is -128 to 127.",
+     "ar": "المدى من -128 إلى 127."
+    },
+    {
+     "en": "100 + 100 = 200 does not fit.",
+     "ar": "200 = 100 + 100 لا تتسع."
+    },
+    {
+     "en": "It wraps: 200 - 256 = -56.",
+     "ar": "تلتف: 200 - 256 = -56."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "Evaluate (^ means power): 2 + 3 * 4 ^ 2 - 1.",
+    "ar": "قيّم (الرمز ^ يعني القوة): 2 + 3 * 4 ^ 2 - 1."
+   },
+   "ans": {
+    "en": "49",
+    "ar": "الناتج 49"
+   },
+   "sol": [
+    {
+     "en": "The power first: 4 ^ 2 = 16.",
+     "ar": "القوة أولاً: 4 ^ 2 = 16."
+    },
+    {
+     "en": "Then *: 3 * 16 = 48.",
+     "ar": "ثم *: 3 * 16 = 48."
+    },
+    {
+     "en": "Then left to right: 2 + 48 = 50, 50 - 1 = 49.",
+     "ar": "ثم من اليسار: 2 + 48 = 50 ثم 50 - 1 = 49."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 6,
+   "q": {
+    "en": "For fact(n) with fact(0) = 1, what is fact(5) and how many records are on the stack at the deepest point?",
+    "ar": "للدالة fact(n) مع fact(0) = 1 كم قيمة fact(5) وكم سجلاً في المكدس عند أعمق نقطة؟"
+   },
+   "ans": {
+    "en": "fact(5) = 120; 6 records.",
+    "ar": "fact(5) = 120؛ 6 سجلات."
+   },
+   "sol": [
+    {
+     "en": "Calls pushed: fact(5), 4, 3, 2, 1, 0: that is 6 records.",
+     "ar": "الاستدعاءات المدفوعة: fact(5) ثم 4 و3 و2 و1 و0: أي 6 سجلات."
+    },
+    {
+     "en": "Returning: 1, 1, 2, 6, 24, 120.",
+     "ar": "العودة: 1 ثم 1 ثم 2 ثم 6 ثم 24 ثم 120."
+    },
+    {
+     "en": "So fact(5) = 120.",
+     "ar": "فـ fact(5) = 120."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 8,
+   "q": {
+    "en": "A queue (FIFO) starts empty. enqueue(4), enqueue(7), enqueue(9), dequeue(). What does dequeue return and what remains (front first)?",
+    "ar": "طابور (FIFO) فارغ. enqueue(4) ثم enqueue(7) ثم enqueue(9) ثم dequeue(). ماذا تعيد dequeue وماذا يبقى (الأمام أولاً)؟"
+   },
+   "ans": {
+    "en": "dequeue returns 4; remaining 7, 9.",
+    "ar": "dequeue تعيد 4 ويبقى 7 ثم 9."
+   },
+   "sol": [
+    {
+     "en": "After the three enqueues the queue is 4, 7, 9 (front first).",
+     "ar": "بعد الإضافات الثلاث يكون الطابور 4 ثم 7 ثم 9 (الأمام أولاً)."
+    },
+    {
+     "en": "FIFO removes the oldest: 4.",
+     "ar": "FIFO يزيل الأقدم: 4."
+    },
+    {
+     "en": "Remaining: 7, 9.",
+     "ar": "يبقى 7 ثم 9."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 2,
+   "q": {
+    "en": "Give the values of q() and p() called from main under static and dynamic scope.\nx = 1\ndef p():\n    return x * 2\ndef q():\n    x = 5\n    return p()",
+    "ar": "أعطِ قيمة q() وp() عند استدعائهما من main في المدى الساكن والديناميكي.\nx = 1\ndef p():\n    return x * 2\ndef q():\n    x = 5\n    return p()"
+   },
+   "ans": {
+    "en": "Static: q() = 2, p() = 2. Dynamic: q() = 10, p() = 2.",
+    "ar": "الساكن: q() = 2 وp() = 2. الديناميكي: q() = 10 وp() = 2."
+   },
+   "sol": [
+    {
+     "en": "Static: p was written next to the global x = 1, so p() = 2 always, and q() = p() = 2.",
+     "ar": "الساكن: كُتبت p بجانب x = 1 العام فـ p() = 2 دائماً وq() = p() = 2."
+    },
+    {
+     "en": "Dynamic, q(): p is called by q, whose x = 5, so p returns 10.",
+     "ar": "الديناميكي، q(): استدعت q الدالة p وفي q المتغير x = 5 فتعيد p القيمة 10."
+    },
+    {
+     "en": "Dynamic, p() from main: nearest x is the global 1, so 2.",
+     "ar": "الديناميكي، p() من main: أقرب x هو العام 1 فالنتيجة 2."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 5,
+   "q": {
+    "en": "What does this print?\ndef f(lst):\n    lst.append(4)\n    lst = [9]\nL = [1, 2, 3]\nf(L)\nprint(L)",
+    "ar": "ماذا تطبع هذه الشيفرة؟\ndef f(lst):\n    lst.append(4)\n    lst = [9]\nL = [1, 2, 3]\nf(L)\nprint(L)"
+   },
+   "ans": {
+    "en": "[1, 2, 3, 4]",
+    "ar": "القائمة تصبح [1, 2, 3, 4]"
+   },
+   "sol": [
+    {
+     "en": "lst is a copy of the reference to the same list as L.",
+     "ar": "lst نسخة من المرجع إلى القائمة نفسها التي يشير إليها L."
+    },
+    {
+     "en": "lst.append(4) changes the shared list: [1, 2, 3, 4].",
+     "ar": "lst.append(4) تغير القائمة المشتركة: [1, 2, 3, 4]."
+    },
+    {
+     "en": "lst = [9] only re-points the local name. L is unchanged by it.",
+     "ar": "lst = [9] توجه الاسم المحلي فقط ولا تغير L."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "Roots: root -> P. Pointers: P -> Q, Q -> R, R -> Q. The root drops its pointer to P. What does reference counting free, and what does mark-and-sweep free?",
+    "ar": "الجذر: root -> P. المؤشرات: P -> Q وQ -> R وR -> Q. يترك الجذر مؤشره إلى P. ماذا يحرر العد المرجعي وماذا يحرر التعليم والمسح؟"
+   },
+   "ans": {
+    "en": "Reference counting frees only P. Mark-and-sweep frees P, Q and R.",
+    "ar": "العد المرجعي يحرر P فقط. والتعليم والمسح يحرر P وQ وR."
+   },
+   "sol": [
+    {
+     "en": "Counts before: P = 1 (root), Q = 2 (P and R), R = 1 (Q). After the root drops P: P = 0, so P is freed.",
+     "ar": "العدادات قبل: P = 1 (الجذر) وQ = 2 (P وR) وR = 1 (Q). بعد ترك الجذر لـ P: P = 0 فيُحرر P."
+    },
+    {
+     "en": "Freeing P removes P -> Q, so Q = 1 (from R). R = 1 (from Q). The cycle Q <-> R keeps both counts above 0: leaked.",
+     "ar": "تحرير P يزيل P -> Q فيصبح Q = 1 (من R) وR = 1 (من Q). الدورة Q <-> R تبقي العدادين فوق 0: تسرب."
+    },
+    {
+     "en": "Mark-and-sweep: no root reaches any object, so nothing is marked and all three are swept.",
+     "ar": "التعليم والمسح: لا يصل أي جذر إلى كائن فلا يُعلَّم شيء وتُمسح الثلاثة."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "In Python, compute [2 * x for x in [1, 2, 3, 4, 5, 6] if x % 2 == 1] and say which functional operations it combines.",
+    "ar": "في بايثون احسب [2 * x for x in [1, 2, 3, 4, 5, 6] if x % 2 == 1] وبيّن أي عمليات دالّية تجمعها."
+   },
+   "ans": {
+    "en": "[2, 6, 10]; filter (keep odds) then map (double).",
+    "ar": "[2, 6, 10]؛ filter (إبقاء الفردي) ثم map (المضاعفة)."
+   },
+   "sol": [
+    {
+     "en": "Keep odds: 1, 3, 5.",
+     "ar": "نُبقي الفردي: 1 و3 و5."
+    },
+    {
+     "en": "Double each: 2, 6, 10.",
+     "ar": "نضاعف كلاً: 2 و6 و10."
+    },
+    {
+     "en": "A filter followed by a map; no variable is changed.",
+     "ar": "filter يليها map ولا يتغير أي متغير."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "Do f(X, g(Y)) and f(1, g(2)) unify? Do f(X, X) and f(1, 2) unify?",
+    "ar": "هل يتوحد f(X, g(Y)) مع f(1, g(2))؟ وهل يتوحد f(X, X) مع f(1, 2)؟"
+   },
+   "ans": {
+    "en": "First: yes with X = 1, Y = 2. Second: no.",
+    "ar": "الأول: نعم بـ X = 1 وY = 2. الثاني: لا."
+   },
+   "sol": [
+    {
+     "en": "First argument: X = 1. Second: g(Y) with g(2) gives Y = 2.",
+     "ar": "المعامل الأول: X = 1. والثاني: g(Y) مع g(2) يعطي Y = 2."
+    },
+    {
+     "en": "For f(X, X) and f(1, 2): X = 1 from the first argument.",
+     "ar": "لـ f(X, X) وf(1, 2): X = 1 من المعامل الأول."
+    },
+    {
+     "en": "The second argument needs X = 2, but X is already 1, so unification fails.",
+     "ar": "المعامل الثاني يحتاج X = 2 لكن X صار 1 فيفشل التوحيد."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "What does this print?\ndef f():\n    try:\n        return 1\n    finally:\n        print('cleanup')\nprint(f())",
+    "ar": "ماذا تطبع هذه الشيفرة؟\ndef f():\n    try:\n        return 1\n    finally:\n        print('cleanup')\nprint(f())"
+   },
+   "ans": {
+    "en": "cleanup, then 1 (on two lines).",
+    "ar": "cleanup ثم 1 (في سطرين)."
+   },
+   "sol": [
+    {
+     "en": "f() runs the try body and prepares to return 1.",
+     "ar": "f() تنفذ جسم try وتستعد لإعادة 1."
+    },
+    {
+     "en": "finally always runs before the function really returns: it prints cleanup.",
+     "ar": "finally تعمل دائماً قبل أن تعود الدالة فعلاً: فتطبع cleanup."
+    },
+    {
+     "en": "Then the value 1 reaches print(f()) and is printed.",
+     "ar": "ثم تصل القيمة 1 إلى print(f()) وتُطبع."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 1,
+   "q": {
+    "en": "Give the leftmost derivation of id * ( id + id ) in the expr/term/factor grammar, count the steps, and compute its value for ids 2, 3, 4.\n<expr>   ::= <expr> + <term> | <term>\n<term>   ::= <term> * <factor> | <factor>\n<factor> ::= ( <expr> ) | id",
+    "ar": "اكتب الاشتقاق الأيسر لـ id * ( id + id ) بقواعد expr/term/factor وعدّ الخطوات وأوجد قيمته عندما تكون القيم 2 و3 و4.\n<expr>   ::= <expr> + <term> | <term>\n<term>   ::= <term> * <factor> | <factor>\n<factor> ::= ( <expr> ) | id"
+   },
+   "ans": {
+    "en": "11 steps; value 2 * (3 + 4) = 14.",
+    "ar": "11 خطوة؛ والقيمة 2 * (3 + 4) = 14."
+   },
+   "sol": [
+    {
+     "en": "<expr> => <term> => <term> * <factor> => <factor> * <factor> => id * <factor> => id * ( <expr> ).",
+     "ar": "الاشتقاق الأول: <expr> => <term> => <term> * <factor> => <factor> * <factor> => id * <factor> => id * ( <expr> )."
+    },
+    {
+     "en": "=> id * ( <expr> + <term> ) => id * ( <term> + <term> ) => id * ( <factor> + <term> ) => id * ( id + <term> ) => id * ( id + <factor> ) => id * ( id + id ).",
+     "ar": "ثم نتابع: => id * ( <expr> + <term> ) => id * ( <term> + <term> ) => id * ( <factor> + <term> ) => id * ( id + <term> ) => id * ( id + <factor> ) => id * ( id + id )."
+    },
+    {
+     "en": "Counting arrows: 11 steps. The parentheses force the sum first: 3 + 4 = 7, then 2 * 7 = 14.",
+     "ar": "عدّ الأسهم: 11 خطوة. والأقواس تفرض الجمع أولاً: 3 + 4 = 7 ثم 2 * 7 = 14."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 2,
+   "q": {
+    "en": "Dynamic versus static scope. What does r() print in each?\nx = 2\ndef p():\n    return x * 2\ndef q():\n    x = 5\n    return p()\ndef r():\n    x = 7\n    return q() + p()\nprint(r())",
+    "ar": "المدى الديناميكي مقابل الساكن. ماذا تطبع r() في كل منهما؟\nx = 2\ndef p():\n    return x * 2\ndef q():\n    x = 5\n    return p()\ndef r():\n    x = 7\n    return q() + p()\nprint(r())"
+   },
+   "ans": {
+    "en": "Static: 8. Dynamic: 24.",
+    "ar": "الساكن: 8. الديناميكي: 24."
+   },
+   "sol": [
+    {
+     "en": "Static: p uses the global x = 2 each time, so p() = 4. q() = p() = 4 and r() = 4 + 4 = 8.",
+     "ar": "الساكن: تستعمل p دائماً x = 2 العام فـ p() = 4. وq() = p() = 4 وr() = 4 + 4 = 8."
+    },
+    {
+     "en": "Dynamic, q() inside r: p's caller is q with x = 5, so p() = 10 and q() = 10.",
+     "ar": "الديناميكي، q() داخل r: مستدعي p هو q وفيها x = 5 فـ p() = 10 وq() = 10."
+    },
+    {
+     "en": "Dynamic, p() called directly by r: nearest x is r's x = 7, so p() = 14. Total 10 + 14 = 24.",
+     "ar": "الديناميكي، p() المستدعاة مباشرة من r: أقرب x هو x = 7 في r فـ p() = 14. المجموع 10 + 14 = 24."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "Trace the call p(i, A[i]) under by value, by reference and by name. Give i and A at the end.\nprocedure p(a, b):\n    a = a + 1\n    b = b + a\ni = 1\nA = [10, 20, 30]   # positions 1, 2, 3\np(i, A[i])",
+    "ar": "تتبع الاستدعاء p(i, A[i]) بالقيمة وبالمرجع وبالاسم. أعطِ i وA في النهاية.\nprocedure p(a, b):\n    a = a + 1\n    b = b + a\ni = 1\nA = [10, 20, 30]   # positions 1, 2, 3\np(i, A[i])"
+   },
+   "ans": {
+    "en": "Value: i = 1, A = [10, 20, 30]. Reference: i = 2, A = [12, 20, 30]. Name: i = 2, A = [10, 22, 30].",
+    "ar": "بالقيمة: i = 1 وA = [10, 20, 30]. بالمرجع: i = 2 وA = [12, 20, 30]. بالاسم: i = 2 وA = [10, 22, 30]."
+   },
+   "sol": [
+    {
+     "en": "By value: copies only, nothing changes outside.",
+     "ar": "بالقيمة: نسخ فقط ولا يتغير شيء في الخارج."
+    },
+    {
+     "en": "By reference: a is an alias of i, b of A[1] (fixed at the call). a = a + 1 gives i = 2. b = b + a is A[1] = 10 + 2 = 12.",
+     "ar": "بالمرجع: a بديل لـ i وb بديل لـ A[1] (ثبتت عند الاستدعاء). a = a + 1 تعطي i = 2. وb = b + a هي A[1] = 10 + 2 = 12."
+    },
+    {
+     "en": "By name: after a = a + 1 we have i = 2. Now b means A[i] = A[2], so b = b + a is A[2] = 20 + 2 = 22.",
+     "ar": "بالاسم: بعد a = a + 1 يكون i = 2. وb الآن تعني A[i] = A[2] فـ b = b + a هي A[2] = 20 + 2 = 22."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "fib(0) = 0, fib(1) = 1, fib(n) = fib(n-1) + fib(n-2). How many calls does fib(6) make and what is its maximum stack depth in records?",
+    "ar": "fib(0) = 0 وfib(1) = 1 وfib(n) = fib(n-1) + fib(n-2). كم استدعاءً يقوم به fib(6) وما أقصى عمق للمكدس بالسجلات؟"
+   },
+   "ans": {
+    "en": "25 calls; maximum depth 6.",
+    "ar": "25 استدعاءً؛ وأقصى عمق 6."
+   },
+   "sol": [
+    {
+     "en": "C(n) = 1 + C(n-1) + C(n-2) with C(0) = C(1) = 1.",
+     "ar": "C(n) = 1 + C(n-1) + C(n-2) مع C(0) = C(1) = 1."
+    },
+    {
+     "en": "C(2) = 3, C(3) = 5, C(4) = 9, C(5) = 15, so C(6) = 1 + 15 + 9 = 25.",
+     "ar": "C(2) = 3 وC(3) = 5 وC(4) = 9 وC(5) = 15 فـ C(6) = 1 + 15 + 9 = 25."
+    },
+    {
+     "en": "Deepest chain: fib(6), 5, 4, 3, 2, 1: 6 records.",
+     "ar": "أعمق سلسلة: fib(6) ثم 5 و4 و3 و2 و1: 6 سجلات."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 10,
+   "q": {
+    "en": "With the facts parent(tom, bob). parent(tom, liz). parent(bob, ann). parent(bob, pat). and the rules ancestor(X, Y) :- parent(X, Y). ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y). list the answers of ?- ancestor(tom, W). in the order Prolog finds them.",
+    "ar": "مع الحقائق parent(tom, bob). parent(tom, liz). parent(bob, ann). parent(bob, pat). والقاعدتين ancestor(X, Y) :- parent(X, Y). ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y). اذكر إجابات ?- ancestor(tom, W). بالترتيب الذي تجده Prolog."
+   },
+   "ans": {
+    "en": "bob, liz, ann, pat (4 answers).",
+    "ar": "bob ثم liz ثم ann ثم pat (4 إجابات)."
+   },
+   "sol": [
+    {
+     "en": "Clause 1: parent(tom, W) gives W = bob, then W = liz.",
+     "ar": "القاعدة 1: parent(tom, W) تعطي W = bob ثم W = liz."
+    },
+    {
+     "en": "Clause 2: parent(tom, Z) with Z = bob, then ancestor(bob, W): clause 1 gives ann, pat.",
+     "ar": "القاعدة 2: parent(tom, Z) مع Z = bob ثم ancestor(bob, W): القاعدة 1 تعطي ann ثم pat."
+    },
+    {
+     "en": "Z = bob also tries ancestor(ann, W) and ancestor(pat, W): none. Z = liz: ancestor(liz, W) has none. Total 4 answers in the order bob, liz, ann, pat.",
+     "ar": "وZ = bob يجرب أيضاً ancestor(ann, W) وancestor(pat, W): لا شيء. وZ = liz: ancestor(liz, W) لا شيء. المجموع 4 إجابات بالترتيب bob وliz وann وpat."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "Compute foldl (\\acc x -> acc * 10 + x) 0 [4, 2, 7] and foldr (\\x acc -> acc * 10 + x) 0 [4, 2, 7].",
+    "ar": "احسب foldl (\\acc x -> acc * 10 + x) 0 [4, 2, 7] وfoldr (\\x acc -> acc * 10 + x) 0 [4, 2, 7]."
+   },
+   "ans": {
+    "en": "foldl gives 427 and foldr gives 724.",
+    "ar": "foldl يعطي 427 وfoldr يعطي 724."
+   },
+   "sol": [
+    {
+     "en": "foldl goes left to right: acc = 0, then 0 * 10 + 4 = 4, then 4 * 10 + 2 = 42, then 42 * 10 + 7 = 427.",
+     "ar": "foldl من اليسار: acc = 0 ثم 0 * 10 + 4 = 4 ثم 4 * 10 + 2 = 42 ثم 42 * 10 + 7 = 427."
+    },
+    {
+     "en": "foldr starts with the last element: 7 -> 0 * 10 + 7 = 7, then x = 2: 7 * 10 + 2 = 72, then x = 4: 72 * 10 + 4 = 724.",
+     "ar": "foldr يبدأ بالعنصر الأخير: 7 -> 0 * 10 + 7 = 7 ثم x = 2: 7 * 10 + 2 = 72 ثم x = 4: 72 * 10 + 4 = 724."
+    },
+    {
+     "en": "The two folds read the list in opposite directions, so the digits come out reversed.",
+     "ar": "يقرأ foldl وfoldr القائمة في اتجاهين متعاكسين فتخرج الأرقام معكوسة."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Computer Programming (Programming 1 and 2): variables, loops, functions and arrays in one language such as Java or Python.",
+    "ar": "برمجة الحاسب (Programming 1 و2): المتغيرات والحلقات والدوال والمصفوفات بلغة واحدة مثل جافا أو بايثون."
+   },
+   {
+    "en": "Data Structures: stacks, queues, lists and trees, used in many examples here.",
+    "ar": "هياكل البيانات (Data Structures): المكدسات والطوابير والقوائم والأشجار التي تُستعمل في كثير من الأمثلة هنا."
+   }
+  ],
+  "after": [
+   {
+    "en": "Compiler Design: turns the grammars, parse trees and type checks of this course into a working compiler.",
+    "ar": "تصميم المترجمات (Compiler Design): يحوّل القواعد وأشجار الاشتقاق وفحص الأنواع في هذا المقرر إلى مترجم عامل."
+   },
+   {
+    "en": "Operating Systems and Software Engineering: threads, memory, and designing larger object-oriented programs.",
+    "ar": "نظم التشغيل (Operating Systems) وهندسة البرمجيات (Software Engineering): الخيوط والذاكرة وتصميم برامج كائنية أكبر."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Definition questions: write the term, one clear sentence, then a tiny example. Example: syntax is the legal form of a program, semantics is its meaning.",
+   "ar": "أسئلة التعريف: اكتب المصطلح وجملة واضحة ثم مثالاً صغيراً. مثال: النحو هو الشكل القانوني للبرنامج والدلالة هي معناه."
+  },
+  {
+   "en": "Derivation questions: write every sentential form on its own line, replace only the leftmost nonterminal each time, and name the production you use.",
+   "ar": "أسئلة الاشتقاق: اكتب كل شكل جملي في سطر مستقل واستبدل اللا-نهائي الأيسر فقط في كل مرة وسمِّ الإنتاج المستعمل."
+  },
+  {
+   "en": "Ambiguity questions: show two different trees for the same string, give both values, and then show the layered grammar that fixes it.",
+   "ar": "أسئلة الغموض: ارسم شجرتين مختلفتين للسلسلة نفسها وأعطِ قيمتيهما ثم اعرض القواعد المقسمة إلى مستويات التي تحل المشكلة."
+  },
+  {
+   "en": "Scope questions: first write the call chain, then answer twice, once for static and once for dynamic. Say which one the language uses.",
+   "ar": "أسئلة المدى: اكتب أولاً سلسلة الاستدعاء ثم أجب مرتين: ساكن وديناميكي. وبيّن أيهما تستعمل اللغة."
+  },
+  {
+   "en": "Type questions: ask yourself when the check happens (static or dynamic) and how strict it is (strong or weak) as two separate questions.",
+   "ar": "أسئلة الأنواع: اسأل متى يقع الفحص (ساكن أم ديناميكي) وما درجة الصرامة (قوي أم ضعيف) كسؤالين منفصلين."
+  },
+  {
+   "en": "Expression questions: put in parentheses in your mind using precedence and associativity, then evaluate the innermost part first. Watch integer division.",
+   "ar": "أسئلة التعابير: ضع أقواساً في ذهنك حسب الأولوية والترابط ثم قيّم الأعمق أولاً. وانتبه إلى القسمة الصحيحة."
+  },
+  {
+   "en": "Parameter passing traces: write a small table with the variables before the call, mark which parameters are aliases or expressions, and update the table after every line.",
+   "ar": "تتبع تمرير المعاملات: ارسم جدولاً صغيراً للمتغيرات قبل الاستدعاء وعلّم أي المعاملات بدائل أو تعابير وحدّث الجدول بعد كل سطر."
+  },
+  {
+   "en": "Recursion questions: draw the stack going down with each call, then write the returns coming back up. State the base case first.",
+   "ar": "أسئلة الاستدعاء الذاتي: ارسم المكدس نازلاً مع كل استدعاء ثم اكتب القيم العائدة صاعدة. واذكر حالة الأساس أولاً."
+  },
+  {
+   "en": "Memory questions: for each variable say stack or heap, and for garbage collection write the counts, then state what each method frees and what leaks.",
+   "ar": "أسئلة الذاكرة: لكل متغير قل مكدس أم كومة، وفي جمع القمامة اكتب العدادات ثم بيّن ما يحرره كل أسلوب وما يتسرب."
+  },
+  {
+   "en": "Compare-and-contrast questions (compiler vs interpreter, overloading vs overriding, concurrent vs parallel): use a two-column table with three points each.",
+   "ar": "أسئلة المقارنة (مترجم مقابل مفسّر، تحميل زائد مقابل تجاوز، متزامن مقابل متوازٍ): استعمل جدولاً بعمودين وثلاث نقاط لكل منهما."
+  },
+  {
+   "en": "Functional and logic questions: write the recursive definition with the empty-list case first, and show every substitution or unification step.",
+   "ar": "أسئلة الدالّي والمنطقي: اكتب التعريف التكراري وحالة القائمة الفارغة أولاً واعرض كل خطوة تعويض أو توحيد."
+  },
+  {
+   "en": "Always state assumptions your course notes may change, such as 0-based or 1-based arrays and the language rules your instructor uses.",
+   "ar": "اذكر دائماً الافتراضات التي قد تغيرها ملاحظات مقررك مثل فهرسة المصفوفات من 0 أو 1 وقواعد اللغة التي يستعملها مدرسك."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Paradigms: imperative (commands), object-oriented (objects), functional (functions), logic (facts and rules).",
+   "ar": "النماذج: أمري (أوامر) وكائني (كائنات) ودالّي (دوال) ومنطقي (حقائق وقواعد)."
+  },
+  {
+   "en": "Criteria: readability, writability, reliability, cost.",
+   "ar": "المعايير: القراءة والكتابة والموثوقية والتكلفة."
+  },
+  {
+   "en": "Compiler phases: lexical, syntax, semantic, code generation.",
+   "ar": "مراحل المترجم: معجمي ونحوي ودلالي وتوليد الشيفرة."
+  },
+  {
+   "en": "BNF: <nonterminal> ::= alternatives separated by |. EBNF: [ ] optional, { } zero or more, ( | ) choice.",
+   "ar": "BNF: <لا-نهائي> ::= بدائل يفصلها |. وEBNF: [ ] اختياري و{ } صفر أو أكثر و( | ) اختيار."
+  },
+  {
+   "en": "Ambiguous grammar: one string, two parse trees. Layer the grammar for precedence; left recursion gives left associativity.",
+   "ar": "قواعد غامضة: سلسلة واحدة وشجرتان. قسّم القواعد لمستويات للأولوية، والتكرار اليساري يعطي ترابطاً أيسر."
+  },
+  {
+   "en": "Static scope: look where the code is written, outward. Dynamic scope: look along the call chain.",
+   "ar": "المدى الساكن: انظر حيث كُتبت الشيفرة نحو الخارج. المدى الديناميكي: انظر على سلسلة الاستدعاء."
+  },
+  {
+   "en": "n-bit signed integer range: -2^(n-1) to 2^(n-1) - 1; overflow wraps around.",
+   "ar": "مدى العدد الصحيح بإشارة n بتاً: من -2^(n-1) إلى 2^(n-1) - 1 والفيض يلتف."
+  },
+  {
+   "en": "Static/dynamic = when types are checked. Strong/weak = how strictly. Two different questions.",
+   "ar": "ساكن/ديناميكي = متى تُفحص الأنواع. قوي/ضعيف = ما الصرامة. سؤالان مختلفان."
+  },
+  {
+   "en": "Operator rules: parentheses, precedence, then associativity (the power operator is right-associative).",
+   "ar": "قواعد العوامل: الأقواس ثم الأولوية ثم الترابط (وعامل القوة يميني الترابط)."
+  },
+  {
+   "en": "Short-circuit: A and B skips B if A is false; A or B skips B if A is true.",
+   "ar": "التقييم المختصر: A and B تتخطى B إذا كانت A خاطئة، وA or B تتخطى B إذا كانت A صحيحة."
+  },
+  {
+   "en": "Counted loop from a while i < b step s runs ceil((b - a) / s) times.",
+   "ar": "الحلقة العدّادية من a ما دام i < b بخطوة s تدور ceil((b - a) / s) مرة."
+  },
+  {
+   "en": "By value: copy. By reference: alias fixed at the call. By name: expression re-evaluated at each use.",
+   "ar": "بالقيمة: نسخة. بالمرجع: بديل ثابت عند الاستدعاء. بالاسم: تعبير يُعاد تقييمه عند كل استعمال."
+  },
+  {
+   "en": "Activation record: return address, dynamic link, parameters, locals, return value.",
+   "ar": "سجل التنشيط: عنوان العودة والرابط الديناميكي والمعاملات والمتغيرات المحلية والقيمة المعادة."
+  },
+  {
+   "en": "Fib calls: C(n) = 1 + C(n-1) + C(n-2) with C(0) = C(1) = 1 gives 1, 1, 3, 5, 9, 15, 25.",
+   "ar": "استدعاءات fib: C(n) = 1 + C(n-1) + C(n-2) مع C(0) = C(1) = 1 تعطي 1 و1 و3 و5 و9 و15 و25."
+  },
+  {
+   "en": "Stack: locals and references, automatic. Heap: objects, needs a collector or manual free.",
+   "ar": "المكدس: المحليات والمراجع وتلقائي. الكومة: الكائنات وتحتاج جامعاً أو تحريراً يدوياً."
+  },
+  {
+   "en": "Reference counting cannot free cycles; mark-and-sweep can.",
+   "ar": "العد المرجعي لا يحرر الدورات والتعليم والمسح يحررها."
+  },
+  {
+   "en": "ADT: interface public, representation hidden. Stack is LIFO, queue is FIFO.",
+   "ar": "النوع المجرد: واجهة عامة وتمثيل مخفي. المكدس LIFO والطابور FIFO."
+  },
+  {
+   "en": "Overloading: same name, different parameters (compile time). Overriding: subclass replaces method (run time).",
+   "ar": "التحميل الزائد: اسم واحد ومعاملات مختلفة (وقت الترجمة). التجاوز: يستبدل الفرعي الطريقة (وقت التشغيل)."
+  },
+  {
+   "en": "Functional: pure functions, immutability, map, filter, fold. foldl and foldr differ when the operator is not associative.",
+   "ar": "الدالّي: دوال نقية وعدم تغيير وmap وfilter وfold. وfoldl وfoldr يختلفان إذا كان العامل غير تجميعي."
+  },
+  {
+   "en": "Prolog: fact, rule head :- body, query ?-; variables start uppercase; unification plus backtracking.",
+   "ar": "Prolog: حقيقة وقاعدة head :- body واستعلام ?-؛ والمتغيرات بحرف كبير؛ توحيد مع رجوع للوراء."
+  }
+ ]
+}

@@ -1,0 +1,2344 @@
+{
+ "id": "g_sysadmin",
+ "v": 1,
+ "title": {
+  "en": "Systems and Network Administration with Linux/Unix",
+  "ar": "إدارة الأنظمة والشبكات باستخدام لينكس/يونكس (Systems and Network Administration with Linux/Unix)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Every website, bank, hospital and university runs on servers, and someone must keep them correct, safe and running. That person is the system administrator. This course teaches the habits and the commands that keep a Linux or Unix server healthy.",
+    "ar": "كل موقع وبنك ومستشفى وجامعة يعمل على خوادم، ويجب أن يحافظ شخص ما على صحتها وأمانها وتشغيلها. هذا الشخص هو مدير النظام. وهذا المقرر يعلّمك العادات والأوامر التي تُبقي خادم لينكس أو يونكس سليماً."
+   },
+   {
+    "en": "Most servers in the world run Linux or a Unix relative. If you can read permissions, processes, logs and backups, you can work on almost any server, in the cloud or in a data center.",
+    "ar": "معظم الخوادم في العالم تعمل بلينكس أو أحد أقارب يونكس. وإذا استطعت قراءة الصلاحيات والعمليات والسجلات والنسخ الاحتياطية فبإمكانك العمل على أي خادم تقريباً، في السحابة أو في مركز بيانات."
+   }
+  ],
+  "where": [
+   {
+    "en": "Courses with this scope appear in university catalogues as Unix systems (a bridging course), System Administration, Data Center Management, System and Network Administration, and Network Management.",
+    "ar": "تظهر موضوعات هذا المقرر في أدلة الجامعات تحت أسماء مثل أنظمة يونكس (تجسيري) وإدارة الأنظمة وإدارة مراكز البيانات وإدارة الأنظمة والشبكات وإدارة الشبكات."
+   },
+   {
+    "en": "Jobs: system administrator, support engineer, DevOps or cloud engineer, network administrator, data-center operator, and security analyst.",
+    "ar": "الوظائف: مدير أنظمة ومهندس دعم ومهندس DevOps أو سحابة ومدير شبكات ومشغّل مركز بيانات ومحلل أمن."
+   },
+   {
+    "en": "Companies in energy, telecom, government and banking keep their critical services on Linux servers that need patching, backup and monitoring all year.",
+    "ar": "الشركات في الطاقة والاتصالات والحكومة والبنوك تُبقي خدماتها الحرجة على خوادم لينكس تحتاج ترقيعاً ونسخاً احتياطياً ومراقبة طوال العام."
+   }
+  ],
+  "journey": [
+   {
+    "en": "First you learn to work in the shell and understand the file tree and permissions. Then users, processes, packages and services.",
+    "ar": "تتعلم أولاً العمل في الصدفة وفهم شجرة الملفات والصلاحيات. ثم المستخدمين والعمليات والحزم والخدمات."
+   },
+   {
+    "en": "Next come storage, backup, logging and monitoring, and automation with cron and bash.",
+    "ar": "ثم التخزين والنسخ الاحتياطي والسجلات والمراقبة والأتمتة بـ cron وbash."
+   },
+   {
+    "en": "Finally networking, SSH and firewalls, and the big picture of a data center and virtualization.",
+    "ar": "وأخيراً الشبكات وSSH وجدران الحماية والصورة الكبيرة لمركز البيانات والمحاكاة الافتراضية."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "The Unix philosophy, the shell, pipes and redirection",
+   "ar": "فلسفة يونكس والصدفة والأنابيب والتوجيه"
+  },
+  {
+   "en": "The file system hierarchy, mounting and links",
+   "ar": "هرمية نظام الملفات والوصل والروابط"
+  },
+  {
+   "en": "Permissions, ownership, umask and special bits",
+   "ar": "الصلاحيات والملكية وumask والبتات الخاصة"
+  },
+  {
+   "en": "Users, groups, sudo and shared folders",
+   "ar": "المستخدمون والمجموعات وsudo والمجلدات المشتركة"
+  },
+  {
+   "en": "Processes, jobs, signals and priority",
+   "ar": "العمليات والمهام والإشارات والأولوية"
+  },
+  {
+   "en": "Packages, patching and systemd services",
+   "ar": "الحزم والترقيعات وخدمات systemd"
+  },
+  {
+   "en": "Disks, partitions, file systems and LVM",
+   "ar": "الأقراص والأقسام وأنظمة الملفات وLVM"
+  },
+  {
+   "en": "Backup strategies: 3-2-1, full, incremental, RPO and RTO",
+   "ar": "استراتيجيات النسخ الاحتياطي: 3-2-1 وكاملة وتزايدية وRPO وRTO"
+  },
+  {
+   "en": "Logging, monitoring and change management",
+   "ar": "السجلات والمراقبة وإدارة التغيير"
+  },
+  {
+   "en": "Cron and bash scripting basics",
+   "ar": "cron ومبادئ سكربتات bash"
+  },
+  {
+   "en": "IP, DNS, DHCP, SSH keys and firewalls",
+   "ar": "IP وDNS وDHCP ومفاتيح SSH وجدران الحماية"
+  },
+  {
+   "en": "Data-center power, cooling, redundancy and virtualization",
+   "ar": "طاقة مراكز البيانات وتبريدها وتكرارها والمحاكاة الافتراضية"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "The Unix philosophy and the shell",
+    "ar": "فلسفة يونكس والصدفة (Shell)"
+   },
+   "idea": [
+    {
+     "en": "Picture a workshop where every worker has one small skill: one cuts, one sorts, one counts, one stamps. No worker does everything. A conveyor belt carries the work from one worker to the next, and the work on the belt is always plain paper in the same format. If you want a new job done, you do not hire a new giant worker. You line up the small workers in a new order.",
+     "ar": "تخيّل ورشة فيها عمّال، لكل عامل مهارة صغيرة واحدة: واحد يقصّ، وواحد يرتّب، وواحد يعدّ، وواحد يختم. لا أحد يفعل كل شيء. وشريط ناقل يحمل العمل من عامل إلى الذي بعده، والعمل على الشريط ورق عادي بصيغة واحدة دائماً. وإذا أردت إنجاز مهمة جديدة فلا توظّف عاملاً عملاقاً جديداً، بل ترتّب العمّال الصغار بترتيب جديد."
+    },
+    {
+     "en": "This is the Unix philosophy. The workers are small programs (commands) such as sort and wc. The belt is the pipe, written |. The plain paper is text, the common language of all tools. The shell (the program that reads what you type and starts the commands) is the supervisor who lines the workers up. The picture is a little too simple in one place: a real belt is one-way, but the shell can also send output into a file, read input from a file, and send error messages on a separate belt.",
+     "ar": "هذه هي فلسفة يونكس (Unix philosophy). العمّال هم برامج صغيرة (أوامر Commands) مثل sort وwc. والشريط هو الأنبوب (Pipe) ويُكتب |. والورق العادي هو النص، لغة كل الأدوات المشتركة. والصدفة (Shell) هي البرنامج الذي يقرأ ما تكتبه ويشغّل الأوامر، وهي المشرف الذي يصفّ العمّال. والتشبيه مبسّط في نقطة واحدة: الشريط الحقيقي باتجاه واحد، أما الصدفة فتستطيع أيضاً إرسال الناتج إلى ملف، وقراءة المدخل من ملف، وإرسال رسائل الخطأ على شريط منفصل."
+    }
+   ],
+   "rule": [
+    {
+     "en": "The Unix philosophy in four lines: (1) write programs that do one thing and do it well; (2) write programs that work together; (3) use text streams as the universal interface; (4) treat almost everything as a file (files, directories, devices and many system settings are reached through paths). A command line has this shape: command, then options, then arguments, for example ls -l /etc. The command is the program, the option changes how it behaves, the argument is what it works on. Every running command has three streams: standard input (stdin, number 0), standard output (stdout, number 1) and standard error (stderr, number 2).",
+     "ar": "فلسفة يونكس في أربعة أسطر: (1) اكتب برنامجاً يؤدي مهمة واحدة ويؤديها جيداً؛ (2) اكتب برامج تعمل معاً؛ (3) اجعل تدفقات النص هي الواجهة المشتركة؛ (4) عامِل كل شيء تقريباً كأنه ملف (الملفات والمجلدات والأجهزة وكثير من إعدادات النظام نصل إليها عبر مسارات). وشكل سطر الأوامر: الأمر ثم الخيارات ثم المعاملات، مثل ls -l /etc. الأمر هو البرنامج، والخيار يغيّر سلوكه، والمعامل (Argument) هو ما يعمل عليه. ولكل أمر قيد التشغيل ثلاثة تدفقات: المدخل القياسي (stdin ورقمه 0) والمخرج القياسي (stdout ورقمه 1) وتدفق الأخطاء القياسي (stderr ورقمه 2)."
+    },
+    {
+     "en": "Redirection and pipes: > sends stdout to a file and overwrites it; >> appends; < reads stdin from a file; 2> sends errors to a file; | connects the stdout of one command to the stdin of the next. Exit status is a number every command leaves behind: 0 means success, any other number means a problem. The shell joins commands with && (run the next only if the first succeeded) and || (run the next only if the first failed). Core tools: pwd (where am I), cd, ls, cat, less, head, tail, cp, mv, rm, mkdir, grep (search text), wc (count), sort, uniq (collapse adjacent equal lines), find, and man (the manual). An absolute path starts with / and works from anywhere; a relative path starts from the current directory, where . means here and .. means one level up. Always read man pages for the options of your own system.",
+     "ar": "التوجيه والأنابيب: الرمز > يرسل المخرج إلى ملف ويستبدل محتواه؛ والرمز >> يضيف في آخره؛ والرمز < يقرأ المدخل من ملف؛ والرمز 2> يرسل الأخطاء إلى ملف؛ والرمز | يوصل مخرج أمر بمدخل الأمر التالي. وحالة الخروج (Exit status) رقم يتركه كل أمر: الصفر يعني النجاح وأي رقم آخر يعني مشكلة. وتربط الصدفة الأوامر بـ && (شغّل التالي إن نجح الأول فقط) و|| (شغّل التالي إن فشل الأول فقط). الأدوات الأساسية: pwd (أين أنا) وcd وls وcat وless وhead وtail وcp وmv وrm وmkdir وgrep (البحث في النص) وwc (العدّ) وsort وuniq (دمج الأسطر المتساوية المتجاورة) وfind وman (الدليل). المسار المطلق (Absolute path) يبدأ بـ / ويصلح من أي مكان؛ والنسبي (Relative path) يبدأ من المجلد الحالي، والنقطة . تعني هنا والنقطتان .. تعنيان مستوى أعلى. واقرأ صفحات man لخيارات نظامك أنت دائماً."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now join small commands into one pipeline, control where output goes, and read a command line by its parts.",
+     "ar": "تستطيع الآن وصل أوامر صغيرة في أنبوب واحد، والتحكم في وجهة المخرج، وقراءة سطر الأوامر جزءاً جزءاً."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "What does this pipeline print? The first command writes the lines x, y, x.\nprintf 'x\\ny\\nx\\n' | sort | uniq -c",
+      "ar": "ماذا يطبع هذا الأنبوب؟ الأمر الأول يكتب الأسطر x ثم y ثم x.\nprintf 'x\\ny\\nx\\n' | sort | uniq -c"
+     },
+     "steps": [
+      {
+       "en": "printf writes three lines: x, then y, then x.",
+       "ar": "يكتب printf ثلاثة أسطر: x ثم y ثم x."
+      },
+      {
+       "en": "sort puts equal lines next to each other: x, x, y.",
+       "ar": "يضع sort الأسطر المتساوية متجاورة: x وx وy."
+      },
+      {
+       "en": "uniq -c merges neighbouring equal lines and puts a count in front: x appears 2 times, y appears 1 time.",
+       "ar": "يدمج uniq -c الأسطر المتجاورة المتساوية ويضع عدداً أمامها: x مرتان وy مرة واحدة."
+      },
+      {
+       "en": "Without sort, uniq would see x, y, x and count each once, because it compares only neighbours.",
+       "ar": "لو لم نستعمل sort لرأى uniq الأسطر x وy وx وعدّ كلاً منها مرة، لأنه يقارن المتجاورات فقط."
+      }
+     ],
+     "ans": {
+      "en": "Output: 2 x on one line, then 1 y on the next.",
+      "ar": "الناتج: السطر الأول 2 x والثاني 1 y."
+     }
+    },
+    {
+     "q": {
+      "en": "What does a.txt contain at the end?\necho one > a.txt\necho two >> a.txt\necho three > a.txt\ncat a.txt",
+      "ar": "ماذا يحتوي الملف a.txt في النهاية؟\necho one > a.txt\necho two >> a.txt\necho three > a.txt\ncat a.txt"
+     },
+     "steps": [
+      {
+       "en": "Line 1 creates a.txt with the text one.",
+       "ar": "السطر الأول ينشئ a.txt ويكتب فيه one."
+      },
+      {
+       "en": "Line 2 appends, so the file holds one and two.",
+       "ar": "السطر الثاني يضيف، فيصير الملف one ثم two."
+      },
+      {
+       "en": "Line 3 uses a single > so it overwrites the whole file: only three remains.",
+       "ar": "السطر الثالث يستعمل > واحدة فيستبدل كل المحتوى: يبقى three فقط."
+      },
+      {
+       "en": "cat prints the file, so we see one line.",
+       "ar": "يطبع cat الملف فنرى سطراً واحداً."
+      }
+     ],
+     "ans": {
+      "en": "The file contains only: three.",
+      "ar": "يحتوي الملف على three فقط."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I used > to add a line to a log file and the old lines vanished.",
+      "ar": "استعملت > لأضيف سطراً إلى ملف سجل فاختفت الأسطر القديمة."
+     },
+     "cause": {
+      "en": "The student thinks > means add.",
+      "ar": "يظن الطالب أن > تعني الإضافة."
+     },
+     "right": {
+      "en": "> overwrites. Use >> to append.",
+      "ar": "الرمز > يستبدل المحتوى. استعمل >> للإضافة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "uniq -c on a raw file gives many repeated words.",
+      "ar": "استعملت uniq -c على ملف خام فظهرت كلمات مكررة كثيرة."
+     },
+     "cause": {
+      "en": "The student forgets that uniq only merges neighbouring lines.",
+      "ar": "ينسى الطالب أن uniq يدمج الأسطر المتجاورة فقط."
+     },
+     "right": {
+      "en": "Sort first: sort file | uniq -c.",
+      "ar": "رتّب أولاً: sort file | uniq -c."
+     }
+    },
+    {
+     "wrong": {
+      "en": "If a command prints nothing, it failed.",
+      "ar": "إذا لم يطبع الأمر شيئاً فقد فشل."
+     },
+     "cause": {
+      "en": "Many Unix commands are silent on success.",
+      "ar": "كثير من أوامر يونكس صامتة عند النجاح."
+     },
+     "right": {
+      "en": "Check the exit status: 0 is success. Silence usually means success.",
+      "ar": "افحص حالة الخروج: الصفر نجاح. والصمت يعني غالباً أن كل شيء تمّ."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The file system hierarchy and links",
+    "ar": "هرمية نظام الملفات والروابط"
+   },
+   "idea": [
+    {
+     "en": "Think of a big building with one main entrance. Inside, every office is found by a street-like address: ground floor, then corridor, then room. There is only one building and one address system, even if some floors belong to different owners. Unix is like that: one single tree starting at the root, written /. Every file has one path from the root, and extra disks are attached to a room on the tree rather than getting their own drive letter.",
+     "ar": "تخيّل مبنى كبيراً له مدخل رئيسي واحد. وكل مكتب فيه يُعرف بعنوان يشبه عنوان الشارع: الطابق الأرضي ثم الممر ثم الغرفة. هناك مبنى واحد ونظام عناوين واحد حتى لو كانت بعض الطوابق مملوكة لجهات مختلفة. ويونكس مثل ذلك: شجرة واحدة تبدأ من الجذر (Root) ويُكتب /. ولكل ملف مسار واحد من الجذر، وتُوصل الأقراص الإضافية بغرفة في الشجرة بدلاً من أن يكون لكل قرص حرف مستقل."
+    },
+    {
+     "en": "The Filesystem Hierarchy Standard (FHS) is the agreed floor plan, so an administrator knows where to look on any Linux system: programs in one place, settings in another, logs in another. The picture stops being accurate in one way: on modern systems some old directories such as /bin are only shortcuts (links) to newer places such as /usr/bin, so the real floor plan is a little different from the textbook one.",
+     "ar": "معيار هرمية نظام الملفات (FHS) هو مخطط الطوابق المتفق عليه، فيعرف مدير النظام أين يبحث في أي نظام لينكس: البرامج في مكان، والإعدادات في مكان، والسجلات في مكان. والتشبيه يتوقف عن الدقة في نقطة: في الأنظمة الحديثة تكون بعض المجلدات القديمة مثل /bin مجرد اختصارات (روابط) إلى أماكن أحدث مثل /usr/bin، فالمخطط الفعلي يختلف قليلاً عن مخطط الكتب."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Main directories and their jobs: /bin and /usr/bin hold user commands; /sbin and /usr/sbin hold administration commands; /etc holds configuration files (text); /home holds users' personal files; /root is the home of the root user; /var holds data that changes while the system runs (logs in /var/log, mail and print queues, caches); /tmp holds temporary files; /dev holds device files (disks appear as /dev/sda and similar); /proc and /sys are virtual: the kernel shows live information as if it were files; /boot holds the kernel and boot loader files; /lib holds shared libraries; /opt holds optional third-party software; /mnt and /media are places to attach other disks; /srv holds data served by the machine.",
+     "ar": "المجلدات الرئيسية ووظائفها: المجلدان /bin و/usr/bin فيهما أوامر المستخدم؛ و/sbin و/usr/sbin فيهما أوامر الإدارة؛ و/etc فيه ملفات الإعداد (نصية)؛ و/home فيه ملفات المستخدمين الشخصية؛ و/root هو مجلد المستخدم الجذر؛ و/var فيه البيانات التي تتغير أثناء التشغيل (السجلات في /var/log وطوابير البريد والطباعة والذاكرة المؤقتة)؛ و/tmp للملفات المؤقتة؛ و/dev لملفات الأجهزة (تظهر الأقراص مثل /dev/sda)؛ و/proc و/sys افتراضيان: تعرض النواة (Kernel) معلومات حيّة كأنها ملفات؛ و/boot فيه النواة وملفات الإقلاع؛ و/lib فيه المكتبات المشتركة؛ و/opt للبرامج الإضافية من أطراف أخرى؛ و/mnt و/media أماكن لوصل أقراص أخرى؛ و/srv لبيانات تقدمها الآلة للآخرين."
+    },
+    {
+     "en": "Mounting attaches a file system to a directory (the mount point): after mount, the files on that disk appear under that directory. A file is really an inode (a record holding size, owner, permissions and where the data is) plus one or more names pointing to it. A hard link is another name for the same inode: the link count goes up, and the data is deleted only when the last name is removed. A symbolic link (soft link, ln -s) is a small file holding a path; if the target is deleted the link is broken. A hard link cannot point to a directory or across file systems; a symbolic link can. Use ls -li to see inode numbers and link counts.",
+     "ar": "الوصل (Mounting) يربط نظام ملفات بمجلد يسمى نقطة الوصل (Mount point): بعد الوصل تظهر ملفات ذلك القرص تحت ذلك المجلد. والملف في الحقيقة عقدة فهرسة (inode) وهي سجل فيه الحجم والمالك والصلاحيات وموضع البيانات، مع اسم واحد أو أكثر يشير إليها. والرابط الصلب (Hard link) اسم آخر للعقدة نفسها: يزيد عدد الروابط، ولا تُحذف البيانات إلا عند إزالة آخر اسم. والرابط الرمزي (Symbolic link) ينشأ بـ ln -s وهو ملف صغير يحمل مساراً؛ وإذا حُذف الهدف صار الرابط مكسوراً. ولا يصح الرابط الصلب لمجلد ولا عبر أنظمة ملفات مختلفة، أما الرمزي فيصح. استعمل ls -li لترى أرقام العقد وعدد الروابط."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now say where a file belongs in the Linux tree and choose between a hard link and a symbolic link.",
+     "ar": "تستطيع الآن أن تحدد مكان أي ملف في شجرة لينكس وأن تختار بين الرابط الصلب والرمزي."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Where do you look for: (a) the SSH server settings, (b) the log of login attempts, (c) a user's documents, (d) a temporary scratch file?",
+      "ar": "أين تبحث عن: (أ) إعدادات خادم SSH، (ب) سجل محاولات الدخول، (ج) مستندات مستخدم، (د) ملف مؤقت للتجربة؟"
+     },
+     "steps": [
+      {
+       "en": "Settings are text files in /etc, so (a) is under /etc (for example /etc/ssh).",
+       "ar": "الإعدادات ملفات نصية في /etc فالجواب (أ) تحت /etc (مثل /etc/ssh)."
+      },
+      {
+       "en": "Logs change while the system runs, so they live in /var/log: (b).",
+       "ar": "السجلات تتغير أثناء التشغيل فمكانها /var/log: الجواب (ب)."
+      },
+      {
+       "en": "Personal files are under /home/username: (c).",
+       "ar": "الملفات الشخصية تحت /home/اسم_المستخدم: الجواب (ج)."
+      },
+      {
+       "en": "Temporary files go in /tmp: (d).",
+       "ar": "الملفات المؤقتة في /tmp: الجواب (د)."
+      }
+     ],
+     "ans": {
+      "en": "(a) /etc/ssh, (b) /var/log, (c) /home/user, (d) /tmp.",
+      "ar": "(أ) /etc/ssh، (ب) /var/log، (ج) /home/user، (د) /tmp."
+     }
+    },
+    {
+     "q": {
+      "en": "File a has one name. You run: ln a b, then ln -s a c, then rm a. What can you still read: b, c? What is the link count of b before and after rm a?",
+      "ar": "للملف a اسم واحد. تنفّذ: ln a b ثم ln -s a c ثم rm a. أيهما ما زال قابلاً للقراءة: b أم c؟ وكم عدد روابط b قبل rm a وبعده؟"
+     },
+     "steps": [
+      {
+       "en": "Before ln, a has link count 1. After ln a b, the name b points to the same inode, so the count is 2.",
+       "ar": "قبل ln عدد روابط a هو 1. بعد ln a b يشير الاسم b إلى العقدة نفسها فيصير العدد 2."
+      },
+      {
+       "en": "ln -s a c makes a tiny file c holding the path a. It does not change the count.",
+       "ar": "الأمر ln -s a c ينشئ ملفاً صغيراً c يحمل المسار a ولا يغيّر العدد."
+      },
+      {
+       "en": "rm a removes one name. The inode still has the name b, so the count becomes 1 and the data stays.",
+       "ar": "الأمر rm a يزيل اسماً واحداً. تبقى للعقدة الاسم b فيصير العدد 1 وتبقى البيانات."
+      },
+      {
+       "en": "c holds the path a, which no longer exists, so c is broken.",
+       "ar": "الرابط c يحمل المسار a الذي لم يعد موجوداً فصار مكسوراً."
+      }
+     ],
+     "ans": {
+      "en": "b still works (count 2 then 1). c is broken.",
+      "ar": "الملف b يعمل (العدد 2 ثم 1). والرابط c مكسور."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I put my program settings in /tmp and they were gone after a reboot.",
+      "ar": "وضعت إعدادات برنامجي في /tmp فاختفت بعد إعادة التشغيل."
+     },
+     "cause": {
+      "en": "The student mixes the meaning of directories: /etc is for configuration, /tmp is scratch space that may be cleaned.",
+      "ar": "يخلط الطالب بين معاني المجلدات: /etc للإعدادات و/tmp مساحة مؤقتة قد تُنظَّف."
+     },
+     "right": {
+      "en": "Keep settings in /etc, scratch in /tmp, changing data in /var. Learn the job of each.",
+      "ar": "ضع الإعدادات في /etc والمؤقت في /tmp والبيانات المتغيرة في /var، وتعلّم وظيفة كل مجلد."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A hard link and a copy are the same thing.",
+      "ar": "الرابط الصلب والنسخة شيء واحد."
+     },
+     "cause": {
+      "en": "Both look like two files in ls.",
+      "ar": "كلاهما يظهر ملفين في ls."
+     },
+     "right": {
+      "en": "A hard link shares one inode and one body of data; a copy has its own data. Editing one hard link changes the other name too.",
+      "ar": "الرابط الصلب يتشارك عقدة وبيانات واحدة، أما النسخة فلها بياناتها. تعديل أحد الاسمين يغيّر الآخر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "After mount, the old files under the mount point are deleted.",
+      "ar": "بعد الوصل تُحذف الملفات القديمة تحت نقطة الوصل."
+     },
+     "cause": {
+      "en": "The student thinks the new disk replaces the folder contents.",
+      "ar": "يظن الطالب أن القرص الجديد يستبدل محتوى المجلد."
+     },
+     "right": {
+      "en": "They are only hidden while something is mounted there and come back after umount.",
+      "ar": "تُخفى فقط ما دام هناك شيء موصول، وتعود بعد umount."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Permissions, ownership and umask",
+    "ar": "الصلاحيات والملكية وقناع umask"
+   },
+   "idea": [
+    {
+     "en": "Think of a house with three groups of people: the owner, the family (a group), and everyone else. For each group the owner decides three things: may they look inside (read), change things (write), or walk in and use it (execute, which for a room means enter). Unix gives every file exactly this: three groups times three rights.",
+     "ar": "تخيّل بيتاً فيه ثلاث فئات: المالك والأسرة (مجموعة) وكل الآخرين. وللمالك أن يقرر لكل فئة ثلاثة أمور: هل تنظر داخله (قراءة) أو تغيّر فيه (كتابة) أو تدخله وتستعمله (تنفيذ، وهو في الغرفة معنى الدخول). ويعطي يونكس كل ملف هذا بالضبط: ثلاث فئات في ثلاثة حقوق."
+    },
+    {
+     "en": "The three groups are user (u, the owner), group (g) and others (o). The three rights are r, w and x. The picture stops being exact for directories: r lets you list names, w lets you create or delete entries inside, and x lets you enter and reach files inside. The root account ignores most of these checks, which is why it must be used carefully.",
+     "ar": "الفئات الثلاث هي المالك (u) والمجموعة (g) والآخرون (o). والحقوق الثلاثة r وw وx. ويختلف المعنى قليلاً في المجلدات: r تسمح بعرض الأسماء، وw تسمح بإنشاء مدخلات وحذفها داخله، وx تسمح بالدخول والوصول إلى ما بداخله. والحساب الجذر (root) يتجاوز معظم هذه الفحوص، ولهذا يجب استعماله بحذر."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Reading ls -l: the first character is the type (- file, d directory, l link); then nine characters in three triples: owner, group, others. Each triple is r w x with - for missing. Octal: r=4, w=2, x=1, and you add them. So rwx=7, r-x=5, r--=4, rw-=6. Example: rwxr-xr-- is 7, 5, 4 = 754. Commands: chmod 754 file (numeric), chmod u+x,g-r,o=r file (symbolic: + adds, - removes, = sets exactly), chown user:group file (change owner and group), chgrp group file. Special bits: setuid 4000 (run with the file owner's identity, shown as s in the owner x place, as in rwsr-xr-x), setgid 2000 (on a directory, new files inherit the directory's group), sticky bit 1000 (on a directory, only the file owner may delete their own files, shown as t, as in /tmp with 1777).",
+     "ar": "قراءة ls -l: الحرف الأول هو النوع (- ملف، d مجلد، l رابط)؛ ثم تسعة أحرف في ثلاث مجموعات: المالك والمجموعة والآخرون. كل مجموعة r وw وx مع - للمفقود. وفي النظام الثماني: r تساوي 4 وw تساوي 2 وx تساوي 1، وتُجمع. فتكون rwx تساوي 7 وr-x تساوي 5 وr-- تساوي 4 وrw- تساوي 6. مثال: rwxr-xr-- هي 7 و5 و4 أي 754. الأوامر: chmod 754 file (رقمي)، وchmod u+x,g-r,o=r file (رمزي: + تضيف و- تحذف و= تضبط بالضبط)، وchown user:group file (تغيير المالك والمجموعة)، وchgrp group file. وهناك بتات خاصة: setuid بقيمة 4000 (يعمل بهوية مالك الملف ويظهر s مكان x للمالك مثل rwsr-xr-x)، وsetgid بقيمة 2000 (على المجلد: الملفات الجديدة ترث مجموعته)، وsticky بقيمة 1000 (على المجلد: لا يحذف الملف إلا مالكه، ويظهر t كما في /tmp بقيمة 1777)."
+    },
+    {
+     "en": "umask is the mask that removes rights from new files. New files start from 666 (no execute by default) and new directories from 777. The result is base AND NOT umask, bit by bit. With umask 027: file 666 gives 640 and directory 777 gives 750. For simple masks you may subtract digit by digit, but this fails when a mask digit removes a right that is not there: with umask 025, a file gets 642, not 641, because the base 6 has no x to remove. Always think in bits: base bits minus mask bits that exist. Check with umask and touch. Set a default for a session with umask 027 in the shell or in the profile file. Defensive rule: give the least permission that works (least privilege).",
+     "ar": "القناع umask هو قناع يزيل حقوقاً من الملفات الجديدة. تبدأ الملفات الجديدة من 666 (بلا تنفيذ افتراضياً) والمجلدات الجديدة من 777. والنتيجة هي الأساس AND NOT القناع بتاً بتاً. مع umask 027: الملف 666 يصير 640 والمجلد 777 يصير 750. وفي الأقنعة البسيطة يمكن الطرح رقماً رقماً، لكنه يفشل حين يزيل رقم القناع حقاً غير موجود: مع umask 025 يصير الملف 642 وليس 641 لأن الرقم 6 في الأساس ليس فيه x لتُزال. فكّر دائماً بالبتات: بتات الأساس ناقص بتات القناع الموجودة منها. وتحقق بـ umask وtouch. وتضبط افتراضياً للجلسة بـ umask 027 في الصدفة أو في ملف الإعداد. والقاعدة الدفاعية: أعطِ أقل صلاحية تكفي (أقل امتياز Least privilege)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now read any permission string, set it in octal or symbolic form, and predict the permissions of new files from the umask.",
+     "ar": "تستطيع الآن قراءة أي نص صلاحيات وضبطه بالثماني أو الرمزي والتنبؤ بصلاحيات الملفات الجديدة من umask."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Convert rwxr-xr-- to octal. Then apply chmod u+x,g-r,o=r to a file whose mode is 754 and give the new octal mode.",
+      "ar": "حوّل rwxr-xr-- إلى النظام الثماني. ثم طبّق chmod u+x,g-r,o=r على ملف صلاحياته 754 واكتب الصلاحيات الجديدة بالثماني."
+     },
+     "steps": [
+      {
+       "en": "Owner rwx = 4+2+1 = 7. Group r-x = 4+0+1 = 5. Others r-- = 4+0+0 = 4. So 754.",
+       "ar": "المالك rwx يساوي 4+2+1=7. والمجموعة r-x تساوي 4+0+1=5. والآخرون r-- تساوي 4. فالنتيجة 754."
+      },
+      {
+       "en": "Start: owner rwx, group r-x, others r--. u+x: owner already has x, so it stays rwx (7).",
+       "ar": "البداية: المالك rwx والمجموعة r-x والآخرون r--. الأمر u+x: للمالك x أصلاً فيبقى rwx أي 7."
+      },
+      {
+       "en": "g-r removes read from the group: r-x becomes --x = 1.",
+       "ar": "الأمر g-r يزيل القراءة من المجموعة: r-x تصير --x أي 1."
+      },
+      {
+       "en": "o=r sets others to exactly r-- = 4. The new mode is 7, 1, 4.",
+       "ar": "الأمر o=r يضبط الآخرين على r-- بالضبط أي 4. فتكون الصلاحيات 7 و1 و4."
+      }
+     ],
+     "ans": {
+      "en": "First answer 754. After the chmod the mode is 714 (rwx--xr--).",
+      "ar": "الجواب الأول 754. وبعد chmod تصير 714 أي rwx--xr--."
+     }
+    },
+    {
+     "q": {
+      "en": "With umask 027, what are the permissions of a new file and a new directory? Then with umask 025, what is a new file, and why is it not 641?",
+      "ar": "مع umask 027 ما صلاحيات ملف جديد ومجلد جديد؟ ثم مع umask 025 ما صلاحيات الملف الجديد ولماذا ليست 641؟"
+     },
+     "steps": [
+      {
+       "en": "Umask 027 means: owner removes nothing (0), group removes w (2), others remove rwx (7).",
+       "ar": "القناع 027 يعني: المالك لا يزيل شيئاً (0) والمجموعة تزيل w (2) والآخرون يزيلون rwx (7)."
+      },
+      {
+       "en": "File base 666: 6, 6 minus w = 4, 6 minus rwx = 0. So 640. Directory base 777: 7, 5, 0. So 750.",
+       "ar": "أساس الملف 666: المالك 6 والمجموعة 6 ناقص w أي 4 والآخرون 6 ناقص rwx أي 0. فالنتيجة 640. وأساس المجلد 777: 7 و5 و0 أي 750."
+      },
+      {
+       "en": "Umask 025: group removes w, others remove r and x. File 666: group 6-2 = 4; others have only rw, remove r (x is not there): rw becomes w = 2. So 642.",
+       "ar": "القناع 025: المجموعة تزيل w والآخرون يزيلون r وx. الملف 666: المجموعة 6-2=4؛ والآخرون عندهم rw فقط فتُزال r (ولا x ليُزال) فتبقى w أي 2. فالنتيجة 642."
+      },
+      {
+       "en": "Subtracting 6-5 gives 1 (x), which would wrongly give others a right the mask was meant to take away. Bit thinking gives 2.",
+       "ar": "لو طرحنا 6-5 لحصلنا على 1 (x) وهذا يمنح الآخرين حقاً أراد القناع سحبه. وتفكير البتات يعطي 2."
+      }
+     ],
+     "ans": {
+      "en": "Umask 027: file 640, directory 750. Umask 025: file 642 (not 641).",
+      "ar": "مع 027: الملف 640 والمجلد 750. ومع 025: الملف 642 وليس 641."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "chmod 777 fixes any permission error, so I use it everywhere.",
+      "ar": "chmod 777 يحلّ أي خطأ صلاحيات فأستعمله في كل مكان."
+     },
+     "cause": {
+      "en": "The student wants the error to disappear and does not think of who else gains access.",
+      "ar": "يريد الطالب أن يختفي الخطأ ولا يفكر فيمن يكسب وصولاً."
+     },
+     "right": {
+      "en": "Find the real cause (owner, group, or the directory x bit) and grant the minimum. 777 lets everyone change the file.",
+      "ar": "ابحث عن السبب الحقيقي (المالك أو المجموعة أو بت x للمجلد) وامنح الحد الأدنى. إن 777 تسمح للجميع بتغيير الملف."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Umask 022 gives a file 755.",
+      "ar": "القناع 022 يعطي الملف 755."
+     },
+     "cause": {
+      "en": "The student starts from 777 for files.",
+      "ar": "يبدأ الطالب من 777 للملفات."
+     },
+     "right": {
+      "en": "Files start at 666, so umask 022 gives 644. Directories start at 777 and give 755.",
+      "ar": "الملفات تبدأ من 666 فيعطي 022 الناتج 644. والمجلدات تبدأ من 777 فتعطي 755."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I cannot delete a file, but I own it and it has rw for me.",
+      "ar": "لا أستطيع حذف ملف رغم أني مالكه وله rw لي."
+     },
+     "cause": {
+      "en": "Deleting a name is controlled by the directory, not by the file.",
+      "ar": "حذف الاسم يتحكم به المجلد لا الملف."
+     },
+     "right": {
+      "en": "You need w and x on the directory that holds the file. Check the directory permissions (and the sticky bit).",
+      "ar": "تحتاج w وx على المجلد الذي يحتوي الملف. افحص صلاحيات المجلد (وبت sticky)."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Users, groups and privilege",
+    "ar": "المستخدمون والمجموعات والامتياز"
+   },
+   "idea": [
+    {
+     "en": "Imagine a company building. Each employee has a personal badge with a number, and some employees belong to departments. The badge number is what the door readers check, not the name printed on it. A department badge opens the doors that everyone in that department needs. The security office keeps a list of badges, and one special master key (the root account) opens everything.",
+     "ar": "تخيّل مبنى شركة. لكل موظف بطاقة شخصية لها رقم، وبعض الموظفين ينتمون إلى أقسام. والقارئ على الباب يفحص رقم البطاقة لا الاسم المطبوع عليها. وبطاقة القسم تفتح الأبواب التي يحتاجها كل من في القسم. ومكتب الأمن يحتفظ بقائمة البطاقات، ويوجد مفتاح رئيسي واحد (الحساب الجذر root) يفتح كل شيء."
+    },
+    {
+     "en": "In Linux the badge number is the UID (user ID) and the department number is the GID (group ID). The system checks numbers, and names are only labels. The picture stops being exact because a person can belong to one main group and several extra groups at the same time, and a program also runs with the identity of the user who started it.",
+     "ar": "في لينكس رقم البطاقة هو UID (معرّف المستخدم) ورقم القسم هو GID (معرّف المجموعة). والنظام يفحص الأرقام والأسماء مجرد تسميات. والتشبيه يتوقف عن الدقة لأن الشخص يمكن أن ينتمي إلى مجموعة رئيسية واحدة ومجموعات إضافية في وقت واحد، والبرنامج يعمل بهوية المستخدم الذي شغّله."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Account files: /etc/passwd has one line per account with seven fields separated by colons: name:x:UID:GID:comment:home:shell. The x means the password hash is kept elsewhere, in /etc/shadow, which only root can read. /etc/group has name:x:GID:member list. UID 0 is root. Low UIDs are for system accounts and regular users usually start from a higher number (commonly 1000, but check your system). A shell such as /usr/sbin/nologin stops interactive login for a service account. Commands: useradd -m name (create with a home), passwd name (set the password), usermod (change), userdel (remove), groupadd, id name (show UID, GID and groups).",
+     "ar": "ملفات الحسابات: الملف /etc/passwd فيه سطر لكل حساب بسبعة حقول تفصلها نقطتان رأسيتان: الاسم:x:UID:GID:تعليق:المجلد الشخصي:الصدفة. والحرف x يعني أن بصمة كلمة المرور محفوظة في مكان آخر هو /etc/shadow الذي لا يقرؤه إلا الجذر. والملف /etc/group فيه الاسم:x:GID:قائمة الأعضاء. والرقم UID صفر هو الجذر. الأرقام المنخفضة لحسابات النظام، والمستخدمون العاديون يبدؤون عادة من رقم أعلى (غالباً 1000 لكن تحقق من نظامك). وصدفة مثل /usr/sbin/nologin تمنع الدخول التفاعلي لحساب خدمة. الأوامر: useradd -m name (إنشاء مع مجلد شخصي) وpasswd name (ضبط كلمة المرور) وusermod (تعديل) وuserdel (حذف) وgroupadd وid name (يعرض UID وGID والمجموعات)."
+    },
+    {
+     "en": "Privilege: do not work as root. Use sudo (run one command with administrator rights, logged and limited by the file /etc/sudoers, which you edit only with visudo because it checks the syntax). Add a user to an extra group with usermod -aG group user; the -a is essential, because without it the user is removed from every other extra group. Shared folder recipe: groupadd project, usermod -aG project sara, chgrp project /srv/project, chmod 2770 /srv/project. The 2 (setgid) makes new files belong to the group, and 770 keeps others out. Good practice: one account per person, strong passwords or keys, lock or remove accounts of people who left (usermod -L name locks), and review who has sudo regularly.",
+     "ar": "الامتياز: لا تعمل بحساب الجذر. استعمل sudo (تشغيل أمر واحد بصلاحية المدير، مع تسجيله وتقييده بالملف /etc/sudoers الذي لا يُحرَّر إلا بـ visudo لأنه يفحص الصياغة). وأضف مستخدماً إلى مجموعة إضافية بـ usermod -aG group user؛ والحرف a ضروري لأنه بدونه يُزال المستخدم من كل المجموعات الإضافية الأخرى. وصفة المجلد المشترك: groupadd project ثم usermod -aG project sara ثم chgrp project /srv/project ثم chmod 2770 /srv/project. الرقم 2 (setgid) يجعل الملفات الجديدة تتبع المجموعة، والرقم 770 يمنع الآخرين. وأفضل الممارسات: حساب لكل شخص، وكلمات مرور قوية أو مفاتيح، وقفل حسابات من غادروا أو حذفها (usermod -L name يقفل)، ومراجعة من يملك sudo بانتظام."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now read an account line, create users and groups, and give a team a safe shared folder without using the root account.",
+     "ar": "تستطيع الآن قراءة سطر حساب، وإنشاء مستخدمين ومجموعات، وإعطاء فريق مجلداً مشتركاً آمناً دون استعمال حساب الجذر."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Read this line and name each field: ahmad:x:1001:1001:Ahmad Ali:/home/ahmad:/bin/bash. Can ahmad log in interactively?",
+      "ar": "اقرأ هذا السطر وسمِّ كل حقل: ahmad:x:1001:1001:Ahmad Ali:/home/ahmad:/bin/bash. هل يستطيع ahmad الدخول التفاعلي؟"
+     },
+     "steps": [
+      {
+       "en": "Split at the colons into seven fields.",
+       "ar": "قسّم عند النقطتين الرأسيتين إلى سبعة حقول."
+      },
+      {
+       "en": "1 name = ahmad; 2 x = password hash is in /etc/shadow; 3 UID = 1001; 4 GID = 1001.",
+       "ar": "الأول الاسم ahmad؛ الثاني x أي أن بصمة كلمة المرور في /etc/shadow؛ الثالث UID هو 1001؛ الرابع GID هو 1001."
+      },
+      {
+       "en": "5 comment = Ahmad Ali; 6 home = /home/ahmad; 7 shell = /bin/bash.",
+       "ar": "الخامس التعليق Ahmad Ali؛ السادس المجلد الشخصي /home/ahmad؛ السابع الصدفة /bin/bash."
+      },
+      {
+       "en": "The shell is a real shell, so interactive login is possible (if a password or key exists). A nologin shell would block it.",
+       "ar": "الصدفة صدفة حقيقية فالدخول التفاعلي ممكن (إن وُجدت كلمة مرور أو مفتاح). ولو كانت nologin لمنعته."
+      }
+     ],
+     "ans": {
+      "en": "Seven fields as listed; yes, login is possible.",
+      "ar": "سبعة حقول كما ذُكر؛ نعم الدخول ممكن."
+     }
+    },
+    {
+     "q": {
+      "en": "Give users sara and omar a shared folder /srv/project that only they can use, and where new files belong to their group. Write the commands in order.",
+      "ar": "أعطِ المستخدمَين sara وomar مجلداً مشتركاً /srv/project لا يستعمله غيرهما وتتبع الملفات الجديدة فيه مجموعتهما. اكتب الأوامر بالترتيب.\ngroupadd project\nusermod -aG project sara\nusermod -aG project omar\nchgrp project /srv/project\nchmod 2770 /srv/project"
+     },
+     "steps": [
+      {
+       "en": "Create the group: groupadd project.",
+       "ar": "أنشئ المجموعة: groupadd project."
+      },
+      {
+       "en": "Add both users with -aG so their other groups are kept.",
+       "ar": "أضف المستخدمين بـ -aG ليحتفظا بمجموعاتهما الأخرى."
+      },
+      {
+       "en": "chgrp project /srv/project makes the folder belong to the group.",
+       "ar": "الأمر chgrp project /srv/project يجعل المجلد تابعاً للمجموعة."
+      },
+      {
+       "en": "chmod 2770: 2 is setgid (new files inherit the group), 7 owner rwx, 7 group rwx, 0 others nothing.",
+       "ar": "الأمر chmod 2770: الرقم 2 هو setgid (الملفات الجديدة ترث المجموعة) والمالك 7 rwx والمجموعة 7 rwx والآخرون 0 لا شيء."
+      }
+     ],
+     "ans": {
+      "en": "The five commands above; others get 0 and new files inherit group project.",
+      "ar": "الأوامر الخمسة أعلاه؛ الآخرون صفر والملفات الجديدة ترث المجموعة project."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "usermod -G project sara and now sara lost her other groups.",
+      "ar": "نفّذت usermod -G project sara فضاعت مجموعات سارة الأخرى."
+     },
+     "cause": {
+      "en": "Without -a the option replaces the whole list of extra groups.",
+      "ar": "بدون -a يستبدل الخيار قائمة المجموعات الإضافية كلها."
+     },
+     "right": {
+      "en": "Always write usermod -aG group user to append.",
+      "ar": "اكتب دائماً usermod -aG group user للإضافة."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I log in as root all day because it is easier.",
+      "ar": "أدخل بحساب الجذر طوال اليوم لأنه أسهل."
+     },
+     "cause": {
+      "en": "The student values convenience over safety.",
+      "ar": "يقدّم الطالب الراحة على الأمان."
+     },
+     "right": {
+      "en": "Use a normal account and sudo for single commands. Mistakes as root can destroy the system, and sudo leaves a log.",
+      "ar": "استعمل حساباً عادياً وsudo للأوامر المنفردة. أخطاء الجذر قد تدمر النظام، وsudo يترك سجلاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "The user name is what Linux checks for permission.",
+      "ar": "اسم المستخدم هو ما يفحصه لينكس للصلاحية."
+     },
+     "cause": {
+      "en": "The student sees only the name in ls -l.",
+      "ar": "يرى الطالب الاسم فقط في ls -l."
+     },
+     "right": {
+      "en": "The kernel stores and checks UID and GID numbers. The names are looked up from /etc/passwd and /etc/group only for display.",
+      "ar": "تخزّن النواة أرقام UID وGID وتفحصها. والأسماء تُبحث من /etc/passwd و/etc/group للعرض فقط."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Processes, jobs and signals",
+    "ar": "العمليات والمهام والإشارات"
+   },
+   "idea": [
+    {
+     "en": "A program on disk is a recipe in a cookbook. A process is a cook actually cooking that recipe right now, with a name tag number, a kitchen counter (memory) and a boss who started them (the parent). The head cook (the kernel) decides who gets the stove and for how long. You can ask a cook politely to finish and leave, or you can force them out of the kitchen.",
+     "ar": "البرنامج على القرص وصفة في كتاب طبخ. والعملية (Process) طبّاخ يطبخ تلك الوصفة الآن، له رقم على بطاقته ومنضدة مطبخ (الذاكرة) ورئيس هو من شغّله (الأب Parent). والطبّاخ الأكبر (النواة) يقرر من يأخذ الموقد ولكم من الوقت. وتستطيع أن تطلب من طبّاخ بأدب أن ينتهي ويخرج، أو تُخرجه من المطبخ بالقوة."
+    },
+    {
+     "en": "Each process has a PID (process ID) and a PPID (parent's ID). New processes are created when a parent forks a copy of itself and then the copy runs a new program. The picture stops being exact for one thing: a cook can be asked something (a signal) at any moment and can decide how to answer, except for the one signal that cannot be refused.",
+     "ar": "لكل عملية PID (رقم العملية) وPPID (رقم أبيها). وتُنشأ العمليات الجديدة حين يصنع الأب نسخة من نفسه (fork) ثم تشغّل النسخة برنامجاً جديداً. والتشبيه لا يصحّ في أمر واحد: يمكن توجيه سؤال إلى الطبّاخ (إشارة) في أي لحظة وله أن يقرر كيف يجيب، إلا الإشارة الوحيدة التي لا يمكن رفضها."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Viewing: ps aux lists all processes; top shows them live; pstree shows parents and children. Important states in the STAT column: R running, S sleeping (waiting), D uninterruptible wait (usually disk), T stopped, Z zombie (finished, but the parent has not yet collected its exit status). A zombie uses no CPU; the cure is to fix or restart the parent. Jobs: command & runs in the background; jobs lists them; fg and bg bring a job to the foreground or let it run in the background; nohup keeps a command running after you log out.",
+     "ar": "العرض: الأمر ps aux يسرد كل العمليات؛ وtop يعرضها حيّة؛ وpstree يعرض الآباء والأبناء. الحالات المهمة في عمود STAT: R تعمل، وS نائمة (تنتظر)، وD انتظار لا يُقاطع (غالباً القرص)، وT متوقفة، وZ زومبي (انتهت لكن أباها لم يجمع حالة خروجها بعد). والزومبي لا يستهلك معالجاً، وعلاجه إصلاح الأب أو إعادة تشغيله. المهام (Jobs): الأمر command & يشغّله في الخلفية؛ وjobs يسردها؛ وfg وbg ينقلان مهمة إلى الواجهة أو يتركانها في الخلفية؛ وnohup يبقي الأمر يعمل بعد خروجك."
+    },
+    {
+     "en": "Signals are short messages to a process: kill -l lists them. SIGHUP (1) hangup, often meaning reload settings; SIGINT (2) is Ctrl+C; SIGTERM (15) is the polite request to end and is what kill sends by default; SIGKILL (9) ends the process at once and cannot be caught or ignored, so it gives no chance to clean up; SIGSTOP (19) pauses and SIGCONT (18) resumes. Good order: try kill PID (TERM), wait, then kill -9 PID only if needed. A process killed by signal N leaves exit status 128+N, so TERM gives 143 and KILL gives 137. Priority: nice values run from -20 (most CPU) to 19 (least); a higher number means nicer to others. Start with nice -n 10 command; change a running one with renice.",
+     "ar": "الإشارات رسائل قصيرة إلى العملية: الأمر kill -l يسردها. SIGHUP (رقم 1) تعني الإغلاق وكثيراً ما تعني إعادة قراءة الإعدادات؛ وSIGINT (2) هي Ctrl+C؛ وSIGTERM (15) طلب مهذب بالإنهاء وهي ما يرسله kill افتراضياً؛ وSIGKILL (9) تنهي العملية فوراً ولا يمكن اعتراضها أو تجاهلها فلا تُتاح لها فرصة للتنظيف؛ وSIGSTOP (19) توقف مؤقتاً وSIGCONT (18) تستأنف. والترتيب الجيد: جرّب kill PID (TERM) وانتظر ثم kill -9 PID عند الحاجة فقط. والعملية التي تُقتل بالإشارة N تترك حالة خروج 128+N، فتكون TERM هي 143 وKILL هي 137. الأولوية: قيم nice من -20 (أكثر معالج) إلى 19 (أقل)؛ والرقم الأكبر يعني ألطف مع الآخرين. ابدأ بـ nice -n 10 command وغيّر عملية جارية بـ renice."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now find a misbehaving process, stop it in the right order, and read what its exit status says.",
+     "ar": "تستطيع الآن إيجاد عملية سيئة السلوك وإيقافها بالترتيب الصحيح وقراءة ما تقوله حالة خروجها."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A script with PID 4321 hangs. List the steps you take to stop it safely and say what exit status the shell reports if it dies from each of the two signals.",
+      "ar": "سكربت رقمه 4321 معلّق. اذكر الخطوات لإيقافه بأمان وما حالة الخروج التي تُبلَّغ إن ماتت العملية بكل من الإشارتين.\nps -o pid,stat,cmd -p 4321\nkill 4321\nkill -9 4321"
+     },
+     "steps": [
+      {
+       "en": "Look at it first: ps -o pid,stat,cmd -p 4321 confirms the PID and shows its state.",
+       "ar": "انظر إليها أولاً: ps -o pid,stat,cmd -p 4321 يؤكد الرقم ويعرض الحالة."
+      },
+      {
+       "en": "Send the polite request: kill 4321 sends SIGTERM (15). Wait a few seconds and check again.",
+       "ar": "أرسل الطلب المهذب: kill 4321 يرسل SIGTERM (15). انتظر ثوانٍ ثم افحص من جديد."
+      },
+      {
+       "en": "If it is still there, kill -9 4321 sends SIGKILL (9). It cannot be refused but allows no clean-up.",
+       "ar": "إن بقيت فـ kill -9 4321 يرسل SIGKILL (9). لا يمكن رفضها لكنها لا تتيح تنظيفاً."
+      },
+      {
+       "en": "Exit status = 128 + signal: TERM gives 128+15 = 143; KILL gives 128+9 = 137.",
+       "ar": "حالة الخروج تساوي 128 + رقم الإشارة: TERM تعطي 128+15=143 وKILL تعطي 128+9=137."
+      }
+     ],
+     "ans": {
+      "en": "TERM first, KILL last; statuses 143 and 137.",
+      "ar": "TERM أولاً وKILL أخيراً؛ والحالتان 143 و137."
+     }
+    },
+    {
+     "q": {
+      "en": "Two jobs run at the same time: one with nice 10 and one with nice -5. Which gets more CPU and what command would start the first one?",
+      "ar": "مهمتان تعملان معاً: الأولى nice قيمتها 10 والثانية -5. أيهما يأخذ معالجاً أكثر وما الأمر الذي يشغّل الأولى؟"
+     },
+     "steps": [
+      {
+       "en": "Nice measures kindness: a larger number is kinder to others, so it gets less CPU.",
+       "ar": "قيمة nice تقيس اللطف: الرقم الأكبر ألطف مع الآخرين فيحصل على معالج أقل."
+      },
+      {
+       "en": "Compare 10 and -5: -5 is lower, so that job is less nice and gets more CPU.",
+       "ar": "قارن 10 و-5: الرقم -5 أصغر فهذه المهمة أقل لطفاً وتحصل على معالج أكثر."
+      },
+      {
+       "en": "Start the first with nice -n 10 and the command name.",
+       "ar": "شغّل الأولى بـ nice -n 10 متبوعاً باسم الأمر."
+      },
+      {
+       "en": "Giving a negative nice needs root rights, because it takes CPU from others.",
+       "ar": "إعطاء قيمة سالبة يحتاج صلاحية الجذر لأنه يأخذ معالجاً من الآخرين."
+      }
+     ],
+     "ans": {
+      "en": "The nice -5 job gets more CPU; start the other with nice -n 10 command.",
+      "ar": "المهمة ذات -5 تأخذ معالجاً أكثر؛ وتشغَّل الأخرى بـ nice -n 10 command."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "kill -9 is the right first move, because it always works.",
+      "ar": "kill -9 هو الخطوة الأولى الصحيحة لأنه ينجح دائماً."
+     },
+     "cause": {
+      "en": "The student wants a quick result.",
+      "ar": "يريد الطالب نتيجة سريعة."
+     },
+     "right": {
+      "en": "Try TERM first so the program can save data and remove lock files. Use KILL last.",
+      "ar": "جرّب TERM أولاً ليحفظ البرنامج بياناته ويزيل ملفات القفل. واستعمل KILL أخيراً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A zombie process is eating my CPU.",
+      "ar": "عملية زومبي تأكل المعالج."
+     },
+     "cause": {
+      "en": "The name sounds dangerous.",
+      "ar": "الاسم يوحي بالخطر."
+     },
+     "right": {
+      "en": "A zombie is only a leftover entry for a finished process. It uses no CPU. Fix the parent that did not collect it.",
+      "ar": "الزومبي مجرد بقايا مدخل لعملية انتهت ولا يستهلك معالجاً. أصلح الأب الذي لم يجمعه."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A process with nice 19 is the most important.",
+      "ar": "العملية ذات nice 19 هي الأهم."
+     },
+     "cause": {
+      "en": "The student reads a bigger number as higher priority.",
+      "ar": "يقرأ الطالب الرقم الكبير أولوية أعلى."
+     },
+     "right": {
+      "en": "It is the opposite: -20 is the highest priority and 19 the lowest.",
+      "ar": "العكس هو الصحيح: -20 أعلى أولوية و19 أدناها."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Packages, patching and services",
+    "ar": "الحزم والترقيعات والخدمات"
+   },
+   "idea": [
+    {
+     "en": "Software on a server is like tools in a shared workshop. A tool store (a repository) keeps each tool in a sealed box with a label that says which other tools it needs. A storekeeper (the package manager) fetches the tool, checks the seal, brings the needed tools too, and writes everything in a ledger. Later the storekeeper can tell you what is installed and replace old tools by newer boxes.",
+     "ar": "البرمجيات على الخادم مثل أدوات ورشة مشتركة. مخزن الأدوات (المستودع Repository) يحفظ كل أداة في صندوق مختوم عليه بطاقة تقول ما الأدوات الأخرى التي تحتاجها. وأمين المخزن (مدير الحزم Package manager) يجلب الأداة ويفحص الختم ويجلب الأدوات المطلوبة معها ويسجل كل شيء في دفتر. ولاحقاً يخبرك بما هو مثبّت ويستبدل الأدوات القديمة بصناديق أحدث."
+    },
+    {
+     "en": "A package is that sealed box: files plus information about version and dependencies (the other packages it needs). Services are tools that must keep running all day, such as a web server. A service manager is the foreman who starts them in order at boot, restarts one if it falls, and tells you its state. The picture stops being exact in one place: updating a tool that is in use may need the service restarted before the new version really runs.",
+     "ar": "الحزمة (Package) هي ذلك الصندوق المختوم: ملفات مع معلومات الإصدار والاعتماديات (الحزم الأخرى المطلوبة). والخدمات (Services) أدوات يجب أن تبقى تعمل طوال اليوم مثل خادم الويب. ومدير الخدمات هو المشرف الذي يشغّلها بالترتيب عند الإقلاع ويعيد تشغيل ما يسقط ويخبرك بحالته. والتشبيه يتوقف في موضع: تحديث أداة قيد الاستعمال قد يحتاج إلى إعادة تشغيل الخدمة قبل أن يعمل الإصدار الجديد فعلاً."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Two families. Debian and Ubuntu use .deb packages with apt (apt update refreshes the list of available versions; apt install name; apt upgrade; apt remove name) and dpkg -l to list installed packages. Red Hat, Fedora and similar systems use .rpm packages with dnf (dnf install name, dnf update, dnf remove name) and rpm -qa to list. Package managers verify cryptographic signatures of packages and the repository; do not turn this check off. Resolving dependencies means installing what the package needs automatically. Use only trusted repositories. A patch is an update that fixes a bug or a security weakness.",
+     "ar": "عائلتان. دِبيان وأوبونتو تستعملان حزم .deb مع apt (الأمر apt update يحدّث قائمة الإصدارات المتاحة؛ وapt install name وapt upgrade وapt remove name) والأمر dpkg -l لسرد المثبّت. ورِد هات وفيدورا وما شابههما تستعمل حزم .rpm مع dnf (dnf install name وdnf update وdnf remove name) والأمر rpm -qa للسرد. ومديرو الحزم يتحققون من التواقيع التشفيرية للحزم والمستودع؛ فلا تعطّل هذا الفحص. وحلّ الاعتماديات يعني تثبيت ما تحتاجه الحزمة تلقائياً. واستعمل مستودعات موثوقة فقط. والترقيعة (Patch) تحديث يصلح خللاً أو ثغرة أمنية."
+    },
+    {
+     "en": "Services with systemd (the init system of most current distributions): systemctl status name shows state and recent log lines; systemctl start, stop, restart, reload run the action now; systemctl enable name makes it start at boot, disable removes that; is-active and is-enabled answer in one word. A unit file (name.service) describes what to run, after what, and how to restart. A target is a group of units that stands for a state, such as multi-user.target (text multi-user system) or graphical.target. Logs of a service: journalctl -u name. Note that start and enable are different: start is now, enable is at the next boot. Older systems used SysV init scripts; the idea of start, stop and status is the same.",
+     "ar": "الخدمات مع systemd (نظام التهيئة في معظم التوزيعات الحالية): الأمر systemctl status name يعرض الحالة وآخر أسطر السجل؛ وstart وstop وrestart وreload تنفّذ الإجراء الآن؛ وsystemctl enable name يجعلها تبدأ عند الإقلاع وdisable يزيل ذلك؛ وis-active وis-enabled يجيبان بكلمة واحدة. وملف الوحدة (name.service) يصف ما يُشغَّل وبعد ماذا وكيف يُعاد تشغيله. والهدف (Target) مجموعة وحدات تمثل حالة مثل multi-user.target (نظام نصي متعدد المستخدمين) أو graphical.target. وسجلات الخدمة: journalctl -u name. لاحظ الفرق بين start وenable: الأول الآن والثاني عند الإقلاع القادم. وكانت الأنظمة الأقدم تستعمل سكربتات SysV init، والفكرة واحدة: بدء وإيقاف وحالة."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now install, update and remove software safely, and control a service now and at boot.",
+     "ar": "تستطيع الآن تثبيت البرمجيات وتحديثها وإزالتها بأمان، والتحكم في خدمة الآن وعند الإقلاع."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "On an Ubuntu server you must install the web server package named nginx, start it now, and make sure it starts after every reboot. Write the commands.",
+      "ar": "على خادم أوبونتو يجب تثبيت حزمة خادم الويب nginx وتشغيله الآن والتأكد من أنه يبدأ بعد كل إعادة إقلاع. اكتب الأوامر.\napt update\napt install nginx\nsystemctl start nginx\nsystemctl enable nginx\nsystemctl status nginx"
+     },
+     "steps": [
+      {
+       "en": "apt update refreshes the list of versions so you install the current one.",
+       "ar": "الأمر apt update يحدّث قائمة الإصدارات لتثبّت الحالي."
+      },
+      {
+       "en": "apt install nginx downloads, checks signatures, and installs nginx with its dependencies.",
+       "ar": "الأمر apt install nginx ينزّل ويتحقق من التواقيع ويثبّت nginx مع اعتمادياته."
+      },
+      {
+       "en": "systemctl start nginx runs it now. systemctl enable nginx adds it to the boot sequence.",
+       "ar": "الأمر systemctl start nginx يشغّله الآن. والأمر systemctl enable nginx يضيفه إلى تسلسل الإقلاع."
+      },
+      {
+       "en": "systemctl status nginx confirms it is active and shows recent log lines.",
+       "ar": "الأمر systemctl status nginx يؤكد أنه نشط ويعرض آخر أسطر السجل."
+      }
+     ],
+     "ans": {
+      "en": "The five commands above: install, start, enable, then check.",
+      "ar": "الأوامر الخمسة أعلاه: تثبيت ثم تشغيل ثم تفعيل ثم فحص."
+     }
+    },
+    {
+     "q": {
+      "en": "A service shows enabled but inactive after you edited its configuration file. What do you do, and what is the difference from the case enabled with a running old setting?",
+      "ar": "خدمة تظهر enabled لكنها inactive بعد تعديلك ملف إعدادها. ماذا تفعل وما الفرق عن حالة enabled وهي تعمل بإعداد قديم؟\nsystemctl status name\njournalctl -u name\nsystemctl restart name"
+     },
+     "steps": [
+      {
+       "en": "Read the reason first: systemctl status name and journalctl -u name show the error line, often a syntax mistake in your edit.",
+       "ar": "اقرأ السبب أولاً: systemctl status name وjournalctl -u name يعرضان سطر الخطأ، وغالباً خطأ صياغة في تعديلك."
+      },
+      {
+       "en": "Fix the file, then systemctl restart name to start it again.",
+       "ar": "أصلح الملف ثم systemctl restart name لتشغيلها من جديد."
+      },
+      {
+       "en": "Enabled only says it will start at boot. It says nothing about running now.",
+       "ar": "الحالة enabled تقول فقط إنها ستبدأ عند الإقلاع ولا تقول شيئاً عن تشغيلها الآن."
+      },
+      {
+       "en": "If it was running with the old setting, a reload or restart is needed to apply the new one.",
+       "ar": "وإن كانت تعمل بالإعداد القديم فيلزم reload أو restart ليطبَّق الجديد."
+      }
+     ],
+     "ans": {
+      "en": "Read the log, fix, restart; enabled does not mean running.",
+      "ar": "اقرأ السجل وأصلح وأعد التشغيل؛ فـ enabled لا تعني أنها تعمل."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I ran apt upgrade without apt update and got old versions.",
+      "ar": "نفّذت apt upgrade بدون apt update فحصلت على إصدارات قديمة."
+     },
+     "cause": {
+      "en": "The student thinks upgrade fetches the newest list by itself.",
+      "ar": "يظن الطالب أن upgrade يجلب القائمة الأحدث بنفسه."
+     },
+     "right": {
+      "en": "apt update refreshes the list; apt upgrade installs what the list offers. Run update first.",
+      "ar": "الأمر update يحدّث القائمة، والأمر upgrade يثبّت ما تعرضه. نفّذ update أولاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "systemctl enable starts the service now.",
+      "ar": "الأمر systemctl enable يشغّل الخدمة الآن."
+     },
+     "cause": {
+      "en": "Both words feel like turning something on.",
+      "ar": "الكلمتان تبدوان تشغيلاً."
+     },
+     "right": {
+      "en": "enable is for boot; start is for now. Often you need both.",
+      "ar": "الأمر enable للإقلاع وstart للحظة الحالية. وكثيراً تحتاج الاثنين."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I installed a package from a random website file, which is faster.",
+      "ar": "ثبّتُّ حزمة من ملف على موقع عشوائي لأنه أسرع."
+     },
+     "cause": {
+      "en": "The student ignores trust.",
+      "ar": "يتجاهل الطالب الثقة."
+     },
+     "right": {
+      "en": "Use signed packages from trusted repositories. Unknown files may carry malware and skip dependency tracking.",
+      "ar": "استعمل حزماً موقّعة من مستودعات موثوقة. الملفات المجهولة قد تحمل برمجيات خبيثة وتتخطى تتبع الاعتماديات."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Disks, partitions, file systems and LVM",
+    "ar": "الأقراص والأقسام وأنظمة الملفات وLVM"
+   },
+   "idea": [
+    {
+     "en": "Think of a new empty warehouse. First you build walls to divide it into rooms (partitions). Then in each room you paint shelf lines and write an index book (the file system) so you can find every box. Finally the room is joined to the main building by a door at a chosen corridor (mounting). Volume management is a smarter warehouse: instead of fixed walls, you have a big pool of floor tiles, and you can hand out or take back tiles to any room while the warehouse is working.",
+     "ar": "فكّر في مستودع جديد فارغ. أولاً تبني جدراناً تقسمه إلى غرف (أقسام Partitions). ثم في كل غرفة ترسم خطوط الرفوف وتكتب دفتر فهرس (نظام الملفات File system) لتجد كل صندوق. وأخيراً تُوصل الغرفة بالمبنى الرئيسي بباب في ممر تختاره (الوصل Mounting). وإدارة الأحجام مستودع أذكى: بدل الجدران الثابتة عندك مجمّع كبير من بلاط الأرض، وتستطيع أن تمنح أي غرفة بلاطاً أو تسترده أثناء عمل المستودع."
+    },
+    {
+     "en": "Real disks appear as device files: /dev/sda is the first SATA or SCSI disk, /dev/sda1 its first partition, and NVMe disks look like /dev/nvme0n1. Logical Volume Manager (LVM) is the smart warehouse. The picture stops being exact in one place: shrinking a volume is risky and needs the file system shrunk first, while growing is the easy and common case. Also, a partition table and a file system are two separate steps; a partition with no file system holds nothing usable.",
+     "ar": "تظهر الأقراص الحقيقية كملفات أجهزة: /dev/sda أول قرص SATA أو SCSI، و/dev/sda1 أول قسم فيه، وأقراص NVMe تظهر مثل /dev/nvme0n1. ومدير الأحجام المنطقية (LVM) هو المستودع الذكي. والتشبيه يتوقف عن الدقة في نقطة: تصغير الحجم خطر ويتطلب تصغير نظام الملفات أولاً، أما التكبير فهو الحالة السهلة الشائعة. كذلك جدول الأقسام ونظام الملفات خطوتان منفصلتان؛ وقسم بلا نظام ملفات لا يحمل شيئاً صالحاً للاستعمال."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Workflow for a new disk: (1) see it with lsblk or fdisk -l; (2) create a partition table and partitions with fdisk or parted; (3) make a file system with mkfs.ext4 /dev/sdb1 (or mkfs.xfs); (4) mount it: mkdir /srv/data then mount /dev/sdb1 /srv/data; (5) make it permanent with a line in /etc/fstab. The fstab line has six fields: device, mount point, type, options, dump, pass, for example the text /dev/sdb1 /srv/data ext4 defaults 0 2. Using the UUID of the device (blkid shows it) is safer than /dev/sdb1 because device names can change. Partition tables: MBR (older; four primary partitions; limited to 2 TiB when sectors are 512 bytes because it stores sector numbers in 32 bits) and GPT (modern; very large disks; many partitions). Common file systems: ext4 and XFS (journaling, so the file system recovers quickly after a crash), Btrfs, and FAT or NTFS for exchange with other systems. Check space with df -h (per file system) and du -sh folder (per folder); df -i shows inodes, and a file system can be full of inodes before it is full of bytes.",
+     "ar": "سير العمل لقرص جديد: (1) شاهده بـ lsblk أو fdisk -l؛ (2) أنشئ جدول أقسام وأقساماً بـ fdisk أو parted؛ (3) أنشئ نظام ملفات بـ mkfs.ext4 /dev/sdb1 (أو mkfs.xfs)؛ (4) صِله: mkdir /srv/data ثم mount /dev/sdb1 /srv/data؛ (5) اجعله دائماً بسطر في /etc/fstab. وفي سطر fstab ستة حقول: الجهاز ونقطة الوصل والنوع والخيارات وdump وpass، مثل النص /dev/sdb1 /srv/data ext4 defaults 0 2. واستعمال UUID للجهاز (يعرضه blkid) أأمن من /dev/sdb1 لأن أسماء الأجهزة قد تتغير. جداول الأقسام: MBR (أقدم؛ أربعة أقسام رئيسية؛ ويُحدّ بـ 2 تيرابايت ثنائي TiB حين تكون القطاعات 512 بايت لأنه يخزّن رقم القطاع في 32 بتاً) وGPT (حديث؛ للأقراص الكبيرة جداً وأقسام كثيرة). أنظمة الملفات الشائعة: ext4 وXFS (تسجيلية Journaling فتتعافى بسرعة بعد التعطل) وBtrfs، وFAT أو NTFS للتبادل مع أنظمة أخرى. افحص المساحة بـ df -h (لكل نظام ملفات) وdu -sh folder (لكل مجلد)؛ والأمر df -i يعرض العقد، وقد يمتلئ نظام الملفات من العقد قبل أن يمتلئ من البايتات."
+    },
+    {
+     "en": "LVM layers, from bottom to top: PV (physical volume, a disk or partition prepared with pvcreate), VG (volume group, a pool made from one or more PVs with vgcreate), LV (logical volume, a slice of the pool with lvcreate, which you format and mount like a partition). The pool is divided into physical extents (PE), by default 4 MiB each. To grow: add a PV to the VG (vgextend) if the pool is short, then lvextend -L +20G -r /dev/vg0/data; the -r also grows the file system. Snapshots are frozen views of an LV at one moment, useful for a consistent backup, but a snapshot is not a backup because it lives on the same disks. RAID (mirroring or parity across disks) protects against a disk failure but not against deletion, so it is not a backup either.",
+     "ar": "طبقات LVM من الأسفل إلى الأعلى: PV (الحجم الفيزيائي: قرص أو قسم يُجهَّز بـ pvcreate) وVG (مجموعة الأحجام: مجمّع يُصنع من PV أو أكثر بـ vgcreate) وLV (الحجم المنطقي: شريحة من المجمّع بـ lvcreate، تنسّقه وتصله كما تفعل مع القسم). ويُقسَّم المجمّع إلى مقاطع فيزيائية (PE) حجم كل منها افتراضياً 4 ميبيبايت MiB. للتكبير: أضف PV إلى VG (vgextend) إذا كان المجمّع قصيراً ثم lvextend -L +20G -r /dev/vg0/data؛ والخيار -r يكبّر نظام الملفات أيضاً. واللقطات (Snapshots) صورة مجمّدة للحجم في لحظة، مفيدة لنسخ احتياطي متسق، لكنها ليست نسخاً احتياطياً لأنها على الأقراص نفسها. وRAID (النسخ المتطابق أو التكافؤ عبر الأقراص) يحمي من تعطل قرص لا من الحذف، فليس نسخاً احتياطياً أيضاً."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now prepare a new disk from partition to fstab line and plan an LVM volume that can grow.",
+     "ar": "تستطيع الآن تجهيز قرص جديد من القسم إلى سطر fstab والتخطيط لحجم LVM قابل للتكبير."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A volume group is made of two physical volumes: 100 GiB and 50 GiB. You create an LV of 120 GiB. How much free space is left in the VG? You then extend the LV by 20 GiB. What is the free space and the LV size, and how many 4 MiB extents does the LV have?",
+      "ar": "مجموعة أحجام مكوّنة من حجمين فيزيائيين: 100 GiB و50 GiB. أنشأت LV بحجم 120 GiB. كم يبقى حراً في VG؟ ثم كبّرت LV بمقدار 20 GiB. كم الحيز الحر وحجم LV، وكم مقطعاً حجمه 4 MiB في LV؟"
+     },
+     "steps": [
+      {
+       "en": "VG size = 100 + 50 = 150 GiB (a little less in real life because of metadata).",
+       "ar": "حجم VG يساوي 100+50=150 GiB (أقل قليلاً عملياً بسبب البيانات الوصفية)."
+      },
+      {
+       "en": "After the 120 GiB LV, free = 150 - 120 = 30 GiB.",
+       "ar": "بعد LV بحجم 120 GiB يبقى 150-120=30 GiB."
+      },
+      {
+       "en": "Extend by 20: LV = 120 + 20 = 140 GiB, free = 30 - 20 = 10 GiB.",
+       "ar": "بعد التكبير 20: صار LV يساوي 120+20=140 GiB والحر 30-20=10 GiB."
+      },
+      {
+       "en": "Extents: 140 GiB = 140 x 1024 MiB = 143360 MiB; divide by 4 MiB = 35840 extents.",
+       "ar": "المقاطع: 140 GiB = 140×1024 = 143360 MiB، وبالقسمة على 4 MiB تساوي 35840 مقطعاً."
+      }
+     ],
+     "ans": {
+      "en": "30 GiB free, then LV 140 GiB with 10 GiB free and 35840 extents.",
+      "ar": "بقي 30 GiB، ثم LV بحجم 140 GiB وحيز حر 10 GiB و35840 مقطعاً."
+     }
+    },
+    {
+     "q": {
+      "en": "A 4 TiB disk is partitioned with MBR (512-byte sectors, 32-bit sector numbers). How much can be used? Give the calculation, and say what to use instead.",
+      "ar": "قرص حجمه 4 TiB قُسّم بـ MBR (قطاعات 512 بايت وأرقام القطاعات 32 بتاً). كم يمكن استعماله؟ اكتب الحساب وما البديل."
+     },
+     "steps": [
+      {
+       "en": "32 bits give 2^32 different sector numbers.",
+       "ar": "32 بتاً تعطي 2^32 رقم قطاع مختلفاً."
+      },
+      {
+       "en": "Each sector is 512 bytes, so the largest addressable size is 2^32 x 512 bytes = 2^32 x 2^9 = 2^41 bytes.",
+       "ar": "كل قطاع 512 بايت فأكبر حجم يمكن عنونته هو 2^32×512 بايت = 2^32×2^9 = 2^41 بايت."
+      },
+      {
+       "en": "2^41 bytes = 2^41 / 2^40 TiB = 2 TiB.",
+       "ar": "2^41 بايت = 2^41 ÷ 2^40 = 2 TiB."
+      },
+      {
+       "en": "So 2 TiB of the 4 TiB disk is usable with MBR and 2 TiB is wasted. GPT removes this limit.",
+       "ar": "فيمكن استعمال 2 TiB من أصل 4 TiB وتضيع الـ2 الأخرى. وGPT يزيل هذا الحد."
+      }
+     ],
+     "ans": {
+      "en": "2 TiB usable with MBR; use GPT.",
+      "ar": "المتاح 2 TiB مع MBR؛ استعمل GPT."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "I created the partition so I can store files on it now.",
+      "ar": "أنشأت القسم فيمكنني حفظ الملفات عليه الآن."
+     },
+     "cause": {
+      "en": "The student skips the file system step.",
+      "ar": "يتخطى الطالب خطوة نظام الملفات."
+     },
+     "right": {
+      "en": "A partition needs mkfs, then mount, then an fstab line for permanence.",
+      "ar": "القسم يحتاج mkfs ثم mount ثم سطراً في fstab ليبقى دائماً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "df -h says 40 percent used, so I cannot get a no-space error.",
+      "ar": "يقول df -h إن الاستعمال 40 بالمئة فلا يمكن أن يظهر خطأ لا مساحة."
+     },
+     "cause": {
+      "en": "Space is measured in bytes only.",
+      "ar": "يقيس الطالب المساحة بالبايتات فقط."
+     },
+     "right": {
+      "en": "Check df -i too. A system with millions of tiny files can run out of inodes first.",
+      "ar": "افحص df -i أيضاً. فنظام فيه ملايين الملفات الصغيرة قد تنفد عقده أولاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "My LVM snapshot or RAID mirror is my backup.",
+      "ar": "لقطة LVM أو مرآة RAID هي نسختي الاحتياطية."
+     },
+     "cause": {
+      "en": "Both look like a second copy.",
+      "ar": "كلاهما يبدو نسخة ثانية."
+     },
+     "right": {
+      "en": "Both sit in the same machine and share the same mistakes: deletion, corruption, fire. A backup must be separate (see the backup topic).",
+      "ar": "كلاهما داخل الجهاز نفسه ويشترك في الأخطاء نفسها: الحذف والتلف والحريق. النسخ الاحتياطي يجب أن يكون منفصلاً (انظر موضوع النسخ الاحتياطي)."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Backup strategies",
+    "ar": "استراتيجيات النسخ الاحتياطي"
+   },
+   "idea": [
+    {
+     "en": "A backup is a spare key kept in another house. If you lose your key in your own house, a spare key inside the same house may be lost with it. A good plan keeps several spare keys in different places, and from time to time you test that the spare really opens the door.",
+     "ar": "النسخة الاحتياطية مفتاح احتياطي محفوظ في بيت آخر. فإن ضاع مفتاحك في بيتك فقد يضيع معه المفتاح الاحتياطي الذي في البيت نفسه. والخطة الجيدة تحتفظ بعدة مفاتيح في أماكن مختلفة، وتجرّب من وقت لآخر أن المفتاح الاحتياطي يفتح الباب فعلاً."
+    },
+    {
+     "en": "A backup is a separate copy of data that can bring it back after deletion, corruption, hardware failure, theft or ransomware (malware that locks files). The picture stops being exact because data keeps changing: a backup is a copy of a past moment, so the question is how old the newest copy is and how long recovery takes.",
+     "ar": "النسخة الاحتياطية نسخة منفصلة من البيانات تستطيع إعادتها بعد الحذف أو التلف أو تعطل العتاد أو السرقة أو برمجيات الفدية (برمجيات خبيثة تقفل الملفات). والتشبيه لا يصحّ تماماً لأن البيانات تتغير باستمرار: النسخة صورة لحظة ماضية، فالسؤال: كم عمر أحدث نسخة، وكم يستغرق الاسترجاع."
+    }
+   ],
+   "rule": [
+    {
+     "en": "The 3-2-1 rule: keep 3 copies of the data (the original plus 2 backups), on 2 different kinds of media, with 1 copy off-site (another building or a cloud service). Defensive addition: keep at least one copy offline or immutable so that ransomware cannot encrypt it, and encrypt backups that leave your control. Types: a full backup copies everything; an incremental copies only what changed since the last backup of any type; a differential copies what changed since the last full backup. Restore needs: full + all incrementals since then, or full + the latest differential. Incrementals are small and fast to make but slow and fragile to restore; differentials grow each day but restore needs only two sets.",
+     "ar": "قاعدة 3-2-1: احتفظ بثلاث نسخ من البيانات (الأصل ونسختان احتياطيتان) على نوعين مختلفين من الوسائط ونسخة واحدة خارج الموقع (مبنى آخر أو خدمة سحابية). وإضافة دفاعية: احتفظ بنسخة واحدة على الأقل غير متصلة أو غير قابلة للتعديل لكي لا تشفّرها برمجيات الفدية، وشفّر النسخ التي تخرج من سيطرتك. الأنواع: النسخة الكاملة (Full) تنسخ كل شيء؛ والتزايدية (Incremental) تنسخ ما تغيّر منذ آخر نسخة من أي نوع؛ والتفاضلية (Differential) تنسخ ما تغيّر منذ آخر نسخة كاملة. والاسترجاع يحتاج: الكاملة مع كل التزايديات بعدها، أو الكاملة مع آخر تفاضلية. التزايدية صغيرة وسريعة الإنشاء لكنها بطيئة وهشّة في الاسترجاع؛ والتفاضلية تكبر كل يوم لكن استرجاعها يحتاج مجموعتين فقط."
+    },
+    {
+     "en": "Two planning numbers: RPO (recovery point objective) is how much data you can afford to lose, measured in time, so it sets how often you back up; RTO (recovery time objective) is how long you can afford to be down, so it sets how fast the restore must be. Also decide retention (how long to keep each copy) and test restores regularly, because an untested backup is only a hope. Tools: tar (archive, for example tar czf backup.tgz /etc to make a compressed archive and tar tzf backup.tgz to list it), rsync (copies only differences, over the network; a trailing slash on the source copies the contents of the folder), and dedicated backup software. Automate with cron or a systemd timer, log the result, and alert on failure. Do not store backup credentials in the same place the backups protect.",
+     "ar": "رقمان للتخطيط: RPO (هدف نقطة الاسترجاع) هو كم من البيانات تتحمل خسارته مقيساً بالزمن، فيحدد كم مرة تنسخ؛ وRTO (هدف زمن الاسترجاع) هو كم تتحمل التوقف، فيحدد سرعة الاسترجاع المطلوبة. وقرّر كذلك الاحتفاظ (Retention: كم تبقي كل نسخة) واختبر الاسترجاع بانتظام فالنسخة غير المختبرة أمنية فقط. الأدوات: tar (أرشفة، مثل tar czf backup.tgz /etc لإنشاء أرشيف مضغوط وtar tzf backup.tgz لسرده) وrsync (ينسخ الفروق فقط عبر الشبكة؛ والشرطة المائلة في آخر المصدر تنسخ محتوى المجلد) وبرمجيات نسخ احتياطي متخصصة. وأتمت بـ cron أو مؤقت systemd وسجّل النتيجة وأرسل تنبيهاً عند الفشل. ولا تخزّن بيانات اعتماد النسخ في المكان نفسه الذي تحميه."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now design a backup plan with the right schedule, copies and test, and calculate storage and restore needs.",
+     "ar": "تستطيع الآن تصميم خطة نسخ احتياطي بجدول ونسخ واختبار مناسب، وحساب التخزين واحتياج الاسترجاع."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A server has 400 GB of data and about 20 GB of new data each day. A full backup is made every Friday night, and the other six nights make either an incremental or a differential backup (assume the 20 GB each day are new and not repeated). Compare weekly storage and the number of backup sets needed to restore on Thursday.",
+      "ar": "خادم فيه 400 GB من البيانات وتتغير نحو 20 GB كل يوم. نسخة كاملة كل جمعة ليلاً، وفي الليالي الست الأخرى نسخة تزايدية أو تفاضلية (افترض أن الـ20 GB كل يوم جديدة وغير مكررة). قارن التخزين الأسبوعي وعدد المجموعات المطلوبة للاسترجاع يوم الخميس."
+     },
+     "steps": [
+      {
+       "en": "Incremental: each of the six nights stores 20 GB. Week = 400 + 6 x 20 = 520 GB.",
+       "ar": "التزايدية: كل ليلة من الست تخزن 20 GB. فالأسبوع 400+6×20=520 GB."
+      },
+      {
+       "en": "Differential: night k stores 20k GB: 20, 40, 60, 80, 100, 120. Sum = 420, so week = 400 + 420 = 820 GB.",
+       "ar": "التفاضلية: الليلة k تخزن 20k GB: 20 و40 و60 و80 و100 و120. المجموع 420 فالأسبوع 400+420=820 GB."
+      },
+      {
+       "en": "Restore on Thursday with incrementals: the full plus six incrementals (Sat, Sun, Mon, Tue, Wed, Thu) = 7 sets.",
+       "ar": "الاسترجاع يوم الخميس مع التزايدية: الكاملة مع ست تزايديات (السبت والأحد والاثنين والثلاثاء والأربعاء والخميس) = 7 مجموعات."
+      },
+      {
+       "en": "With differentials: the full plus the Thursday differential = 2 sets.",
+       "ar": "ومع التفاضلية: الكاملة مع تفاضلية الخميس = مجموعتان."
+      }
+     ],
+     "ans": {
+      "en": "Incremental 520 GB per week, 7 sets to restore; differential 820 GB per week, 2 sets.",
+      "ar": "التزايدية 520 GB أسبوعياً و7 مجموعات للاسترجاع؛ والتفاضلية 820 GB أسبوعياً ومجموعتان."
+     }
+    },
+    {
+     "q": {
+      "en": "A company backs up once a night at 01:00. The disk fails at 17:00. How many hours of data are lost now, and what is the worst case? What RPO does this plan meet, and is it enough for an order system that can lose at most 1 hour of data?",
+      "ar": "شركة تنسخ مرة كل ليلة عند 01:00. تعطل القرص عند 17:00. كم الخسارة الزمنية؟ وأي RPO تحققه الخطة؟ وهل تكفي لنظام طلبات لا يتحمل فقد أكثر من ساعة؟"
+     },
+     "steps": [
+      {
+       "en": "Last backup 01:00, failure 17:00: 17:00 - 01:00 = 16 hours of data are gone.",
+       "ar": "آخر نسخة 01:00 والتعطل 17:00: 17:00-01:00=16 ساعة من البيانات ضاعت."
+      },
+      {
+       "en": "Just before the next backup the loss would be 24 hours, so the worst case for this plan is 24 hours.",
+       "ar": "وقبل النسخة التالية مباشرة تكون الخسارة 24 ساعة، فأسوأ حالة لهذه الخطة 24 ساعة."
+      },
+      {
+       "en": "So the plan meets an RPO of about 24 hours.",
+       "ar": "فالخطة تحقق RPO بنحو 24 ساعة."
+      },
+      {
+       "en": "The order system needs 1 hour, and 24 > 1, so it is not enough. Back up hourly, or use log shipping or replication.",
+       "ar": "ونظام الطلبات يحتاج ساعة واحدة، و24 أكبر من 1، فلا تكفي. انسخ كل ساعة أو استعمل شحن السجلات أو النسخ المتماثل."
+      }
+     ],
+     "ans": {
+      "en": "16 hours lost now; worst case 24 hours; not enough for a 1-hour RPO.",
+      "ar": "ضاعت 16 ساعة؛ وأسوأ حالة 24 ساعة؛ ولا تكفي لـ RPO ساعة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "We have a backup, so we are safe.",
+      "ar": "لدينا نسخة احتياطية فنحن آمنون."
+     },
+     "cause": {
+      "en": "The student has never tested a restore.",
+      "ar": "لم يجرّب الطالب الاسترجاع قط."
+     },
+     "right": {
+      "en": "Test restores on a schedule and write down the time. Only a restore that worked is a real backup.",
+      "ar": "اختبر الاسترجاع بجدول وسجّل الزمن. فالنسخة التي نجح استرجاعها فقط هي نسخة حقيقية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "3-2-1 means 3 backups on 2 disks in 1 room.",
+      "ar": "3-2-1 تعني ثلاث نسخ احتياطية على قرصين في غرفة واحدة."
+     },
+     "cause": {
+      "en": "The numbers are remembered without their meaning.",
+      "ar": "تُحفظ الأرقام بلا معانيها."
+     },
+     "right": {
+      "en": "3 copies in total, 2 different media types, 1 copy off-site. The off-site copy protects from fire and flood.",
+      "ar": "ثلاث نسخ إجمالاً ونوعان من الوسائط ونسخة واحدة خارج الموقع. وهذه النسخة تحمي من الحريق والفيضان."
+     }
+    },
+    {
+     "wrong": {
+      "en": "An incremental is the changes since the last full backup.",
+      "ar": "التزايدية هي التغييرات منذ آخر نسخة كاملة."
+     },
+     "cause": {
+      "en": "It is mixed with differential.",
+      "ar": "تُخلط بالتفاضلية."
+     },
+     "right": {
+      "en": "Incremental = since the last backup of any kind. Differential = since the last full.",
+      "ar": "التزايدية = منذ آخر نسخة من أي نوع. والتفاضلية = منذ آخر نسخة كاملة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Logging, monitoring and change management",
+    "ar": "السجلات والمراقبة وإدارة التغيير"
+   },
+   "idea": [
+    {
+     "en": "A ship has a captain's log, gauges on the bridge, and a rule that nothing in the engine room is changed without the captain's approval and a written note. The log tells you what happened, the gauges tell you what is happening now, and the rules protect the ship from well-meant changes.",
+     "ar": "للسفينة سجل القبطان ومقاييس على الجسر وقاعدة تقول لا يُغيَّر شيء في غرفة المحركات بلا موافقة القبطان وملاحظة مكتوبة. السجل يخبرك بما حدث، والمقاييس تخبرك بما يحدث الآن، والقواعد تحمي السفينة من تغييرات حسنة النية."
+    },
+    {
+     "en": "On a server, logs are text records written by the system and by programs; monitoring is the measurement of health numbers and alerts when they cross limits; change management is the process for altering production safely. The picture stops being exact because there are thousands of logs per day, so you need tools and searches to find the one line that matters.",
+     "ar": "على الخادم السجلات (Logs) سجلات نصية يكتبها النظام والبرامج؛ والمراقبة (Monitoring) قياس أرقام الصحة وإنذار عند تجاوزها حدوداً؛ وإدارة التغيير (Change management) هي عملية تعديل بيئة الإنتاج بأمان. والتشبيه لا يصحّ تماماً لأن هناك آلاف السجلات يومياً، فتحتاج أدوات وبحثاً لإيجاد السطر المهم."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Logging: traditional logs are in /var/log (syslog or messages for general events, auth.log or secure for logins, others per service). systemd keeps a journal read with journalctl (journalctl -u name for one service, journalctl -p err for errors and worse, journalctl --since '1 hour ago'). Severity levels, from worst to least: 0 emergency, 1 alert, 2 critical, 3 error, 4 warning, 5 notice, 6 info, 7 debug. logrotate renames, compresses and deletes old logs so disks do not fill. Send logs to a central log server so an attacker who breaks one machine cannot erase the evidence, and keep clocks in sync with NTP so lines from different machines can be compared. Useful tools: grep, tail -f (follow new lines), cut, sort, uniq -c.",
+     "ar": "السجلات: السجلات التقليدية في /var/log (الملف syslog أو messages للأحداث العامة، وauth.log أو secure لعمليات الدخول، وغيرها لكل خدمة). ويحتفظ systemd بسجل يُقرأ بـ journalctl (الأمر journalctl -u name لخدمة واحدة وjournalctl -p err للأخطاء وما فوق وjournalctl --since '1 hour ago'). مستويات الخطورة من الأشد إلى الأخف: 0 طوارئ و1 تنبيه و2 حرج و3 خطأ و4 تحذير و5 ملاحظة و6 معلومة و7 تنقيح. ويقوم logrotate بإعادة تسمية السجلات القديمة وضغطها وحذفها لئلا تمتلئ الأقراص. وأرسل السجلات إلى خادم سجلات مركزي لكي لا يستطيع مخترق جهاز واحد أن يمحو الأدلة، وزامن الساعات بـ NTP لتتمكن من مقارنة أسطر أجهزة مختلفة. الأدوات المفيدة: grep وtail -f (متابعة الأسطر الجديدة) وcut وsort وuniq -c."
+    },
+    {
+     "en": "Monitoring basics: load average (from uptime or top) shows the average number of processes wanting the CPU over 1, 5 and 15 minutes; compare it with the number of CPU cores: load equal to the cores means fully busy, more means a queue. free -m shows memory (look at available, not only free, because Linux uses spare memory as cache); df -h shows disk space. Monitor CPU, memory, disk, network, service up or down, and certificate dates. Alerts need thresholds and an owner, and too many false alerts teach people to ignore them. Examples of tools: Nagios, Zabbix, Prometheus with Grafana, and SNMP (a standard protocol for reading device counters). Change management: request, assess risk, test in a non-production copy, get approval, schedule a maintenance window, take a backup or snapshot, implement, verify, document, and have a rollback plan ready. Patch cycle: read the notice, test, deploy to a few machines, then all, and treat urgent security fixes by a faster but still controlled path.",
+     "ar": "أساسيات المراقبة: متوسط الحمل (Load average) من uptime أو top يبيّن متوسط عدد العمليات التي تريد المعالج خلال 1 و5 و15 دقيقة؛ قارنه بعدد أنوية المعالج: الحمل المساوي للأنوية يعني انشغالاً كاملاً وما فوقه يعني طابوراً. والأمر free -m يعرض الذاكرة (انظر إلى available لا إلى free وحدها لأن لينكس يستعمل الذاكرة الفارغة مخبأً)؛ وdf -h يعرض مساحة القرص. راقب المعالج والذاكرة والقرص والشبكة وحالة الخدمات (تعمل أو لا) وتواريخ الشهادات. والتنبيهات تحتاج حدوداً ومسؤولاً، وكثرة التنبيهات الكاذبة تعلّم الناس تجاهلها. ومن الأدوات: Nagios وZabbix وPrometheus مع Grafana وSNMP (بروتوكول قياسي لقراءة عدادات الأجهزة). وإدارة التغيير: طلب ثم تقدير المخاطر ثم اختبار في نسخة غير إنتاجية ثم موافقة ثم نافذة صيانة محددة ثم نسخة احتياطية أو لقطة ثم تنفيذ ثم تحقق ثم توثيق مع خطة رجوع (Rollback) جاهزة. ودورة الترقيع: اقرأ الإشعار واختبر وانشر على أجهزة قليلة ثم على الجميع، وعالج الإصلاحات الأمنية العاجلة بمسار أسرع لكنه منضبط."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now find the evidence in a log, judge a load figure, and follow a safe change process.",
+     "ar": "تستطيع الآن إيجاد الدليل في سجل، والحكم على رقم الحمل، واتباع عملية تغيير آمنة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A log file auth.log has these five lines. Find how many failed attempts each address made, busiest first.\nFailed password for sara from 10.0.0.5\nFailed password for omar from 10.0.0.9\nFailed password for sara from 10.0.0.5\nAccepted password for sara from 10.0.0.5\nFailed password for root from 10.0.0.5",
+      "ar": "لدينا ملف auth.log فيه هذه الأسطر الخمسة. اوجد عدد المحاولات الفاشلة لكل عنوان بدءاً بالأكثر.\nFailed password for sara from 10.0.0.5\nFailed password for omar from 10.0.0.9\nFailed password for sara from 10.0.0.5\nAccepted password for sara from 10.0.0.5\nFailed password for root from 10.0.0.5"
+     },
+     "steps": [
+      {
+       "en": "Keep only failed lines: grep Failed auth.log. That leaves 4 lines.",
+       "ar": "احتفظ بالأسطر الفاشلة فقط: grep Failed auth.log. يبقى 4 أسطر."
+      },
+      {
+       "en": "The address is the 6th space-separated field: cut -d' ' -f6.",
+       "ar": "العنوان هو الحقل السادس المفصول بمسافة: cut -d' ' -f6."
+      },
+      {
+       "en": "Sort and count: sort | uniq -c, then sort -rn to put the biggest count first.",
+       "ar": "رتّب وعُدّ: sort | uniq -c ثم sort -rn لوضع أكبر عدد أولاً."
+      },
+      {
+       "en": "Result: 3 for 10.0.0.5 (sara twice, root once) and 1 for 10.0.0.9. The Accepted line is excluded.",
+       "ar": "النتيجة: 3 للعنوان 10.0.0.5 (سارة مرتين وroot مرة) و1 للعنوان 10.0.0.9. وسطر Accepted مستبعد."
+      }
+     ],
+     "ans": {
+      "en": "grep Failed auth.log | cut -d' ' -f6 | sort | uniq -c | sort -rn gives 3 for 10.0.0.5 and 1 for 10.0.0.9.",
+      "ar": "الأمر grep Failed auth.log | cut -d' ' -f6 | sort | uniq -c | sort -rn يعطي 3 للعنوان 10.0.0.5 و1 للعنوان 10.0.0.9."
+     }
+    },
+    {
+     "q": {
+      "en": "A 4-core server shows load average 6.0 (15 min). A second 4-core server shows 2.0. Describe both. And name the steps of a safe change to restart a database on the first one.",
+      "ar": "خادم بأربعة أنوية يعرض متوسط حمل 6.0 (15 دقيقة) وخادم ثانٍ بأربعة أنوية يعرض 2.0. صِف كليهما. وسمِّ خطوات تغيير آمن لإعادة تشغيل قاعدة بيانات على الأول."
+     },
+     "steps": [
+      {
+       "en": "Load divided by cores: 6.0 / 4 = 1.5, that is 150 percent of capacity: a queue of processes waits.",
+       "ar": "الحمل ÷ الأنوية: 6.0÷4=1.5 أي 150 بالمئة من الطاقة: طابور من العمليات ينتظر."
+      },
+      {
+       "en": "Second server: 2.0 / 4 = 0.5, that is 50 percent: healthy, with spare capacity.",
+       "ar": "الخادم الثاني: 2.0÷4=0.5 أي 50 بالمئة: سليم وفيه طاقة فائضة."
+      },
+      {
+       "en": "The first server needs attention: find what uses the CPU (top), not just restart things.",
+       "ar": "الخادم الأول يحتاج اهتماماً: اعرف ما يستهلك المعالج (top) ولا تكتفِ بإعادة التشغيل."
+      },
+      {
+       "en": "Safe restart: request and risk check, approval, maintenance window, backup, restart, verify the service and log, document, rollback ready.",
+       "ar": "إعادة تشغيل آمنة: طلب وفحص مخاطر ثم موافقة ثم نافذة صيانة ثم نسخة احتياطية ثم إعادة التشغيل ثم التحقق من الخدمة والسجل ثم التوثيق مع خطة رجوع جاهزة."
+      }
+     ],
+     "ans": {
+      "en": "First: 150 percent, overloaded. Second: 50 percent, healthy. Restart only through the change steps.",
+      "ar": "الأول: 150 بالمئة مُحمَّل أكثر من طاقته. الثاني: 50 بالمئة سليم. وإعادة التشغيل تتم عبر خطوات التغيير فقط."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Free memory is 200 MB, so the server is nearly out of memory.",
+      "ar": "الذاكرة الحرة 200 MB فالخادم يكاد تنفد ذاكرته."
+     },
+     "cause": {
+      "en": "Linux uses spare memory as a disk cache and gives it back when needed.",
+      "ar": "لينكس يستعمل الذاكرة الفارغة مخبأً للقرص ويعيدها عند الحاجة."
+     },
+     "right": {
+      "en": "Read the available column. It estimates what programs can really get.",
+      "ar": "اقرأ عمود available فهو يقدّر ما تستطيع البرامج الحصول عليه فعلاً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Logs only matter after something breaks.",
+      "ar": "السجلات لا تهم إلا بعد أن يتعطل شيء."
+     },
+     "cause": {
+      "en": "The student sees logs as dead records.",
+      "ar": "يرى الطالب السجلات كأوراق ميتة."
+     },
+     "right": {
+      "en": "Watch logs and metrics all the time; they give early warning, for example growing error counts or disk filling.",
+      "ar": "راقب السجلات والمقاييس دائماً؛ فهي تنذر مبكراً مثل ازدياد الأخطاء أو امتلاء القرص."
+     }
+    },
+    {
+     "wrong": {
+      "en": "This is a small fix, so I do it on the live server without telling anyone.",
+      "ar": "هذا إصلاح صغير فأنفذه على الخادم الحي دون إخبار أحد."
+     },
+     "cause": {
+      "en": "The student underestimates side effects.",
+      "ar": "يقلل الطالب من الآثار الجانبية."
+     },
+     "right": {
+      "en": "Even small changes follow the change process: record, test, backup, window, rollback. Many outages come from small unrecorded changes.",
+      "ar": "حتى التغييرات الصغيرة تتبع العملية: تسجيل واختبار ونسخة احتياطية ونافذة وخطة رجوع. وكثير من الأعطال ناتج عن تغييرات صغيرة غير مسجلة."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Cron and bash scripting basics",
+    "ar": "جدولة cron ومبادئ سكربتات bash"
+   },
+   "idea": [
+    {
+     "en": "A good administrator is lazy in the right way: any job done by hand twice should be written down once and handed to a machine. A script is a recipe card that the shell follows line by line, and cron is an alarm clock that starts a recipe card at the minute you choose, even at night when you are asleep.",
+     "ar": "مدير النظام الجيد كسول بالطريقة الصحيحة: كل عمل تنجزه يدوياً مرتين ينبغي أن يُكتب مرة واحدة ويُسلَّم إلى آلة. والسكربت (Script) بطاقة وصفة تتبعها الصدفة سطراً سطراً، وcron منبّه يشغّل بطاقة الوصفة في الدقيقة التي تختارها حتى في الليل وأنت نائم."
+    },
+    {
+     "en": "A bash script is a text file of commands with one extra idea: you can test conditions and repeat actions. Cron is the scheduler daemon (a background service) that reads tables of times and commands. The picture stops being exact in one place: cron starts your script in a very small environment, with a short PATH and no terminal, so a script that works when you type it may fail from cron until you use full paths.",
+     "ar": "سكربت bash ملف نصي من الأوامر مع فكرة إضافية: تستطيع اختبار شروط وتكرار إجراءات. وcron هو برنامج الجدولة الخلفي (Daemon) الذي يقرأ جداول الأوقات والأوامر. والتشبيه يتوقف عن الدقة في نقطة: يشغّل cron سكربتك ببيئة صغيرة جداً، مساراتها (PATH) قصيرة وبلا طرفية، فقد يفشل من cron سكربت ينجح حين تكتبه بيدك حتى تستعمل مسارات كاملة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Cron table line: five time fields then the command: minute (0-59), hour (0-23), day of month (1-31), month (1-12), day of week (0-7, where 0 and 7 are Sunday). A star means every value, a comma lists values, a dash gives a range, and */n means every n units. Examples: 30 2 * * 1-5 means 02:30 on Monday to Friday; 0 3 1 * * means 03:00 on the first day of each month; */15 9-17 * * * means every 15 minutes during hours 9 to 17. Edit your own table with crontab -e and list it with crontab -l; system jobs live in /etc/cron.d and similar places. Always give full paths, send output to a log (for example by adding >> /var/log/job.log 2>&1 at the end of the line), and remember that the time is the server's time zone. A systemd timer is the modern alternative.",
+     "ar": "سطر جدول cron: خمسة حقول للوقت ثم الأمر: الدقيقة (0-59) والساعة (0-23) واليوم من الشهر (1-31) والشهر (1-12) ويوم الأسبوع (0-7 حيث 0 و7 هما الأحد). النجمة تعني كل القيم والفاصلة تسرد قيماً والشرطة تعطي مدى والصيغة */n تعني كل n وحدة. أمثلة: 30 2 * * 1-5 تعني الساعة 02:30 من الاثنين إلى الجمعة؛ و0 3 1 * * تعني 03:00 في اليوم الأول من كل شهر؛ و*/15 9-17 * * * تعني كل 15 دقيقة خلال الساعات 9 إلى 17. حرّر جدولك بـ crontab -e واعرضه بـ crontab -l؛ وتوجد مهام النظام في /etc/cron.d وما يشبهه. أعطِ مسارات كاملة دائماً، ووجّه الناتج إلى سجل (مثل إضافة >> /var/log/job.log 2>&1 في آخر السطر)، وتذكر أن الوقت بتوقيت الخادم. ومؤقت systemd بديل حديث."
+    },
+    {
+     "en": "Bash basics: the first line #!/bin/bash (the shebang) says which program runs the file; make it executable with chmod +x script.sh and run it with ./script.sh. Variables are set as name=value with no spaces around the equals sign, and read by writing a dollar sign in front of the name (this pack avoids writing the symbol in code lines; practise it in class). Conditions: if test -f file; then echo found; else echo missing; fi. test -f checks a regular file, -d a directory, and [ 5 -gt 3 ] compares numbers (-eq, -ne, -lt, -gt). Loops: for i in 1 2 3; do echo hi; done. Every command leaves an exit status (0 success), and a script ends with the status of its last command or with exit N. Join with && and ||. Good habits: check syntax with bash -n script.sh, quote file names that may contain spaces, check that backups really succeeded, never put passwords in scripts, and keep scripts in version control.",
+     "ar": "أساسيات bash: السطر الأول #!/bin/bash (الشيبانغ Shebang) يحدد البرنامج الذي ينفّذ الملف؛ واجعله قابلاً للتنفيذ بـ chmod +x script.sh وشغّله بـ ./script.sh. تُعرَّف المتغيرات بصيغة name=value بلا مسافات حول علامة المساواة، وتُقرأ بكتابة علامة الدولار قبل الاسم (هذه الحزمة لا تكتب الرمز في أسطر الشيفرة؛ تدرّب عليه في المحاضرة). الشروط: if test -f file; then echo found; else echo missing; fi. الاختبار test -f يفحص ملفاً عادياً و-d مجلداً، و[ 5 -gt 3 ] يقارن الأرقام (-eq و-ne و-lt و-gt). الحلقات: for i in 1 2 3; do echo hi; done. وكل أمر يترك حالة خروج (0 نجاح)، وينتهي السكربت بحالة آخر أمر أو بـ exit N. واربط بـ && و||. عادات جيدة: افحص الصياغة بـ bash -n script.sh، وضع أسماء الملفات التي قد تحوي مسافات بين علامات اقتباس، وتأكد أن النسخ الاحتياطي نجح فعلاً، ولا تضع كلمات مرور في السكربتات، وأبقِ السكربتات تحت إدارة الإصدارات."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now schedule a job with cron, read a cron line, and write a small safe script with a test and a loop.",
+     "ar": "تستطيع الآن جدولة مهمة بـ cron وقراءة سطر cron وكتابة سكربت صغير آمن فيه اختبار وحلقة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Write cron lines for: (a) every Sunday at 04:30 run /usr/local/bin/backup.sh, (b) 03:00 on the first of each month run /usr/local/bin/report.sh, and (c) count how many times (c1) */15 9-17 * * * runs in one day.",
+      "ar": "اكتب أسطر cron لـ: (أ) كل أحد الساعة 04:30 تشغيل /usr/local/bin/backup.sh، (ب) الساعة 03:00 في أول كل شهر تشغيل /usr/local/bin/report.sh، و(ج) احسب كم مرة يعمل السطر (ج1) */15 9-17 * * * في اليوم.\n30 4 * * 0 /usr/local/bin/backup.sh\n0 3 1 * * /usr/local/bin/report.sh"
+     },
+     "steps": [
+      {
+       "en": "Order of fields: minute, hour, day of month, month, day of week.",
+       "ar": "ترتيب الحقول: الدقيقة ثم الساعة ثم اليوم من الشهر ثم الشهر ثم يوم الأسبوع."
+      },
+      {
+       "en": "(a) minute 30, hour 4, any day, any month, weekday 0 = Sunday: 30 4 * * 0 command.",
+       "ar": "(أ) دقيقة 30 وساعة 4 وأي يوم وأي شهر ويوم الأسبوع 0 أي الأحد: 30 4 * * 0 command."
+      },
+      {
+       "en": "(b) minute 0, hour 3, day of month 1, any month, any weekday: 0 3 1 * * command.",
+       "ar": "(ب) دقيقة 0 وساعة 3 ويوم الشهر 1 وأي شهر وأي يوم أسبوع: 0 3 1 * * command."
+      },
+      {
+       "en": "(c) Hours 9 to 17 are 9 hours; every 15 minutes gives 4 runs per hour (:00, :15, :30, :45). 9 x 4 = 36 runs per day.",
+       "ar": "(ج) الساعات من 9 إلى 17 هي 9 ساعات؛ وكل 15 دقيقة تعطي 4 تشغيلات في الساعة (00 و15 و30 و45). 9×4 = 36 تشغيلاً في اليوم."
+      }
+     ],
+     "ans": {
+      "en": "(a) 30 4 * * 0 ...; (b) 0 3 1 * * ...; (c) 36 runs per day.",
+      "ar": "(أ) 30 4 * * 0 ...؛ (ب) 0 3 1 * * ...؛ (ج) 36 تشغيلاً في اليوم."
+     }
+    },
+    {
+     "q": {
+      "en": "What does this script print and what is its exit status?",
+      "ar": "ماذا يطبع هذا السكربت وما حالة خروجه؟\n#!/bin/bash\nfor i in 1 2 3; do echo hi; done\nif test -f /etc/passwd; then echo found; else echo missing; fi\nexit 4"
+     },
+     "steps": [
+      {
+       "en": "The for loop runs three times, so hi is printed three times (the loop values are not used).",
+       "ar": "تعمل حلقة for ثلاث مرات فيُطبع hi ثلاث مرات (قيم الحلقة غير مستعملة)."
+      },
+      {
+       "en": "test -f /etc/passwd is true on a normal Linux system because that file exists, so found is printed.",
+       "ar": "الاختبار test -f /etc/passwd صحيح على نظام لينكس عادي لأن الملف موجود، فيُطبع found."
+      },
+      {
+       "en": "missing is not printed because the else part is skipped.",
+       "ar": "لا يُطبع missing لأن جزء else يُتخطى."
+      },
+      {
+       "en": "The last line exit 4 ends the script with status 4, which the caller reads as a problem (non-zero).",
+       "ar": "السطر الأخير exit 4 ينهي السكربت بحالة 4 ويقرؤها المستدعي مشكلة (غير صفر)."
+      }
+     ],
+     "ans": {
+      "en": "Output: hi, hi, hi, found; exit status 4.",
+      "ar": "الناتج: hi وhi وhi ثم found؛ وحالة الخروج 4."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "My cron job works in the terminal but does nothing from cron.",
+      "ar": "مهمة cron تعمل في الطرفية ولا تفعل شيئاً من cron."
+     },
+     "cause": {
+      "en": "Cron runs with a minimal environment and a short PATH.",
+      "ar": "يعمل cron ببيئة دنيا ومسارات قصيرة."
+     },
+     "right": {
+      "en": "Use full paths for the script and the commands, and send output to a log file to see errors.",
+      "ar": "استعمل مسارات كاملة للسكربت والأوامر ووجّه الناتج إلى ملف سجل لترى الأخطاء."
+     }
+    },
+    {
+     "wrong": {
+      "en": "0 5 * * 7 means 5 minutes past midnight on day 7 of the month.",
+      "ar": "السطر 0 5 * * 7 يعني الدقيقة 5 بعد منتصف الليل في اليوم 7 من الشهر."
+     },
+     "cause": {
+      "en": "The student reads the fields in the wrong order.",
+      "ar": "يقرأ الطالب الحقول بترتيب خاطئ."
+     },
+     "right": {
+      "en": "The first field is the minute (0) and the second the hour (5), and the fifth is the weekday (7 = Sunday). So it is 05:00 every Sunday.",
+      "ar": "الحقل الأول هو الدقيقة (0) والثاني الساعة (5) والخامس يوم الأسبوع (7 = الأحد). فهو الساعة 05:00 كل أحد."
+     }
+    },
+    {
+     "wrong": {
+      "en": "My script ran with no error message, so it worked.",
+      "ar": "شُغّل سكربتي بلا رسالة خطأ فهو ناجح."
+     },
+     "cause": {
+      "en": "The script ignores failed commands.",
+      "ar": "يتجاهل السكربت الأوامر الفاشلة."
+     },
+     "right": {
+      "en": "Check the exit status of important commands and log the result. Silence is not proof.",
+      "ar": "افحص حالة خروج الأوامر المهمة وسجّل النتيجة. فالصمت ليس دليلاً."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Networking, DNS, DHCP, SSH and firewalls",
+    "ar": "الشبكات وDNS وDHCP وSSH وجدران الحماية"
+   },
+   "idea": [
+    {
+     "en": "A network is a postal system. Every house needs an address, a street to which it belongs, and a local post office (the gateway) that forwards letters to other streets. People rarely remember addresses, so a phone book (DNS) turns names into addresses. A new tenant does not choose an address, the housing office (DHCP) hands one out for a limited lease. For remote work you do not give a stranger your house key: you give the guard a list of public locks that match only your private key (SSH keys), and a gatekeeper (the firewall) checks every letter against the rules at the gate.",
+     "ar": "الشبكة نظام بريد. كل بيت يحتاج عنواناً وشارعاً ينتمي إليه ومكتب بريد محلياً (البوابة Gateway) يحوّل الرسائل إلى شوارع أخرى. والناس نادراً يحفظون العناوين فدليل الهاتف (DNS) يحوّل الأسماء إلى عناوين. والمستأجر الجديد لا يختار عنوانه بل يمنحه مكتب الإسكان (DHCP) بعقد إيجار محدود المدة. وللعمل عن بُعد لا تعطي غريباً مفتاح بيتك: تعطي الحارس قفلاً عاماً لا يطابق إلا مفتاحك الخاص (مفاتيح SSH)، ويفحص حارس البوابة (جدار الحماية Firewall) كل رسالة على القواعد عند البوابة."
+    },
+    {
+     "en": "In the model, the address is an IP address, the street is the subnet, the lease is the DHCP lease, and the guard is the SSH server. The picture stops being exact because a network address also needs a port number that says which program on the machine should receive the data, like an apartment number in a building.",
+     "ar": "في النموذج العنوان هو عنوان IP والشارع هو الشبكة الفرعية (Subnet) وعقد الإيجار هو إيجار DHCP والحارس هو خادم SSH. والتشبيه لا يصحّ تماماً لأن عنوان الشبكة يحتاج أيضاً رقم منفذ (Port) يحدد أي برنامج على الجهاز يستلم البيانات، مثل رقم الشقة في المبنى."
+    }
+   ],
+   "rule": [
+    {
+     "en": "IPv4 address: 32 bits written as four numbers from 0 to 255, such as 192.168.10.77. The subnet mask (or CIDR prefix /n) says how many leading bits name the network. The number of addresses is 2 to the power (32 - n), and usable hosts are that minus 2, because the first address names the network and the last is the broadcast. For /24 the mask is 255.255.255.0 and there are 254 usable hosts; for /26 the mask is 255.255.255.192 and 62 hosts; for /28, 14 hosts. Private ranges (not routed on the internet): 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. The default gateway is the router address for traffic leaving the subnet. Inspect with ip addr, ip route, ping, and ss -tuln (listening ports); how an interface address is made permanent depends on the distribution (for example netplan or NetworkManager), so follow your system's documentation.",
+     "ar": "عنوان IPv4: 32 بتاً تُكتب أربعة أرقام من 0 إلى 255 مثل 192.168.10.77. وقناع الشبكة (أو البادئة CIDR بالصيغة /n) يحدد كم بتاً من البداية يسمّي الشبكة. وعدد العناوين هو 2 أُسّ (32 - n)، والمضيفون الصالحون هو هذا العدد ناقص 2 لأن أول عنوان يسمي الشبكة وآخرها عنوان البث (Broadcast). في /24 القناع 255.255.255.0 ومضيفوه 254؛ وفي /26 القناع 255.255.255.192 ومضيفوه 62؛ وفي /28 مضيفوه 14. النطاقات الخاصة (لا تُوجَّه في الإنترنت): 10.0.0.0/8 و172.16.0.0/12 و192.168.0.0/16. والبوابة الافتراضية هي عنوان الموجّه لحركة الخروج من الشبكة الفرعية. افحص بـ ip addr وip route وping وss -tuln (المنافذ المستمعة)؛ وتثبيت عنوان الواجهة يختلف باختلاف التوزيعة (مثل netplan أو NetworkManager) فاتبع توثيق نظامك."
+    },
+    {
+     "en": "DNS (Domain Name System) turns names into addresses. Your machine asks a recursive resolver (its address is in /etc/resolv.conf or the network settings); the resolver asks the root servers, then the top-level domain servers, then the domain's authoritative server, and caches the answer for its TTL (time to live). Record types: A name to IPv4, AAAA name to IPv6, CNAME alias, MX mail server, NS name server, PTR address to name, TXT text. Test with dig name or nslookup name. DHCP (Dynamic Host Configuration Protocol) gives clients an address, mask, gateway and DNS servers for a lease, using four steps called DORA: Discover (client broadcasts), Offer (server proposes), Request (client accepts), Acknowledge (server confirms). Servers normally need fixed addresses, set statically or by a DHCP reservation tied to the machine's hardware address. Common ports: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS, 25 SMTP, 123 NTP, 67 and 68 DHCP.",
+     "ar": "نظام أسماء النطاقات DNS يحوّل الأسماء إلى عناوين. يسأل جهازك محلِّلاً متكرراً (عنوانه في /etc/resolv.conf أو إعدادات الشبكة)؛ فيسأل المحلّل الخوادم الجذرية ثم خوادم النطاق العلوي ثم الخادم المخوَّل (Authoritative) للنطاق، ثم يخزّن الجواب طوال TTL (مدة الصلاحية). أنواع السجلات: A اسم إلى IPv4 وAAAA اسم إلى IPv6 وCNAME اسم بديل وMX خادم البريد وNS خادم الأسماء وPTR عنوان إلى اسم وTXT نص. اختبر بـ dig name أو nslookup name. وبروتوكول DHCP (التهيئة الديناميكية للمضيف) يمنح العملاء عنواناً وقناعاً وبوابة وخوادم DNS لمدة إيجار، بأربع خطوات تسمى DORA: Discover (يبث العميل) وOffer (يعرض الخادم) وRequest (يقبل العميل) وAcknowledge (يؤكد الخادم). والخوادم عادة تحتاج عناوين ثابتة، تُضبط يدوياً أو بحجز DHCP مربوط بعنوان عتاد الجهاز. المنافذ الشائعة: 22 لـ SSH و53 لـ DNS و80 لـ HTTP و443 لـ HTTPS و25 لـ SMTP و123 لـ NTP و67 و68 لـ DHCP."
+    },
+    {
+     "en": "SSH (Secure Shell) gives encrypted remote login on port 22. Key login uses a pair: the private key stays secret on your computer and the public key is copied to the server file ~/.ssh/authorized_keys. Create the pair with ssh-keygen -t ed25519, copy with ssh-copy-id user@server, connect with ssh user@server. Protect the private key with a passphrase. The folder ~/.ssh should be 700 and authorized_keys 600, or the server may refuse them. The first time you connect, you are shown the server's fingerprint; compare it with a trusted source, then it is saved in known_hosts. Hardening in /etc/ssh/sshd_config: after keys work, set PasswordAuthentication no and PermitRootLogin no, then reload the service. A firewall filters packets by direction, protocol, address and port. Good policy is default deny inbound, then allow only what is needed. Rules are read from the top and the first match wins, so order matters; stateful firewalls also allow replies to connections you started. Tools: nftables or iptables inside the kernel, with front ends such as firewalld and ufw (for example the commands ufw default deny incoming, ufw allow 22/tcp, ufw allow 443/tcp, then ufw enable). Allow SSH before enabling, or you may lock yourself out.",
+     "ar": "يوفر SSH (الصدفة الآمنة Secure Shell) دخولاً عن بُعد مشفراً على المنفذ 22. والدخول بالمفاتيح يستعمل زوجاً: المفتاح الخاص يبقى سراً على جهازك والمفتاح العام يُنسخ إلى ملف الخادم ~/.ssh/authorized_keys. أنشئ الزوج بـ ssh-keygen -t ed25519 وانسخ بـ ssh-copy-id user@server واتصل بـ ssh user@server. واحمِ المفتاح الخاص بعبارة مرور. ويجب أن يكون المجلد ~/.ssh بصلاحية 700 والملف authorized_keys بصلاحية 600 وإلا قد يرفضهما الخادم. وعند أول اتصال تُعرض عليك بصمة الخادم؛ قارنها بمصدر موثوق ثم تُحفظ في known_hosts. وللتقوية في /etc/ssh/sshd_config: بعد أن تعمل المفاتيح اضبط PasswordAuthentication no وPermitRootLogin no ثم أعد تحميل الخدمة. وجدار الحماية يصفّي الحزم بحسب الاتجاه والبروتوكول والعنوان والمنفذ. والسياسة الجيدة: منع افتراضي للوارد ثم السماح بالضروري فقط. وتُقرأ القواعد من الأعلى وأول مطابقة تحسم، فالترتيب مهم؛ والجدران ذات الحالة (Stateful) تسمح أيضاً بردود الاتصالات التي بدأتها أنت. الأدوات: nftables أو iptables داخل النواة مع واجهات مثل firewalld وufw (مثل الأوامر ufw default deny incoming وufw allow 22/tcp وufw allow 443/tcp ثم ufw enable). اسمح بـ SSH قبل التفعيل وإلا قد تُقفل خارج جهازك."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now split a subnet, trace a name lookup, explain DHCP, set up key-based SSH and order firewall rules.",
+     "ar": "تستطيع الآن تقسيم شبكة فرعية، وتتبع بحث اسم، وشرح DHCP، وإعداد SSH بالمفاتيح، وترتيب قواعد جدار الحماية."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A host has the address 192.168.10.77/26. Find the netmask, the network address, the broadcast address and the number of usable hosts. Is 192.168.10.100 on the same network?",
+      "ar": "مضيف عنوانه 192.168.10.77/26. اوجد القناع وعنوان الشبكة وعنوان البث وعدد المضيفين الصالحين. وهل 192.168.10.100 على الشبكة نفسها؟"
+     },
+     "steps": [
+      {
+       "en": "/26 means 26 network bits, so 32 - 26 = 6 bits are left for hosts, all in the last octet: the mask is 255.255.255.192 (192 = 128 + 64).",
+       "ar": "البادئة /26 تعني 26 بتاً للشبكة فيبقى 6 بتات للمضيف في الثمانية الأخيرة: القناع 255.255.255.192 (لأن 192 = 128+64)."
+      },
+      {
+       "en": "Block size = 2^6 = 64 addresses. The networks in the last octet start at 0, 64, 128, 192.",
+       "ar": "حجم الكتلة = 2^6 = 64 عنواناً. وتبدأ الشبكات في الثمانية الأخيرة عند 0 و64 و128 و192."
+      },
+      {
+       "en": "77 lies between 64 and 127, so the network is 192.168.10.64 and the broadcast is 192.168.10.127.",
+       "ar": "العدد 77 بين 64 و127 فالشبكة 192.168.10.64 والبث 192.168.10.127."
+      },
+      {
+       "en": "Usable hosts = 64 - 2 = 62 (from .65 to .126). 192.168.10.100 is between 65 and 126, so it is on the same network.",
+       "ar": "المضيفون الصالحون = 64-2 = 62 (من .65 إلى .126). والعنوان 192.168.10.100 بين 65 و126 فهو على الشبكة نفسها."
+      }
+     ],
+     "ans": {
+      "en": "Mask 255.255.255.192; network 192.168.10.64; broadcast 192.168.10.127; 62 hosts; yes, .100 is inside.",
+      "ar": "القناع 255.255.255.192؛ الشبكة 192.168.10.64؛ البث 192.168.10.127؛ 62 مضيفاً؛ نعم .100 داخلها."
+     }
+    },
+    {
+     "q": {
+      "en": "A server must accept SSH from anyone, web traffic on 443, and nothing else, and a rule list is checked from the top with the first match winning. Write the rules in a safe order and say what happens to a packet for port 3306.",
+      "ar": "خادم يجب أن يقبل SSH من الجميع وحركة الويب على 443 ولا شيء غير ذلك، وتُفحص قائمة القواعد من الأعلى وأول مطابقة تحسم. اكتب القواعد بترتيب آمن واذكر ما يحدث لحزمة موجهة إلى المنفذ 3306.\nufw default deny incoming\nufw allow 22/tcp\nufw allow 443/tcp\nufw enable"
+     },
+     "steps": [
+      {
+       "en": "Set the default policy first: deny all incoming traffic.",
+       "ar": "اضبط السياسة الافتراضية أولاً: منع كل حركة واردة."
+      },
+      {
+       "en": "Allow SSH (22/tcp) before enabling the firewall, so you do not cut your own connection.",
+       "ar": "اسمح بـ SSH (22/tcp) قبل تفعيل الجدار لكي لا تقطع اتصالك."
+      },
+      {
+       "en": "Allow HTTPS (443/tcp). Then enable the firewall.",
+       "ar": "اسمح بـ HTTPS (443/tcp) ثم فعّل الجدار."
+      },
+      {
+       "en": "A packet to port 3306 matches no allow rule, so it falls to the default policy and is denied.",
+       "ar": "حزمة المنفذ 3306 لا تطابق أي قاعدة سماح فتقع تحت السياسة الافتراضية وتُمنع."
+      }
+     ],
+     "ans": {
+      "en": "Default deny, allow 22 then 443, enable; port 3306 is denied.",
+      "ar": "منع افتراضي ثم سماح 22 ثم 443 ثم تفعيل؛ والمنفذ 3306 ممنوع."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "A /24 network has 256 hosts.",
+      "ar": "الشبكة /24 فيها 256 مضيفاً."
+     },
+     "cause": {
+      "en": "The student forgets the network and broadcast addresses.",
+      "ar": "ينسى الطالب عنوان الشبكة وعنوان البث."
+     },
+     "right": {
+      "en": "There are 256 addresses but 254 usable hosts.",
+      "ar": "هناك 256 عنواناً لكن المضيفين الصالحين 254."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I copied my private key to the server so I can log in.",
+      "ar": "نسخت مفتاحي الخاص إلى الخادم لأتمكن من الدخول."
+     },
+     "cause": {
+      "en": "The student mixes the two keys.",
+      "ar": "يخلط الطالب بين المفتاحين."
+     },
+     "right": {
+      "en": "Only the public key goes to the server. The private key never leaves your machine.",
+      "ar": "المفتاح العام فقط يذهب إلى الخادم. المفتاح الخاص لا يغادر جهازك أبداً."
+     }
+    },
+    {
+     "wrong": {
+      "en": "I enabled the firewall first, then added the SSH rule.",
+      "ar": "فعّلت الجدار أولاً ثم أضفت قاعدة SSH."
+     },
+     "cause": {
+      "en": "The student does not think of the current connection.",
+      "ar": "لا يفكر الطالب في الاتصال الحالي."
+     },
+     "right": {
+      "en": "Add the allow rule first, or use console access as a safety. Otherwise a remote server may become unreachable.",
+      "ar": "أضف قاعدة السماح أولاً أو احتفظ بوصول من وحدة التحكم للأمان. وإلا قد يصبح الخادم البعيد غير قابل للوصول."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Data-center basics and virtualization",
+    "ar": "أساسيات مراكز البيانات والمحاكاة الافتراضية"
+   },
+   "idea": [
+    {
+     "en": "A data center is a hotel for computers. The rooms are racks, the electricity and water come from several suppliers, the air conditioner works day and night, the guards control the doors, and there is a second generator in case the lights go off. A guest (a server) expects never to hear that the hotel is closed. Virtualization is dividing one big room with sliding walls: one physical machine is cut into several smaller virtual machines, each of which believes it has the whole building to itself.",
+     "ar": "مركز البيانات فندق للحواسيب. الغرف هي الخزائن (Racks)، والكهرباء والماء يأتيان من أكثر من مورّد، ومكيّف الهواء يعمل ليلاً ونهاراً، والحراس يتحكمون بالأبواب، وهناك مولّد ثانٍ إن انقطعت الأنوار. والنزيل (الخادم) لا يتوقع أن يسمع أن الفندق مغلق. أما المحاكاة الافتراضية (Virtualization) فتقسيم قاعة كبيرة بجدران منزلقة: يُقسَّم جهاز فيزيائي واحد إلى عدة آلات افتراضية أصغر، وتظن كل منها أن المبنى كله لها وحدها."
+    },
+    {
+     "en": "The picture stops being exact for redundancy: a hotel has a spare room, but a data center duplicates whole systems (power paths, cooling units, network links) so that one failure does not stop service, and each duplicate costs money, so the owner chooses the level of protection that the business needs.",
+     "ar": "والتشبيه لا يصحّ تماماً في التكرار (Redundancy): الفندق عنده غرفة احتياطية، أما مركز البيانات فيكرر أنظمة كاملة (مسارات الكهرباء ووحدات التبريد وروابط الشبكة) لكي لا يوقف عطل واحد الخدمة، وكل نسخة مكررة تكلّف مالاً، فيختار المالك مستوى الحماية الذي يحتاجه العمل."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Space: a rack is a standard frame; its height is counted in U where 1U = 1.75 inches = 44.45 mm, and a common full rack is 42U (42 x 1.75 = 73.5 inches of usable height). Power: watts (W) = volts x amps; a circuit of 230 V and 16 A can supply 230 x 16 = 3680 W, and a design keeps a safety margin below it. The power chain: utility supply, automatic transfer switch, UPS (uninterruptible power supply, batteries that bridge the gap), generator for long outages, power distribution units (PDU) in the rack; servers with two power supplies connect to two separate feeds, A and B. Cooling: almost all electrical power becomes heat, and 1 W is about 3.412 BTU per hour, so a rack drawing 3.5 kW produces about 11,942 BTU per hour. Cold air goes into the front of the racks and hot air leaves the back; hot aisle and cold aisle layouts (with containment) stop the two from mixing. Also sensors for temperature, humidity and water, fire detection and suppression, structured cabling with labels, and controlled physical access with logs. PUE (power usage effectiveness) = total facility power divided by IT equipment power; 1.0 would be perfect and lower is better.",
+     "ar": "المساحة: الخزانة (Rack) إطار قياسي يُعدّ ارتفاعه بوحدات U حيث 1U = 1.75 بوصة = 44.45 مم، والخزانة الكاملة الشائعة 42U (42×1.75 = 73.5 بوصة ارتفاعاً صالحاً). الطاقة: الواط (W) = الفولت × الأمبير؛ ودائرة 230 فولت و16 أمبير تعطي 230×16 = 3680 واط، ويُبقي التصميم هامش أمان تحتها. سلسلة الطاقة: إمداد المرفق العام ثم مفتاح النقل التلقائي ثم UPS (مزوّد طاقة غير منقطع: بطاريات تسدّ الفجوة) ثم مولّد للانقطاعات الطويلة ثم وحدات توزيع الطاقة (PDU) في الخزانة؛ والخوادم ذات مصدرَي الطاقة تتصل بمسارين منفصلين A وB. التبريد: تتحول كل الطاقة الكهربائية تقريباً إلى حرارة، والواط الواحد يساوي نحو 3.412 BTU في الساعة، فخزانة تسحب 3.5 كيلوواط تنتج نحو 11,942 BTU في الساعة. يدخل الهواء البارد من مقدمة الخزائن ويخرج الساخن من الخلف؛ وتنسيق الممرات الساخنة والباردة (مع العزل) يمنع اختلاطهما. وكذلك حساسات الحرارة والرطوبة والماء وكشف الحريق وإطفاؤه والكابلات المنظمة المعنونة والدخول المادي المضبوط مع سجلات. وPUE (فعالية استخدام الطاقة) = إجمالي طاقة المنشأة ÷ طاقة معدات تقنية المعلومات؛ والقيمة 1.0 مثالية وكلما انخفضت كان أفضل."
+    },
+    {
+     "en": "Redundancy: N is the capacity you need; N+1 is N plus one spare unit (so any single unit can fail); 2N is two full independent systems; 2N+1 adds a spare to that. Tier levels I to IV (a classification by the Uptime Institute) describe growing redundancy and the ability to repair without shutdown; check your course notes for the exact definitions. Availability = uptime divided by total time. Allowed downtime per year = (1 - availability) x 8760 hours: for 99.9 percent that is 8.76 hours, for 99.99 percent 52.56 minutes, for 99.999 percent 5.256 minutes. Components in series multiply (0.999 x 0.999 = 0.998001); two parallel copies fail only if both fail: 1 - (1 - A)^2. Virtualization: a hypervisor shares the hardware among virtual machines (VMs). Type 1 runs directly on the hardware (for example KVM, VMware ESXi, Microsoft Hyper-V); type 2 runs as an application on a normal OS (for example VirtualBox). Each VM has its own operating system, while containers share the host kernel and are lighter but isolated less strongly. Benefits: consolidation, snapshots, live migration, quick provisioning. Risks: one host failure stops many VMs, resource overcommit, VM sprawl, and the hypervisor itself must be patched and protected. A VM snapshot is not a backup.",
+     "ar": "التكرار: الرمز N هو الطاقة التي تحتاجها؛ وN+1 هي N مع وحدة احتياطية واحدة (فيمكن أن تتعطل أي وحدة واحدة)؛ و2N نظامان كاملان مستقلان؛ و2N+1 تضيف احتياطياً إلى ذلك. ومستويات Tier من I إلى IV (تصنيف من معهد Uptime Institute) تصف تكراراً متزايداً وقدرة على الإصلاح بلا إيقاف؛ ارجع إلى ملاحظات مقررك للتعريفات الدقيقة. التوافر (Availability) = زمن التشغيل ÷ الزمن الكلي. والتوقف المسموح سنوياً = (1 - التوافر) × 8760 ساعة: عند 99.9 بالمئة يكون 8.76 ساعة وعند 99.99 بالمئة 52.56 دقيقة وعند 99.999 بالمئة 5.256 دقيقة. والمكونات على التوالي تُضرب (0.999×0.999 = 0.998001)؛ ونسختان على التوازي تفشلان فقط إذا فشلتا معاً: 1 - (1 - A)^2. المحاكاة: المشرف الافتراضي (Hypervisor) يقسم العتاد بين آلات افتراضية (VMs). النوع 1 يعمل مباشرة على العتاد (مثل KVM وVMware ESXi وMicrosoft Hyper-V) والنوع 2 يعمل كتطبيق على نظام تشغيل عادي (مثل VirtualBox). لكل آلة نظام تشغيل خاص بها، أما الحاويات (Containers) فتشارك نواة المضيف وهي أخف لكن عزلها أضعف. الفوائد: التجميع والصور اللحظية والترحيل الحي والتجهيز السريع. المخاطر: تعطل مضيف واحد يوقف آلات كثيرة، وفرط تخصيص الموارد، وتكاثر الآلات بلا ضبط، ويجب ترقيع المشرف الافتراضي وحمايته. ولقطة الآلة الافتراضية ليست نسخاً احتياطياً."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now size a rack's power and cooling, state how much downtime a percentage allows, and plan virtual machine capacity with a spare host.",
+     "ar": "تستطيع الآن تقدير طاقة خزانة وتبريدها، وذكر كم توقف يسمح به نسبة التوافر، وتخطيط سعة الآلات الافتراضية مع مضيف احتياطي."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A rack holds 10 servers of 350 W each on one 230 V, 16 A circuit. Find the load, whether the circuit can supply it, the heat in BTU per hour, and PUE if the whole facility uses 1.5 times the IT power for this rack.",
+      "ar": "خزانة فيها 10 خوادم قدرة كل منها 350 واط على دائرة واحدة 230 فولت و16 أمبير. اوجد الحمل وهل تكفي الدائرة والحرارة بوحدة BTU في الساعة وPUE إذا كانت المنشأة كلها تستهلك 1.5 ضعف طاقة تقنية المعلومات لهذه الخزانة."
+     },
+     "steps": [
+      {
+       "en": "Load = 10 x 350 W = 3500 W = 3.5 kW.",
+       "ar": "الحمل = 10×350 = 3500 واط = 3.5 كيلوواط."
+      },
+      {
+       "en": "Circuit capacity = 230 x 16 = 3680 W. 3500 is less than 3680, so it fits, but the margin is only 180 W. An 11th server (3850 W) would not fit.",
+       "ar": "سعة الدائرة = 230×16 = 3680 واط. و3500 أقل من 3680 فتكفي لكن الهامش 180 واط فقط. والخادم الحادي عشر (3850 واط) لا يتسع."
+      },
+      {
+       "en": "Heat = 3500 W x 3.412 BTU/h per W = 11,942 BTU per hour (rounded).",
+       "ar": "الحرارة = 3500×3.412 = 11,942 BTU في الساعة (تقريباً)."
+      },
+      {
+       "en": "PUE = total power / IT power = 1.5 x 3.5 kW / 3.5 kW = 1.5. The total is 5.25 kW.",
+       "ar": "PUE = الطاقة الكلية ÷ طاقة تقنية المعلومات = (1.5×3.5) ÷ 3.5 = 1.5. والطاقة الكلية 5.25 كيلوواط."
+      }
+     ],
+     "ans": {
+      "en": "3.5 kW; circuit 3680 W is enough; about 11,942 BTU/h; PUE 1.5.",
+      "ar": "3.5 كيلوواط؛ والدائرة 3680 واط تكفي؛ نحو 11,942 BTU/h؛ وPUE يساوي 1.5."
+     }
+    },
+    {
+     "q": {
+      "en": "A company has 20 old servers that each use about 10 percent of their CPU. It wants to move them into VMs on identical new hosts, each host kept at most 50 percent busy, with one spare host (N+1). How many hosts are needed? And how much downtime per year does 99.99 percent availability allow?",
+      "ar": "شركة عندها 20 خادماً قديماً يستعمل كل منها نحو 10 بالمئة من معالجه. تريد نقلها إلى آلات افتراضية على مضيفات جديدة متطابقة، بحيث لا يزيد انشغال كل مضيف عن 50 بالمئة، مع مضيف احتياطي واحد (N+1). كم مضيفاً تحتاج؟ وكم توقفاً سنوياً يسمح به توافر 99.99 بالمئة؟"
+     },
+     "steps": [
+      {
+       "en": "Total load = 20 x 10 percent = 200 percent = 2.0 hosts of work.",
+       "ar": "الحمل الكلي = 20×10 بالمئة = 200 بالمئة = 2.0 من عمل مضيف."
+      },
+      {
+       "en": "Each host may carry 0.5, so hosts needed for the load = 2.0 / 0.5 = 4.",
+       "ar": "كل مضيف يحمل 0.5 فعدد المضيفين للحمل = 2.0÷0.5 = 4."
+      },
+      {
+       "en": "N+1: add one spare, so 4 + 1 = 5 hosts.",
+       "ar": "مبدأ N+1: أضف احتياطياً واحداً فيكون 4+1 = 5 مضيفات."
+      },
+      {
+       "en": "Downtime for 99.99 percent = 0.0001 x 8760 hours = 0.876 hours = 52.56 minutes per year.",
+       "ar": "التوقف عند 99.99 بالمئة = 0.0001×8760 = 0.876 ساعة = 52.56 دقيقة في السنة."
+      }
+     ],
+     "ans": {
+      "en": "5 hosts; 52.56 minutes of downtime per year.",
+      "ar": "5 مضيفات؛ و52.56 دقيقة توقف في السنة."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Redundancy means my data is backed up.",
+      "ar": "التكرار يعني أن بياناتي منسوخة احتياطياً."
+     },
+     "cause": {
+      "en": "The student mixes availability and protection from data loss.",
+      "ar": "يخلط الطالب بين التوافر والحماية من فقد البيانات."
+     },
+     "right": {
+      "en": "Redundancy keeps services running through a failure. Backup restores data after deletion or disaster. You need both.",
+      "ar": "التكرار يبقي الخدمة تعمل أثناء العطل. والنسخ الاحتياطي يعيد البيانات بعد الحذف أو الكارثة. وتحتاج الاثنين."
+     }
+    },
+    {
+     "wrong": {
+      "en": "A VM snapshot is a full backup.",
+      "ar": "لقطة الآلة الافتراضية نسخة احتياطية كاملة."
+     },
+     "cause": {
+      "en": "It looks like a saved copy.",
+      "ar": "تبدو كنسخة محفوظة."
+     },
+     "right": {
+      "en": "A snapshot depends on the same storage; if the storage fails, both are lost. Keep real backups elsewhere.",
+      "ar": "اللقطة تعتمد على التخزين نفسه؛ وإذا تعطل التخزين ضاعتا معاً. احتفظ بنسخ احتياطية حقيقية في مكان آخر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Two servers in series with 99 percent each give 99.99 percent.",
+      "ar": "خادمان على التوالي بتوافر 99 بالمئة لكل منهما يعطيان 99.99 بالمئة."
+     },
+     "cause": {
+      "en": "The student mixes up series and parallel.",
+      "ar": "يخلط الطالب بين التوالي والتوازي."
+     },
+     "right": {
+      "en": "In series, availability multiplies: 0.99 x 0.99 = 0.9801, which is 98.01 percent. In parallel, 1 - (0.01)^2 = 0.9999, which is 99.99 percent.",
+      "ar": "على التوالي يُضرب التوافر: 0.99×0.99 = 0.9801 أي 98.01 بالمئة. وعلى التوازي 1-(0.01)^2 = 0.9999 أي 99.99 بالمئة."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "Which operator adds output to the end of a file instead of overwriting it?",
+    "ar": "أي مشغّل يضيف المخرج إلى نهاية الملف بدل استبداله؟"
+   },
+   "ans": {
+    "en": "The operator >>.",
+    "ar": "المشغّل >>."
+   },
+   "sol": [
+    {
+     "en": "> overwrites the file.",
+     "ar": "المشغّل > يستبدل الملف."
+    },
+    {
+     "en": "The double arrow >> opens the file for appending.",
+     "ar": "المشغّل المزدوج >> يفتح الملف للإضافة."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "In which directory would you look for the SSH server settings, and in which for the logs?",
+    "ar": "في أي مجلد تبحث عن إعدادات خادم SSH وفي أي مجلد عن السجلات؟"
+   },
+   "ans": {
+    "en": "Settings in /etc (for example /etc/ssh); logs in /var/log.",
+    "ar": "الإعدادات في /etc (مثل /etc/ssh) والسجلات في /var/log."
+   },
+   "sol": [
+    {
+     "en": "Settings are text files in /etc.",
+     "ar": "الإعدادات ملفات نصية في /etc."
+    },
+    {
+     "en": "Logs change while the system runs, so they live under /var/log.",
+     "ar": "السجلات تتغير أثناء التشغيل فهي تحت /var/log."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "Convert rw-r--r-- to octal and say what each digit means.",
+    "ar": "حوّل rw-r--r-- إلى الثماني واذكر معنى كل رقم."
+   },
+   "ans": {
+    "en": "644: owner 6 (rw), group 4 (r), others 4 (r).",
+    "ar": "644: المالك 6 (rw) والمجموعة 4 (r) والآخرون 4 (r)."
+   },
+   "sol": [
+    {
+     "en": "Owner rw- = 4+2 = 6.",
+     "ar": "المالك rw- = 4+2 = 6."
+    },
+    {
+     "en": "Group r-- = 4.",
+     "ar": "المجموعة r-- = 4."
+    },
+    {
+     "en": "Others r-- = 4, so the mode is 644.",
+     "ar": "الآخرون r-- = 4 فالصلاحية 644."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "In the line ali:x:1002:1005:Ali S:/home/ali:/usr/sbin/nologin, give the UID and GID and say whether Ali can log in interactively.",
+    "ar": "في السطر ali:x:1002:1005:Ali S:/home/ali:/usr/sbin/nologin اذكر UID وGID وهل يستطيع علي الدخول التفاعلي."
+   },
+   "ans": {
+    "en": "UID 1002, GID 1005; no, the nologin shell blocks interactive login.",
+    "ar": "UID هو 1002 وGID هو 1005؛ لا، فالصدفة nologin تمنع الدخول التفاعلي."
+   },
+   "sol": [
+    {
+     "en": "Fields are separated by colons: name, x, UID, GID, comment, home, shell.",
+     "ar": "الحقول تفصلها نقطتان رأسيتان: الاسم وx وUID وGID والتعليق والمنزل والصدفة."
+    },
+    {
+     "en": "Third field 1002 is the UID, fourth 1005 is the GID.",
+     "ar": "الحقل الثالث 1002 هو UID والرابع 1005 هو GID."
+    },
+    {
+     "en": "The shell is nologin, so interactive login is refused.",
+     "ar": "الصدفة nologin فيُرفض الدخول التفاعلي."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "Which signal does plain kill send, what is its number, and what exit status does a process show after it dies from it?",
+    "ar": "أي إشارة يرسلها kill العادي وما رقمها وما حالة خروج العملية بعد أن تموت بها؟"
+   },
+   "ans": {
+    "en": "SIGTERM, number 15, exit status 143.",
+    "ar": "SIGTERM ورقمها 15 وحالة الخروج 143."
+   },
+   "sol": [
+    {
+     "en": "Plain kill PID sends the polite request SIGTERM.",
+     "ar": "الأمر kill PID يرسل الطلب المهذب SIGTERM."
+    },
+    {
+     "en": "Its number is 15.",
+     "ar": "رقمها 15."
+    },
+    {
+     "en": "Exit status = 128 + 15 = 143.",
+     "ar": "حالة الخروج = 128+15 = 143."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 5,
+   "q": {
+    "en": "You installed a service and want it to start at every boot. Which systemctl command do you use? Does it also start it now?",
+    "ar": "ثبّتّ خدمة وتريد أن تبدأ عند كل إقلاع. أي أمر systemctl تستعمل؟ وهل يشغّلها الآن؟"
+   },
+   "ans": {
+    "en": "systemctl enable name; no, it does not start it now (use start for that).",
+    "ar": "systemctl enable name؛ لا، لا يشغّلها الآن (استعمل start لذلك)."
+   },
+   "sol": [
+    {
+     "en": "enable adds the unit to the boot sequence.",
+     "ar": "الأمر enable يضيف الوحدة إلى تسلسل الإقلاع."
+    },
+    {
+     "en": "start runs it in the present session; they are separate.",
+     "ar": "والأمر start يشغّلها الآن؛ وهما منفصلان."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "Three copies of a company's data are on three disks in the same server room. Which parts of the 3-2-1 rule fail?",
+    "ar": "ثلاث نسخ من بيانات شركة على ثلاثة أقراص في غرفة الخوادم نفسها. أي أجزاء قاعدة 3-2-1 تفشل؟"
+   },
+   "ans": {
+    "en": "The 3 is met; the 2 (two media types) and the 1 (off-site) fail.",
+    "ar": "الرقم 3 متحقق؛ ويفشل الرقم 2 (نوعا وسائط) والرقم 1 (خارج الموقع)."
+   },
+   "sol": [
+    {
+     "en": "Three copies: the first number is met.",
+     "ar": "ثلاث نسخ: الرقم الأول متحقق."
+    },
+    {
+     "en": "All three are disks: only one media type, so the 2 fails.",
+     "ar": "الثلاث أقراص: نوع وسائط واحد فيفشل الرقم 2."
+    },
+    {
+     "en": "All are in one room: nothing is off-site, so a fire loses everything and the 1 fails.",
+     "ar": "كلها في غرفة واحدة: لا شيء خارج الموقع فيفقد الحريق كل شيء ويفشل الرقم 1."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "An 8-core server shows a load average of 9.0. Express the load per core as a percentage and say what it means.",
+    "ar": "خادم بثمانية أنوية يعرض متوسط حمل 9.0. عبّر عن الحمل لكل نواة بنسبة مئوية واذكر معناه."
+   },
+   "ans": {
+    "en": "9.0 / 8 = 1.125, that is 112.5 percent: slightly overloaded, a small queue.",
+    "ar": "9.0÷8 = 1.125 أي 112.5 بالمئة: حمل زائد قليلاً وطابور صغير."
+   },
+   "sol": [
+    {
+     "en": "Load per core = 9.0 / 8 = 1.125.",
+     "ar": "الحمل لكل نواة = 9.0÷8 = 1.125."
+    },
+    {
+     "en": "As a percentage that is 112.5 percent.",
+     "ar": "بالنسبة المئوية 112.5 بالمئة."
+    },
+    {
+     "en": "Above 100 percent means processes wait for the CPU; check top for the cause.",
+     "ar": "ما فوق 100 بالمئة يعني أن العمليات تنتظر المعالج؛ افحص top لمعرفة السبب."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "Write a cron schedule that runs a job every 10 minutes, and say how many times it runs in a day.",
+    "ar": "اكتب جدولة cron تشغّل مهمة كل 10 دقائق واذكر كم مرة تعمل في اليوم."
+   },
+   "ans": {
+    "en": "*/10 * * * * command; 144 runs per day.",
+    "ar": "*/10 * * * * command؛ و144 تشغيلاً في اليوم."
+   },
+   "sol": [
+    {
+     "en": "*/10 in the minute field means every 10 minutes; the other fields are stars.",
+     "ar": "*/10 في حقل الدقيقة تعني كل 10 دقائق، والحقول الأخرى نجوم."
+    },
+    {
+     "en": "Per hour: 60 / 10 = 6 runs.",
+     "ar": "في الساعة: 60÷10 = 6 تشغيلات."
+    },
+    {
+     "en": "Per day: 6 x 24 = 144.",
+     "ar": "في اليوم: 6×24 = 144."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "For the network 10.0.0.0/28, find the netmask and the number of usable hosts.",
+    "ar": "للشبكة 10.0.0.0/28 اوجد القناع وعدد المضيفين الصالحين."
+   },
+   "ans": {
+    "en": "Mask 255.255.255.240; 14 usable hosts.",
+    "ar": "القناع 255.255.255.240؛ و14 مضيفاً صالحاً."
+   },
+   "sol": [
+    {
+     "en": "/28 leaves 32 - 28 = 4 host bits, so 2^4 = 16 addresses.",
+     "ar": "البادئة /28 تترك 32-28 = 4 بتات للمضيف فالعناوين 2^4 = 16."
+    },
+    {
+     "en": "Usable = 16 - 2 = 14 (minus network and broadcast).",
+     "ar": "الصالحة = 16-2 = 14 (ناقص عنوان الشبكة والبث)."
+    },
+    {
+     "en": "Last octet mask: 256 - 16 = 240, so 255.255.255.240.",
+     "ar": "قناع الثمانية الأخيرة: 256-16 = 240 فيكون 255.255.255.240."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "How many hours of downtime per year does an availability of 99.9 percent allow?",
+    "ar": "كم ساعة توقف في السنة يسمح بها توافر 99.9 بالمئة؟"
+   },
+   "ans": {
+    "en": "8.76 hours per year.",
+    "ar": "8.76 ساعة في السنة."
+   },
+   "sol": [
+    {
+     "en": "A year has 365 x 24 = 8760 hours.",
+     "ar": "السنة 365×24 = 8760 ساعة."
+    },
+    {
+     "en": "Unavailable fraction = 1 - 0.999 = 0.001.",
+     "ar": "الكسر غير المتاح = 1-0.999 = 0.001."
+    },
+    {
+     "en": "0.001 x 8760 = 8.76 hours.",
+     "ar": "0.001×8760 = 8.76 ساعة."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 2,
+   "q": {
+    "en": "With umask 025, give the mode of a new file and a new directory. Then apply chmod u-w,g+w,o+r to the new file and give the final octal mode.",
+    "ar": "مع umask 025 اكتب صلاحيات ملف جديد ومجلد جديد. ثم طبّق chmod u-w,g+w,o+r على الملف الجديد واكتب الصلاحيات النهائية بالثماني."
+   },
+   "ans": {
+    "en": "File 642, directory 752; after the chmod the file is 466.",
+    "ar": "الملف 642 والمجلد 752؛ وبعد chmod يصير الملف 466."
+   },
+   "sol": [
+    {
+     "en": "File base 666: owner 6, group 6 minus w = 4, others 6 minus r and x (x is absent) = 2, so 642.",
+     "ar": "أساس الملف 666: المالك 6 والمجموعة 6 ناقص w أي 4 والآخرون 6 ناقص r وx (x غير موجودة) أي 2، فالنتيجة 642."
+    },
+    {
+     "en": "Directory base 777: 7, 7 minus w = 5, 7 minus r and x = 2, so 752.",
+     "ar": "أساس المجلد 777: 7 و7 ناقص w أي 5 و7 ناقص r وx أي 2، فالنتيجة 752."
+    },
+    {
+     "en": "Start from 642 = rw- r-- -w-. u-w: owner becomes r-- = 4. g+w: group becomes rw- = 6. o+r: others become rw- = 6.",
+     "ar": "ابدأ من 642 = rw- r-- -w-. الأمر u-w: يصير المالك r-- أي 4. والأمر g+w: تصير المجموعة rw- أي 6. والأمر o+r: يصير الآخرون rw- أي 6."
+    },
+    {
+     "en": "Final mode: 466.",
+     "ar": "الصلاحيات النهائية: 466."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "A server has 300 GB. A full backup is made on Sunday and a 15 GB incremental on each of Monday to Saturday. The disk fails on Thursday morning before the Thursday backup. Which sets are needed and how many GB are restored? What if differentials were used instead (15 GB of new data per day, not repeated)?",
+    "ar": "خادم فيه 300 GB. تُؤخذ نسخة كاملة يوم الأحد ونسخة تزايدية 15 GB كل يوم من الاثنين إلى السبت. تعطل القرص صباح الخميس قبل نسخة الخميس. ما المجموعات المطلوبة وكم GB تُسترجع؟ وماذا لو استُعملت تفاضلية بدلاً منها (15 GB جديدة كل يوم وغير مكررة)؟"
+   },
+   "ans": {
+    "en": "Incremental: full + Mon + Tue + Wed = 4 sets, 345 GB. Differential: full + Wednesday differential = 2 sets, 345 GB.",
+    "ar": "التزايدية: الكاملة + الاثنين + الثلاثاء + الأربعاء = 4 مجموعات و345 GB. التفاضلية: الكاملة + تفاضلية الأربعاء = مجموعتان و345 GB."
+   },
+   "sol": [
+    {
+     "en": "The latest backup before the failure is Wednesday night.",
+     "ar": "آخر نسخة قبل التعطل هي ليلة الأربعاء."
+    },
+    {
+     "en": "Incremental chain: Sunday full (300) + Monday (15) + Tuesday (15) + Wednesday (15) = 4 sets and 300 + 45 = 345 GB.",
+     "ar": "سلسلة التزايدية: كاملة الأحد (300) + الاثنين (15) + الثلاثاء (15) + الأربعاء (15) = 4 مجموعات و300+45 = 345 GB."
+    },
+    {
+     "en": "Differential: Wednesday's differential holds all changes since Sunday: 3 x 15 = 45 GB, so the full (300) + that one (45) = 2 sets and 345 GB.",
+     "ar": "التفاضلية: تفاضلية الأربعاء تحمل كل التغييرات منذ الأحد: 3×15 = 45 GB فالكاملة (300) + هذه (45) = مجموعتان و345 GB."
+    },
+    {
+     "en": "Same data restored, but with fewer sets for the differential, and the differential file is larger each day.",
+     "ar": "البيانات المسترجعة واحدة لكن المجموعات أقل في التفاضلية، وملف التفاضلية يكبر كل يوم."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 10,
+   "q": {
+    "en": "Plan subnets inside 192.168.1.0/24 for three departments needing 50, 25 and 10 hosts. Give the prefix, network and broadcast address of each, using the largest first.",
+    "ar": "خطط شبكات فرعية داخل 192.168.1.0/24 لثلاثة أقسام تحتاج 50 و25 و10 مضيفين. اذكر لكل منها البادئة وعنوان الشبكة وعنوان البث، ابدأ بالأكبر."
+   },
+   "ans": {
+    "en": "50 hosts: 192.168.1.0/26 (broadcast .63); 25 hosts: 192.168.1.64/27 (broadcast .95); 10 hosts: 192.168.1.96/28 (broadcast .111).",
+    "ar": "50 مضيفاً: 192.168.1.0/26 (البث .63)؛ 25 مضيفاً: 192.168.1.64/27 (البث .95)؛ 10 مضيفين: 192.168.1.96/28 (البث .111)."
+   },
+   "sol": [
+    {
+     "en": "50 hosts need 2^n - 2 at least 50: /26 gives 62. Block 64: 192.168.1.0 to .63.",
+     "ar": "50 مضيفاً تحتاج 2^n-2 ≥ 50: البادئة /26 تعطي 62. الكتلة 64: من 192.168.1.0 إلى .63."
+    },
+    {
+     "en": "25 hosts: /27 gives 30. Block 32 starts after the first: .64 to .95.",
+     "ar": "25 مضيفاً: /27 تعطي 30. كتلة 32 تبدأ بعد الأولى: من .64 إلى .95."
+    },
+    {
+     "en": "10 hosts: /28 gives 14. Block 16 starts at .96 and ends at .111.",
+     "ar": "10 مضيفين: /28 تعطي 14. كتلة 16 تبدأ عند .96 وتنتهي عند .111."
+    },
+    {
+     "en": "Allocating the largest first keeps blocks aligned and wastes less.",
+     "ar": "البدء بالأكبر يُبقي الكتل متراصفة ويهدر أقل."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "A VG has a single 100 GiB PV with 4 MiB extents. You create a 30 GiB LV. How many extents does the LV have, and how many remain free in the VG (ignore metadata)?",
+    "ar": "مجموعة أحجام من PV واحد حجمه 100 GiB ومقاطعه 4 MiB. أنشأت LV بحجم 30 GiB. كم مقطعاً في LV وكم يبقى حراً في VG (تجاهل البيانات الوصفية)؟"
+   },
+   "ans": {
+    "en": "LV 7680 extents; free 17920 extents (70 GiB).",
+    "ar": "في LV عدد 7680 مقطعاً؛ والحر 17920 مقطعاً (70 GiB)."
+   },
+   "sol": [
+    {
+     "en": "One GiB = 1024 MiB, so one GiB has 1024 / 4 = 256 extents.",
+     "ar": "الـGiB الواحد = 1024 MiB فيه 1024÷4 = 256 مقطعاً."
+    },
+    {
+     "en": "VG: 100 x 256 = 25600 extents. LV: 30 x 256 = 7680 extents.",
+     "ar": "VG: 100×256 = 25600 مقطعاً. وLV: 30×256 = 7680 مقطعاً."
+    },
+    {
+     "en": "Free: 25600 - 7680 = 17920 extents = 17920 / 256 = 70 GiB.",
+     "ar": "الحر: 25600-7680 = 17920 مقطعاً = 17920÷256 = 70 GiB."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 11,
+   "q": {
+    "en": "Two web servers of 99 percent availability each run in parallel behind one load balancer of 99.9 percent, which is in series with them. Find the total availability and the downtime per year.",
+    "ar": "خادما ويب بتوافر 99 بالمئة لكل منهما يعملان على التوازي خلف موازن حمل بتوافر 99.9 بالمئة على التوالي معهما. اوجد التوافر الكلي والتوقف السنوي."
+   },
+   "ans": {
+    "en": "Total 0.9989001 (about 99.89 percent); about 9.64 hours of downtime per year.",
+    "ar": "التوافر الكلي 0.9989001 (نحو 99.89 بالمئة)؛ والتوقف السنوي نحو 9.64 ساعة."
+   },
+   "sol": [
+    {
+     "en": "Parallel pair: fails only if both fail: 1 - 0.01 x 0.01 = 1 - 0.0001 = 0.9999.",
+     "ar": "الزوج المتوازي يفشل فقط إذا فشل الاثنان: 1-0.01×0.01 = 1-0.0001 = 0.9999."
+    },
+    {
+     "en": "In series with the balancer: 0.999 x 0.9999 = 0.9989001.",
+     "ar": "على التوالي مع الموازن: 0.999×0.9999 = 0.9989001."
+    },
+    {
+     "en": "Downtime = (1 - 0.9989001) x 8760 = 0.0010999 x 8760 = 9.635 hours, about 9.64.",
+     "ar": "التوقف = (1-0.9989001)×8760 = 0.0010999×8760 = 9.635 ساعة أي نحو 9.64."
+    },
+    {
+     "en": "The weakest link is the single load balancer, so duplicate it too.",
+     "ar": "الحلقة الأضعف هي موازن الحمل المفرد فكرّره أيضاً."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "A script exits with status 130, another with 137 and another with 139. Which signal ended each, and what do they mean?",
+    "ar": "سكربت انتهى بالحالة 130 وآخر بـ137 وآخر بـ139. أي إشارة أنهت كلاً منها وما معناها؟"
+   },
+   "ans": {
+    "en": "130 = 128 + 2 (SIGINT, Ctrl+C); 137 = 128 + 9 (SIGKILL); 139 = 128 + 11 (SIGSEGV, a memory access error in the program).",
+    "ar": "130 = 128+2 (SIGINT أي Ctrl+C)؛ 137 = 128+9 (SIGKILL)؛ 139 = 128+11 (SIGSEGV خطأ في الوصول إلى الذاكرة داخل البرنامج)."
+   },
+   "sol": [
+    {
+     "en": "A status above 128 means the process was ended by signal (status - 128).",
+     "ar": "حالة أعلى من 128 تعني أن العملية أنهتها إشارة (الحالة - 128)."
+    },
+    {
+     "en": "130 - 128 = 2: SIGINT, a user pressed Ctrl+C.",
+     "ar": "130-128 = 2: وهي SIGINT أي أن المستخدم ضغط Ctrl+C."
+    },
+    {
+     "en": "137 - 128 = 9: SIGKILL, forced end (often by an administrator or the out-of-memory killer).",
+     "ar": "137-128 = 9: وهي SIGKILL أي إنهاء قسري (غالباً من مدير أو من قاتل نفاد الذاكرة)."
+    },
+    {
+     "en": "139 - 128 = 11: SIGSEGV, a crash of the program, so look in the logs.",
+     "ar": "139-128 = 11: وهي SIGSEGV أي انهيار البرنامج فانظر في السجلات."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "User lina is in groups dev and ops. Write the command that adds her to group backup and keeps dev and ops. What happens if you forget the -a?",
+    "ar": "المستخدمة lina في المجموعتين dev وops. اكتب الأمر الذي يضيفها إلى المجموعة backup مع بقائها في dev وops. وماذا يحدث إن نسيت -a؟"
+   },
+   "ans": {
+    "en": "usermod -aG backup lina; without -a she keeps only backup (and her primary group).",
+    "ar": "usermod -aG backup lina؛ وبدون -a تبقى في backup فقط (ومجموعتها الرئيسية)."
+   },
+   "sol": [
+    {
+     "en": "-G sets the list of extra groups.",
+     "ar": "الخيار -G يضبط قائمة المجموعات الإضافية."
+    },
+    {
+     "en": "-a appends to the current list instead of replacing it.",
+     "ar": "الخيار -a يضيف إلى القائمة الحالية بدل استبدالها."
+    },
+    {
+     "en": "Without -a the list becomes just backup, so dev and ops are lost.",
+     "ar": "بدون -a تصير القائمة backup فقط فتضيع dev وops."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Operating Systems principles: processes, memory, files and scheduling, which this course applies to real servers.",
+    "ar": "مبادئ نظم التشغيل (Operating Systems): العمليات والذاكرة والملفات والجدولة، وهذا المقرر يطبقها على خوادم حقيقية."
+   },
+   {
+    "en": "Computer Networks: the layers, IP addressing, TCP and UDP behind the networking topic.",
+    "ar": "شبكات الحاسب (Computer Networks): الطبقات وعنونة IP وTCP وUDP التي يقوم عليها موضوع الشبكات."
+   }
+  ],
+  "after": [
+   {
+    "en": "Information and network security: hardening, intrusion detection and incident response.",
+    "ar": "أمن المعلومات والشبكات: التقوية وكشف التسلل والاستجابة للحوادث."
+   },
+   {
+    "en": "Cloud computing and DevOps: virtual machines, containers and automation of the work learned here.",
+    "ar": "الحوسبة السحابية وDevOps: الآلات الافتراضية والحاويات وأتمتة ما تعلمته هنا."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Convert permissions both ways between rwx text and octal, and always show the sum 4+2+1 per group.",
+   "ar": "حوّل الصلاحيات في الاتجاهين بين نص rwx والثماني، واعرض دائماً الجمع 4+2+1 لكل فئة."
+  },
+  {
+   "en": "For umask questions, start from 666 for files and 777 for directories and think in bits, not only subtraction.",
+   "ar": "في أسئلة umask ابدأ من 666 للملفات و777 للمجلدات وفكّر بالبتات لا بالطرح فقط."
+  },
+  {
+   "en": "Name the directory for each kind of file: /etc settings, /var/log logs, /home users, /tmp temporary.",
+   "ar": "سمِّ المجلد المناسب لكل نوع ملف: /etc للإعدادات و/var/log للسجلات و/home للمستخدمين و/tmp للمؤقت."
+  },
+  {
+   "en": "Explain a pipeline one command at a time, and state what each stage receives and passes on.",
+   "ar": "اشرح الأنبوب أمراً أمراً، وبيّن ما يستلمه كل مرحلة وما تمرّره."
+  },
+  {
+   "en": "For signals, give the order TERM then KILL, and the numbers 15 and 9; add 128 for exit status.",
+   "ar": "في الإشارات اذكر الترتيب TERM ثم KILL والرقمين 15 و9؛ وأضف 128 لحالة الخروج."
+  },
+  {
+   "en": "For backups, name the type, the schedule, the number of sets to restore, and the RPO and RTO.",
+   "ar": "في النسخ الاحتياطي اذكر النوع والجدول وعدد المجموعات المطلوبة للاسترجاع وRPO وRTO."
+  },
+  {
+   "en": "For subnets, write the block size, the network and broadcast addresses, and usable hosts as 2^n - 2.",
+   "ar": "في الشبكات الفرعية اكتب حجم الكتلة وعنواني الشبكة والبث والمضيفين الصالحين 2^n-2."
+  },
+  {
+   "en": "Case question: give the order diagnose, change safely, verify, document, and say what you check in the logs first.",
+   "ar": "سؤال الحالة: اذكر الترتيب تشخيص ثم تغيير آمن ثم تحقق ثم توثيق، وما تفحصه أولاً في السجلات."
+  },
+  {
+   "en": "Compare terms in a small table in words: hard and symbolic links, enable and start, full, incremental and differential.",
+   "ar": "قارن المصطلحات بجدول صغير بالكلمات: الرابط الصلب والرمزي، وenable وstart، والكاملة والتزايدية والتفاضلية."
+  },
+  {
+   "en": "Show calculations: LVM sizes, extents, load per core, downtime per year, rack watts. Write units every time.",
+   "ar": "أظهر الحسابات: أحجام LVM والمقاطع والحمل لكل نواة والتوقف السنوي وواط الخزانة. واكتب الوحدات في كل مرة."
+  },
+  {
+   "en": "Use the safe answer in security questions: least privilege, default deny, keys not passwords, tested backups.",
+   "ar": "في أسئلة الأمن اختر الجواب الآمن: أقل امتياز ومنع افتراضي ومفاتيح لا كلمات مرور ونسخ مختبرة."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Octal: r=4 w=2 x=1; rwx=7 r-x=5 r--=4 rw-=6.",
+   "ar": "الثماني: r=4 وw=2 وx=1؛ rwx=7 وr-x=5 وr--=4 وrw-=6."
+  },
+  {
+   "en": "Files start at 666 and directories at 777; result = base AND NOT umask.",
+   "ar": "الملفات تبدأ 666 والمجلدات 777؛ النتيجة = الأساس AND NOT القناع."
+  },
+  {
+   "en": "umask 022: files 644, dirs 755. umask 027: files 640, dirs 750. umask 077: files 600, dirs 700.",
+   "ar": "umask 022: الملفات 644 والمجلدات 755. وumask 027: 640 و750. وumask 077: 600 و700."
+  },
+  {
+   "en": "Special bits: setuid 4, setgid 2, sticky 1 (for example 1777 on /tmp, 2770 for a shared group folder).",
+   "ar": "البتات الخاصة: setuid=4 وsetgid=2 وsticky=1 (مثل 1777 لـ /tmp و2770 لمجلد مجموعة مشترك)."
+  },
+  {
+   "en": "Pipe |: stdout to stdin. >: overwrite. >>: append. 2>: errors. Exit status 0 is success.",
+   "ar": "الأنبوب |: المخرج إلى المدخل. >: استبدال. >>: إضافة. 2>: الأخطاء. حالة الخروج 0 نجاح."
+  },
+  {
+   "en": "/etc settings, /var/log logs, /home users, /tmp temporary, /dev devices, /proc live kernel data.",
+   "ar": "/etc إعدادات، /var/log سجلات، /home مستخدمون، /tmp مؤقت، /dev أجهزة، /proc بيانات النواة الحية."
+  },
+  {
+   "en": "passwd line: name:x:UID:GID:comment:home:shell. Hashes are in /etc/shadow.",
+   "ar": "سطر passwd: الاسم:x:UID:GID:تعليق:المنزل:الصدفة. والبصمات في /etc/shadow."
+  },
+  {
+   "en": "Add to a group with usermod -aG; without -a the other groups are lost.",
+   "ar": "الإضافة لمجموعة بـ usermod -aG؛ وبدون -a تضيع المجموعات الأخرى."
+  },
+  {
+   "en": "Signals: TERM 15 (polite, default), KILL 9 (forced), HUP 1 (reload), STOP 19, CONT 18. Exit status after a signal = 128 + N.",
+   "ar": "الإشارات: TERM 15 (مهذبة وافتراضية) وKILL 9 (قسرية) وHUP 1 (إعادة تحميل) وSTOP 19 وCONT 18. حالة الخروج بعد إشارة = 128+N."
+  },
+  {
+   "en": "nice: -20 highest priority, 19 lowest.",
+   "ar": "nice: القيمة -20 أعلى أولوية و19 أدناها."
+  },
+  {
+   "en": "apt update refreshes the list; apt upgrade installs. systemctl start is now, enable is at boot.",
+   "ar": "apt update يحدّث القائمة وapt upgrade يثبّت. وsystemctl start الآن وenable عند الإقلاع."
+  },
+  {
+   "en": "MBR limit with 512-byte sectors: 2^32 x 512 B = 2 TiB. GPT removes it.",
+   "ar": "حد MBR مع قطاعات 512 بايت: 2^32×512 بايت = 2 TiB. وGPT يزيله."
+  },
+  {
+   "en": "LVM: PV is a disk, VG is the pool, LV is the slice; lvextend -r grows the file system too.",
+   "ar": "LVM: PV هو القرص وVG المجمّع وLV الشريحة؛ وlvextend -r يكبّر نظام الملفات أيضاً."
+  },
+  {
+   "en": "3-2-1: 3 copies, 2 media, 1 off-site (plus one offline or immutable copy). Test restores.",
+   "ar": "3-2-1: ثلاث نسخ ونوعا وسائط ونسخة خارج الموقع (مع نسخة غير متصلة أو غير قابلة للتعديل). واختبر الاسترجاع."
+  },
+  {
+   "en": "Incremental: since last backup, restore = full + all incrementals. Differential: since last full, restore = full + latest.",
+   "ar": "التزايدية: منذ آخر نسخة، والاسترجاع = الكاملة + كل التزايديات. والتفاضلية: منذ آخر كاملة، والاسترجاع = الكاملة + الأحدث."
+  },
+  {
+   "en": "Load per core = load average / cores; above 1.0 means a queue.",
+   "ar": "الحمل لكل نواة = متوسط الحمل ÷ عدد الأنوية؛ وما فوق 1.0 يعني طابوراً."
+  },
+  {
+   "en": "cron: minute hour day month weekday command; */n every n; 0 and 7 are Sunday.",
+   "ar": "cron: دقيقة ساعة يوم شهر يوم_أسبوع أمر؛ و*/n كل n؛ و0 و7 الأحد."
+  },
+  {
+   "en": "Subnet: usable hosts = 2^(32-n) - 2; /24=254, /26=62, /27=30, /28=14.",
+   "ar": "الشبكة الفرعية: المضيفون = 2^(32-n)-2؛ /24=254 و/26=62 و/27=30 و/28=14."
+  },
+  {
+   "en": "DHCP = DORA: Discover, Offer, Request, Acknowledge. DNS records: A, AAAA, CNAME, MX, NS, PTR, TXT.",
+   "ar": "DHCP = DORA: Discover وOffer وRequest وAcknowledge. سجلات DNS: A وAAAA وCNAME وMX وNS وPTR وTXT."
+  },
+  {
+   "en": "Downtime per year = (1 - availability) x 8760 h: 99.9% = 8.76 h, 99.99% = 52.56 min.",
+   "ar": "التوقف السنوي = (1-التوافر)×8760 ساعة: 99.9% يساوي 8.76 ساعة و99.99% يساوي 52.56 دقيقة."
+  },
+  {
+   "en": "Series multiplies availability; parallel is 1 - (1 - A)^2. PUE = total power / IT power.",
+   "ar": "على التوالي يُضرب التوافر؛ وعلى التوازي 1-(1-A)^2. وPUE = الطاقة الكلية ÷ طاقة تقنية المعلومات."
+  }
+ ]
+}

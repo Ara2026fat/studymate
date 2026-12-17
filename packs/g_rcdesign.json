@@ -1,0 +1,2304 @@
+{
+ "id": "g_rcdesign",
+ "v": 1,
+ "title": {
+  "en": "Reinforced Concrete Design",
+  "ar": "تصميم الخرسانة المسلحة (Reinforced Concrete Design)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Almost every building, bridge, tank, foundation and pipe rack around you is made of reinforced concrete. This course teaches how an engineer decides the size of the concrete and the amount of steel inside it, so that the member carries its loads safely, does not sag too much and does not crack badly.",
+    "ar": "تكاد كل مباني ما حولك وجسورها وخزاناتها وأساساتها وحوامل أنابيبها تُصنع من الخرسانة المسلحة (Reinforced Concrete). ويعلّمك هذا المقرر كيف يقرر المهندس أبعاد الخرسانة وكمية حديد التسليح داخلها، حتى يحمل العنصر أحماله بأمان ولا يهبط كثيرا ولا يتشقق تشققا مؤذيا."
+   },
+   {
+    "en": "The whole course rests on one simple picture: concrete is strong in squeezing (compression) and weak in pulling (tension), steel is strong in pulling. We put each material where it works best, and then balance the forces: the compression force equals the tension force. If you master that balance, you master the course.",
+    "ar": "يقوم المقرر كله على صورة بسيطة: الخرسانة قوية في الضغط (compression) وضعيفة في الشد (tension)، والحديد قوي في الشد. فنضع كل مادة حيث تعمل أفضل، ثم نوازن القوى: قوة الضغط تساوي قوة الشد. وإذا أتقنت هذه الموازنة فقد أتقنت المقرر."
+   }
+  ],
+  "where": [
+   {
+    "en": "Civil and structural engineers use it daily for beams, slabs, columns and footings of houses, towers, hospitals and bridges. Contractors and site engineers use the same ideas to read drawings and check bar sizes and spacing.",
+    "ar": "يستعمله المهندسون المدنيون والإنشائيون يوميا في جسور وبلاطات وأعمدة وأساسات البيوت والأبراج والمستشفيات والجسور. ويستعمل مهندسو المواقع والمقاولون الأفكار نفسها لقراءة المخططات ومراجعة أقطار الحديد والمسافات بينه."
+   },
+   {
+    "en": "Plant and refinery engineers meet reinforced concrete in equipment foundations, pipe supports, tank rings and trenches. Even if you do not design them, you must understand what the drawings and the engineer are asking for.",
+    "ar": "ويصادف مهندسو المصانع والمصافي الخرسانة المسلحة في أساسات المعدات وركائز الأنابيب وحلقات الخزانات والخنادق. وحتى إن لم تصممها بنفسك فيجب أن تفهم ما تطلبه المخططات والمهندس المصمم."
+   }
+  ],
+  "journey": [
+   {
+    "en": "We begin with the materials and the design idea (strength design with load factors). Then we follow a beam as the load grows from zero to failure, and turn that picture into the stress block and the two equations $C=T$ and $M_n=A_s f_y(d-a/2)$.",
+    "ar": "نبدأ بالمواد وفكرة التصميم (التصميم بالمقاومة مع معاملات الأحمال). ثم نتابع جسرا وهو يتعرض لحمل يزيد من الصفر حتى الانهيار، ونحوّل هذه الصورة إلى كتلة الإجهاد (stress block) وإلى معادلتين هما $C=T$ و $M_n=A_s f_y(d-a/2)$."
+   },
+   {
+    "en": "Next come analysis and design of beams (single steel, double steel, T-beams), shear and stirrups, bar anchorage, deflection and cracking, one-way slabs, short columns and footings. Important: design codes (ACI 318 and the Saudi Building Code SBC 304) differ in factors and details, so every constant in this pack (strength factors, 0.85, $\\beta_1$, minimum steel, load factors) is a common ACI-style value used as an example. Always take the values given in your question or your course code.",
+    "ar": "بعد ذلك يأتي تحليل وتصميم الجسور (حديد منفرد وحديد مزدوج والجسور T)، ثم القص والكانات، وتثبيت الأسياخ، والهطول (deflection) والتشقق، والبلاطات باتجاه واحد، والأعمدة القصيرة والأساسات. تنبيه مهم: الكودات التصميمية (ACI 318 وكود البناء السعودي SBC 304) تختلف في المعاملات والتفاصيل، ولذلك فكل ثابت في هذه الحزمة (معاملات المقاومة و 0.85 و $\\beta_1$ والحد الأدنى للحديد ومعاملات الأحمال) هو قيمة شائعة بأسلوب ACI نستعملها مثالا. خذ دائما القيم المعطاة في سؤالك أو في كود مقررك."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Concrete and steel: properties and why they work together",
+   "ar": "الخرسانة والحديد: خواصهما ولماذا يعملان معا"
+  },
+  {
+   "en": "Design philosophy: working stress and strength design, loads and load factors",
+   "ar": "فلسفة التصميم: الإجهادات المسموحة والتصميم بالمقاومة والأحمال ومعاملاتها"
+  },
+  {
+   "en": "Beam behaviour under increasing load: uncracked, cracked, ultimate",
+   "ar": "سلوك الجسر تحت حمل متزايد: غير متشقق ومتشقق وعند الانهيار"
+  },
+  {
+   "en": "Rectangular stress block, $C=T$ and the flexure equations",
+   "ar": "كتلة الإجهاد المستطيلة و $C=T$ ومعادلات الانحناء"
+  },
+  {
+   "en": "Singly reinforced beams: analysis, design, tension-controlled, minimum and maximum steel",
+   "ar": "الجسور بحديد منفرد: التحليل والتصميم والانهيار المتحكم بالشد والحد الأدنى والأقصى للحديد"
+  },
+  {
+   "en": "Doubly reinforced beams",
+   "ar": "الجسور بحديد مزدوج"
+  },
+  {
+   "en": "T-beams and flanged sections",
+   "ar": "الجسور T والمقاطع ذات الجناح"
+  },
+  {
+   "en": "Shear design and stirrups",
+   "ar": "تصميم القص والكانات"
+  },
+  {
+   "en": "Bond, development length, anchorage and splices",
+   "ar": "الالتصاق وطول التثبيت والتراكب"
+  },
+  {
+   "en": "Serviceability: deflection and cracking",
+   "ar": "قابلية الاستعمال: الهطول والتشقق"
+  },
+  {
+   "en": "One-way slabs",
+   "ar": "البلاطات باتجاه واحد"
+  },
+  {
+   "en": "Short columns (axial load and interaction) and footings",
+   "ar": "الأعمدة القصيرة (الحمل المحوري والتداخل) والأساسات"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Concrete and steel: properties and why they work together",
+    "ar": "الخرسانة والحديد: خواصهما ولماذا يعملان معا"
+   },
+   "idea": [
+    {
+     "en": "Think of a thick stack of paper pages. If you squeeze the stack, it resists well. If you try to pull the pages apart, it tears easily. Concrete behaves like that stack: very good at being squeezed, poor at being pulled. Now imagine a strong rope laid inside the stack along the side that is being stretched. The stack squeezes, the rope pulls, and together they carry the load.",
+     "ar": "تخيّل رزمة سميكة من أوراق الورق. إذا ضغطتَها قاومت جيدا، وإذا حاولت شد أوراقها بعيدا بعضها عن بعض تمزقت بسهولة. الخرسانة تتصرف مثل هذه الرزمة: ممتازة في الضغط ضعيفة في الشد. والآن تخيّل حبلا قويا موضوعا داخل الرزمة من الجهة التي تتعرض للشد. الرزمة تتحمل الضغط والحبل يتحمل الشد، وهما معا يحملان الحمل."
+    },
+    {
+     "en": "In real beams the 'rope' is the steel bar (reinforcement). Concrete in compression is called strong because its strength $f_c'$ is roughly 8 to 10 times its tensile strength. The picture stops being accurate in one way: a rope only pulls, but steel bars can also help in compression (as in columns), and the bond between bar and concrete is what makes the team work. Without bond the bar would just slip.",
+     "ar": "في الجسور الحقيقية يكون 'الحبل' هو سيخ الحديد (حديد التسليح، reinforcement). وتُعد الخرسانة قوية في الضغط لأن مقاومتها $f_c'$ تبلغ نحو 8 إلى 10 أضعاف مقاومتها للشد. وتتوقف الصورة عن الدقة في نقطة واحدة: الحبل يشد فقط، أما سيخ الحديد فيستطيع أيضا مساعدة الضغط (كما في الأعمدة)، والالتصاق (bond) بين السيخ والخرسانة هو ما يجعل الفريق يعمل. فبلا التصاق ينزلق السيخ ببساطة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Concrete is a mix of cement, water, sand and gravel. Its strength is measured by the compressive strength $f_c'$ (MPa = N/mm²) of a standard cylinder or cube at 28 days. Tensile strength is small, about $f_r=0.62\\sqrt{f_c'}$ MPa as the cracking stress in bending (ACI-style value: check your course). The stiffness is the modulus of elasticity $E_c=4700\\sqrt{f_c'}$ MPa (ACI-style). Concrete crushes at a strain of about $\\varepsilon_{cu}=0.003$, and its stress-strain curve is curved, not straight. Concrete also shrinks as it dries and creeps (slowly deforms) under long-term load.",
+     "ar": "الخرسانة خليط من الأسمنت والماء والرمل والحصى. وتُقاس مقاومتها بمقاومة الضغط $f_c'$ (بوحدة MPa أي N/mm²) لأسطوانة أو مكعب قياسي بعمر 28 يوما. أما مقاومة الشد فصغيرة، ويُقدّر إجهاد التشقق في الانحناء بنحو $f_r=0.62\\sqrt{f_c'}$ MPa (قيمة بأسلوب ACI: راجع مقررك). وصلابتها هي معامل المرونة $E_c=4700\\sqrt{f_c'}$ MPa (بأسلوب ACI). وتنهار الخرسانة بالسحق عند انفعال نحو $\\varepsilon_{cu}=0.003$، ومنحنى الإجهاد والانفعال لها منحنٍ لا مستقيم. كما تنكمش الخرسانة عند الجفاف (shrinkage) وتزحف (creep) أي تتشوه ببطء تحت الحمل الطويل."
+    },
+    {
+     "en": "Reinforcing steel has a yield stress $f_y$ (for example 420 MPa is a common grade: use the grade given in your question) and a modulus $E_s=200000$ MPa. Its yield strain is $\\varepsilon_y=f_y/E_s$. Steel and concrete work together for four reasons: (1) the bond between them, (2) almost equal thermal expansion (about $10\\times10^{-6}$ per degree C, so no internal stress when temperature changes), (3) the alkaline concrete protects the steel from rust if the concrete cover is enough, (4) concrete protects steel from fire. The modular ratio $n=E_s/E_c$ tells how many times stiffer steel is than concrete. Advantages of reinforced concrete: moulds to any shape, durable, fire resistant, low maintenance. Disadvantages: heavy, weak in tension so it cracks, needs formwork and curing time.",
+     "ar": "حديد التسليح له إجهاد خضوع $f_y$ (مثلا 420 MPa رتبة شائعة: استعمل الرتبة المعطاة في سؤالك) ومعامل مرونة $E_s=200000$ MPa. وانفعال الخضوع هو $\\varepsilon_y=f_y/E_s$. ويعمل الحديد والخرسانة معا لأربعة أسباب: (1) الالتصاق بينهما، (2) تمددهما الحراري متقارب جدا (نحو $10\\times10^{-6}$ لكل درجة مئوية فلا ينشأ إجهاد داخلي عند تغير الحرارة)، (3) قلوية الخرسانة تحمي الحديد من الصدأ إذا كان الغطاء الخرساني (concrete cover) كافيا، (4) الخرسانة تحمي الحديد من الحريق. وتبيّن النسبة النمطية (modular ratio) $n=E_s/E_c$ كم مرة الحديد أصلب من الخرسانة. مزايا الخرسانة المسلحة: تتشكل بأي شكل، ومتينة، ومقاومة للحريق، وقليلة الصيانة. عيوبها: ثقيلة، وضعيفة في الشد فتتشقق، وتحتاج قوالب ووقتا للمعالجة (curing)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can explain why a beam needs steel on the tension side, and you can compute $E_c$, $n$ and the strains that tell you when concrete cracks and when steel yields.",
+     "ar": "تستطيع أن تفسّر لماذا يحتاج الجسر إلى حديد في جهة الشد، وأن تحسب $E_c$ و $n$ والانفعالات التي تبيّن متى تتشقق الخرسانة ومتى يخضع الحديد."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Find $E_c$ and the modular ratio $n$ for $f_c'=28$ MPa, with $E_s=200000$ MPa. Use the ACI-style $E_c=4700\\sqrt{f_c'}$ (check your course).",
+      "ar": "أوجد $E_c$ والنسبة النمطية $n$ لخرسانة $f_c'=28$ MPa مع $E_s=200000$ MPa. استعمل $E_c=4700\\sqrt{f_c'}$ بأسلوب ACI (راجع مقررك)."
+     },
+     "steps": [
+      {
+       "en": "$\\sqrt{28}=5.2915$.",
+       "ar": "أولا: $\\sqrt{28}=5.2915$."
+      },
+      {
+       "en": "$E_c=4700\\times5.2915=24870$ MPa.",
+       "ar": "ومنه $E_c=4700\\times5.2915=24870$ MPa."
+      },
+      {
+       "en": "$n=E_s/E_c=200000/24870$.",
+       "ar": "إذن $n=E_s/E_c=200000/24870$."
+      },
+      {
+       "en": "$n=8.04$; designers often round it to 8.",
+       "ar": "$n=8.04$، وكثيرا ما يقرّبه المصممون إلى 8."
+      }
+     ],
+     "ans": {
+      "en": "$E_c\\approx24870$ MPa and $n\\approx8.04$.",
+      "ar": "$E_c\\approx24870$ MPa و $n\\approx8.04$."
+     }
+    },
+    {
+     "q": {
+      "en": "A concrete with $f_c'=25$ MPa ($E_c=23500$ MPa) is stretched. Find the strain at which it cracks, using $f_r=0.62\\sqrt{f_c'}$, and the stress in steel at that same strain. Compare with the yield strain of $f_y=420$ MPa steel. (ACI-style values; check your course code.)",
+      "ar": "خرسانة $f_c'=25$ MPa (و $E_c=23500$ MPa) تتعرض للشد. أوجد الانفعال الذي تتشقق عنده باستعمال $f_r=0.62\\sqrt{f_c'}$، ثم إجهاد الحديد عند الانفعال نفسه، وقارنه بانفعال خضوع حديد $f_y=420$ MPa. (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "$f_r=0.62\\times\\sqrt{25}=0.62\\times5=3.1$ MPa.",
+       "ar": "نجد أولا أن $f_r=0.62\\times\\sqrt{25}=0.62\\times5=3.1$ MPa."
+      },
+      {
+       "en": "Cracking strain $=f_r/E_c=3.1/23500=0.000132$.",
+       "ar": "انفعال التشقق $=f_r/E_c=3.1/23500=0.000132$."
+      },
+      {
+       "en": "Steel stress at that strain $=200000\\times0.000132=26.4$ MPa, only a small part of 420 MPa.",
+       "ar": "إجهاد الحديد عند هذا الانفعال $=200000\\times0.000132=26.4$ MPa وهو جزء صغير من 420 MPa."
+      },
+      {
+       "en": "Yield strain $=420/200000=0.0021$, which is about 16 times the cracking strain.",
+       "ar": "انفعال الخضوع $=420/200000=0.0021$ أي نحو 16 ضعف انفعال التشقق."
+      }
+     ],
+     "ans": {
+      "en": "Concrete cracks at a strain of 0.000132 while steel is at 26 MPa. So cracks appear long before the steel is used: the steel carries the tension after the cracks form.",
+      "ar": "تتشقق الخرسانة عند انفعال 0.000132 والحديد عندئذ عند 26 MPa فقط. أي أن الشقوق تظهر قبل أن يُستغل الحديد بوقت طويل، والحديد هو الذي يحمل الشد بعد تكوّن الشقوق."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "'Reinforced concrete does not crack because it has steel.'",
+      "ar": "'الخرسانة المسلحة لا تتشقق لأن فيها حديدا.'"
+     },
+     "cause": {
+      "en": "Students think steel stops cracks. Steel does not stop them, it holds the two sides together.",
+      "ar": "يظن الطلاب أن الحديد يمنع الشقوق، والحقيقة أنه لا يمنعها بل يمسك طرفيها معا."
+     },
+     "right": {
+      "en": "Concrete cracks at a very small strain, long before steel yields. Reinforcement keeps the cracks narrow and carries the tension across them.",
+      "ar": "تتشقق الخرسانة عند انفعال صغير جدا قبل أن يخضع الحديد بكثير. والتسليح يُبقي الشقوق رفيعة ويحمل الشد عبرها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Putting $f_c'$ in the formula $E_c=4700\\sqrt{f_c'}$ in kN or in psi.",
+      "ar": "استعمال $f_c'$ بوحدة غير MPa في المعادلة $E_c=4700\\sqrt{f_c'}$."
+     },
+     "cause": {
+      "en": "The formula has units built in. Different books give different constants for different units.",
+      "ar": "المعادلة مرتبطة بوحدتها، وتعطي الكتب ثوابت مختلفة لوحدات مختلفة."
+     },
+     "right": {
+      "en": "With $f_c'$ in MPa use 4700 (ACI-style); with another unit or code use the constant given in the question.",
+      "ar": "مع $f_c'$ بوحدة MPa استعمل 4700 (بأسلوب ACI)، ومع وحدة أو كود آخر استعمل الثابت المعطى في السؤال."
+     }
+    },
+    {
+     "wrong": {
+      "en": "'Steel and concrete work together only because of friction.'",
+      "ar": "'الحديد والخرسانة يعملان معا بسبب الاحتكاك فقط.'"
+     },
+     "cause": {
+      "en": "Bond is a mix of adhesion, friction and the mechanical grip of the bar ribs.",
+      "ar": "الالتصاق خليط من التماسك والاحتكاك والتعشيق الميكانيكي لأضلاع السيخ."
+     },
+     "right": {
+      "en": "Ribbed (deformed) bars grip the concrete mechanically. This is why plain smooth bars are rarely used as main bars.",
+      "ar": "الأسياخ المضلعة (deformed bars) تتعشق ميكانيكيا مع الخرسانة، ولهذا نادرا ما تُستعمل الأسياخ الملساء كحديد رئيسي."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Design philosophy: working stress and strength design",
+    "ar": "فلسفة التصميم: الإجهادات المسموحة والتصميم بالمقاومة"
+   },
+   "idea": [
+    {
+     "en": "A lift has a sign: 'Maximum 10 persons'. The lift can really carry far more, perhaps 25 persons. The sign keeps a safety margin. There are two ways to build that margin. In the first, we say the lift may only be used up to a part of its real strength (a reduced allowed load). In the second, we imagine the load becoming bigger than usual (a pessimistic load) and demand that the lift still does not fail, while also doubting its strength a little.",
+     "ar": "في المصعد لوحة تقول: 'الحد الأقصى 10 أشخاص'. والمصعد في الحقيقة يحمل أكثر بكثير، ربما 25 شخصا. اللوحة تحفظ هامش أمان. وهناك طريقتان لبناء هذا الهامش. في الأولى نقول إن المصعد لا يُستعمل إلا حتى جزء من قوته الحقيقية (حمل مسموح مخفض). وفي الثانية نتخيل أن الحمل صار أكبر من المعتاد (حمل متشائم) ونطلب ألا ينهار المصعد مع تقليل ثقتنا بقوته قليلا."
+    },
+    {
+     "en": "The first way is working stress design (also called allowable stress or elastic design). The second is strength design (also called ultimate or load and resistance factor design, LRFD). Modern concrete codes use strength design. The analogy stops at one point: in real structures the loads are not all equally uncertain. Live load is more uncertain than dead load, so it gets a bigger factor.",
+     "ar": "الطريقة الأولى هي التصميم بالإجهادات المسموحة (working stress design) وتسمى أيضا التصميم المرن. والثانية هي التصميم بالمقاومة (strength design) وتسمى التصميم الأقصى أو التصميم بمعاملات الأحمال والمقاومة (LRFD). وتستعمل كودات الخرسانة الحديثة التصميم بالمقاومة. وتتوقف المقارنة عند نقطة: ليست كل الأحمال في المنشآت بنفس درجة عدم اليقين. فالحمل الحي أقل يقينا من الحمل الميت ولذلك يأخذ معاملا أكبر."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Working stress design: use service (unfactored) loads, compute the elastic stresses in a cracked transformed section (steel area replaced by $n A_s$ of concrete), and keep them below allowable stresses, for example $f_c\\le$ a fraction of $f_c'$ and $f_s\\le$ a fraction of $f_y$ (the fractions come from your course). Its weakness: it does not tell the real margin against failure, because concrete is not elastic near failure.",
+     "ar": "التصميم بالإجهادات المسموحة: نستعمل الأحمال التشغيلية (غير المضاعفة) ونحسب الإجهادات المرنة في المقطع المحوّل المتشقق (cracked transformed section) حيث يُستبدل مقطع الحديد بمساحة خرسانة $n A_s$، ونُبقيها أقل من الإجهادات المسموحة، مثلا $f_c\\le$ كسر من $f_c'$ و $f_s\\le$ كسر من $f_y$ (والكسور تأتي من مقررك). وضعفها أنها لا تعطي الهامش الحقيقي ضد الانهيار لأن الخرسانة ليست مرنة قرب الانهيار."
+    },
+    {
+     "en": "Strength design: multiply each service load by a load factor to get the factored load, and multiply the nominal strength by a strength reduction factor $\\phi$ (less than 1). The requirement is $\\phi R_n\\ge R_u$, for example $\\phi M_n\\ge M_u$, $\\phi V_n\\ge V_u$, $\\phi P_n\\ge P_u$. A common ACI-style load combination is $U=1.2D+1.6L$ where $D$ is dead load (self-weight, finishes) and $L$ is live load (people, furniture). Older editions and some codes use other factors such as $1.4D+1.7L$; the factors in your question or your course code are the ones to use. Common ACI-style $\\phi$ values: 0.9 for tension-controlled flexure, 0.75 for shear, 0.65 for tied columns (check your course and SBC 304 edition). Serviceability (deflection, cracking) is checked separately with service loads.",
+     "ar": "التصميم بالمقاومة: نضرب كل حمل تشغيلي في معامل حمل (load factor) فنحصل على الحمل المضاعف، ونضرب المقاومة الاسمية في معامل خفض المقاومة $\\phi$ (أقل من 1). والشرط هو $\\phi R_n\\ge R_u$ مثل $\\phi M_n\\ge M_u$ و $\\phi V_n\\ge V_u$ و $\\phi P_n\\ge P_u$. وتركيبة الأحمال الشائعة بأسلوب ACI هي $U=1.2D+1.6L$ حيث $D$ الحمل الميت (الوزن الذاتي والتشطيبات) و $L$ الحمل الحي (الأشخاص والأثاث). وتستعمل إصدارات قديمة وبعض الكودات معاملات أخرى مثل $1.4D+1.7L$؛ فاستعمل المعاملات المعطاة في سؤالك أو في كود مقررك. وقيم $\\phi$ الشائعة بأسلوب ACI: 0.9 للانحناء المتحكم بالشد و 0.75 للقص و 0.65 للأعمدة ذات الكانات (راجع مقررك وإصدار SBC 304). وتُفحص قابلية الاستعمال (الهطول والتشقق) بشكل منفصل بالأحمال التشغيلية."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can state which method a design uses, factor loads correctly, and write the design check $\\phi R_n\\ge R_u$ for any member.",
+     "ar": "تستطيع أن تحدد الطريقة التي يستعملها التصميم وأن تضاعف الأحمال بشكل صحيح وأن تكتب فحص التصميم $\\phi R_n\\ge R_u$ لأي عنصر."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A simply supported beam of span 6 m carries service dead load $12$ kN/m and live load $8$ kN/m (the dead load already includes self-weight). Find the factored load and the factored moment using $U=1.2D+1.6L$ (as given in this example; use your course factors).",
+      "ar": "جسر بسيط بحر 6 m يحمل حملا ميتا تشغيليا $12$ kN/m وحملا حيا $8$ kN/m (والميت يشمل الوزن الذاتي). أوجد الحمل المضاعف والعزم المضاعف باستعمال $U=1.2D+1.6L$ (كما في هذا المثال؛ واستعمل معاملات مقررك)."
+     },
+     "steps": [
+      {
+       "en": "$w_u=1.2\\times12+1.6\\times8$.",
+       "ar": "أولا: $w_u=1.2\\times12+1.6\\times8$."
+      },
+      {
+       "en": "$w_u=14.4+12.8=27.2$ kN/m.",
+       "ar": "ومنه $w_u=14.4+12.8=27.2$ kN/m."
+      },
+      {
+       "en": "Maximum moment of a simple beam: $M_u=w_uL^2/8$.",
+       "ar": "العزم الأقصى لجسر بسيط: $M_u=w_uL^2/8$."
+      },
+      {
+       "en": "$M_u=27.2\\times6^2/8=27.2\\times36/8=122.4$ kN.m.",
+       "ar": "وهكذا $M_u=27.2\\times6^2/8=27.2\\times36/8=122.4$ kN.m."
+      }
+     ],
+     "ans": {
+      "en": "$w_u=27.2$ kN/m and $M_u=122.4$ kN.m.",
+      "ar": "$w_u=27.2$ kN/m و $M_u=122.4$ kN.m."
+     }
+    },
+    {
+     "q": {
+      "en": "For the same beam, compare the service moment with the factored moment. Then, with $\\phi=0.9$ (ACI-style), find the extra nominal capacity needed relative to service. (ACI-style values; check your course code.)",
+      "ar": "لنفس الجسر قارن العزم التشغيلي بالعزم المضاعف. ثم مع $\\phi=0.9$ (بأسلوب ACI) أوجد نسبة المقاومة الاسمية المطلوبة إلى العزم التشغيلي. (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "Service load $=12+8=20$ kN/m.",
+       "ar": "الحمل التشغيلي $=12+8=20$ kN/m."
+      },
+      {
+       "en": "$M_{service}=20\\times36/8=90$ kN.m.",
+       "ar": "الآن: $M_{service}=20\\times36/8=90$ kN.m."
+      },
+      {
+       "en": "Ratio $M_u/M_{service}=122.4/90=1.36$.",
+       "ar": "النسبة $M_u/M_{service}=122.4/90=1.36$."
+      },
+      {
+       "en": "Required $M_n=M_u/\\phi=122.4/0.9=136$ kN.m, which is $136/90=1.51$ times the service moment.",
+       "ar": "المطلوب $M_n=M_u/\\phi=122.4/0.9=136$ kN.m وهو $136/90=1.51$ مرة العزم التشغيلي."
+      }
+     ],
+     "ans": {
+      "en": "The beam must have a nominal moment capacity of 136 kN.m, about 1.5 times the service moment: this is the overall safety margin.",
+      "ar": "يجب أن تكون مقاومة العزم الاسمية للجسر 136 kN.m أي نحو 1.5 مرة العزم التشغيلي، وهذا هو هامش الأمان الكلي."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $\\phi M_n\\ge M_{service}$ with unfactored loads in strength design.",
+      "ar": "استعمال $\\phi M_n\\ge M_{service}$ بأحمال غير مضاعفة في التصميم بالمقاومة."
+     },
+     "cause": {
+      "en": "Mixing the two methods: forgetting that load factors belong to strength design.",
+      "ar": "خلط الطريقتين ونسيان أن معاملات الأحمال تخص التصميم بالمقاومة."
+     },
+     "right": {
+      "en": "Factor the loads first to get $M_u$, then compare with $\\phi M_n$. Service loads are used for deflection and cracking checks.",
+      "ar": "ضاعف الأحمال أولا لتحصل على $M_u$ ثم قارنه بـ $\\phi M_n$. وتُستعمل الأحمال التشغيلية لفحص الهطول والتشقق."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Applying one factor, such as 1.5, to the total load without separating $D$ and $L$.",
+      "ar": "تطبيق معامل واحد مثل 1.5 على الحمل الكلي دون فصل $D$ و $L$."
+     },
+     "cause": {
+      "en": "Students want a shortcut, but the code gives different factors because the uncertainty is different.",
+      "ar": "يريد الطلاب اختصارا، لكن الكود يعطي معاملات مختلفة لأن درجة عدم اليقين مختلفة."
+     },
+     "right": {
+      "en": "Always factor $D$ and $L$ separately with the factors given in the question or your code.",
+      "ar": "ضاعف $D$ و $L$ كلا على حدة بالمعاملات المعطاة في السؤال أو في كودك."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Believing that ACI 318 and SBC 304 always give the same numbers.",
+      "ar": "الاعتقاد بأن ACI 318 و SBC 304 تعطيان الأرقام نفسها دائما."
+     },
+     "cause": {
+      "en": "SBC 304 is closely related to ACI 318 in approach, but which ACI edition it follows, and its load combinations and some details, can differ from your textbook: check your course.",
+      "ar": "يرتبط SBC 304 ارتباطا وثيقا بنهج ACI 318، لكن إصدار ACI الذي يتبعه وتركيبات الأحمال وبعض التفاصيل قد تختلف عما في كتابك: راجع مقررك."
+     },
+     "right": {
+      "en": "Use the constants stated in your question. If none are stated, name the code and edition you assume.",
+      "ar": "استعمل الثوابت المذكورة في سؤالك، وإن لم تُذكر فاذكر الكود والإصدار الذي تفترضه."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Beam behaviour under increasing load: uncracked, cracked, ultimate",
+    "ar": "سلوك الجسر تحت حمل متزايد: غير متشقق ومتشقق وعند الانهيار"
+   },
+   "idea": [
+    {
+     "en": "Take a plastic ruler and press it down in the middle while it rests on two books. At first it bends a little and springs back: that is the elastic stage. Imagine the ruler were made of a brittle biscuit with a thread glued under it. First the biscuit is whole. Then small cracks open at the bottom and the thread starts to carry the pull. Finally the top of the biscuit crushes. A concrete beam goes through the same three steps.",
+     "ar": "خذ مسطرة بلاستيكية واضغط عليها في المنتصف وهي موضوعة على كتابين. تنحني قليلا في البداية وتعود: هذه المرحلة المرنة. تخيّل الآن أن المسطرة مصنوعة من بسكويت هش وتحتها خيط ملصوق. في البداية يكون البسكويت سليما. ثم تفتح شقوق صغيرة في أسفله ويبدأ الخيط في تحمل الشد. وفي النهاية يتفتت أعلى البسكويت. والجسر الخرساني يمر بالمراحل الثلاث نفسها."
+    },
+    {
+     "en": "The three stages are: uncracked (concrete takes both compression and tension), cracked elastic (concrete below the neutral axis is cracked and ignored, steel takes the tension), and ultimate (concrete crushes at $\\varepsilon_{cu}=0.003$; the steel has usually yielded before that, which gives warning). The analogy has one weak point: the biscuit has no steel strain to read. In a real beam, the steel yielding first is what gives the visible warning (large cracks and deflection) before collapse.",
+     "ar": "المراحل الثلاث هي: غير متشقق (الخرسانة تحمل الضغط والشد معا)، ومتشقق مرن (الخرسانة تحت المحور المحايد متشققة وتُهمل والحديد يحمل الشد)، والمرحلة القصوى (تتحطم الخرسانة عند $\\varepsilon_{cu}=0.003$ وغالبا يكون الحديد قد خضع قبل ذلك مما يعطي إنذارا). ونقطة الضعف في الصورة أن البسكويت لا يتيح قراءة انفعال الحديد. أما في الجسر الحقيقي فخضوع الحديد أولا هو ما يعطي الإنذار المرئي (شقوق كبيرة وهطول كبير) قبل الانهيار."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Stage 1, uncracked: the section behaves elastically, $f=My/I_g$ with the gross section. It ends when the tension at the bottom reaches the cracking stress $f_r$. The cracking moment is $M_{cr}=f_rI_g/y_t$, where $I_g=bh^3/12$ for a rectangle and $y_t=h/2$ (steel is ignored in the simple version). Stage 2, cracked: when $M>M_{cr}$, the neutral axis depth $x$ (measured from the top) comes from taking the first moment of the transformed section about the neutral axis: $b x^2/2=nA_s(d-x)$. The cracked moment of inertia is $I_{cr}=bx^3/3+nA_s(d-x)^2$. Stresses: $f_c=Mx/I_{cr}$ at top, $f_s=nM(d-x)/I_{cr}$ in steel.",
+     "ar": "المرحلة الأولى (غير متشقق): يتصرف المقطع مرنا و $f=My/I_g$ بالمقطع الكلي. وتنتهي حين يصل الشد في الأسفل إلى إجهاد التشقق $f_r$. وعزم التشقق (cracking moment) هو $M_{cr}=f_rI_g/y_t$ حيث $I_g=bh^3/12$ للمستطيل و $y_t=h/2$ (ويُهمل الحديد في النسخة المبسطة). المرحلة الثانية (متشقق): عندما $M>M_{cr}$ نحسب عمق المحور المحايد $x$ (من الأعلى) بأخذ العزم الأول للمقطع المحوّل حول المحور المحايد: $b x^2/2=nA_s(d-x)$. وعزم القصور المتشقق هو $I_{cr}=bx^3/3+nA_s(d-x)^2$. والإجهادات: $f_c=Mx/I_{cr}$ في الأعلى و $f_s=nM(d-x)/I_{cr}$ في الحديد."
+    },
+    {
+     "en": "Stage 3, ultimate: the concrete stress is no longer straight; the strength method replaces it with an equivalent rectangle (next topic). Failure types: tension failure (steel yields first, ductile, with warning) which is what we want; compression failure (concrete crushes first, brittle, no warning) which codes prevent by limiting the steel. Effective depth $d$ is measured from the top compression fibre to the centre of the tension steel; total depth $h$ is larger by the cover and half bar size (plus stirrup). Use $d$, not $h$, in all strength equations.",
+     "ar": "المرحلة الثالثة (القصوى): لم يعد إجهاد الخرسانة خطيا، وتستبدله طريقة المقاومة بمستطيل مكافئ (في الموضوع التالي). أنواع الانهيار: انهيار بالشد (يخضع الحديد أولا، مطيل، مع إنذار) وهو المطلوب؛ وانهيار بالضغط (تتحطم الخرسانة أولا، هش، دون إنذار) وتمنعه الكودات بتحديد كمية الحديد. والعمق الفعال $d$ يقاس من ليف الضغط العلوي إلى مركز حديد الشد، والعمق الكلي $h$ أكبر منه بمقدار الغطاء ونصف قطر السيخ (مع الكانة). استعمل $d$ لا $h$ في كل معادلات المقاومة."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can say what happens in a beam at each load level, compute the cracking moment and the stresses of a cracked section, and explain why we want steel to yield before concrete crushes.",
+     "ar": "تستطيع أن تقول ما يحدث في الجسر عند كل مستوى حمل، وأن تحسب عزم التشقق وإجهادات المقطع المتشقق، وأن تفسر لماذا نريد خضوع الحديد قبل تحطم الخرسانة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A rectangular beam has $b=300$ mm, $h=500$ mm, $f_c'=28$ MPa. Find the cracking moment, using $f_r=0.62\\sqrt{f_c'}$ (ACI-style, check your course) and ignoring the steel.",
+      "ar": "جسر مستطيل $b=300$ mm و $h=500$ mm و $f_c'=28$ MPa. أوجد عزم التشقق باستعمال $f_r=0.62\\sqrt{f_c'}$ (بأسلوب ACI، راجع مقررك) مع إهمال الحديد."
+     },
+     "steps": [
+      {
+       "en": "$f_r=0.62\\sqrt{28}=0.62\\times5.2915=3.281$ MPa.",
+       "ar": "أولا: $f_r=0.62\\sqrt{28}=0.62\\times5.2915=3.281$ MPa."
+      },
+      {
+       "en": "$I_g=300\\times500^3/12=3.125\\times10^9$ mm⁴.",
+       "ar": "ومنه $I_g=300\\times500^3/12=3.125\\times10^9$ mm⁴."
+      },
+      {
+       "en": "$y_t=250$ mm.",
+       "ar": "إذن $y_t=250$ mm."
+      },
+      {
+       "en": "$M_{cr}=3.281\\times3.125\\times10^9/250=41.0\\times10^6$ N.mm.",
+       "ar": "نطبّق القانون: $M_{cr}=3.281\\times3.125\\times10^9/250=41.0\\times10^6$ N.mm."
+      }
+     ],
+     "ans": {
+      "en": "$M_{cr}\\approx41.0$ kN.m.",
+      "ar": "النتيجة: $M_{cr}\\approx41.0$ kN.m."
+     }
+    },
+    {
+     "q": {
+      "en": "The same beam has $d=450$ mm and $A_s=1200$ mm² with $n=8$. Find the cracked neutral axis depth, $I_{cr}$, and the stresses $f_c$ and $f_s$ for $M=80$ kN.m (which is greater than $M_{cr}$). (ACI-style values; check your course code.)",
+      "ar": "للجسر نفسه $d=450$ mm و $A_s=1200$ mm² و $n=8$. أوجد عمق المحور المحايد المتشقق و $I_{cr}$ والإجهادين $f_c$ و $f_s$ عند $M=80$ kN.m (وهو أكبر من $M_{cr}$). (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "$nA_s=8\\times1200=9600$ mm². Equation: $150x^2=9600(450-x)$, i.e. $150x^2+9600x-4320000=0$.",
+       "ar": "$nA_s=8\\times1200=9600$ mm². المعادلة: $150x^2=9600(450-x)$ أي $150x^2+9600x-4320000=0$."
+      },
+      {
+       "en": "Solve: $x=140.7$ mm.",
+       "ar": "الحل: $x=140.7$ mm."
+      },
+      {
+       "en": "$I_{cr}=300\\times140.7^3/3+9600\\times(450-140.7)^2=0.2785\\times10^9+0.9185\\times10^9=1.197\\times10^9$ mm⁴.",
+       "ar": "إذن $I_{cr}=300\\times140.7^3/3+9600\\times(450-140.7)^2=0.2785\\times10^9+0.9185\\times10^9=1.197\\times10^9$ mm⁴."
+      },
+      {
+       "en": "$f_c=80\\times10^6\\times140.7/1.197\\times10^9=9.40$ MPa; $f_s=8\\times80\\times10^6\\times309.3/1.197\\times10^9=165$ MPa.",
+       "ar": "$f_c=80\\times10^6\\times140.7/1.197\\times10^9=9.40$ MPa و $f_s=8\\times80\\times10^6\\times309.3/1.197\\times10^9=165$ MPa."
+      }
+     ],
+     "ans": {
+      "en": "$x\\approx141$ mm, $I_{cr}\\approx1.20\\times10^9$ mm⁴, $f_c\\approx9.4$ MPa, $f_s\\approx165$ MPa.",
+      "ar": "$x\\approx141$ mm و $I_{cr}\\approx1.20\\times10^9$ mm⁴ و $f_c\\approx9.4$ MPa و $f_s\\approx165$ MPa."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $h$ (total depth) instead of $d$ (effective depth) for the lever arm.",
+      "ar": "استعمال $h$ (العمق الكلي) بدل $d$ (العمق الفعال) في ذراع العزم."
+     },
+     "cause": {
+      "en": "Both are called 'depth' and $h$ is the one drawn on the sketch.",
+      "ar": "كلاهما يسمى 'عمق' و $h$ هو المرسوم في الشكل."
+     },
+     "right": {
+      "en": "$d$ ends at the centre of the tension steel. If $d$ is not given, find $d=h-$ cover $-$ stirrup $-$ half bar diameter.",
+      "ar": "ينتهي $d$ عند مركز حديد الشد. وإن لم يُعطَ فاحسب $d=h-$ الغطاء $-$ قطر الكانة $-$ نصف قطر السيخ."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Including the cracked concrete below the neutral axis in $I_{cr}$.",
+      "ar": "إدخال الخرسانة المتشققة تحت المحور المحايد في $I_{cr}$."
+     },
+     "cause": {
+      "en": "Students copy the uncracked formula $bh^3/12$.",
+      "ar": "ينسخ الطلاب معادلة المقطع غير المتشقق $bh^3/12$."
+     },
+     "right": {
+      "en": "After cracking, only the compression zone of concrete (depth $x$) and the transformed steel $nA_s$ count.",
+      "ar": "بعد التشقق لا يُحسب إلا منطقة ضغط الخرسانة (العمق $x$) والحديد المحوّل $nA_s$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Thinking that failure always happens when concrete crushes.",
+      "ar": "الظن أن الانهيار يحدث دائما عند تحطم الخرسانة."
+     },
+     "cause": {
+      "en": "The ultimate strain 0.003 is always used in calculation, so students think it happens first.",
+      "ar": "يُستعمل الانفعال 0.003 دائما في الحساب فيظن الطلاب أنه يحدث أولا."
+     },
+     "right": {
+      "en": "In a well-designed beam the steel yields first, the beam deflects and cracks visibly, and only then the concrete crushes. That gives warning.",
+      "ar": "في الجسر الجيد التصميم يخضع الحديد أولا ويهبط الجسر وتظهر الشقوق، ثم تتحطم الخرسانة بعد ذلك. وهذا يعطي إنذارا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Rectangular stress block, $C=T$ and the flexure equations",
+    "ar": "كتلة الإجهاد المستطيلة و $C=T$ ومعادلات الانحناء"
+   },
+   "idea": [
+    {
+     "en": "Think of a see-saw with two people sitting on opposite ends of a short plank: one pushes down on the left, one pulls up on the right, and the pair of forces makes a turning effect. The two forces must be equal or the plank would slide. In a beam, the concrete at the top pushes (compression force $C$) and the steel at the bottom pulls (tension force $T$). They are equal in size, and the distance between them is the lever arm. The turning effect they make is the moment the beam resists.",
+     "ar": "تخيّل لوحا قصيرا يجلس عليه شخصان في طرفين متقابلين: أحدهما يدفع للأسفل على اليسار والآخر يسحب للأعلى على اليمين، وهذا الزوج من القوى يصنع أثر دوران. ويجب أن تتساوى القوتان وإلا انزلق اللوح. وفي الجسر تدفع الخرسانة في الأعلى (قوة الضغط $C$) ويسحب الحديد في الأسفل (قوة الشد $T$). وهما متساويتان في المقدار والمسافة بينهما هي ذراع العزم. وأثر الدوران الذي تصنعانه هو العزم الذي يقاومه الجسر."
+    },
+    {
+     "en": "The real concrete stress near failure is curved. To make calculation easy, the strength method replaces the curve by an equivalent rectangle of stress $0.85f_c'$ over a depth $a=\\beta_1c$, where $c$ is the neutral axis depth. The rectangle gives the same force and nearly the same position as the real curve. The analogy stops at the lever arm: in a see-saw the arm is fixed, but in a beam the arm $d-a/2$ changes with how much steel and concrete you use.",
+     "ar": "إجهاد الخرسانة الحقيقي قرب الانهيار منحنٍ. ولتسهيل الحساب تستبدله طريقة المقاومة بمستطيل مكافئ إجهاده $0.85f_c'$ على عمق $a=\\beta_1c$ حيث $c$ عمق المحور المحايد. ويعطي المستطيل القوة نفسها تقريبا وموضعها نفسه تقريبا كالمنحنى الحقيقي. وتتوقف المقارنة عند ذراع العزم: في اللوح الذراع ثابت، أما في الجسر فيتغير الذراع $d-a/2$ بحسب كمية الحديد والخرسانة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Assumptions (ACI-style): plane sections stay plane (strain is a straight line over the depth); concrete crushes at $\\varepsilon_{cu}=0.003$; concrete tensile strength is ignored; steel stress $=E_s\\varepsilon_s$ up to $f_y$, then constant $f_y$; the concrete stress is the rectangle $0.85f_c'$ over depth $a=\\beta_1c$. $\\beta_1=0.85$ for $f_c'\\le28$ MPa and it decreases by 0.05 for each 7 MPa above 28, with a lower limit of 0.65 (ACI-style: use the value in your question or code). The factor 0.85 is also a code constant: take it as given in your question.",
+     "ar": "الفروض (بأسلوب ACI): المقاطع المستوية تبقى مستوية (الانفعال خط مستقيم على العمق)؛ تتحطم الخرسانة عند $\\varepsilon_{cu}=0.003$؛ يُهمل شد الخرسانة؛ إجهاد الحديد $=E_s\\varepsilon_s$ حتى $f_y$ ثم يثبت عند $f_y$؛ وإجهاد الخرسانة هو المستطيل $0.85f_c'$ على عمق $a=\\beta_1c$. وقيمة $\\beta_1=0.85$ عندما $f_c'\\le28$ MPa وتنقص 0.05 لكل 7 MPa فوق 28 مع حد أدنى 0.65 (بأسلوب ACI: استعمل القيمة المعطاة في سؤالك أو كودك). والعامل 0.85 أيضا ثابت من الكود: خذه كما هو معطى في سؤالك."
+    },
+    {
+     "en": "Equilibrium. Compression: $C=0.85f_c'\\,b\\,a$. Tension: $T=A_sf_y$ (if steel yields). Setting $C=T$ gives $a=\\dfrac{A_sf_y}{0.85f_c'b}$. The lever arm is $d-a/2$, so $M_n=A_sf_y(d-a/2)$ and the design strength is $\\phi M_n$. Then $c=a/\\beta_1$ and the steel strain from similar triangles is $\\varepsilon_t=0.003\\,\\dfrac{d-c}{c}$. Writing $\\rho=A_s/(bd)$ gives $M_n=\\rho f_y b d^2\\left(1-0.59\\rho f_y/f_c'\\right)$. For design, $R_n=M_u/(\\phi bd^2)$ and $\\rho=\\dfrac{0.85f_c'}{f_y}\\left(1-\\sqrt{1-\\dfrac{2R_n}{0.85f_c'}}\\right)$.",
+     "ar": "الاتزان. الضغط: $C=0.85f_c'\\,b\\,a$. الشد: $T=A_sf_y$ (إذا خضع الحديد). بمساواة $C=T$ نحصل على $a=\\dfrac{A_sf_y}{0.85f_c'b}$. وذراع العزم $d-a/2$ فيكون $M_n=A_sf_y(d-a/2)$ ومقاومة التصميم $\\phi M_n$. ثم $c=a/\\beta_1$ وانفعال الحديد من تشابه المثلثات $\\varepsilon_t=0.003\\,\\dfrac{d-c}{c}$. وبكتابة $\\rho=A_s/(bd)$ نحصل على $M_n=\\rho f_y b d^2\\left(1-0.59\\rho f_y/f_c'\\right)$. وللتصميم: $R_n=M_u/(\\phi bd^2)$ و $\\rho=\\dfrac{0.85f_c'}{f_y}\\left(1-\\sqrt{1-\\dfrac{2R_n}{0.85f_c'}}\\right)$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can turn the physical picture (push equals pull) into numbers: find $a$, $c$, the strain and the moment capacity of a beam, and you can derive the design equation yourself.",
+     "ar": "تستطيع أن تحوّل الصورة الفيزيائية (الدفع يساوي السحب) إلى أرقام: تجد $a$ و $c$ والانفعال ومقاومة العزم لجسر، وتستطيع أن تشتق معادلة التصميم بنفسك."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A beam has $b=300$ mm, $d=450$ mm, $A_s=1500$ mm², $f_c'=28$ MPa, $f_y=420$ MPa. Find $a$, $M_n$ and $\\phi M_n$ with the common ACI-style values 0.85 and $\\phi=0.9$ (check your course).",
+      "ar": "جسر $b=300$ mm و $d=450$ mm و $A_s=1500$ mm² و $f_c'=28$ MPa و $f_y=420$ MPa. أوجد $a$ و $M_n$ و $\\phi M_n$ بالقيم الشائعة بأسلوب ACI وهي 0.85 و $\\phi=0.9$ (راجع مقررك)."
+     },
+     "steps": [
+      {
+       "en": "$T=A_sf_y=1500\\times420=630000$ N.",
+       "ar": "وعليه $T=A_sf_y=1500\\times420=630000$ N."
+      },
+      {
+       "en": "$a=T/(0.85f_c'b)=630000/(0.85\\times28\\times300)=630000/7140=88.2$ mm.",
+       "ar": "الآن: $a=T/(0.85f_c'b)=630000/(0.85\\times28\\times300)=630000/7140=88.2$ mm."
+      },
+      {
+       "en": "$M_n=630000\\times(450-88.2/2)=630000\\times405.9=255.7\\times10^6$ N.mm.",
+       "ar": "بالتعويض: $M_n=630000\\times(450-88.2/2)=630000\\times405.9=255.7\\times10^6$ N.mm."
+      },
+      {
+       "en": "$\\phi M_n=0.9\\times255.7=230.1$ kN.m.",
+       "ar": "ومنه $\\phi M_n=0.9\\times255.7=230.1$ kN.m."
+      }
+     ],
+     "ans": {
+      "en": "$a=88.2$ mm, $M_n=255.7$ kN.m, $\\phi M_n=230.1$ kN.m (if the section is tension-controlled, checked next).",
+      "ar": "$a=88.2$ mm و $M_n=255.7$ kN.m و $\\phi M_n=230.1$ kN.m (بشرط أن يكون المقطع متحكما بالشد، وهو ما نفحصه الآن)."
+     }
+    },
+    {
+     "q": {
+      "en": "For the same beam, check that the steel really yields, assuming $\\beta_1=0.85$ ($f_c'=28$ MPa) and $\\varepsilon_y=420/200000=0.0021$. (ACI-style values; check your course code.)",
+      "ar": "للجسر نفسه تحقق من أن الحديد يخضع فعلا، مع $\\beta_1=0.85$ (لأن $f_c'=28$ MPa) و $\\varepsilon_y=420/200000=0.0021$. (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "$c=a/\\beta_1=88.2/0.85=103.8$ mm.",
+       "ar": "هنا: $c=a/\\beta_1=88.2/0.85=103.8$ mm."
+      },
+      {
+       "en": "$\\varepsilon_t=0.003\\,(d-c)/c=0.003\\times(450-103.8)/103.8$.",
+       "ar": "نطبّق القانون: $\\varepsilon_t=0.003\\,(d-c)/c=0.003\\times(450-103.8)/103.8$."
+      },
+      {
+       "en": "$\\varepsilon_t=0.003\\times3.335=0.0100$.",
+       "ar": "نجد أن $\\varepsilon_t=0.003\\times3.335=0.0100$."
+      },
+      {
+       "en": "$0.0100>0.0021$ so the steel yielded, and also $0.0100>0.005$.",
+       "ar": "$0.0100>0.0021$ فالحديد خضع، كما أن $0.0100>0.005$."
+      }
+     ],
+     "ans": {
+      "en": "The steel yields ($\\varepsilon_t=0.0100$), so the equation $T=A_sf_y$ was correct, and the beam is tension-controlled with $\\phi=0.9$.",
+      "ar": "الحديد يخضع ($\\varepsilon_t=0.0100$) فالمعادلة $T=A_sf_y$ صحيحة، والجسر متحكم بالشد و $\\phi=0.9$."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $c$ instead of $a$ in $C=0.85f_c'ba$.",
+      "ar": "استعمال $c$ بدل $a$ في $C=0.85f_c'ba$."
+     },
+     "cause": {
+      "en": "Both are depths measured from the top and are easy to confuse.",
+      "ar": "كلاهما عمق يقاس من الأعلى فيسهل الخلط."
+     },
+     "right": {
+      "en": "$a=\\beta_1c$ is the depth of the stress block; $c$ is the depth of the neutral axis. Force uses $a$, strain uses $c$.",
+      "ar": "$a=\\beta_1c$ هو عمق كتلة الإجهاد و $c$ عمق المحور المحايد. القوة تستعمل $a$ والانفعال يستعمل $c$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing the lever arm as $d-a$ or $d/2$.",
+      "ar": "كتابة ذراع العزم $d-a$ أو $d/2$."
+     },
+     "cause": {
+      "en": "Forgetting that the concrete force acts at the centre of the block, $a/2$ below the top.",
+      "ar": "نسيان أن قوة الخرسانة تؤثر في منتصف الكتلة أي على بعد $a/2$ من الأعلى."
+     },
+     "right": {
+      "en": "Lever arm $=d-a/2$: from the centre of the steel up to the centre of the compression block.",
+      "ar": "ذراع العزم $=d-a/2$: من مركز الحديد إلى مركز كتلة الضغط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Taking the numbers 0.85, $\\beta_1$, 0.003 as universal for every code and every concrete.",
+      "ar": "اعتبار الأرقام 0.85 و $\\beta_1$ و 0.003 عامة لكل كود ولكل خرسانة."
+     },
+     "cause": {
+      "en": "A textbook uses one code and the student memorises its constants.",
+      "ar": "يستعمل الكتاب كودا واحدا فيحفظ الطالب ثوابته."
+     },
+     "right": {
+      "en": "They are code values. If the question gives different numbers, use the question's numbers; the method ($C=T$) never changes.",
+      "ar": "هي قيم كود. فإن أعطى السؤال أرقاما مختلفة فاستعملها هي؛ أما الطريقة ($C=T$) فلا تتغير أبدا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Singly reinforced beams: analysis, design, tension-controlled, minimum and maximum steel",
+    "ar": "الجسور بحديد منفرد: التحليل والتصميم والانهيار المتحكم بالشد والحد الأدنى والأقصى للحديد"
+   },
+   "idea": [
+    {
+     "en": "Imagine tying a cargo with a belt. If the belt is too weak, it snaps suddenly. If the belt is very strong and the box is weak, the box crushes without warning. The best design is a belt that stretches first and gives a warning before anything breaks. In a beam, too little steel means the steel snaps right after the concrete cracks; too much steel means the concrete crushes before the steel yields. We want the middle path: enough steel to carry the load, but not so much that the failure is sudden.",
+     "ar": "تخيّل ربط حمولة بحزام. إذا كان الحزام ضعيفا انقطع فجأة. وإذا كان الحزام شديد القوة والصندوق ضعيفا تحطم الصندوق دون إنذار. أفضل تصميم حزام يتمدد أولا ويعطي إنذارا قبل أن ينكسر شيء. وفي الجسر: قلة الحديد تعني أن الحديد ينقطع فور تشقق الخرسانة، وكثرته تعني أن الخرسانة تتحطم قبل أن يخضع الحديد. نريد الطريق الوسط: حديدا يكفي لحمل الحمل لكن دون أن يكون الانهيار مفاجئا."
+    },
+    {
+     "en": "These ideas become strain limits. A section is tension-controlled if the steel strain at failure is $\\varepsilon_t\\ge0.005$ (ACI-style value): ductile, $\\phi=0.9$. It is compression-controlled if $\\varepsilon_t\\le\\varepsilon_y$ (about 0.002 for $f_y=420$ MPa): brittle and uses a small $\\phi$ (0.65 for tied columns, ACI-style). Between the two is the transition zone where $\\phi$ changes smoothly. The picture stops at 'a belt': a beam can fail by shear or bond before bending, so flexure is only one of the checks.",
+     "ar": "تتحول هذه الأفكار إلى حدود للانفعال. المقطع متحكم بالشد (tension-controlled) إذا كان انفعال الحديد عند الانهيار $\\varepsilon_t\\ge0.005$ (قيمة بأسلوب ACI): مطيل و $\\phi=0.9$. ويكون متحكما بالضغط (compression-controlled) إذا كان $\\varepsilon_t\\le\\varepsilon_y$ (نحو 0.002 عند $f_y=420$ MPa): هش ويستعمل $\\phi$ صغيرا (0.65 للأعمدة بكانات بأسلوب ACI). وبينهما منطقة انتقالية يتغير فيها $\\phi$ تدريجيا. وتتوقف صورة الحزام عند حد: فقد ينهار الجسر بالقص أو بفقد الالتصاق قبل الانحناء، ولذلك فالانحناء أحد الفحوص فقط."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Analysis steps (given section and $A_s$): (1) $a=\\dfrac{A_sf_y}{0.85f_c'b}$; (2) $c=a/\\beta_1$; (3) $\\varepsilon_t=0.003\\dfrac{d-c}{c}$; if $\\varepsilon_t\\ge0.005$ then $\\phi=0.9$ (if between $\\varepsilon_y$ and 0.005 interpolate $\\phi$ as your code says); (4) $M_n=A_sf_y(d-a/2)$ and $\\phi M_n$. If the strain check shows $\\varepsilon_t<\\varepsilon_y$, the assumption 'steel yields' is wrong and you must solve again with the steel stress below $f_y$.",
+     "ar": "خطوات التحليل (مقطع و $A_s$ معطيان): (1) $a=\\dfrac{A_sf_y}{0.85f_c'b}$؛ (2) $c=a/\\beta_1$؛ (3) $\\varepsilon_t=0.003\\dfrac{d-c}{c}$؛ فإن كان $\\varepsilon_t\\ge0.005$ فإن $\\phi=0.9$ (وإن كان بين $\\varepsilon_y$ و 0.005 فاستكمل $\\phi$ بالاستيفاء كما يقول كودك)؛ (4) $M_n=A_sf_y(d-a/2)$ ثم $\\phi M_n$. وإن أظهر الفحص أن $\\varepsilon_t<\\varepsilon_y$ فافتراض 'الحديد يخضع' خاطئ ويجب الحل من جديد بإجهاد حديد أقل من $f_y$."
+    },
+    {
+     "en": "Limits on steel (ACI-style, check your course). Minimum steel stops sudden failure when the concrete cracks: $A_{s,min}=\\max\\left(\\dfrac{0.25\\sqrt{f_c'}}{f_y},\\dfrac{1.4}{f_y}\\right)b_wd$. Maximum steel: the section must have enough strain in the steel; for $\\varepsilon_t=0.005$ the neutral axis is at $c=0.375d$, which gives $\\rho_{max}=0.85\\beta_1\\dfrac{f_c'}{f_y}\\times0.375$. Some codes allow down to $\\varepsilon_t=0.004$ for beams (with a smaller $\\phi$). Design steps ($M_u$ known, $b$ and $d$ chosen): $R_n=\\dfrac{M_u}{\\phi bd^2}$; $\\rho=\\dfrac{0.85f_c'}{f_y}\\left(1-\\sqrt{1-\\dfrac{2R_n}{0.85f_c'}}\\right)$; $A_s=\\rho bd$; check $A_s\\ge A_{s,min}$ and $\\rho\\le\\rho_{max}$; choose bars (areas: 12 mm 113 mm², 16 mm 201, 20 mm 314, 25 mm 491); check spacing and cover; re-check $\\phi M_n\\ge M_u$. A first guess for depth is $h\\approx L/12$ to $L/10$ (a rough rule; the code gives minimum depths for deflection).",
+     "ar": "حدود الحديد (بأسلوب ACI، راجع مقررك). الحد الأدنى يمنع الانهيار المفاجئ عند تشقق الخرسانة: $A_{s,min}=\\max\\left(\\dfrac{0.25\\sqrt{f_c'}}{f_y},\\dfrac{1.4}{f_y}\\right)b_wd$. والحد الأقصى: يجب أن يكون انفعال الحديد كافيا؛ وعند $\\varepsilon_t=0.005$ يكون المحور المحايد عند $c=0.375d$ فيكون $\\rho_{max}=0.85\\beta_1\\dfrac{f_c'}{f_y}\\times0.375$. وتسمح بعض الكودات بالنزول حتى $\\varepsilon_t=0.004$ في الجسور (مع $\\phi$ أصغر). خطوات التصميم ($M_u$ معلوم و $b$ و $d$ مختاران): $R_n=\\dfrac{M_u}{\\phi bd^2}$؛ $\\rho=\\dfrac{0.85f_c'}{f_y}\\left(1-\\sqrt{1-\\dfrac{2R_n}{0.85f_c'}}\\right)$؛ $A_s=\\rho bd$؛ تحقق من $A_s\\ge A_{s,min}$ و $\\rho\\le\\rho_{max}$؛ اختر الأسياخ (المساحات: قطر 12 mm يعطي 113 mm² و 16 mm يعطي 201 و 20 mm يعطي 314 و 25 mm يعطي 491)؛ افحص المسافات والغطاء؛ ثم أعد فحص $\\phi M_n\\ge M_u$. وتخمين أول للعمق $h\\approx L/12$ إلى $L/10$ (قاعدة تقريبية؛ والكود يعطي أعماقا دنيا للهطول)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can analyse any singly reinforced rectangular beam, decide whether it is ductile, and design the steel for a given moment with all code checks.",
+     "ar": "تستطيع أن تحلل أي جسر مستطيل بحديد منفرد وتقرر هل هو مطيل، وأن تصمم الحديد لعزم معطى مع كل فحوص الكود."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Analyse: $b=250$ mm, $d=450$ mm, $A_s=3\\phi25=1472.6$ mm², $f_c'=28$ MPa, $f_y=420$ MPa. Use ACI-style values ($0.85$, $\\beta_1=0.85$, $\\phi=0.9$ if tension-controlled). Find $\\phi M_n$ and the steel ratio check. (ACI-style values; check your course code.)",
+      "ar": "تحليل: $b=250$ mm و $d=450$ mm و $A_s=3\\phi25=1472.6$ mm² و $f_c'=28$ MPa و $f_y=420$ MPa. استعمل قيم ACI ($0.85$ و $\\beta_1=0.85$ و $\\phi=0.9$ إذا كان متحكما بالشد). أوجد $\\phi M_n$ وافحص نسبة الحديد. (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "$a=1472.6\\times420/(0.85\\times28\\times250)=618490/5950=103.9$ mm; $c=103.9/0.85=122.3$ mm.",
+       "ar": "$a=1472.6\\times420/(0.85\\times28\\times250)=618490/5950=103.9$ mm و $c=103.9/0.85=122.3$ mm."
+      },
+      {
+       "en": "$\\varepsilon_t=0.003\\times(450-122.3)/122.3=0.00804\\ge0.005$: tension-controlled, $\\phi=0.9$.",
+       "ar": "$\\varepsilon_t=0.003\\times(450-122.3)/122.3=0.00804\\ge0.005$: متحكم بالشد و $\\phi=0.9$."
+      },
+      {
+       "en": "$M_n=618490\\times(450-103.9/2)=618490\\times398.05=246.2\\times10^6$ N.mm; $\\phi M_n=0.9\\times246.2=221.6$ kN.m.",
+       "ar": "$M_n=618490\\times(450-103.9/2)=618490\\times398.05=246.2\\times10^6$ N.mm و $\\phi M_n=0.9\\times246.2=221.6$ kN.m."
+      },
+      {
+       "en": "$\\rho=1472.6/(250\\times450)=0.0131$. $\\rho_{min}=1.4/420=0.00333$ (it is larger than $0.25\\sqrt{28}/420=0.00315$); $\\rho_{max}=0.0181$. So $0.00333<0.0131<0.0181$.",
+       "ar": "$\\rho=1472.6/(250\\times450)=0.0131$. و $\\rho_{min}=1.4/420=0.00333$ (وهو أكبر من $0.25\\sqrt{28}/420=0.00315$) و $\\rho_{max}=0.0181$. إذن $0.00333<0.0131<0.0181$."
+      }
+     ],
+     "ans": {
+      "en": "$\\phi M_n=221.6$ kN.m; the section is tension-controlled and the steel is within the limits.",
+      "ar": "$\\phi M_n=221.6$ kN.m؛ المقطع متحكم بالشد والحديد ضمن الحدود."
+     }
+    },
+    {
+     "q": {
+      "en": "Design: $M_u=180$ kN.m, $b=250$ mm, $d=450$ mm, $f_c'=28$ MPa, $f_y=420$ MPa (ACI-style factors as above). Find $A_s$ and select bars. (ACI-style values; check your course code.)",
+      "ar": "تصميم: $M_u=180$ kN.m و $b=250$ mm و $d=450$ mm و $f_c'=28$ MPa و $f_y=420$ MPa (معاملات ACI كما سبق). أوجد $A_s$ واختر الأسياخ. (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "$R_n=180\\times10^6/(0.9\\times250\\times450^2)=180\\times10^6/45562500=3.951$ MPa.",
+       "ar": "نبدأ بالتعويض: $R_n=180\\times10^6/(0.9\\times250\\times450^2)=180\\times10^6/45562500=3.951$ MPa."
+      },
+      {
+       "en": "$\\rho=\\dfrac{0.85\\times28}{420}\\left(1-\\sqrt{1-\\dfrac{2\\times3.951}{0.85\\times28}}\\right)=0.05667\\times(1-\\sqrt{0.6680})=0.05667\\times0.1826=0.01035$.",
+       "ar": "وهكذا $\\rho=\\dfrac{0.85\\times28}{420}\\left(1-\\sqrt{1-\\dfrac{2\\times3.951}{0.85\\times28}}\\right)=0.05667\\times(1-\\sqrt{0.6680})=0.05667\\times0.1826=0.01035$."
+      },
+      {
+       "en": "$A_s=0.01035\\times250\\times450=1165$ mm². $A_{s,min}=0.003333\\times250\\times450=375$ mm², so $A_s$ governs; and $\\rho<\\rho_{max}=0.0181$.",
+       "ar": "$A_s=0.01035\\times250\\times450=1165$ mm². و $A_{s,min}=0.003333\\times250\\times450=375$ mm² فالحاكم $A_s$؛ و $\\rho<\\rho_{max}=0.0181$."
+      },
+      {
+       "en": "Choose $4\\phi20=1257$ mm². Check: $a=1257\\times420/5950=88.7$ mm, $\\phi M_n=0.9\\times1257\\times420\\times(450-44.4)=192.7$ kN.m $\\ge180$ OK; $\\varepsilon_t=0.0099$.",
+       "ar": "اختر $4\\phi20=1257$ mm². الفحص: $a=1257\\times420/5950=88.7$ mm و $\\phi M_n=0.9\\times1257\\times420\\times(450-44.4)=192.7$ kN.m $\\ge180$ مقبول؛ و $\\varepsilon_t=0.0099$."
+      }
+     ],
+     "ans": {
+      "en": "$A_s\\approx1165$ mm²; use $4\\phi20$ ($1257$ mm²), which gives $\\phi M_n=192.7$ kN.m.",
+      "ar": "$A_s\\approx1165$ mm²؛ استعمل $4\\phi20$ (أي $1257$ mm²) ويعطي $\\phi M_n=192.7$ kN.m."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $\\phi=0.9$ without checking $\\varepsilon_t$.",
+      "ar": "استعمال $\\phi=0.9$ دون فحص $\\varepsilon_t$."
+     },
+     "cause": {
+      "en": "The factor is printed in the book, so students copy it.",
+      "ar": "المعامل مكتوب في الكتاب فينسخه الطلاب."
+     },
+     "right": {
+      "en": "$\\phi=0.9$ is allowed only when the section is tension-controlled. Always compute $c$ and $\\varepsilon_t$ first.",
+      "ar": "$\\phi=0.9$ مسموح فقط إذا كان المقطع متحكما بالشد. احسب $c$ و $\\varepsilon_t$ أولا دائما."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Choosing the bars and stopping, without checking minimum steel and capacity.",
+      "ar": "اختيار الأسياخ والتوقف دون فحص الحد الأدنى والمقاومة."
+     },
+     "cause": {
+      "en": "The required $A_s$ looks like the final answer.",
+      "ar": "تبدو $A_s$ المطلوبة كأنها الجواب النهائي."
+     },
+     "right": {
+      "en": "Bars are chosen in whole numbers, so the provided area differs. Check $A_s\\ge A_{s,min}$, bar spacing, and $\\phi M_n\\ge M_u$ for the bars you chose.",
+      "ar": "الأسياخ تُختار بأعداد صحيحة فتختلف المساحة الفعلية. افحص $A_s\\ge A_{s,min}$ وتباعد الأسياخ و $\\phi M_n\\ge M_u$ للأسياخ التي اخترتها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Believing that more steel always makes the beam safer.",
+      "ar": "الاعتقاد بأن زيادة الحديد تجعل الجسر أكثر أمانا دائما."
+     },
+     "cause": {
+      "en": "More steel gives more strength in the equation.",
+      "ar": "المزيد من الحديد يعطي مقاومة أكبر في المعادلة."
+     },
+     "right": {
+      "en": "Too much steel makes concrete crush first (brittle, no warning). That is why codes limit the steel by the strain $\\varepsilon_t$.",
+      "ar": "الحديد الزائد يجعل الخرسانة تتحطم أولا (هشاشة دون إنذار). ولهذا تحدد الكودات الحديد بحد الانفعال $\\varepsilon_t$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Doubly reinforced beams",
+    "ar": "الجسور بحديد مزدوج"
+   },
+   "idea": [
+    {
+     "en": "Imagine a table whose top is too thin to hold the weight you want to put on it. You cannot make the table deeper (the ceiling is low). So you glue a second plank to the thin top to help it carry the squeeze. A doubly reinforced beam is the same: when the beam depth is limited and the moment is large, the concrete alone cannot give enough compression force. We add steel bars in the compression zone to help.",
+     "ar": "تخيّل طاولة سطحها رقيق لا يتحمل الوزن الذي تريد وضعه عليها، ولا يمكنك زيادة عمقها لأن السقف منخفض. فتلصق لوحا ثانيا بالسطح الرقيق ليساعده في تحمل الضغط. والجسر بحديد مزدوج كذلك: حين يكون العمق محدودا والعزم كبيرا لا تعطي الخرسانة وحدها قوة ضغط كافية، فنضيف أسياخ حديد في منطقة الضغط لتساعدها."
+    },
+    {
+     "en": "We then split the beam in two parts: Part 1 is a normal singly reinforced beam at its limit (the steel $A_{s1}$ with the concrete block), Part 2 is a pair of equal forces, the compression steel $A_s'$ and an extra tension steel $A_{s2}$. The idea stops being simple only when the compression steel is too close to the neutral axis and does not reach yield, which must be checked.",
+     "ar": "ثم نقسم الجسر إلى جزأين: الجزء الأول جسر عادي بحديد منفرد عند حده الأقصى (الحديد $A_{s1}$ مع كتلة الخرسانة)، والجزء الثاني زوج من القوى المتساوية: حديد الضغط $A_s'$ وحديد شد إضافي $A_{s2}$. وتصبح الفكرة غير بسيطة فقط عندما يكون حديد الضغط قريبا من المحور المحايد ولا يصل إلى الخضوع، وهذا ما يجب فحصه."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Compression steel area $A_s'$ sits at distance $d'$ from the top. Its strain from the strain diagram is $\\varepsilon_s'=0.003\\dfrac{c-d'}{c}$. It yields if $\\varepsilon_s'\\ge\\varepsilon_y=f_y/E_s$, and then its force is $A_s'f_y$; otherwise its stress is $f_s'=E_s\\varepsilon_s'<f_y$. Common simplification (stated in your course): ignore the concrete area displaced by the compression bars; some courses subtract $0.85f_c'$ from $f_s'$ (more exact).",
+     "ar": "حديد الضغط $A_s'$ على بعد $d'$ من الأعلى. وانفعاله من مخطط الانفعال $\\varepsilon_s'=0.003\\dfrac{c-d'}{c}$. فإن كان $\\varepsilon_s'\\ge\\varepsilon_y=f_y/E_s$ فقد خضع وقوته $A_s'f_y$، وإلا فإجهاده $f_s'=E_s\\varepsilon_s'<f_y$. تبسيط شائع (يحدده مقررك): إهمال مساحة الخرسانة التي يزيحها حديد الضغط، وبعض المقررات تطرح $0.85f_c'$ من $f_s'$ (وهذا أدق)."
+    },
+    {
+     "en": "Analysis, assuming the compression steel yields: $a=\\dfrac{(A_s-A_s')f_y}{0.85f_c'b}$; $c=a/\\beta_1$; check $\\varepsilon_s'\\ge\\varepsilon_y$ and $\\varepsilon_t$; then $M_n=(A_s-A_s')f_y(d-a/2)+A_s'f_y(d-d')$. If the compression steel does not yield, solve $C_c+A_s'f_s'=A_sf_y$ for $c$ with $f_s'=600\\dfrac{c-d'}{c}$ MPa, then take moments. Design: (1) find the largest moment the singly part can carry at $\\varepsilon_t=0.005$ (so $c=0.375d$, $a=\\beta_1c$): $M_{n1}=0.85f_c'ba(d-a/2)$ with $A_{s1}=0.85f_c'ba/f_y$; (2) if $M_u/\\phi>M_{n1}$, the extra $M_{n2}=M_u/\\phi-M_{n1}$ is carried by the couple: $A_s'=\\dfrac{M_{n2}}{f_y(d-d')}$ (if yielding) and $A_{s2}=A_s'$; (3) total tension steel $A_s=A_{s1}+A_{s2}$.",
+     "ar": "التحليل بافتراض أن حديد الضغط يخضع: $a=\\dfrac{(A_s-A_s')f_y}{0.85f_c'b}$؛ $c=a/\\beta_1$؛ افحص $\\varepsilon_s'\\ge\\varepsilon_y$ و $\\varepsilon_t$؛ ثم $M_n=(A_s-A_s')f_y(d-a/2)+A_s'f_y(d-d')$. وإن لم يخضع حديد الضغط فحل المعادلة $C_c+A_s'f_s'=A_sf_y$ لإيجاد $c$ مع $f_s'=600\\dfrac{c-d'}{c}$ MPa ثم خذ العزوم. والتصميم: (1) أوجد أكبر عزم يحمله الجزء المنفرد عند $\\varepsilon_t=0.005$ (أي $c=0.375d$ و $a=\\beta_1c$): $M_{n1}=0.85f_c'ba(d-a/2)$ مع $A_{s1}=0.85f_c'ba/f_y$؛ (2) إن كان $M_u/\\phi>M_{n1}$ فالعزم الإضافي $M_{n2}=M_u/\\phi-M_{n1}$ يحمله الزوج: $A_s'=\\dfrac{M_{n2}}{f_y(d-d')}$ (إن كان يخضع) و $A_{s2}=A_s'$؛ (3) حديد الشد الكلي $A_s=A_{s1}+A_{s2}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can decide when compression steel is needed, find the moment capacity of a doubly reinforced beam, and compute both steel areas for a given moment.",
+     "ar": "تستطيع أن تقرر متى يلزم حديد الضغط، وأن تجد مقاومة العزم لجسر بحديد مزدوج، وأن تحسب مساحتي الحديد لعزم معطى."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Analyse: $b=300$ mm, $d=540$ mm, $d'=60$ mm, $A_s=6\\phi25=2945$ mm², $A_s'=3\\phi20=942$ mm², $f_c'=28$, $f_y=420$ MPa (ACI-style, ignore concrete displaced by the bars). Find $\\phi M_n$. (ACI-style values; check your course code.)",
+      "ar": "تحليل: $b=300$ mm و $d=540$ mm و $d'=60$ mm و $A_s=6\\phi25=2945$ mm² و $A_s'=3\\phi20=942$ mm² و $f_c'=28$ و $f_y=420$ MPa (بأسلوب ACI مع إهمال الخرسانة المزاحة). أوجد $\\phi M_n$. (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "Try yield: $a=(2945-942)\\times420/(0.85\\times28\\times300)=118$ mm, $c=138.6$ mm. $\\varepsilon_s'=0.003\\times(138.6-60)/138.6=0.0017<0.0021$: the compression steel does NOT yield.",
+       "ar": "جرّب الخضوع: $a=(2945-942)\\times420/(0.85\\times28\\times300)=118$ mm و $c=138.6$ mm. $\\varepsilon_s'=0.003\\times(138.6-60)/138.6=0.0017<0.0021$: حديد الضغط لا يخضع."
+      },
+      {
+       "en": "Solve again: $0.85f_c'b\\beta_1c+A_s'\\,600(c-60)/c=A_sf_y$ gives $c=148.3$ mm, $a=126.1$ mm, $f_s'=600\\times(148.3-60)/148.3=357$ MPa.",
+       "ar": "حل من جديد: المعادلة $0.85f_c'b\\beta_1c+A_s'\\,600(c-60)/c=A_sf_y$ تعطي $c=148.3$ mm و $a=126.1$ mm و $f_s'=600\\times(148.3-60)/148.3=357$ MPa."
+      },
+      {
+       "en": "Forces: $C_c=900.3$ kN, $C_s=942\\times357.3=336.6$ kN, total $1237$ kN $=A_sf_y=2945\\times420=1237$ kN. Good.",
+       "ar": "القوى: $C_c=900.3$ kN و $C_s=942\\times357.3=336.6$ kN والمجموع $1237$ kN $=A_sf_y=2945\\times420=1237$ kN. صحيح."
+      },
+      {
+       "en": "$M_n=900.3\\times(540-63.0)+336.6\\times(540-60)=429.4+161.6\\approx591.0$ kN.m. $\\varepsilon_t=0.003\\times(540-148.3)/148.3=0.0079\\ge0.005$, so $\\phi=0.9$ and $\\phi M_n=531.9$ kN.m.",
+       "ar": "$M_n=900.3\\times(540-63.0)+336.6\\times(540-60)=429.4+161.6\\approx591.0$ kN.m. و $\\varepsilon_t=0.003\\times(540-148.3)/148.3=0.0079\\ge0.005$ فـ $\\phi=0.9$ و $\\phi M_n=531.9$ kN.m."
+      }
+     ],
+     "ans": {
+      "en": "$\\phi M_n\\approx532$ kN.m. (The 'assumed yield' shortcut would give $M_n=594.7$ kN.m, only 0.6% higher, but the check had to be done.)",
+      "ar": "$\\phi M_n\\approx532$ kN.m. (اختصار 'افتراض الخضوع' كان سيعطي $M_n=594.7$ kN.m أي أعلى بنسبة 0.6% فقط، لكن الفحص كان واجبا.)"
+     }
+    },
+    {
+     "q": {
+      "en": "Design: $M_u=600$ kN.m, $b=300$ mm, $d=540$ mm, $d'=50$ mm, $f_c'=28$, $f_y=420$ MPa (ACI-style values). Find $A_s$ and $A_s'$. (ACI-style values; check your course code.)",
+      "ar": "تصميم: $M_u=600$ kN.m و $b=300$ mm و $d=540$ mm و $d'=50$ mm و $f_c'=28$ و $f_y=420$ MPa (قيم بأسلوب ACI). أوجد $A_s$ و $A_s'$. (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "Singly limit at $\\varepsilon_t=0.005$: $c=0.375\\times540=202.5$ mm, $a=0.85\\times202.5=172.1$ mm; $C=0.85\\times28\\times300\\times172.1=1229.0$ kN so $A_{s1}=1229.0\\times10^3/420=2926$ mm².",
+       "ar": "الحد المنفرد عند $\\varepsilon_t=0.005$: $c=0.375\\times540=202.5$ mm و $a=0.85\\times202.5=172.1$ mm؛ و $C=0.85\\times28\\times300\\times172.1=1229.0$ kN ومنه $A_{s1}=1229.0\\times10^3/420=2926$ mm²."
+      },
+      {
+       "en": "$M_{n1}=1229.0\\times(540-86.1)=557.9$ kN.m. Required $M_n=600/0.9=666.7$ kN.m.",
+       "ar": "$M_{n1}=1229.0\\times(540-86.1)=557.9$ kN.m. والمطلوب $M_n=600/0.9=666.7$ kN.m."
+      },
+      {
+       "en": "Extra $M_{n2}=666.7-557.9=108.8$ kN.m. $A_s'=108.8\\times10^6/(420\\times(540-50))=529$ mm².",
+       "ar": "العزم الإضافي $M_{n2}=666.7-557.9=108.8$ kN.m. و $A_s'=108.8\\times10^6/(420\\times(540-50))=529$ mm²."
+      },
+      {
+       "en": "Check yield: $\\varepsilon_s'=0.003\\times(202.5-50)/202.5=0.00226\\ge0.0021$ OK. $A_s=2926+529=3455$ mm².",
+       "ar": "فحص الخضوع: $\\varepsilon_s'=0.003\\times(202.5-50)/202.5=0.00226\\ge0.0021$ مقبول. و $A_s=2926+529=3455$ mm²."
+      }
+     ],
+     "ans": {
+      "en": "$A_s'\\approx529$ mm² (for example $2\\phi20=628$ mm²) and $A_s\\approx3455$ mm² (choose bars giving at least this, then re-check the capacity).",
+      "ar": "$A_s'\\approx529$ mm² (مثلا $2\\phi20=628$ mm²) و $A_s\\approx3455$ mm² (اختر أسياخا تعطي هذه المساحة على الأقل ثم أعد فحص المقاومة)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Assuming the compression steel always yields.",
+      "ar": "افتراض أن حديد الضغط يخضع دائما."
+     },
+     "cause": {
+      "en": "The textbook formulas are written for the yielding case.",
+      "ar": "معادلات الكتب مكتوبة لحالة الخضوع."
+     },
+     "right": {
+      "en": "Compute $\\varepsilon_s'=0.003(c-d')/c$ and compare with $\\varepsilon_y$. If not yielding, use $f_s'=E_s\\varepsilon_s'$.",
+      "ar": "احسب $\\varepsilon_s'=0.003(c-d')/c$ وقارنه بـ $\\varepsilon_y$. وإن لم يخضع فاستعمل $f_s'=E_s\\varepsilon_s'$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $a=A_sf_y/(0.85f_c'b)$ with the full $A_s$ in a doubly reinforced beam.",
+      "ar": "استعمال $a=A_sf_y/(0.85f_c'b)$ بكامل $A_s$ في جسر بحديد مزدوج."
+     },
+     "cause": {
+      "en": "Copying the singly reinforced formula.",
+      "ar": "نسخ معادلة الحديد المنفرد."
+     },
+     "right": {
+      "en": "Part of the tension steel is balanced by the compression steel, so only $(A_s-A_s')$ is balanced by the concrete: $a=(A_s-A_s')f_y/(0.85f_c'b)$.",
+      "ar": "جزء من حديد الشد يوازنه حديد الضغط، فالذي توازنه الخرسانة هو $(A_s-A_s')$ فقط: $a=(A_s-A_s')f_y/(0.85f_c'b)$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $d-d'$ as the lever arm for the whole moment.",
+      "ar": "استعمال $d-d'$ كذراع لكل العزم."
+     },
+     "cause": {
+      "en": "Mixing the two parts of the beam.",
+      "ar": "خلط جزأي الجسر."
+     },
+     "right": {
+      "en": "The couple of the two steel areas uses the arm $d-d'$; the concrete part uses its own arm $d-a/2$. Add the two moments.",
+      "ar": "زوج الحديدين يستعمل الذراع $d-d'$؛ وجزء الخرسانة يستعمل ذراعه $d-a/2$. ثم اجمع العزمين."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "T-beams and flanged sections",
+    "ar": "الجسور T والمقاطع ذات الجناح"
+   },
+   "idea": [
+    {
+     "en": "Look at a capital letter T made of wood: the wide top bar is called the flange and the narrow stem is called the web. A concrete slab and the beam under it are cast together, so the slab acts as the flange of the beam. When the beam bends, the slab helps to carry the compression. It is like a person standing on a plank: the wider the plank at the top, the more it helps to carry the squeeze.",
+     "ar": "انظر إلى حرف T من الخشب: القضيب العلوي العريض يسمى الجناح (flange) والساق الضيقة تسمى العصب (web). في الخرسانة تُصب البلاطة والجسر تحتها معا فتعمل البلاطة كجناح للجسر. وعندما ينحني الجسر تساعد البلاطة في حمل الضغط. وهو يشبه شخصا واقفا على لوح: كلما كان اللوح أعرض في الأعلى ساعد أكثر في حمل الضغط."
+    },
+    {
+     "en": "The slab is wide, but not all its width helps equally, so the code gives an effective flange width $b_f$. In a positive-moment region (sagging, compression at the top) the flange is in compression and the T shape works. In a negative-moment region (hogging, compression at the bottom) the flange is in tension, cracked, and the beam works like a narrow rectangle of width $b_w$. This is where the picture stops.",
+     "ar": "البلاطة عريضة، لكن لا يساعد عرضها كله بالقدر نفسه، ولذلك يعطي الكود عرضا فعالا للجناح $b_f$. في منطقة العزم الموجب (الانحناء للأسفل والضغط في الأعلى) يكون الجناح مضغوطا ويعمل شكل T. أما في منطقة العزم السالب (الضغط في الأسفل) فيكون الجناح في الشد ومتشققا ويعمل الجسر كمستطيل ضيق عرضه $b_w$. وهنا تتوقف الصورة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Effective flange width $b_f$ (ACI-style for an interior T-beam, check your course): the smallest of $L/4$, $b_w+16h_f$, and the centre-to-centre beam spacing. Step 1: assume the section acts as a rectangle of width $b_f$ and find $a=\\dfrac{A_sf_y}{0.85f_c'b_f}$. Case A: $a\\le h_f$. The compression block is inside the flange, so it is a rectangular beam of width $b_f$: $M_n=A_sf_y(d-a/2)$. Case B: $a>h_f$. The block goes into the web, so it is a true T-section.",
+     "ar": "العرض الفعال للجناح $b_f$ (بأسلوب ACI لجسر T داخلي، راجع مقررك): أصغر القيم الثلاث $L/4$ و $b_w+16h_f$ والمسافة بين محاور الجسور. الخطوة الأولى: افترض أن المقطع مستطيل بعرض $b_f$ وأوجد $a=\\dfrac{A_sf_y}{0.85f_c'b_f}$. الحالة (أ): $a\\le h_f$ فكتلة الضغط داخل الجناح، فهو جسر مستطيل بعرض $b_f$: $M_n=A_sf_y(d-a/2)$. الحالة (ب): $a>h_f$ فتدخل الكتلة في العصب وهو مقطع T حقيقي."
+    },
+    {
+     "en": "True T-section (Case B): split the steel into $A_{sf}=\\dfrac{0.85f_c'(b_f-b_w)h_f}{f_y}$ (balances the overhanging flanges) and $A_{sw}=A_s-A_{sf}$ (balances the web). Then $a=\\dfrac{A_{sw}f_y}{0.85f_c'b_w}$, $c=a/\\beta_1$, check $\\varepsilon_t\\ge0.005$, and $M_n=A_{sf}f_y\\left(d-\\dfrac{h_f}{2}\\right)+A_{sw}f_y\\left(d-\\dfrac a2\\right)$. For design of a T-beam in Case A, design it as a rectangular beam with $b=b_f$. Minimum steel for a T-beam uses the web width $b_w$ (a safe reading; check your course for the exact rule).",
+     "ar": "المقطع T الحقيقي (الحالة ب): قسّم الحديد إلى $A_{sf}=\\dfrac{0.85f_c'(b_f-b_w)h_f}{f_y}$ (توازن الجناحين البارزين) و $A_{sw}=A_s-A_{sf}$ (توازن العصب). ثم $a=\\dfrac{A_{sw}f_y}{0.85f_c'b_w}$ و $c=a/\\beta_1$ وافحص $\\varepsilon_t\\ge0.005$ ثم $M_n=A_{sf}f_y\\left(d-\\dfrac{h_f}{2}\\right)+A_{sw}f_y\\left(d-\\dfrac a2\\right)$. وفي تصميم جسر T في الحالة (أ) صممه كجسر مستطيل بـ $b=b_f$. أما الحد الأدنى للحديد في جسر T فيستعمل عرض العصب $b_w$ (قراءة آمنة؛ راجع مقررك للقاعدة الدقيقة)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can tell whether a flanged beam behaves as a rectangle or as a true T, and compute its moment capacity by the right method.",
+     "ar": "تستطيع أن تعرف هل يتصرف الجسر ذو الجناح كمستطيل أم كمقطع T حقيقي، وأن تحسب مقاومته للعزم بالطريقة الصحيحة."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A T-beam has $b_f=1000$ mm, $h_f=100$ mm, $b_w=300$ mm, $d=500$ mm, $A_s=3000$ mm², $f_c'=28$, $f_y=420$ MPa (ACI-style factors, $\\phi=0.9$). Find $\\phi M_n$. (ACI-style values; check your course code.)",
+      "ar": "جسر T له $b_f=1000$ mm و $h_f=100$ mm و $b_w=300$ mm و $d=500$ mm و $A_s=3000$ mm² و $f_c'=28$ و $f_y=420$ MPa (معاملات بأسلوب ACI و $\\phi=0.9$). أوجد $\\phi M_n$. (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "Assume rectangular with $b_f$: $a=3000\\times420/(0.85\\times28\\times1000)=1260000/23800=52.9$ mm.",
+       "ar": "افترض مستطيلا بـ $b_f$: $a=3000\\times420/(0.85\\times28\\times1000)=1260000/23800=52.9$ mm."
+      },
+      {
+       "en": "$a=52.9<h_f=100$: Case A, the block is in the flange.",
+       "ar": "$a=52.9<h_f=100$: الحالة (أ) والكتلة داخل الجناح."
+      },
+      {
+       "en": "$M_n=1260000\\times(500-26.5)=596.6\\times10^6$ N.mm.",
+       "ar": "الآن: $M_n=1260000\\times(500-26.5)=596.6\\times10^6$ N.mm."
+      },
+      {
+       "en": "$c=62.3$ mm so $\\varepsilon_t=0.003\\times437.7/62.3=0.021$, tension-controlled; $\\phi M_n=0.9\\times596.6=537.0$ kN.m.",
+       "ar": "$c=62.3$ mm فـ $\\varepsilon_t=0.003\\times437.7/62.3=0.021$ متحكم بالشد؛ و $\\phi M_n=0.9\\times596.6=537.0$ kN.m."
+      }
+     ],
+     "ans": {
+      "en": "Case A (acts as a rectangle $1000\\times500$): $\\phi M_n=537.0$ kN.m.",
+      "ar": "الحالة (أ) (يعمل كمستطيل $1000\\times500$): $\\phi M_n=537.0$ kN.m."
+     }
+    },
+    {
+     "q": {
+      "en": "Same section but $A_s=6000$ mm². Find $\\phi M_n$. (ACI-style values; check your course code.)",
+      "ar": "المقطع نفسه لكن $A_s=6000$ mm². أوجد $\\phi M_n$. (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "Rectangular test: $a=6000\\times420/23800=105.9$ mm $>h_f=100$ mm: true T-section (Case B).",
+       "ar": "اختبار المستطيل: $a=6000\\times420/23800=105.9$ mm $>h_f=100$ mm: مقطع T حقيقي (الحالة ب)."
+      },
+      {
+       "en": "$A_{sf}=0.85\\times28\\times(1000-300)\\times100/420=3967$ mm²; $A_{sw}=6000-3967=2033$ mm².",
+       "ar": "$A_{sf}=0.85\\times28\\times(1000-300)\\times100/420=3967$ mm² و $A_{sw}=6000-3967=2033$ mm²."
+      },
+      {
+       "en": "$a=2033\\times420/(0.85\\times28\\times300)=119.6$ mm; $c=140.7$ mm; $\\varepsilon_t=0.003\\times(500-140.7)/140.7=0.0077\\ge0.005$, $\\phi=0.9$.",
+       "ar": "$a=2033\\times420/(0.85\\times28\\times300)=119.6$ mm و $c=140.7$ mm و $\\varepsilon_t=0.003\\times(500-140.7)/140.7=0.0077\\ge0.005$ و $\\phi=0.9$."
+      },
+      {
+       "en": "$M_n=3967\\times420\\times(500-50)+2033\\times420\\times(500-59.8)=749.7+375.9=1125.6$ kN.m; $\\phi M_n=1013.1$ kN.m.",
+       "ar": "$M_n=3967\\times420\\times(500-50)+2033\\times420\\times(500-59.8)=749.7+375.9=1125.6$ kN.m و $\\phi M_n=1013.1$ kN.m."
+      }
+     ],
+     "ans": {
+      "en": "True T-section: $\\phi M_n=1013$ kN.m.",
+      "ar": "مقطع T حقيقي: $\\phi M_n=1013$ kN.m."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the web width $b_w$ for every T-beam calculation.",
+      "ar": "استعمال عرض العصب $b_w$ في كل حسابات الجسر T."
+     },
+     "cause": {
+      "en": "Students forget the flange helps in compression.",
+      "ar": "ينسى الطلاب أن الجناح يساعد في الضغط."
+     },
+     "right": {
+      "en": "In sagging regions with $a\\le h_f$ use $b=b_f$. Use $b_w$ only for the web part or negative-moment regions.",
+      "ar": "في مناطق العزم الموجب مع $a\\le h_f$ استعمل $b=b_f$. ولا تستعمل $b_w$ إلا لجزء العصب أو مناطق العزم السالب."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Treating a beam as a T-beam in a hogging (negative moment) region.",
+      "ar": "معاملة الجسر كجسر T في منطقة العزم السالب."
+     },
+     "cause": {
+      "en": "The slab is there, so it seems it must help.",
+      "ar": "البلاطة موجودة فيبدو أنها يجب أن تساعد."
+     },
+     "right": {
+      "en": "At supports of continuous beams the slab is in tension. Compression is at the bottom in the narrow web, so design as a rectangle of width $b_w$.",
+      "ar": "عند ركائز الجسور المستمرة تكون البلاطة في الشد والضغط في الأسفل في العصب الضيق، فيُصمم كمستطيل عرضه $b_w$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Skipping the flange test and applying the true-T procedure always.",
+      "ar": "تجاوز اختبار الجناح وتطبيق إجراء T الحقيقي دائما."
+     },
+     "cause": {
+      "en": "The long procedure looks more 'complete'.",
+      "ar": "الإجراء الطويل يبدو أكثر 'اكتمالا'."
+     },
+     "right": {
+      "en": "First find $a$ with $b_f$. If $a\\le h_f$ the quick rectangular answer is exact; the long method would give the same number.",
+      "ar": "أوجد $a$ أولا بـ $b_f$. فإن كان $a\\le h_f$ فالجواب المستطيل السريع دقيق، والطريقة الطويلة تعطي الرقم نفسه."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Shear design and stirrups",
+    "ar": "تصميم القص والكانات"
+   },
+   "idea": [
+    {
+     "en": "Take a thick deck of cards and rest it on two supports. If you press in the middle, the cards slide on each other near the supports. A glued deck does not slide. In a beam, near the supports the shear force tries to slide one part of the beam over another and opens diagonal cracks at about 45 degrees. Stirrups are like stitches sewn across these diagonal cracks: they hold the two sides together.",
+     "ar": "خذ رزمة سميكة من أوراق اللعب وضعها على ركيزتين. إذا ضغطت في المنتصف انزلقت الأوراق على بعضها قرب الركيزتين. أما الرزمة الملصوقة فلا تنزلق. وفي الجسر يحاول قوة القص قرب الركائز أن تنزلق جزءا من الجسر فوق جزء آخر فتفتح شقوقا قطرية بزاوية نحو 45 درجة. والكانات (stirrups) مثل غرز خياطة تمر عبر هذه الشقوق القطرية وتمسك الجهتين معا."
+    },
+    {
+     "en": "So the shear capacity has two parts: the concrete itself ($V_c$) and the stirrups ($V_s$). Because shear failure is sudden and brittle, codes use a lower strength factor and add extra stirrup rules. The analogy stops in one place: stitches only work if they are not too far apart, which is why the maximum stirrup spacing rule exists even when the calculation says a large spacing is enough.",
+     "ar": "إذن لمقاومة القص جزءان: الخرسانة نفسها ($V_c$) والكانات ($V_s$). ولأن انهيار القص مفاجئ وهش تستعمل الكودات معامل مقاومة أقل وتضيف قواعد إضافية للكانات. وتتوقف الصورة عند نقطة: الغرز لا تنفع إذا تباعدت كثيرا، ولذلك توجد قاعدة التباعد الأقصى للكانات حتى حين يقول الحساب إن تباعدا كبيرا يكفي."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Requirement: $\\phi V_n\\ge V_u$ with $V_n=V_c+V_s$ and $\\phi=0.75$ (ACI-style, check your course). Simplified concrete contribution (ACI-style; newer editions add more terms when the stirrups are below the minimum): $V_c=0.17\\sqrt{f_c'}\\,b_wd$ (N, MPa, mm). The critical section for shear is taken at a distance $d$ from the face of the support (when the support pushes the beam, ACI-style). Steps: (1) find $V_u$ at the critical section; (2) if $V_u\\le\\phi V_c/2$ no stirrups are needed (code minimum for deep members aside); (3) if $\\phi V_c/2<V_u\\le\\phi V_c$ provide minimum stirrups; (4) if $V_u>\\phi V_c$ then $V_s=\\dfrac{V_u}{\\phi}-V_c$.",
+     "ar": "الشرط: $\\phi V_n\\ge V_u$ مع $V_n=V_c+V_s$ و $\\phi=0.75$ (بأسلوب ACI، راجع مقررك). ومساهمة الخرسانة المبسطة (بأسلوب ACI؛ وتضيف الإصدارات الأحدث حدودا أخرى إذا قلّت الكانات عن الحد الأدنى): $V_c=0.17\\sqrt{f_c'}\\,b_wd$ (بوحدات N و MPa و mm). ويؤخذ المقطع الحرج للقص على بعد $d$ من وجه الركيزة (عندما تضغط الركيزة على الجسر، بأسلوب ACI). الخطوات: (1) أوجد $V_u$ عند المقطع الحرج؛ (2) إن كان $V_u\\le\\phi V_c/2$ فلا حاجة للكانات (باستثناء ما يفرضه الكود للعناصر العميقة)؛ (3) إن كان $\\phi V_c/2<V_u\\le\\phi V_c$ فضع الحد الأدنى من الكانات؛ (4) وإن كان $V_u>\\phi V_c$ فإن $V_s=\\dfrac{V_u}{\\phi}-V_c$."
+    },
+    {
+     "en": "Stirrup spacing from strength: $s=\\dfrac{A_vf_{yt}d}{V_s}$ where $A_v$ is the area of all legs of one stirrup (a 2-leg stirrup of 10 mm bar: $A_v=2\\times78.5=157$ mm²) and $f_{yt}$ is the stirrup yield stress. Limits (ACI-style, check your course): $V_s\\le0.66\\sqrt{f_c'}b_wd$ (otherwise enlarge the section); $s\\le d/2$ and $s\\le600$ mm, but if $V_s>0.33\\sqrt{f_c'}b_wd$ then $s\\le d/4$ and $s\\le300$ mm; and the minimum steel: $\\dfrac{A_v}{s}\\ge\\max\\left(\\dfrac{0.062\\sqrt{f_c'}\\,b_w}{f_{yt}},\\dfrac{0.35b_w}{f_{yt}}\\right)$. The smallest of all these spacings is used. In practice, round the spacing down to a convenient number and use larger spacings where $V_u$ is smaller.",
+     "ar": "تباعد الكانات من المقاومة: $s=\\dfrac{A_vf_{yt}d}{V_s}$ حيث $A_v$ مساحة كل أرجل الكانة الواحدة (كانة بساقين من سيخ 10 mm: $A_v=2\\times78.5=157$ mm²) و $f_{yt}$ إجهاد خضوع الكانة. الحدود (بأسلوب ACI، راجع مقررك): $V_s\\le0.66\\sqrt{f_c'}b_wd$ (وإلا كبّر المقطع)؛ $s\\le d/2$ و $s\\le600$ mm، لكن إذا كان $V_s>0.33\\sqrt{f_c'}b_wd$ فإن $s\\le d/4$ و $s\\le300$ mm؛ والحد الأدنى للحديد: $\\dfrac{A_v}{s}\\ge\\max\\left(\\dfrac{0.062\\sqrt{f_c'}\\,b_w}{f_{yt}},\\dfrac{0.35b_w}{f_{yt}}\\right)$. ويؤخذ أصغر هذه التباعدات. وعمليا تُقرّب إلى رقم مناسب للأسفل، ويُستعمل تباعد أكبر حيث يكون $V_u$ أصغر."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can decide whether a beam needs stirrups, compute their spacing from the shear force, and apply the maximum spacing and minimum steel rules.",
+     "ar": "تستطيع أن تقرر هل يحتاج الجسر كانات، وأن تحسب تباعدها من قوة القص، وأن تطبق قواعد التباعد الأقصى والحد الأدنى للحديد."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A beam has $b_w=300$ mm, $d=500$ mm, $f_c'=28$ MPa, 10 mm two-leg stirrups with $f_{yt}=420$ MPa. At the critical section $V_u=150$ kN. Find the stirrup spacing (ACI-style: $\\phi=0.75$, $V_c=0.17\\sqrt{f_c'}b_wd$). (ACI-style values; check your course code.)",
+      "ar": "جسر له $b_w=300$ mm و $d=500$ mm و $f_c'=28$ MPa وكانات ساقين قطر 10 mm و $f_{yt}=420$ MPa. عند المقطع الحرج $V_u=150$ kN. أوجد تباعد الكانات (بأسلوب ACI: $\\phi=0.75$ و $V_c=0.17\\sqrt{f_c'}b_wd$). (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "$V_c=0.17\\times5.2915\\times300\\times500=134.9$ kN; $\\phi V_c=101.2$ kN. $V_u=150>101.2$: stirrups required.",
+       "ar": "$V_c=0.17\\times5.2915\\times300\\times500=134.9$ kN و $\\phi V_c=101.2$ kN. و $V_u=150>101.2$ إذن الكانات لازمة."
+      },
+      {
+       "en": "$V_s=150/0.75-134.9=200-134.9=65.1$ kN. Check $V_s<0.66\\sqrt{f_c'}b_wd=523.9$ kN OK.",
+       "ar": "$V_s=150/0.75-134.9=200-134.9=65.1$ kN. وفحص $V_s<0.66\\sqrt{f_c'}b_wd=523.9$ kN مقبول."
+      },
+      {
+       "en": "$A_v=2\\times78.5=157.1$ mm²; strength spacing $s=157.1\\times420\\times500/65100=507$ mm.",
+       "ar": "$A_v=2\\times78.5=157.1$ mm²؛ تباعد المقاومة $s=157.1\\times420\\times500/65100=507$ mm."
+      },
+      {
+       "en": "Limits: $d/2=250$ mm; $V_s=65.1<0.33\\sqrt{f_c'}b_wd=261.9$ so $d/4$ does not apply; minimum steel gives $s\\le628$ mm. Smallest $=250$ mm. Use $s=250$ mm (check $\\phi V_n=0.75\\times(134.9+131.9)=200$ kN $\\ge150$).",
+       "ar": "الحدود: $d/2=250$ mm؛ و $V_s=65.1<0.33\\sqrt{f_c'}b_wd=261.9$ فلا ينطبق حد $d/4$؛ والحد الأدنى للحديد يعطي $s\\le628$ mm. الأصغر $=250$ mm. استعمل $s=250$ mm (والفحص: $\\phi V_n=0.75\\times(134.9+131.9)=200$ kN $\\ge150$)."
+      }
+     ],
+     "ans": {
+      "en": "Use $\\phi10$ two-leg stirrups at 250 mm: the maximum spacing rule governs, not strength.",
+      "ar": "استعمل كانات $\\phi10$ بساقين كل 250 mm: قاعدة التباعد الأقصى هي الحاكمة لا المقاومة."
+     }
+    },
+    {
+     "q": {
+      "en": "Same beam but $V_u=300$ kN at the critical section. Find the spacing. (ACI-style values; check your course code.)",
+      "ar": "للجسر نفسه لكن $V_u=300$ kN عند المقطع الحرج. أوجد التباعد. (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "$V_s=300/0.75-134.9=400-134.9=265.1$ kN. Check $\\le523.9$ kN OK.",
+       "ar": "$V_s=300/0.75-134.9=400-134.9=265.1$ kN. وفحص $\\le523.9$ kN مقبول."
+      },
+      {
+       "en": "Strength spacing $s=157.1\\times420\\times500/265100=124.4$ mm.",
+       "ar": "تباعد المقاومة $s=157.1\\times420\\times500/265100=124.4$ mm."
+      },
+      {
+       "en": "Since $V_s=265.1>0.33\\sqrt{f_c'}b_wd=261.9$ kN, the limit is $d/4=125$ mm; both give about 125.",
+       "ar": "وبما أن $V_s=265.1>0.33\\sqrt{f_c'}b_wd=261.9$ kN فالحد هو $d/4=125$ mm؛ وكلاهما نحو 125."
+      },
+      {
+       "en": "Use $s=120$ mm. Check: $V_s=157.1\\times420\\times500/120=274.9$ kN, $\\phi V_n=0.75\\times(134.9+274.9)=307.4$ kN $\\ge300$ OK.",
+       "ar": "استعمل $s=120$ mm. الفحص: $V_s=157.1\\times420\\times500/120=274.9$ kN و $\\phi V_n=0.75\\times(134.9+274.9)=307.4$ kN $\\ge300$ مقبول."
+      }
+     ],
+     "ans": {
+      "en": "Use $\\phi10$ two-leg stirrups at 120 mm near this section.",
+      "ar": "استعمل كانات $\\phi10$ بساقين كل 120 mm قرب هذا المقطع."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Taking $V_u$ at the face of the support instead of at distance $d$ from it.",
+      "ar": "أخذ $V_u$ عند وجه الركيزة بدل أخذه على بعد $d$ منها."
+     },
+     "cause": {
+      "en": "The shear diagram is largest at the support, so students use that value.",
+      "ar": "مخطط القص أكبر ما يكون عند الركيزة فيستعمل الطلاب تلك القيمة."
+     },
+     "right": {
+      "en": "When the code allows it, the critical section is at $d$ from the face. Use the code rule of your course and say it.",
+      "ar": "عندما يسمح الكود يكون المقطع الحرج على بعد $d$ من الوجه. استعمل قاعدة كود مقررك واذكرها."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting that $A_v$ counts all legs of the stirrup.",
+      "ar": "نسيان أن $A_v$ تحسب كل أرجل الكانة."
+     },
+     "cause": {
+      "en": "Using the area of one bar.",
+      "ar": "استعمال مساحة سيخ واحد."
+     },
+     "right": {
+      "en": "A usual closed stirrup has two vertical legs, so $A_v=2A_{bar}$.",
+      "ar": "الكانة المغلقة المعتادة لها ساقان رأسيتان فيكون $A_v=2A_{bar}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the spacing from strength only.",
+      "ar": "استعمال تباعد المقاومة فقط."
+     },
+     "cause": {
+      "en": "The strength calculation looks complete.",
+      "ar": "يبدو حساب المقاومة كاملا."
+     },
+     "right": {
+      "en": "Compare with the maximum spacing ($d/2$ or $d/4$), the 600 or 300 mm limit and the minimum $A_v/s$. The smallest value governs.",
+      "ar": "قارن مع التباعد الأقصى ($d/2$ أو $d/4$) وحد 600 أو 300 mm والحد الأدنى لـ $A_v/s$. الأصغر هو الحاكم."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Bond, development length, anchorage and splices",
+    "ar": "الالتصاق وطول التثبيت والتراكب"
+   },
+   "idea": [
+    {
+     "en": "Pull a nail out of a block of wood. A short nail slips out easily, a long nail holds firmly, because there is more wood gripping it. The bar in concrete is the same: for the bar to be pulled with its full yield force without slipping, it must be buried long enough on each side of the section where it is needed. That length is the development length.",
+     "ar": "اسحب مسمارا من قطعة خشب. المسمار القصير ينزلق بسهولة والطويل يثبت بقوة لأن خشبا أكثر يمسك به. وسيخ الحديد في الخرسانة كذلك: لكي يستطيع الحديد أن يتحمل قوة خضوعه الكاملة دون أن ينزلق يجب أن يمتد داخل الخرسانة طولا كافيا على كل جانب من المقطع الذي يلزم فيه. وهذا الطول هو طول التثبيت (development length)."
+    },
+    {
+     "en": "The force in the bar is passed to the concrete through the bond stress $u$ around the bar surface. A thicker bar needs more length (more force, relatively less surface). The picture stops because bond stress is not uniform along the bar and depends on concrete strength, bar position, coating, cover and spacing. Real codes therefore use formulas with several factors, and you must take them from your course code.",
+     "ar": "تنتقل القوة في السيخ إلى الخرسانة عبر إجهاد الالتصاق (bond stress) $u$ حول سطح السيخ. والسيخ الأغلظ يحتاج طولا أكبر (قوة أكبر ومساحة سطح نسبيا أقل). وتتوقف الصورة لأن إجهاد الالتصاق ليس منتظما على طول السيخ ويعتمد على مقاومة الخرسانة وموضع السيخ والطلاء والغطاء والتباعد. ولذلك تستعمل الكودات معادلات بعدة معاملات، ويجب أن تأخذها من كود مقررك."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Basic equilibrium idea: the bar force $A_bf_y=\\dfrac{\\pi d_b^2}{4}f_y$ is transferred by an average bond stress $u$ over the surface $\\pi d_bl_d$. Setting them equal gives $l_d=\\dfrac{d_bf_y}{4u}$. It shows that $l_d$ is proportional to the bar diameter and to $f_y$ and inversely proportional to $u$. A common ACI-style simplified form for tension bars (constants depend on edition and conditions: take them from your course) is $l_d=\\dfrac{f_y\\psi_t\\psi_e}{2.1\\lambda\\sqrt{f_c'}}d_b$ for small bars and $\\dfrac{f_y\\psi_t\\psi_e}{1.7\\lambda\\sqrt{f_c'}}d_b$ for larger bars, with $\\psi_t$ for top bars (more than 300 mm of fresh concrete below: bond is poorer), $\\psi_e$ for epoxy coating, $\\lambda$ for lightweight concrete; a minimum of 300 mm applies.",
+     "ar": "فكرة الاتزان الأساسية: قوة السيخ $A_bf_y=\\dfrac{\\pi d_b^2}{4}f_y$ تنتقل بإجهاد التصاق متوسط $u$ على السطح $\\pi d_bl_d$. وبمساواتهما نحصل على $l_d=\\dfrac{d_bf_y}{4u}$. وهي تبين أن $l_d$ تتناسب مع قطر السيخ ومع $f_y$ وعكسيا مع $u$. وهناك صيغة مبسطة شائعة بأسلوب ACI لأسياخ الشد (ثوابتها تعتمد على الإصدار والظروف: خذها من مقررك) هي $l_d=\\dfrac{f_y\\psi_t\\psi_e}{2.1\\lambda\\sqrt{f_c'}}d_b$ للأسياخ الصغيرة و $\\dfrac{f_y\\psi_t\\psi_e}{1.7\\lambda\\sqrt{f_c'}}d_b$ للأسياخ الأكبر، حيث $\\psi_t$ للأسياخ العلوية (أكثر من 300 mm من الخرسانة الطازجة تحتها فيسوء الالتصاق) و $\\psi_e$ للطلاء بالإيبوكسي و $\\lambda$ للخرسانة الخفيفة؛ ويُطبق حد أدنى 300 mm."
+    },
+    {
+     "en": "Anchorage and splices. When the straight length is not available (end of a beam at a support), the bar ends in a standard hook (a bend of 90 or 180 degrees) which gives a shorter hook development length $l_{dh}$ (formula from your code, with a minimum such as 8 bar diameters and 150 mm). Bars are also bent or cut where they are no longer needed, but each bar must extend beyond the point where it is no longer needed by the larger of $d$ and $12d_b$ (ACI-style), and at the points of maximum moment the full $l_d$ must be provided on each side. Bars are only supplied in limited lengths, so they are lapped (spliced): a tension lap splice length is a multiple of $l_d$ (for example Class B $=1.3\\,l_d$, ACI-style) and splices are placed away from the points of maximum stress. Compression bars need less length than tension bars.",
+     "ar": "التثبيت والتراكب. عندما لا يتوفر الطول المستقيم (نهاية الجسر عند الركيزة) ينتهي السيخ بخطّاف قياسي (ثنية 90 أو 180 درجة) فيعطي طول تثبيت أقصر للخطاف $l_{dh}$ (معادلته من كودك مع حد أدنى مثل 8 أضعاف القطر و 150 mm). وتُثنى الأسياخ أو تُقطع حيث لا تعود لازمة، لكن يجب أن يمتد كل سيخ بعد النقطة التي لا يلزم عندها بالأكبر من $d$ و $12d_b$ (بأسلوب ACI)، وعند نقاط العزم الأقصى يجب توفير $l_d$ الكاملة على كل جانب. والأسياخ لا تتوفر إلا بأطوال محدودة فتُوصل بالتراكب (splice): وطول تراكب الشد مضاعف لـ $l_d$ (مثلا الفئة B تساوي $1.3\\,l_d$ بأسلوب ACI) وتوضع الوصلات بعيدا عن نقاط الإجهاد الأقصى. وأسياخ الضغط تحتاج طولا أقل من أسياخ الشد."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can explain why a bar needs an anchorage length, estimate that length from bond or from a code formula, and size a lap splice.",
+     "ar": "تستطيع أن تفسر لماذا يحتاج السيخ إلى طول تثبيت، وأن تقدّر هذا الطول من الالتصاق أو من معادلة الكود، وأن تحدد طول وصلة التراكب."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Use the equilibrium idea: find the length needed to develop a $16$ mm bar with $f_y=420$ MPa if the average bond stress is $u=2.8$ MPa (value given in the question). (ACI-style values; check your course code.)",
+      "ar": "استعمل فكرة الاتزان: أوجد الطول اللازم لتثبيت سيخ قطر $16$ mm بـ $f_y=420$ MPa إذا كان إجهاد الالتصاق المتوسط $u=2.8$ MPa (قيمة معطاة في السؤال). (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "Bar force: $T=\\dfrac{\\pi\\times16^2}{4}\\times420=201.1\\times420=84460$ N.",
+       "ar": "قوة السيخ: $T=\\dfrac{\\pi\\times16^2}{4}\\times420=201.1\\times420=84460$ N."
+      },
+      {
+       "en": "Bond force: $\\pi\\times16\\times l_d\\times2.8=140.7\\,l_d$ N.",
+       "ar": "قوة الالتصاق: $\\pi\\times16\\times l_d\\times2.8=140.7\\,l_d$ N."
+      },
+      {
+       "en": "Set equal: $l_d=84460/140.7=600$ mm.",
+       "ar": "ساوِ بينهما: $l_d=84460/140.7=600$ mm."
+      },
+      {
+       "en": "Same by formula: $l_d=d_bf_y/(4u)=16\\times420/(4\\times2.8)=600$ mm, which is $37.5\\,d_b$.",
+       "ar": "وبالمعادلة: $l_d=d_bf_y/(4u)=16\\times420/(4\\times2.8)=600$ mm وهو $37.5\\,d_b$."
+      }
+     ],
+     "ans": {
+      "en": "$l_d=600$ mm, about 38 bar diameters.",
+      "ar": "$l_d=600$ mm أي نحو 38 قطرا من أقطار السيخ."
+     }
+    },
+    {
+     "q": {
+      "en": "Use the simplified ACI-style formula (constants from this example: 2.1 for the 16 mm bar, $\\psi_t=\\psi_e=\\lambda=1$, $f_c'=28$ MPa, $f_y=420$ MPa). Find $l_d$ and the Class B lap splice length $1.3\\,l_d$. (ACI-style values; check your course code.)",
+      "ar": "استعمل الصيغة المبسطة بأسلوب ACI (ثوابت هذا المثال: 2.1 للسيخ 16 mm و $\\psi_t=\\psi_e=\\lambda=1$ و $f_c'=28$ MPa و $f_y=420$ MPa). أوجد $l_d$ وطول تراكب الفئة B أي $1.3\\,l_d$. (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "$\\sqrt{28}=5.2915$.",
+       "ar": "أولا: $\\sqrt{28}=5.2915$."
+      },
+      {
+       "en": "$l_d=\\dfrac{420\\times1\\times1}{2.1\\times1\\times5.2915}\\times16=37.8\\times16=604.7$ mm.",
+       "ar": "ومنه $l_d=\\dfrac{420\\times1\\times1}{2.1\\times1\\times5.2915}\\times16=37.8\\times16=604.7$ mm."
+      },
+      {
+       "en": "This is above the 300 mm minimum, so use $l_d\\approx605$ mm (round up, for example 610 mm).",
+       "ar": "وهو أكبر من الحد الأدنى 300 mm فنأخذ $l_d\\approx605$ mm (ويُقرّب للأعلى مثل 610 mm)."
+      },
+      {
+       "en": "Class B lap: $1.3\\times604.7=786$ mm, use about 790 mm.",
+       "ar": "تراكب الفئة B: $1.3\\times604.7=786$ mm نأخذ نحو 790 mm."
+      }
+     ],
+     "ans": {
+      "en": "$l_d\\approx605$ mm and a lap splice of about 790 mm. Note it agrees with the bond idea (600 mm): the average bond stress for this concrete is about 2.8 MPa.",
+      "ar": "$l_d\\approx605$ mm ووصلة تراكب نحو 790 mm. ولاحظ أنه يتفق مع فكرة الالتصاق (600 mm): إجهاد الالتصاق المتوسط لهذه الخرسانة نحو 2.8 MPa."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the same length for 16 mm and 25 mm bars.",
+      "ar": "استعمال الطول نفسه لسيخ 16 mm وسيخ 25 mm."
+     },
+     "cause": {
+      "en": "Students memorise one number such as '40 diameters' or '600 mm'.",
+      "ar": "يحفظ الطلاب رقما واحدا مثل '40 قطرا' أو '600 mm'."
+     },
+     "right": {
+      "en": "$l_d$ grows with bar diameter ($l_d\\propto d_b$). For the 25 mm bar of the same example the simplified formula with the constant 1.7 gives about $1167$ mm.",
+      "ar": "يزداد $l_d$ مع قطر السيخ ($l_d\\propto d_b$). وللسيخ 25 mm في المثال نفسه تعطي الصيغة المبسطة بالثابت 1.7 نحو $1167$ mm."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Cutting all bars at the theoretical cut-off point.",
+      "ar": "قطع كل الأسياخ عند النقطة النظرية للقطع."
+     },
+     "cause": {
+      "en": "The moment diagram says steel is no longer needed there.",
+      "ar": "يقول مخطط العزم إن الحديد لم يعد لازما عندها."
+     },
+     "right": {
+      "en": "Extend each bar past that point by $d$ or $12d_b$ (the larger), and always provide $l_d$ from the point of maximum stress.",
+      "ar": "مدّد كل سيخ بعد تلك النقطة بمقدار $d$ أو $12d_b$ (الأكبر)، ووفّر دائما $l_d$ من نقطة الإجهاد الأقصى."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Placing all splices at midspan, where the tension is the largest.",
+      "ar": "وضع كل الوصلات في منتصف البحر حيث الشد أكبر ما يكون."
+     },
+     "cause": {
+      "en": "It is convenient for the worker.",
+      "ar": "هذا مريح للعامل."
+     },
+     "right": {
+      "en": "Splices are placed where the steel stress is low (bottom bars over the supports, top bars at midspan), or the lap length must be increased.",
+      "ar": "توضع الوصلات حيث يكون إجهاد الحديد منخفضا (الأسياخ السفلية عند الركائز والعلوية في المنتصف) وإلا وجب زيادة طول التراكب."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Serviceability: deflection and cracking",
+    "ar": "قابلية الاستعمال: الهطول والتشقق"
+   },
+   "idea": [
+    {
+     "en": "A diving board that never breaks is still a bad board if it bends so much that you cannot walk on it. A floor that is safe but shakes and shows wide cracks makes people afraid. Strength is about not collapsing. Serviceability is about being comfortable and looking good in daily use. We check deflection (how much the beam sags) and cracking (how wide the cracks are).",
+     "ar": "لوح القفز الذي لا ينكسر قد يكون سيئا إذا انحنى انحناء كبيرا لا يمكن المشي عليه. والأرضية الآمنة التي تهتز وتظهر فيها شقوق عريضة تخيف الناس. المقاومة معناها ألا ينهار المنشأ. أما قابلية الاستعمال (serviceability) فمعناها أن يكون مريحا وجميلا في الاستعمال اليومي. فنفحص الهطول (deflection) أي مقدار انحناء الجسر للأسفل، والتشقق أي عرض الشقوق."
+    },
+    {
+     "en": "A concrete beam is stiff when uncracked and much less stiff when cracked. Real beams are cracked in some regions and not in others, so the code uses an effective moment of inertia $I_e$ between the gross value $I_g$ and the cracked value $I_{cr}$. Under long-term load concrete creeps and shrinks, and the deflection grows with time. The analogy of a diving board stops here: the board does not crack and does not creep, but concrete does.",
+     "ar": "الجسر الخرساني أصلب ما يكون قبل التشقق وأقل صلابة كثيرا بعد التشقق. والجسور الحقيقية متشققة في بعض المناطق وغير متشققة في غيرها، ولذلك يستعمل الكود عزم قصور فعالا $I_e$ بين القيمة الكلية $I_g$ والقيمة المتشققة $I_{cr}$. وتحت الحمل الطويل الأمد تزحف الخرسانة وتنكمش فيزداد الهطول مع الزمن. وتتوقف مقارنة لوح القفز هنا: اللوح لا يتشقق ولا يزحف أما الخرسانة فتفعل."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Immediate deflection (elastic formula with the effective stiffness): for a simply supported beam with uniform service load $w$, $\\Delta_i=\\dfrac{5wL^4}{384E_cI_e}$. Branson's effective inertia (ACI-style): $I_e=\\left(\\dfrac{M_{cr}}{M_a}\\right)^3I_g+\\left[1-\\left(\\dfrac{M_{cr}}{M_a}\\right)^3\\right]I_{cr}\\le I_g$ where $M_a$ is the maximum service moment, $M_{cr}=f_rI_g/y_t$ and $I_{cr}$ is the cracked inertia (computed with the transformed section, $n=E_s/E_c$). If $M_a\\le M_{cr}$ the beam is uncracked and $I_e=I_g$. Use service loads, not factored loads.",
+     "ar": "الهطول الفوري (معادلة مرنة بالصلابة الفعالة): لجسر بسيط عليه حمل تشغيلي منتظم $w$ فإن $\\Delta_i=\\dfrac{5wL^4}{384E_cI_e}$. وعزم القصور الفعال لبرانسون (بأسلوب ACI): $I_e=\\left(\\dfrac{M_{cr}}{M_a}\\right)^3I_g+\\left[1-\\left(\\dfrac{M_{cr}}{M_a}\\right)^3\\right]I_{cr}\\le I_g$ حيث $M_a$ أكبر عزم تشغيلي و $M_{cr}=f_rI_g/y_t$ و $I_{cr}$ عزم القصور المتشقق (يُحسب بالمقطع المحوّل و $n=E_s/E_c$). فإن كان $M_a\\le M_{cr}$ فالجسر غير متشقق و $I_e=I_g$. وتُستعمل الأحمال التشغيلية لا المضاعفة."
+    },
+    {
+     "en": "Long-term deflection: the extra deflection from creep and shrinkage is estimated as $\\Delta_{LT}=\\lambda_\\Delta\\Delta_{i,sust}$ with $\\lambda_\\Delta=\\dfrac{\\xi}{1+50\\rho'}$ (ACI-style, where $\\xi=2.0$ for 5 years or more and $\\rho'$ is the compression steel ratio); the total is $\\Delta_{i}+\\Delta_{LT}$. Compare with the limits of your course (for example $L/240$ or $L/360$ depending on the use of the floor). To avoid computing deflection, codes give minimum depths (for example $h\\ge L/16$ for a simply supported beam, $L/18.5$ for one end continuous, $L/21$ for both ends continuous, $L/8$ for a cantilever; ACI-style, for $f_y=420$ MPa and normal concrete: check your course). For cracking, the aim is to control crack width, not to prevent cracks: the code limits the maximum spacing of tension bars, so several small bars close together are better than a few large bars far apart, and the limit depends on the steel stress and the cover (take the formula from your course).",
+     "ar": "الهطول الطويل الأمد: الهطول الإضافي الناتج عن الزحف والانكماش يُقدّر بالعلاقة $\\Delta_{LT}=\\lambda_\\Delta\\Delta_{i,sust}$ مع $\\lambda_\\Delta=\\dfrac{\\xi}{1+50\\rho'}$ (بأسلوب ACI حيث $\\xi=2.0$ لمدة 5 سنوات فأكثر و $\\rho'$ نسبة حديد الضغط)، والكلي هو $\\Delta_{i}+\\Delta_{LT}$. وتقارن النتيجة بحدود مقررك (مثل $L/240$ أو $L/360$ بحسب استعمال الأرضية). ولتفادي حساب الهطول يعطي الكود أعماقا دنيا (مثل $h\\ge L/16$ للجسر البسيط و $L/18.5$ لما كان أحد طرفيه مستمرا و $L/21$ لما كان طرفاه مستمرين و $L/8$ للكابولي؛ بأسلوب ACI لـ $f_y=420$ MPa وخرسانة عادية: راجع مقررك). وبالنسبة للتشقق فالقصد التحكم في عرض الشقوق لا منعها: يحدد الكود أقصى مسافة بين أسياخ الشد بحيث تكون الأسياخ الصغيرة المتقاربة أفضل من الأسياخ الكبيرة المتباعدة، ويعتمد الحد على إجهاد الحديد والغطاء (خذ المعادلة من مقررك)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can estimate the deflection of a cracked beam, add the long-term effect and compare with a limit, and explain how bar spacing and cover control crack width.",
+     "ar": "تستطيع أن تقدّر هطول جسر متشقق وأن تضيف الأثر الطويل الأمد وتقارنه بحد معين، وأن تفسر كيف يتحكم تباعد الأسياخ والغطاء بعرض الشقوق."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A beam $b=300$ mm, $h=500$ mm, $d=450$ mm, $A_s=1200$ mm², $f_c'=28$ MPa carries a service load $w=15$ kN/m on a simple span $L=6$ m. Find $M_a$, $M_{cr}$, $I_{cr}$ and $I_e$ (ACI-style $E_c=4700\\sqrt{f_c'}=24870$ MPa, $n=8.04$, $f_r=0.62\\sqrt{f_c'}$). (ACI-style values; check your course code.)",
+      "ar": "جسر $b=300$ mm و $h=500$ mm و $d=450$ mm و $A_s=1200$ mm² و $f_c'=28$ MPa يحمل حملا تشغيليا $w=15$ kN/m على بحر بسيط $L=6$ m. أوجد $M_a$ و $M_{cr}$ و $I_{cr}$ و $I_e$ (بأسلوب ACI: $E_c=4700\\sqrt{f_c'}=24870$ MPa و $n=8.04$ و $f_r=0.62\\sqrt{f_c'}$). (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "$M_a=wL^2/8=15\\times36/8=67.5$ kN.m. $I_g=3.125\\times10^9$ mm⁴; $f_r=3.281$ MPa; $M_{cr}=41.0$ kN.m. Since $M_a>M_{cr}$ the beam is cracked.",
+       "ar": "$M_a=wL^2/8=15\\times36/8=67.5$ kN.m. و $I_g=3.125\\times10^9$ mm⁴ و $f_r=3.281$ MPa و $M_{cr}=41.0$ kN.m. وبما أن $M_a>M_{cr}$ فالجسر متشقق."
+      },
+      {
+       "en": "Cracked section: $150x^2=8.04\\times1200\\times(450-x)$ gives $x=141.0$ mm.",
+       "ar": "المقطع المتشقق: $150x^2=8.04\\times1200\\times(450-x)$ تعطي $x=141.0$ mm."
+      },
+      {
+       "en": "$I_{cr}=300\\times141.0^3/3+9648\\times(450-141.0)^2=0.280\\times10^9+0.921\\times10^9=1.202\\times10^9$ mm⁴.",
+       "ar": "إذن $I_{cr}=300\\times141.0^3/3+9648\\times(450-141.0)^2=0.280\\times10^9+0.921\\times10^9=1.202\\times10^9$ mm⁴."
+      },
+      {
+       "en": "$(M_{cr}/M_a)^3=(41.0/67.5)^3=0.224$; $I_e=0.224\\times3.125\\times10^9+0.776\\times1.202\\times10^9=1.633\\times10^9$ mm⁴.",
+       "ar": "$(M_{cr}/M_a)^3=(41.0/67.5)^3=0.224$؛ و $I_e=0.224\\times3.125\\times10^9+0.776\\times1.202\\times10^9=1.633\\times10^9$ mm⁴."
+      }
+     ],
+     "ans": {
+      "en": "$M_a=67.5$ kN.m, $M_{cr}=41.0$ kN.m, $I_{cr}=1.20\\times10^9$ mm⁴, $I_e=1.63\\times10^9$ mm⁴ (about half of $I_g$).",
+      "ar": "$M_a=67.5$ kN.m و $M_{cr}=41.0$ kN.m و $I_{cr}=1.20\\times10^9$ mm⁴ و $I_e=1.63\\times10^9$ mm⁴ (أي نحو نصف $I_g$)."
+     }
+    },
+    {
+     "q": {
+      "en": "For the same beam, find the immediate deflection, and the total deflection if $10$ kN/m of the load is sustained, with $\\xi=2.0$ and $\\rho'=0$. Compare with $L/240$ and $L/360$ (limits given as examples). (ACI-style values; check your course code.)",
+      "ar": "للجسر نفسه أوجد الهطول الفوري، والهطول الكلي إذا كان $10$ kN/m من الحمل دائما، مع $\\xi=2.0$ و $\\rho'=0$. وقارن مع $L/240$ و $L/360$ (حدود مثال). (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "$\\Delta_i=\\dfrac{5\\times15\\times6000^4}{384\\times24870\\times1.633\\times10^9}$ (w in N/mm = 15).",
+       "ar": "$\\Delta_i=\\dfrac{5\\times15\\times6000^4}{384\\times24870\\times1.633\\times10^9}$ (و $w$ بوحدة N/mm تساوي 15)."
+      },
+      {
+       "en": "Numerator $=5\\times15\\times1.296\\times10^{15}=9.72\\times10^{16}$; denominator $=1.5595\\times10^{16}$. So $\\Delta_i=6.23$ mm.",
+       "ar": "البسط $=5\\times15\\times1.296\\times10^{15}=9.72\\times10^{16}$ والمقام $=1.5595\\times10^{16}$. إذن $\\Delta_i=6.23$ mm."
+      },
+      {
+       "en": "Sustained part: $6.23\\times10/15=4.15$ mm. $\\lambda_\\Delta=2.0/(1+0)=2.0$, so extra $=2.0\\times4.15=8.31$ mm.",
+       "ar": "الجزء الدائم: $6.23\\times10/15=4.15$ mm. و $\\lambda_\\Delta=2.0/(1+0)=2.0$ فالإضافي $=2.0\\times4.15=8.31$ mm."
+      },
+      {
+       "en": "Total $=6.23+8.31=14.5$ mm. Limits: $L/240=25$ mm OK; $L/360=16.7$ mm OK.",
+       "ar": "الكلي $=6.23+8.31=14.5$ mm. الحدود: $L/240=25$ mm مقبول؛ و $L/360=16.7$ mm مقبول."
+      }
+     ],
+     "ans": {
+      "en": "Immediate $\\approx6.2$ mm; total $\\approx14.5$ mm; both limits are satisfied.",
+      "ar": "الفوري $\\approx6.2$ mm؛ والكلي $\\approx14.5$ mm؛ وكلا الحدين محقق."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $I_g$ for deflection of every beam.",
+      "ar": "استعمال $I_g$ لهطول كل الجسور."
+     },
+     "cause": {
+      "en": "$I_g$ is easy to compute.",
+      "ar": "$I_g$ سهل الحساب."
+     },
+     "right": {
+      "en": "If $M_a>M_{cr}$ the beam is cracked and $I_g$ underestimates the deflection (here 3.26 mm with $I_g$ against 6.23 mm with $I_e$). Use $I_e$.",
+      "ar": "إذا كان $M_a>M_{cr}$ فالجسر متشقق و $I_g$ تعطي هطولا أقل من الحقيقي (هنا 3.26 mm بـ $I_g$ مقابل 6.23 mm بـ $I_e$). استعمل $I_e$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using factored loads for deflection.",
+      "ar": "استعمال الأحمال المضاعفة لحساب الهطول."
+     },
+     "cause": {
+      "en": "Students keep the loads they just used in strength design.",
+      "ar": "يحتفظ الطلاب بالأحمال التي استعملوها في تصميم المقاومة."
+     },
+     "right": {
+      "en": "Deflection is a service condition: use service loads (and the sustained part for long-term).",
+      "ar": "الهطول حالة تشغيل: استعمل الأحمال التشغيلية (والجزء الدائم للأجل الطويل)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Thinking that cracks mean the beam is failing.",
+      "ar": "الظن بأن وجود الشقوق يعني أن الجسر ينهار."
+     },
+     "cause": {
+      "en": "Cracks look frightening.",
+      "ar": "الشقوق تبدو مخيفة."
+     },
+     "right": {
+      "en": "Flexural cracks are expected in tension zones. The design goal is narrow cracks (by good bar spacing and cover), not no cracks.",
+      "ar": "الشقوق الانحنائية متوقعة في مناطق الشد. وهدف التصميم شقوق رفيعة (بتباعد جيد للأسياخ وغطاء كاف) لا انعدام الشقوق."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "One-way slabs",
+    "ar": "البلاطات باتجاه واحد"
+   },
+   "idea": [
+    {
+     "en": "Lay a long sheet of plywood on two parallel walls. The sheet bends only in the short direction, across the walls, like a very wide beam. If you cut a strip one metre wide out of the sheet, the strip behaves exactly like a beam. A one-way slab is that: we design one metre width as a beam and repeat it for the whole slab.",
+     "ar": "ضع لوحا طويلا من الخشب الرقائقي على جدارين متوازيين. يتقوس اللوح في الاتجاه القصير فقط أي بين الجدارين كأنه جسر عريض جدا. وإذا قطعنا منه شريحة عرضها متر واحد تصرفت كجسر تماما. والبلاطة باتجاه واحد (one-way slab) هي هذا: نصمم عرض متر واحد كجسر ثم نكرره على كامل البلاطة."
+    },
+    {
+     "en": "A slab spans one way when it is supported on two opposite sides, or when it is supported on four sides but the long side is at least about twice the short side (so almost all load goes in the short direction). The main steel is placed in the short direction. The picture stops at the other direction: there we add a small amount of steel to control cracks from shrinkage and temperature.",
+     "ar": "تعمل البلاطة باتجاه واحد عندما ترتكز على جانبين متقابلين، أو عندما ترتكز على أربعة جوانب لكن الضلع الطويل لا يقل عن نحو ضعف القصير (فيذهب الحمل تقريبا كله في الاتجاه القصير). ويوضع الحديد الرئيسي في الاتجاه القصير. وتتوقف الصورة عند الاتجاه الآخر: نضع فيه كمية صغيرة من الحديد للتحكم في شقوق الانكماش والحرارة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Procedure: (1) choose the thickness $h$ from the code's minimum thickness table (ACI-style for solid one-way slabs, $f_y=420$ MPa: $L/20$ simply supported, $L/24$ one end continuous, $L/28$ both ends continuous, $L/10$ cantilever; check your course). (2) Loads per square metre (kPa = kN/m²): dead $=$ self-weight $(h\\times24\\ \\text{kN/m}^3)$ plus finishes, live from the use. Factor them, e.g. $w_u=1.2D+1.6L$ (as given in your question). On a 1 m strip, the line load is $w_u\\times1$ kN/m. (3) Moment: for a simple span $M_u=w_uL^2/8$; for continuous slabs use the code coefficients or an analysis.",
+     "ar": "الإجراء: (1) اختر السماكة $h$ من جدول الحد الأدنى للسماكة في الكود (بأسلوب ACI للبلاطات المصمتة باتجاه واحد و $f_y=420$ MPa: $L/20$ للبسيطة و $L/24$ إذا كان أحد الطرفين مستمرا و $L/28$ إذا كان الطرفان مستمرين و $L/10$ للكابولي؛ راجع مقررك). (2) الأحمال لكل متر مربع (kPa = kN/m²): الميت $=$ الوزن الذاتي $(h\\times24\\ \\text{kN/m}^3)$ مع التشطيبات، والحي حسب الاستعمال. ضاعفها مثل $w_u=1.2D+1.6L$ (كما يعطيها سؤالك). وفي شريحة 1 m يكون الحمل الخطي $w_u\\times1$ kN/m. (3) العزم: للبحر البسيط $M_u=w_uL^2/8$؛ وللبلاطات المستمرة استعمل معاملات الكود أو تحليلا."
+    },
+    {
+     "en": "(4) Design the 1 m strip as a rectangular beam with $b=1000$ mm and $d=h-$ cover $-$ half bar diameter (cover is given by your code; 20 mm is a typical slab value). Find $A_s$ per metre. (5) Minimum steel: ACI-style slabs use the shrinkage and temperature steel $A_{s,min}=0.0018\\,b\\,h$ for $f_y=420$ MPa (check your course); the same amount is used as the secondary steel in the other direction. (6) Spacing: bar spacing $=\\dfrac{1000\\,A_{bar}}{A_s}$ and the main bar spacing must not exceed the code limit (for example three times the slab thickness or 450 mm, ACI-style). Slabs usually have no stirrups; check one-way shear with $\\phi V_c$ if needed.",
+     "ar": "(4) صمم الشريحة 1 m كجسر مستطيل بـ $b=1000$ mm و $d=h-$ الغطاء $-$ نصف قطر السيخ (والغطاء يحدده كودك؛ و 20 mm قيمة نموذجية للبلاطات). أوجد $A_s$ لكل متر. (5) الحد الأدنى للحديد: تستعمل البلاطات بأسلوب ACI حديد الانكماش والحرارة $A_{s,min}=0.0018\\,b\\,h$ عند $f_y=420$ MPa (راجع مقررك)، وتستعمل الكمية نفسها كحديد ثانوي في الاتجاه الآخر. (6) التباعد: تباعد الأسياخ $=\\dfrac{1000\\,A_{bar}}{A_s}$ ويجب ألا يزيد التباعد الرئيسي عن حد الكود (مثل ثلاثة أضعاف السماكة أو 450 mm بأسلوب ACI). ولا تحتوي البلاطات عادة على كانات؛ وافحص قص الاتجاه الواحد بـ $\\phi V_c$ عند الحاجة."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can size and reinforce a one-way slab from its span and loads, choose bar sizes and spacing, and place the secondary steel.",
+     "ar": "تستطيع أن تحدد سماكة بلاطة باتجاه واحد وتسلحها من بحرها وأحمالها، وأن تختار أقطار الأسياخ وتباعدها، وأن تضع الحديد الثانوي."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A simply supported one-way slab spans $4$ m. Superimposed dead load (finishes) $1.5$ kPa, live load $3.0$ kPa, concrete $24$ kN/m³. Using the ACI-style $L/20$ minimum thickness and $1.2D+1.6L$, find $h$ and $M_u$ per metre strip. (ACI-style values; check your course code.)",
+      "ar": "بلاطة باتجاه واحد على ركيزتين بحر $4$ m. حمل ميت إضافي (تشطيبات) $1.5$ kPa وحمل حي $3.0$ kPa والخرسانة $24$ kN/m³. باستعمال $L/20$ بأسلوب ACI و $1.2D+1.6L$ أوجد $h$ و $M_u$ لكل متر عرض. (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "$h_{min}=4000/20=200$ mm; use $h=200$ mm.",
+       "ar": "$h_{min}=4000/20=200$ mm؛ نستعمل $h=200$ mm."
+      },
+      {
+       "en": "Self-weight $=0.20\\times24=4.8$ kPa; dead total $=4.8+1.5=6.3$ kPa.",
+       "ar": "الوزن الذاتي $=0.20\\times24=4.8$ kPa؛ والميت الكلي $=4.8+1.5=6.3$ kPa."
+      },
+      {
+       "en": "$w_u=1.2\\times6.3+1.6\\times3.0=7.56+4.8=12.36$ kN/m per metre strip.",
+       "ar": "$w_u=1.2\\times6.3+1.6\\times3.0=7.56+4.8=12.36$ kN/m لكل متر عرض."
+      },
+      {
+       "en": "$M_u=12.36\\times4^2/8=24.72$ kN.m per metre.",
+       "ar": "$M_u=12.36\\times4^2/8=24.72$ kN.m لكل متر."
+      }
+     ],
+     "ans": {
+      "en": "$h=200$ mm and $M_u=24.7$ kN.m/m.",
+      "ar": "$h=200$ mm و $M_u=24.7$ kN.m/m."
+     }
+    },
+    {
+     "q": {
+      "en": "Design the main steel for the slab above: cover 20 mm, 12 mm bars, $f_c'=28$, $f_y=420$ MPa, $\\phi=0.9$ (ACI-style). Also give the shrinkage steel. (ACI-style values; check your course code.)",
+      "ar": "صمم الحديد الرئيسي للبلاطة السابقة: الغطاء 20 mm والأسياخ 12 mm و $f_c'=28$ و $f_y=420$ MPa و $\\phi=0.9$ (بأسلوب ACI). وأعط حديد الانكماش أيضا. (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "$d=200-20-6=174$ mm. $R_n=24.72\\times10^6/(0.9\\times1000\\times174^2)=0.907$ MPa.",
+       "ar": "$d=200-20-6=174$ mm. و $R_n=24.72\\times10^6/(0.9\\times1000\\times174^2)=0.907$ MPa."
+      },
+      {
+       "en": "$\\rho=\\dfrac{0.85\\times28}{420}\\left(1-\\sqrt{1-\\dfrac{2\\times0.907}{23.8}}\\right)=0.00220$; $A_s=0.00220\\times1000\\times174=383$ mm²/m.",
+       "ar": "$\\rho=\\dfrac{0.85\\times28}{420}\\left(1-\\sqrt{1-\\dfrac{2\\times0.907}{23.8}}\\right)=0.00220$؛ و $A_s=0.00220\\times1000\\times174=383$ mm²/m."
+      },
+      {
+       "en": "Minimum: $0.0018\\times1000\\times200=360$ mm²/m. Since $383>360$, $A_s=383$ mm²/m governs. Spacing for 12 mm bars (113.1 mm²): $1000\\times113.1/383=295$ mm; use $\\phi12$ at 250 mm ($452$ mm²/m).",
+       "ar": "الحد الأدنى: $0.0018\\times1000\\times200=360$ mm²/m. وبما أن $383>360$ فالحاكم $A_s=383$ mm²/m. تباعد الأسياخ 12 mm (113.1 mm²): $1000\\times113.1/383=295$ mm؛ نستعمل $\\phi12$ كل 250 mm ($452$ mm²/m)."
+      },
+      {
+       "en": "Check: $a=452\\times420/(0.85\\times28\\times1000)=7.98$ mm; $\\phi M_n=0.9\\times452\\times420\\times(174-3.99)=29.1$ kN.m $\\ge24.7$ OK. Secondary steel $=360$ mm²/m: $\\phi10$ at 200 mm ($393$ mm²/m).",
+       "ar": "الفحص: $a=452\\times420/(0.85\\times28\\times1000)=7.98$ mm و $\\phi M_n=0.9\\times452\\times420\\times(174-3.99)=29.1$ kN.m $\\ge24.7$ مقبول. والحديد الثانوي $=360$ mm²/m: $\\phi10$ كل 200 mm ($393$ mm²/m)."
+      }
+     ],
+     "ans": {
+      "en": "Main steel $\\phi12$ at 250 mm; secondary (shrinkage) steel $\\phi10$ at 200 mm.",
+      "ar": "الحديد الرئيسي $\\phi12$ كل 250 mm؛ والثانوي (الانكماش) $\\phi10$ كل 200 mm."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $d=h$ for the slab.",
+      "ar": "استعمال $d=h$ للبلاطة."
+     },
+     "cause": {
+      "en": "Slabs are thin and the cover seems small.",
+      "ar": "البلاطات رقيقة والغطاء يبدو صغيرا."
+     },
+     "right": {
+      "en": "Always subtract cover and half the bar diameter: here $d=174$ mm, not 200 mm. A 26 mm error in a 200 mm slab changes the answer a lot.",
+      "ar": "اطرح دائما الغطاء ونصف قطر السيخ: هنا $d=174$ mm لا 200 mm. وخطأ 26 mm في بلاطة 200 mm يغيّر الجواب كثيرا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting the self-weight of the slab in the dead load.",
+      "ar": "نسيان الوزن الذاتي للبلاطة في الحمل الميت."
+     },
+     "cause": {
+      "en": "The question lists only finishes and live load.",
+      "ar": "السؤال يذكر التشطيبات والحمل الحي فقط."
+     },
+     "right": {
+      "en": "Self-weight $=h\\times\\gamma_c$ is always part of the dead load. The question rarely lists it.",
+      "ar": "الوزن الذاتي $=h\\times\\gamma_c$ جزء دائم من الحمل الميت ونادرا ما يذكره السؤال."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Putting the main bars parallel to the long direction.",
+      "ar": "وضع الأسياخ الرئيسية موازية للاتجاه الطويل."
+     },
+     "cause": {
+      "en": "Reading the plan carelessly.",
+      "ar": "قراءة المخطط دون انتباه."
+     },
+     "right": {
+      "en": "Main steel goes in the short (spanning) direction; the long-direction bars are only the secondary steel.",
+      "ar": "الحديد الرئيسي في الاتجاه القصير (اتجاه البحر) وأسياخ الاتجاه الطويل ثانوية فقط."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Short columns (axial load and interaction) and footings",
+    "ar": "الأعمدة القصيرة (الحمل المحوري والتداخل) والأساسات"
+   },
+   "idea": [
+    {
+     "en": "A column is like a table leg and the footing is like the wide foot under it. If a thin leg stands on soft sand, it sinks. A broad foot spreads the weight over a bigger area so that the sand can carry it. A short column fails by crushing, a long thin one by bending sideways (buckling), and a column that is also pushed sideways must resist both a squeeze and a bend at the same time.",
+     "ar": "العمود مثل رجل الطاولة والأساس مثل القاعدة العريضة تحتها. فإذا وقفت رجل رفيعة على رمل ناعم غاصت، أما القاعدة العريضة فتوزع الوزن على مساحة أكبر فيستطيع الرمل حمله. العمود القصير ينهار بالسحق، والطويل الرفيع ينهار بالانبعاج الجانبي (buckling)، والعمود الذي يُدفع جانبيا أيضا يجب أن يقاوم الضغط والانحناء معا."
+    },
+    {
+     "en": "In a short column the concrete carries compression and the longitudinal bars help it, so the strength is concrete plus steel. The ties (or spirals) hold the bars from buckling outward and confine the concrete. When the column also has bending, its strength is not one number but a curve: the interaction diagram between axial load $P$ and moment $M$. The picture of the table leg stops here, because a table leg does not have a curve of strengths.",
+     "ar": "في العمود القصير تحمل الخرسانة الضغط ويساعدها حديد طولي، فتكون المقاومة خرسانة زائد حديد. وتمنع الكانات (أو الحلزون) الأسياخ من الانبعاج للخارج وتحصر الخرسانة (confinement). وعندما يتعرض العمود لانحناء أيضا فمقاومته ليست رقما واحدا بل منحنى: مخطط التداخل (interaction diagram) بين الحمل المحوري $P$ والعزم $M$. وتتوقف صورة رجل الطاولة هنا لأن رجل الطاولة لا يوجد لها منحنى مقاومة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Short column under pure axial load (ACI-style, check your course). Nominal strength $P_0=0.85f_c'(A_g-A_{st})+f_yA_{st}$, where $A_g$ is the gross area and $A_{st}$ the total longitudinal steel. To allow for accidental eccentricity the code limits the design axial strength: tied column $\\phi P_{n,max}=0.80\\,\\phi P_0$ with $\\phi=0.65$; spiral column $\\phi P_{n,max}=0.85\\,\\phi P_0$ with $\\phi=0.75$. Steel ratio $\\rho_g=A_{st}/A_g$ must be between code limits (ACI-style 1% and 8%; practical designs use 1% to 4%). Require $\\phi P_{n,max}\\ge P_u$. For design, solve $A_g=\\dfrac{P_u}{0.80\\phi\\,[0.85f_c'(1-\\rho_g)+f_y\\rho_g]}$ after choosing $\\rho_g$. Ties: bar size, spacing (for example not more than 16 longitudinal bar diameters, 48 tie diameters, or the smaller column dimension) are code rules: take them from your course.",
+     "ar": "العمود القصير تحت حمل محوري فقط (بأسلوب ACI، راجع مقررك). المقاومة الاسمية $P_0=0.85f_c'(A_g-A_{st})+f_yA_{st}$ حيث $A_g$ المساحة الكلية و $A_{st}$ الحديد الطولي الكلي. وللسماح بلا مركزية عرضية يحدد الكود مقاومة التصميم المحورية: عمود بكانات $\\phi P_{n,max}=0.80\\,\\phi P_0$ مع $\\phi=0.65$؛ وعمود حلزوني $\\phi P_{n,max}=0.85\\,\\phi P_0$ مع $\\phi=0.75$. ونسبة الحديد $\\rho_g=A_{st}/A_g$ يجب أن تكون بين حدي الكود (بأسلوب ACI من 1% إلى 8%، وتستعمل التصاميم العملية من 1% إلى 4%). والشرط $\\phi P_{n,max}\\ge P_u$. وللتصميم: $A_g=\\dfrac{P_u}{0.80\\phi\\,[0.85f_c'(1-\\rho_g)+f_y\\rho_g]}$ بعد اختيار $\\rho_g$. أما الكانات فقواعدها (القطر والتباعد مثل ألا يزيد عن 16 قطر سيخ طولي أو 48 قطر كانة أو أصغر بعد للعمود) من الكود: خذها من مقررك."
+    },
+    {
+     "en": "Interaction and slenderness (concept). With bending, the column strength is a curve of points $(M,P)$: pure axial load at the top, pure bending at the bottom, and between them the balanced point where the steel yields just as the concrete crushes. A load with small eccentricity $e=M/P$ is compression-controlled (brittle, small $\\phi$); a large eccentricity is tension-controlled. A factored $(M_u,P_u)$ pair is safe if it lies inside the curve. A column is short if its slenderness $kL_u/r$ is below the code limit (check your course), so that second-order effects can be ignored. Footings (concept). A spread footing under one column has plan area $A=\\dfrac{P_{service}}{q_a}$ using service loads and the allowable soil pressure $q_a$ (net value, if the question says so). Then the footing thickness and steel are designed with factored loads and the factored soil pressure $q_u=P_u/A$ for: bending (at the face of the column, like a cantilever), one-way (beam) shear at distance $d$ from the face, and two-way (punching) shear around the column. The footing steel is placed in both directions.",
+     "ar": "التداخل والنحافة (مفهوم). مع الانحناء تكون مقاومة العمود منحنى من النقاط $(M,P)$: الحمل المحوري البحت في الأعلى والانحناء البحت في الأسفل، وبينهما النقطة المتوازنة (balanced point) حيث يخضع الحديد في اللحظة التي تتحطم فيها الخرسانة. والحمل ذو اللامركزية الصغيرة $e=M/P$ يتحكم فيه الضغط (هش و $\\phi$ صغير)، وذو اللامركزية الكبيرة يتحكم فيه الشد. وزوج $(M_u,P_u)$ المضاعف آمن إذا وقع داخل المنحنى. ويكون العمود قصيرا إذا كانت نحافته $kL_u/r$ أقل من حد الكود (راجع مقررك) فتُهمل التأثيرات من الدرجة الثانية. الأساسات (مفهوم). مساحة الأساس المنفرد تحت عمود $A=\\dfrac{P_{service}}{q_a}$ بالأحمال التشغيلية وإجهاد التربة المسموح $q_a$ (القيمة الصافية إن قال السؤال ذلك). ثم يُصمم سمك الأساس وحديده بالأحمال المضاعفة وضغط التربة المضاعف $q_u=P_u/A$ من أجل: الانحناء (عند وجه العمود كأنه كابولي) وقص الاتجاه الواحد (كالجسر) على بعد $d$ من الوجه وقص الاتجاهين (الثقب، punching) حول العمود. ويوضع حديد الأساس في الاتجاهين."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can compute the axial capacity of a tied column, size a column for a given load, and size a footing from the soil pressure and design pressure.",
+     "ar": "تستطيع أن تحسب مقاومة عمود بكانات للحمل المحوري، وأن تحدد أبعاد عمود لحمل معطى، وأن تحدد أبعاد أساس من ضغط التربة وضغط التصميم."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A short tied column is $400\\times400$ mm with $8\\phi25$ bars ($A_{st}=3927$ mm²), $f_c'=28$ MPa, $f_y=420$ MPa. Find the maximum design axial load, using ACI-style values ($\\phi=0.65$, factor 0.80, 0.85). (ACI-style values; check your course code.)",
+      "ar": "عمود قصير بكانات $400\\times400$ mm فيه $8\\phi25$ ($A_{st}=3927$ mm²) و $f_c'=28$ MPa و $f_y=420$ MPa. أوجد أقصى حمل محوري تصميمي باستعمال قيم ACI ($\\phi=0.65$ والمعامل 0.80 و 0.85). (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "$A_g=160000$ mm²; $\\rho_g=3927/160000=2.45\\%$ (between 1% and 8%).",
+       "ar": "$A_g=160000$ mm²؛ و $\\rho_g=3927/160000=2.45\\%$ (بين 1% و 8%)."
+      },
+      {
+       "en": "$P_0=0.85\\times28\\times(160000-3927)+420\\times3927=3714.6\\times10^3+1649.3\\times10^3=5363.9$ kN.",
+       "ar": "نطبّق القانون: $P_0=0.85\\times28\\times(160000-3927)+420\\times3927=3714.6\\times10^3+1649.3\\times10^3=5363.9$ kN."
+      },
+      {
+       "en": "$\\phi P_{n,max}=0.80\\times0.65\\times5363.9=2789$ kN.",
+       "ar": "نجد أن $\\phi P_{n,max}=0.80\\times0.65\\times5363.9=2789$ kN."
+      },
+      {
+       "en": "A factored axial load $P_u$ up to 2789 kN is acceptable (the column must also satisfy the tie rules).",
+       "ar": "يمكن تحميل العمود حتى $P_u=2789$ kN مضاعفة (مع تحقق قواعد الكانات أيضا)."
+      }
+     ],
+     "ans": {
+      "en": "$\\phi P_{n,max}\\approx2789$ kN.",
+      "ar": "إذن $\\phi P_{n,max}\\approx2789$ kN."
+     }
+    },
+    {
+     "q": {
+      "en": "A square footing carries one column with service loads $P_D=600$ kN and $P_L=400$ kN. The allowable net soil pressure is $q_a=200$ kPa (as given in the question). Find the plan size, and the factored soil pressure with $1.2D+1.6L$. The column is $400$ mm square. (ACI-style values; check your course code.)",
+      "ar": "أساس مربع يحمل عمودا بأحمال تشغيلية $P_D=600$ kN و $P_L=400$ kN. وضغط التربة الصافي المسموح $q_a=200$ kPa (كما في السؤال). أوجد أبعاد الأساس وضغط التربة المضاعف باستعمال $1.2D+1.6L$. والعمود مربع $400$ mm. (بأسلوب ACI؛ راجع كود مقررك.)"
+     },
+     "steps": [
+      {
+       "en": "Service load $=600+400=1000$ kN; $A=1000/200=5.0$ m²; side $=\\sqrt{5.0}=2.236$ m; use $2.3\\times2.3$ m ($5.29$ m²).",
+       "ar": "الحمل التشغيلي $=600+400=1000$ kN؛ و $A=1000/200=5.0$ m²؛ والضلع $=\\sqrt{5.0}=2.236$ m؛ نستعمل $2.3\\times2.3$ m ($5.29$ m²)."
+      },
+      {
+       "en": "$P_u=1.2\\times600+1.6\\times400=720+640=1360$ kN.",
+       "ar": "وهكذا $P_u=1.2\\times600+1.6\\times400=720+640=1360$ kN."
+      },
+      {
+       "en": "$q_u=1360/5.29=257$ kPa (use this for structural design).",
+       "ar": "$q_u=1360/5.29=257$ kPa (يُستعمل للتصميم الإنشائي)."
+      },
+      {
+       "en": "Bending section: projection beyond the column face $=(2.3-0.4)/2=0.95$ m; $M_u=q_u\\times B\\times0.95^2/2=257.1\\times2.3\\times0.451=266.8$ kN.m for the full width.",
+       "ar": "مقطع الانحناء: البروز بعد وجه العمود $=(2.3-0.4)/2=0.95$ m؛ و $M_u=q_u\\times B\\times0.95^2/2=257.1\\times2.3\\times0.451=266.8$ kN.m للعرض الكامل."
+      }
+     ],
+     "ans": {
+      "en": "Footing $2.3\\times2.3$ m, $q_u\\approx257$ kPa, design moment $\\approx267$ kN.m (then choose thickness by punching and one-way shear and compute the steel as for a beam).",
+      "ar": "الأساس $2.3\\times2.3$ m و $q_u\\approx257$ kPa وعزم التصميم $\\approx267$ kN.m (ثم تُختار السماكة من قص الثقب وقص الاتجاه الواحد ويُحسب الحديد كما في الجسر)."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using factored loads to find the footing area.",
+      "ar": "استعمال الأحمال المضاعفة لإيجاد مساحة الأساس."
+     },
+     "cause": {
+      "en": "Students use the first load they computed.",
+      "ar": "يستعمل الطلاب أول حمل حسبوه."
+     },
+     "right": {
+      "en": "The allowable soil pressure is a service value: find $A$ from service loads, then use factored loads only for the structural design.",
+      "ar": "ضغط التربة المسموح قيمة تشغيلية: أوجد $A$ من الأحمال التشغيلية ثم استعمل المضاعفة للتصميم الإنشائي فقط."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting the 0.80 (or 0.85) factor on $P_0$ for a column.",
+      "ar": "نسيان المعامل 0.80 (أو 0.85) على $P_0$ للعمود."
+     },
+     "cause": {
+      "en": "The nominal strength formula looks complete.",
+      "ar": "تبدو معادلة المقاومة الاسمية كاملة."
+     },
+     "right": {
+      "en": "The code caps the axial strength to cover accidental eccentricity. Apply $0.80$ for tied columns and $0.85$ for spiral columns (ACI-style).",
+      "ar": "يضع الكود حدا أعلى للمقاومة المحورية لتغطية اللامركزية العرضية. طبّق 0.80 للأعمدة بكانات و 0.85 للحلزونية (بأسلوب ACI)."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the gross area $A_g$ for the concrete part: $0.85f_c'A_g$.",
+      "ar": "استعمال المساحة الكلية $A_g$ للجزء الخرساني: $0.85f_c'A_g$."
+     },
+     "cause": {
+      "en": "Forgetting that steel takes room in the cross-section.",
+      "ar": "نسيان أن الحديد يشغل جزءا من المقطع."
+     },
+     "right": {
+      "en": "Concrete area is $A_g-A_{st}$. The difference is small but exams check it.",
+      "ar": "مساحة الخرسانة $A_g-A_{st}$. والفرق صغير لكن الامتحانات تتحقق منه."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "Find $E_c$ and the modular ratio $n$ for $f_c'=30$ MPa with $E_s=200000$ MPa (ACI-style $E_c=4700\\sqrt{f_c'}$).",
+    "ar": "أوجد $E_c$ والنسبة النمطية $n$ لخرسانة $f_c'=30$ MPa مع $E_s=200000$ MPa (بأسلوب ACI: $E_c=4700\\sqrt{f_c'}$)."
+   },
+   "ans": {
+    "en": "$E_c\\approx25743$ MPa, $n\\approx7.77$.",
+    "ar": "$E_c\\approx25743$ MPa و $n\\approx7.77$."
+   },
+   "sol": [
+    {
+     "en": "$\\sqrt{30}=5.4772$.",
+     "ar": "نجد أولا أن $\\sqrt{30}=5.4772$."
+    },
+    {
+     "en": "$E_c=4700\\times5.4772=25743$ MPa.",
+     "ar": "بالتعويض: $E_c=4700\\times5.4772=25743$ MPa."
+    },
+    {
+     "en": "$n=200000/25743=7.77$.",
+     "ar": "ومنه $n=200000/25743=7.77$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "A simple beam of span 5 m carries service $D=18$ kN/m and $L=10$ kN/m. Find $w_u$ and $M_u$ with $U=1.2D+1.6L$ (as given in the question).",
+    "ar": "جسر بسيط بحر 5 m يحمل حملا تشغيليا ميتا $D=18$ kN/m وحيا $L=10$ kN/m. أوجد $w_u$ و $M_u$ بـ $U=1.2D+1.6L$ (كما في السؤال)."
+   },
+   "ans": {
+    "en": "$w_u=37.6$ kN/m, $M_u=117.5$ kN.m.",
+    "ar": "$w_u=37.6$ kN/m و $M_u=117.5$ kN.m."
+   },
+   "sol": [
+    {
+     "en": "$w_u=1.2\\times18+1.6\\times10=21.6+16=37.6$ kN/m.",
+     "ar": "ومنه $w_u=1.2\\times18+1.6\\times10=21.6+16=37.6$ kN/m."
+    },
+    {
+     "en": "$M_u=w_uL^2/8=37.6\\times25/8=117.5$ kN.m.",
+     "ar": "نطبّق القانون: $M_u=w_uL^2/8=37.6\\times25/8=117.5$ kN.m."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 2,
+   "q": {
+    "en": "Find the cracking moment of a beam $b=250$ mm, $h=450$ mm, $f_c'=25$ MPa, using $f_r=0.62\\sqrt{f_c'}$ and ignoring steel. (ACI-style; check your course code.)",
+    "ar": "أوجد عزم التشقق لجسر $b=250$ mm و $h=450$ mm و $f_c'=25$ MPa باستعمال $f_r=0.62\\sqrt{f_c'}$ مع إهمال الحديد. (بأسلوب ACI؛ راجع كود مقررك.)"
+   },
+   "ans": {
+    "en": "$M_{cr}\\approx26.2$ kN.m.",
+    "ar": "إذن $M_{cr}\\approx26.2$ kN.m."
+   },
+   "sol": [
+    {
+     "en": "$f_r=0.62\\times5=3.1$ MPa; $I_g=250\\times450^3/12=1.898\\times10^9$ mm⁴; $y_t=225$ mm.",
+     "ar": "$f_r=0.62\\times5=3.1$ MPa؛ و $I_g=250\\times450^3/12=1.898\\times10^9$ mm⁴؛ و $y_t=225$ mm."
+    },
+    {
+     "en": "$M_{cr}=3.1\\times1.898\\times10^9/225=26.16\\times10^6$ N.mm $=26.2$ kN.m.",
+     "ar": "نجد أن $M_{cr}=3.1\\times1.898\\times10^9/225=26.16\\times10^6$ N.mm $=26.2$ kN.m."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 3,
+   "q": {
+    "en": "A beam has $b=250$ mm, $d=400$ mm, $A_s=1000$ mm², $f_c'=25$ MPa, $f_y=420$ MPa. Find $a$ and $\\phi M_n$ (ACI-style: 0.85, $\\beta_1=0.85$, $\\phi=0.9$ if tension-controlled).",
+    "ar": "جسر $b=250$ mm و $d=400$ mm و $A_s=1000$ mm² و $f_c'=25$ MPa و $f_y=420$ MPa. أوجد $a$ و $\\phi M_n$ (بأسلوب ACI: 0.85 و $\\beta_1=0.85$ و $\\phi=0.9$ إن كان متحكما بالشد)."
+   },
+   "ans": {
+    "en": "$a=79.1$ mm, $\\phi M_n=136.3$ kN.m.",
+    "ar": "$a=79.1$ mm و $\\phi M_n=136.3$ kN.m."
+   },
+   "sol": [
+    {
+     "en": "$a=1000\\times420/(0.85\\times25\\times250)=420000/5312.5=79.1$ mm.",
+     "ar": "إذن $a=1000\\times420/(0.85\\times25\\times250)=420000/5312.5=79.1$ mm."
+    },
+    {
+     "en": "$c=79.1/0.85=93.0$ mm; $\\varepsilon_t=0.003\\times(400-93.0)/93.0=0.0099\\ge0.005$, so $\\phi=0.9$.",
+     "ar": "$c=79.1/0.85=93.0$ mm؛ و $\\varepsilon_t=0.003\\times(400-93.0)/93.0=0.0099\\ge0.005$ فـ $\\phi=0.9$."
+    },
+    {
+     "en": "$M_n=420000\\times(400-39.5)=151.4$ kN.m; $\\phi M_n=136.3$ kN.m.",
+     "ar": "$M_n=420000\\times(400-39.5)=151.4$ kN.m؛ و $\\phi M_n=136.3$ kN.m."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 4,
+   "q": {
+    "en": "Find the minimum steel area (ACI-style $\\max(0.25\\sqrt{f_c'}/f_y,\\ 1.4/f_y)\\,b_wd$) for $b_w=300$ mm, $d=500$ mm, $f_c'=28$ MPa, $f_y=420$ MPa.",
+    "ar": "أوجد أقل مساحة حديد (بأسلوب ACI: $\\max(0.25\\sqrt{f_c'}/f_y,\\ 1.4/f_y)\\,b_wd$) لـ $b_w=300$ mm و $d=500$ mm و $f_c'=28$ MPa و $f_y=420$ MPa."
+   },
+   "ans": {
+    "en": "$A_{s,min}=500$ mm².",
+    "ar": "ويكون $A_{s,min}=500$ mm²."
+   },
+   "sol": [
+    {
+     "en": "$0.25\\sqrt{28}/420=0.003150$ and $1.4/420=0.003333$.",
+     "ar": "$0.25\\sqrt{28}/420=0.003150$ و $1.4/420=0.003333$."
+    },
+    {
+     "en": "The larger is $0.003333$; $A_{s,min}=0.003333\\times300\\times500=500$ mm².",
+     "ar": "الأكبر $0.003333$؛ و $A_{s,min}=0.003333\\times300\\times500=500$ mm²."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 7,
+   "q": {
+    "en": "Find $V_c$ and $\\phi V_c$ for $b_w=250$ mm, $d=450$ mm, $f_c'=25$ MPa (ACI-style $V_c=0.17\\sqrt{f_c'}b_wd$, $\\phi=0.75$).",
+    "ar": "أوجد $V_c$ و $\\phi V_c$ لـ $b_w=250$ mm و $d=450$ mm و $f_c'=25$ MPa (بأسلوب ACI: $V_c=0.17\\sqrt{f_c'}b_wd$ و $\\phi=0.75$)."
+   },
+   "ans": {
+    "en": "$V_c=95.6$ kN, $\\phi V_c=71.7$ kN.",
+    "ar": "$V_c=95.6$ kN و $\\phi V_c=71.7$ kN."
+   },
+   "sol": [
+    {
+     "en": "$V_c=0.17\\times5\\times250\\times450=95625$ N $=95.6$ kN.",
+     "ar": "أولا: $V_c=0.17\\times5\\times250\\times450=95625$ N $=95.6$ kN."
+    },
+    {
+     "en": "$\\phi V_c=0.75\\times95.6=71.7$ kN.",
+     "ar": "ومنه $\\phi V_c=0.75\\times95.6=71.7$ kN."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 4,
+   "q": {
+    "en": "Design the tension steel: $M_u=120$ kN.m, $b=250$ mm, $d=400$ mm, $f_c'=28$ MPa, $f_y=420$ MPa (ACI-style $\\phi=0.9$). Select bars.",
+    "ar": "صمم حديد الشد: $M_u=120$ kN.m و $b=250$ mm و $d=400$ mm و $f_c'=28$ MPa و $f_y=420$ MPa (بأسلوب ACI و $\\phi=0.9$). اختر الأسياخ."
+   },
+   "ans": {
+    "en": "$A_s\\approx859$ mm²; use $3\\phi20=942$ mm².",
+    "ar": "$A_s\\approx859$ mm²؛ نستعمل $3\\phi20=942$ mm²."
+   },
+   "sol": [
+    {
+     "en": "$R_n=120\\times10^6/(0.9\\times250\\times400^2)=3.333$ MPa.",
+     "ar": "وعليه $R_n=120\\times10^6/(0.9\\times250\\times400^2)=3.333$ MPa."
+    },
+    {
+     "en": "$\\rho=0.05667\\times\\left(1-\\sqrt{1-2\\times3.333/23.8}\\right)=0.05667\\times0.1515=0.00859$.",
+     "ar": "نطبّق القانون: $\\rho=0.05667\\times\\left(1-\\sqrt{1-2\\times3.333/23.8}\\right)=0.05667\\times0.1515=0.00859$."
+    },
+    {
+     "en": "$A_s=0.00859\\times250\\times400=859$ mm² $>A_{s,min}=333$ mm². Choose $3\\phi20=942$ mm².",
+     "ar": "$A_s=0.00859\\times250\\times400=859$ mm² $>A_{s,min}=333$ mm². نختار $3\\phi20=942$ mm²."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 6,
+   "q": {
+    "en": "A T-beam has $b_f=800$ mm, $h_f=120$ mm, $b_w=250$ mm, $d=450$ mm, $A_s=2500$ mm², $f_c'=28$, $f_y=420$ MPa. Find $\\phi M_n$ (ACI-style, $\\phi=0.9$; assume tension-controlled).",
+    "ar": "جسر T له $b_f=800$ mm و $h_f=120$ mm و $b_w=250$ mm و $d=450$ mm و $A_s=2500$ mm² و $f_c'=28$ و $f_y=420$ MPa. أوجد $\\phi M_n$ (بأسلوب ACI و $\\phi=0.9$ مع افتراض التحكم بالشد)."
+   },
+   "ans": {
+    "en": "Rectangular behaviour ($a=55.1<120$ mm); $\\phi M_n\\approx399$ kN.m.",
+    "ar": "سلوك مستطيل ($a=55.1<120$ mm)؛ و $\\phi M_n\\approx399$ kN.m."
+   },
+   "sol": [
+    {
+     "en": "$a=2500\\times420/(0.85\\times28\\times800)=1050000/19040=55.1$ mm.",
+     "ar": "أولا: $a=2500\\times420/(0.85\\times28\\times800)=1050000/19040=55.1$ mm."
+    },
+    {
+     "en": "$55.1<h_f=120$: rectangular with $b=800$.",
+     "ar": "$55.1<h_f=120$: مستطيل بـ $b=800$."
+    },
+    {
+     "en": "$M_n=1050000\\times(450-27.6)=443.5\\times10^6$ N.mm; $\\phi M_n=0.9\\times443.5=399.2$ kN.m.",
+     "ar": "$M_n=1050000\\times(450-27.6)=443.5\\times10^6$ N.mm؛ و $\\phi M_n=0.9\\times443.5=399.2$ kN.m."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 7,
+   "q": {
+    "en": "$b_w=300$ mm, $d=450$ mm, $f_c'=28$ MPa, 10 mm two-leg stirrups ($f_{yt}=420$ MPa), $V_u=200$ kN at the critical section. Find the spacing (ACI-style).",
+    "ar": "$b_w=300$ mm و $d=450$ mm و $f_c'=28$ MPa وكانات 10 mm بساقين ($f_{yt}=420$ MPa) و $V_u=200$ kN عند المقطع الحرج. أوجد التباعد (بأسلوب ACI)."
+   },
+   "ans": {
+    "en": "Use $s=200$ mm (strength gives 204 mm).",
+    "ar": "نستعمل $s=200$ mm (والمقاومة تعطي 204 mm)."
+   },
+   "sol": [
+    {
+     "en": "$V_c=0.17\\times5.2915\\times300\\times450=121.4$ kN; $V_s=200/0.75-121.4=266.7-121.4=145.2$ kN.",
+     "ar": "$V_c=0.17\\times5.2915\\times300\\times450=121.4$ kN؛ و $V_s=200/0.75-121.4=266.7-121.4=145.2$ kN."
+    },
+    {
+     "en": "$s=157.1\\times420\\times450/145200=204$ mm.",
+     "ar": "هنا: $s=157.1\\times420\\times450/145200=204$ mm."
+    },
+    {
+     "en": "Limits: $V_s<0.33\\sqrt{f_c'}b_wd=235.7$ kN so $s\\le d/2=225$ mm; minimum steel gives 628 mm. Use $s=200$ mm.",
+     "ar": "الحدود: $V_s<0.33\\sqrt{f_c'}b_wd=235.7$ kN فـ $s\\le d/2=225$ mm؛ والحد الأدنى للحديد يعطي 628 mm. نستعمل $s=200$ mm."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "A 20 mm bar with $f_y=420$ MPa has an average bond stress of $u=2.5$ MPa. Find the development length $l_d$ from equilibrium, and a Class B lap splice length $1.3\\,l_d$ (ACI-style multiplier).",
+    "ar": "سيخ 20 mm بـ $f_y=420$ MPa وإجهاد التصاق متوسط $u=2.5$ MPa. أوجد طول التثبيت $l_d$ من الاتزان وطول تراكب الفئة B أي $1.3\\,l_d$ (معامل بأسلوب ACI)."
+   },
+   "ans": {
+    "en": "$l_d=840$ mm; lap $=1092$ mm (about 1100 mm).",
+    "ar": "$l_d=840$ mm؛ والتراكب $=1092$ mm (نحو 1100 mm)."
+   },
+   "sol": [
+    {
+     "en": "$A_bf_y=\\pi d_bl_du$ so $l_d=d_bf_y/(4u)$.",
+     "ar": "$A_bf_y=\\pi d_bl_du$ ومنه $l_d=d_bf_y/(4u)$."
+    },
+    {
+     "en": "$l_d=20\\times420/(4\\times2.5)=8400/10=840$ mm.",
+     "ar": "وهكذا $l_d=20\\times420/(4\\times2.5)=8400/10=840$ mm."
+    },
+    {
+     "en": "Lap $=1.3\\times840=1092$ mm.",
+     "ar": "التراكب $=1.3\\times840=1092$ mm."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 9,
+   "q": {
+    "en": "Find the cracked neutral axis depth $x$ and $I_{cr}$ for $b=250$ mm, $d=400$ mm, $A_s=1000$ mm², $n=8$.",
+    "ar": "أوجد عمق المحور المحايد المتشقق $x$ و $I_{cr}$ لـ $b=250$ mm و $d=400$ mm و $A_s=1000$ mm² و $n=8$."
+   },
+   "ans": {
+    "en": "$x\\approx131.2$ mm, $I_{cr}\\approx7.66\\times10^8$ mm⁴.",
+    "ar": "$x\\approx131.2$ mm و $I_{cr}\\approx7.66\\times10^8$ mm⁴."
+   },
+   "sol": [
+    {
+     "en": "$nA_s=8000$ mm²; $125x^2=8000(400-x)$, i.e. $125x^2+8000x-3200000=0$.",
+     "ar": "$nA_s=8000$ mm²؛ و $125x^2=8000(400-x)$ أي $125x^2+8000x-3200000=0$."
+    },
+    {
+     "en": "$x=131.2$ mm.",
+     "ar": "الآن: $x=131.2$ mm."
+    },
+    {
+     "en": "$I_{cr}=250\\times131.2^3/3+8000\\times(400-131.2)^2=0.1882\\times10^9+0.5780\\times10^9=0.766\\times10^9$ mm⁴.",
+     "ar": "بالتعويض: $I_{cr}=250\\times131.2^3/3+8000\\times(400-131.2)^2=0.1882\\times10^9+0.5780\\times10^9=0.766\\times10^9$ mm⁴."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "A simply supported one-way slab of span 3 m has a total factored load of $w_u=10$ kPa. Take the ACI-style minimum thickness $L/20$, cover 20 mm and 10 mm bars, $f_c'=28$, $f_y=420$ MPa. Find the steel per metre (including the shrinkage minimum $0.0018bh$).",
+    "ar": "بلاطة باتجاه واحد على ركيزتين بحر 3 m وحمل مضاعف كلي $w_u=10$ kPa. خذ السماكة الدنيا $L/20$ بأسلوب ACI والغطاء 20 mm والأسياخ 10 mm و $f_c'=28$ و $f_y=420$ MPa. أوجد الحديد لكل متر (مع حد الانكماش الأدنى $0.0018bh$)."
+   },
+   "ans": {
+    "en": "Required $242$ mm²/m, but the minimum $270$ mm²/m governs.",
+    "ar": "المطلوب $242$ mm²/m لكن الحد الأدنى $270$ mm²/m هو الحاكم."
+   },
+   "sol": [
+    {
+     "en": "$h=3000/20=150$ mm; $d=150-20-5=125$ mm; $M_u=10\\times9/8=11.25$ kN.m/m.",
+     "ar": "$h=3000/20=150$ mm؛ و $d=150-20-5=125$ mm؛ و $M_u=10\\times9/8=11.25$ kN.m/m."
+    },
+    {
+     "en": "$R_n=11.25\\times10^6/(0.9\\times1000\\times125^2)=0.800$ MPa; $\\rho=0.001938$; $A_s=242$ mm²/m.",
+     "ar": "$R_n=11.25\\times10^6/(0.9\\times1000\\times125^2)=0.800$ MPa؛ و $\\rho=0.001938$؛ و $A_s=242$ mm²/m."
+    },
+    {
+     "en": "Minimum $=0.0018\\times1000\\times150=270$ mm²/m governs; 10 mm bars at 250 mm give $314$ mm²/m.",
+     "ar": "الحد الأدنى $=0.0018\\times1000\\times150=270$ mm²/m هو الحاكم؛ وأسياخ 10 mm كل 250 mm تعطي $314$ mm²/m."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 1,
+   "q": {
+    "en": "Working stress check of a cracked section: $b=300$ mm, $d=500$ mm, $A_s=1500$ mm², $n=9$, service moment $M=100$ kN.m. Find $x$, $f_c$ and $f_s$ (elastic cracked section).",
+    "ar": "فحص بالإجهادات المسموحة لمقطع متشقق: $b=300$ mm و $d=500$ mm و $A_s=1500$ mm² و $n=9$ وعزم تشغيلي $M=100$ kN.m. أوجد $x$ و $f_c$ و $f_s$ (مقطع متشقق مرن)."
+   },
+   "ans": {
+    "en": "$x\\approx171.9$ mm, $f_c\\approx8.8$ MPa, $f_s\\approx150.6$ MPa.",
+    "ar": "$x\\approx171.9$ mm و $f_c\\approx8.8$ MPa و $f_s\\approx150.6$ MPa."
+   },
+   "sol": [
+    {
+     "en": "$nA_s=13500$; $150x^2=13500(500-x)$ gives $x=171.9$ mm.",
+     "ar": "$nA_s=13500$؛ و $150x^2=13500(500-x)$ تعطي $x=171.9$ mm."
+    },
+    {
+     "en": "$I_{cr}=300\\times171.9^3/3+13500\\times(500-171.9)^2=0.508\\times10^9+1.453\\times10^9=1.961\\times10^9$ mm⁴.",
+     "ar": "ومنه $I_{cr}=300\\times171.9^3/3+13500\\times(500-171.9)^2=0.508\\times10^9+1.453\\times10^9=1.961\\times10^9$ mm⁴."
+    },
+    {
+     "en": "$f_c=100\\times10^6\\times171.9/1.961\\times10^9=8.76$ MPa; $f_s=9\\times100\\times10^6\\times328.1/1.961\\times10^9=150.6$ MPa. Compare with the allowable values of your course.",
+     "ar": "$f_c=100\\times10^6\\times171.9/1.961\\times10^9=8.76$ MPa؛ و $f_s=9\\times100\\times10^6\\times328.1/1.961\\times10^9=150.6$ MPa. وقارنها بالقيم المسموحة في مقررك."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "Doubly reinforced beam: $b=250$ mm, $d=450$ mm, $d'=50$ mm, $A_s=4\\phi25=1963$ mm², $A_s'=2\\phi16=402$ mm², $f_c'=28$, $f_y=420$ MPa. Check whether the compression steel yields and find $\\phi M_n$ (ACI-style, ignore concrete displaced by $A_s'$).",
+    "ar": "جسر بحديد مزدوج: $b=250$ mm و $d=450$ mm و $d'=50$ mm و $A_s=4\\phi25=1963$ mm² و $A_s'=2\\phi16=402$ mm² و $f_c'=28$ و $f_y=420$ MPa. افحص هل يخضع حديد الضغط وأوجد $\\phi M_n$ (بأسلوب ACI مع إهمال الخرسانة التي يزيحها $A_s'$)."
+   },
+   "ans": {
+    "en": "The compression steel does not yield ($f_s'\\approx375$ MPa); $c=133.3$ mm; $\\phi M_n\\approx293$ kN.m.",
+    "ar": "حديد الضغط لا يخضع ($f_s'\\approx375$ MPa)؛ و $c=133.3$ mm؛ و $\\phi M_n\\approx293$ kN.m."
+   },
+   "sol": [
+    {
+     "en": "Try yield: $a=(1963-402)\\times420/(0.85\\times28\\times250)=110.2$ mm, $c=129.7$ mm, $\\varepsilon_s'=0.003\\times79.7/129.7=0.00184<0.0021$: does not yield.",
+     "ar": "جرّب الخضوع: $a=(1963-402)\\times420/(0.85\\times28\\times250)=110.2$ mm و $c=129.7$ mm و $\\varepsilon_s'=0.003\\times79.7/129.7=0.00184<0.0021$: لا يخضع."
+    },
+    {
+     "en": "Solve $0.85\\times28\\times250\\times0.85\\,c+402\\times600(c-50)/c=1963\\times420$: $c=133.3$ mm, $f_s'=600\\times83.3/133.3=375$ MPa, $C_c=673.8$ kN, $C_s=150.7$ kN (sum $=824.5$ kN $=T$).",
+     "ar": "حل $0.85\\times28\\times250\\times0.85\\,c+402\\times600(c-50)/c=1963\\times420$: $c=133.3$ mm و $f_s'=600\\times83.3/133.3=375$ MPa و $C_c=673.8$ kN و $C_s=150.7$ kN (المجموع $=824.5$ kN $=T$)."
+    },
+    {
+     "en": "$M_n=673.8\\times(450-56.7)+150.7\\times400=265.0+60.3=325.3$ kN.m; $\\varepsilon_t=0.003\\times316.7/133.3=0.0071\\ge0.005$, $\\phi=0.9$: $\\phi M_n=292.8$ kN.m.",
+     "ar": "$M_n=673.8\\times(450-56.7)+150.7\\times400=265.0+60.3=325.3$ kN.m؛ و $\\varepsilon_t=0.003\\times316.7/133.3=0.0071\\ge0.005$ و $\\phi=0.9$: فـ $\\phi M_n=292.8$ kN.m."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 6,
+   "q": {
+    "en": "T-beam: $b_f=900$ mm, $h_f=100$ mm, $b_w=300$ mm, $d=520$ mm, $A_s=6000$ mm², $f_c'=28$, $f_y=420$ MPa (ACI-style, $\\phi=0.9$ if tension-controlled). Find $\\phi M_n$.",
+    "ar": "جسر T: $b_f=900$ mm و $h_f=100$ mm و $b_w=300$ mm و $d=520$ mm و $A_s=6000$ mm² و $f_c'=28$ و $f_y=420$ MPa (بأسلوب ACI و $\\phi=0.9$ إن كان متحكما بالشد). أوجد $\\phi M_n$."
+   },
+   "ans": {
+    "en": "True T-section; $\\phi M_n\\approx1040$ kN.m.",
+    "ar": "مقطع T حقيقي؛ و $\\phi M_n\\approx1040$ kN.m."
+   },
+   "sol": [
+    {
+     "en": "Rectangular test: $a=6000\\times420/(0.85\\times28\\times900)=117.6$ mm $>100$: true T.",
+     "ar": "اختبار المستطيل: $a=6000\\times420/(0.85\\times28\\times900)=117.6$ mm $>100$: T حقيقي."
+    },
+    {
+     "en": "$A_{sf}=0.85\\times28\\times600\\times100/420=3400$ mm²; $A_{sw}=2600$ mm²; $a=2600\\times420/(0.85\\times28\\times300)=152.9$ mm; $c=179.9$ mm.",
+     "ar": "$A_{sf}=0.85\\times28\\times600\\times100/420=3400$ mm²؛ و $A_{sw}=2600$ mm²؛ و $a=2600\\times420/(0.85\\times28\\times300)=152.9$ mm؛ و $c=179.9$ mm."
+    },
+    {
+     "en": "$\\varepsilon_t=0.003\\times340/180=0.0057\\ge0.005$ so $\\phi=0.9$.",
+     "ar": "$\\varepsilon_t=0.003\\times340/180=0.0057\\ge0.005$ فـ $\\phi=0.9$."
+    },
+    {
+     "en": "$M_n=3400\\times420\\times470+2600\\times420\\times(520-76.5)=671.2+484.3=1155.5$ kN.m; $\\phi M_n=1039.9$ kN.m.",
+     "ar": "$M_n=3400\\times420\\times470+2600\\times420\\times(520-76.5)=671.2+484.3=1155.5$ kN.m؛ و $\\phi M_n=1039.9$ kN.m."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 11,
+   "q": {
+    "en": "A tied column $300\\times500$ mm has $8\\phi20$ bars ($A_{st}=2513$ mm²), $f_c'=28$, $f_y=420$ MPa. Find $\\rho_g$ and the maximum design axial load (ACI-style: $\\phi=0.65$, 0.80 and 0.85 factors).",
+    "ar": "عمود بكانات $300\\times500$ mm فيه $8\\phi20$ ($A_{st}=2513$ mm²) و $f_c'=28$ و $f_y=420$ MPa. أوجد $\\rho_g$ وأقصى حمل محوري تصميمي (بأسلوب ACI: $\\phi=0.65$ والمعاملان 0.80 و 0.85)."
+   },
+   "ans": {
+    "en": "$\\rho_g=1.68\\%$, $\\phi P_{n,max}\\approx2374$ kN.",
+    "ar": "$\\rho_g=1.68\\%$ و $\\phi P_{n,max}\\approx2374$ kN."
+   },
+   "sol": [
+    {
+     "en": "$A_g=150000$ mm²; $\\rho_g=2513/150000=1.68\\%$ (within 1% to 8%).",
+     "ar": "$A_g=150000$ mm²؛ و $\\rho_g=2513/150000=1.68\\%$ (ضمن 1% إلى 8%)."
+    },
+    {
+     "en": "$P_0=0.85\\times28\\times(150000-2513)+420\\times2513=3510.1+1055.5=4565.6$ kN.",
+     "ar": "إذن $P_0=0.85\\times28\\times(150000-2513)+420\\times2513=3510.1+1055.5=4565.6$ kN."
+    },
+    {
+     "en": "$\\phi P_{n,max}=0.80\\times0.65\\times4565.6=2374$ kN.",
+     "ar": "نطبّق القانون: $\\phi P_{n,max}=0.80\\times0.65\\times4565.6=2374$ kN."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 11,
+   "q": {
+    "en": "A square footing carries service loads $P_D=800$ kN and $P_L=500$ kN; allowable net soil pressure $q_a=250$ kPa (given). Find the side (rounded up to the nearest 0.1 m) and the factored soil pressure with $1.2D+1.6L$.",
+    "ar": "أساس مربع يحمل أحمالا تشغيلية $P_D=800$ kN و $P_L=500$ kN وضغط التربة الصافي المسموح $q_a=250$ kPa (معطى). أوجد الضلع (مقرّبا للأعلى إلى أقرب 0.1 m) وضغط التربة المضاعف بـ $1.2D+1.6L$."
+   },
+   "ans": {
+    "en": "Side $=2.3$ m; $q_u\\approx333$ kPa.",
+    "ar": "الضلع $=2.3$ m؛ و $q_u\\approx333$ kPa."
+   },
+   "sol": [
+    {
+     "en": "$A=1300/250=5.2$ m²; side $=\\sqrt{5.2}=2.28$ m, use 2.3 m ($5.29$ m²).",
+     "ar": "$A=1300/250=5.2$ m²؛ والضلع $=\\sqrt{5.2}=2.28$ m فنستعمل 2.3 m ($5.29$ m²)."
+    },
+    {
+     "en": "$P_u=1.2\\times800+1.6\\times500=960+800=1760$ kN.",
+     "ar": "نجد أن $P_u=1.2\\times800+1.6\\times500=960+800=1760$ kN."
+    },
+    {
+     "en": "$q_u=1760/5.29=332.7$ kPa.",
+     "ar": "ومنه $q_u=1760/5.29=332.7$ kPa."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "What is the largest design moment $\\phi M_n$ that a singly reinforced beam $b=300$ mm, $d=500$ mm, $f_c'=28$, $f_y=420$ MPa can carry while staying tension-controlled ($\\varepsilon_t=0.005$, ACI-style, $\\beta_1=0.85$, $\\phi=0.9$)? Give also the steel area.",
+    "ar": "ما أكبر عزم تصميم $\\phi M_n$ يحمله جسر بحديد منفرد $b=300$ mm و $d=500$ mm و $f_c'=28$ و $f_y=420$ MPa مع بقائه متحكما بالشد ($\\varepsilon_t=0.005$ بأسلوب ACI و $\\beta_1=0.85$ و $\\phi=0.9$)؟ وأعط أيضا مساحة الحديد."
+   },
+   "ans": {
+    "en": "$A_s\\approx2709$ mm²; $\\phi M_n\\approx430$ kN.m.",
+    "ar": "$A_s\\approx2709$ mm²؛ و $\\phi M_n\\approx430$ kN.m."
+   },
+   "sol": [
+    {
+     "en": "At $\\varepsilon_t=0.005$: $c/d=0.003/0.008=0.375$, so $c=187.5$ mm and $a=0.85\\times187.5=159.4$ mm.",
+     "ar": "عند $\\varepsilon_t=0.005$: $c/d=0.003/0.008=0.375$ فـ $c=187.5$ mm و $a=0.85\\times187.5=159.4$ mm."
+    },
+    {
+     "en": "$C=0.85\\times28\\times300\\times159.4=1138$ kN so $A_s=1138\\times10^3/420=2709$ mm².",
+     "ar": "$C=0.85\\times28\\times300\\times159.4=1138$ kN ومنه $A_s=1138\\times10^3/420=2709$ mm²."
+    },
+    {
+     "en": "$\\phi M_n=0.9\\times1138\\times(500-79.7)=430.5$ kN.m.",
+     "ar": "وهكذا $\\phi M_n=0.9\\times1138\\times(500-79.7)=430.5$ kN.m."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Statics and Mechanics of Materials (stress, strain, bending stress, shear force and bending moment diagrams)",
+    "ar": "الستاتيكا وميكانيكا المواد (الإجهاد والانفعال وإجهاد الانحناء ومخططات القص والعزم)"
+   },
+   {
+    "en": "Structural Analysis (reactions, shear and moment diagrams, deflection)",
+    "ar": "التحليل الإنشائي (ردود الأفعال ومخططات القص والعزم والهطول)"
+   },
+   {
+    "en": "Properties and Testing of Construction Materials (concrete mix, strength tests)",
+    "ar": "خواص واختبارات مواد البناء (خلطة الخرسانة واختبارات المقاومة)"
+   }
+  ],
+  "after": [
+   {
+    "en": "Reinforced Concrete Design 2 (two-way slabs, continuous beams, torsion, long columns, retaining walls)",
+    "ar": "تصميم الخرسانة المسلحة ٢ (البلاطات باتجاهين والجسور المستمرة والالتواء (Torsion) والأعمدة الطويلة وجدران الاستناد)"
+   },
+   {
+    "en": "Foundation Engineering and Prestressed Concrete",
+    "ar": "هندسة الأساسات والخرسانة سابقة الإجهاد"
+   },
+   {
+    "en": "Structural Steel Design and Earthquake-resistant design",
+    "ar": "تصميم المنشآت المعدنية والتصميم المقاوم للزلازل"
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Write at the top of the answer which code values you use ($\\phi$, $\\alpha_1=0.85$, $\\beta_1$, load factors, minimum steel). Use the ones in the question; if none are given, say they are ACI-style and check the course. Marks are for method.",
+   "ar": "اكتب في أعلى الإجابة قيم الكود التي تستعملها ($\\phi$ و $\\alpha_1=0.85$ و $\\beta_1$ ومعاملات الأحمال والحد الأدنى للحديد). استعمل التي في السؤال، وإن لم تُعطَ فاذكر أنها بأسلوب ACI وراجع مقررك. فالدرجات للطريقة."
+  },
+  {
+   "en": "Always check units: use N and mm throughout ($f_c'$ in MPa = N/mm²), convert moments from kN.m to N.mm by multiplying by $10^6$, and convert the answer back.",
+   "ar": "تحقق دائما من الوحدات: استعمل N و mm في كل الحساب (و $f_c'$ بوحدة MPa أي N/mm²) وحوّل العزوم من kN.m إلى N.mm بالضرب في $10^6$ ثم أعد الجواب إلى الوحدة المطلوبة."
+  },
+  {
+   "en": "In analysis questions (find $M_n$ or $\\phi M_n$): find $a$ from $C=T$, then $c=a/\\beta_1$, then the steel strain $\\varepsilon_t$ to decide the $\\phi$ factor, then $M_n$. Do not skip the strain check.",
+   "ar": "في أسئلة التحليل (أوجد $M_n$ أو $\\phi M_n$): أوجد $a$ من $C=T$ ثم $c=a/\\beta_1$ ثم انفعال الحديد $\\varepsilon_t$ لتحديد معامل $\\phi$ ثم $M_n$. ولا تتجاوز فحص الانفعال."
+  },
+  {
+   "en": "In design questions: factor the loads, find $M_u$, compute $R_n$ and $\\rho$ (or solve the quadratic for $a$), find $A_s$, compare with minimum steel, choose bars, and finally re-check the capacity of what you chose.",
+   "ar": "في أسئلة التصميم: ضاعف الأحمال وأوجد $M_u$ واحسب $R_n$ و $\\rho$ (أو حل المعادلة التربيعية لـ $a$) وأوجد $A_s$ وقارنه بالحد الأدنى ثم اختر الأسياخ وأخيرا أعد فحص مقاومة ما اخترته."
+  },
+  {
+   "en": "For T-beams, the first step is always the same: assume rectangular with $b=b_f$, find $a$, and compare with $h_f$. Say the result in words: true rectangular or true T.",
+   "ar": "في الجسور T الخطوة الأولى واحدة دائما: افترض مقطعا مستطيلا بعرض $b=b_f$ وأوجد $a$ وقارنه بـ $h_f$. واكتب النتيجة بالكلمات: مستطيل فعلا أو T فعلا."
+  },
+  {
+   "en": "For doubly reinforced beams, always check whether the compression steel yields ($\\varepsilon_s'\\ge\\varepsilon_y$). If you only assume it, you lose marks.",
+   "ar": "في الجسور ذات الحديد المزدوج افحص دائما هل يخضع حديد الضغط ($\\varepsilon_s'\\ge\\varepsilon_y$). فإن افترضت ذلك دون فحص خسرت درجات."
+  },
+  {
+   "en": "In shear questions, build the answer in order: $V_u$ at the critical section, $\\phi V_c$, is a stirrup needed, $V_s$, spacing from strength, then the maximum spacing and minimum stirrups rules; the smallest spacing governs.",
+   "ar": "في أسئلة القص رتّب الإجابة: $V_u$ عند المقطع الحرج ثم $\\phi V_c$ ثم هل يلزم كانات ثم $V_s$ ثم التباعد من المقاومة ثم قواعد التباعد الأقصى والحد الأدنى للكانات، والتباعد الأصغر هو الحاكم."
+  },
+  {
+   "en": "Definition questions: learn a one-line definition for tension-controlled section, balanced, development length, effective depth, modular ratio, cracking moment, and give a small sketch.",
+   "ar": "أسئلة التعريفات: احفظ تعريفا من سطر واحد للمقطع المتحكم بالشد والمقطع المتوازن وطول التثبيت والعمق الفعال والنسبة النمطية (modular ratio) وعزم التشقق، وارسم رسما صغيرا."
+  },
+  {
+   "en": "Draw the strain diagram and the stress block for every flexure question. It takes 20 seconds and prevents most mistakes in $d$, $a$, $c$.",
+   "ar": "ارسم مخطط الانفعال وكتلة الإجهاد في كل سؤال انحناء. يستغرق ذلك 20 ثانية ويمنع معظم الأخطاء في $d$ و $a$ و $c$."
+  },
+  {
+   "en": "Short-answer questions often ask why: why steel is placed at the bottom of a simply supported beam, why stirrups are closer near supports, why concrete cover is needed. Answer in two sentences with the physical reason.",
+   "ar": "كثيرا ما تسأل الأسئلة القصيرة لماذا: لماذا يوضع الحديد أسفل الجسر البسيط، ولماذا تقترب الكانات قرب الركائز، ولماذا نحتاج غطاء خرسانيا. أجب بجملتين مع السبب الفيزيائي."
+  },
+  {
+   "en": "Final check on every answer: is the number reasonable? A beam depth about $L/12$ to $L/10$, steel ratio between about 0.5% and 1.5%, stirrup spacing between 100 and 300 mm. A result far outside means an error.",
+   "ar": "فحص أخير لكل إجابة: هل الرقم معقول؟ عمق الجسر نحو $L/12$ إلى $L/10$، ونسبة الحديد بين نحو 0.5% و 1.5%، وتباعد الكانات بين 100 و 300 mm. ونتيجة بعيدة عن ذلك تعني وجود خطأ."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Convention: $f_c'$ concrete strength, $f_y$ steel yield, $E_s=200000$ MPa, $\\varepsilon_{cu}=0.003$, $\\varepsilon_y=f_y/E_s$ (ACI-style values: check your course)",
+   "ar": "الاصطلاحات: $f_c'$ مقاومة الخرسانة و $f_y$ إجهاد خضوع الحديد و $E_s=200000$ MPa و $\\varepsilon_{cu}=0.003$ و $\\varepsilon_y=f_y/E_s$ (قيم بأسلوب ACI: راجع مقررك)"
+  },
+  {
+   "en": "Concrete modulus (ACI-style, MPa): $E_c=4700\\sqrt{f_c'}$; modular ratio $n=E_s/E_c$; cracking stress $f_r=0.62\\sqrt{f_c'}$",
+   "ar": "معامل مرونة الخرسانة (بأسلوب ACI بوحدة MPa): $E_c=4700\\sqrt{f_c'}$؛ النسبة النمطية $n=E_s/E_c$؛ إجهاد التشقق $f_r=0.62\\sqrt{f_c'}$"
+  },
+  {
+   "en": "Strength design: $\\phi R_n\\ge R_u$; common factored load $U=1.2D+1.6L$ (use the factors given in your question)",
+   "ar": "التصميم بالمقاومة: $\\phi R_n\\ge R_u$؛ والحمل المضاعف الشائع $U=1.2D+1.6L$ (استعمل المعاملات المعطاة في سؤالك)"
+  },
+  {
+   "en": "Stress block: $C=0.85f_c' b a$, $T=A_s f_y$, so $a=\\dfrac{A_s f_y}{0.85 f_c' b}$ and $c=a/\\beta_1$",
+   "ar": "كتلة الإجهاد: $C=0.85f_c' b a$ و $T=A_s f_y$ فيكون $a=\\dfrac{A_s f_y}{0.85 f_c' b}$ و $c=a/\\beta_1$"
+  },
+  {
+   "en": "Nominal moment: $M_n=A_s f_y\\left(d-\\dfrac a2\\right)$; design moment $\\phi M_n\\ge M_u$",
+   "ar": "العزم الاسمي: $M_n=A_s f_y\\left(d-\\dfrac a2\\right)$؛ وعزم التصميم $\\phi M_n\\ge M_u$"
+  },
+  {
+   "en": "Design: $R_n=\\dfrac{M_u}{\\phi b d^2}$, $\\rho=\\dfrac{0.85f_c'}{f_y}\\left(1-\\sqrt{1-\\dfrac{2R_n}{0.85f_c'}}\\right)$, $A_s=\\rho b d$",
+   "ar": "التصميم: $R_n=\\dfrac{M_u}{\\phi b d^2}$ و $\\rho=\\dfrac{0.85f_c'}{f_y}\\left(1-\\sqrt{1-\\dfrac{2R_n}{0.85f_c'}}\\right)$ و $A_s=\\rho b d$"
+  },
+  {
+   "en": "Strain: $\\varepsilon_t=0.003\\,\\dfrac{d-c}{c}$; tension-controlled if $\\varepsilon_t\\ge0.005$ (ACI-style), then $\\phi=0.9$",
+   "ar": "الانفعال: $\\varepsilon_t=0.003\\,\\dfrac{d-c}{c}$؛ والمقطع متحكم بالشد إذا كان $\\varepsilon_t\\ge0.005$ (بأسلوب ACI) وعندئذ $\\phi=0.9$"
+  },
+  {
+   "en": "Minimum steel (ACI-style): $A_{s,min}=\\max\\left(\\dfrac{0.25\\sqrt{f_c'}}{f_y},\\dfrac{1.4}{f_y}\\right)b_w d$",
+   "ar": "الحد الأدنى للحديد (بأسلوب ACI): $A_{s,min}=\\max\\left(\\dfrac{0.25\\sqrt{f_c'}}{f_y},\\dfrac{1.4}{f_y}\\right)b_w d$"
+  },
+  {
+   "en": "Doubly reinforced (compression steel yields): $a=\\dfrac{(A_s-A_s')f_y}{0.85f_c' b}$, $M_n=(A_s-A_s')f_y(d-a/2)+A_s' f_y(d-d')$",
+   "ar": "الحديد المزدوج (إذا خضع حديد الضغط): $a=\\dfrac{(A_s-A_s')f_y}{0.85f_c' b}$ و $M_n=(A_s-A_s')f_y(d-a/2)+A_s' f_y(d-d')$"
+  },
+  {
+   "en": "T-beam test: find $a$ with $b=b_f$; if $a\\le h_f$ treat as rectangular $b_f\\times d$, otherwise split into flange and web parts",
+   "ar": "اختبار الجسر T: أوجد $a$ بـ $b=b_f$؛ إن كان $a\\le h_f$ فهو مستطيل $b_f\\times d$ وإلا قسّمه إلى جزء الجناح وجزء العصب"
+  },
+  {
+   "en": "Shear (ACI-style): $V_c=0.17\\sqrt{f_c'}\\,b_w d$, $\\phi=0.75$, $V_s=\\dfrac{V_u}{\\phi}-V_c$, $s=\\dfrac{A_v f_{yt} d}{V_s}$",
+   "ar": "القص (بأسلوب ACI): $V_c=0.17\\sqrt{f_c'}\\,b_w d$ و $\\phi=0.75$ و $V_s=\\dfrac{V_u}{\\phi}-V_c$ و $s=\\dfrac{A_v f_{yt} d}{V_s}$"
+  },
+  {
+   "en": "Stirrup spacing limits (ACI-style): $s\\le d/2$ and 600 mm; $s\\le d/4$ if $V_s>0.33\\sqrt{f_c'}b_w d$; also the minimum $A_v$ rule",
+   "ar": "حدود تباعد الكانات (بأسلوب ACI): $s\\le d/2$ و 600 mm؛ و $s\\le d/4$ إذا كان $V_s>0.33\\sqrt{f_c'}b_w d$؛ مع قاعدة الحد الأدنى لـ $A_v$"
+  },
+  {
+   "en": "Bond idea: $A_s f_y=\\pi d_b\\,l_d\\,u$, so $l_d=\\dfrac{d_b f_y}{4u}$; real codes use a formula with $\\sqrt{f_c'}$ and factors",
+   "ar": "فكرة الالتصاق: $A_s f_y=\\pi d_b\\,l_d\\,u$ فيكون $l_d=\\dfrac{d_b f_y}{4u}$؛ والكودات الحقيقية تستعمل معادلة فيها $\\sqrt{f_c'}$ ومعاملات"
+  },
+  {
+   "en": "Deflection: $\\Delta=\\dfrac{5wL^4}{384E_cI_e}$; $I_e$ between $I_{cr}$ and $I_g$; long-term $\\Delta_{LT}=\\lambda_\\Delta\\Delta_{sustained}$",
+   "ar": "الهطول: $\\Delta=\\dfrac{5wL^4}{384E_cI_e}$؛ و $I_e$ بين $I_{cr}$ و $I_g$؛ والأجل الطويل $\\Delta_{LT}=\\lambda_\\Delta\\Delta_{sustained}$"
+  },
+  {
+   "en": "One-way slab: design a 1 m strip, main bars in the short direction, shrinkage/temperature steel in the other direction",
+   "ar": "البلاطة باتجاه واحد: صمم شريحة عرضها 1 m والحديد الرئيسي في الاتجاه القصير وحديد الانكماش والحرارة في الاتجاه الآخر"
+  },
+  {
+   "en": "Tied short column (ACI-style): $\\phi P_{n,max}=0.80\\,\\phi\\left[0.85f_c'(A_g-A_{st})+f_yA_{st}\\right]$, $\\phi=0.65$",
+   "ar": "العمود القصير بكانات (بأسلوب ACI): $\\phi P_{n,max}=0.80\\,\\phi\\left[0.85f_c'(A_g-A_{st})+f_yA_{st}\\right]$ و $\\phi=0.65$"
+  },
+  {
+   "en": "Footing size from service loads: $A=\\dfrac{P_{service}}{q_a}$; design the footing for factored pressure $q_u=P_u/A$",
+   "ar": "أبعاد الأساس من الأحمال التشغيلية: $A=\\dfrac{P_{service}}{q_a}$؛ ويصمم الأساس بالضغط المضاعف $q_u=P_u/A$"
+  }
+ ]
+}

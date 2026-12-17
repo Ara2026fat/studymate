@@ -1,0 +1,2324 @@
+{
+ "id": "g_engmech",
+ "v": 1,
+ "title": {
+  "en": "Engineering Mechanics (Statics and Dynamics)",
+  "ar": "الميكانيكا الهندسية (Engineering Mechanics)"
+ },
+ "big": {
+  "why": [
+   {
+    "en": "Every structure and every machine obeys the same few laws of force and motion. Engineering mechanics is the course where you learn those laws and use them to answer two questions: will it stay still, and how will it move? A bridge, a crane, a car and a pump are all answered by the same tools.",
+    "ar": "كل منشأ وكل آلة يخضعان لقوانين قليلة للقوة والحركة. والميكانيكا الهندسية هي المقرر الذي تتعلم فيه هذه القوانين وتستعملها للإجابة عن سؤالين: هل سيبقى الجسم ساكنًا؟ وكيف سيتحرك؟ وبهذه الأدوات نفسها نجيب عن الجسر والرافعة والسيارة والمضخة."
+   },
+   {
+    "en": "It also trains a habit that every engineer needs: draw the problem, choose a body, list the forces on it, and only then write equations. Students who learn this habit find the later courses (strength of materials, machine design, fluid mechanics) much easier.",
+    "ar": "وهو يدرّبك على عادة يحتاجها كل مهندس: ارسم المسألة، واختر الجسم، واكتب القوى المؤثرة عليه، ثم اكتب المعادلات فقط. والطالب الذي يكتسب هذه العادة يجد المقررات اللاحقة (مقاومة المواد وتصميم الآلات وميكانيكا الموائع) أسهل بكثير."
+   }
+  ],
+  "where": [
+   {
+    "en": "Civil and structural work (trusses, beams, frames, retaining walls), mechanical design (linkages, brakes, gears, shafts), and industrial plants (pipe supports, lifting lugs, rotating equipment).",
+    "ar": "الأعمال المدنية والإنشائية (الجمالونات والعوارض والإطارات وجدران الاستناد) والتصميم الميكانيكي (الوصلات والفرامل والتروس والأعمدة) والمصانع (دعامات الأنابيب وآذان الرفع والمعدات الدوّارة)."
+   },
+   {
+    "en": "Road and vehicle safety (braking distance, safe speed on a curve), sports and robotics (projectiles, rotating links), and accident analysis (impact and momentum).",
+    "ar": "سلامة الطرق والمركبات (مسافة الفرملة والسرعة الآمنة في المنعطف) والرياضة والروبوتات (المقذوفات والوصلات الدوّارة) وتحليل الحوادث (التصادم وكمية الحركة)."
+   }
+  ],
+  "journey": [
+   {
+    "en": "Statics comes first: vectors, forces and moments, then equilibrium, free-body diagrams and supports. We then apply them to trusses, to friction, to centroids and moments of inertia, and we take a first look at shear force and bending moment.",
+    "ar": "نبدأ بالاستاتيكا: المتجهات والقوى والعزوم ثم الاتزان والمخططات الحرة والمساند. ثم نطبقها على الجمالونات والاحتكاك والمراكز الهندسية وعزوم القصور، ونلقي نظرة أولى على قوة القص وعزم الانحناء."
+   },
+   {
+    "en": "Dynamics follows: motion of a particle (straight line, projectile, circular), Newton's second law, work and energy, impulse and momentum, and a first look at rotation and plane motion of rigid bodies.",
+    "ar": "ثم تأتي الديناميكا: حركة الجسيم (الخط المستقيم والمقذوف والحركة الدائرية) وقانون نيوتن الثاني والشغل والطاقة والدفع وكمية الحركة، ونظرة أولى على دوران الأجسام الصلبة وحركتها المستوية."
+   },
+   {
+    "en": "This is the short combined course. For more depth and more practice, use the two longer packs: Engineering Statics and Engineering Dynamics.",
+    "ar": "هذا هو المقرر المختصر الجامع. وللتعمق وللمزيد من التدريب استعمل الحزمتين الأطول: الاستاتيكا الهندسية (Engineering Statics) والديناميكا الهندسية (Engineering Dynamics)."
+   }
+  ]
+ },
+ "map": [
+  {
+   "en": "Vectors and forces: components, resultant, 3D components → $R_x=\\sum F_x$, $R_y=\\sum F_y$",
+   "ar": "المتجهات والقوى: المركّبات والمحصلة والمركّبات الثلاثية ← $R_x=\\sum F_x$ و $R_y=\\sum F_y$"
+  },
+  {
+   "en": "Moments and couples → $M=Fd$, force-couple system",
+   "ar": "العزوم والأزواج ← $M=Fd$ ونظام القوة والزوج"
+  },
+  {
+   "en": "Equilibrium, free-body diagrams, supports → $\\sum F=0$, $\\sum M=0$",
+   "ar": "الاتزان والمخطط الحر والمساند ← $\\sum F=0$ و $\\sum M=0$"
+  },
+  {
+   "en": "Trusses: joints and sections → two-force members, tension or compression",
+   "ar": "الجمالونات: العقد والمقاطع ← أعضاء ثنائية القوة وشد أو ضغط"
+  },
+  {
+   "en": "Frames and internal forces → shear $V$ and bending moment $M$ diagrams",
+   "ar": "الإطارات والقوى الداخلية ← مخططا قوة القص $V$ وعزم الانحناء $M$"
+  },
+  {
+   "en": "Friction: impending slip, wedge → $F\\le\\mu_sN$",
+   "ar": "الاحتكاك: الانزلاق الوشيك والإسفين ← $F\\le\\mu_sN$"
+  },
+  {
+   "en": "Centroids and moments of inertia → $\\bar x=\\frac{\\sum Ax}{\\sum A}$, $I=\\frac{bh^3}{12}$",
+   "ar": "المراكز الهندسية وعزوم القصور ← $\\bar x=\\frac{\\sum Ax}{\\sum A}$ و $I=\\frac{bh^3}{12}$"
+  },
+  {
+   "en": "Kinematics: straight line and projectile → $v=u+at$, $s=ut+\\frac12at^2$",
+   "ar": "الكينماتيكا: الخط المستقيم والمقذوف ← $v=u+at$ و $s=ut+\\frac12at^2$"
+  },
+  {
+   "en": "Circular and normal-tangential motion → $a_n=\\frac{v^2}{\\rho}$, $a_t=\\dot v$",
+   "ar": "الحركة الدائرية والمركّبتان العمودية والمماسية ← $a_n=\\frac{v^2}{\\rho}$ و $a_t=\\dot v$"
+  },
+  {
+   "en": "Newton's second law and work-energy → $\\sum F=ma$, $T_1+U=T_2$",
+   "ar": "قانون نيوتن الثاني والشغل والطاقة ← $\\sum F=ma$ و $T_1+U=T_2$"
+  },
+  {
+   "en": "Impulse, momentum and impact → $mv_1+\\int F\\,dt=mv_2$, $e$",
+   "ar": "الدفع وكمية الحركة والتصادم ← $mv_1+\\int F\\,dt=mv_2$ و $e$"
+  },
+  {
+   "en": "Rigid-body rotation and plane motion → $\\omega$, $\\alpha$, $v=\\omega r$, $M=I\\alpha$",
+   "ar": "دوران الجسم الصلب وحركته المستوية ← $\\omega$ و $\\alpha$ و $v=\\omega r$ و $M=I\\alpha$"
+  }
+ ],
+ "topics": [
+  {
+   "title": {
+    "en": "Vectors and forces",
+    "ar": "المتجهات والقوى (Vectors and forces)"
+   },
+   "idea": [
+    {
+     "en": "Imagine two friends pulling a boat to the shore with two ropes. One pulls straight ahead, the other pulls a little to the side. The boat does not go in either direction. It goes somewhere in between, as if one stronger person pulled along one rope. That single pull that does the same job is the resultant.",
+     "ar": "تخيّل صديقين يسحبان قاربًا نحو الشاطئ بحبلين. أحدهما يسحب للأمام تمامًا والآخر يسحب قليلًا إلى الجانب. القارب لا يذهب في أي من الاتجاهين، بل يتجه إلى مكان بينهما كأن شخصًا أقوى يسحب بحبل واحد. هذا السحب الواحد الذي يؤدي العمل نفسه هو المحصلة (Resultant)."
+    },
+    {
+     "en": "A force is a vector: it has a size (magnitude), a direction and a point of application. To add forces we cut each one into an $x$ part and a $y$ part, called components, add the parts separately, and rebuild one force from the totals. The rope picture is accurate for particles, where all forces meet at one point. It stops being accurate for real bodies, where the line along which a force acts also matters, and that leads to moments in the next topic.",
+     "ar": "القوة (Force) متجه (Vector): لها مقدار (Magnitude) واتجاه ونقطة تأثير. ولجمع القوى نقسّم كل قوة إلى جزء في اتجاه $x$ وجزء في اتجاه $y$ يسميان المركّبتين (Components)، ونجمع الأجزاء كلًا على حدة، ثم نعيد بناء قوة واحدة من المجاميع. صورة الحبال دقيقة للجسيم حيث تلتقي كل القوى في نقطة واحدة، لكنها تتوقف عن الدقة للأجسام الحقيقية حيث يهم أيضًا الخط الذي تعمل عليه القوة، وهذا يقودنا إلى العزوم في الموضوع التالي."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For a force $F$ at angle $\\theta$ measured from the $+x$ axis: $F_x=F\\cos\\theta$ and $F_y=F\\sin\\theta$. For several forces: $R_x=\\sum F_x$, $R_y=\\sum F_y$, then $R=\\sqrt{R_x^2+R_y^2}$ and $\\theta_R=\\tan^{-1}\\frac{R_y}{R_x}$, checking the quadrant from the signs of $R_x$ and $R_y$. Always write the sign: right and up are positive. Procedure: draw axes, resolve every force, add, then rebuild.",
+     "ar": "لقوة $F$ تصنع زاوية $\\theta$ مع محور $+x$: $F_x=F\\cos\\theta$ و $F_y=F\\sin\\theta$. ولعدة قوى: $R_x=\\sum F_x$ و $R_y=\\sum F_y$ ثم $R=\\sqrt{R_x^2+R_y^2}$ و $\\theta_R=\\tan^{-1}\\frac{R_y}{R_x}$ مع تحديد الربع من إشارتي $R_x$ و $R_y$. اكتب الإشارة دائمًا: اليمين والأعلى موجبان. الخطوات: ارسم المحاور ثم حلّل كل قوة ثم اجمع ثم أعد البناء."
+    },
+    {
+     "en": "In 3D a force has three components $F_x,F_y,F_z$ and magnitude $F=\\sqrt{F_x^2+F_y^2+F_z^2}$. The direction cosines are $\\cos\\alpha=\\frac{F_x}{F}$, $\\cos\\beta=\\frac{F_y}{F}$, $\\cos\\gamma=\\frac{F_z}{F}$, and they always satisfy $\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1$. A unit vector along a line from point $A$ to point $B$ is $\\frac{\\vec{AB}}{|AB|}$, and a force along that line equals $F$ times that unit vector. The dot product gives the angle between two vectors: $\\cos\\phi=\\frac{\\vec A\\cdot\\vec B}{AB}$.",
+     "ar": "في الفراغ ثلاثي الأبعاد للقوة ثلاث مركّبات $F_x,F_y,F_z$ ومقدارها $F=\\sqrt{F_x^2+F_y^2+F_z^2}$. وجيوب تمام الاتجاه (Direction cosines) هي $\\cos\\alpha=\\frac{F_x}{F}$ و $\\cos\\beta=\\frac{F_y}{F}$ و $\\cos\\gamma=\\frac{F_z}{F}$ وهي تحقق دائمًا $\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1$. ومتجه الوحدة (Unit vector) على الخط من النقطة $A$ إلى النقطة $B$ هو $\\frac{\\vec{AB}}{|AB|}$، والقوة على هذا الخط تساوي $F$ مضروبة في متجه الوحدة. ويعطي الضرب النقطي (Dot product) الزاوية بين متجهين: $\\cos\\phi=\\frac{\\vec A\\cdot\\vec B}{AB}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now replace any set of forces meeting at a point by one resultant, and split any force into the components that an equilibrium equation needs.",
+     "ar": "تستطيع الآن استبدال أي مجموعة قوى تلتقي في نقطة بمحصلة واحدة، وتقسيم أي قوة إلى المركّبات التي تحتاجها معادلة الاتزان."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "Two forces act on a bracket: $F_1=100$ N at $30^\\circ$ above the $+x$ axis and $F_2=80$ N at $120^\\circ$ from the $+x$ axis. Find the magnitude and direction of the resultant.",
+      "ar": "تؤثر قوتان على حامل: $F_1=100$ N بزاوية $30^\\circ$ فوق محور $+x$ و $F_2=80$ N بزاوية $120^\\circ$ من محور $+x$. أوجد مقدار المحصلة واتجاهها."
+     },
+     "steps": [
+      {
+       "en": "Resolve $F_1$: $F_{1x}=100\\cos30^\\circ=86.60$ N and $F_{1y}=100\\sin30^\\circ=50.00$ N.",
+       "ar": "نحلّل $F_1$: $F_{1x}=100\\cos30^\\circ=86.60$ N و $F_{1y}=100\\sin30^\\circ=50.00$ N."
+      },
+      {
+       "en": "Resolve $F_2$: $F_{2x}=80\\cos120^\\circ=-40.00$ N and $F_{2y}=80\\sin120^\\circ=69.28$ N.",
+       "ar": "نحلّل $F_2$: $F_{2x}=80\\cos120^\\circ=-40.00$ N و $F_{2y}=80\\sin120^\\circ=69.28$ N."
+      },
+      {
+       "en": "Add: $R_x=86.60-40.00=46.60$ N and $R_y=50.00+69.28=119.28$ N.",
+       "ar": "نجمع: $R_x=86.60-40.00=46.60$ N و $R_y=50.00+69.28=119.28$ N."
+      },
+      {
+       "en": "Rebuild: $R=\\sqrt{46.60^2+119.28^2}=128.06$ N and $\\theta=\\tan^{-1}\\frac{119.28}{46.60}=68.66^\\circ$. Both components are positive, so the angle is in the first quadrant.",
+       "ar": "نعيد البناء: $R=\\sqrt{46.60^2+119.28^2}=128.06$ N و $\\theta=\\tan^{-1}\\frac{119.28}{46.60}=68.66^\\circ$. المركّبتان موجبتان فالزاوية في الربع الأول."
+      }
+     ],
+     "ans": {
+      "en": "$R=128.06$ N at $68.66^\\circ$ above the $+x$ axis",
+      "ar": "$R=128.06$ N بزاوية $68.66^\\circ$ فوق محور $+x$"
+     }
+    },
+    {
+     "q": {
+      "en": "A force has components $F_x=30$ N, $F_y=-40$ N, $F_z=120$ N. Find its magnitude and the three direction angles.",
+      "ar": "لقوة المركّبات $F_x=30$ N و $F_y=-40$ N و $F_z=120$ N. أوجد مقدارها وزوايا الاتجاه الثلاث."
+     },
+     "steps": [
+      {
+       "en": "Magnitude: $F=\\sqrt{30^2+(-40)^2+120^2}=\\sqrt{900+1600+14400}=\\sqrt{16900}=130$ N.",
+       "ar": "المقدار: $F=\\sqrt{30^2+(-40)^2+120^2}=\\sqrt{900+1600+14400}=\\sqrt{16900}=130$ N."
+      },
+      {
+       "en": "Direction cosines: $\\cos\\alpha=\\frac{30}{130}=0.2308$, $\\cos\\beta=\\frac{-40}{130}=-0.3077$, $\\cos\\gamma=\\frac{120}{130}=0.9231$.",
+       "ar": "جيوب تمام الاتجاه: $\\cos\\alpha=\\frac{30}{130}=0.2308$ و $\\cos\\beta=\\frac{-40}{130}=-0.3077$ و $\\cos\\gamma=\\frac{120}{130}=0.9231$."
+      },
+      {
+       "en": "Angles: $\\alpha=76.66^\\circ$, $\\beta=107.92^\\circ$, $\\gamma=22.62^\\circ$. The angle $\\beta$ is more than $90^\\circ$ because $F_y$ is negative.",
+       "ar": "الزوايا: $\\alpha=76.66^\\circ$ و $\\beta=107.92^\\circ$ و $\\gamma=22.62^\\circ$. الزاوية $\\beta$ أكبر من $90^\\circ$ لأن $F_y$ سالبة."
+      },
+      {
+       "en": "Check: $0.2308^2+0.3077^2+0.9231^2=0.0533+0.0947+0.8521=1.000$.",
+       "ar": "التحقق: $0.2308^2+0.3077^2+0.9231^2=0.0533+0.0947+0.8521=1.000$."
+      }
+     ],
+     "ans": {
+      "en": "$F=130$ N; $\\alpha=76.66^\\circ$, $\\beta=107.92^\\circ$, $\\gamma=22.62^\\circ$",
+      "ar": "$F=130$ N؛ $\\alpha=76.66^\\circ$ و $\\beta=107.92^\\circ$ و $\\gamma=22.62^\\circ$"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Adding the magnitudes of forces, for example $100+80=180$ N, as the resultant.",
+      "ar": "جمع مقادير القوى مباشرة، مثل $100+80=180$ N، على أنه المحصلة."
+     },
+     "cause": {
+      "en": "Forces feel like ordinary numbers, and the student forgets that direction matters.",
+      "ar": "تبدو القوى كأعداد عادية وينسى الطالب أن الاتجاه مهم."
+     },
+     "right": {
+      "en": "Add components, not magnitudes. The magnitudes add only when the forces point the same way. Here $R=128.06$ N, much less than $180$ N.",
+      "ar": "نجمع المركّبات لا المقادير. تُجمع المقادير فقط إذا كانت القوى في الاتجاه نفسه. هنا $R=128.06$ N وهي أقل بكثير من $180$ N."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $F\\cos\\theta$ for the $x$ part when the angle is measured from the $y$ axis.",
+      "ar": "استعمال $F\\cos\\theta$ للمركّبة الأفقية عندما تُقاس الزاوية من محور $y$."
+     },
+     "cause": {
+      "en": "The formula is memorised without asking which axis the angle starts from.",
+      "ar": "تُحفظ الصيغة دون السؤال: من أي محور تبدأ الزاوية؟"
+     },
+     "right": {
+      "en": "The cosine goes with the side that touches the angle. Draw the small right triangle and decide which side is next to the angle before writing $\\cos$ or $\\sin$.",
+      "ar": "جيب التمام يخص الضلع الملاصق للزاوية. ارسم المثلث القائم الصغير وحدد الضلع المجاور للزاوية قبل أن تكتب $\\cos$ أو $\\sin$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Taking $\\tan^{-1}\\frac{R_y}{R_x}$ from the calculator without checking the quadrant, so a force pointing left is reported as pointing right.",
+      "ar": "أخذ $\\tan^{-1}\\frac{R_y}{R_x}$ من الآلة الحاسبة دون فحص الربع، فتُقرأ قوة متجهة لليسار على أنها متجهة لليمين."
+     },
+     "cause": {
+      "en": "The calculator returns an angle only between $-90^\\circ$ and $90^\\circ$.",
+      "ar": "الآلة تعطي زاوية بين $-90^\\circ$ و $90^\\circ$ فقط."
+     },
+     "right": {
+      "en": "Look at the signs of $R_x$ and $R_y$. If $R_x<0$, add $180^\\circ$ to the calculator angle, or state the angle from the $-x$ axis clearly.",
+      "ar": "انظر إلى إشارتي $R_x$ و $R_y$. إذا كانت $R_x<0$ فأضف $180^\\circ$ إلى زاوية الآلة، أو اذكر الزاوية صراحة من محور $-x$."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Moments and couples",
+    "ar": "العزوم والأزواج (Moments and couples)"
+   },
+   "idea": [
+    {
+     "en": "Think of opening a heavy door. Pushing near the hinge is hard and pushing at the handle is easy, although the force is the same. Pushing along the line of the hinge does nothing at all. The turning effect depends on how big the force is and how far, in a straight line at right angles, it is from the hinge.",
+     "ar": "فكّر في فتح باب ثقيل. الدفع قرب المفصلة صعب والدفع عند المقبض سهل مع أن القوة واحدة. والدفع في اتجاه خط المفصلة لا يفعل شيئًا. أثر الدوران يعتمد على مقدار القوة وعلى بعدها، بخط مستقيم عمودي، عن المفصلة."
+    },
+    {
+     "en": "This turning effect is the moment of a force about a point. A pair of equal and opposite forces that are not on the same line is a couple: it turns the body but does not push it anywhere, like turning a steering wheel with two hands. The door picture is accurate for one force. It is incomplete for a couple, because a couple's moment is the same about every point, while the moment of a single force changes with the point you choose.",
+     "ar": "هذا الأثر الدوراني هو عزم (Moment) القوة حول نقطة. وزوج القوى (Couple) هو قوتان متساويتان متعاكستان لا تقعان على الخط نفسه: تدير الجسم ولا تدفعه إلى أي مكان، مثل إدارة المقود بيدين. صورة الباب دقيقة لقوة واحدة، لكنها ناقصة للزوج، لأن عزم الزوج واحد حول كل نقطة بينما يتغير عزم القوة الواحدة بتغيّر النقطة التي تختارها."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Moment of a force about point $O$: $M_O=F\\,d$, where $d$ is the perpendicular distance from $O$ to the line of action of $F$. In 2D with force components, $M_O=xF_y-yF_x$ where $(x,y)$ is the position of the point of application relative to $O$. Take counter-clockwise as positive and state the direction. Varignon's theorem: the moment of a force equals the sum of the moments of its components, so you can move each component to the easiest point.",
+     "ar": "عزم قوة حول النقطة $O$ هو $M_O=F\\,d$ حيث $d$ المسافة العمودية من $O$ إلى خط عمل $F$. وفي بُعدين بدلالة مركّبات القوة $M_O=xF_y-yF_x$ حيث $(x,y)$ موضع نقطة التأثير بالنسبة إلى $O$. نعدّ عكس عقارب الساعة موجبًا ونذكر الاتجاه. نظرية فاريينيون (Varignon): عزم القوة يساوي مجموع عزوم مركّباتها، فتستطيع نقل كل مركّبة إلى أسهل نقطة."
+    },
+    {
+     "en": "A couple of forces $F$ a distance $d$ apart has moment $M=Fd$, the same about any point, and its total force is zero. A force $F$ acting at a point can be moved to another point $O$ if you add a couple equal to the moment of $F$ about $O$: this is the force-couple system. In 3D the moment is the vector product $\\vec M_O=\\vec r\\times\\vec F$, and the magnitude is $Fr\\sin\\theta$. The SI unit is the newton metre, N·m.",
+     "ar": "زوج قوتين مقدار كل منهما $F$ والمسافة بينهما $d$ عزمه $M=Fd$ وهو نفسه حول أي نقطة، ومحصلة قوتيه صفر. ويمكن نقل قوة $F$ إلى نقطة أخرى $O$ بشرط إضافة زوج يساوي عزم $F$ حول $O$: هذا هو نظام القوة والزوج (Force-couple system). وفي ثلاثة أبعاد العزم هو الضرب الاتجاهي $\\vec M_O=\\vec r\\times\\vec F$ ومقداره $Fr\\sin\\theta$. ووحدته SI هي نيوتن متر N·m."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now measure the turning effect of any force about any point, and replace a force by a force plus a couple at a more convenient point.",
+     "ar": "تستطيع الآن قياس أثر الدوران لأي قوة حول أي نقطة، واستبدال القوة بقوة وزوج عند نقطة أنسب."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A force of 200 N acts at $30^\\circ$ above the horizontal at a point 2 m to the right of and 1.5 m above point $A$. Find its moment about $A$.",
+      "ar": "تؤثر قوة 200 N بزاوية $30^\\circ$ فوق الأفقي عند نقطة تبعد 2 m إلى يمين النقطة $A$ و1.5 m فوقها. أوجد عزمها حول $A$."
+     },
+     "steps": [
+      {
+       "en": "Components: $F_x=200\\cos30^\\circ=173.21$ N and $F_y=200\\sin30^\\circ=100.00$ N.",
+       "ar": "المركّبتان: $F_x=200\\cos30^\\circ=173.21$ N و $F_y=200\\sin30^\\circ=100.00$ N."
+      },
+      {
+       "en": "Position: $x=2$ m, $y=1.5$ m.",
+       "ar": "الموضع: $x=2$ m و $y=1.5$ m."
+      },
+      {
+       "en": "$M_A=xF_y-yF_x=2(100.00)-1.5(173.21)=200.00-259.81=-59.81$ N·m.",
+       "ar": "نحسب العزم بالإحداثيات: $M_A=xF_y-yF_x=2(100.00)-1.5(173.21)=200.00-259.81=-59.81$ N·m."
+      },
+      {
+       "en": "The sign is negative, so the moment is clockwise. Check with Varignon: $F_y$ alone turns counter-clockwise by 200, $F_x$ alone turns clockwise by 259.81.",
+       "ar": "الإشارة سالبة فالعزم مع عقارب الساعة. تحقق بفاريينيون: $F_y$ وحدها تدير عكس العقارب بمقدار 200 و $F_x$ وحدها تدير مع العقارب بمقدار 259.81."
+      }
+     ],
+     "ans": {
+      "en": "$M_A=59.81$ N·m clockwise",
+      "ar": "$M_A=59.81$ N·m مع عقارب الساعة"
+     }
+    },
+    {
+     "q": {
+      "en": "A couple of two 50 N forces 0.4 m apart acts counter-clockwise on a beam. A 300 N force acts downward at a point 2 m to the right of $O$. Replace both by one force and one couple at $O$.",
+      "ar": "يؤثر زوج من قوتين مقدار كل منهما 50 N والمسافة بينهما 0.4 m عكس عقارب الساعة على عارضة. وتؤثر قوة 300 N لأسفل عند نقطة تبعد 2 m يمين $O$. استبدل الاثنين بقوة واحدة وزوج واحد عند $O$."
+     },
+     "steps": [
+      {
+       "en": "Couple moment: $M_c=50\\times0.4=20$ N·m counter-clockwise, so $+20$ N·m.",
+       "ar": "عزم الزوج: $M_c=50\\times0.4=20$ N·m عكس عقارب الساعة أي $+20$ N·m."
+      },
+      {
+       "en": "Moment of the 300 N force about $O$: $-300\\times2=-600$ N·m (clockwise).",
+       "ar": "عزم القوة 300 N حول $O$: $-300\\times2=-600$ N·m (مع عقارب الساعة)."
+      },
+      {
+       "en": "Total moment at $O$: $-600+20=-580$ N·m.",
+       "ar": "العزم الكلي عند $O$: $-600+20=-580$ N·m."
+      },
+      {
+       "en": "Total force: 300 N downward (the couple adds no net force). The system at $O$ is 300 N down plus 580 N·m clockwise.",
+       "ar": "القوة الكلية: 300 N لأسفل (الزوج لا يضيف قوة صافية). النظام عند $O$ هو 300 N لأسفل مع 580 N·m مع عقارب الساعة."
+      }
+     ],
+     "ans": {
+      "en": "300 N downward and 580 N·m clockwise at $O$",
+      "ar": "300 N لأسفل و 580 N·m مع عقارب الساعة عند $O$"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using the length of the beam as $d$, even when the force is slanted.",
+      "ar": "استعمال طول العارضة على أنه $d$ حتى لو كانت القوة مائلة."
+     },
+     "cause": {
+      "en": "The student measures the distance along the body instead of at right angles to the force.",
+      "ar": "يقيس الطالب المسافة على الجسم بدل المسافة العمودية على القوة."
+     },
+     "right": {
+      "en": "Either find the perpendicular distance to the line of action, or split the force into components and use $M=xF_y-yF_x$.",
+      "ar": "إما أن نجد المسافة العمودية على خط العمل، أو نحلّل القوة إلى مركّبات ونستعمل $M=xF_y-yF_x$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Saying a couple has a different moment about different points, or including its two forces in the force sum.",
+      "ar": "القول إن للزوج عزمًا مختلفًا حول نقاط مختلفة، أو إدخال قوتيه في مجموع القوى."
+     },
+     "cause": {
+      "en": "The student treats the two forces as separate loads instead of one turning effect.",
+      "ar": "يعامل الطالب القوتين كحملين منفصلين بدل أثر دوران واحد."
+     },
+     "right": {
+      "en": "A couple adds $Fd$ to the moment equation about any point and adds zero to the force equations.",
+      "ar": "الزوج يضيف $Fd$ إلى معادلة العزوم حول أي نقطة ولا يضيف شيئًا إلى معادلات القوى."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Mixing clockwise and counter-clockwise without a sign rule, so moments cancel or add by mistake.",
+      "ar": "خلط اتجاهي الدوران دون قاعدة إشارة فتتلاشى العزوم أو تتجمع خطأً."
+     },
+     "cause": {
+      "en": "Two people on one problem choose different positive directions and never say so.",
+      "ar": "يختار شخصان على المسألة نفسها اتجاهين موجبين مختلفين دون أن يذكرا ذلك."
+     },
+     "right": {
+      "en": "Choose one positive direction at the start, write it on the page, and keep it for the whole problem.",
+      "ar": "اختر اتجاهًا موجبًا واحدًا في البداية واكتبه على الورقة والتزم به في المسألة كلها."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Equilibrium, free-body diagrams and supports",
+    "ar": "الاتزان والمخطط الحر والمساند (Equilibrium, free-body diagrams, supports)"
+   },
+   "idea": [
+    {
+     "en": "A book rests on a table. It is not moving, so everything pushing it one way is balanced by something pushing the other way: the weight pulls down and the table pushes up. A shelf held by two brackets works the same way, only now the turning effects must balance too. The free-body diagram is the sketch that shows the body alone with every push and pull on it.",
+     "ar": "كتاب موضوع على طاولة. هو لا يتحرك، فكل ما يدفعه في اتجاه موازَن بما يدفعه في الاتجاه المعاكس: الوزن يشدّه لأسفل والطاولة تدفعه لأعلى. ورف تحمله دعامتان يعمل بالطريقة نفسها، لكن عندئذ يجب أن تتوازن آثار الدوران أيضًا. والمخطط الحر (Free-body diagram) هو الرسم الذي يُظهر الجسم وحده مع كل دفع وشد عليه."
+    },
+    {
+     "en": "A body is in equilibrium when the resultant force and the resultant moment on it are both zero. The supports give the forces you cannot see: a wall pushing back, a pin holding a beam. Engineers draw the supports as reaction forces and then solve for them. The book picture is accurate for a still body, but it hides the unknowns: in real problems the support reactions are what you are asked to find.",
+     "ar": "يكون الجسم في حالة اتزان (Equilibrium) عندما تكون محصلة القوى ومحصلة العزوم عليه صفرًا. والمساند (Supports) تعطي القوى التي لا تراها: جدار يدفع للخلف ومسمار يمسك عارضة. يرسم المهندس المساند على شكل ردود أفعال (Reactions) ثم يحلّها. صورة الكتاب دقيقة لجسم ساكن لكنها تُخفي المجاهيل: ففي المسائل الحقيقية ردود أفعال المساند هي المطلوبة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Equilibrium in 2D: $\\sum F_x=0$, $\\sum F_y=0$, $\\sum M_O=0$ about any point $O$. That gives three equations, so three unknowns can be found. Procedure: (1) isolate the body, (2) draw all loads and weights, (3) replace every support by its reactions, (4) choose a moment point where most unknowns meet, (5) write the three equations and solve, (6) check with a moment about a different point.",
+     "ar": "الاتزان في بُعدين: $\\sum F_x=0$ و $\\sum F_y=0$ و $\\sum M_O=0$ حول أي نقطة $O$. هذه ثلاث معادلات فيمكن إيجاد ثلاثة مجاهيل. الخطوات: (1) اعزل الجسم (2) ارسم كل الأحمال والأوزان (3) استبدل كل مسند بردود أفعاله (4) اختر نقطة عزم تلتقي عندها معظم المجاهيل (5) اكتب المعادلات الثلاث وحلّها (6) تحقق بعزم حول نقطة أخرى."
+    },
+    {
+     "en": "Support reactions in 2D: a roller or smooth surface gives one force, perpendicular to the surface. A pin (hinge) gives two forces, horizontal and vertical. A fixed support (cantilever wall) gives two forces and a moment. A cable gives one force along the cable, always pulling. A two-force member (loaded only at its two ends) carries force along the line joining the ends. In 3D, equilibrium has six equations, $\\sum F_x=\\sum F_y=\\sum F_z=0$ and $\\sum M_x=\\sum M_y=\\sum M_z=0$. If a body has more unknowns than equations it is statically indeterminate.",
+     "ar": "ردود أفعال المساند في بُعدين: الدرفيل (Roller) أو السطح الأملس يعطي قوة واحدة عمودية على السطح. والمفصل (Pin) يعطي قوتين أفقية ورأسية. والمسند الثابت (جدار الكابولي) يعطي قوتين وعزمًا. والكابل (Cable) يعطي قوة واحدة على امتداده ويشدّ دائمًا. والعضو ثنائي القوة (Two-force member) الذي لا يحمل أحمالًا إلا عند طرفيه ينقل قوة على الخط الواصل بين الطرفين. وفي ثلاثة أبعاد للاتزان ست معادلات: $\\sum F_x=\\sum F_y=\\sum F_z=0$ و $\\sum M_x=\\sum M_y=\\sum M_z=0$. وإذا زادت المجاهيل على المعادلات كان الجسم غير محدد استاتيكيًا (Statically indeterminate)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now draw a free-body diagram, count unknowns against equations, and solve for support reactions and cable forces.",
+     "ar": "تستطيع الآن رسم مخطط حر وعدّ المجاهيل مقابل المعادلات وحساب ردود أفعال المساند وقوى الكابلات."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A simply supported beam $AB$ is 6 m long with a pin at $A$ and a roller at $B$. A 12 kN load acts 2 m from $A$ and an 8 kN load acts 5 m from $A$, both downward. Find the reactions.",
+      "ar": "عارضة بسيطة الإسناد $AB$ طولها 6 m، فيها مفصل عند $A$ ودرفيل عند $B$. يؤثر حمل 12 kN على بعد 2 m من $A$ وحمل 8 kN على بعد 5 m من $A$ كلاهما لأسفل. أوجد ردود الأفعال."
+     },
+     "steps": [
+      {
+       "en": "Unknowns: $A_x$, $A_y$ at the pin and $B_y$ at the roller. There are no horizontal loads, so $A_x=0$.",
+       "ar": "المجاهيل: $A_x$ و $A_y$ عند المفصل و $B_y$ عند الدرفيل. لا توجد أحمال أفقية فإن $A_x=0$."
+      },
+      {
+       "en": "Moments about $A$ (counter-clockwise positive): $B_y(6)-12(2)-8(5)=0$, so $B_y=\\frac{24+40}{6}=10.667$ kN.",
+       "ar": "العزوم حول $A$ (عكس العقارب موجب): $B_y(6)-12(2)-8(5)=0$ فإن $B_y=\\frac{24+40}{6}=10.667$ kN."
+      },
+      {
+       "en": "Vertical forces: $A_y+B_y-12-8=0$, so $A_y=20-10.667=9.333$ kN.",
+       "ar": "القوى الرأسية: $A_y+B_y-12-8=0$ فإن $A_y=20-10.667=9.333$ kN."
+      },
+      {
+       "en": "Check with moments about $B$: $-A_y(6)+12(4)+8(1)=-56.0+48+8=0$. Correct.",
+       "ar": "تحقق بالعزوم حول $B$: $-A_y(6)+12(4)+8(1)=-56.0+48+8=0$. صحيح."
+      }
+     ],
+     "ans": {
+      "en": "$A_x=0$, $A_y=9.333$ kN, $B_y=10.667$ kN (both upward)",
+      "ar": "$A_x=0$ و $A_y=9.333$ kN و $B_y=10.667$ kN (كلاهما لأعلى)"
+     }
+    },
+    {
+     "q": {
+      "en": "A weight of 800 N hangs from point $A$ where two cables meet. Cable $AB$ goes up and to the left at $30^\\circ$ above the horizontal. Cable $AC$ goes up and to the right at $45^\\circ$. Find the tension in each cable.",
+      "ar": "يتدلى وزن 800 N من النقطة $A$ حيث يلتقي كابلان. الكابل $AB$ يصعد نحو اليسار بزاوية $30^\\circ$ فوق الأفقي. والكابل $AC$ يصعد نحو اليمين بزاوية $45^\\circ$. أوجد الشد في كل كابل."
+     },
+     "steps": [
+      {
+       "en": "Free-body diagram of point $A$: $T_{AB}$ up-left, $T_{AC}$ up-right, 800 N down.",
+       "ar": "المخطط الحر للنقطة $A$: $T_{AB}$ لأعلى ويسارًا و $T_{AC}$ لأعلى ويمينًا و 800 N لأسفل."
+      },
+      {
+       "en": "Horizontal: $T_{AC}\\cos45^\\circ-T_{AB}\\cos30^\\circ=0$, so $T_{AC}=T_{AB}\\frac{0.8660}{0.7071}=1.2247\\,T_{AB}$.",
+       "ar": "أفقيًا: $T_{AC}\\cos45^\\circ-T_{AB}\\cos30^\\circ=0$ فإن $T_{AC}=T_{AB}\\frac{0.8660}{0.7071}=1.2247\\,T_{AB}$."
+      },
+      {
+       "en": "Vertical: $T_{AB}\\sin30^\\circ+T_{AC}\\sin45^\\circ=800$, so $0.5T_{AB}+0.7071(1.2247)T_{AB}=800$, that is $1.366\\,T_{AB}=800$ and $T_{AB}=585.6$ N.",
+       "ar": "رأسيًا: $T_{AB}\\sin30^\\circ+T_{AC}\\sin45^\\circ=800$ فإن $0.5T_{AB}+0.7071(1.2247)T_{AB}=800$ أي $1.366\\,T_{AB}=800$ و $T_{AB}=585.6$ N."
+      },
+      {
+       "en": "Then $T_{AC}=1.2247\\times585.6=717.3$ N. Check: horizontal $585.6(0.8660)=507.2$ and $717.3(0.7071)=507.2$.",
+       "ar": "ثم $T_{AC}=1.2247\\times585.6=717.3$ N. تحقق: أفقيًا $585.6(0.8660)=507.2$ و $717.3(0.7071)=507.2$."
+      }
+     ],
+     "ans": {
+      "en": "$T_{AB}=585.6$ N, $T_{AC}=717.3$ N",
+      "ar": "$T_{AB}=585.6$ N و $T_{AC}=717.3$ N"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Drawing the whole machine and all its parts on one diagram and then writing equations.",
+      "ar": "رسم الآلة كلها وكل أجزائها في مخطط واحد ثم كتابة المعادلات."
+     },
+     "cause": {
+      "en": "The student skips the step of choosing one body to isolate.",
+      "ar": "يتخطى الطالب خطوة اختيار جسم واحد لعزله."
+     },
+     "right": {
+      "en": "A free-body diagram shows one body only, cut free from everything, with every force acting ON it and nothing it pushes on others.",
+      "ar": "المخطط الحر يُظهر جسمًا واحدًا فقط مفصولًا عن كل شيء، مع كل قوة تؤثر عليه هو، لا القوى التي يدفع بها غيره."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Putting a vertical reaction at a roller on an inclined surface, or forgetting the horizontal pin reaction.",
+      "ar": "وضع رد فعل رأسي على درفيل فوق سطح مائل، أو نسيان رد الفعل الأفقي للمفصل."
+     },
+     "cause": {
+      "en": "The reactions are guessed from habit instead of from what the support prevents.",
+      "ar": "تُخمَّن ردود الأفعال من العادة بدل أن تُستنتج مما يمنعه المسند."
+     },
+     "right": {
+      "en": "A support gives a force in each direction it stops. A roller stops motion only perpendicular to its surface; a pin stops motion in both directions.",
+      "ar": "المسند يعطي قوة في كل اتجاه يمنع الحركة فيه. الدرفيل يمنع الحركة العمودية على سطحه فقط، والمفصل يمنعها في الاتجاهين."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing the moment equation about a point where most unknowns act, but then forgetting a load or using the wrong arm.",
+      "ar": "كتابة معادلة العزوم حول نقطة تتركز فيها المجاهيل لكن مع نسيان حمل أو استعمال ذراع خاطئ."
+     },
+     "cause": {
+      "en": "The student hurries and does not check the answer.",
+      "ar": "يستعجل الطالب ولا يتحقق من الجواب."
+     },
+     "right": {
+      "en": "After solving, write one more equation that was not used (a moment about another point) and see that it gives zero.",
+      "ar": "بعد الحل اكتب معادلة إضافية لم تُستعمل (عزمًا حول نقطة أخرى) وتأكد أنها تعطي صفرًا."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Trusses: method of joints and method of sections",
+    "ar": "الجمالونات: طريقة العقد وطريقة المقاطع (Trusses)"
+   },
+   "idea": [
+    {
+     "en": "Look at a bridge from the side or at the frame of a roof. You see straight bars joined at their ends in triangles. Each bar is either squeezed or stretched, like a straw you push or a string you pull. A truss is a way of carrying a big load by sharing it among many bars that each carry only a push or a pull along their own length.",
+     "ar": "انظر إلى جسر من الجانب أو إلى هيكل سقف. سترى قضبانًا مستقيمة متصلة عند أطرافها على شكل مثلثات. كل قضيب إما مضغوط أو مشدود، مثل ماصة تدفعها أو خيط تشدّه. الجمالون (Truss) طريقة لحمل حمل كبير بتوزيعه على قضبان كثيرة يحمل كل منها دفعًا أو شدًا على طول محوره فقط."
+    },
+    {
+     "en": "We assume the joints are frictionless pins and the loads act only at the joints. Then every member is a two-force member and its force lies along the member. The straw picture is accurate for this ideal truss. Real joints are bolted or welded and members do bend a little, but the pin model is the standard first design step.",
+     "ar": "نفترض أن العقد (Joints) مسامير بلا احتكاك وأن الأحمال تؤثر عند العقد فقط. عندئذ يكون كل عضو ثنائي القوة وتقع قوته على امتداده. صورة الماصة دقيقة لهذا الجمالون المثالي. أما العقد الحقيقية فمثبتة بالبراغي أو اللحام والأعضاء تنحني قليلًا، لكن نموذج المسمار هو الخطوة الأولى المعتادة في التصميم."
+    }
+   ],
+   "rule": [
+    {
+     "en": "A simple plane truss is statically determinate when $m+r=2j$, where $m$ is the number of members, $r$ the support reactions (3 for a pin plus a roller) and $j$ the joints; this reduces to $m=2j-3$. First find the support reactions from the whole truss. Method of joints: take one joint at a time, draw the member forces pulling away from the joint (assume tension), and use $\\sum F_x=0$ and $\\sum F_y=0$. Start at a joint with at most two unknown members. A positive answer is tension (T); a negative answer is compression (C).",
+     "ar": "يكون الجمالون المستوي البسيط محدد استاتيكيًا عندما $m+r=2j$ حيث $m$ عدد الأعضاء و $r$ ردود أفعال المساند (3 لمفصل مع درفيل) و $j$ عدد العقد، وتؤول إلى $m=2j-3$. أولًا أوجد ردود المساند من الجمالون كله. طريقة العقد (Method of joints): خذ عقدة واحدة في كل مرة وارسم قوى الأعضاء مبتعدة عن العقدة (افترض شدًا) واستعمل $\\sum F_x=0$ و $\\sum F_y=0$. ابدأ من عقدة فيها عضوان مجهولان على الأكثر. الجواب الموجب شد (Tension) والسالب ضغط (Compression)."
+    },
+    {
+     "en": "Method of sections: cut the truss through at most three members with an imaginary line, draw one side as a free body, and write $\\sum M=0$ about a point where two cut members cross, so that only one unknown remains. Use $\\sum F_y=0$ or $\\sum F_x=0$ for the rest. Use sections when you need only a few members in the middle. Zero-force members help to simplify: at a joint of two non-parallel members with no load, both are zero; at a joint of three members where two are collinear and there is no load, the third is zero.",
+     "ar": "طريقة المقاطع (Method of sections): اقطع الجمالون بخط وهمي يمر بثلاثة أعضاء على الأكثر، واعتبر أحد الجانبين جسمًا حرًا، واكتب $\\sum M=0$ حول نقطة يتقاطع عندها عضوان مقطوعان فيبقى مجهول واحد فقط. واستعمل $\\sum F_y=0$ أو $\\sum F_x=0$ للباقي. تُستعمل المقاطع عندما تحتاج بضعة أعضاء في الوسط فقط. وأعضاء القوة الصفرية تبسّط الحل: عند عقدة فيها عضوان غير متوازيين بلا حمل يكون كلاهما صفرًا، وعند عقدة فيها ثلاثة أعضاء اثنان منها على استقامة واحدة بلا حمل يكون الثالث صفرًا."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now find the force in any member of a plane truss and say whether it is in tension or compression.",
+     "ar": "تستطيع الآن إيجاد القوة في أي عضو من جمالون مستوٍ وتحديد هل هو في شد أم ضغط."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A triangular truss $ABC$ has a pin at $A$ and a roller at $C$ on the same level, 6 m apart. The apex $B$ is 4 m above the middle of $AC$. A 10 kN load acts downward at $B$. Find the force in each member by the method of joints.",
+      "ar": "جمالون مثلثي $ABC$ فيه مفصل عند $A$ ودرفيل عند $C$ على المستوى نفسه والمسافة بينهما 6 m. والرأس $B$ على ارتفاع 4 m فوق منتصف $AC$. يؤثر حمل 10 kN لأسفل عند $B$. أوجد القوة في كل عضو بطريقة العقد."
+     },
+     "steps": [
+      {
+       "en": "Reactions: by symmetry $A_y=C_y=5$ kN and $A_x=0$. Member $AB$ has length $\\sqrt{3^2+4^2}=5$ m, so its direction is $\\left(\\frac35,\\frac45\\right)$.",
+       "ar": "ردود الأفعال: بالتماثل $A_y=C_y=5$ kN و $A_x=0$. طول العضو $AB$ يساوي $\\sqrt{3^2+4^2}=5$ m فاتجاهه $\\left(\\frac35,\\frac45\\right)$."
+      },
+      {
+       "en": "Joint $A$, vertical: $5+F_{AB}\\left(\\frac45\\right)=0$ taking tension positive (force pulls toward $B$). So $F_{AB}=-6.25$ kN: compression.",
+       "ar": "العقدة $A$ رأسيًا: $5+F_{AB}\\left(\\frac45\\right)=0$ مع اعتبار الشد موجبًا (القوة تشدّ نحو $B$). إذن $F_{AB}=-6.25$ kN أي ضغط."
+      },
+      {
+       "en": "Joint $A$, horizontal: $F_{AC}+F_{AB}\\left(\\frac35\\right)=0$, so $F_{AC}=-(-6.25)(0.6)=3.75$ kN: tension.",
+       "ar": "العقدة $A$ أفقيًا: $F_{AC}+F_{AB}\\left(\\frac35\\right)=0$ فإن $F_{AC}=-(-6.25)(0.6)=3.75$ kN أي شد."
+      },
+      {
+       "en": "By symmetry $F_{BC}=-6.25$ kN. Check at joint $B$: vertical $-10+2(6.25)(0.8)=0$. Correct.",
+       "ar": "بالتماثل $F_{BC}=-6.25$ kN. تحقق عند العقدة $B$: رأسيًا $-10+2(6.25)(0.8)=0$. صحيح."
+      }
+     ],
+     "ans": {
+      "en": "$AB=BC=6.25$ kN compression, $AC=3.75$ kN tension",
+      "ar": "$AB=BC=6.25$ kN ضغط و $AC=3.75$ kN شد"
+     }
+    },
+    {
+     "q": {
+      "en": "A Pratt truss has bottom joints $L_0$ to $L_4$ spaced 2 m apart and top joints $U_1,U_2,U_3$ 2 m above $L_1,L_2,L_3$. Diagonals run from $U_1$ to $L_2$ and from $U_3$ to $L_2$. A pin is at $L_0$ and a roller at $L_4$. Each of $L_1,L_2,L_3$ carries a 10 kN downward load. Find the forces in $U_1U_2$, $L_1L_2$ and $U_1L_2$ by the method of sections.",
+      "ar": "جمالون من نوع برات (Pratt) عقده السفلية $L_0$ إلى $L_4$ والمسافة بين كل عقدتين 2 m، والعقد العليا $U_1,U_2,U_3$ فوق $L_1,L_2,L_3$ بمقدار 2 m. تمتد قطرتان من $U_1$ إلى $L_2$ ومن $U_3$ إلى $L_2$. المفصل عند $L_0$ والدرفيل عند $L_4$. تحمل كل من $L_1,L_2,L_3$ حملًا 10 kN لأسفل. أوجد القوى في $U_1U_2$ و $L_1L_2$ و $U_1L_2$ بطريقة المقاطع."
+     },
+     "steps": [
+      {
+       "en": "Reactions: total load 30 kN, symmetric, so $L_{0y}=L_{4y}=15$ kN. Cut through $U_1U_2$, $U_1L_2$ and $L_1L_2$ and keep the left part.",
+       "ar": "ردود الأفعال: الحمل الكلي 30 kN والتماثل يعطي $L_{0y}=L_{4y}=15$ kN. نقطع $U_1U_2$ و $U_1L_2$ و $L_1L_2$ ونبقي الجزء الأيسر."
+      },
+      {
+       "en": "Moments about $L_2$ (kills the other two members): $15(4)-10(2)-F_{U_1U_2}(2)=0$, so $F_{U_1U_2}=20$ kN, compression because the member pushes on the cut face.",
+       "ar": "العزوم حول $L_2$ (تُلغي العضوين الآخرين): $15(4)-10(2)-F_{U_1U_2}(2)=0$ فإن $F_{U_1U_2}=20$ kN ضغط لأن العضو يدفع الوجه المقطوع."
+      },
+      {
+       "en": "Moments about $U_1$: $-15(2)+F_{L_1L_2}(2)=0$ (the 10 kN at $L_1$ passes through $U_1$'s vertical line), so $F_{L_1L_2}=15$ kN tension.",
+       "ar": "العزوم حول $U_1$: $-15(2)+F_{L_1L_2}(2)=0$ (الحمل 10 kN عند $L_1$ يقع على الخط الرأسي المار بـ $U_1$) فإن $F_{L_1L_2}=15$ kN شد."
+      },
+      {
+       "en": "Vertical forces: $15-10-\\frac{D}{\\sqrt2}=0$, so $D=F_{U_1L_2}=5\\sqrt2=7.07$ kN tension. Check horizontal: $15-20+\\frac{7.07}{\\sqrt2}=0$.",
+       "ar": "القوى الرأسية: $15-10-\\frac{D}{\\sqrt2}=0$ فإن $D=F_{U_1L_2}=5\\sqrt2=7.07$ kN شد. تحقق أفقيًا: $15-20+\\frac{7.07}{\\sqrt2}=0$."
+      }
+     ],
+     "ans": {
+      "en": "$U_1U_2=20$ kN C, $L_1L_2=15$ kN T, $U_1L_2=7.07$ kN T",
+      "ar": "$U_1U_2=20$ kN ضغط و $L_1L_2=15$ kN شد و $U_1L_2=7.07$ kN شد"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Starting at a joint with three unknown members, and getting stuck.",
+      "ar": "البدء من عقدة فيها ثلاثة أعضاء مجهولة والتعثر."
+     },
+     "cause": {
+      "en": "The student goes in alphabetical order, not in solving order.",
+      "ar": "يمشي الطالب بالترتيب الأبجدي لا بترتيب الحل."
+     },
+     "right": {
+      "en": "Each joint gives only two equations. Begin at a support joint where only two members meet, then move along the truss.",
+      "ar": "كل عقدة تعطي معادلتين فقط. ابدأ من عقدة مسند يلتقي فيها عضوان فقط ثم تقدّم على طول الجمالون."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Putting a negative sign on a force and then changing its arrow direction, so the sign is counted twice.",
+      "ar": "وضع إشارة سالبة على القوة ثم عكس اتجاه سهمها فتُحسب الإشارة مرتين."
+     },
+     "cause": {
+      "en": "The assumed direction and the meaning of the sign get mixed.",
+      "ar": "يختلط الاتجاه المفترض بمعنى الإشارة."
+     },
+     "right": {
+      "en": "Assume every member in tension (arrow away from the joint). Do not redraw. A negative result means compression.",
+      "ar": "افترض كل عضو في حالة شد (السهم مبتعد عن العقدة) ولا تعد الرسم. النتيجة السالبة تعني ضغطًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "In the method of sections, cutting through four or more members and writing moments that still have two unknowns.",
+      "ar": "في طريقة المقاطع، القطع عبر أربعة أعضاء أو أكثر ثم كتابة عزوم لا تزال فيها مجهولان."
+     },
+     "cause": {
+      "en": "The cut is drawn across the truss without thinking about which point to use for moments.",
+      "ar": "يُرسم القطع عبر الجمالون دون التفكير في نقطة العزم."
+     },
+     "right": {
+      "en": "Choose the cut so that it crosses three members, and take moments about the point where two of them meet.",
+      "ar": "اختر القطع بحيث يمر بثلاثة أعضاء، وخذ العزوم حول النقطة التي يلتقي فيها اثنان منها."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Frames and internal forces: shear and bending moment",
+    "ar": "الإطارات والقوى الداخلية: القص والانحناء (Frames, shear force, bending moment)"
+   },
+   "idea": [
+    {
+     "en": "Hold a ruler at both ends and press down in the middle. It bends. Inside the ruler every slice pushes on its neighbour: there is a sliding force that tries to cut the slice, and a turning effect that tries to bend it. If you cut the ruler in your mind, these inside forces appear and must balance the outside loads on that piece.",
+     "ar": "أمسك مسطرة من طرفيها واضغط في الوسط. إنها تنحني. وداخل المسطرة تدفع كل شريحة جارتها: هناك قوة انزلاق تحاول قصّ الشريحة، وأثر دوران يحاول ثنيها. وإذا قطعت المسطرة في خيالك ظهرت هذه القوى الداخلية ووجب أن توازن الأحمال الخارجية على ذلك الجزء."
+    },
+    {
+     "en": "Those two inside actions are the shear force $V$ and the bending moment $M$ at a section. A frame is a structure with at least one member that carries more than two forces, for example a ladder-shaped bracket or a crane. The ruler picture is accurate for beams. For frames the same idea works member by member, but you must take them apart and respect Newton's third law at the pins.",
+     "ar": "هذان الفعلان الداخليان هما قوة القص (Shear force) $V$ وعزم الانحناء (Bending moment) $M$ عند مقطع. والإطار (Frame) منشأ فيه عضو واحد على الأقل يحمل أكثر من قوتين، مثل حامل على شكل سلم أو رافعة. صورة المسطرة دقيقة للعوارض. أما الإطارات فالفكرة نفسها تعمل عضوًا عضوًا لكن يجب تفكيكها واحترام قانون نيوتن الثالث عند المسامير."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Find the support reactions first. Cut the beam at distance $x$ from the left end and keep the left part. Then $V(x)=$ sum of upward forces to the left of the cut (minus downward loads), and $M(x)=$ sum of moments of left forces about the cut, with sagging (bottom in tension) positive. The relations are $\\frac{dV}{dx}=-w$ and $\\frac{dM}{dx}=V$. So $V$ jumps by a point load, $M$ has its maximum where $V=0$ (or changes sign), and the area under the $V$ diagram between two points equals the change in $M$.",
+     "ar": "أوجد ردود المساند أولًا. اقطع العارضة على بعد $x$ من الطرف الأيسر وأبقِ الجزء الأيسر. عندئذ $V(x)=$ مجموع القوى الصاعدة على يسار القطع (ناقص الأحمال الهابطة) و $M(x)=$ مجموع عزوم قوى اليسار حول القطع، والانحناء المقعّر (الشد في الأسفل) موجب. والعلاقتان هما $\\frac{dV}{dx}=-w$ و $\\frac{dM}{dx}=V$. فتقفز $V$ عند الحمل المركّز، ويكون لـ $M$ قيمة عظمى حيث $V=0$ (أو تتغير إشارتها)، والمساحة تحت مخطط $V$ بين نقطتين تساوي تغيّر $M$."
+    },
+    {
+     "en": "For a uniform load $w$ over the whole span $L$ on a simply supported beam: $R=\\frac{wL}{2}$, $V=\\frac{wL}{2}-wx$, $M=\\frac{wLx}{2}-\\frac{wx^2}{2}$ and $M_{max}=\\frac{wL^2}{8}$ at the middle. For a point load $P$ at distance $a$ from $A$: $R_A=\\frac{P(L-a)}{L}$, $R_B=\\frac{Pa}{L}$ and $M_{max}=\\frac{Pab}{L}$ under the load. Frames: draw a free body for each member, treat two-force members as straight links, show equal and opposite forces at each shared pin, and solve member by member.",
+     "ar": "لحمل منتظم $w$ على كامل البحر $L$ في عارضة بسيطة الإسناد: $R=\\frac{wL}{2}$ و $V=\\frac{wL}{2}-wx$ و $M=\\frac{wLx}{2}-\\frac{wx^2}{2}$ و $M_{max}=\\frac{wL^2}{8}$ في المنتصف. ولحمل مركّز $P$ على بعد $a$ من $A$: $R_A=\\frac{P(L-a)}{L}$ و $R_B=\\frac{Pa}{L}$ و $M_{max}=\\frac{Pab}{L}$ تحت الحمل. الإطارات: ارسم مخططًا حرًا لكل عضو، واعتبر الأعضاء ثنائية القوة وصلات مستقيمة، وأظهر قوتين متساويتين متعاكستين عند كل مسمار مشترك، وحلّ عضوًا عضوًا."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now draw shear and bending-moment diagrams for a simple beam and find the largest bending moment, which is the number that decides the size of the beam later in strength of materials.",
+     "ar": "تستطيع الآن رسم مخططي القص والانحناء لعارضة بسيطة وإيجاد أكبر عزم انحناء، وهو الرقم الذي يحدد مقاس العارضة لاحقًا في مقاومة المواد."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A simply supported beam of span 6 m carries a uniform load of 4 kN/m over its whole length. Find $V$ and $M$ at $x=1$ m and the maximum bending moment.",
+      "ar": "عارضة بسيطة الإسناد بحر 6 m تحمل حملًا منتظمًا 4 kN/m على كامل طولها. أوجد $V$ و $M$ عند $x=1$ m وأقصى عزم انحناء."
+     },
+     "steps": [
+      {
+       "en": "Total load $=4\\times6=24$ kN, so each reaction is $R=12$ kN.",
+       "ar": "الحمل الكلي $=4\\times6=24$ kN فكل رد فعل $R=12$ kN."
+      },
+      {
+       "en": "$V(x)=12-4x$. At $x=1$: $V=12-4=8$ kN.",
+       "ar": "$V(x)=12-4x$. عند $x=1$: $V=12-4=8$ kN."
+      },
+      {
+       "en": "$M(x)=12x-2x^2$. At $x=1$: $M=12-2=10$ kN·m.",
+       "ar": "$M(x)=12x-2x^2$. عند $x=1$: $M=12-2=10$ kN·m."
+      },
+      {
+       "en": "$V=0$ when $x=3$ m, so $M_{max}=12(3)-2(9)=18$ kN·m, which agrees with $\\frac{wL^2}{8}=\\frac{4(36)}{8}=18$.",
+       "ar": "$V=0$ عند $x=3$ m فإن $M_{max}=12(3)-2(9)=18$ kN·m، وهذا يوافق $\\frac{wL^2}{8}=\\frac{4(36)}{8}=18$."
+      }
+     ],
+     "ans": {
+      "en": "$V(1)=8$ kN, $M(1)=10$ kN·m, $M_{max}=18$ kN·m at midspan",
+      "ar": "$V(1)=8$ kN و $M(1)=10$ kN·m و $M_{max}=18$ kN·m في المنتصف"
+     }
+    },
+    {
+     "q": {
+      "en": "A simply supported beam of span 8 m carries a 24 kN point load 3 m from the left support $A$. Find the reactions, the shear in each part and the maximum bending moment.",
+      "ar": "عارضة بسيطة الإسناد بحر 8 m تحمل حملًا مركّزًا 24 kN على بعد 3 m من المسند الأيسر $A$. أوجد ردود الأفعال والقص في كل جزء وأقصى عزم انحناء."
+     },
+     "steps": [
+      {
+       "en": "Moments about $A$: $R_B(8)=24(3)$, so $R_B=9$ kN. Then $R_A=24-9=15$ kN.",
+       "ar": "العزوم حول $A$: $R_B(8)=24(3)$ فإن $R_B=9$ kN. ثم $R_A=24-9=15$ kN."
+      },
+      {
+       "en": "Shear for $0<x<3$: $V=+15$ kN. After the load, for $3<x<8$: $V=15-24=-9$ kN.",
+       "ar": "القص عندما $0<x<3$: $V=+15$ kN. بعد الحمل عندما $3<x<8$: $V=15-24=-9$ kN."
+      },
+      {
+       "en": "Moment at the load: $M=15\\times3=45$ kN·m. Check from the right: $9\\times5=45$ kN·m.",
+       "ar": "العزم عند الحمل: $M=15\\times3=45$ kN·m. تحقق من اليمين: $9\\times5=45$ kN·m."
+      },
+      {
+       "en": "The shear changes sign at $x=3$, so the maximum moment is there: $M_{max}=\\frac{Pab}{L}=\\frac{24(3)(5)}{8}=45$ kN·m.",
+       "ar": "القص يغيّر إشارته عند $x=3$ فالعزم الأعظم هناك: $M_{max}=\\frac{Pab}{L}=\\frac{24(3)(5)}{8}=45$ kN·m."
+      }
+     ],
+     "ans": {
+      "en": "$R_A=15$ kN, $R_B=9$ kN; $V=+15$ then $-9$ kN; $M_{max}=45$ kN·m at 3 m",
+      "ar": "$R_A=15$ kN و $R_B=9$ kN؛ $V=+15$ ثم $-9$ kN؛ $M_{max}=45$ kN·m عند 3 m"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Treating a distributed load as if it acts at the cut when taking moments.",
+      "ar": "اعتبار الحمل الموزع كأنه يؤثر عند القطع عند أخذ العزوم."
+     },
+     "cause": {
+      "en": "The student forgets the load is spread along the beam.",
+      "ar": "ينسى الطالب أن الحمل موزع على طول العارضة."
+     },
+     "right": {
+      "en": "Replace the part of the load on the kept piece by its resultant $w\\,x$ acting at the middle of that length, a distance $\\frac{x}{2}$ from the cut.",
+      "ar": "استبدل الجزء من الحمل الواقع على القطعة المحفوظة بمحصلته $w\\,x$ المؤثرة في منتصف ذلك الطول، على بعد $\\frac{x}{2}$ من القطع."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Reading the maximum moment from the largest shear, or placing it at midspan for every beam.",
+      "ar": "قراءة أقصى عزم من أكبر قص أو وضعه في المنتصف لكل عارضة."
+     },
+     "cause": {
+      "en": "The result for a uniform load is generalised to all loads.",
+      "ar": "تُعمَّم نتيجة الحمل المنتظم على كل الأحمال."
+     },
+     "right": {
+      "en": "The maximum moment is where the shear is zero or changes sign. Find that place first, then compute $M$ there.",
+      "ar": "أقصى عزم يقع حيث القص صفر أو يغيّر إشارته. أوجد ذلك الموضع أولًا ثم احسب $M$ عنده."
+     }
+    },
+    {
+     "wrong": {
+      "en": "In a frame, drawing the pin force acting in the same direction on both members.",
+      "ar": "في الإطار، رسم قوة المسمار في الاتجاه نفسه على العضوين."
+     },
+     "cause": {
+      "en": "Newton's third law is forgotten when the frame is taken apart.",
+      "ar": "يُنسى قانون نيوتن الثالث عند تفكيك الإطار."
+     },
+     "right": {
+      "en": "The two members push on each other with equal and opposite forces. Draw them opposite, and keep the same letters.",
+      "ar": "العضوان يدفع كل منهما الآخر بقوتين متساويتين متعاكستين. ارسمهما متعاكستين واحتفظ بالرموز نفسها."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Friction: impending slip and wedges",
+    "ar": "الاحتكاك: الانزلاق الوشيك والإسفين (Friction, wedge)"
+   },
+   "idea": [
+    {
+     "en": "Push a heavy box along a floor. At first, nothing happens: the floor pushes back with exactly the force you apply. Push harder and at one moment the box starts to slide. After it moves, you notice it takes a little less force to keep it going. The floor has a limit to how much it can push back sideways, and that limit is friction.",
+     "ar": "ادفع صندوقًا ثقيلًا على الأرض. في البداية لا يحدث شيء: الأرض تدفع للخلف بالقوة نفسها التي تدفعها. ادفع أكثر وفي لحظة ما يبدأ الصندوق بالانزلاق. وبعد أن يتحرك تلاحظ أنه يلزم أقل قليلًا من القوة لإبقائه متحركًا. للأرض حدّ لما تستطيع أن تدفع به جانبيًا، وهذا الحد هو الاحتكاك (Friction)."
+    },
+    {
+     "en": "The friction force is not a fixed number. It grows to match the push, up to a maximum $\\mu_sN$. Beyond that the body slides and friction drops to $\\mu_kN$. The picture is accurate for dry surfaces. It is less accurate for wet or lubricated surfaces and for very high speeds, where friction depends on other things as well.",
+     "ar": "قوة الاحتكاك ليست رقمًا ثابتًا، بل تكبر لتساوي الدفع حتى حد أقصى $\\mu_sN$. وبعد ذلك ينزلق الجسم وينخفض الاحتكاك إلى $\\mu_kN$. الصورة دقيقة للأسطح الجافة، وأقل دقة للأسطح المبللة أو المزيّتة وللسرعات العالية حيث يعتمد الاحتكاك على أمور أخرى أيضًا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Static friction: $F\\le\\mu_sN$, where $N$ is the normal force and $\\mu_s$ the coefficient of static friction. At impending slip (about to move), $F=\\mu_sN$. Kinetic friction while sliding: $F=\\mu_kN$ with $\\mu_k<\\mu_s$. The friction force acts along the surface, opposite to the motion or to the impending motion. The angle of friction is $\\phi_s=\\tan^{-1}\\mu_s$: the total reaction (normal plus friction) makes this angle with the normal at impending slip. A block on an incline starts to slip when the slope angle reaches $\\phi_s$, that is $\\tan\\theta=\\mu_s$.",
+     "ar": "الاحتكاك السكوني (Static friction): $F\\le\\mu_sN$ حيث $N$ القوة العمودية و $\\mu_s$ معامل الاحتكاك السكوني. وعند الانزلاق الوشيك (على وشك الحركة) $F=\\mu_sN$. والاحتكاك الحركي أثناء الانزلاق $F=\\mu_kN$ مع $\\mu_k<\\mu_s$. وتعمل قوة الاحتكاك على طول السطح عكس الحركة أو عكس الحركة المحتملة. وزاوية الاحتكاك $\\phi_s=\\tan^{-1}\\mu_s$: المحصلة الكلية (العمودية مع الاحتكاك) تصنع هذه الزاوية مع العمودي عند الانزلاق الوشيك. وتبدأ الكتلة على سطح مائل بالانزلاق عندما تبلغ زاوية الميل $\\phi_s$ أي $\\tan\\theta=\\mu_s$."
+    },
+    {
+     "en": "Method: draw the free-body diagram, assume the body is on the verge of slipping, write $F=\\mu_sN$, apply $\\sum F=0$ and $\\sum M=0$. To test whether a body slips, compute the friction needed for equilibrium and compare it with $\\mu_sN$. A wedge is a small inclined block used to lift or hold. Draw one free body for each wedge and block; at each sloped contact the reaction leans by $\\phi$ from the normal. For a wedge of angle $\\theta$ under a block of weight $W$ in a smooth vertical guide, with the same $\\mu$ on both surfaces, the force to push it in is $P=W[\\tan(\\theta+\\phi)+\\tan\\phi]$, and the wedge stays in place when pushed in if $\\theta<2\\phi$ (self-locking).",
+     "ar": "الطريقة: ارسم المخطط الحر، وافترض أن الجسم على وشك الانزلاق، واكتب $F=\\mu_sN$، ثم طبّق $\\sum F=0$ و $\\sum M=0$. ولاختبار هل ينزلق الجسم، احسب الاحتكاك اللازم للاتزان وقارنه بـ $\\mu_sN$. والإسفين (Wedge) كتلة مائلة صغيرة تُستعمل للرفع أو التثبيت. ارسم مخططًا حرًا لكل إسفين ولكل كتلة، وعند كل تماس مائل يميل رد الفعل بزاوية $\\phi$ عن العمودي. لإسفين زاويته $\\theta$ تحت كتلة وزنها $W$ في دليل رأسي أملس، مع $\\mu$ نفسه على السطحين، تكون القوة اللازمة لدفعه $P=W[\\tan(\\theta+\\phi)+\\tan\\phi]$، ويبقى الإسفين في مكانه بعد الدفع إذا كانت $\\theta<2\\phi$ (ذاتي القفل)."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now decide whether a body will slip, find the force that just moves it, and analyse a simple wedge.",
+     "ar": "تستطيع الآن أن تقرر هل سينزلق الجسم، وتحسب القوة التي تحرّكه بالكاد، وتحلّل إسفينًا بسيطًا."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 50 kg block rests on a rough incline at $25^\\circ$ with $\\mu_s=0.4$. Will it stay at rest? Use $g=9.81$ m/s$^2$.",
+      "ar": "كتلة 50 kg موضوعة على سطح مائل خشن بزاوية $25^\\circ$ و $\\mu_s=0.4$. هل تبقى ساكنة؟ خذ $g=9.81$ m/s$^2$."
+     },
+     "steps": [
+      {
+       "en": "Weight $W=50\\times9.81=490.5$ N. Along the slope: $W\\sin25^\\circ=490.5(0.4226)=207.3$ N. Perpendicular: $N=W\\cos25^\\circ=490.5(0.9063)=444.6$ N.",
+       "ar": "الوزن $W=50\\times9.81=490.5$ N. على امتداد المنحدر: $W\\sin25^\\circ=490.5(0.4226)=207.3$ N. وعموديًا: $N=W\\cos25^\\circ=490.5(0.9063)=444.6$ N."
+      },
+      {
+       "en": "Friction needed for equilibrium: $F=207.3$ N.",
+       "ar": "الاحتكاك اللازم للاتزان: $F=207.3$ N."
+      },
+      {
+       "en": "Friction available at most: $\\mu_sN=0.4(444.6)=177.8$ N.",
+       "ar": "أقصى احتكاك متاح: $\\mu_sN=0.4(444.6)=177.8$ N."
+      },
+      {
+       "en": "Since $207.3>177.8$, friction is not enough and the block slides. Same answer from angles: $\\tan25^\\circ=0.466>0.4$.",
+       "ar": "بما أن $207.3>177.8$ فالاحتكاك لا يكفي والكتلة تنزلق. وبالزوايا نحصل على النتيجة نفسها: $\\tan25^\\circ=0.466>0.4$."
+      }
+     ],
+     "ans": {
+      "en": "No. It slips, because $\\tan25^\\circ=0.466>\\mu_s=0.4$",
+      "ar": "لا. تنزلق، لأن $\\tan25^\\circ=0.466>\\mu_s=0.4$"
+     }
+    },
+    {
+     "q": {
+      "en": "A wedge of angle $\\theta=10^\\circ$ is driven horizontally under a block of weight $W=1000$ N which moves in a smooth vertical guide. The coefficient of friction is $\\mu=0.2$ on both the floor and the wedge-block surface. Find the force $P$ to push the wedge in, and say whether it is self-locking.",
+      "ar": "يُدفع إسفين زاويته $\\theta=10^\\circ$ أفقيًا تحت كتلة وزنها $W=1000$ N تتحرك في دليل رأسي أملس. معامل الاحتكاك $\\mu=0.2$ على الأرض وعلى سطح الإسفين والكتلة. أوجد القوة $P$ لدفع الإسفين وهل هو ذاتي القفل."
+     },
+     "steps": [
+      {
+       "en": "Angle of friction: $\\phi=\\tan^{-1}0.2=11.31^\\circ$.",
+       "ar": "زاوية الاحتكاك: $\\phi=\\tan^{-1}0.2=11.31^\\circ$."
+      },
+      {
+       "en": "Block: the reaction from the wedge leans $\\theta+\\phi=21.31^\\circ$ from the vertical, and its vertical part carries the weight, so the horizontal part is $W\\tan21.31^\\circ=1000(0.3901)=390.1$ N (taken by the guide).",
+       "ar": "الكتلة: رد فعل الإسفين يميل $\\theta+\\phi=21.31^\\circ$ عن الرأسي، وجزؤه الرأسي يحمل الوزن، فالجزء الأفقي $W\\tan21.31^\\circ=1000(0.3901)=390.1$ N (يتحمله الدليل)."
+      },
+      {
+       "en": "Wedge: the floor reaction leans $\\phi$ from the vertical and carries vertical force $W$, so its horizontal part is $W\\tan\\phi=1000(0.2)=200$ N.",
+       "ar": "الإسفين: رد فعل الأرض يميل $\\phi$ عن الرأسي وفيه قوة رأسية $W$، فجزؤه الأفقي $W\\tan\\phi=1000(0.2)=200$ N."
+      },
+      {
+       "en": "Horizontal balance of the wedge: $P=390.1+200=590.1$ N. Self-locking test: $2\\phi=22.62^\\circ>\\theta=10^\\circ$, so it stays in place when $P$ is removed.",
+       "ar": "الاتزان الأفقي للإسفين: $P=390.1+200=590.1$ N. اختبار القفل: $2\\phi=22.62^\\circ>\\theta=10^\\circ$ فيبقى في مكانه عند إزالة $P$."
+      }
+     ],
+     "ans": {
+      "en": "$P\\approx590$ N; yes, self-locking since $\\theta<2\\phi$",
+      "ar": "$P\\approx590$ N؛ نعم ذاتي القفل لأن $\\theta<2\\phi$"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Using $F=\\mu_sN$ in every friction problem, even when the body is not about to slip.",
+      "ar": "استعمال $F=\\mu_sN$ في كل مسألة احتكاك حتى لو لم يكن الجسم على وشك الانزلاق."
+     },
+     "cause": {
+      "en": "The formula looks like a definition of friction.",
+      "ar": "تبدو الصيغة كأنها تعريف للاحتكاك."
+     },
+     "right": {
+      "en": "$\\mu_sN$ is only the largest possible friction. When the body is at rest and not about to move, find $F$ from equilibrium and check $F\\le\\mu_sN$.",
+      "ar": "$\\mu_sN$ هو أكبر احتكاك ممكن فقط. وعندما يكون الجسم ساكنًا وليس على وشك الحركة أوجد $F$ من الاتزان وتحقق أن $F\\le\\mu_sN$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Taking $N=W$ on an incline, or when there is a push at an angle.",
+      "ar": "اعتبار $N=W$ على سطح مائل أو عند وجود دفع مائل."
+     },
+     "cause": {
+      "en": "On a flat floor with no other forces $N=W$, and the student keeps it.",
+      "ar": "على أرض مستوية بلا قوى أخرى يكون $N=W$ ويحتفظ الطالب بهذا."
+     },
+     "right": {
+      "en": "Find $N$ from the equilibrium equation perpendicular to the surface. On an incline, $N=W\\cos\\theta$ when there is no other force.",
+      "ar": "أوجد $N$ من معادلة الاتزان العمودية على السطح. على المنحدر $N=W\\cos\\theta$ عندما لا توجد قوى أخرى."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Drawing friction in the direction the body is moving.",
+      "ar": "رسم الاحتكاك في اتجاه حركة الجسم."
+     },
+     "cause": {
+      "en": "The student thinks friction pushes forward like a force that helps the motion.",
+      "ar": "يظن الطالب أن الاحتكاك يدفع إلى الأمام كقوة تساعد الحركة."
+     },
+     "right": {
+      "en": "Friction always opposes the motion, or the way the body would move if friction were absent.",
+      "ar": "الاحتكاك يعاكس الحركة دائمًا، أو يعاكس الاتجاه الذي كان سيتحرك فيه الجسم لو غاب الاحتكاك."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Centroids, centre of gravity and moment of inertia",
+    "ar": "المراكز الهندسية ومركز الثقل وعزم القصور (Centroid, centre of gravity, moment of inertia)"
+   },
+   "idea": [
+    {
+     "en": "Cut a shape out of cardboard and try to balance it on a pencil tip. There is one point where it stays level. That point is the centre of the shape. For a symmetrical shape such as a rectangle you can guess it. For an odd shape, like an L, you must calculate it by weighing the parts. Now try to twist the cardboard: a wide shape is harder to bend than a narrow one, and that stubbornness is the idea of the moment of inertia of an area.",
+     "ar": "قصّ شكلًا من الكرتون وحاول موازنته على رأس قلم. هناك نقطة واحدة يبقى عندها أفقيًا. هذه النقطة هي مركز الشكل. في الشكل المتماثل كالمستطيل تستطيع تخمينها، أما في الشكل غير المنتظم مثل حرف L فيجب حسابها بـ «وزن» أجزائه. والآن حاول ثني الكرتون: الشكل العريض أصعب انحناءً من الضيق، وهذه الممانعة هي فكرة عزم القصور (Moment of inertia) لمساحة."
+    },
+    {
+     "en": "The centroid is the average position of the area. The centre of gravity is the average position of the weight, and it coincides with the centroid when the material is uniform and gravity is uniform. The balancing picture is accurate for the centroid. For the moment of inertia the picture stops: the second moment of area counts distance squared, so material far from the axis matters much more than material near it. This is why an I-beam puts its material at the top and bottom.",
+     "ar": "المركز الهندسي (Centroid) هو متوسط موضع المساحة. ومركز الثقل (Centre of gravity) هو متوسط موضع الوزن، وينطبق على المركز الهندسي إذا كانت المادة منتظمة والجاذبية منتظمة. صورة الموازنة دقيقة للمركز الهندسي. أما عزم القصور فتتوقف الصورة عنده: لأن العزم الثاني للمساحة يحسب المسافة مربّعة، فالمادة البعيدة عن المحور أهم بكثير من القريبة. ولهذا تضع عارضة I مادتها في الأعلى والأسفل."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Centroid of a composite area split into simple parts: $\\bar x=\\frac{\\sum A_ix_i}{\\sum A_i}$ and $\\bar y=\\frac{\\sum A_iy_i}{\\sum A_i}$. A hole counts as a part with negative area. Standard centroids: rectangle at the middle; triangle at $\\frac h3$ above its base; semicircle at $\\frac{4r}{3\\pi}$ from the diameter; quarter-circle at $\\frac{4r}{3\\pi}$ from each straight edge. If a shape has an axis of symmetry, the centroid lies on it.",
+     "ar": "المركز الهندسي لمساحة مركّبة مقسمة إلى أجزاء بسيطة: $\\bar x=\\frac{\\sum A_ix_i}{\\sum A_i}$ و $\\bar y=\\frac{\\sum A_iy_i}{\\sum A_i}$. والثقب يُعدّ جزءًا بمساحة سالبة. المراكز المعيارية: المستطيل في المنتصف؛ المثلث على ارتفاع $\\frac h3$ فوق قاعدته؛ نصف الدائرة على $\\frac{4r}{3\\pi}$ من القطر؛ ربع الدائرة على $\\frac{4r}{3\\pi}$ من كل حافة مستقيمة. وإذا كان للشكل محور تماثل فالمركز يقع عليه."
+    },
+    {
+     "en": "Moment of inertia of an area about an axis: $I_x=\\int y^2dA$. For a rectangle of width $b$ and height $h$: $\\bar I=\\frac{bh^3}{12}$ about the centroidal axis parallel to $b$, and $I_{base}=\\frac{bh^3}{3}$ about the base. Circle: $\\bar I=\\frac{\\pi d^4}{64}$. Triangle: $\\bar I=\\frac{bh^3}{36}$. Parallel-axis theorem: $I=\\bar I+Ad^2$, where $d$ is the distance between the centroidal axis and the new axis. For a composite section, find $\\bar y$ first, then add each part's $\\bar I+Ad^2$ about that axis. Radius of gyration: $k=\\sqrt{I/A}$. Polar moment: $J=I_x+I_y$.",
+     "ar": "عزم القصور لمساحة حول محور: $I_x=\\int y^2dA$. للمستطيل عرضه $b$ وارتفاعه $h$: $\\bar I=\\frac{bh^3}{12}$ حول المحور المركزي الموازي لـ $b$ و $I_{base}=\\frac{bh^3}{3}$ حول القاعدة. الدائرة: $\\bar I=\\frac{\\pi d^4}{64}$. المثلث: $\\bar I=\\frac{bh^3}{36}$. نظرية المحاور المتوازية (Parallel-axis theorem): $I=\\bar I+Ad^2$ حيث $d$ المسافة بين المحور المركزي والمحور الجديد. وفي المقطع المركّب أوجد $\\bar y$ أولًا ثم اجمع $\\bar I+Ad^2$ لكل جزء حول ذلك المحور. ونصف قطر القصور $k=\\sqrt{I/A}$ والعزم القطبي $J=I_x+I_y$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now locate the centroid of a built-up shape and compute its moment of inertia, the two numbers needed for loads on plates and for beam bending in the next course.",
+     "ar": "تستطيع الآن تحديد المركز الهندسي لشكل مركّب وحساب عزم قصوره، وهما الرقمان اللازمان للأحمال على الصفائح ولانحناء العوارض في المقرر التالي."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "An L-shaped plate is made of a horizontal leg 100 mm by 20 mm along the bottom and a vertical leg 20 mm by 80 mm standing on its left end (total height 100 mm). Find the centroid measured from the bottom-left corner.",
+      "ar": "صفيحة على شكل L مكوّنة من ساق أفقية 100 mm في 20 mm عند القاعدة وساق رأسية 20 mm في 80 mm قائمة على طرفها الأيسر (الارتفاع الكلي 100 mm). أوجد المركز الهندسي مقيسًا من الزاوية السفلية اليسرى."
+     },
+     "steps": [
+      {
+       "en": "Part 1 (horizontal): $A_1=100\\times20=2000$ mm$^2$, centroid $(50,10)$.",
+       "ar": "الجزء 1 (الأفقي): $A_1=100\\times20=2000$ mm$^2$ ومركزه $(50,10)$."
+      },
+      {
+       "en": "Part 2 (vertical): $A_2=20\\times80=1600$ mm$^2$, centroid $(10,60)$ because it spans $y=20$ to $100$.",
+       "ar": "الجزء 2 (الرأسي): $A_2=20\\times80=1600$ mm$^2$ ومركزه $(10,60)$ لأنه يمتد من $y=20$ إلى $100$."
+      },
+      {
+       "en": "$\\sum A=3600$ mm$^2$. $\\bar x=\\frac{2000(50)+1600(10)}{3600}=\\frac{116000}{3600}=32.22$ mm.",
+       "ar": "نجمع المساحات ثم نحسب $\\bar x$: $\\sum A=3600$ mm$^2$. $\\bar x=\\frac{2000(50)+1600(10)}{3600}=\\frac{116000}{3600}=32.22$ mm."
+      },
+      {
+       "en": "$\\bar y=\\frac{2000(10)+1600(60)}{3600}=\\frac{116000}{3600}=32.22$ mm. Equal to $\\bar x$, which is expected because both legs are 100 mm long and the shape is symmetric about the diagonal.",
+       "ar": "$\\bar y=\\frac{2000(10)+1600(60)}{3600}=\\frac{116000}{3600}=32.22$ mm. تساوي $\\bar x$ وهذا متوقع لأن الساقين طول كل منهما 100 mm والشكل متماثل حول القطر."
+      }
+     ],
+     "ans": {
+      "en": "$(\\bar x,\\bar y)=(32.22,\\,32.22)$ mm",
+      "ar": "النتيجة: $(\\bar x,\\bar y)=(32.22,\\,32.22)$ mm"
+     }
+    },
+    {
+     "q": {
+      "en": "A T-section has a flange 120 mm wide and 20 mm thick on top of a web 20 mm wide and 100 mm tall (total height 120 mm). Find $\\bar y$ from the bottom and the moment of inertia about the horizontal centroidal axis.",
+      "ar": "مقطع T فيه شفة عرضها 120 mm وسمكها 20 mm فوق جذع عرضه 20 mm وارتفاعه 100 mm (الارتفاع الكلي 120 mm). أوجد $\\bar y$ من القاعدة وعزم القصور حول المحور المركزي الأفقي."
+     },
+     "steps": [
+      {
+       "en": "Web: $A=2000$ mm$^2$ at $y=50$. Flange: $A=2400$ mm$^2$ at $y=110$. $\\bar y=\\frac{2000(50)+2400(110)}{4400}=\\frac{364000}{4400}=82.73$ mm.",
+       "ar": "الجذع: $A=2000$ mm$^2$ عند $y=50$. الشفة: $A=2400$ mm$^2$ عند $y=110$. $\\bar y=\\frac{2000(50)+2400(110)}{4400}=\\frac{364000}{4400}=82.73$ mm."
+      },
+      {
+       "en": "Distances to $\\bar y$: web $d=50-82.73=-32.73$ mm; flange $d=110-82.73=27.27$ mm.",
+       "ar": "المسافات إلى $\\bar y$: الجذع $d=50-82.73=-32.73$ mm؛ الشفة $d=110-82.73=27.27$ mm."
+      },
+      {
+       "en": "Web: $\\frac{20(100)^3}{12}+2000(32.73)^2=1.667\\times10^6+2.142\\times10^6=3.809\\times10^6$ mm$^4$.",
+       "ar": "الجذع: $\\frac{20(100)^3}{12}+2000(32.73)^2=1.667\\times10^6+2.142\\times10^6=3.809\\times10^6$ mm$^4$."
+      },
+      {
+       "en": "Flange: $\\frac{120(20)^3}{12}+2400(27.27)^2=0.080\\times10^6+1.785\\times10^6=1.865\\times10^6$ mm$^4$. Total $I=5.674\\times10^6$ mm$^4$.",
+       "ar": "الشفة: $\\frac{120(20)^3}{12}+2400(27.27)^2=0.080\\times10^6+1.785\\times10^6=1.865\\times10^6$ mm$^4$. المجموع $I=5.674\\times10^6$ mm$^4$."
+      }
+     ],
+     "ans": {
+      "en": "$\\bar y=82.73$ mm from the bottom; $I=5.674\\times10^6$ mm$^4$",
+      "ar": "$\\bar y=82.73$ mm من القاعدة؛ $I=5.674\\times10^6$ mm$^4$"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Forgetting the $Ad^2$ term and adding the parts' own $\\bar I$ values only.",
+      "ar": "نسيان حد $Ad^2$ وجمع قيم $\\bar I$ الخاصة بالأجزاء فقط."
+     },
+     "cause": {
+      "en": "The student thinks moment of inertia adds like area.",
+      "ar": "يظن الطالب أن عزم القصور يُجمع كما تُجمع المساحة."
+     },
+     "right": {
+      "en": "Each part's $\\bar I$ is about its own centroid. Transfer it to the common axis with $I=\\bar I+Ad^2$ before adding.",
+      "ar": "$\\bar I$ لكل جزء حول مركزه هو. انقله إلى المحور المشترك بـ $I=\\bar I+Ad^2$ قبل الجمع."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $\\frac{bh^3}{12}$ for an axis at the base, or swapping $b$ and $h$.",
+      "ar": "استعمال $\\frac{bh^3}{12}$ لمحور عند القاعدة، أو تبديل $b$ و $h$."
+     },
+     "cause": {
+      "en": "The formula is remembered without noticing which axis it belongs to.",
+      "ar": "تُحفظ الصيغة دون الانتباه إلى المحور الذي تخصه."
+     },
+     "right": {
+      "en": "$h$ is the side perpendicular to the axis (the one cubed). Centroidal axis: $\\frac{bh^3}{12}$. Base axis: $\\frac{bh^3}{3}$.",
+      "ar": "$h$ هو الضلع العمودي على المحور (الذي يُرفع إلى القوة 3). المحور المركزي: $\\frac{bh^3}{12}$. محور القاعدة: $\\frac{bh^3}{3}$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Treating a hole as zero, not as negative area, in the centroid formula.",
+      "ar": "اعتبار الثقب صفرًا لا مساحة سالبة في صيغة المركز."
+     },
+     "cause": {
+      "en": "The hole is thought of as 'nothing', so it is skipped.",
+      "ar": "يُعدّ الثقب «لا شيء» فيُهمَل."
+     },
+     "right": {
+      "en": "Take the full shape and subtract the hole: use its area with a minus sign at the hole's own centroid.",
+      "ar": "خذ الشكل كاملًا ثم اطرح الثقب: استعمل مساحته بإشارة سالبة عند مركز الثقب نفسه."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Kinematics of a particle: straight line and projectile",
+    "ar": "كينماتيكا الجسيم: الخط المستقيم والمقذوف (Kinematics: rectilinear and projectile)"
+   },
+   "idea": [
+    {
+     "en": "Watch a car on a straight road. The odometer tells you where it is, the speedometer tells you how fast the position changes, and the pedal tells you how fast the speed changes. Position, velocity and acceleration are three views of one motion, each one the rate of change of the one before it. Kinematics describes this motion without asking why it happens.",
+     "ar": "راقب سيارة على طريق مستقيم. عدّاد المسافة يخبرك أين هي، وعدّاد السرعة يخبرك بمعدل تغيّر الموضع، والدوّاسة تحدد معدل تغيّر السرعة. الموضع والسرعة والتسارع ثلاث صور لحركة واحدة، كل منها معدل تغيّر السابق. وتصف الكينماتيكا (Kinematics) هذه الحركة دون أن تسأل عن سببها."
+    },
+    {
+     "en": "For a particle on a line, $v=\\frac{ds}{dt}$ and $a=\\frac{dv}{dt}$. A thrown ball is the same story in two directions at once: sideways it keeps a steady speed, and up and down gravity changes the speed at a steady rate. The car picture is accurate for motion along a line. For the thrown ball it needs one correction: air resistance is ignored in school problems, but in reality it shortens the range.",
+     "ar": "لجسيم على خط مستقيم $v=\\frac{ds}{dt}$ و $a=\\frac{dv}{dt}$. والكرة المقذوفة هي القصة نفسها في اتجاهين معًا: جانبيًا تحتفظ بسرعة ثابتة، وعموديًا تغيّر الجاذبية السرعة بمعدل ثابت. صورة السيارة دقيقة للحركة على خط مستقيم. وللكرة المقذوفة تحتاج إلى تصحيح واحد: نهمل مقاومة الهواء في مسائل المقررات، لكنها في الواقع تقصّر المدى."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Calculus form: $v=\\frac{ds}{dt}$, $a=\\frac{dv}{dt}=v\\frac{dv}{ds}$. For constant acceleration $a$: $v=u+at$, $s=ut+\\frac12at^2$, $v^2=u^2+2as$, where $u$ is the initial velocity. Choose a positive direction and use signs. Speed is the size of $v$. Distance travelled is the total length of path, and it differs from displacement when the particle turns back, so find the times when $v=0$ and split the motion there.",
+     "ar": "الصيغة التفاضلية: $v=\\frac{ds}{dt}$ و $a=\\frac{dv}{dt}=v\\frac{dv}{ds}$. وللتسارع الثابت $a$: $v=u+at$ و $s=ut+\\frac12at^2$ و $v^2=u^2+2as$ حيث $u$ السرعة الابتدائية. اختر اتجاهًا موجبًا واستعمل الإشارات. السرعة المطلقة (Speed) هي مقدار $v$. والمسافة المقطوعة هي الطول الكلي للمسار وتختلف عن الإزاحة (Displacement) إذا رجع الجسيم، فأوجد الأزمنة التي $v=0$ فيها وقسّم الحركة عندها."
+    },
+    {
+     "en": "Projectile (no air resistance): horizontal motion has $a_x=0$, so $x=u\\cos\\alpha\\,t$. Vertical motion has $a_y=-g$, so $v_y=u\\sin\\alpha-gt$ and $y=u\\sin\\alpha\\,t-\\frac12gt^2$. Time of flight on level ground $T=\\frac{2u\\sin\\alpha}{g}$, maximum height $H=\\frac{u^2\\sin^2\\alpha}{2g}$, range $R=\\frac{u^2\\sin2\\alpha}{g}$, maximum range at $\\alpha=45^\\circ$. Take $g=9.81$ m/s$^2$. For motion off a cliff, solve the vertical equation first for time, then use that time in the horizontal equation.",
+     "ar": "المقذوف (Projectile) دون مقاومة هواء: الحركة الأفقية $a_x=0$ فإن $x=u\\cos\\alpha\\,t$. والحركة الرأسية $a_y=-g$ فإن $v_y=u\\sin\\alpha-gt$ و $y=u\\sin\\alpha\\,t-\\frac12gt^2$. زمن الطيران على أرض مستوية $T=\\frac{2u\\sin\\alpha}{g}$ والارتفاع الأقصى $H=\\frac{u^2\\sin^2\\alpha}{2g}$ والمدى $R=\\frac{u^2\\sin2\\alpha}{g}$ وأكبر مدى عند $\\alpha=45^\\circ$. خذ $g=9.81$ m/s$^2$. وللحركة من حافة جرف أوجد الزمن أولًا من المعادلة الرأسية ثم استعمله في المعادلة الأفقية."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now find where a particle is, how fast it moves and how its speed changes, for straight-line motion and for a projectile.",
+     "ar": "تستطيع الآن إيجاد موضع الجسيم وسرعته وكيف تتغير، للحركة المستقيمة وللمقذوف."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A particle moves on a line with position $s=t^3-6t^2+9t$ metres ($t$ in seconds). Find $v$ and $a$ at $t=2$ s, the times when it stops, and the distance travelled in the first 3 s.",
+      "ar": "يتحرك جسيم على خط مستقيم بموضع $s=t^3-6t^2+9t$ م ($t$ بالثواني). أوجد $v$ و $a$ عند $t=2$ s وأزمنة توقفه والمسافة المقطوعة في أول 3 s."
+     },
+     "steps": [
+      {
+       "en": "$v=\\frac{ds}{dt}=3t^2-12t+9$ and $a=\\frac{dv}{dt}=6t-12$. At $t=2$: $v=12-24+9=-3$ m/s and $a=0$.",
+       "ar": "$v=\\frac{ds}{dt}=3t^2-12t+9$ و $a=\\frac{dv}{dt}=6t-12$. عند $t=2$: $v=12-24+9=-3$ m/s و $a=0$."
+      },
+      {
+       "en": "Stops when $v=0$: $3(t^2-4t+3)=3(t-1)(t-3)=0$, so $t=1$ s and $t=3$ s.",
+       "ar": "يتوقف عندما $v=0$: $3(t^2-4t+3)=3(t-1)(t-3)=0$ فإن $t=1$ s و $t=3$ s."
+      },
+      {
+       "en": "Positions: $s(0)=0$, $s(1)=1-6+9=4$ m, $s(3)=27-54+27=0$.",
+       "ar": "المواضع: $s(0)=0$ و $s(1)=1-6+9=4$ m و $s(3)=27-54+27=0$."
+      },
+      {
+       "en": "Distance $=|4-0|+|0-4|=8$ m, while the displacement is $0$. The particle went out 4 m and came back.",
+       "ar": "المسافة $=|4-0|+|0-4|=8$ m بينما الإزاحة $0$. فقد ذهب الجسيم 4 m ثم عاد."
+      }
+     ],
+     "ans": {
+      "en": "$v(2)=-3$ m/s, $a(2)=0$; stops at $t=1$ s and $3$ s; distance $8$ m",
+      "ar": "$v(2)=-3$ m/s و $a(2)=0$؛ يتوقف عند $t=1$ s و $3$ s؛ المسافة $8$ m"
+     }
+    },
+    {
+     "q": {
+      "en": "A ball is kicked from level ground at 25 m/s at $40^\\circ$ above the horizontal. Find the time of flight, the maximum height and the range. Use $g=9.81$ m/s$^2$.",
+      "ar": "تُركل كرة من أرض مستوية بسرعة 25 m/s بزاوية $40^\\circ$ فوق الأفقي. أوجد زمن الطيران والارتفاع الأقصى والمدى. خذ $g=9.81$ m/s$^2$."
+     },
+     "steps": [
+      {
+       "en": "Components: $u_x=25\\cos40^\\circ=19.15$ m/s and $u_y=25\\sin40^\\circ=16.07$ m/s.",
+       "ar": "المركّبتان: $u_x=25\\cos40^\\circ=19.15$ m/s و $u_y=25\\sin40^\\circ=16.07$ m/s."
+      },
+      {
+       "en": "Time of flight: $T=\\frac{2u_y}{g}=\\frac{2(16.07)}{9.81}=3.276$ s.",
+       "ar": "زمن الطيران: $T=\\frac{2u_y}{g}=\\frac{2(16.07)}{9.81}=3.276$ s."
+      },
+      {
+       "en": "Maximum height: $H=\\frac{u_y^2}{2g}=\\frac{16.07^2}{2(9.81)}=13.16$ m.",
+       "ar": "الارتفاع الأقصى: $H=\\frac{u_y^2}{2g}=\\frac{16.07^2}{2(9.81)}=13.16$ m."
+      },
+      {
+       "en": "Range: $R=u_xT=19.15\\times3.276=62.74$ m. Check: $\\frac{25^2\\sin80^\\circ}{9.81}=62.74$ m.",
+       "ar": "المدى: $R=u_xT=19.15\\times3.276=62.74$ m. تحقق: $\\frac{25^2\\sin80^\\circ}{9.81}=62.74$ m."
+      }
+     ],
+     "ans": {
+      "en": "$T=3.28$ s, $H=13.16$ m, $R=62.74$ m",
+      "ar": "$T=3.28$ s و $H=13.16$ m و $R=62.74$ m"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Saying the velocity or the acceleration is zero at the top of a projectile path.",
+      "ar": "القول إن السرعة أو التسارع صفر عند قمة مسار المقذوف."
+     },
+     "cause": {
+      "en": "The ball seems to stop for an instant, and this is mixed up with 'no acceleration'.",
+      "ar": "تبدو الكرة متوقفة لحظة فيختلط ذلك بـ «لا تسارع»."
+     },
+     "right": {
+      "en": "At the top only the vertical velocity $v_y$ is zero. The horizontal velocity stays $u\\cos\\alpha$, and the acceleration is still $g$ downward.",
+      "ar": "عند القمة تكون السرعة الرأسية $v_y$ فقط صفرًا. أما السرعة الأفقية فتبقى $u\\cos\\alpha$ والتسارع ما زال $g$ لأسفل."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $s=ut+\\frac12at^2$ when the acceleration is not constant.",
+      "ar": "استعمال $s=ut+\\frac12at^2$ عندما لا يكون التسارع ثابتًا."
+     },
+     "cause": {
+      "en": "The constant-acceleration formulas are the ones remembered best.",
+      "ar": "صيغ التسارع الثابت هي الأكثر حفظًا."
+     },
+     "right": {
+      "en": "If $a$ depends on $t$, $s$ or $v$, integrate from $a=\\frac{dv}{dt}$ or $a=v\\frac{dv}{ds}$. The formulas apply only if $a$ is constant.",
+      "ar": "إذا اعتمد $a$ على $t$ أو $s$ أو $v$ فأجرِ التكامل انطلاقًا من $a=\\frac{dv}{dt}$ أو $a=v\\frac{dv}{ds}$. تنطبق الصيغ فقط عندما يكون $a$ ثابتًا."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Reporting the displacement as the distance travelled when the particle turns back.",
+      "ar": "ذكر الإزاحة على أنها المسافة المقطوعة عندما يرجع الجسيم."
+     },
+     "cause": {
+      "en": "The end positions are subtracted without looking at the path between them.",
+      "ar": "تُطرح الموضعان الطرفيان دون النظر إلى المسار بينهما."
+     },
+     "right": {
+      "en": "Find when $v=0$, split the motion at those times, and add the lengths of the pieces without signs.",
+      "ar": "أوجد متى $v=0$ وقسّم الحركة عند تلك الأزمنة واجمع أطوال القطع دون إشارات."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Circular motion and normal-tangential components",
+    "ar": "الحركة الدائرية والمركّبتان العمودية والمماسية (Circular and normal-tangential motion)"
+   },
+   "idea": [
+    {
+     "en": "Spin a stone on a string. It moves in a circle because the string pulls it toward your hand all the time. If the string breaks, the stone flies off in a straight line along the tangent. Even when the stone keeps the same speed, its direction keeps changing, and a change of direction is also an acceleration, pointing to the centre.",
+     "ar": "أدِر حجرًا مربوطًا بخيط. يتحرك في دائرة لأن الخيط يشدّه نحو يدك طوال الوقت. وإذا انقطع الخيط طار الحجر في خط مستقيم على المماس. وحتى لو احتفظ الحجر بالسرعة نفسها فإن اتجاهه يتغير باستمرار، وتغيّر الاتجاه تسارع أيضًا، متجه نحو المركز."
+    },
+    {
+     "en": "We split the acceleration into two parts: the tangential part $a_t$ along the path changes the speed, and the normal part $a_n$ toward the centre of the curve changes the direction. The stone picture is accurate for a circle of constant radius. For a general curved path, the same formulas apply with the local radius of curvature $\\rho$ replacing the radius $r$.",
+     "ar": "نقسّم التسارع إلى جزأين: الجزء المماسي (Tangential) $a_t$ على امتداد المسار ويغيّر السرعة، والجزء العمودي (Normal) $a_n$ نحو مركز المنحنى ويغيّر الاتجاه. صورة الحجر دقيقة لدائرة نصف قطرها ثابت. أما للمسار المنحني العام فتنطبق الصيغ نفسها مع نصف قطر الانحناء المحلي $\\rho$ بدل نصف القطر $r$."
+    }
+   ],
+   "rule": [
+    {
+     "en": "For a particle on a path with radius of curvature $\\rho$ and speed $v$: $a_t=\\frac{dv}{dt}$, $a_n=\\frac{v^2}{\\rho}$, and the total acceleration is $a=\\sqrt{a_t^2+a_n^2}$, at an angle $\\tan^{-1}\\frac{a_n}{a_t}$ from the tangent. The velocity is always along the tangent. $a_n$ is never zero on a curve and always points to the centre of curvature.",
+     "ar": "لجسيم على مسار نصف قطر انحنائه $\\rho$ وسرعته $v$: $a_t=\\frac{dv}{dt}$ و $a_n=\\frac{v^2}{\\rho}$ والتسارع الكلي $a=\\sqrt{a_t^2+a_n^2}$ بزاوية $\\tan^{-1}\\frac{a_n}{a_t}$ عن المماس. السرعة دائمًا على المماس. و $a_n$ لا تنعدم على المنحنى وتتجه دائمًا نحو مركز الانحناء."
+    },
+    {
+     "en": "Circular motion with angular quantities: $v=\\omega r$, $a_t=\\alpha r$, $a_n=\\omega^2r=\\frac{v^2}{r}$, with $\\omega$ in rad/s, and rpm converted by $\\omega=\\frac{2\\pi N}{60}$. Newton's law along the normal direction: $\\sum F_n=\\frac{mv^2}{\\rho}$. For a car on a flat curve, friction supplies this force, so the safe speed is $v=\\sqrt{\\mu_sg\\rho}$. A banked curve of angle $\\theta$ with no friction needs $v=\\sqrt{g\\rho\\tan\\theta}$.",
+     "ar": "الحركة الدائرية بالكميات الزاوية: $v=\\omega r$ و $a_t=\\alpha r$ و $a_n=\\omega^2r=\\frac{v^2}{r}$ حيث $\\omega$ بوحدة rad/s وتُحوَّل rpm بـ $\\omega=\\frac{2\\pi N}{60}$. وقانون نيوتن في الاتجاه العمودي: $\\sum F_n=\\frac{mv^2}{\\rho}$. وللسيارة على منعطف مستوٍ يوفّر الاحتكاك هذه القوة فالسرعة الآمنة $v=\\sqrt{\\mu_sg\\rho}$. والمنعطف المائل بزاوية $\\theta$ دون احتكاك يلزمه $v=\\sqrt{g\\rho\\tan\\theta}$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now find the acceleration of a particle on a curved path and the largest safe speed on a bend.",
+     "ar": "تستطيع الآن إيجاد تسارع جسيم على مسار منحنٍ وأكبر سرعة آمنة في منعطف."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A car is on a circular track of radius 80 m. At one instant its speed is 20 m/s and it is speeding up at 3 m/s$^2$. Find the normal and total acceleration and the angle of the total acceleration from the tangent.",
+      "ar": "سيارة على مسار دائري نصف قطره 80 m. في لحظة ما سرعتها 20 m/s وهي تتسارع بمعدل 3 m/s$^2$. أوجد التسارع العمودي والكلي وزاوية التسارع الكلي عن المماس."
+     },
+     "steps": [
+      {
+       "en": "Tangential acceleration is given: $a_t=3$ m/s$^2$.",
+       "ar": "التسارع المماسي معطى: $a_t=3$ m/s$^2$."
+      },
+      {
+       "en": "Normal acceleration: $a_n=\\frac{v^2}{r}=\\frac{20^2}{80}=5$ m/s$^2$, toward the centre.",
+       "ar": "التسارع العمودي: $a_n=\\frac{v^2}{r}=\\frac{20^2}{80}=5$ m/s$^2$ نحو المركز."
+      },
+      {
+       "en": "Total: $a=\\sqrt{3^2+5^2}=\\sqrt{34}=5.83$ m/s$^2$.",
+       "ar": "الكلي: $a=\\sqrt{3^2+5^2}=\\sqrt{34}=5.83$ m/s$^2$."
+      },
+      {
+       "en": "Angle from the tangent: $\\tan^{-1}\\frac53=59.04^\\circ$, tilted toward the centre.",
+       "ar": "الزاوية عن المماس: $\\tan^{-1}\\frac53=59.04^\\circ$ مائلة نحو المركز."
+      }
+     ],
+     "ans": {
+      "en": "$a_n=5$ m/s$^2$, $a=5.83$ m/s$^2$ at $59.04^\\circ$ from the tangent",
+      "ar": "$a_n=5$ m/s$^2$ و $a=5.83$ m/s$^2$ بزاوية $59.04^\\circ$ عن المماس"
+     }
+    },
+    {
+     "q": {
+      "en": "A car takes a flat curve of radius 100 m. The coefficient of static friction between tyres and road is 0.5. Find the largest speed without skidding, in m/s and km/h.",
+      "ar": "تسير سيارة في منعطف مستوٍ نصف قطره 100 m. معامل الاحتكاك السكوني بين الإطارات والطريق 0.5. أوجد أكبر سرعة دون انزلاق بوحدتي m/s و km/h."
+     },
+     "steps": [
+      {
+       "en": "Vertical: $N=mg$. Horizontal toward the centre: friction supplies the normal force, $F_f=\\frac{mv^2}{\\rho}$.",
+       "ar": "رأسيًا: $N=mg$. وأفقيًا نحو المركز: يوفّر الاحتكاك القوة العمودية $F_f=\\frac{mv^2}{\\rho}$."
+      },
+      {
+       "en": "Largest friction: $F_f=\\mu_sN=\\mu_smg$.",
+       "ar": "أكبر احتكاك: $F_f=\\mu_sN=\\mu_smg$."
+      },
+      {
+       "en": "So $\\mu_smg=\\frac{mv^2}{\\rho}$ and the mass cancels: $v=\\sqrt{\\mu_sg\\rho}=\\sqrt{0.5(9.81)(100)}=\\sqrt{490.5}=22.15$ m/s.",
+       "ar": "إذن $\\mu_smg=\\frac{mv^2}{\\rho}$ وتُحذف الكتلة: $v=\\sqrt{\\mu_sg\\rho}=\\sqrt{0.5(9.81)(100)}=\\sqrt{490.5}=22.15$ m/s."
+      },
+      {
+       "en": "In km/h: $22.15\\times3.6=79.7$ km/h. The mass did not matter.",
+       "ar": "بوحدة km/h: $22.15\\times3.6=79.7$ km/h. الكتلة لم تؤثر."
+      }
+     ],
+     "ans": {
+      "en": "$v=22.15$ m/s $\\approx79.7$ km/h",
+      "ar": "أكبر سرعة: $v=22.15$ m/s $\\approx79.7$ km/h"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Thinking a body moving at constant speed on a circle has zero acceleration.",
+      "ar": "الظن أن الجسم الذي يتحرك بسرعة ثابتة على دائرة تسارعه صفر."
+     },
+     "cause": {
+      "en": "Acceleration is linked in the mind only to speeding up.",
+      "ar": "يرتبط التسارع في الذهن بزيادة السرعة فقط."
+     },
+     "right": {
+      "en": "Velocity is a vector. Changing direction means changing velocity, so $a_n=\\frac{v^2}{r}\\ne0$ even if $a_t=0$.",
+      "ar": "السرعة المتجهة كمية متجهة. وتغيّر الاتجاه تغيّر في السرعة المتجهة، فإن $a_n=\\frac{v^2}{r}\\ne0$ حتى لو كانت $a_t=0$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Drawing a 'centrifugal force' pointing outward on the free-body diagram of the car.",
+      "ar": "رسم «قوة طاردة مركزية» إلى الخارج على المخطط الحر للسيارة."
+     },
+     "cause": {
+      "en": "The passenger feels pushed outward, so the student adds a force.",
+      "ar": "يشعر الراكب بأنه مدفوع إلى الخارج فيضيف الطالب قوة."
+     },
+     "right": {
+      "en": "On the free-body diagram show only real forces. The net force toward the centre equals $\\frac{mv^2}{\\rho}$. The outward feeling is the body's inertia.",
+      "ar": "على المخطط الحر ارسم القوى الحقيقية فقط. والقوة الصافية نحو المركز تساوي $\\frac{mv^2}{\\rho}$. والشعور بالدفع إلى الخارج سببه قصور الجسم الذاتي."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Forgetting to change rpm to rad/s before using $v=\\omega r$.",
+      "ar": "نسيان تحويل rpm إلى rad/s قبل استعمال $v=\\omega r$."
+     },
+     "cause": {
+      "en": "The numbers look usable as they are.",
+      "ar": "تبدو الأرقام صالحة كما هي."
+     },
+     "right": {
+      "en": "Always convert: $\\omega=\\frac{2\\pi N}{60}$. For 600 rpm, $\\omega=62.83$ rad/s.",
+      "ar": "حوّل دائمًا: $\\omega=\\frac{2\\pi N}{60}$. لـ 600 rpm تكون $\\omega=62.83$ rad/s."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Newton's second law, work and energy",
+    "ar": "قانون نيوتن الثاني والشغل والطاقة (Newton's second law, work and energy)"
+   },
+   "idea": [
+    {
+     "en": "Push an empty shopping trolley and a full one with the same push. The empty one speeds up quickly and the full one slowly. The push and the mass together decide the acceleration. Now think of the same trolley rolling down a ramp: it gains speed because gravity does work along the slope, and it loses speed on rough ground because friction takes energy away.",
+     "ar": "ادفع عربة تسوّق فارغة وأخرى ممتلئة بالدفعة نفسها. الفارغة تتسارع بسرعة والممتلئة ببطء. الدفع والكتلة معًا يحددان التسارع. والآن فكّر في العربة نفسها تنزل منحدرًا: تكتسب سرعة لأن الجاذبية تبذل شغلًا على امتداد المنحدر، وتفقد سرعة على الأرض الخشنة لأن الاحتكاك يأخذ منها الطاقة."
+    },
+    {
+     "en": "These are two ways to solve one problem. Newton's second law $\\sum F=ma$ gives the acceleration at each instant, so it is used when you need $a$ or a force. The work-energy method adds up the effect of forces over a distance, so it is best when you need a speed after a displacement and the time does not matter. The trolley picture is accurate for a particle. It is incomplete for a spinning body, which also has rotational energy.",
+     "ar": "هاتان طريقتان لحل المسألة نفسها. قانون نيوتن الثاني $\\sum F=ma$ يعطي التسارع في كل لحظة فيُستعمل عندما تحتاج $a$ أو قوة. وطريقة الشغل والطاقة تجمع أثر القوى على مسافة، فهي الأفضل عندما تريد السرعة بعد إزاحة ولا يهم الزمن. صورة العربة دقيقة للجسيم، وناقصة للجسم الدوّار الذي يملك أيضًا طاقة دورانية."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Newton's second law: $\\sum F=ma$, applied separately along each axis. Method: draw the free-body diagram, choose axes with one along the acceleration, resolve forces, write $\\sum F_x=ma_x$ and $\\sum F_y=ma_y$ (for a block on a slope, one axis along the slope and one perpendicular, where $a_\\perp=0$). Weight $W=mg$. Kinetic friction $F=\\mu_kN$ opposes sliding. Units: N $=$ kg$\\cdot$m/s$^2$.",
+     "ar": "قانون نيوتن الثاني: $\\sum F=ma$ يُطبّق على كل محور على حدة. الطريقة: ارسم المخطط الحر، واختر المحاور بحيث يكون أحدهما على اتجاه التسارع، وحلّل القوى، واكتب $\\sum F_x=ma_x$ و $\\sum F_y=ma_y$ (لكتلة على منحدر: محور على المنحدر وآخر عمودي عليه حيث $a_\\perp=0$). الوزن $W=mg$. والاحتكاك الحركي $F=\\mu_kN$ يعاكس الانزلاق. الوحدات: N $=$ kg$\\cdot$m/s$^2$."
+    },
+    {
+     "en": "Work of a force along a straight path: $U=Fs\\cos\\theta$. Weight: $U=-mg\\,\\Delta h$ when rising, $+mg\\,\\Delta h$ when falling. Spring: $U=-\\frac12k(x_2^2-x_1^2)$. Kinetic energy $T=\\frac12mv^2$. Principle of work and energy: $T_1+\\sum U_{1\\to2}=T_2$. Power $P=Fv$ in watts. If only gravity and springs act, mechanical energy is conserved: $T_1+V_1=T_2+V_2$ with $V_g=mgh$ and $V_e=\\frac12kx^2$. Friction and other non-conservative forces must be added as work $U$. Normal forces do no work because they are perpendicular to the motion.",
+     "ar": "شغل (Work) قوة على مسار مستقيم: $U=Fs\\cos\\theta$. الوزن: $U=-mg\\,\\Delta h$ عند الصعود و $U=+mg\\,\\Delta h$ عند الهبوط. النابض: $U=-\\frac12k(x_2^2-x_1^2)$. الطاقة الحركية $T=\\frac12mv^2$. مبدأ الشغل والطاقة: $T_1+\\sum U_{1\\to2}=T_2$. القدرة $P=Fv$ بالواط. وإذا كانت الجاذبية والنوابض فقط هي المؤثرة فالطاقة الميكانيكية محفوظة: $T_1+V_1=T_2+V_2$ حيث $V_g=mgh$ و $V_e=\\frac12kx^2$. أما الاحتكاك وغيره من القوى غير المحافظة فيُضاف شغلًا $U$. والقوى العمودية لا تبذل شغلًا لأنها عمودية على الحركة."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now choose between force-and-acceleration and work-and-energy, and use each to find an acceleration, a speed or a stopping distance.",
+     "ar": "تستطيع الآن الاختيار بين القوة والتسارع من جهة والشغل والطاقة من جهة أخرى، واستعمال كل منهما لإيجاد تسارع أو سرعة أو مسافة توقف."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 10 kg block slides down a $30^\\circ$ incline with kinetic friction $\\mu_k=0.2$. Find its acceleration. Use $g=9.81$ m/s$^2$.",
+      "ar": "تنزلق كتلة 10 kg على منحدر زاويته $30^\\circ$ باحتكاك حركي $\\mu_k=0.2$. أوجد تسارعها. خذ $g=9.81$ m/s$^2$."
+     },
+     "steps": [
+      {
+       "en": "Perpendicular to the slope there is no acceleration: $N=mg\\cos30^\\circ=98.1(0.8660)=84.96$ N.",
+       "ar": "عموديًا على المنحدر لا يوجد تسارع: $N=mg\\cos30^\\circ=98.1(0.8660)=84.96$ N."
+      },
+      {
+       "en": "Friction: $F=\\mu_kN=0.2(84.96)=16.99$ N, acting up the slope.",
+       "ar": "الاحتكاك: $F=\\mu_kN=0.2(84.96)=16.99$ N لأعلى المنحدر."
+      },
+      {
+       "en": "Down the slope: $mg\\sin30^\\circ-F=ma$, so $49.05-16.99=10a$.",
+       "ar": "على امتداد المنحدر لأسفل: $mg\\sin30^\\circ-F=ma$ فإن $49.05-16.99=10a$."
+      },
+      {
+       "en": "$a=\\frac{32.06}{10}=3.206$ m/s$^2$ down the slope. Check with the formula $g(\\sin30^\\circ-\\mu_k\\cos30^\\circ)=9.81(0.5-0.1732)=3.206$.",
+       "ar": "$a=\\frac{32.06}{10}=3.206$ m/s$^2$ لأسفل المنحدر. تحقق بالصيغة $g(\\sin30^\\circ-\\mu_k\\cos30^\\circ)=9.81(0.5-0.1732)=3.206$."
+      }
+     ],
+     "ans": {
+      "en": "$a=3.21$ m/s$^2$ down the slope",
+      "ar": "$a=3.21$ m/s$^2$ لأسفل المنحدر"
+     }
+    },
+    {
+     "q": {
+      "en": "A 5 kg block is released from rest at a height of 2 m on a smooth curved ramp. At the bottom it slides onto a rough horizontal floor with $\\mu_k=0.3$. Find its speed at the bottom and how far it slides before stopping.",
+      "ar": "تُترك كتلة 5 kg من السكون على ارتفاع 2 m فوق منحدر منحنٍ أملس. وفي الأسفل تنزلق على أرض أفقية خشنة $\\mu_k=0.3$. أوجد سرعتها في الأسفل والمسافة التي تنزلقها قبل أن تتوقف."
+     },
+     "steps": [
+      {
+       "en": "Ramp (smooth): the normal force does no work, so only gravity does: $mgh=\\frac12mv^2$ and $v=\\sqrt{2gh}=\\sqrt{2(9.81)(2)}=6.264$ m/s.",
+       "ar": "المنحدر (أملس): القوة العمودية لا تبذل شغلًا فتبقى الجاذبية: $mgh=\\frac12mv^2$ ومنه $v=\\sqrt{2gh}=\\sqrt{2(9.81)(2)}=6.264$ m/s."
+      },
+      {
+       "en": "Floor: kinetic energy at the start $T_1=\\frac12(5)(6.264)^2=98.1$ J, and at the end $T_2=0$.",
+       "ar": "الأرض: الطاقة الحركية في البداية $T_1=\\frac12(5)(6.264)^2=98.1$ J وفي النهاية $T_2=0$."
+      },
+      {
+       "en": "Friction force $F=\\mu_kmg=0.3(5)(9.81)=14.715$ N and its work is $-14.715\\,d$.",
+       "ar": "قوة الاحتكاك $F=\\mu_kmg=0.3(5)(9.81)=14.715$ N وشغلها $-14.715\\,d$."
+      },
+      {
+       "en": "$98.1-14.715\\,d=0$, so $d=6.667$ m. The mass cancels: $d=\\frac{h}{\\mu_k}=\\frac{2}{0.3}=6.667$ m.",
+       "ar": "$98.1-14.715\\,d=0$ فإن $d=6.667$ m. تُحذف الكتلة: $d=\\frac{h}{\\mu_k}=\\frac{2}{0.3}=6.667$ m."
+      }
+     ],
+     "ans": {
+      "en": "$v=6.26$ m/s; slides $6.67$ m",
+      "ar": "$v=6.26$ m/s؛ تنزلق $6.67$ m"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Writing $ma$ on the force side of the free-body diagram as if it were another force.",
+      "ar": "كتابة $ma$ في طرف القوى على المخطط الحر كأنها قوة أخرى."
+     },
+     "cause": {
+      "en": "The student confuses the statics habit of balancing everything with the dynamics rule.",
+      "ar": "يخلط الطالب بين عادة الاستاتيكا في موازنة كل شيء وقاعدة الديناميكا."
+     },
+     "right": {
+      "en": "$ma$ is the result, not a force. Write $\\sum F=ma$ with the real forces on one side and $ma$ on the other.",
+      "ar": "$ma$ نتيجة وليست قوة. اكتب $\\sum F=ma$ بالقوى الحقيقية في طرف و $ma$ في الطرف الآخر."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using $N=mg$ on an incline, which makes the friction too large.",
+      "ar": "استعمال $N=mg$ على منحدر فيصير الاحتكاك أكبر من اللازم."
+     },
+     "cause": {
+      "en": "The flat-floor result is repeated automatically.",
+      "ar": "تُكرَّر نتيجة الأرض المستوية تلقائيًا."
+     },
+     "right": {
+      "en": "On a slope, $N=mg\\cos\\theta$ when nothing else pushes perpendicular to the surface. Always get $N$ from the perpendicular equation.",
+      "ar": "على المنحدر $N=mg\\cos\\theta$ إذا لم يدفع شيء آخر عموديًا على السطح. أوجد $N$ دائمًا من المعادلة العمودية."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the work-energy method when the problem asks for time, or counting the work of the normal force.",
+      "ar": "استعمال طريقة الشغل والطاقة عندما تطلب المسألة الزمن، أو احتساب شغل القوة العمودية."
+     },
+     "cause": {
+      "en": "The method is applied without asking what is unknown.",
+      "ar": "تُطبَّق الطريقة دون السؤال عن المجهول."
+     },
+     "right": {
+      "en": "Energy relates speed and displacement. For time or acceleration use $\\sum F=ma$ and the kinematics equations. The normal force does zero work.",
+      "ar": "الطاقة تربط السرعة بالإزاحة. وللزمن أو التسارع استعمل $\\sum F=ma$ ومعادلات الكينماتيكا. والقوة العمودية شغلها صفر."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Impulse, momentum and impact",
+    "ar": "الدفع وكمية الحركة والتصادم (Impulse, momentum, impact)"
+   },
+   "idea": [
+    {
+     "en": "A football flying fast is hard to stop. A heavy truck rolling slowly is also hard to stop. What makes either one hard to stop is how much mass moves and how fast, taken together. And how hard you must push depends on how long you push: a goalkeeper pulls the hands back to make the stop last longer, so the force is smaller.",
+     "ar": "كرة قدم سريعة يصعب إيقافها. وشاحنة ثقيلة بطيئة يصعب إيقافها أيضًا. ما يجعل الإيقاف صعبًا هو مقدار الكتلة المتحركة وسرعتها معًا. وشدة الدفع اللازمة تعتمد على مدة الدفع: حارس المرمى يسحب يديه للخلف ليطيل زمن الإيقاف فتقلّ القوة."
+    },
+    {
+     "en": "The product $mv$ is the linear momentum, and force times time is the impulse. Two bodies that hit each other swap momentum, but the total stays the same if no outside force acts. The goalkeeper picture is accurate for impulse. For impact it is incomplete: a collision also turns some energy into heat and sound, so the kinetic energy after is usually less.",
+     "ar": "حاصل الضرب $mv$ هو كمية الحركة الخطية (Linear momentum) وحاصل ضرب القوة في الزمن هو الدفع (Impulse). وعندما يصطدم جسمان يتبادلان كمية الحركة لكن المجموع يبقى ثابتًا إذا لم تؤثر قوة خارجية. صورة الحارس دقيقة للدفع، وناقصة للتصادم: فالتصادم يحوّل جزءًا من الطاقة إلى حرارة وصوت فتكون الطاقة الحركية بعده أقل غالبًا."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Linear impulse and momentum: $mv_1+\\int_{t_1}^{t_2}F\\,dt=mv_2$. For a constant force, impulse $=F\\Delta t$ in N$\\cdot$s, which equals kg$\\cdot$m/s. Use signs: a velocity in the opposite direction is negative. This principle is best when force acts for a time and you want a speed or an average force, without knowing the distance.",
+     "ar": "الدفع وكمية الحركة الخطية: $mv_1+\\int_{t_1}^{t_2}F\\,dt=mv_2$. ولقوة ثابتة الدفع $=F\\Delta t$ بوحدة N$\\cdot$s وهي تساوي kg$\\cdot$m/s. استعمل الإشارات: السرعة في الاتجاه المعاكس سالبة. وهذا المبدأ هو الأفضل عندما تؤثر قوة لمدة زمنية وتريد سرعة أو قوة متوسطة دون معرفة المسافة."
+    },
+    {
+     "en": "Conservation of momentum: if no external impulse acts on a system, $m_1u_1+m_2u_2=m_1v_1+m_2v_2$. Direct central impact is described by the coefficient of restitution $e=\\frac{v_2-v_1}{u_1-u_2}$ (speed of separation over speed of approach), with $0\\le e\\le1$. $e=1$ is perfectly elastic and kinetic energy is conserved; $e=0$ is perfectly plastic and the bodies stick, $v_1=v_2=\\frac{m_1u_1+m_2u_2}{m_1+m_2}$. Solve with the two equations: momentum and restitution. A ball hitting a fixed wall at speed $u$ and leaving at $v$ has $e=\\frac vu$.",
+     "ar": "حفظ كمية الحركة (Conservation of momentum): إذا لم يؤثر دفع خارجي على المنظومة فإن $m_1u_1+m_2u_2=m_1v_1+m_2v_2$. ويوصف التصادم المركزي المباشر بمعامل الارتداد (Coefficient of restitution) $e=\\frac{v_2-v_1}{u_1-u_2}$ (سرعة الابتعاد على سرعة الاقتراب) حيث $0\\le e\\le1$. فـ $e=1$ تصادم مرن تمامًا وتُحفظ الطاقة الحركية، و $e=0$ تصادم غير مرن تمامًا والجسمان يلتصقان $v_1=v_2=\\frac{m_1u_1+m_2u_2}{m_1+m_2}$. نحل بالمعادلتين: كمية الحركة والارتداد. وكرة تصطدم بجدار ثابت بسرعة $u$ وتغادره بسرعة $v$ لها $e=\\frac vu$."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now find average impact forces, final speeds after collisions, and the energy lost in them.",
+     "ar": "تستطيع الآن إيجاد قوى التصادم المتوسطة والسرعات النهائية بعد التصادم والطاقة المفقودة فيه."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A 4 kg block moving at 6 m/s hits a 2 kg block moving in the same direction at 1 m/s. The coefficient of restitution is $e=0.5$. Find both velocities after impact and the kinetic energy lost.",
+      "ar": "كتلة 4 kg تتحرك بسرعة 6 m/s تصطدم بكتلة 2 kg تتحرك في الاتجاه نفسه بسرعة 1 m/s. معامل الارتداد $e=0.5$. أوجد السرعتين بعد التصادم والطاقة الحركية المفقودة."
+     },
+     "steps": [
+      {
+       "en": "Momentum: $4(6)+2(1)=4v_1+2v_2$, so $26=4v_1+2v_2$.",
+       "ar": "كمية الحركة: $4(6)+2(1)=4v_1+2v_2$ فإن $26=4v_1+2v_2$."
+      },
+      {
+       "en": "Restitution: $v_2-v_1=e(u_1-u_2)=0.5(6-1)=2.5$, so $v_2=v_1+2.5$.",
+       "ar": "الارتداد: $v_2-v_1=e(u_1-u_2)=0.5(6-1)=2.5$ فإن $v_2=v_1+2.5$."
+      },
+      {
+       "en": "Substitute: $26=4v_1+2v_1+5$, so $6v_1=21$ and $v_1=3.5$ m/s, $v_2=6.0$ m/s.",
+       "ar": "نعوّض: $26=4v_1+2v_1+5$ فإن $6v_1=21$ و $v_1=3.5$ m/s و $v_2=6.0$ m/s."
+      },
+      {
+       "en": "Energy before: $\\frac12(4)(36)+\\frac12(2)(1)=73$ J. After: $\\frac12(4)(3.5^2)+\\frac12(2)(6^2)=24.5+36=60.5$ J. Lost: $12.5$ J.",
+       "ar": "الطاقة قبل: $\\frac12(4)(36)+\\frac12(2)(1)=73$ J. بعد: $\\frac12(4)(3.5^2)+\\frac12(2)(6^2)=24.5+36=60.5$ J. المفقود: $12.5$ J."
+      }
+     ],
+     "ans": {
+      "en": "$v_1=3.5$ m/s, $v_2=6.0$ m/s, energy lost $12.5$ J",
+      "ar": "$v_1=3.5$ m/s و $v_2=6.0$ m/s والطاقة المفقودة $12.5$ J"
+     }
+    },
+    {
+     "q": {
+      "en": "A 0.4 kg ball hits a wall at 20 m/s and bounces back at 15 m/s. The contact lasts 0.01 s. Find the impulse, the average force and the coefficient of restitution.",
+      "ar": "تصطدم كرة كتلتها 0.4 kg بجدار بسرعة 20 m/s وترتد بسرعة 15 m/s. يستمر التماس 0.01 s. أوجد الدفع والقوة المتوسطة ومعامل الارتداد."
+     },
+     "steps": [
+      {
+       "en": "Take the direction away from the wall as positive: $v_1=-20$ m/s and $v_2=+15$ m/s.",
+       "ar": "نعدّ الاتجاه المبتعد عن الجدار موجبًا: $v_1=-20$ m/s و $v_2=+15$ m/s."
+      },
+      {
+       "en": "Impulse $=mv_2-mv_1=0.4(15)-0.4(-20)=6+8=14$ N$\\cdot$s.",
+       "ar": "الدفع $=mv_2-mv_1=0.4(15)-0.4(-20)=6+8=14$ N$\\cdot$s."
+      },
+      {
+       "en": "Average force $=\\frac{14}{0.01}=1400$ N, away from the wall.",
+       "ar": "القوة المتوسطة $=\\frac{14}{0.01}=1400$ N مبتعدة عن الجدار."
+      },
+      {
+       "en": "$e=\\frac{15}{20}=0.75$.",
+       "ar": "معامل الارتداد: $e=\\frac{15}{20}=0.75$."
+      }
+     ],
+     "ans": {
+      "en": "Impulse $14$ N$\\cdot$s, $F_{avg}=1400$ N, $e=0.75$",
+      "ar": "الدفع $14$ N$\\cdot$s والقوة المتوسطة $1400$ N و $e=0.75$"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Forgetting the sign: using $0.4(15-20)$ for a ball that reverses.",
+      "ar": "نسيان الإشارة: استعمال $0.4(15-20)$ لكرة تعكس اتجاهها."
+     },
+     "cause": {
+      "en": "Both speeds are written as positive numbers.",
+      "ar": "تُكتب السرعتان كلتاهما بأرقام موجبة."
+     },
+     "right": {
+      "en": "Choose a positive direction first. A reversal means one velocity is negative, and the change is the sum of the sizes.",
+      "ar": "اختر اتجاهًا موجبًا أولًا. الانعكاس يعني أن إحدى السرعتين سالبة، فيكون التغير مجموع المقدارين."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using conservation of kinetic energy in every collision.",
+      "ar": "استعمال حفظ الطاقة الحركية في كل تصادم."
+     },
+     "cause": {
+      "en": "Elastic collisions are taught first and remembered as 'the' collision.",
+      "ar": "تُدرَّس التصادمات المرنة أولًا فتُحفظ على أنها «التصادم»."
+     },
+     "right": {
+      "en": "Momentum is conserved in every collision (if no outside impulse). Kinetic energy is conserved only when $e=1$.",
+      "ar": "كمية الحركة محفوظة في كل تصادم (إن لم يؤثر دفع خارجي). والطاقة الحركية لا تُحفظ إلا عندما $e=1$."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Writing $e=\\frac{v_1-v_2}{u_1-u_2}$ with the wrong order, getting a negative $e$.",
+      "ar": "كتابة $e=\\frac{v_1-v_2}{u_1-u_2}$ بترتيب خاطئ فيخرج $e$ سالبًا."
+     },
+     "cause": {
+      "en": "The order of the subtraction is not remembered.",
+      "ar": "لا يُحفظ ترتيب الطرح."
+     },
+     "right": {
+      "en": "Separation over approach: $e=\\frac{v_2-v_1}{u_1-u_2}$, where body 1 is the one behind. If $e$ comes out negative, the order is wrong.",
+      "ar": "الابتعاد على الاقتراب: $e=\\frac{v_2-v_1}{u_1-u_2}$ حيث الجسم 1 هو الخلفي. وإذا خرج $e$ سالبًا فالترتيب خاطئ."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Rotation and plane motion of a rigid body",
+    "ar": "دوران الجسم الصلب وحركته المستوية (Rotation and plane motion of a rigid body)"
+   },
+   "idea": [
+    {
+     "en": "Look at a bicycle wheel. The point at the hub moves straight with the bike, while the valve on the rim goes round and round and also forward. The top of the tyre moves faster than the bike and the point touching the road is, for a moment, at rest. A rigid body can move in three ways: slide without turning, turn about a fixed axis, or do both together.",
+     "ar": "انظر إلى عجلة دراجة. نقطة المحور تتحرك في خط مستقيم مع الدراجة، أما صمام الهواء على الحافة فيدور ويتقدم معًا. أعلى الإطار أسرع من الدراجة، والنقطة الملامسة للطريق ساكنة لحظيًا. وللجسم الصلب (Rigid body) ثلاث حركات ممكنة: انزلاق دون دوران، أو دوران حول محور ثابت، أو الاثنان معًا."
+    },
+    {
+     "en": "Rotation is described like straight-line motion with angles: angle, angular velocity and angular acceleration. A point at distance $r$ from the axis moves in a circle, so the circular motion formulas of the previous topic apply to it. The wheel picture is accurate for a wheel that rolls without slipping. If the wheel slips, the point touching the road is no longer at rest and the simple rolling relations do not hold.",
+     "ar": "يُوصف الدوران كما تُوصف الحركة المستقيمة لكن بالزوايا: الزاوية والسرعة الزاوية والتسارع الزاوي. والنقطة التي تبعد $r$ عن المحور تتحرك في دائرة فتنطبق عليها صيغ الحركة الدائرية من الموضوع السابق. صورة العجلة دقيقة لعجلة تتدحرج دون انزلاق. فإذا انزلقت العجلة لم تعد النقطة الملامسة للطريق ساكنة ولا تصح علاقات التدحرج البسيطة."
+    }
+   ],
+   "rule": [
+    {
+     "en": "Fixed-axis rotation: $\\omega=\\frac{d\\theta}{dt}$, $\\alpha=\\frac{d\\omega}{dt}$. For constant $\\alpha$: $\\omega=\\omega_0+\\alpha t$, $\\theta=\\omega_0t+\\frac12\\alpha t^2$, $\\omega^2=\\omega_0^2+2\\alpha\\theta$. Point at distance $r$: $v=\\omega r$, $a_t=\\alpha r$, $a_n=\\omega^2r$. Conversions: $1$ rev $=2\\pi$ rad and $\\omega=\\frac{2\\pi N}{60}$ with $N$ in rpm. Rolling without slipping: $v_{centre}=\\omega r$ and the contact point has zero velocity. The contact point is the instantaneous centre of zero velocity, so every point has speed $\\omega\\times$ its distance from the contact point; the top of the wheel moves at $2v_{centre}$.",
+     "ar": "الدوران حول محور ثابت: $\\omega=\\frac{d\\theta}{dt}$ و $\\alpha=\\frac{d\\omega}{dt}$. وعند $\\alpha$ ثابت: $\\omega=\\omega_0+\\alpha t$ و $\\theta=\\omega_0t+\\frac12\\alpha t^2$ و $\\omega^2=\\omega_0^2+2\\alpha\\theta$. ولنقطة تبعد $r$: $v=\\omega r$ و $a_t=\\alpha r$ و $a_n=\\omega^2r$. التحويلات: $1$ لفة $=2\\pi$ rad و $\\omega=\\frac{2\\pi N}{60}$ حيث $N$ بوحدة rpm. والتدحرج دون انزلاق: $v_{centre}=\\omega r$ ونقطة التماس سرعتها صفر. ونقطة التماس هي المركز اللحظي للسرعة الصفرية (Instantaneous centre) فسرعة أي نقطة $=\\omega\\times$ بعدها عن نقطة التماس، وأعلى العجلة يتحرك بسرعة $2v_{centre}$."
+    },
+    {
+     "en": "Kinetics of rotation: $\\sum M_O=I_O\\alpha$ for rotation about a fixed axis $O$, and for general plane motion $\\sum F=ma_G$, $\\sum M_G=I_G\\alpha$. The moment of inertia (mass) $I=\\int r^2dm$: thin ring $mr^2$, solid disc or cylinder $\\frac12mr^2$, solid sphere $\\frac25mr^2$, slender rod about its centre $\\frac1{12}ml^2$ and about its end $\\frac13ml^2$. Parallel axis: $I=I_G+md^2$. Rotational kinetic energy $T=\\frac12I\\omega^2$, and for plane motion $T=\\frac12mv_G^2+\\frac12I_G\\omega^2$. Do not confuse this mass moment of inertia (kg$\\cdot$m$^2$) with the area moment of inertia (m$^4$) used for beams.",
+     "ar": "كينتكس الدوران: $\\sum M_O=I_O\\alpha$ للدوران حول محور ثابت $O$، وللحركة المستوية العامة $\\sum F=ma_G$ و $\\sum M_G=I_G\\alpha$. وعزم القصور الكتلي (Mass moment of inertia) $I=\\int r^2dm$: الحلقة الرقيقة $mr^2$ والقرص أو الأسطوانة الصلبة $\\frac12mr^2$ والكرة الصلبة $\\frac25mr^2$ والقضيب الرفيع حول مركزه $\\frac1{12}ml^2$ وحول طرفه $\\frac13ml^2$. المحور الموازي: $I=I_G+md^2$. الطاقة الحركية الدورانية $T=\\frac12I\\omega^2$ وللحركة المستوية $T=\\frac12mv_G^2+\\frac12I_G\\omega^2$. ولا تخلط عزم القصور الكتلي (kg$\\cdot$m$^2$) بعزم قصور المساحة (m$^4$) المستعمل في العوارض."
+    }
+   ],
+   "why": [
+    {
+     "en": "You can now describe how fast every point of a spinning or rolling body moves and find the angular acceleration produced by a torque.",
+     "ar": "تستطيع الآن وصف سرعة كل نقطة في جسم يدور أو يتدحرج، وإيجاد التسارع الزاوي الناتج عن عزم."
+    }
+   ],
+   "examples": [
+    {
+     "q": {
+      "en": "A flywheel turning at 600 rpm is brought to rest uniformly in 10 s. Find the angular deceleration and the number of revolutions it makes while stopping.",
+      "ar": "دولاب يدور بسرعة 600 rpm يُوقَف بانتظام خلال 10 s. أوجد التباطؤ الزاوي وعدد اللفات التي يدورها أثناء التوقف."
+     },
+     "steps": [
+      {
+       "en": "Initial: $\\omega_0=\\frac{2\\pi(600)}{60}=62.83$ rad/s. Final: $\\omega=0$.",
+       "ar": "الابتدائية: $\\omega_0=\\frac{2\\pi(600)}{60}=62.83$ rad/s. النهائية: $\\omega=0$."
+      },
+      {
+       "en": "$\\alpha=\\frac{\\omega-\\omega_0}{t}=\\frac{0-62.83}{10}=-6.283$ rad/s$^2$.",
+       "ar": "التسارع الزاوي: $\\alpha=\\frac{\\omega-\\omega_0}{t}=\\frac{0-62.83}{10}=-6.283$ rad/s$^2$."
+      },
+      {
+       "en": "Angle: $\\theta=\\omega_0t+\\frac12\\alpha t^2=62.83(10)-\\frac12(6.283)(100)=628.3-314.2=314.2$ rad.",
+       "ar": "الزاوية: $\\theta=\\omega_0t+\\frac12\\alpha t^2=62.83(10)-\\frac12(6.283)(100)=628.3-314.2=314.2$ rad."
+      },
+      {
+       "en": "Revolutions: $\\frac{314.2}{2\\pi}=50$. Check with the average speed 300 rpm for $\\frac{10}{60}$ min: $300\\times\\frac16=50$.",
+       "ar": "عدد اللفات: $\\frac{314.2}{2\\pi}=50$. تحقق بالسرعة المتوسطة 300 rpm لمدة $\\frac{10}{60}$ دقيقة: $300\\times\\frac16=50$."
+      }
+     ],
+     "ans": {
+      "en": "$\\alpha=-6.283$ rad/s$^2$; 50 revolutions",
+      "ar": "$\\alpha=-6.283$ rad/s$^2$؛ 50 لفة"
+     }
+    },
+    {
+     "q": {
+      "en": "A wheel of radius 0.3 m rolls without slipping on a road so that its centre moves at 6 m/s. Find its angular velocity, the speed of the top point and the speed of the point on the rim level with the centre.",
+      "ar": "عجلة نصف قطرها 0.3 m تتدحرج دون انزلاق على طريق بحيث يتحرك مركزها بسرعة 6 m/s. أوجد سرعتها الزاوية وسرعة أعلى نقطة وسرعة نقطة الحافة التي في مستوى المركز."
+     },
+     "steps": [
+      {
+       "en": "Rolling without slipping: $v_C=\\omega r$, so $\\omega=\\frac{6}{0.3}=20$ rad/s.",
+       "ar": "التدحرج دون انزلاق: $v_C=\\omega r$ فإن $\\omega=\\frac{6}{0.3}=20$ rad/s."
+      },
+      {
+       "en": "The contact point is the instantaneous centre. The top point is $2r=0.6$ m from it, so $v_{top}=20\\times0.6=12$ m/s, which is $2v_C$.",
+       "ar": "نقطة التماس هي المركز اللحظي. والنقطة العليا تبعد عنها $2r=0.6$ m فإن $v_{top}=20\\times0.6=12$ m/s وهي $2v_C$."
+      },
+      {
+       "en": "The side point is $\\sqrt{r^2+r^2}=0.4243$ m from the contact point, so its speed is $20\\times0.4243=8.485$ m/s.",
+       "ar": "النقطة الجانبية تبعد $\\sqrt{r^2+r^2}=0.4243$ m عن نقطة التماس فسرعتها $20\\times0.4243=8.485$ m/s."
+      },
+      {
+       "en": "Check by adding vectors: forward $6$ m/s from translation and $6$ m/s upward from rotation give $\\sqrt{6^2+6^2}=8.485$ m/s.",
+       "ar": "تحقق بجمع المتجهات: $6$ m/s للأمام من الانتقال و $6$ m/s لأعلى من الدوران يعطيان $\\sqrt{6^2+6^2}=8.485$ m/s."
+      }
+     ],
+     "ans": {
+      "en": "$\\omega=20$ rad/s, $v_{top}=12$ m/s, side point $8.49$ m/s",
+      "ar": "$\\omega=20$ rad/s و $v_{top}=12$ m/s ونقطة الجانب $8.49$ m/s"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": {
+      "en": "Saying the point touching the ground of a rolling wheel moves at the speed of the car.",
+      "ar": "القول إن النقطة الملامسة للأرض في عجلة متدحرجة تتحرك بسرعة السيارة."
+     },
+     "cause": {
+      "en": "The student thinks every part of the wheel moves forward.",
+      "ar": "يظن الطالب أن كل أجزاء العجلة تتحرك للأمام."
+     },
+     "right": {
+      "en": "For rolling without slipping the contact point has zero velocity at that instant, because the forward speed $v_C$ and the backward speed $\\omega r$ cancel.",
+      "ar": "في التدحرج دون انزلاق تكون سرعة نقطة التماس صفرًا في تلك اللحظة، لأن السرعة الأمامية $v_C$ والخلفية $\\omega r$ تتلاشيان."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Using the area moment of inertia (bh$^3$/12) in $M=I\\alpha$.",
+      "ar": "استعمال عزم قصور المساحة (bh$^3$/12) في $M=I\\alpha$."
+     },
+     "cause": {
+      "en": "Both are called 'moment of inertia'.",
+      "ar": "كلاهما يسمى «عزم القصور»."
+     },
+     "right": {
+      "en": "$M=I\\alpha$ uses the mass moment of inertia $I=\\int r^2dm$ in kg$\\cdot$m$^2$, for example $\\frac12mr^2$ for a disc.",
+      "ar": "المعادلة $M=I\\alpha$ تستعمل عزم القصور الكتلي $I=\\int r^2dm$ بوحدة kg$\\cdot$m$^2$ مثل $\\frac12mr^2$ للقرص."
+     }
+    },
+    {
+     "wrong": {
+      "en": "Entering 600 rpm directly into $\\omega_0$ in the formulas.",
+      "ar": "إدخال 600 rpm مباشرة على أنها $\\omega_0$ في الصيغ."
+     },
+     "cause": {
+      "en": "The units are not checked.",
+      "ar": "لا تُفحص الوحدات."
+     },
+     "right": {
+      "en": "Convert to rad/s first: $\\omega=\\frac{2\\pi N}{60}$. All the angular formulas assume radians.",
+      "ar": "حوّل إلى rad/s أولًا: $\\omega=\\frac{2\\pi N}{60}$. فكل الصيغ الزاوية تفترض الراديان."
+     }
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "level": 1,
+   "topic": 0,
+   "q": {
+    "en": "A force of 120 N acts at $60^\\circ$ above the $+x$ axis. Find its $x$ and $y$ components.",
+    "ar": "تؤثر قوة 120 N بزاوية $60^\\circ$ فوق محور $+x$. أوجد مركّبتيها الأفقية والرأسية."
+   },
+   "ans": {
+    "en": "$F_x=60$ N, $F_y=103.92$ N",
+    "ar": "$F_x=60$ N و $F_y=103.92$ N"
+   },
+   "sol": [
+    {
+     "en": "$F_x=F\\cos\\theta=120\\cos60^\\circ=120(0.5)=60$ N.",
+     "ar": "المركّبة الأفقية: $F_x=F\\cos\\theta=120\\cos60^\\circ=120(0.5)=60$ N."
+    },
+    {
+     "en": "$F_y=F\\sin\\theta=120\\sin60^\\circ=120(0.8660)=103.92$ N.",
+     "ar": "المركّبة الرأسية: $F_y=F\\sin\\theta=120\\sin60^\\circ=120(0.8660)=103.92$ N."
+    },
+    {
+     "en": "Check: $\\sqrt{60^2+103.92^2}=120$ N.",
+     "ar": "تحقق: $\\sqrt{60^2+103.92^2}=120$ N."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 1,
+   "q": {
+    "en": "A 80 N force is applied perpendicular to a spanner at 0.75 m from the bolt. Find the moment about the bolt.",
+    "ar": "تُطبَّق قوة 80 N عموديًا على مفتاح ربط على بعد 0.75 m من البرغي. أوجد العزم حول البرغي."
+   },
+   "ans": {
+    "en": "$M=60$ N$\\cdot$m",
+    "ar": "العزم = $M=60$ N$\\cdot$m"
+   },
+   "sol": [
+    {
+     "en": "The force is perpendicular, so the arm is the full distance $d=0.75$ m.",
+     "ar": "القوة عمودية فالذراع هو المسافة كاملة $d=0.75$ m."
+    },
+    {
+     "en": "$M=Fd=80\\times0.75=60$ N$\\cdot$m.",
+     "ar": "نطبّق قانون العزم: $M=Fd=80\\times0.75=60$ N$\\cdot$m."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 5,
+   "q": {
+    "en": "A 40 kg crate rests on a horizontal floor with $\\mu_s=0.3$. What horizontal force just makes it start to slide? Take $g=9.81$ m/s$^2$.",
+    "ar": "صندوق كتلته 40 kg على أرض أفقية $\\mu_s=0.3$. ما القوة الأفقية التي تجعله يبدأ بالانزلاق بالكاد؟ خذ $g=9.81$ m/s$^2$."
+   },
+   "ans": {
+    "en": "$P=117.7$ N",
+    "ar": "القوة اللازمة: $P=117.7$ N"
+   },
+   "sol": [
+    {
+     "en": "$N=mg=40(9.81)=392.4$ N (horizontal floor, horizontal push).",
+     "ar": "$N=mg=40(9.81)=392.4$ N (أرض أفقية ودفع أفقي)."
+    },
+    {
+     "en": "At impending slip, $P=\\mu_sN=0.3(392.4)=117.72$ N.",
+     "ar": "عند الانزلاق الوشيك $P=\\mu_sN=0.3(392.4)=117.72$ N."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 6,
+   "q": {
+    "en": "A rectangle is 0.2 m wide and 0.3 m tall. Find its moment of inertia about the horizontal centroidal axis and about its base.",
+    "ar": "مستطيل عرضه 0.2 m وارتفاعه 0.3 m. أوجد عزم قصوره حول المحور المركزي الأفقي وحول قاعدته."
+   },
+   "ans": {
+    "en": "$\\bar I=4.5\\times10^{-4}$ m$^4$; $I_{base}=1.8\\times10^{-3}$ m$^4$",
+    "ar": "$\\bar I=4.5\\times10^{-4}$ m$^4$؛ $I_{base}=1.8\\times10^{-3}$ m$^4$"
+   },
+   "sol": [
+    {
+     "en": "$\\bar I=\\frac{bh^3}{12}=\\frac{0.2(0.3)^3}{12}=\\frac{0.0054}{12}=4.5\\times10^{-4}$ m$^4$.",
+     "ar": "حول المحور المركزي: $\\bar I=\\frac{bh^3}{12}=\\frac{0.2(0.3)^3}{12}=\\frac{0.0054}{12}=4.5\\times10^{-4}$ m$^4$."
+    },
+    {
+     "en": "$I_{base}=\\frac{bh^3}{3}=\\frac{0.0054}{3}=1.8\\times10^{-3}$ m$^4$.",
+     "ar": "حول القاعدة: $I_{base}=\\frac{bh^3}{3}=\\frac{0.0054}{3}=1.8\\times10^{-3}$ m$^4$."
+    },
+    {
+     "en": "Check with the parallel axis: $4.5\\times10^{-4}+0.06(0.15)^2=1.8\\times10^{-3}$.",
+     "ar": "تحقق بنظرية المحاور المتوازية: $4.5\\times10^{-4}+0.06(0.15)^2=1.8\\times10^{-3}$."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 7,
+   "q": {
+    "en": "A car accelerates uniformly from rest to 24 m/s in 8 s. Find the acceleration and the distance covered.",
+    "ar": "تتسارع سيارة بانتظام من السكون إلى 24 m/s خلال 8 s. أوجد التسارع والمسافة المقطوعة."
+   },
+   "ans": {
+    "en": "$a=3$ m/s$^2$, $s=96$ m",
+    "ar": "$a=3$ m/s$^2$ و $s=96$ m"
+   },
+   "sol": [
+    {
+     "en": "$a=\\frac{v-u}{t}=\\frac{24-0}{8}=3$ m/s$^2$.",
+     "ar": "من تعريف التسارع: $a=\\frac{v-u}{t}=\\frac{24-0}{8}=3$ m/s$^2$."
+    },
+    {
+     "en": "$s=ut+\\frac12at^2=0+\\frac12(3)(64)=96$ m.",
+     "ar": "المسافة المقطوعة: $s=ut+\\frac12at^2=0+\\frac12(3)(64)=96$ m."
+    },
+    {
+     "en": "Check: $s=\\frac{(u+v)}{2}t=12\\times8=96$ m.",
+     "ar": "تحقق: $s=\\frac{(u+v)}{2}t=12\\times8=96$ m."
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "topic": 9,
+   "q": {
+    "en": "A 2 kg block on a smooth horizontal floor is pushed from rest by a constant 5 N force for 4 m. Use work and energy to find its final speed.",
+    "ar": "كتلة 2 kg على أرض أفقية ملساء تُدفع من السكون بقوة ثابتة 5 N مسافة 4 m. استعمل الشغل والطاقة لإيجاد سرعتها النهائية."
+   },
+   "ans": {
+    "en": "$v=4.47$ m/s",
+    "ar": "السرعة النهائية: $v=4.47$ m/s"
+   },
+   "sol": [
+    {
+     "en": "Work done: $U=Fs=5\\times4=20$ J.",
+     "ar": "الشغل المبذول: $U=Fs=5\\times4=20$ J."
+    },
+    {
+     "en": "$T_1+U=T_2$: $0+20=\\frac12(2)v^2$, so $v^2=20$.",
+     "ar": "$T_1+U=T_2$: $0+20=\\frac12(2)v^2$ فإن $v^2=20$."
+    },
+    {
+     "en": "$v=\\sqrt{20}=4.47$ m/s.",
+     "ar": "نأخذ الجذر: $v=\\sqrt{20}=4.47$ m/s."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 2,
+   "q": {
+    "en": "A uniform beam $AB$, 4 m long and weighing 200 N, is hinged to a wall at $A$ and held horizontal by a cable at $B$ that goes up to the wall at $30^\\circ$ above the horizontal. Find the cable tension and the hinge reactions.",
+    "ar": "عارضة منتظمة $AB$ طولها 4 m ووزنها 200 N مثبتة بمفصل في الجدار عند $A$ وتُمسك أفقية بكابل عند $B$ يصعد نحو الجدار بزاوية $30^\\circ$ فوق الأفقي. أوجد الشد في الكابل وردود أفعال المفصل."
+   },
+   "ans": {
+    "en": "$T=200$ N, $A_x=173.2$ N (away from the wall), $A_y=100$ N upward",
+    "ar": "$T=200$ N و $A_x=173.2$ N (بعيدًا عن الجدار) و $A_y=100$ N لأعلى"
+   },
+   "sol": [
+    {
+     "en": "Moments about $A$: $T\\sin30^\\circ(4)-200(2)=0$, so $2T=400$ and $T=200$ N.",
+     "ar": "العزوم حول $A$: $T\\sin30^\\circ(4)-200(2)=0$ فإن $2T=400$ و $T=200$ N."
+    },
+    {
+     "en": "Horizontal: $A_x=T\\cos30^\\circ=200(0.8660)=173.2$ N.",
+     "ar": "أفقيًا: $A_x=T\\cos30^\\circ=200(0.8660)=173.2$ N."
+    },
+    {
+     "en": "Vertical: $A_y+T\\sin30^\\circ=200$, so $A_y=200-100=100$ N.",
+     "ar": "رأسيًا: $A_y+T\\sin30^\\circ=200$ فإن $A_y=200-100=100$ N."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 3,
+   "q": {
+    "en": "A symmetric triangular truss has a base $AC$ of 8 m and an apex $B$ 3 m above the middle. A 20 kN load acts down at $B$. Find the force in $AB$ and $AC$ and state tension or compression.",
+    "ar": "جمالون مثلثي متماثل قاعدته $AC$ طولها 8 m ورأسه $B$ فوق المنتصف بمقدار 3 m. يؤثر حمل 20 kN لأسفل عند $B$. أوجد القوة في $AB$ و $AC$ وحدد الشد أو الضغط."
+   },
+   "ans": {
+    "en": "$AB=16.67$ kN compression, $AC=13.33$ kN tension",
+    "ar": "$AB=16.67$ kN ضغط و $AC=13.33$ kN شد"
+   },
+   "sol": [
+    {
+     "en": "Reactions: $A_y=C_y=10$ kN. Member $AB$ has length $\\sqrt{4^2+3^2}=5$ m, so $\\sin\\theta=\\frac35$ and $\\cos\\theta=\\frac45$.",
+     "ar": "ردود الأفعال: $A_y=C_y=10$ kN. طول $AB$ يساوي $\\sqrt{4^2+3^2}=5$ m فإن $\\sin\\theta=\\frac35$ و $\\cos\\theta=\\frac45$."
+    },
+    {
+     "en": "Joint $A$, vertical: $10+F_{AB}\\left(\\frac35\\right)=0$, so $F_{AB}=-16.67$ kN (compression).",
+     "ar": "العقدة $A$ رأسيًا: $10+F_{AB}\\left(\\frac35\\right)=0$ فإن $F_{AB}=-16.67$ kN (ضغط)."
+    },
+    {
+     "en": "Horizontal: $F_{AC}+F_{AB}\\left(\\frac45\\right)=0$, so $F_{AC}=13.33$ kN (tension).",
+     "ar": "أفقيًا: $F_{AC}+F_{AB}\\left(\\frac45\\right)=0$ فإن $F_{AC}=13.33$ kN (شد)."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 4,
+   "q": {
+    "en": "A cantilever 3 m long carries a uniform load of 5 kN/m over its whole length. Find the shear force and bending moment at the fixed end.",
+    "ar": "كابولي طوله 3 m يحمل حملًا منتظمًا 5 kN/m على كامل طوله. أوجد قوة القص وعزم الانحناء عند الطرف الثابت."
+   },
+   "ans": {
+    "en": "$V=15$ kN, $M=22.5$ kN$\\cdot$m (hogging, tension on top)",
+    "ar": "$V=15$ kN و $M=22.5$ kN$\\cdot$m (انحناء سالب والشد في الأعلى)"
+   },
+   "sol": [
+    {
+     "en": "Total load $=5\\times3=15$ kN, so the wall must give a reaction of 15 kN, which is the shear at the fixed end.",
+     "ar": "الحمل الكلي $=5\\times3=15$ kN فيجب أن يعطي الجدار رد فعل 15 kN وهو القص عند الطرف الثابت."
+    },
+    {
+     "en": "The resultant acts at the middle, 1.5 m from the wall, so $M=15\\times1.5=22.5$ kN$\\cdot$m, or $\\frac{wL^2}{2}=\\frac{5(9)}{2}$.",
+     "ar": "المحصلة تؤثر في المنتصف على بعد 1.5 m من الجدار فإن $M=15\\times1.5=22.5$ kN$\\cdot$m أو $\\frac{wL^2}{2}=\\frac{5(9)}{2}$."
+    },
+    {
+     "en": "The load bends the cantilever down, so the top is in tension: hogging.",
+     "ar": "الحمل يثني الكابولي لأسفل فيكون الأعلى في شد: انحناء سالب."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 8,
+   "q": {
+    "en": "A car on a circular road of radius 50 m has a speed of 15 m/s and is speeding up at 2 m/s$^2$. Find its total acceleration.",
+    "ar": "سيارة على طريق دائري نصف قطره 50 m سرعتها 15 m/s وهي تتسارع بمعدل 2 m/s$^2$. أوجد تسارعها الكلي."
+   },
+   "ans": {
+    "en": "$a=4.92$ m/s$^2$",
+    "ar": "التسارع الكلي: $a=4.92$ m/s$^2$"
+   },
+   "sol": [
+    {
+     "en": "$a_n=\\frac{v^2}{r}=\\frac{225}{50}=4.5$ m/s$^2$.",
+     "ar": "المركّبة العمودية (نحو المركز): $a_n=\\frac{v^2}{r}=\\frac{225}{50}=4.5$ m/s$^2$."
+    },
+    {
+     "en": "$a_t=2$ m/s$^2$.",
+     "ar": "المركّبة المماسية معطاة: $a_t=2$ m/s$^2$."
+    },
+    {
+     "en": "$a=\\sqrt{4.5^2+2^2}=\\sqrt{24.25}=4.92$ m/s$^2$.",
+     "ar": "التسارع الكلي: $a=\\sqrt{4.5^2+2^2}=\\sqrt{24.25}=4.92$ m/s$^2$."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 10,
+   "q": {
+    "en": "A 0.15 kg ball moving at 40 m/s is stopped by a glove in 0.005 s. Find the impulse and the average force on the glove.",
+    "ar": "كرة كتلتها 0.15 kg تتحرك بسرعة 40 m/s تتوقف في قفاز خلال 0.005 s. أوجد الدفع والقوة المتوسطة على القفاز."
+   },
+   "ans": {
+    "en": "Impulse $6$ N$\\cdot$s; $F=1200$ N",
+    "ar": "الدفع $6$ N$\\cdot$s والقوة $1200$ N"
+   },
+   "sol": [
+    {
+     "en": "Change of momentum $=0.15(40)-0=6$ kg$\\cdot$m/s, so the impulse is $6$ N$\\cdot$s.",
+     "ar": "التغير في كمية الحركة $=0.15(40)-0=6$ kg$\\cdot$m/s فالدفع $6$ N$\\cdot$s."
+    },
+    {
+     "en": "$F_{avg}=\\frac{6}{0.005}=1200$ N.",
+     "ar": "متوسط القوة: $F_{avg}=\\frac{6}{0.005}=1200$ N."
+    },
+    {
+     "en": "If the stop took 0.05 s the force would be only 120 N, which is why a glove is padded.",
+     "ar": "لو استغرق الإيقاف 0.05 s لكانت القوة 120 N فقط، ولهذا يكون القفاز مبطنًا."
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "topic": 11,
+   "q": {
+    "en": "A solid disc of mass 20 kg and radius 0.5 m is acted on by a constant torque of 15 N$\\cdot$m about its axis, starting from rest. Find the angular acceleration, the angular velocity after 4 s and the kinetic energy then.",
+    "ar": "قرص صلب كتلته 20 kg ونصف قطره 0.5 m يؤثر عليه عزم ثابت 15 N$\\cdot$m حول محوره وهو يبدأ من السكون. أوجد التسارع الزاوي والسرعة الزاوية بعد 4 s والطاقة الحركية عندئذ."
+   },
+   "ans": {
+    "en": "$\\alpha=6$ rad/s$^2$, $\\omega=24$ rad/s, $T=720$ J",
+    "ar": "$\\alpha=6$ rad/s$^2$ و $\\omega=24$ rad/s و $T=720$ J"
+   },
+   "sol": [
+    {
+     "en": "$I=\\frac12mr^2=\\frac12(20)(0.25)=2.5$ kg$\\cdot$m$^2$.",
+     "ar": "عزم قصور القرص: $I=\\frac12mr^2=\\frac12(20)(0.25)=2.5$ kg$\\cdot$m$^2$."
+    },
+    {
+     "en": "$\\alpha=\\frac MI=\\frac{15}{2.5}=6$ rad/s$^2$ and $\\omega=\\alpha t=24$ rad/s.",
+     "ar": "$\\alpha=\\frac MI=\\frac{15}{2.5}=6$ rad/s$^2$ و $\\omega=\\alpha t=24$ rad/s."
+    },
+    {
+     "en": "$T=\\frac12I\\omega^2=\\frac12(2.5)(576)=720$ J. Check: work of torque $=M\\theta=15\\times\\frac12(6)(16)=720$ J.",
+     "ar": "$T=\\frac12I\\omega^2=\\frac12(2.5)(576)=720$ J. تحقق: شغل العزم $=M\\theta=15\\times\\frac12(6)(16)=720$ J."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 5,
+   "q": {
+    "en": "A uniform ladder 5 m long weighing 300 N rests with its top on a smooth vertical wall and its foot on rough ground 3 m from the wall. Find the least coefficient of static friction at the ground for the ladder not to slip.",
+    "ar": "سلّم منتظم طوله 5 m ووزنه 300 N يستند بقمته على جدار رأسي أملس وتقف قاعدته على أرض خشنة تبعد 3 m عن الجدار. أوجد أقل معامل احتكاك سكوني عند الأرض كي لا ينزلق السلّم."
+   },
+   "ans": {
+    "en": "$\\mu_s=0.375$",
+    "ar": "أقل معامل احتكاك: $\\mu_s=0.375$"
+   },
+   "sol": [
+    {
+     "en": "Height of the top: $\\sqrt{5^2-3^2}=4$ m. The weight acts at the middle, 1.5 m horizontally from the foot.",
+     "ar": "ارتفاع القمة: $\\sqrt{5^2-3^2}=4$ m. الوزن يؤثر في المنتصف على بعد أفقي 1.5 m من القاعدة."
+    },
+    {
+     "en": "Moments about the foot: $N_w(4)=300(1.5)$, so $N_w=112.5$ N.",
+     "ar": "العزوم حول القاعدة: $N_w(4)=300(1.5)$ فإن $N_w=112.5$ N."
+    },
+    {
+     "en": "Horizontal: $F=N_w=112.5$ N. Vertical: $N=300$ N.",
+     "ar": "أفقيًا: $F=N_w=112.5$ N. ورأسيًا: $N=300$ N."
+    },
+    {
+     "en": "$\\mu_s\\ge\\frac FN=\\frac{112.5}{300}=0.375$.",
+     "ar": "شرط عدم الانزلاق: $\\mu_s\\ge\\frac FN=\\frac{112.5}{300}=0.375$."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 3,
+   "q": {
+    "en": "Use the Pratt truss of the sections example, but with a 12 kN load at each of $L_1,L_2,L_3$. Find the forces in $U_1U_2$, $L_1L_2$ and $U_1L_2$.",
+    "ar": "استعمل جمالون برات في مثال المقاطع لكن بحمل 12 kN عند كل من $L_1,L_2,L_3$. أوجد القوى في $U_1U_2$ و $L_1L_2$ و $U_1L_2$."
+   },
+   "ans": {
+    "en": "$U_1U_2=24$ kN C, $L_1L_2=18$ kN T, $U_1L_2=8.49$ kN T",
+    "ar": "$U_1U_2=24$ kN ضغط و $L_1L_2=18$ kN شد و $U_1L_2=8.49$ kN شد"
+   },
+   "sol": [
+    {
+     "en": "Reactions: total load 36 kN, so each is 18 kN.",
+     "ar": "ردود الأفعال: الحمل الكلي 36 kN فكل رد 18 kN."
+    },
+    {
+     "en": "Moments about $L_2$: $18(4)-12(2)-F_{U_1U_2}(2)=0$, so $F_{U_1U_2}=24$ kN compression.",
+     "ar": "العزوم حول $L_2$: $18(4)-12(2)-F_{U_1U_2}(2)=0$ فإن $F_{U_1U_2}=24$ kN ضغط."
+    },
+    {
+     "en": "Moments about $U_1$: $-18(2)+F_{L_1L_2}(2)=0$, so $F_{L_1L_2}=18$ kN tension.",
+     "ar": "العزوم حول $U_1$: $-18(2)+F_{L_1L_2}(2)=0$ فإن $F_{L_1L_2}=18$ kN شد."
+    },
+    {
+     "en": "Vertical: $18-12-\\frac{D}{\\sqrt2}=0$, so $D=6\\sqrt2=8.49$ kN tension.",
+     "ar": "رأسيًا: $18-12-\\frac{D}{\\sqrt2}=0$ فإن $D=6\\sqrt2=8.49$ kN شد."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 4,
+   "q": {
+    "en": "A simply supported beam of span 10 m carries a uniform load of 6 kN/m over the whole span and a 30 kN point load at midspan. Find the reactions, the shear just left and just right of midspan, and the maximum bending moment.",
+    "ar": "عارضة بسيطة الإسناد بحر 10 m تحمل حملًا منتظمًا 6 kN/m على كامل البحر وحملًا مركّزًا 30 kN في المنتصف. أوجد ردود الأفعال والقص يسار المنتصف ويمينه مباشرة وأقصى عزم انحناء."
+   },
+   "ans": {
+    "en": "$R=45$ kN each; $V=+15$ kN then $-15$ kN; $M_{max}=150$ kN$\\cdot$m at midspan",
+    "ar": "$R=45$ kN لكل مسند؛ $V=+15$ kN ثم $-15$ kN؛ $M_{max}=150$ kN$\\cdot$m في المنتصف"
+   },
+   "sol": [
+    {
+     "en": "Total load $=6(10)+30=90$ kN, symmetric, so $R=45$ kN each.",
+     "ar": "الحمل الكلي $=6(10)+30=90$ kN والتماثل يعطي $R=45$ kN لكل مسند."
+    },
+    {
+     "en": "Just left of midspan: $V=45-6(5)=15$ kN. The point load drops it by 30, so just right: $V=-15$ kN.",
+     "ar": "يسار المنتصف مباشرة: $V=45-6(5)=15$ kN. والحمل المركّز يخفضه 30 فيمينه $V=-15$ kN."
+    },
+    {
+     "en": "The shear changes sign at midspan, so $M_{max}=45(5)-6(5)\\left(\\frac52\\right)=225-75=150$ kN$\\cdot$m.",
+     "ar": "يغيّر القص إشارته في المنتصف فإن $M_{max}=45(5)-6(5)\\left(\\frac52\\right)=225-75=150$ kN$\\cdot$m."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 7,
+   "q": {
+    "en": "A stone is thrown horizontally at 15 m/s from a cliff 20 m high. Find the time to reach the ground, the horizontal distance, and the speed on impact. Use $g=9.81$ m/s$^2$.",
+    "ar": "يُقذف حجر أفقيًا بسرعة 15 m/s من جرف ارتفاعه 20 m. أوجد زمن الوصول إلى الأرض والمسافة الأفقية والسرعة لحظة الاصطدام. خذ $g=9.81$ m/s$^2$."
+   },
+   "ans": {
+    "en": "$t=2.019$ s, $x=30.29$ m, $v=24.85$ m/s",
+    "ar": "$t=2.019$ s و $x=30.29$ m و $v=24.85$ m/s"
+   },
+   "sol": [
+    {
+     "en": "Vertical: $20=\\frac12(9.81)t^2$, so $t=\\sqrt{\\frac{40}{9.81}}=2.019$ s.",
+     "ar": "رأسيًا: $20=\\frac12(9.81)t^2$ فإن $t=\\sqrt{\\frac{40}{9.81}}=2.019$ s."
+    },
+    {
+     "en": "Horizontal: $x=15\\times2.019=30.29$ m.",
+     "ar": "أفقيًا: $x=15\\times2.019=30.29$ m."
+    },
+    {
+     "en": "Impact: $v_y=gt=19.81$ m/s and $v_x=15$ m/s, so $v=\\sqrt{15^2+19.81^2}=24.85$ m/s at $52.9^\\circ$ below the horizontal.",
+     "ar": "عند الاصطدام: $v_y=gt=19.81$ m/s و $v_x=15$ m/s فإن $v=\\sqrt{15^2+19.81^2}=24.85$ m/s بزاوية $52.9^\\circ$ تحت الأفقي."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 9,
+   "q": {
+    "en": "A 2 kg block slides at 5 m/s over a rough floor with $\\mu_k=0.25$. After 3 m it strikes a spring of stiffness $k=800$ N/m and compresses it, still sliding on the rough floor. Find the maximum compression of the spring. Use $g=9.81$ m/s$^2$.",
+    "ar": "كتلة 2 kg تنزلق بسرعة 5 m/s على أرض خشنة $\\mu_k=0.25$. وبعد 3 m تصطدم بنابض صلابته $k=800$ N/m وتضغطه وهي ما زالت تنزلق على الأرض الخشنة. أوجد أقصى انضغاط للنابض. خذ $g=9.81$ m/s$^2$."
+   },
+   "ans": {
+    "en": "$x=0.154$ m (15.4 cm)",
+    "ar": "أقصى انضغاط: $x=0.154$ m (15.4 cm)"
+   },
+   "sol": [
+    {
+     "en": "Friction force $F=\\mu_kmg=0.25(2)(9.81)=4.905$ N. Initial energy $\\frac12(2)(25)=25$ J.",
+     "ar": "قوة الاحتكاك $F=\\mu_kmg=0.25(2)(9.81)=4.905$ N. الطاقة الابتدائية $\\frac12(2)(25)=25$ J."
+    },
+    {
+     "en": "Energy at the moment of contact: $25-4.905(3)=10.285$ J.",
+     "ar": "الطاقة لحظة التماس: $25-4.905(3)=10.285$ J."
+    },
+    {
+     "en": "During compression: $10.285=\\frac12(800)x^2+4.905x$, so $400x^2+4.905x-10.285=0$.",
+     "ar": "أثناء الانضغاط: $10.285=\\frac12(800)x^2+4.905x$ فإن $400x^2+4.905x-10.285=0$."
+    },
+    {
+     "en": "$x=\\frac{-4.905+\\sqrt{4.905^2+4(400)(10.285)}}{800}=\\frac{-4.905+128.3}{800}=0.154$ m.",
+     "ar": "نحل المعادلة التربيعية: $x=\\frac{-4.905+\\sqrt{4.905^2+4(400)(10.285)}}{800}=\\frac{-4.905+128.3}{800}=0.154$ m."
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "topic": 10,
+   "q": {
+    "en": "A 5 kg block moving at 4 m/s hits a 3 kg block at rest and they stick together. Find the common velocity and the kinetic energy lost.",
+    "ar": "كتلة 5 kg تتحرك بسرعة 4 m/s تصطدم بكتلة 3 kg ساكنة وتلتصقان معًا. أوجد السرعة المشتركة والطاقة الحركية المفقودة."
+   },
+   "ans": {
+    "en": "$v=2.5$ m/s; $15$ J lost",
+    "ar": "$v=2.5$ m/s؛ المفقود $15$ J"
+   },
+   "sol": [
+    {
+     "en": "Momentum: $5(4)+0=(5+3)v$, so $v=\\frac{20}{8}=2.5$ m/s.",
+     "ar": "كمية الحركة: $5(4)+0=(5+3)v$ فإن $v=\\frac{20}{8}=2.5$ m/s."
+    },
+    {
+     "en": "Energy before: $\\frac12(5)(16)=40$ J. After: $\\frac12(8)(2.5^2)=25$ J.",
+     "ar": "الطاقة قبل: $\\frac12(5)(16)=40$ J. وبعد: $\\frac12(8)(2.5^2)=25$ J."
+    },
+    {
+     "en": "Lost: $40-25=15$ J (turned into heat and deformation).",
+     "ar": "المفقود: $40-25=15$ J (تحول إلى حرارة وتشوه)."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "before": [
+   {
+    "en": "Physics I - Mechanics (General Physics 1): units, vectors, Newton's laws and basic kinematics.",
+    "ar": "الفيزياء 1 - الميكانيكا (General Physics 1): الوحدات والمتجهات وقوانين نيوتن والكينماتيكا الأساسية."
+   },
+   {
+    "en": "Calculus I and II (Differential and Integral Calculus): derivatives and integrals for kinematics, centroids and moments of inertia, plus trigonometry.",
+    "ar": "التفاضل والتكامل 1 و 2 (Calculus I and II): المشتقات والتكاملات لحل الكينماتيكا والمراكز وعزوم القصور، مع حساب المثلثات."
+   }
+  ],
+  "after": [
+   {
+    "en": "Strength of Materials (Mechanics of Materials): uses the shear, bending moment and area moment of inertia from this course. For depth first, study Engineering Statics.",
+    "ar": "مقاومة المواد (Strength of Materials): تستعمل القص وعزم الانحناء وعزم قصور المساحة من هذا المقرر. وللتعمق أولًا ادرس الاستاتيكا الهندسية (Engineering Statics)."
+   },
+   {
+    "en": "Theory of Machines and Machine Design, then Mechanical Vibrations: they build on rigid-body motion, Newton's law and energy. For depth, study Engineering Dynamics.",
+    "ar": "نظرية الآلات وتصميم الآلات (Theory of Machines, Machine Design) ثم الاهتزازات الميكانيكية (Mechanical Vibrations): تبني على حركة الجسم الصلب وقانون نيوتن والطاقة. وللتعمق ادرس الديناميكا الهندسية (Engineering Dynamics)."
+   }
+  ]
+ },
+ "exam": [
+  {
+   "en": "Always start with a clear sketch and a free-body diagram. Many marks are given for the diagram alone, and a good diagram shows you the equations.",
+   "ar": "ابدأ دائمًا برسم واضح ومخطط حر. كثير من الدرجات تُمنح للمخطط وحده، والمخطط الجيد يريك المعادلات."
+  },
+  {
+   "en": "Write the given values with units first, convert everything to SI (N, m, kg, s, rad) and keep the units through every line.",
+   "ar": "اكتب المعطيات بوحداتها أولًا وحوّل كل شيء إلى SI (N وm وkg وs وrad) وأبقِ الوحدات في كل سطر."
+  },
+  {
+   "en": "For support-reaction questions, take moments about the point where most unknowns meet, then use the two force equations, then check with another moment point.",
+   "ar": "في أسئلة ردود الأفعال خذ العزوم حول النقطة التي تلتقي عندها معظم المجاهيل ثم استعمل معادلتي القوى ثم تحقق بنقطة عزم أخرى."
+  },
+  {
+   "en": "In truss questions, begin by finding the support reactions. State each answer as a number with T or C, and say which method you chose and why.",
+   "ar": "في أسئلة الجمالونات ابدأ بإيجاد ردود المساند. اكتب كل جواب برقم مع T أو C وبيّن الطريقة التي اخترتها ولماذا."
+  },
+  {
+   "en": "For shear and bending-moment questions, draw the V and M diagrams under the beam with values at every change, and mark where $V=0$ for the maximum moment.",
+   "ar": "في أسئلة القص والانحناء ارسم مخططي V و M أسفل العارضة مع القيم عند كل تغيّر، وعلّم موضع $V=0$ لأقصى عزم."
+  },
+  {
+   "en": "In friction questions, decide first whether the body is at impending slip. Compare the friction needed with $\\mu_sN$ if the body is only said to be at rest.",
+   "ar": "في أسئلة الاحتكاك قرّر أولًا هل الجسم على وشك الانزلاق. وإن قيل فقط إنه ساكن فقارن الاحتكاك اللازم بـ $\\mu_sN$."
+  },
+  {
+   "en": "For composite areas, make a table with columns $A$, $x$, $y$, $Ax$, $Ay$ (and $\\bar I+Ad^2$). A table makes the arithmetic easy to follow and to mark.",
+   "ar": "للمساحات المركّبة اعمل جدولًا بأعمدة $A$ و $x$ و $y$ و $Ax$ و $Ay$ (و $\\bar I+Ad^2$). فالجدول يسهّل متابعة الحساب وتصحيحه."
+  },
+  {
+   "en": "Choose the method by the unknown: acceleration or force, use $\\sum F=ma$; speed after a distance, use work-energy; speed after a time or a collision, use impulse-momentum.",
+   "ar": "اختر الطريقة بحسب المجهول: التسارع أو القوة فاستعمل $\\sum F=ma$؛ السرعة بعد مسافة فالشغل والطاقة؛ السرعة بعد زمن أو تصادم فالدفع وكمية الحركة."
+  },
+  {
+   "en": "For projectile questions, treat horizontal and vertical motion separately and join them only through the time $t$.",
+   "ar": "في أسئلة المقذوف عامل الحركتين الأفقية والرأسية على حدة واربطهما بالزمن $t$ فقط."
+  },
+  {
+   "en": "In rotation questions, convert rpm to rad/s first, and write $v=\\omega r$, $a_t=\\alpha r$, $a_n=\\omega^2r$ for any point.",
+   "ar": "في أسئلة الدوران حوّل rpm إلى rad/s أولًا واكتب $v=\\omega r$ و $a_t=\\alpha r$ و $a_n=\\omega^2r$ لأي نقطة."
+  },
+  {
+   "en": "Definition questions (centroid, couple, coefficient of restitution, two-force member) are worth easy marks: learn each in one sentence with its unit.",
+   "ar": "أسئلة التعريفات (المركز الهندسي والزوج ومعامل الارتداد والعضو ثنائي القوة) درجاتها سهلة: احفظ كلًا منها بجملة واحدة مع وحدته."
+  },
+  {
+   "en": "Finish each answer with a check: a second equation, a limiting case, or a size test (can one support reaction be ten times the total load?).",
+   "ar": "اختم كل جواب بتحقق: معادلة ثانية أو حالة حدية أو اختبار حجم (هل يمكن أن يكون رد فعل مسند واحد عشرة أضعاف الحمل الكلي؟)."
+  }
+ ],
+ "cheat": [
+  {
+   "en": "Resultant: $R_x=\\sum F_x$, $R_y=\\sum F_y$, $R=\\sqrt{R_x^2+R_y^2}$, $\\theta=\\tan^{-1}\\frac{R_y}{R_x}$ (check the quadrant).",
+   "ar": "المحصلة: $R_x=\\sum F_x$ و $R_y=\\sum F_y$ و $R=\\sqrt{R_x^2+R_y^2}$ و $\\theta=\\tan^{-1}\\frac{R_y}{R_x}$ (افحص الربع)."
+  },
+  {
+   "en": "3D: $F=\\sqrt{F_x^2+F_y^2+F_z^2}$, $\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1$.",
+   "ar": "ثلاثي الأبعاد: $F=\\sqrt{F_x^2+F_y^2+F_z^2}$ و $\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1$."
+  },
+  {
+   "en": "Moment: $M=Fd=xF_y-yF_x$; couple $M=Fd$ is the same about every point and adds no net force.",
+   "ar": "العزم: $M=Fd=xF_y-yF_x$؛ والزوج $M=Fd$ واحد حول كل نقطة ولا يضيف قوة صافية."
+  },
+  {
+   "en": "Equilibrium 2D: $\\sum F_x=0$, $\\sum F_y=0$, $\\sum M=0$ (3 unknowns); 3D has 6 equations.",
+   "ar": "الاتزان في بُعدين: $\\sum F_x=0$ و $\\sum F_y=0$ و $\\sum M=0$ (3 مجاهيل)؛ وفي 3 أبعاد ست معادلات."
+  },
+  {
+   "en": "Supports: roller 1 force; pin 2 forces; fixed 2 forces + moment; cable 1 force along the cable.",
+   "ar": "المساند: الدرفيل قوة واحدة؛ المفصل قوتان؛ الثابت قوتان وعزم؛ الكابل قوة واحدة على امتداده."
+  },
+  {
+   "en": "Truss determinacy: $m+r=2j$. Joints: $\\sum F_x=\\sum F_y=0$ (T positive). Sections: cut at most 3 members, moment about where two meet.",
+   "ar": "تحديد الجمالون: $m+r=2j$. العقد: $\\sum F_x=\\sum F_y=0$ (الشد موجب). المقاطع: اقطع ثلاثة أعضاء على الأكثر وخذ العزم حيث يلتقي اثنان."
+  },
+  {
+   "en": "Beams: $\\frac{dV}{dx}=-w$, $\\frac{dM}{dx}=V$; $M_{max}$ where $V=0$; UDL $M_{max}=\\frac{wL^2}{8}$; point load $M_{max}=\\frac{Pab}{L}$.",
+   "ar": "العوارض: $\\frac{dV}{dx}=-w$ و $\\frac{dM}{dx}=V$؛ $M_{max}$ حيث $V=0$؛ حمل منتظم $M_{max}=\\frac{wL^2}{8}$؛ حمل مركّز $M_{max}=\\frac{Pab}{L}$."
+  },
+  {
+   "en": "Friction: $F\\le\\mu_sN$; impending slip $F=\\mu_sN$; sliding $F=\\mu_kN$; $\\phi=\\tan^{-1}\\mu_s$; incline slips if $\\tan\\theta>\\mu_s$.",
+   "ar": "الاحتكاك: $F\\le\\mu_sN$؛ الانزلاق الوشيك $F=\\mu_sN$؛ الانزلاق $F=\\mu_kN$؛ $\\phi=\\tan^{-1}\\mu_s$؛ المنحدر ينزلق إذا $\\tan\\theta>\\mu_s$."
+  },
+  {
+   "en": "Wedge under a block in a smooth guide: $P=W[\\tan(\\theta+\\phi)+\\tan\\phi]$; self-locking if $\\theta<2\\phi$.",
+   "ar": "إسفين تحت كتلة في دليل أملس: $P=W[\\tan(\\theta+\\phi)+\\tan\\phi]$؛ ذاتي القفل إذا $\\theta<2\\phi$."
+  },
+  {
+   "en": "Centroid: $\\bar x=\\frac{\\sum Ax}{\\sum A}$; triangle $\\frac h3$ from base; semicircle $\\frac{4r}{3\\pi}$; hole = negative area.",
+   "ar": "المركز: $\\bar x=\\frac{\\sum Ax}{\\sum A}$؛ المثلث $\\frac h3$ من القاعدة؛ نصف الدائرة $\\frac{4r}{3\\pi}$؛ الثقب مساحة سالبة."
+  },
+  {
+   "en": "Area inertia: rectangle $\\frac{bh^3}{12}$ (centroid), $\\frac{bh^3}{3}$ (base); circle $\\frac{\\pi d^4}{64}$; $I=\\bar I+Ad^2$.",
+   "ar": "قصور المساحة: المستطيل $\\frac{bh^3}{12}$ (مركزي) و $\\frac{bh^3}{3}$ (القاعدة)؛ الدائرة $\\frac{\\pi d^4}{64}$؛ $I=\\bar I+Ad^2$."
+  },
+  {
+   "en": "Constant acceleration: $v=u+at$, $s=ut+\\frac12at^2$, $v^2=u^2+2as$; general $a=\\frac{dv}{dt}=v\\frac{dv}{ds}$.",
+   "ar": "التسارع الثابت: $v=u+at$ و $s=ut+\\frac12at^2$ و $v^2=u^2+2as$؛ عامًّا $a=\\frac{dv}{dt}=v\\frac{dv}{ds}$."
+  },
+  {
+   "en": "Projectile: $T=\\frac{2u\\sin\\alpha}{g}$, $H=\\frac{u^2\\sin^2\\alpha}{2g}$, $R=\\frac{u^2\\sin2\\alpha}{g}$ ($g=9.81$ m/s$^2$).",
+   "ar": "المقذوف: $T=\\frac{2u\\sin\\alpha}{g}$ و $H=\\frac{u^2\\sin^2\\alpha}{2g}$ و $R=\\frac{u^2\\sin2\\alpha}{g}$ (مع $g=9.81$ m/s$^2$)."
+  },
+  {
+   "en": "Curved path: $a_t=\\dot v$, $a_n=\\frac{v^2}{\\rho}$, $a=\\sqrt{a_t^2+a_n^2}$; flat bend $v=\\sqrt{\\mu_sg\\rho}$.",
+   "ar": "المسار المنحني: $a_t=\\dot v$ و $a_n=\\frac{v^2}{\\rho}$ و $a=\\sqrt{a_t^2+a_n^2}$؛ المنعطف المستوي $v=\\sqrt{\\mu_sg\\rho}$."
+  },
+  {
+   "en": "Newton: $\\sum F=ma$; slope with friction $a=g(\\sin\\theta-\\mu_k\\cos\\theta)$.",
+   "ar": "نيوتن: $\\sum F=ma$؛ منحدر باحتكاك $a=g(\\sin\\theta-\\mu_k\\cos\\theta)$."
+  },
+  {
+   "en": "Work-energy: $T_1+\\sum U=T_2$, $T=\\frac12mv^2$, spring $\\frac12kx^2$, gravity $mgh$, power $P=Fv$.",
+   "ar": "الشغل والطاقة: $T_1+\\sum U=T_2$ و $T=\\frac12mv^2$ والنابض $\\frac12kx^2$ والجاذبية $mgh$ والقدرة $P=Fv$."
+  },
+  {
+   "en": "Impulse-momentum: $mv_1+F\\Delta t=mv_2$; collision $e=\\frac{v_2-v_1}{u_1-u_2}$; plastic $v=\\frac{\\sum mu}{\\sum m}$.",
+   "ar": "الدفع وكمية الحركة: $mv_1+F\\Delta t=mv_2$؛ التصادم $e=\\frac{v_2-v_1}{u_1-u_2}$؛ غير المرن تمامًا $v=\\frac{\\sum mu}{\\sum m}$."
+  },
+  {
+   "en": "Rotation: $\\omega=\\frac{2\\pi N}{60}$, $v=\\omega r$, $M=I\\alpha$, disc $\\frac12mr^2$, rolling $v_C=\\omega r$, top $2v_C$.",
+   "ar": "الدوران: $\\omega=\\frac{2\\pi N}{60}$ و $v=\\omega r$ و $M=I\\alpha$ والقرص $\\frac12mr^2$ والتدحرج $v_C=\\omega r$ والأعلى $2v_C$."
+  }
+ ]
+}
