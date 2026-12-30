@@ -21,7 +21,7 @@
       nothing. A new BUILD stamp still forces a fresh copy, per rule 1.
 */
 
-const BUILD = "2026-12-30-2310";
+const BUILD = "2026-12-30-2320";
 const CACHE = `studymate-${BUILD}`;
 const SHELL = ["./", "./index.html", "./course-data.js", "./math105.js", "./legal.html", "./vendor/katex/katex.min.css", "./vendor/katex/katex.min.js", "./vendor/katex/auto-render.min.js", "./fonts/Cairo-variable.woff2", "./fonts/NotoKufiArabic-arabic.woff2"];
 
@@ -54,6 +54,7 @@ self.addEventListener("fetch", (event)=>{
 
   const url = new URL(req.url);
   if(url.origin !== self.location.origin) return; // let fonts and CDNs be
+  if(url.pathname.endsWith(".mp3")) return; // audio is streamed with range requests; leave it to the browser
   if(url.pathname.indexOf("/api/") === 0 || url.pathname.indexOf("/admin") === 0) return; // live data and the owner's page are never cached
 
   const isNavigation = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");

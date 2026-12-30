@@ -11034,6 +11034,14 @@ const PackModule = (function(){
 })();
 PackModule.refresh();
 
+/* Recorded narration (idea and rule of each topic): pack id -> number of topics recorded.
+   Files are audio/<id>/<n>.mp3, streamed when played, so they need a connection. */
+const PACK_AUDIO = { g_discrete: 9 };
+function packAudioHtml(id, i){
+  if(!(i < (PACK_AUDIO[id] || 0))) return "";
+  const ar = lang()==="ar";
+  return `<div class="pk-audio"><div class="type-caption">${ar ? "استمع لشرح الموضوع (يحتاج إنترنت)" : "Listen to this topic in Arabic (needs internet)"}</div><audio controls preload="none" src="./audio/${id}/${i+1}.mp3" style="width:100%; margin-top:6px;"></audio></div>`;
+}
 let packTab = "big", packBoth = false;
 try{ packBoth = localStorage.getItem("sm_pack_both") === "1"; }catch(e){}
 
@@ -11174,6 +11182,7 @@ function renderPack(courseId, id){
         <h3 class="pk-h">${ar ? "خريطة المفاهيم" : "Concept map"}</h3><ul class="pk-ul">${d.map.map(x=>`<li>${packX(x)}</li>`).join("")}</ul>
         <h3 class="pk-h">${ar ? "قبلها وبعدها" : "Before and after"}</h3><p class="type-caption"><b>${ar ? "راجع قبلها:" : "Review first:"}</b></p><ul class="pk-ul">${d.links.before.map(x=>`<li>${packX(x)}</li>`).join("")}</ul><p class="type-caption"><b>${ar ? "تحتاجها بعدها في:" : "You will need it in:"}</b></p><ul class="pk-ul">${d.links.after.map(x=>`<li>${packX(x)}</li>`).join("")}</ul>`,
       topics: ()=> d.topics.map((t,i)=>`<details class="hard-part pk-t"><summary><span class="pk-n">${i+1}</span> ${packX(t.title)}</summary>
+        ${packAudioHtml(id, i)}
         <h4 class="pk-h4">${ar ? "الفكرة" : "The idea"}</h4>${packP(t.idea)}<h4 class="pk-h4">${ar ? "القاعدة" : "The rule"}</h4>${packP(t.rule)}<h4 class="pk-h4">${ar ? "لماذا هي صحيحة" : "Why it is true"}</h4>${packP(t.why)}
         ${t.examples.map((e,j)=>`<div class="pk-ex"><h4 class="pk-h4">${ar ? "مثال" : "Example"} ${j+1}</h4><p class="type-body">${packX(e.q)}</p><ol class="pk-ul">${e.steps.map(x=>`<li>${packX(x)}</li>`).join("")}</ol><p class="type-body"><b>${ar ? "الجواب:" : "Answer:"}</b> ${packX(e.ans)}</p></div>`).join("")}
         <h4 class="pk-h4">${ar ? "أخطاء شائعة" : "Common mistakes"}</h4>${t.mistakes.map(mist).join("")}</details>`).join(""),
@@ -11187,7 +11196,9 @@ function renderPack(courseId, id){
         <div class="pk-body">${body[packTab]()}</div>`;
       root.querySelectorAll("[data-pk]").forEach(b=> b.addEventListener("click", ()=>{ packTab = b.dataset.pk; draw(); }));
       document.getElementById("pkBoth").addEventListener("change", e=>{ packBoth = e.target.checked; try{ localStorage.setItem("sm_pack_both", packBoth ? "1" : "0"); }catch(x){} draw(); });
-      root.querySelectorAll("details").forEach(dt=> dt.addEventListener("toggle", ()=>{ if(typeof Math105 !== "undefined") Math105.typeset(dt); }));
+      const players = root.querySelectorAll("audio");
+      players.forEach(a=> a.addEventListener("play", ()=> players.forEach(o=>{ if(o !== a) o.pause(); })));
+      root.querySelectorAll("details").forEach(dt=> dt.addEventListener("toggle", ()=>{ if(!dt.open) dt.querySelectorAll("audio").forEach(a=>a.pause()); if(typeof Math105 !== "undefined") Math105.typeset(dt); }));
       if(typeof Math105 !== "undefined") Math105.typeset(root);
     };
     draw();
