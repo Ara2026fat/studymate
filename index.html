@@ -11015,6 +11015,12 @@ const PackModule = (function(){
     list: ()=> Object.keys(index()).filter(id=> index()[id].ready),
     meta: id=> index()[id],
     idFor: name=>{ const n = (name||"").trim();
+      /* Course codes collide between universities, and some plans name a subject
+         differently: these exact names are linked by hand. */
+      const fix = {"MATH 106 - جبر المصفوفات":"m_linalg", "MATH 211 - تفاضل وتكامل 3":"m_calc3",
+        "CE6011 - أساسيات العلامة التجارية (تجسيري)":null, "COMP 231 - التصميم الرقمي":"g_digital",
+        "COMP 472 - إدارة مشاريع البرمجيات":"g_projmgmt"};
+      if(n in fix) return fix[n] && index()[fix[n]] && index()[fix[n]].ready ? fix[n] : null;
       return Object.keys(index()).find(id=> index()[id].ready && index()[id].keys.some(k=> n.startsWith(k))) || null; },
     has: id=> !!have[id],
     refresh: ()=> run("readonly", s=> s.getAllKeys()).then(keys=>{ Object.keys(have).forEach(k=> delete have[k]); (keys||[]).forEach(k=> have[k] = true); }).catch(()=>{}),
