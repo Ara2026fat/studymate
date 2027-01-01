@@ -11037,10 +11037,118 @@ PackModule.refresh();
 /* Recorded narration (idea and rule of each topic): pack id -> number of topics recorded.
    Files are audio/<id>/<n>.mp3, streamed when played, so they need a connection. */
 const PACK_AUDIO = { g_discrete: 9, g_dstruct: 12, g_prog: 12, g_stat: 9, g_phys1: 12, g_phys2: 11, m_calc1: 11, m_calc2: 12, g_chem1: 11, m_calc3: 12, m_ode: 11, m_numeric: 10, e_fluid: 11 };
+/* Download size of each recording set in KB. */
+const PACK_AUDIO_KB = { g_discrete: 5028, g_dstruct: 4485, g_prog: 3770, g_stat: 3252, g_phys1: 3693, g_phys2: 3108, m_calc1: 2943, m_calc2: 2949, g_chem1: 2648, m_calc3: 2603, m_ode: 2438, m_numeric: 2046, e_fluid: 2317 };
+/* Offline copies of the narration: one record per subject, in its own IndexedDB, so app updates
+   (which clear the service-worker caches) never delete what the student downloaded. */
+const AudioStore = (function(){
+  const DBN = "studymate-audio", ST = "audio";
+  let dbp = null; const have = {};
+  const open = ()=> dbp || (dbp = new Promise((res, rej)=>{
+    try{ const r = indexedDB.open(DBN, 1);
+      r.onupgradeneeded = ()=> r.result.createObjectStore(ST);
+      r.onsuccess = ()=> res(r.result); r.onerror = ()=> rej(r.error);
+    }catch(e){ rej(e); }
+  }).catch(e=>{ dbp = null; throw e; }));
+  const run = (mode, fn)=> open().then(db=> new Promise((res, rej)=>{
+    const tx = db.transaction(ST, mode); const q = fn(tx.objectStore(ST));
+    tx.oncomplete = ()=> res(q && q.result); tx.onerror = tx.onabort = ()=> rej(tx.error);
+  }));
+  return {
+    has: id=> have[id] === (PACK_AUDIO[id] || 0),
+    any: id=> !!have[id],
+    get: id=> run("readonly", s=> s.get(id)),
+    remove: id=> run("readwrite", s=> s.delete(id)).then(()=>{ delete have[id]; }),
+    refresh: ()=> run("readonly", s=> s.getAllKeys()).then(keys=> Promise.all((keys||[]).map(k=>
+      run("readonly", s=> s.get(k)).then(v=>{ have[k] = v ? v.length : 0; })))).catch(()=>{}),
+    /* All or nothing: a subject is stored only once every topic has arrived. */
+    download: async (id, progress)=>{
+      const n = PACK_AUDIO[id] || 0, files = [];
+      for(let i = 1; i <= n; i++){
+        if(progress) progress(i, n);
+        const r = await fetch("./audio/" + id + "/" + i + ".mp3", { cache:"no-store" });
+        if(!r.ok || !(r.headers.get("content-type") || "").includes("audio")) throw new Error("bad audio");
+        files.push(await r.arrayBuffer());
+      }
+      await run("readwrite", s=> s.put(files, id)); have[id] = n;
+    }
+  };
+})();
+AudioStore.refresh();
 function packAudioHtml(id, i){
   if(!(i < (PACK_AUDIO[id] || 0))) return "";
+  const ar = lang()==="ar", on = AudioStore.has(id);
+  const note = on ? (ar ? "استمع لشرح الموضوع (محمّل، يعمل بدون إنترنت)" : "Listen to this topic in Arabic (downloaded)")
+                  : (ar ? "استمع لشرح الموضوع (يحتاج إنترنت، أو حمّل الصوت من الإعدادات)" : "Listen in Arabic (needs internet, or download the audio from Settings)");
+  return `<div class="pk-audio"><div class="type-caption">${note}</div><audio controls preload="none" data-au="${i}" src="./audio/${id}/${i+1}.mp3" style="width:100%; margin-top:6px;"></audio></div>`;
+}
+/* Point the players at the stored copy when there is one. */
+let packAudioUrls = [];
+function packAudioUseLocal(id, root){
+  packAudioUrls.forEach(u=> URL.revokeObjectURL(u)); packAudioUrls = [];
+  AudioStore.get(id).then(files=>{
+    if(!files) return;
+    root.querySelectorAll("audio[data-au]").forEach(a=>{
+      const f = files[+a.dataset.au]; if(!f) return;
+      const u = URL.createObjectURL(new Blob([f], { type:"audio/mpeg" })); packAudioUrls.push(u); a.src = u;
+    });
+  }).catch(()=>{});
+}
+function audioSize(kb){ return (kb/1024).toFixed(1) + (lang()==="ar" ? " م.ب" : " MB"); }
+/* The subjects of the student's own plan that have recordings. */
+function planAudioIds(){
+  const ids = new Set();
+  try{
+    const cat = COURSE_CATALOG[catalogKeyFor(StudentModule.current())] || {};
+    Object.keys(cat).forEach(lv=> (cat[lv]||[]).forEach(c=>{ const p = PackModule.idFor(c); if(p && PACK_AUDIO[p]) ids.add(p); }));
+  }catch(e){}
+  return [...ids];
+}
+let audioBusy = false;
+function audioSettingsHtml(){
+  const ar = lang()==="ar", mine = planAudioIds();
+  const ids = [...new Set([...mine, ...Object.keys(PACK_AUDIO).filter(id=>AudioStore.any(id))])];
+  const need = mine.filter(id=>!AudioStore.has(id));
+  const row = id=>{ const m = PackModule.meta(id), on = AudioStore.has(id); if(!m) return ""; return `
+              <div style="display:flex; align-items:center; gap:var(--sp-3); justify-content:space-between;">
+                <span class="type-body" style="font-weight:600; flex:1; min-width:0;">${packTitleHtml(m.title[lang()])}<br><span class="type-caption">${on ? (ar ? "محمّل" : "Downloaded") + " · " : ""}${audioSize(PACK_AUDIO_KB[id] || 0)}</span></span>
+                <button type="button" class="btn btn-secondary" ${on ? `data-au-rm="${id}"` : `data-au-dl="${id}"`} style="width:auto; padding:8px 14px; flex-shrink:0;">${on ? (ar ? "حذف" : "Remove") : (ar ? "تحميل" : "Download")}</button>
+              </div>`; };
+  return `
+        <div class="card" id="audioCard" style="cursor:default; align-items:flex-start; margin-bottom:var(--sp-4);">
+          <span class="card-icon">${ICON.download}</span>
+          <span class="card-body" style="width:100%;">
+            <span class="card-title">${ar ? "الشرح الصوتي" : "Audio explanations"}</span>
+            <span class="card-meta" style="white-space:normal;">${ids.length ? (ar ? "حمّل صوت المادة مرة واحدة، ثم استمع بدون إنترنت." : "Download a subject's audio once, then listen offline.") : (ar ? "لا يوجد بعد شرح صوتي لمواد خطتك." : "No audio yet for the subjects in your plan.")}</span>
+            ${need.length > 1 ? `<button type="button" class="btn btn-primary" id="audioAllBtn" style="width:100%; margin-top:var(--sp-3);">${ICON.download}<span>${ar ? "حمّل صوت خطتي" : "Download my plan's audio"} (${audioSize(need.reduce((t,id)=>t + (PACK_AUDIO_KB[id] || 0), 0))})</span></button>` : ""}
+            ${ids.length ? `<div class="stack" style="margin-top:var(--sp-3);">${ids.map(row).join("")}</div>` : ""}
+          </span>
+        </div>`;
+}
+function bindAudioSettings(){
+  const card = document.getElementById("audioCard"); if(!card) return;
   const ar = lang()==="ar";
-  return `<div class="pk-audio"><div class="type-caption">${ar ? "استمع لشرح الموضوع (يحتاج إنترنت)" : "Listen to this topic in Arabic (needs internet)"}</div><audio controls preload="none" src="./audio/${id}/${i+1}.mp3" style="width:100%; margin-top:6px;"></audio></div>`;
+  const get = async (btn, ids)=>{
+    if(audioBusy) return showToast(ar ? "انتظر حتى ينتهي التحميل الحالي." : "Wait for the current download to finish.");
+    audioBusy = true; btn.disabled = true;
+    const label = btn.querySelector("span") || btn;
+    let failed = 0, k = 0;
+    for(const id of ids){
+      k++;
+      try{
+        if(!PackModule.has(id)) await PackModule.download(id);
+        await AudioStore.download(id, (i, n)=>{ label.textContent = (ids.length > 1 ? k + "/" + ids.length + " · " : "") + i + "/" + n; });
+      }catch(e){ failed++; }
+    }
+    audioBusy = false;
+    try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+    showToast(failed ? (ar ? "تعذّر تحميل الصوت. تأكد من الإنترنت ومساحة الجهاز." : "Could not download. Check your internet and storage.") : (ar ? "تم. الصوت يعمل الآن بدون إنترنت." : "Done. The audio now works offline."));
+    if(card.isConnected) renderSettings();
+  };
+  const all = document.getElementById("audioAllBtn");
+  if(all) all.addEventListener("click", ()=> get(all, planAudioIds().filter(id=>!AudioStore.has(id))));
+  card.querySelectorAll("[data-au-dl]").forEach(b=> b.addEventListener("click", ()=> get(b, [b.dataset.auDl])));
+  card.querySelectorAll("[data-au-rm]").forEach(b=> b.addEventListener("click", ()=>{ AudioStore.remove(b.dataset.auRm).then(()=>renderSettings()); }));
 }
 let packTab = "big", packBoth = false;
 try{ packBoth = localStorage.getItem("sm_pack_both") === "1"; }catch(e){}
@@ -11100,8 +11208,8 @@ function packSettingsHtml(){
   const have = all.filter(id=>PackModule.has(id)), need = all.filter(id=>mine.has(id) && !PackModule.has(id));
   const row = id=>`
               <div style="display:flex; align-items:center; gap:var(--sp-3); justify-content:space-between;">
-                <span class="type-body" style="font-weight:600;">${packTitleHtml(PackModule.meta(id).title[lang()])}</span>
-                <button type="button" class="btn btn-secondary" data-pack-rm="${id}" style="padding:8px 14px;">${ar ? "حذف" : "Remove"}</button>
+                <span class="type-body" style="font-weight:600; flex:1; min-width:0;">${packTitleHtml(PackModule.meta(id).title[lang()])}</span>
+                <button type="button" class="btn btn-secondary" data-pack-rm="${id}" style="width:auto; padding:8px 14px; flex-shrink:0;">${ar ? "حذف" : "Remove"}</button>
               </div>`;
   return `
         <div class="card" style="cursor:default; align-items:flex-start; margin-bottom:var(--sp-4);">
@@ -11196,6 +11304,7 @@ function renderPack(courseId, id){
         <div class="pk-body">${body[packTab]()}</div>`;
       root.querySelectorAll("[data-pk]").forEach(b=> b.addEventListener("click", ()=>{ packTab = b.dataset.pk; draw(); }));
       document.getElementById("pkBoth").addEventListener("change", e=>{ packBoth = e.target.checked; try{ localStorage.setItem("sm_pack_both", packBoth ? "1" : "0"); }catch(x){} draw(); });
+      packAudioUseLocal(id, root);
       const players = root.querySelectorAll("audio");
       players.forEach(a=> a.addEventListener("play", ()=> players.forEach(o=>{ if(o !== a) o.pause(); })));
       root.querySelectorAll("details").forEach(dt=> dt.addEventListener("toggle", ()=>{ if(!dt.open) dt.querySelectorAll("audio").forEach(a=>a.pause()); if(typeof Math105 !== "undefined") Math105.typeset(dt); }));
@@ -17539,6 +17648,7 @@ function renderSettings(){
           </span>
         </div>`; })()}
         ${packSettingsHtml()}
+        ${audioSettingsHtml()}
         <div class="stack">
           
           <div class="card" style="cursor:default;">
@@ -17591,6 +17701,7 @@ function renderSettings(){
     openDevLock(()=>{ settingsTab = "app"; renderSettings(); });
   });
   bindPackSettings();
+  bindAudioSettings();
   document.querySelectorAll("[data-set-tab]").forEach(btn=>{
     btn.addEventListener("click", ()=>{
       if(btn.dataset.setTab === settingsTab) return;
